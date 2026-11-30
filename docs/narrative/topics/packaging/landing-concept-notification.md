@@ -1,6 +1,6 @@
 ---
 id: 20261130-landing-concept-notification
-title: Landing concept "One notification" (proposal)
+title: Landing concept "One notification" (rejected)
 tags: [packaging]
 created: 2026-11-30
 updated: 2026-11-30
@@ -8,7 +8,7 @@ related: [20261118-landing-concept-flock, 20261118-landing-concept-lights, 20261
 summary: A replacement for the flock landing, proposed on 2026-11-30 because the network and the app were still hard to understand — the picture becomes the mechanism itself (a 2D map of handshake rings with you in the middle), one Telegram message about Maria's Need drives six scenes in which the visitor bets, asks Oleg and names an amount, and a separate "Experiment" block gives partners facts, the hypothesis and what is measured.
 ---
 
-# Landing concept "One notification" (proposal)
+# Landing concept "One notification" (rejected)
 
 > Summary: A replacement for the flock landing, proposed on 2026-11-30 because the network and the app were still hard to understand — the picture becomes the mechanism itself (a 2D map of handshake rings with you in the middle), one Telegram message about Maria's Need drives six scenes in which the visitor bets, asks Oleg and names an amount, and a separate "Experiment" block gives partners facts, the hypothesis and what is measured.
 
@@ -16,7 +16,7 @@ summary: A replacement for the flock landing, proposed on 2026-11-30 because the
 
 On 2026-11-30 the owner said the landing still explains the network and the app badly and asked for one
 strong concept, shown as shareable presentations, built later with impeccable on orginizer.com.
-Status: **proposal**, not accepted, not built into `apps/web`. The prototype and the deck are private
+Status: **rejected by the owner on 2026-11-30**: too much text, dot diagrams and named characters; a completely new idea is needed. Not built into `apps/web`. The prototype and the deck are private
 artifacts; working files are in `local/media/concept-7/` (git-excluded).
 
 ## Details
