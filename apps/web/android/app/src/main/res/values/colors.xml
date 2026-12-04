@@ -2,4 +2,6 @@
 <resources>
     <!-- Light canvas token from src/styles/tokens.css, shared with capacitor.config.ts. -->
     <color name="startup_canvas">#f3f6f4</color>
+    <!-- Brand care colour (care token in src/styles/tokens.css): tint of the push icon. -->
+    <color name="notification_accent">#087f71</color>
 </resources>

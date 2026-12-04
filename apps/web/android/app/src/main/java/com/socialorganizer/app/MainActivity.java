@@ -1,6 +1,9 @@
 package com.socialorganizer.app;
 
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.net.Uri;
 import android.util.Log;
@@ -22,6 +25,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        createNotificationChannel();
 
         SharedPreferences prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         if (prefs.getBoolean(KEY_PROCESSED, false)) return;
@@ -52,6 +56,18 @@ public class MainActivity extends BridgeActivity {
             Log.w(TAG, "InstallReferrerClient init failed", e);
             prefs.edit().putBoolean(KEY_PROCESSED, true).apply();
         }
+    }
+
+    /** The channel FCM posts background push to (default_notification_channel_id in the manifest). */
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        NotificationManager manager = getSystemService(NotificationManager.class);
+        if (manager == null) return;
+        NotificationChannel channel = new NotificationChannel(
+            getString(R.string.notification_channel_id),
+            getString(R.string.notification_channel_name),
+            NotificationManager.IMPORTANCE_HIGH);
+        manager.createNotificationChannel(channel);
     }
 
     private void handleReferrer(String referrer) {

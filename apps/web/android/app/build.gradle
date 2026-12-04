@@ -21,8 +21,8 @@ android {
         resValue "string", "install_referrer_web_url", webOrigin.toString().replaceFirst('/$', '')
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 15
-        versionName "2.4"
+        versionCode 16
+        versionName "2.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // Hosts whose /invite/ links open the app (App Links, see AndroidManifest.xml)
         manifestPlaceholders = [appLinkHost: webOrigin.host, appLinkHostAlt: alternateHost, nativeAuthScheme: nativeScheme]
