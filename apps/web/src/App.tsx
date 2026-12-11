@@ -15,7 +15,7 @@ import { NativePushBootstrap } from './components/NativePushBootstrap';
 import { AppLoader } from './components/ui2/AppLoader';
 import { ProfileRedirect } from './components/ui2/stubs';
 import { useAuth } from './hooks/useAuth';
-import { afterSignInPath, safeInviteToken, safeMasked, safePath, setPendingInvite } from './components/onboarding/flow';
+import { afterSignInPath, safeInviteToken, safeMasked, safePath, setPendingInvite, takeSignInRedirect } from './components/onboarding/flow';
 import { GetRedirect, RedirectHome, SlugRedirect } from './components/site/redirects';
 import { HomeGate, OfflineRouteBoundary, PeopleGate, PersonGate } from './components/offline/gates';
 import { onRecovery } from './lib/connectivity';
@@ -217,7 +217,7 @@ function GoogleAuthDeepLinkHandler() {
         if (at && rt && uid) {
           const pendingInvite = safeInviteToken(params.get('inv'));
           if (pendingInvite) setPendingInvite(pendingInvite);
-          const path = afterSignInPath(uid, params.get('isNew') === '1');
+          const path = afterSignInPath(uid, params.get('isNew') === '1', takeSignInRedirect());
           login(at, rt, uid);
           navigate(path, { replace: true });
         } else {
