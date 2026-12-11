@@ -1776,5 +1776,110 @@
     "sheetTitle": "Telefon uygulaması",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer: big costs, shared by many in small amounts",
+      "description": "Organizer connects you with friends and friends of friends. Report a Need or take part in someone else’s with an amount you choose. No money passes through the app."
+    },
+    "badges": [
+      "Coordination utility",
+      "No in-app payments",
+      "Open source",
+      "Non-commercial"
+    ],
+    "hero": {
+      "subtitle": "Big costs, shared by many in small amounts. Predictability for all.",
+      "lead": "Organizer connects you with friends and friends of friends. You can report a Need or take part in someone else’s with an amount you choose. Organizer adds up the replies so you can plan."
+    },
+    "film": {
+      "label": "How it works: an illustrated example",
+      "sound": "Turn on sound",
+      "again": "Watch again",
+      "captions": "Subtitles"
+    },
+    "story": {
+      "title": "Read the story",
+      "steps": [
+        {
+          "title": "Invite your friends.",
+          "text": "Each friendship becomes a link when you both confirm you know each other."
+        },
+        {
+          "title": "How far can 50 confirmed contacts reach?",
+          "text": "Each person counts once, along the shortest chain of confirmed links. In this idealized example, 50 unique new contacts per person add up to 127,550 people in three handshakes."
+        },
+        {
+          "title": "Report a Need.",
+          "text": "You need 10 000 $ for emergency surgery. You enter the amount and add a link to a chat in any messenger."
+        },
+        {
+          "title": "Up to 10,000 notified first.",
+          "text": "The amount sets how many people are notified: one per dollar, nearest first. A 10 000 $ Need first reaches up to 10,000 people closest to you."
+        },
+        {
+          "title": "Follow the connection.",
+          "text": "Your contact sees who reported the Need, the amount, and how you’re connected. They can ask their own acquaintance in that chain what happened."
+        },
+        {
+          "title": "I’m in.",
+          "text": "Each person chooses whether to take part and how much. These five replies add up to 69 $ of reported Participation."
+        },
+        {
+          "title": "Talk and pay directly.",
+          "text": "In the participants’ chat, people discuss what happened and arrange payments directly with each other. No money passes through Organizer."
+        },
+        {
+          "title": "Close the Need.",
+          "text": "Later, once people have settled up, you close the Need. Reported Participation appears in each participant’s profile."
+        }
+      ]
+    },
+    "start": "Start building your network",
+    "network": {
+      "title": "The network exists. It’s largely invisible.",
+      "text": "To see the wider network, researchers first have to map its links. In 2011, a study found that chains of friendships connected 99.91% of the active Facebook users it examined. Organizer shows how far your own network reaches through connections that people confirm with each other.",
+      "figure": "99.91%",
+      "figureLabel": "connected by chains of friendships, Facebook study, 2011",
+      "link": "Read the Facebook study"
+    },
+    "participation": {
+      "title": "Participation builds your history",
+      "text": "You can take on a small share when someone else has a Need. Over time, seeing who takes part gives you a better idea of what to expect when you have a Need of your own."
+    },
+    "regular": {
+      "title": "When a Need keeps coming back",
+      "text": "After losing your job, you might need 1 000 $ for basic expenses while you look for work. Choose Regular: the Need stays open and renews every 28 days until you close it. Each cycle, participants confirm their amount. People see how much you need and decide how to take part. You discuss the details in the participants’ chat.",
+      "kind": "Regular Need",
+      "amount": "1 000 $",
+      "cycle": "every 28 days"
+    },
+    "xhb": {
+      "title": "How millions shared the cost of serious illness",
+      "text": "In China, members of Xiang Hu Bao shared the cost of approved critical illness claims. Over 100 million people had joined by June 2020. The program ended in 2022.",
+      "figures": [
+        {
+          "value": "About 4 $",
+          "label": "average annual contribution in 2019"
+        },
+        {
+          "value": "Up to 43 400 $",
+          "label": "maximum one-time payout for an approved claim"
+        },
+        {
+          "value": "About 1 to 10,000",
+          "label": "average annual contribution to maximum payout. Payouts depended on claim approval and the member’s coverage tier."
+        }
+      ],
+      "sources": "Sources",
+      "filing": "Ant Group filing",
+      "caixin": "Caixin reporting",
+      "rate": "2019 exchange rate"
+    },
+    "cta": {
+      "text": "Start building your network with friends and other people you know.",
+      "platforms": "Organizer works on",
+      "web": "Web"
+    }
   }
 }

@@ -17,7 +17,7 @@ import { useAuth, markLoginMethod, type LoginMethod } from '../../hooks/useAuth'
 import { trpc } from '../../lib/trpc';
 import { detectDevice, orderAuthProviders, type AuthProvider } from '../../lib/device';
 import {
-  afterSignInPath, isOnboarded, newGoogleState, randomHex, readPendingInvite, safeInviteToken, safePath, savePendingSos,
+  afterSignInPath, isOnboarded, newGoogleState, randomHex, readPendingInvite, safeInviteToken, safePath, savePendingSos, saveSignInRedirect,
   sosIdFromPath,
 } from './flow';
 
@@ -272,6 +272,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
     // Native Android/iOS: Chrome Custom Tab / SFSafariViewController (WebView blocks Google sign-in)
     if (Capacitor.isNativePlatform()) {
       savePendingSos(sosId);
+      saveSignInRedirect(explicitRedirect);
       markLoginMethod('google');
       const params = new URLSearchParams({
         response_type: 'id_token',
@@ -312,6 +313,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
     }
     if (!APPLE_SERVICE_ID) return;
     savePendingSos(sosId);
+    saveSignInRedirect(explicitRedirect);
     markLoginMethod('apple');
     // state.p tells the backend where to bounce the result; inv carries the invite through the round-trip
     const stateObj = { p: Capacitor.getPlatform(), inv: pendingInviteToken || undefined, campaign: firstTouchCampaign() };
@@ -327,7 +329,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
     const url = `https://appleid.apple.com/auth/authorize?${params.toString()}`;
     if (Capacitor.isNativePlatform()) Browser.open({ url });
     else window.location.href = url;
-  }, [t, inTelegram, pendingInviteToken, sosId, setError]);
+  }, [t, inTelegram, pendingInviteToken, sosId, explicitRedirect, setError]);
 
   // ---- Which buttons, in which order ----
   const device = detectDevice();

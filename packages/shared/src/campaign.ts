@@ -16,6 +16,8 @@ export function campaignFrom(value: unknown): Campaign | undefined {
 export const LANDING_EVENTS = [
   'view', 'header_signin', 'header_start', 'hero_start', 'hero_how', 'story_start',
   'team', 'share', 'play', 'appstore', 'web', 'telegram', 'footer_signin',
+  // landing v3: the explainer film and the calls to start a network
+  'film_play', 'film_sound', 'film_end', 'film_next', 'cta_start',
 ] as const;
 
 export type LandingEvent = (typeof LANDING_EVENTS)[number];

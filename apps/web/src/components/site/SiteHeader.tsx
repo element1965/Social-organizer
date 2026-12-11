@@ -65,7 +65,7 @@ export function useLoginHref(): string {
 }
 
 /** Public site header. The read pages keep the language picker on phones. */
-export function SiteHeader({ active }: { active?: SiteSection }) {
+export function SiteHeader({ active, onLogin }: { active?: SiteSection; onLogin?: () => void }) {
   const { t } = useTranslation();
   const loginHref = useLoginHref();
   return (
@@ -85,7 +85,7 @@ export function SiteHeader({ active }: { active?: SiteSection }) {
       <div className="right">
         <LanguageSelect />
         <ThemeButton />
-        <Link to={loginHref} className="site-btn primary md">
+        <Link to={loginHref} className="site-btn primary md" onClick={onLogin}>
           {t('landing.site.login')}
         </Link>
       </div>

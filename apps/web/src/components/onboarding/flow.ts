@@ -203,6 +203,32 @@ export async function isOnboarded(accessToken: string): Promise<boolean> {
 }
 
 const GOOGLE_STATE_KEY = 'so.googleState';
+const SIGN_IN_REDIRECT_KEY = 'so.signInRedirect';
+
+/**
+ * Apple on the web (a form post) and both providers in the native apps (a deep link) return without the login
+ * page's ?redirect=, so it waits in this tab. Every such start writes it (or clears it), so a value from an
+ * abandoned attempt is never followed.
+ */
+export function saveSignInRedirect(redirect: string | null): void {
+  try {
+    if (redirect) window.sessionStorage.setItem(SIGN_IN_REDIRECT_KEY, redirect);
+    else window.sessionStorage.removeItem(SIGN_IN_REDIRECT_KEY);
+  } catch {
+    /* storage blocked: sign-in still works, it lands on the default page */
+  }
+}
+
+/** The redirect saved by the last such start, checked again as a same-origin path (single use). */
+export function takeSignInRedirect(): string | null {
+  try {
+    const value = window.sessionStorage.getItem(SIGN_IN_REDIRECT_KEY);
+    window.sessionStorage.removeItem(SIGN_IN_REDIRECT_KEY);
+    return safePath(value);
+  } catch {
+    return null;
+  }
+}
 
 /** 128 random bits as hex. */
 export function randomHex(): string {

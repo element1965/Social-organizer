@@ -12,6 +12,7 @@ export function SitePage({
   active,
   footer = true,
   className,
+  onLogin,
   children,
 }: {
   /** Document title. */
@@ -21,13 +22,15 @@ export function SitePage({
   active?: SiteSection;
   footer?: boolean;
   className?: string;
+  /** Called when the header's sign-in button is used (the landing counts it). */
+  onLogin?: () => void;
   children: ReactNode;
 }) {
   useDocumentTitle(title, description);
   return (
     <div className={cn('site', className)}>
       <div className="site-wrap flex flex-1 flex-col">
-        <SiteHeader active={active} />
+        <SiteHeader active={active} onLogin={onLogin} />
         <main id="main" className="flex flex-1 flex-col">
           {children}
         </main>
