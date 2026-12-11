@@ -41,8 +41,8 @@ team changes the principle explicitly.
    common pot and no operator.
 9. **Possibility is not a guarantee.** A Need can be covered; it may not be. A loss can be shared;
    compensation is not guaranteed. Visibility makes deception costly, not impossible.
-10. **One signal, no pressure.** A Need notifies each person once, nearest first, as many people as
-    it names dollars. No reminder spam, no scheduled messages that people did not ask for.
+10. **One signal, no pressure.** A Need notifies each person once, as many people as it names
+    dollars, all at once, picked by handshakes from the nearest outward. No reminder spam, no scheduled messages that people did not ask for.
 11. **Free and open source at the core.** The code is open; the app is free; one shared
     network. Commercial ideas may later be built on top of the core, carefully, without changing it
     (user, 2026-11-18).

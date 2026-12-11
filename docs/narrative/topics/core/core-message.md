@@ -47,12 +47,10 @@ network of people you know", becomes the heading of step 1.
 
 ### 2. Суть в одной фразе / The one sentence
 
-**RU.** Когда кому-то из вас трудно, он сообщает о потребности. Если ему нужно 300 долларов, о ней
-узнают до 300 человек: сначала его знакомые, потом их знакомые. Каждый сам решает, взять ли на себя
+**RU.** Когда кому-то из вас трудно, он сообщает о потребности. Если ему нужно 300 долларов, сигнал сразу получат 300 человек в сети, по одному на каждый доллар. Алгоритм подбирает их по рукопожатиям, от ближних к дальним. Каждый сам решает, взять ли на себя
 небольшую часть суммы.
 
-**EN.** When one of you is in trouble, they report a Need. If they need $300, up to 300 people hear
-about it: first the people they know, then the people those people know. Each decides whether to
+**EN.** When one of you is in trouble, they report a Need. If they need $300, 300 people in the network get the signal at once, one for each dollar. The algorithm picks them by handshakes, from the nearest outward. Each decides whether to
 take on a small part of the amount.
 
 ### 3. Сцена / A short scene (illustration)

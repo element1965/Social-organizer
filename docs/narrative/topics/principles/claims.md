@@ -22,7 +22,7 @@ compensation"). This note sorts claims by how safe they are.
 
 ### Safe facts (true in the app today)
 
-- A Need reaches as many people as it names dollars, nearest by handshakes first.
+- A Need goes out at once to as many people as it names dollars; the algorithm picks them by handshakes, from the nearest outward. Do not say that acquaintances hear first and everyone else later: the 1st circle usually knows already, and the point of the signal is that it reaches further.
 - Each connection is confirmed by both people.
 - Participation is voluntary, starts at $1 and can be changed or withdrawn while the Need is open.
 - Every Need has a participants' chat, in any messenger.

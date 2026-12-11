@@ -61,6 +61,7 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
 ### 4. Who gets notified
 
 - **$1 = 1 person**, nearest by handshakes first (`NOTIFICATION_RATIO=1`, `notification.service.ts:78-90`).
+- Everyone picked for a wave gets it at the same time; there is no "acquaintances first, the rest later" stage. The order of rings only decides who is picked when the amount is smaller than the network. The 1st circle usually knows about the trouble already, so the value of the signal is that it reaches further, as far as the amount requires.
 - Nuance: the dollar budget counts *external* messages (Telegram or push). A person whose personal
   limits are reached (2 a day, 6 a week, 5 ignored in a row → pause 14 days) or who has no
   external channel gets only an in-app entry, which does not use a slot (`notify-routing.service.ts`).

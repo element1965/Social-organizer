@@ -51,7 +51,7 @@ The [core message](core-message.md) (accepted 2026-11-18) is the source; these l
 | Headline | It's a smaller world than you think. | Мир теснее, чем кажется. |
 | Heading of the first step | First, a network of people you know | Сначала сеть из людей, которых вы знаете |
 | One line | People you know share each other's risks. | Люди, которые знают друг друга, распределяют риски друг друга. |
-| One sentence | When one of you is in trouble, they report a Need. If they need $300, up to 300 people hear about it: first the people they know, then the people those people know. Each decides whether to take on a small part of the amount. | Когда кому-то из вас трудно, он сообщает о потребности. Если ему нужно 300 долларов, о ней узнают до 300 человек: сначала его знакомые, потом их знакомые. Каждый сам решает, взять ли на себя небольшую часть суммы. |
+| One sentence | When one of you is in trouble, they report a Need. If they need $300, 300 people in the network get the signal at once, one for each dollar. The algorithm picks them by handshakes, from the nearest outward. Each decides whether to take on a small part of the amount. | Когда кому-то из вас трудно, он сообщает о потребности. Если ему нужно 300 долларов, сигнал сразу получат 300 человек в сети, по одному на каждый доллар. Алгоритм подбирает их по рукопожатиям, от ближних к дальним. Каждый сам решает, взять ли на себя небольшую часть суммы. |
 | Published video title | Direct Mutual Support Through Real Connections | Прямая взаимная поддержка через реальные связи |
 | Next stage (labelled) | A dollar of help is only the beginning. | Помощь по доллару только начало. |
 
