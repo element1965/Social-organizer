@@ -3,7 +3,7 @@ id: 20261118-vocabulary
 title: Vocabulary — words to use and words to avoid (EN/RU)
 tags: [vocabulary, principles]
 created: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-16
 related: [20261118-principles, 20261118-claims, 20261118-need-protocol, 20261118-invitational-coordination]
 summary: Canonical English and Russian terms for SO (Need, Participation, intention, risk sharing, handshake, participants' chat, activity…), the words that are forbidden in public, and the style rules for SO texts.
 ---
@@ -30,7 +30,7 @@ video and pitch texts use the same words, so that what people hear matches what 
 | Report Participation | Сообщить об участии | |
 | Withdraw Participation | Отозвать участие | Possible while the Need is open. |
 | My intention | Моё намерение | The default amount a person is ready to name. In the brief: "intention". |
-| Declared participation of the network | Заявленное участие сети | The sum of intentions in rings 1–3, on the home screen. |
+| Intentions of the network | Намерения сети | The sum of intentions in rings 1–3, on the home screen: "Your network: N members, intentions X" / «Ваша сеть: N участников, намерения X». Replaced "Declared participation" / «Заявленное участие» in release 1 (2026-12-16). |
 | X of Y reported / Needed | Заявлено X из Y / Нужно | Not "collected". |
 | Amount needed is reported | Нужная сумма заявлена | Not "goal reached". |
 | Participants' chat | Чат участников | Any messenger. |
@@ -38,7 +38,7 @@ video and pitch texts use the same words, so that what people hear matches what 
 | Activity | Активность | The history of a person's Needs and Participation. Not "reputation score". |
 | Network of people you know | Сеть людей, которых вы знаете | Public word for the graph. |
 | Handshake (1st, 2nd, 3rd) | Рукопожатие (1-е, 2-е, 3-е) | Depth of acquaintance. |
-| Circle | Круг | The home screen and your 1st handshake. |
+| Network | Сеть | The home tab ("Network" / «Сеть») and the people you know. Replaced "Circle" / «Круг» in release 1 (2026-12-16); your direct acquaintances are "the 1st handshake" / «1-е рукопожатие». |
 | Risk sharing | Распределение рисков | The purpose of the network. |
 | Emergency / Regular | Экстренная / Регулярная | Need types. |
 

@@ -3,7 +3,7 @@ id: 20261118-need-protocol
 title: The Need protocol as the live app implements it
 tags: [mechanics]
 created: 2026-11-18
-updated: 2026-11-20
+updated: 2026-12-16
 related: [20261118-user-journey, 20261118-trust-conditions-in-so, 20261118-vocabulary, 20261118-open-questions]
 summary: Verified fact sheet of what the production app does today (network, access rule, Need, notification waves, Participation, closing, regular cycles, public page), with numbers, UI strings and code references, plus where SPEC.md is outdated.
 ---
@@ -19,6 +19,12 @@ Lambertain commits on `main` change iOS push, the login invitation code and one 
 these mechanics. **Code and `packages/i18n/locales/en.json` are the source of truth; `SPEC.md` is
 partly outdated** (table at the end). Re-verify before any video or landing goes out, and bump
 `updated` here when you do. Strings are quoted as `key` = "English text".
+
+Re-checked on 2026-12-16 against branch `release-1` (`addb2c01`; the mechanics below are the same
+on `main`): the chat-link rule, the amount increase, the regular-cycle confirmation and account
+deletion were added or corrected. Release 1 also renames "Circle" to "Network" and "Declared
+participation" to "intentions" in the UI; the strings quoted below are the pre-release ones (see
+[vocabulary](../principles/vocabulary.md)).
 
 ## Details
 
@@ -67,8 +73,12 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
 - **Repeat waves (Emergency only):** every 12 hours, while the Need is open and short, new people
   (not yet notified) are reached for the shortfall amount, further along the handshakes
   (`workers/re-notify.worker.ts`, `RE_NOTIFY_INTERVAL_HOURS=12`). Waves stop when the amount needed
-  is reported.
-- In-app request entries expire after 24 hours.
+  is reported. A repeat wave reaches as many new people as dollars are still short, not as many as
+  the whole amount.
+- **Raising the amount** while the Need is active (either type) notifies new people for the
+  difference (`collection.router.ts:344-352`).
+- The "you are awaited" card of a notified person disappears after 24 hours, although the Need
+  stays open.
 
 ### 5. What a notified person sees before taking part (`/collection/:id`)
 
@@ -80,8 +90,10 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
   is **hidden while the person has reported no Participation** (`reported > 0`, `PersonPage.tsx:401`),
   so someone who only reports Needs looks the same as a newcomer. The number of Needs a person
   reported is **not shown** to others (`stats.participationFacts` counts Participation only).
-- The participants' chat button appears only after Participation (UI). Note: the API returns the
-  link to any signed-in viewer (see [open questions](../meta/open-questions.md)).
+- The participants' chat link is given only to the author and to people with active Participation;
+  the API enforces it, not only the UI. It is hidden while the Need is closed or paused, and in a
+  regular Need from a participant who has not confirmed the current cycle
+  (`services/collection-view.ts:63-73`).
 
 ### 6. Participation
 
@@ -104,6 +116,9 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
 
 - Only the author closes, at any time, also early: "Close Need" → "{{current}} of {{goal}} reported."
 - Everyone who was notified gets "Need closed" (in-app plus Telegram/push).
+- There are no reminders to the author to close a Need.
+- If the author deletes their account, their open Needs are cancelled
+  (`services/account-deletion.service.ts:92-97`).
 - The author can "Mark as received" next to a participant; the mark is a private note of the author.
 - Activity (`/me/history`): "You took part" (sum and count), "In your needs" (sum and count),
   "marked as received". Other people see "Participation reported" and "Marked as received by
@@ -111,10 +126,12 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
 
 ### 9. Regular support (every 28 days)
 
-- Announced **once**, at creation; no repeat waves.
+- Announced **once**, at creation, and again for the difference if the author raises the amount;
+  no 12-hour repeat waves.
 - 28-day cycles roll over automatically; Participation carries over to the next cycle until the
-  participant withdraws. A participant may press "Confirm {{amount}}" in a new cycle
-  (acknowledgement only). Reminder 3 days before the cycle ends.
+  participant withdraws. In a new cycle the participant is asked to "Confirm {{amount}}"; until
+  they confirm, they do not see the participants' chat link (`needsCycleConfirmation`,
+  `services/collection-view.ts:40-47`). Reminder 3 days before the cycle ends.
 - The author stops it with "Close Need". Quirk: each rollover also adds a "Need closed" feed entry.
 
 ### 10. Public page of a Need
@@ -154,7 +171,7 @@ landing, `/me/help` (FAQ from the database, assistant, "Show the intro again").
 | Regular cycle on the 1st of the month | Rolling 28 days |
 | Shortfall message at cycle end | None |
 | Author/Developer Needs not broadcast | Broadcast like any other when an amount is set |
-| Chat link hidden until participation | Hidden in UI only |
+| Chat link hidden until participation | Hidden by the API too; also hidden in a regular Need until the cycle is confirmed |
 
 ## Related
 - [User journey](user-journey.md) — applies: the seven steps of the video story on these facts.

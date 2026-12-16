@@ -3,7 +3,7 @@ id: 20261118-open-questions
 title: Open questions and findings
 tags: [sources, mechanics]
 created: 2026-11-18
-updated: 2026-11-19
+updated: 2026-12-16
 related: [20261118-sources, 20261118-need-protocol, 20261118-claims, 20261118-packaging-plan, 20261118-landing-concepts, 20261118-latent-connectedness]
 summary: Questions the team needs to answer before the distillation, landing and funding steps, plus product gaps and bugs found while checking the live app on 2026-11-18.
 ---
@@ -63,8 +63,9 @@ note it affects.
    inviter's direct connections; `invite.canHelp` ("declared participation of the network") shows
    the sum of the inviter's own Participation (`apps/api/src/routers/invite.router.ts:304-317`).
    This is the first screen a newcomer sees.
-2. **Chat link reaches the client before Participation.** `collection.getById` returns `chatLink` to
-   any signed-in viewer; only the UI hides it (`collection.router.ts:241-242`).
+2. ~~**Chat link reaches the client before Participation.**~~ Fixed (checked 2026-12-16): the API
+   gives the link only to the author and to people with active Participation
+   (`services/collection-view.ts:63-73`).
 3. **Regular cycle rollover adds a "Need closed" feed entry** to participants every 28 days
    (`workers/cycle-close.worker.ts:112-127`), which reads as if the Need ended.
 4. **"Declared participation of the network"** is called the remaining budget in code but is never

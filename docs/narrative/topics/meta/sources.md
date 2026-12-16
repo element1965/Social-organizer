@@ -3,7 +3,7 @@ id: 20261118-sources
 title: Sources of the pool
 tags: [sources]
 created: 2026-11-18
-updated: 2026-11-19
+updated: 2026-12-16
 related: [20261118-open-questions, 20261118-evolution-of-trust, 20261118-causal-chain, 20261118-need-protocol, 20261118-invitational-coordination, 20261118-landing-concepts, 20261118-audiences]
 summary: Where every part of this knowledge base came from (Lubalin's research report, three brainstorm chats, Andrei Lubalin's messages, Nicky Case's game, repository documents, the code check), with dates and what is still missing.
 ---
@@ -41,6 +41,8 @@ public repository; the notes keep the substance.
 | `SPEC.md` | partly outdated | Original rules; see the "outdated" table in the protocol note | need-protocol |
 | Landing and `/how` strings in `packages/i18n/locales/en.json` | 2026-11-18 | Current public copy | what-so-is, vocabulary |
 | Code check of `main` at `ad02ee81` (plus the three later Lambertain commits reviewed) | 2026-11-18 | Verified mechanics, numbers, strings, gaps | need-protocol, user-journey, open-questions |
+| Gemini draft of a LinkedIn article "Activation of latent connectedness", sent by Andrei Lubalin as matching his understanding (private draft, not in this repository) | 2026-12-16 | Same frame as the report: latent connectedness, referential graph, $1 = 1 notification, shortfall waves, rational benefit, a cold-start threshold of about 10,000 people, direct cooperation next. Factual slips were corrected in the draft (handshake figures, "up to" instead of "exactly", the threshold as an estimate) | latent-connectedness, autocatalytic-law, claims |
+| Code check of `release-1` at `addb2c01` | 2026-12-16 | Chat-link rule, amount increase, regular-cycle confirmation, account deletion; release 1 terms | need-protocol, vocabulary, open-questions |
 
 ### Missing
 
