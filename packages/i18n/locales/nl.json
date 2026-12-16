@@ -157,7 +157,9 @@
       "people_other": "{{count}} personen in je netwerk",
       "peopleShort_one": "{{count}} persoon",
       "peopleShort_other": "{{count}} personen",
-      "empty": "Je netwerk begint met één persoon die je kent"
+      "empty": "Je netwerk begint met één persoon die je kent",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1e",
@@ -249,7 +251,13 @@
       "ok": "Top",
       "unlockedBody": "In je kring en netwerk zijn nu genoeg mensen. Open als je het nodig hebt het tabblad “{{tab}}”: het bericht gaat via handdrukken.",
       "firstNeedBody": "Het bericht over je behoefte gaat via handdrukken, eerst naar de dichtstbijzijnden. Wie besluit deel te nemen, verschijnt op de behoeftepagina en in de chat van de deelnemers.",
-      "firstPartBody": "Je hebt je deelname gemeld. Wat je daarna doet en hoe, spreek je rechtstreeks af met de indiener, in de chat van de deelnemers."
+      "firstPartBody": "Je hebt je deelname gemeld. Wat je daarna doet en hoe, spreek je rechtstreeks af met de indiener, in de chat van de deelnemers.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Feed uitklappen",
     "feedCollapse": "Feed inklappen",
@@ -263,7 +271,8 @@
       "title": "Wachten op bevestiging van {{name}}",
       "text": "Zodra {{name}} bevestigt dat jullie elkaar kennen, verschijnen hier de mensen die {{name}} kent, en hun kennissen.",
       "remindText": "Hoi {{name}}! Ik zit nu op Social Organizer. Wil je bevestigen dat we elkaar kennen?"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

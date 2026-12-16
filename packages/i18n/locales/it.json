@@ -159,7 +159,10 @@
       "peopleShort_many": "{{count}} persone",
       "peopleShort_one": "{{count}} persona",
       "peopleShort_other": "{{count}} persone",
-      "empty": "La tua rete inizia da una persona che conosci"
+      "empty": "La tua rete inizia da una persona che conosci",
+      "summary_many": "Your network: {{people}} members, intentions {{amount}}",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1ª",
@@ -252,7 +255,14 @@
       "ok": "Ottimo",
       "unlockedBody": "Nel tuo cerchio e nella tua rete ora ci sono abbastanza persone. Quando servirà, apri la scheda «{{tab}}»: il messaggio viaggerà per strette di mano.",
       "firstNeedBody": "Il messaggio sul tuo bisogno viaggia per strette di mano, dai più vicini ai più lontani. Chi decide di partecipare compare nella pagina del bisogno e nella chat dei partecipanti.",
-      "firstPartBody": "Hai comunicato la partecipazione. Cosa fare dopo e come, lo concordi direttamente con chi ha comunicato il bisogno, nella chat dei partecipanti."
+      "firstPartBody": "Hai comunicato la partecipazione. Cosa fare dopo e come, lo concordi direttamente con chi ha comunicato il bisogno, nella chat dei partecipanti.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Espandi il feed",
     "feedCollapse": "Comprimi il feed",
@@ -266,7 +276,8 @@
       "title": "In attesa della conferma di {{name}}",
       "text": "Quando {{name}} conferma che vi conoscete, qui compaiono le persone che {{name}} conosce e i loro conoscenti.",
       "remindText": "Ciao {{name}}! Ora sono su Social Organizer. Puoi confermare che ci conosciamo?"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

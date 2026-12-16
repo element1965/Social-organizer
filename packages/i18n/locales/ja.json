@@ -155,7 +155,8 @@
       "weekDelta": "今週 +{{amount}}",
       "people_other": "あなたのネットワークに{{count}}人",
       "peopleShort_other": "{{count}}人",
-      "empty": "ネットワークは、知り合い一人から始まります"
+      "empty": "ネットワークは、知り合い一人から始まります",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1次",
@@ -246,7 +247,12 @@
       "ok": "よかったです",
       "unlockedBody": "あなたのサークルとネットワークに、十分な人数がそろいました。必要になったら「{{tab}}」タブを開いてください。知らせは握手に沿って進みます。",
       "firstNeedBody": "あなたのニーズの知らせは、握手に沿って、近い人から遠い人へ進みます。参加すると決めた人は、ニーズのページと参加者のチャットに表示されます。",
-      "firstPartBody": "参加を知らせました。このあと何をどうするかは、ニーズを知らせた人と参加者のチャットで直接決めます。"
+      "firstPartBody": "参加を知らせました。このあと何をどうするかは、ニーズを知らせた人と参加者のチャットで直接決めます。",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "フィードを広げる",
     "feedCollapse": "フィードをたたむ",
@@ -260,7 +266,8 @@
       "title": "{{name}}さんの確認待ち",
       "text": "{{name}}さんが知り合いだと確認すると、{{name}}さんの知り合いと、その知り合いがここに表示されます。",
       "remindText": "{{name}}さん、こんにちは！Social Organizer に入りました。知り合いだと確認してもらえますか？"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

@@ -157,7 +157,9 @@
       "people_other": "{{count}} personer i dit netværk",
       "peopleShort_one": "{{count}} person",
       "peopleShort_other": "{{count}} personer",
-      "empty": "Dit netværk begynder med én person, du kender"
+      "empty": "Dit netværk begynder med én person, du kender",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -249,7 +251,13 @@
       "ok": "Godt",
       "unlockedBody": "I din kreds og dit netværk er der nu nok mennesker. Når du får brug for det, så åbn fanen “{{tab}}”: beskeden går via håndtryk.",
       "firstNeedBody": "Beskeden om dit behov går via håndtryk, fra de nærmeste til de fjernere. Den, der vælger at deltage, dukker op på behovets side og i deltagernes chat.",
-      "firstPartBody": "Du har meldt din deltagelse. Hvad og hvordan der skal ske herefter, aftaler du direkte med den, der har meldt behovet, i deltagernes chat."
+      "firstPartBody": "Du har meldt din deltagelse. Hvad og hvordan der skal ske herefter, aftaler du direkte med den, der har meldt behovet, i deltagernes chat.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Fold feedet ud",
     "feedCollapse": "Fold feedet sammen",
@@ -263,7 +271,8 @@
       "title": "Venter på, at {{name}} bekræfter",
       "text": "Når {{name}} bekræfter, at I kender hinanden, dukker de mennesker, {{name}} kender, op her sammen med deres bekendte.",
       "remindText": "Hej {{name}}! Jeg er nu på Social Organizer. Vil du bekræfte, at vi kender hinanden?"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

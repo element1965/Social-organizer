@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { languageNames, type SupportedLanguage } from '@so/i18n/languages';
 import { useAuth } from '../../hooks/useAuth';
 import { trpc } from '../../lib/trpc';
-import { pendingSettingValue, saveDisplaySetting } from '../../lib/pendingSettings';
+import { saveDisplaySetting } from '../../lib/pendingSettings';
 import { cn } from '../../lib/utils';
 import { Sheet } from '../ui2/Sheet';
 
@@ -44,17 +44,12 @@ export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () =>
 
   const pick = (code: SupportedLanguage) => {
     onClose();
-    if (code === current) {
-      // Picking the language in use again retries a save of it that failed earlier
-      if (isAuthenticated && pendingSettingValue(userId, 'language') === code) saveLanguage(code);
-      return;
-    }
-    void i18n.changeLanguage(code);
     try {
       localStorage.setItem('language', code);
     } catch {
       /* storage unavailable */
     }
+    if (code !== current) void i18n.changeLanguage(code);
     if (isAuthenticated) saveLanguage(code);
   };
 

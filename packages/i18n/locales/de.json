@@ -157,7 +157,9 @@
       "people_other": "{{count}} Personen in Ihrem Netzwerk",
       "peopleShort_one": "{{count}} Person",
       "peopleShort_other": "{{count}} Personen",
-      "empty": "Ihr Netzwerk beginnt mit einem Menschen, den Sie kennen"
+      "empty": "Ihr Netzwerk beginnt mit einem Menschen, den Sie kennen",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -249,7 +251,13 @@
       "ok": "Gut",
       "unlockedBody": "In Ihrem Kreis und Netz sind jetzt genug Menschen. Wenn es nötig wird, öffnen Sie den Tab „{{tab}}“: Die Meldung geht über Handschläge.",
       "firstNeedBody": "Die Meldung über Ihren Bedarf geht über Handschläge, von den Nächsten zu den Entfernteren. Wer sich beteiligen möchte, erscheint auf der Seite des Bedarfs und im Chat der Beteiligten.",
-      "firstPartBody": "Sie haben Ihre Beteiligung gemeldet. Was und wie es weitergeht, besprechen Sie direkt mit der Person, die den Bedarf gemeldet hat, im Chat der Beteiligten."
+      "firstPartBody": "Sie haben Ihre Beteiligung gemeldet. Was und wie es weitergeht, besprechen Sie direkt mit der Person, die den Bedarf gemeldet hat, im Chat der Beteiligten.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Feed aufklappen",
     "feedCollapse": "Feed zuklappen",
@@ -263,7 +271,8 @@
       "title": "Wir warten darauf, dass {{name}} bestätigt, dass Sie sich kennen",
       "text": "Sobald {{name}} bestätigt, dass Sie sich kennen, erscheinen hier die Menschen, die {{name}} kennt, und deren Bekannte.",
       "remindText": "Hallo {{name}}! Ich bin jetzt bei Social Organizer. Bitte bestätige, dass wir uns kennen."
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

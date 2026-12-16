@@ -161,7 +161,11 @@
       "peopleShort_many": "{{count}} чалавек",
       "peopleShort_one": "{{count}} чалавек",
       "peopleShort_other": "{{count}} чалавека",
-      "empty": "Ваша сетка пачынаецца з аднаго знаёмага чалавека"
+      "empty": "Ваша сетка пачынаецца з аднаго знаёмага чалавека",
+      "summary_few": "Your network: {{people}} members, intentions {{amount}}",
+      "summary_many": "Your network: {{people}} members, intentions {{amount}}",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1-ы",
@@ -255,7 +259,15 @@
       "ok": "Выдатна",
       "unlockedBody": "У вашым коле і сетцы цяпер дастаткова людзей. Калі спатрэбіцца, адкрыйце ўкладку «{{tab}}»: паведамленне пойдзе па поцісках рукі.",
       "firstNeedBody": "Паведамленне пра вашу патрэбу ідзе па поцісках рукі, ад бліжэйшых да далейшых. Хто вырашыць удзельнічаць, з’явіцца на старонцы патрэбы і ў чаце ўдзельнікаў.",
-      "firstPartBody": "Вы паведамілі пра ўдзел. Што і як рабіць далей, вы дамовіцеся з аўтарам напрамую, у чаце ўдзельнікаў."
+      "firstPartBody": "Вы паведамілі пра ўдзел. Што і як рабіць далей, вы дамовіцеся з аўтарам напрамую, у чаце ўдзельнікаў.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Разгарнуць стужку",
     "feedCollapse": "Згарнуць стужку",
@@ -269,7 +281,8 @@
       "title": "Чакаем, пакуль {{name}} пацвердзіць знаёмства",
       "text": "Калі {{name}} пацвердзіць, што вы знаёмыя, тут з'явяцца людзі, якіх ведае {{name}}, і іх знаёмыя.",
       "remindText": "{{name}}, прывітанне! Я цяпер у Social Organizer. Пацвердзі, калі ласка, што мы знаёмыя."
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

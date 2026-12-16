@@ -155,7 +155,8 @@
       "weekDelta": "+{{amount}} สัปดาห์นี้",
       "people_other": "{{count}} คนในเครือข่ายของคุณ",
       "peopleShort_other": "{{count}} คน",
-      "empty": "เครือข่ายของคุณเริ่มจากคนรู้จักหนึ่งคน"
+      "empty": "เครือข่ายของคุณเริ่มจากคนรู้จักหนึ่งคน",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "การจับมือครั้งที่ 1",
@@ -246,7 +247,12 @@
       "ok": "เยี่ยม",
       "unlockedBody": "ตอนนี้วงและเครือข่ายของคุณมีคนมากพอแล้ว เมื่อจำเป็น ให้เปิดแท็บ “{{tab}}” ข้อความจะเดินทางตามการจับมือ",
       "firstNeedBody": "ข้อความเกี่ยวกับความต้องการของคุณเดินทางตามการจับมือ จากคนที่ใกล้ที่สุดไปไกลขึ้น ใครที่ตัดสินใจเข้าร่วมจะปรากฏในหน้าความต้องการและในแชทผู้เข้าร่วม",
-      "firstPartBody": "คุณแจ้งการมีส่วนร่วมแล้ว ว่าจะทำอะไรต่อและอย่างไร ให้ตกลงกับผู้แจ้งความต้องการโดยตรงในแชทผู้เข้าร่วม"
+      "firstPartBody": "คุณแจ้งการมีส่วนร่วมแล้ว ว่าจะทำอะไรต่อและอย่างไร ให้ตกลงกับผู้แจ้งความต้องการโดยตรงในแชทผู้เข้าร่วม",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "ขยายฟีด",
     "feedCollapse": "ย่อฟีด",
@@ -260,7 +266,8 @@
       "title": "รอ {{name}} ยืนยัน",
       "text": "เมื่อ {{name}} ยืนยันว่าคุณรู้จักกัน คนที่ {{name}} รู้จักและคนรู้จักของพวกเขาจะปรากฏที่นี่",
       "remindText": "สวัสดี {{name}}! ตอนนี้เราอยู่ใน Social Organizer แล้ว ช่วยยืนยันหน่อยว่าเรารู้จักกัน"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

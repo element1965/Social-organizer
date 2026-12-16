@@ -17,6 +17,7 @@ import { enqueueNeedNotice } from '../src/services/need-delivery-state.js';
 import * as notifications from '../src/services/notification.service.js';
 import { planWave } from '../src/services/notify-routing.service.js';
 import { WEB_APP_URL } from '../src/deployment.js';
+import { pickLanguage } from '../src/services/invite-preview.service.js';
 import { processCycleClose } from '../src/workers/cycle-close.worker.js';
 import { processCycleRenewalReminder } from '../src/workers/cycle-renewal-reminder.worker.js';
 import * as workers from '../src/workers/index.js';
@@ -1286,7 +1287,7 @@ describe('Need participant visibility', () => {
 
   it('keeps the inviter’s active and withdrawn amounts out of public invite responses', async () => {
     const [inviter, author] = ['invite-private', 'invite-private-author'];
-    await db.user.createMany({ data: [inviter, author].map((id) => ({ id, name: id })) });
+    await db.user.createMany({ data: [inviter, author].map((id) => ({ id, name: id, language: 'ru' })) });
     const need = await db.collection.create({ data: { creatorId: author, type: 'REGULAR', chatLink: 'https://example.com/chat' } });
     await db.obligation.createMany({ data: [
       { collectionId: need.id, userId: inviter, amount: 71 },
@@ -1296,9 +1297,16 @@ describe('Need participant visibility', () => {
     const guest = caller(null);
     for (const key of [token, inviter]) {
       const invite = await guest.invite.getByToken({ token: key });
-      expect(invite).toMatchObject({ networkCount: 0, inviter: { id: inviter } });
+      expect(invite).toMatchObject({ networkCount: 0, inviter: { id: inviter, language: 'ru' } });
       expect(invite).not.toHaveProperty('totalIntentions');
     }
+  });
+
+  it('localizes invite previews in the sender’s language below an explicit link language', () => {
+    expect(pickLanguage('pl', 'fr', 'ru')).toBe('pl');
+    expect(pickLanguage(undefined, 'fr', 'ru')).toBe('ru');
+    expect(pickLanguage('xx', 'fr-CA;q=0.8,en;q=0.5', 'xx')).toBe('fr');
+    expect(pickLanguage(undefined, 'fr', undefined, 'ru')).toBe('fr');
   });
 
   it('changes only the author’s pulse when a received mark is toggled', async () => {

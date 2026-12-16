@@ -1,4 +1,5 @@
 import type { Campaign } from '@so/shared';
+import type { SupportedLanguage } from '@so/i18n';
 import { APPLE_BUNDLE_ID } from '../deployment.js';
 import { claimLinkingCode } from './link-code.service.js';
 import { resolveExternalIdentity } from './identity.service.js';
@@ -136,6 +137,7 @@ export async function findOrCreateAppleUser(
   linkCode?: string,
   callerKeys: string[] = [],
   campaign?: Campaign,
+  language?: SupportedLanguage,
 ): Promise<{ accessToken: string; refreshToken: string; userId: string; isNew: boolean }> {
   const name = displayName || (apple.email ? apple.email.split('@')[0] : '') || `User_${apple.sub.slice(0, 8)}`;
 
@@ -159,6 +161,7 @@ export async function findOrCreateAppleUser(
   const { userId, isNew } = await resolveExternalIdentity(db, {
     platform: 'APPLE',
     campaign,
+    language,
     platformId: apple.sub,
     verifiedEmail: apple.email_verified && apple.email ? apple.email : null,
     name,

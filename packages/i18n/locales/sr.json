@@ -159,7 +159,10 @@
       "peopleShort_few": "{{count}} човека",
       "peopleShort_one": "{{count}} човек",
       "peopleShort_other": "{{count}} људи",
-      "empty": "Ваша мрежа почиње од једне познате особе"
+      "empty": "Ваша мрежа почиње од једне познате особе",
+      "summary_few": "Your network: {{people}} members, intentions {{amount}}",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -252,7 +255,14 @@
       "ok": "Одлично",
       "unlockedBody": "У вашем кругу и мрежи сада има довољно људи. Када затреба, отворите картицу „{{tab}}“: порука ће ићи по руковањима.",
       "firstNeedBody": "Порука о вашој потреби иде по руковањима, од најближих ка даљима. Ко одлучи да учествује, појавиће се на страници потребе и у ћаскању учесника.",
-      "firstPartBody": "Јавили сте о учешћу. Шта и како даље, договарате директно са аутором, у ћаскању учесника."
+      "firstPartBody": "Јавили сте о учешћу. Шта и како даље, договарате директно са аутором, у ћаскању учесника.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Прошири фид",
     "feedCollapse": "Скупи фид",
@@ -266,7 +276,8 @@
       "title": "Чекамо да {{name}} потврди познанство",
       "text": "Када {{name}} потврди да се познајете, овде ће се појавити људи које {{name}} познаје и њихови познаници.",
       "remindText": "Здраво, {{name}}! Сада сам у Social Organizer. Молим те, потврди да се познајемо."
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ASK_MIN_DIRECT } from '@so/shared';
 import { cn } from '../../lib/utils';
@@ -45,22 +45,23 @@ export function StartCard({ intention, direct, waiting }: StartCardProps) {
   return (
     <div className="rounded-xl bg-surface px-4 pb-1.5 pt-3.5 shadow-card">
       <p className="mb-1 text-caption text-ink-muted">
-        <b className="text-ink">{t('circle.start.lead')}</b> {t('circle.start.body')}
+        {t('circle.stats.empty')}
       </p>
       <ol className="list-none p-0">
         <li className={ROW}>
-          <Link
-            to="/add"
+          <button
+            type="button"
+            onClick={() => navigate('/add')}
             className="so-focus col-span-2 grid min-h-[58px] grid-cols-[32px_1fr_auto] items-center gap-3 py-2 text-start hover:[&_b]:text-care"
           >
             <Step
               n={1}
-              title={t(direct > 0 ? 'circle.start.step2' : 'nav.addPerson')}
+              title={t(direct > 0 ? 'circle.start.step2' : 'circle.invite')}
               sub={waiting ? t('circle.start.step2Waiting') : t('circle.start.step2Sub')}
               done={direct > 0}
             />
             <IconChevron className="h-[18px] w-[18px] text-care" aria-hidden />
-          </Link>
+          </button>
         </li>
         <li className={ROW}>
           <button

@@ -42,10 +42,10 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, '&#39;');
 }
 
-/** The first supported language of `?lang=`, then Accept-Language, then the inviter's own language. */
-export function pickLanguage(queryLang: unknown, acceptLanguage: string | undefined, fallback: string): string {
-  const explicit = linkLanguage(queryLang);
-  if (explicit) return explicit;
+/** Invites prefer the sender's language before the browser's, unless the link specifies a language. */
+export function pickLanguage(queryLang: unknown, acceptLanguage: string | undefined, inviterLanguage?: string, fallback = 'en'): string {
+  const preferred = linkLanguage(queryLang) ?? linkLanguage(inviterLanguage);
+  if (preferred) return preferred;
   const preferences = (acceptLanguage ?? '').split(',').map((part) => {
     const [tag, weight] = part.trim().split(/;\s*q=/i);
     return { lang: linkLanguage(tag?.split(/[-_]/)[0]), quality: weight === undefined ? 1 : Number(weight) };
@@ -138,7 +138,7 @@ const SOS_STATE_LINE: Record<SosPreview['state'], string> = {
   paused: 'sos.suspendedLine',
 };
 
-/** The same headline as the public page ("Anna needs assistance"). */
+/** The same headline as the public Need page. */
 export function renderSosPreview(
   html: string,
   preview: SosPreview,

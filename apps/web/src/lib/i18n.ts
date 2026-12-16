@@ -30,18 +30,22 @@ export function applyLinkLanguage(search: string) {
   if (linked && linked !== i18n.language) void i18n.changeLanguage(linked);
 }
 
+export function readSavedLanguage() {
+  try {
+    return linkLanguage(localStorage.getItem('language'));
+  } catch {
+    return undefined;
+  }
+}
+
 function detectLanguage(): string {
   // An explicit link takes precedence and is remembered like the language picker.
   const linked = rememberLinkLanguage(window.location.search);
   if (linked) return linked;
 
   // 1. Explicit user choice persisted in localStorage
-  try {
-    const stored = localStorage.getItem('language');
-    if (stored && localeLoaders[stored]) return stored;
-  } catch {
-    // storage unavailable (private mode, blocked site data)
-  }
+  const stored = readSavedLanguage();
+  if (stored) return stored;
 
   // 2. Browser-preferred languages, first match by the 2-letter code
   const candidates = navigator.languages?.length ? navigator.languages : [navigator.language];

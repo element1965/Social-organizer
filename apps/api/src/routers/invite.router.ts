@@ -339,7 +339,7 @@ export const inviteRouter = router({
       // Try single-use invite first
       const invite = await ctx.db.inviteLink.findUnique({
         where: { token: input.token },
-        include: { inviter: { select: { id: true, name: true, photoUrl: true, deletedAt: true } } },
+        include: { inviter: { select: { id: true, name: true, photoUrl: true, deletedAt: true, language: true } } },
       });
       if (invite) {
         if (invite.inviter.deletedAt) throw new TRPCError({ code: 'NOT_FOUND', message: 'INVITER_DELETED' });
@@ -356,7 +356,7 @@ export const inviteRouter = router({
           createdAt: invite.createdAt,
           expired,
           inPersonUntil: invite.expiresAt,
-          inviter: { id: invite.inviter.id, name: invite.inviter.name, photoUrl: invite.inviter.photoUrl },
+          inviter: { id: invite.inviter.id, name: invite.inviter.name, photoUrl: invite.inviter.photoUrl, language: invite.inviter.language },
           networkCount: await getNetworkCount(invite.inviterId),
         };
       }
@@ -364,12 +364,12 @@ export const inviteRouter = router({
       // Try as permanent link (token = userId), then by referralSlug
       let user = await ctx.db.user.findUnique({
         where: { id: input.token },
-        select: { id: true, name: true, photoUrl: true, deletedAt: true },
+        select: { id: true, name: true, photoUrl: true, deletedAt: true, language: true },
       });
       if (!user) {
         user = await ctx.db.user.findUnique({
           where: { referralSlug: input.token.toLowerCase() },
-          select: { id: true, name: true, photoUrl: true, deletedAt: true },
+          select: { id: true, name: true, photoUrl: true, deletedAt: true, language: true },
         });
       }
       if (user?.deletedAt) throw new TRPCError({ code: 'NOT_FOUND', message: 'INVITER_DELETED' });
@@ -382,7 +382,7 @@ export const inviteRouter = router({
           usedAt: null,
           createdAt: new Date(),
           inPersonUntil: null,
-          inviter: { id: user.id, name: user.name, photoUrl: user.photoUrl },
+          inviter: { id: user.id, name: user.name, photoUrl: user.photoUrl, language: user.language },
           networkCount: await getNetworkCount(user.id),
         };
       }

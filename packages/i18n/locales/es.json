@@ -159,7 +159,10 @@
       "peopleShort_many": "{{count}} de personas",
       "peopleShort_one": "{{count}} persona",
       "peopleShort_other": "{{count}} personas",
-      "empty": "Su red empieza con una persona que conoce"
+      "empty": "Su red empieza con una persona que conoce",
+      "summary_many": "Your network: {{people}} members, intentions {{amount}}",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1.er",
@@ -252,7 +255,14 @@
       "ok": "Genial",
       "unlockedBody": "En su círculo y su red ya hay suficientes personas. Cuando lo necesite, abra la pestaña «{{tab}}»: el mensaje viajará por los apretones de manos.",
       "firstNeedBody": "El mensaje sobre su necesidad viaja por los apretones de manos, de los más cercanos a los más lejanos. Quien decida participar aparecerá en la página de la necesidad y en el chat de participantes.",
-      "firstPartBody": "Ha comunicado su participación. Qué hacer a continuación y cómo, lo acuerda directamente con quien comunicó la necesidad, en el chat de participantes."
+      "firstPartBody": "Ha comunicado su participación. Qué hacer a continuación y cómo, lo acuerda directamente con quien comunicó la necesidad, en el chat de participantes.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Expandir el feed",
     "feedCollapse": "Contraer el feed",
@@ -266,7 +276,8 @@
       "title": "Esperando la confirmación de {{name}}",
       "text": "Cuando {{name}} confirme que se conocen, aquí aparecerán las personas que {{name}} conoce y sus conocidos.",
       "remindText": "¡Hola, {{name}}! Ya estoy en Social Organizer. ¿Puedes confirmar que nos conocemos?"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

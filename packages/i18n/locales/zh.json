@@ -155,7 +155,8 @@
       "weekDelta": "本周 +{{amount}}",
       "people_other": "你的网络里有 {{count}} 人",
       "peopleShort_other": "{{count}} 人",
-      "empty": "你的网络从一位熟人开始"
+      "empty": "你的网络从一位熟人开始",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "第1次",
@@ -246,7 +247,12 @@
       "ok": "好",
       "unlockedBody": "现在你的圈子和网络里已有足够多的人。需要时，打开“{{tab}}”标签页：消息会沿握手传递。",
       "firstNeedBody": "关于你需求的消息沿握手传递，由近及远。决定参与的人会出现在需求页面和参与者聊天中。",
-      "firstPartBody": "你已告知参与。接下来做什么、怎么做，请在参与者聊天中直接与需求发起人商定。"
+      "firstPartBody": "你已告知参与。接下来做什么、怎么做，请在参与者聊天中直接与需求发起人商定。",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "展开动态",
     "feedCollapse": "收起动态",
@@ -260,7 +266,8 @@
       "title": "等待 {{name}} 确认",
       "text": "{{name}} 确认你们相识后，{{name}} 认识的人以及他们的熟人会出现在这里。",
       "remindText": "{{name}}，你好！我现在在用 Social Organizer。请确认我们彼此认识。"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

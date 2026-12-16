@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/utils';
+import { groupNumber } from '@so/shared';
 import { formatIsolatedMoney, formatMoney } from '../ui2/format';
 import { IconInfo } from './icons';
 import { NetFigureSheet } from './NetFigureSheet';
@@ -16,7 +17,7 @@ type NetStatsProps = {
   className?: string;
 };
 
-/** "N people in the network" and "Declared participation of the network" with an ⓘ mark. Tap explains the sum. */
+/** The network totals with an explanation of the intentions figure. */
 export function NetStats({ people, canHelp, weekDelta, variant, className }: NetStatsProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -27,38 +28,10 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
   );
   const delta = weekDelta && weekDelta > 0 ? t('circle.stats.weekDelta', { amount: formatIsolatedMoney(weekDelta) }) : null;
 
-  // Nobody yet: "0 people · 0 $" tells nothing, so the header says where the network starts instead (audit A2)
-  if (people === 0) {
-    return (
-      <p
-        className={cn(
-          'block w-full text-start font-extrabold tracking-tight',
-          variant === 'card' ? 'rounded-xl bg-surface p-4 text-body text-ink shadow-card' : 'text-[17px] text-node-1',
-          className,
-        )}
-      >
-        {t('circle.stats.empty')}
-      </p>
-    );
-  }
+  if (people === 0) return null;
 
   const body =
-    variant === 'header' ? (
-      <span className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-3">
-        <span className="min-w-0 text-start">
-          <b className="block text-h3 font-extrabold tabular-nums text-node-1">{waiting ? pending : people}</b>
-          <span className="mt-0.5 block text-label font-semibold text-node-2">{t('circle.stats.peopleLabel')}</span>
-        </span>
-        <span className="min-w-0 text-end">
-          <b className="block text-h3 font-extrabold tabular-nums text-node-1">{waiting ? pending : <bdi dir="ltr">{formatMoney(canHelp ?? 0)}</bdi>}</b>
-          <span className="mt-0.5 flex items-start justify-end gap-1 text-label font-semibold text-node-2">
-            <span className="text-balance">{t('circle.stats.canHelp')}</span>
-            <IconInfo className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          </span>
-          {delta ? <span className="block text-label font-bold text-care-scene">{delta}</span> : null}
-        </span>
-      </span>
-    ) : variant === 'scene' ? (
+    variant === 'scene' ? (
       // The name of the sum takes a line of its own under the two numbers: beside the sum it wrapped on a phone (audit A5)
       <span className="block w-full text-start">
         <span className="flex items-end justify-between gap-3">
@@ -76,18 +49,16 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
         </span>
       </span>
     ) : (
-      <span className="block w-full text-start">
-        <span className="flex items-center gap-1 text-label font-bold text-ink-muted">
-          {t('circle.stats.canHelp')}
-          <IconInfo className="h-3.5 w-3.5 shrink-0" />
+      <span className={cn('flex items-baseline gap-1.5 text-start text-body font-bold tabular-nums', variant === 'card' ? 'text-ink' : 'text-node-1')}>
+        <span>
+          {waiting ? pending : t('circle.stats.summary', {
+            count: people,
+            people: groupNumber(people),
+            amount: formatIsolatedMoney(canHelp),
+          })}
+          {delta ? <span className={cn('block text-label', variant === 'card' ? 'text-care' : 'text-care-scene')}>{delta}</span> : null}
         </span>
-        <span className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <b className="text-h2 font-extrabold tabular-nums text-ink">{waiting ? pending : <bdi dir="ltr">{formatMoney(canHelp ?? 0)}</bdi>}</b>
-          {waiting ? null : (
-            <span className="text-caption font-semibold text-ink-muted">{t('circle.stats.peopleShort', { count: people ?? 0 })}</span>
-          )}
-          {delta ? <span className="text-caption font-bold text-care">{delta}</span> : null}
-        </span>
+        <IconInfo className="h-3.5 w-3.5 shrink-0 self-center" />
       </span>
     );
 

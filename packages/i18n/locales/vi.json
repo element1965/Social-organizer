@@ -155,7 +155,8 @@
       "weekDelta": "+{{amount}} tuần này",
       "people_other": "{{count}} người trong mạng lưới của bạn",
       "peopleShort_other": "{{count}} người",
-      "empty": "Mạng lưới của bạn bắt đầu từ một người bạn quen"
+      "empty": "Mạng lưới của bạn bắt đầu từ một người bạn quen",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "Cái bắt tay thứ 1",
@@ -246,7 +247,12 @@
       "ok": "Tuyệt",
       "unlockedBody": "Giờ vòng tròn và mạng lưới của bạn đã có đủ người. Khi cần, hãy mở tab “{{tab}}”: thông báo sẽ đi theo các cái bắt tay.",
       "firstNeedBody": "Thông báo về nhu cầu của bạn đi theo các cái bắt tay, từ người gần nhất đến người xa hơn. Ai quyết định tham gia sẽ xuất hiện trên trang nhu cầu và trong chat của người tham gia.",
-      "firstPartBody": "Bạn đã thông báo tham gia. Việc tiếp theo là gì và làm thế nào, bạn trao đổi trực tiếp với người đăng nhu cầu, trong chat của người tham gia."
+      "firstPartBody": "Bạn đã thông báo tham gia. Việc tiếp theo là gì và làm thế nào, bạn trao đổi trực tiếp với người đăng nhu cầu, trong chat của người tham gia.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Mở rộng bảng tin",
     "feedCollapse": "Thu gọn bảng tin",
@@ -260,7 +266,8 @@
       "title": "Đang chờ {{name}} xác nhận",
       "text": "Khi {{name}} xác nhận hai người quen nhau, những người {{name}} quen và người quen của họ sẽ hiện ở đây.",
       "remindText": "Chào {{name}}! Mình đã vào Social Organizer. Bạn xác nhận giúp là mình quen nhau nhé."
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

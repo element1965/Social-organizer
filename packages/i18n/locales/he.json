@@ -159,7 +159,10 @@
       "peopleShort_one": "{{count}} אדם",
       "peopleShort_two": "{{count}} אנשים",
       "peopleShort_other": "{{count}} אנשים",
-      "empty": "הרשת שלכם מתחילה באדם אחד שאתם מכירים"
+      "empty": "הרשת שלכם מתחילה באדם אחד שאתם מכירים",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_two": "Your network: {{people}} members, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "ה-1",
@@ -252,7 +255,14 @@
       "ok": "מעולה",
       "unlockedBody": "במעגל וברשת שלכם יש עכשיו מספיק אנשים. כשיהיה צורך, פתחו את הלשונית ”{{tab}}“: ההודעה תנוע בלחיצות יד.",
       "firstNeedBody": "ההודעה על הצורך שלכם נעה בלחיצות יד, מהקרובים אל הרחוקים. מי שיחליט להשתתף יופיע בעמוד הצורך ובצ'אט המשתתפים.",
-      "firstPartBody": "דיווחתם על השתתפות. מה לעשות הלאה ואיך, תסכמו ישירות עם מי שדיווח על הצורך, בצ'אט המשתתפים."
+      "firstPartBody": "דיווחתם על השתתפות. מה לעשות הלאה ואיך, תסכמו ישירות עם מי שדיווח על הצורך, בצ'אט המשתתפים.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_two": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "להרחיב את הפיד",
     "feedCollapse": "לכווץ את הפיד",
@@ -266,7 +276,8 @@
       "title": "ממתינים לאישור היכרות: {{name}}",
       "text": "אחרי ש־{{name}} יאשר או תאשר שאתם מכירים, יופיעו כאן האנשים ש־{{name}} מכיר או מכירה, וגם המכרים שלהם.",
       "remindText": "היי {{name}}! עכשיו אני ב־Social Organizer. אפשר לאשר שאנחנו מכירים?"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

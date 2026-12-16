@@ -160,7 +160,7 @@ export function CirclePage() {
   const lastNodeTap = useRef(0);
   const [acquaint, setAcquaint] = useState<AcquaintRequest | null>(null);
   const [pathOpen, setPathOpen] = useState(false);
-  const [milestone, setMilestone] = useState<MilestoneKind | null>(null);
+  const [milestone, setMilestone] = useState<MilestoneKind | 'FIRST_CONNECTION_INVITE' | null>(null);
   const [hint, setHint] = useState(false);
 
   /* ----- numbers ----- */
@@ -396,10 +396,11 @@ export function CirclePage() {
     [markRead, navigate, net.people, openLayer, phone, dismissAccepted],
   );
 
-  // First handshake: one short congratulation sheet, once (screens.md, "Milestones").
+  // Show the first-handshake walkthrough once, using the same milestone as the feed.
   // It waits while another sheet is open (acquaintance, path to request, contacts…).
   const autoMilestone = useRef(false);
   const firstMilestone = events.some((e) => e.kind === 'milestone' && e.milestone === 'FIRST_CONNECTION');
+  const hasNetworkCount = peopleCount !== null && peopleCount >= direct;
   const otherSheetOpen = acquaint != null || pathOpen;
   useEffect(() => {
     if (autoMilestone.current || !firstMilestone || otherSheetOpen) return;
@@ -416,7 +417,7 @@ export function CirclePage() {
   const markMilestoneRef = useRef(markMilestone.mutate);
   markMilestoneRef.current = markMilestone.mutate;
   useEffect(() => {
-    if (milestone) markMilestoneRef.current({ kind: milestone });
+    if (milestone && milestone !== 'FIRST_CONNECTION_INVITE') markMilestoneRef.current({ kind: milestone });
   }, [milestone]);
   const closeMilestone = () => setMilestone(null);
 
@@ -496,6 +497,24 @@ export function CirclePage() {
     </>
   );
 
+  const firstConnection = milestone === 'FIRST_CONNECTION';
+  const firstConnectionInvite = milestone === 'FIRST_CONNECTION_INVITE';
+  const milestoneTitle = firstConnection ? t('circle.milestone.confirmedTitle')
+    : firstConnectionInvite ? t('circle.milestone.inviteTitle')
+    : milestone ? t(MILESTONE_KEYS[milestone].title) : '';
+  const milestoneDescription = firstConnection
+    ? hasNetworkCount ? t('circle.milestone.confirmedBody', { count: peopleCount }) : t('common.loading')
+    : firstConnectionInvite ? t('circle.milestone.inviteBody')
+    : milestone ? t(MILESTONE_KEYS[milestone].body, { tab: t('nav.ask') }) : undefined;
+  const milestoneAction = firstConnection
+    ? <Button disabled={!hasNetworkCount} onClick={() => setMilestone('FIRST_CONNECTION_INVITE')}>{t('circle.milestone.seeNetwork')}</Button>
+    : firstConnectionInvite ? (
+      <Button onClick={() => {
+        closeMilestone();
+        navigate('/add');
+      }}>{t('circle.invite')}</Button>
+    ) : <Button onClick={closeMilestone}>{t('circle.milestone.ok')}</Button>;
+
   const sheets = (
     <>
       <AcquaintSheet request={acquaint} onClose={() => setAcquaint(null)} />
@@ -503,9 +522,9 @@ export function CirclePage() {
       <Sheet
         open={milestone != null}
         onClose={closeMilestone}
-        title={milestone ? t(MILESTONE_KEYS[milestone].title) : ''}
-        description={milestone ? t(MILESTONE_KEYS[milestone].body, { tab: t('nav.ask') }) : undefined}
-        footer={<Button onClick={closeMilestone}>{t('circle.milestone.ok')}</Button>}
+        title={milestoneTitle}
+        description={milestoneDescription}
+        footer={milestoneAction}
       />
     </>
   );

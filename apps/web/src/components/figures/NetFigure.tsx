@@ -26,7 +26,7 @@ export const NET_LABELS_RU: NetFigureLabels = {
   chatTitle: 'Чат участников',
   chatMembers: ['Мария', 'Олег', 'Лена'],
   rtl: false,
-  aria: 'Схема круга',
+  aria: 'Схема сети',
 };
 
 export interface NetFigureProps {
