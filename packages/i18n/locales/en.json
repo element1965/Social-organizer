@@ -360,7 +360,7 @@
     "declineTitle": "Withdraw your Participation?",
     "stay": "Stay",
     "cycleUntil": "New cycle until {{date}}.",
-    "cycleElse": "Your {{amount}} stays reported. Confirm so the author knows you take part in this cycle.",
+    "cycleElse": "Your intention of {{amount}} stays. Confirm so the author knows you take part in this cycle.",
     "confirmAmount": "Confirm {{amount}}",
     "otherAmount": "Other amount",
     "participantsCount": "Participants: {{count}}",
@@ -825,7 +825,7 @@
       },
       "app": {
         "title": "The app itself",
-        "circle": "Your Circle: the people you know and the people they know. Sarah’s Need reaches you through Tom.",
+        "circle": "Your network: the people you know and the people they know. Sarah’s Need reaches you through Tom.",
         "circleSubtitle": "Need · through Tom",
         "need": "Sarah’s Need: you report your share, and the participants agree in their own chat.",
         "add": "It starts here: send your link or show your QR to people you know in person."
@@ -845,7 +845,7 @@
         "full": "From here the network runs into the size of real communities",
         "restart": "Start over",
         "hint": "Tap the model to start from someone else",
-        "note": "This is a simplified model. Circles of acquaintances overlap, so each handshake adds fewer new people.",
+        "note": "This is a simplified model. In real life acquaintances overlap, so each handshake adds fewer new people.",
         "axisX": "handshakes",
         "axisY": "people"
       },
@@ -939,11 +939,11 @@
         "3rd handshake"
       ],
       "says": [
-        "<b>Six people you know.</b> This is the circle: people you have confirmed you know.",
+        "<b>Six people you know.</b> This is your 1st handshake: people you have confirmed you know.",
         "Each of the six has their own six. <b>36 people</b> you do not know, but someone of yours does.",
         "One more step gives <b>216 people</b>. The message reaches them too, through those who know you."
       ],
-      "sumNote": "if everyone named {{share}}. A simplified example: in life circles overlap, and nobody has to take part"
+      "sumNote": "if everyone named {{share}}. A simplified example: in real life acquaintances overlap, and nobody has to take part"
     },
     "chain": {
       "title": "A path through people you know",
@@ -971,7 +971,7 @@
       "net": {
         "you": "You",
         "chatTitle": "Participants’ chat",
-        "aria": "Your circle"
+        "aria": "Network diagram"
       },
       "orbit": {
         "you": "You",
@@ -1082,7 +1082,7 @@
     },
     "why": {
       "title": "Why start as a group",
-      "lead": "To report a Need, you need <b>{{direct}} people in your circle</b> who have confirmed they know you, and <b>{{network}} people in your network</b>, counted to the 6th handshake. Your circle counts in your network; you don't.",
+      "lead": "To report a Need, you need <b>{{direct}} people in your 1st handshake</b> who have confirmed they know you, and <b>{{network}} people in your network</b>, counted to the 6th handshake. Your 1st handshake counts in your network; you don't.",
       "aloneLabel": "On your own",
       "alone": "Both counts start at zero, and you wait for each person you know to join.",
       "groupLabel": "{{n}} of you",
@@ -1180,7 +1180,7 @@
     "shots": {
       "title": "Screenshots",
       "lead": "Screens of the app in English. The people and amounts on them are an example.",
-      "circle": "Your circle: the network of people you know",
+      "circle": "Your network: people you know and the people they know",
       "need": "A Need, as someone taking part sees it",
       "ask": "Reporting a Need",
       "banner": "Store banner"
@@ -1308,7 +1308,7 @@
     "closedBody": "The author has closed the Need.",
     "open": "Open",
     "view": "View",
-    "blocked": "Amount needed is reported",
+    "blocked": "Intentions reached the amount",
     "blockedBody": "How to hand over money is agreed directly between participants in the chat. Social Organizer takes no part in it.",
     "pendingNew": "New connection request",
     "pendingNewBody": "{{name}} wants to connect",
@@ -1333,12 +1333,12 @@
     "pendingErrGone": "This person deleted the account",
     "pendingErrResolved": "This request has already been answered",
     "pendingErrNotYours": "This request is not for this Telegram account",
-    "responsesTitle": "New Participation in your Need",
-    "responsesBody": "New Participation messages: {{count}}. Open the Need to see them."
+    "responsesTitle": "New intentions in your Need",
+    "responsesBody": "New intentions: {{count}}. Open the Need to see them."
   },
   "cluster": {
     "members": "Members",
-    "budget": "Declared"
+    "budget": "Intentions"
   },
   "validation": {
     "invalidContact": "Invalid format"
