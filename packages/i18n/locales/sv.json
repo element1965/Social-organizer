@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Fäll ut flödet",
     "feedCollapse": "Fäll ihop flödet",
@@ -1800,8 +1801,8 @@
       "body": "Ett behov som du fick en avisering om har stängts."
     },
     "goalReached": {
-      "title": "Beloppet har anmälts",
-      "body": "Det anmälda deltagandet i ditt behov har nått det belopp som behövs."
+      "title": "Avsikterna har nått beloppet",
+      "body": "Avsikterna i ditt behov täcker hela beloppet. Öppna appen för att se."
     },
     "connectionNew": {
       "title": "Ny anslutningsförfrågan",
@@ -1820,8 +1821,8 @@
       "body": "En person från ditt första handslag har tagit bort sitt konto."
     },
     "newParticipation": {
-      "title": "Nytt deltagande",
-      "body": "Nytt deltagande i ditt behov har anmälts. Öppna appen för att se vilka som deltar."
+      "title": "Nya avsikter",
+      "body": "Nya avsikter har angetts i ditt behov. Öppna appen för att se dem."
     },
     "cycleReminder": {
       "title": "Ny cykel om 3 dagar",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "En ny cykel har börjat",
       "body": "En ny 28-dagarscykel har börjat för ett behov som du deltar i."
+    },
+    "skillMatchOffered": {
+      "title": "Matchning",
+      "body": "Någon i ditt nätverk erbjuder det du behöver. Öppna appen för att se."
+    },
+    "skillMatchWanted": {
+      "title": "Matchning",
+      "body": "Någon i ditt nätverk söker det du kan erbjuda. Öppna appen för att se."
+    },
+    "reviewOpened": {
+      "title": "Anmälningar om ett behov",
+      "body": "Personer har anmält ett behov från {{name}}. Vet du något om det?"
+    },
+    "reviewEscalated": {
+      "title": "Anmälningar om ett behov",
+      "body": "Färre än tre personer från skaparens första handslag kan rösta, så en administratör bestämmer."
+    },
+    "inactivityWarning": {
+      "title": "Din profil i Social Organizer tas bort",
+      "body": "Din profil i Social Organizer tas bort den {{date}} eftersom du inte har loggat in på 2 år. Logga bara in för att behålla den."
     }
   }
 }

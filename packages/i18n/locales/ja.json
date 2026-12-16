@@ -252,7 +252,8 @@
       "seeNetwork": "See the network",
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "フィードを広げる",
     "feedCollapse": "フィードをたたむ",
@@ -1780,8 +1781,8 @@
       "body": "お知らせを受け取ったニーズの受付が終了しました。"
     },
     "goalReached": {
-      "title": "必要額に到達",
-      "body": "あなたのニーズへの参加として報告された金額が必要額に達しました。"
+      "title": "意向が必要額に達しました",
+      "body": "あなたのニーズへの意向で全額をまかなえます。アプリで確認してください。"
     },
     "connectionNew": {
       "title": "新しい接続リクエスト",
@@ -1800,8 +1801,8 @@
       "body": "あなたの1次の握手にあたる人がアカウントを削除しました。"
     },
     "newParticipation": {
-      "title": "新しい参加",
-      "body": "あなたのニーズへの新しい参加が報告されました。アプリで参加者を確認できます。"
+      "title": "新しい意向",
+      "body": "あなたのニーズに新しい意向が表明されました。アプリで確認してください。"
     },
     "cycleReminder": {
       "title": "3日後に新しい周期",
@@ -1810,6 +1811,26 @@
     "cycleStarted": {
       "title": "新しい周期が始まりました",
       "body": "あなたが参加しているニーズの新しい28日周期が始まりました。"
+    },
+    "skillMatchOffered": {
+      "title": "マッチ",
+      "body": "ネットワークの誰かが、あなたに必要なものを提供できます。アプリで確認してください。"
+    },
+    "skillMatchWanted": {
+      "title": "マッチ",
+      "body": "ネットワークの誰かが、あなたが提供できるものを探しています。アプリで確認してください。"
+    },
+    "reviewOpened": {
+      "title": "ニーズへの報告",
+      "body": "{{name}}さんのニーズに報告が寄せられました。何か知っていますか？"
+    },
+    "reviewEscalated": {
+      "title": "ニーズへの報告",
+      "body": "作成者の1次の握手で投票できる人が3人未満のため、管理者が決めます。"
+    },
+    "inactivityWarning": {
+      "title": "Social Organizerのプロフィールが削除されます",
+      "body": "2年間ログインがないため、Social Organizerのプロフィールは{{date}}に削除されます。残すには、ログインするだけです。"
     }
   }
 }

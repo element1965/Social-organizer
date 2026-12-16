@@ -252,7 +252,8 @@
       "seeNetwork": "See the network",
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Luaskan umpan",
     "feedCollapse": "Ciutkan umpan",
@@ -1780,8 +1781,8 @@
       "body": "Kebutuhan yang pernah diberitahukan kepada Anda telah ditutup."
     },
     "goalReached": {
-      "title": "Jumlah yang dibutuhkan telah dilaporkan",
-      "body": "Partisipasi yang dilaporkan untuk kebutuhan Anda telah mencapai jumlah yang diperlukan."
+      "title": "Niat sudah mencapai jumlahnya",
+      "body": "Niat untuk kebutuhan Anda sudah mencukupi seluruh jumlah. Buka aplikasi untuk melihatnya."
     },
     "connectionNew": {
       "title": "Permintaan koneksi baru",
@@ -1800,8 +1801,8 @@
       "body": "Seseorang dari jabat tangan pertama Anda telah menghapus akunnya."
     },
     "newParticipation": {
-      "title": "Partisipasi baru",
-      "body": "Ada partisipasi baru yang dilaporkan untuk kebutuhan Anda. Buka aplikasi untuk melihat siapa yang berpartisipasi."
+      "title": "Niat baru",
+      "body": "Ada niat baru untuk kebutuhan Anda. Buka aplikasi untuk melihatnya."
     },
     "cycleReminder": {
       "title": "Siklus baru dalam 3 hari",
@@ -1810,6 +1811,26 @@
     "cycleStarted": {
       "title": "Siklus baru dimulai",
       "body": "Kebutuhan yang Anda ikuti telah memulai siklus 28 hari baru."
+    },
+    "skillMatchOffered": {
+      "title": "Kecocokan",
+      "body": "Seseorang di jaringan Anda menawarkan apa yang Anda butuhkan. Buka aplikasi untuk melihatnya."
+    },
+    "skillMatchWanted": {
+      "title": "Kecocokan",
+      "body": "Seseorang di jaringan Anda mencari apa yang bisa Anda tawarkan. Buka aplikasi untuk melihatnya."
+    },
+    "reviewOpened": {
+      "title": "Laporan tentang sebuah kebutuhan",
+      "body": "Orang-orang melaporkan kebutuhan dari {{name}}. Apakah Anda tahu sesuatu?"
+    },
+    "reviewEscalated": {
+      "title": "Laporan tentang sebuah kebutuhan",
+      "body": "Kurang dari tiga orang dari jabat tangan pertama penulis dapat memberi suara, jadi admin yang memutuskan."
+    },
+    "inactivityWarning": {
+      "title": "Profil Social Organizer Anda akan dihapus",
+      "body": "Profil Social Organizer Anda akan dihapus pada {{date}} karena Anda tidak masuk selama 2 tahun. Untuk menyimpannya, cukup masuk."
     }
   }
 }

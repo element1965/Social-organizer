@@ -6,7 +6,7 @@ import { ADMIN_IDS } from '../admin.js';
 import { COMPLAINT_REASONS, type ComplaintReasonCode } from '../config/ask.js';
 import { isUniqueViolation } from './identity.service.js';
 import { sendMail } from './mail.service.js';
-import { sendPushNotification } from './push.service.js';
+import { localizedPush, sendPushToUsers } from './push-copy.js';
 import {
   COMMENT_MAX,
   REVIEW_WINDOW_MS,
@@ -264,32 +264,10 @@ async function notifyReviewAudience(db: PrismaClient, reviewId: string): Promise
   });
   if (!review || review.audienceIds.length === 0) return;
 
-  const users = await db.user.findMany({
-    where: { id: { in: review.audienceIds }, deletedAt: null },
-    select: { id: true, language: true },
-  });
-  const buckets = new Map<'ru' | 'en', string[]>();
-  for (const user of users) {
-    const lang = user.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
-    const list = buckets.get(lang) ?? [];
-    list.push(user.id);
-    buckets.set(lang, list);
-  }
-
   const url = `${WEB_APP_URL}/?review=${review.id}`;
-  await Promise.all([...buckets.entries()].map(async ([lang, ids]) => {
-    const name = firstName(review.collection.creator.name);
-    const payload = lang === 'ru'
-      ? {
-          title: 'Жалобы на потребность',
-          body: `${name} — автор потребности, на которую поступили жалобы. Вы что-то знаете?`,
-        }
-      : {
-          title: 'Complaints about a Need',
-          body: `${name} posted a Need that people reported. Do you know anything?`,
-        };
-    await sendPushNotification(db, ids, { ...payload, url });
-  }));
+  // The author's first name stays: the voters see it on the review card in the app anyway
+  const name = firstName(review.collection.creator.name);
+  await sendPushToUsers(db, review.audienceIds, (lang) => localizedPush(lang, 'reviewOpened', url, { name }));
 }
 
 async function notifyAdmins(db: PrismaClient, reviewId: string): Promise<void> {
@@ -297,30 +275,8 @@ async function notifyAdmins(db: PrismaClient, reviewId: string): Promise<void> {
     console.error('[moderation] escalation has no admins', reviewId);
     return;
   }
-  const users = await db.user.findMany({
-    where: { id: { in: ADMIN_IDS }, deletedAt: null },
-    select: { id: true, language: true },
-  });
-  const buckets = new Map<'ru' | 'en', string[]>();
-  for (const user of users) {
-    const lang = user.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
-    const list = buckets.get(lang) ?? [];
-    list.push(user.id);
-    buckets.set(lang, list);
-  }
   const url = `${WEB_APP_URL}/me`;
-  await Promise.all([...buckets.entries()].map(async ([lang, ids]) => {
-    const payload = lang === 'ru'
-      ? {
-          title: 'Жалобы на потребность',
-          body: 'В голосовании могут участвовать меньше трёх прямых знакомых автора. Решение принимает администратор.',
-        }
-      : {
-          title: 'Complaints about a Need',
-          body: 'Fewer than three of the author’s direct connections can vote. An admin decides.',
-        };
-    await sendPushNotification(db, ids, { ...payload, url });
-  }));
+  await sendPushToUsers(db, ADMIN_IDS, (lang) => localizedPush(lang, 'reviewEscalated', url));
 }
 
 export async function castVote(
@@ -537,7 +493,7 @@ async function sendHackedNotice(db: PrismaClient, creatorId: string, reviewId: s
   const link = `${WEB_APP_URL}/collection/${review.collectionId}`;
   const subject = ru ? 'Ваша потребность приостановлена' : 'Your Need was paused';
   const text = ru
-    ? `Ваши ближайшие знакомые приостановили потребность. В большинстве жалоб указано, что аккаунт могли взломать. Если аккаунтом воспользовался кто-то другой, напишите в поддержку. Письмо пришло на почту аккаунта, чтобы вы узнали даже без приложения.\n\n${link}`
+    ? `Люди из вашего 1-го рукопожатия приостановили вашу потребность. В большинстве жалоб указано, что аккаунт могли взломать. Если аккаунтом воспользовался кто-то другой, напишите в поддержку. Мы отправили письмо на почту аккаунта, чтобы вы узнали об этом и без приложения.\n\n${link}`
     : `Your direct connections paused your Need. Most reports said the account may have been taken over. If someone else used the account, contact support. This message went to the account email so you can read it without the app.\n\n${link}`;
   await deliverWithRetry(reviewId, () => sendMail({
     to: email,

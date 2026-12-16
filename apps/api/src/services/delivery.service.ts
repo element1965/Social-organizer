@@ -1,6 +1,6 @@
 import { WEB_APP_URL } from '../deployment.js';
 import type { PrismaClient } from '@so/db';
-import { linkLanguage, resources } from '@so/i18n';
+import { localizedPush } from './push-copy.js';
 import { sendTelegramMessageOutcome, sendTgMessages, type TgReplyMarkup } from './telegram-bot.service.js';
 import { sendPushNotification, type WebPushPayload } from './push.service.js';
 import {
@@ -126,11 +126,7 @@ export const TELEGRAM_BATCH_DELAY_MS = 1050;
 
 export type NeedRequestMessage = TgBroadcastMessage & { delivery: NeedDelivery };
 
-export function localizedPush(lang: string, key: keyof typeof resources.en.push, url: string): WebPushPayload {
-  const copy = resources[linkLanguage(lang) ?? 'en'].push?.[key];
-  const fallback = resources.en.push[key];
-  return { title: copy?.title ?? fallback.title, body: copy?.body ?? fallback.body, url };
-}
+export { localizedPush };
 
 export function requestPushPayload(lang: string, { type, collectionId }: NeedNotice): WebPushPayload {
   return localizedPush(lang, type === 'repeat' ? 'needReminder' : 'newNeed', `${WEB_APP_URL}/collection/${collectionId}`);

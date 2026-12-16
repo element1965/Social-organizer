@@ -267,7 +267,8 @@
       "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Rozwiń kanał",
     "feedCollapse": "Zwiń kanał",
@@ -1840,8 +1841,8 @@
       "body": "Potrzeba, o której Cię powiadomiono, została zamknięta."
     },
     "goalReached": {
-      "title": "Zadeklarowano potrzebną kwotę",
-      "body": "Zgłoszony udział w Twojej potrzebie pokrywa już potrzebną kwotę."
+      "title": "Zamiary osiągnęły potrzebną kwotę",
+      "body": "Zamiary w Twojej potrzebie pokrywają całą kwotę. Otwórz aplikację, aby zobaczyć."
     },
     "connectionNew": {
       "title": "Nowe zaproszenie do połączenia",
@@ -1860,8 +1861,8 @@
       "body": "Osoba z Twojego 1. uścisku dłoni usunęła swoje konto."
     },
     "newParticipation": {
-      "title": "Nowy udział",
-      "body": "Zgłoszono nowy udział w Twojej potrzebie. Otwórz aplikację, aby zobaczyć, kto się zgłosił."
+      "title": "Nowe zamiary",
+      "body": "W Twojej potrzebie pojawiły się nowe zamiary. Otwórz aplikację, aby je zobaczyć."
     },
     "cycleReminder": {
       "title": "Nowy cykl za 3 dni",
@@ -1870,6 +1871,26 @@
     "cycleStarted": {
       "title": "Rozpoczął się nowy cykl",
       "body": "Rozpoczął się nowy 28-dniowy cykl potrzeby, w której bierzesz udział."
+    },
+    "skillMatchOffered": {
+      "title": "Dopasowanie",
+      "body": "Ktoś z Twojej sieci oferuje to, czego potrzebujesz. Otwórz aplikację, aby zobaczyć."
+    },
+    "skillMatchWanted": {
+      "title": "Dopasowanie",
+      "body": "Ktoś z Twojej sieci szuka tego, co możesz zaoferować. Otwórz aplikację, aby zobaczyć."
+    },
+    "reviewOpened": {
+      "title": "Zgłoszenia dotyczące potrzeby",
+      "body": "Ludzie zgłosili potrzebę osoby {{name}}. Wiesz coś o tym?"
+    },
+    "reviewEscalated": {
+      "title": "Zgłoszenia dotyczące potrzeby",
+      "body": "Głosować mogą mniej niż trzy osoby z 1. uścisku dłoni autora, dlatego decyduje administrator."
+    },
+    "inactivityWarning": {
+      "title": "Twój profil w Social Organizer zostanie usunięty",
+      "body": "Twój profil w Social Organizer zostanie usunięty {{date}}, ponieważ nie logujesz się od 2 lat. Aby go zachować, po prostu się zaloguj."
     }
   }
 }

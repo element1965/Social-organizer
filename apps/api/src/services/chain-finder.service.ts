@@ -225,15 +225,15 @@ const CHAIN_MSG: Record<string, {
 }> = {
   ru: {
     pair: (name, give, get) =>
-      `🔄 <b>Взаимозачёт найден!</b>\n\nВы и <b>${name}</b> можете договориться об участии:\n• Вы даёте: <b>${give}</b>\n• Вы получаете: <b>${get}</b>\n\nНапишите друг другу и договоритесь о деталях!`,
+      `🔄 <b>Взаимозачёт найден!</b>\n\nВы и <b>${name}</b> можете договориться об участии:\n• Вы даёте: <b>${give}</b>\n• Вы получаете: <b>${get}</b>\n\nНапишите друг другу, чтобы обсудить детали.`,
     chain: (youGive, receiver, youGet, giver, desc) =>
       `🔄 <b>Цепочка взаимозачёта найдена!</b>\n\n` +
-      `👉 Ваше участие для <b>${receiver}</b>: <b>${youGive}</b>\n` +
-      `👈 Участие для вас от <b>${giver}</b>: <b>${youGet}</b>\n\n` +
+      `👉 Вы даёте: <b>${youGive}</b>. Кому: <b>${receiver}</b>\n` +
+      `👈 Вы получаете: <b>${youGet}</b>. От кого: <b>${giver}</b>\n\n` +
       `Вся цепочка:\n${desc}\n\n` +
-      `Напишите этим двум людям, чтобы договориться о деталях!`,
-    youHelpBtn: 'Ваше участие',
-    helpsYouBtn: 'Участие для вас',
+      `Напишите обоим, чтобы обсудить детали.`,
+    youHelpBtn: 'Кому',
+    helpsYouBtn: 'От кого',
     openBtn: 'Открыть совпадения',
   },
   en: {
@@ -360,7 +360,7 @@ async function notifyChainParticipants(
           const r = userMap.get(edge.to);
           const cat = catMap.get(edge.categoryId) || '?';
           const gName = edge.from === participantId ? (user.lang === 'ru' ? 'Вы' : 'You') : (g?.name || '?');
-          const rName = edge.to === participantId ? (user.lang === 'ru' ? 'вам' : 'you') : (r?.name || '?');
+          const rName = edge.to === participantId ? (user.lang === 'ru' ? 'вы' : 'you') : (r?.name || '?');
           lines.push(`${j + 1}. <b>${gName}</b> → ${rName}: <b>${cat}</b>`);
         }
 

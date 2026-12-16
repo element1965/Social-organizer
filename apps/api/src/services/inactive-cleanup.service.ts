@@ -4,6 +4,7 @@ import { ADMIN_IDS, CLUSTER_ROOT_OVERRIDE } from '../admin.js';
 import { deleteUserAccount } from './account-deletion.service.js';
 import { sendTelegramMessage } from './telegram-bot.service.js';
 import { sendPushNotification } from './push.service.js';
+import { localizedPush, pushDate } from './push-copy.js';
 import { sendMail, isMailConfigured } from './mail.service.js';
 
 /**
@@ -114,7 +115,11 @@ export async function sendInactivityNotice(db: PrismaClient, user: NoticeTarget,
   ]);
   if (webSubs + nativeTokens > 0) {
     try {
-      await sendPushNotification(db, [user.id], { title: subject, body: notice.text, url: WEB_APP_URL });
+      // Push in the person's own language (Telegram and e-mail keep the RU/EN notice text)
+      const push = localizedPush(user.language, 'inactivityWarning', WEB_APP_URL, {
+        date: pushDate(user.language, notice.deleteOn),
+      });
+      await sendPushNotification(db, [user.id], push);
       delivered++;
     } catch (err) {
       console.error('[InactiveCleanup] Push notice failed:', err);

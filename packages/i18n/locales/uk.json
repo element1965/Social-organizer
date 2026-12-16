@@ -267,7 +267,8 @@
       "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Розгорнути стрічку",
     "feedCollapse": "Згорнути стрічку",
@@ -1840,8 +1841,8 @@
       "body": "Потребу, про яку ви отримали сповіщення, закрито."
     },
     "goalReached": {
-      "title": "Потрібну суму заявлено",
-      "body": "Заявленої участі достатньо, щоб покрити вашу потребу."
+      "title": "Наміри досягли потрібної суми",
+      "body": "Намірів у вашій потребі вистачає на всю суму. Відкрийте застосунок, щоб переглянути."
     },
     "connectionNew": {
       "title": "Нова заявка на підключення",
@@ -1860,8 +1861,8 @@
       "body": "Людина з вашого 1-го рукостискання видалила свій акаунт."
     },
     "newParticipation": {
-      "title": "Нова участь",
-      "body": "У вашій потребі з’явилися нові позначки про участь. Відкрийте застосунок, щоб їх переглянути."
+      "title": "Нові наміри",
+      "body": "У вашій потребі з’явилися нові наміри. Відкрийте застосунок, щоб їх переглянути."
     },
     "cycleReminder": {
       "title": "Новий цикл через 3 дні",
@@ -1870,6 +1871,26 @@
     "cycleStarted": {
       "title": "Почався новий цикл",
       "body": "Для потреби, у якій ви берете участь, почався новий 28-денний цикл."
+    },
+    "skillMatchOffered": {
+      "title": "Збіг",
+      "body": "Хтось у вашій мережі пропонує те, що вам потрібно. Відкрийте застосунок, щоб переглянути."
+    },
+    "skillMatchWanted": {
+      "title": "Збіг",
+      "body": "Хтось у вашій мережі шукає те, що ви можете запропонувати. Відкрийте застосунок, щоб переглянути."
+    },
+    "reviewOpened": {
+      "title": "Скарги на потребу",
+      "body": "{{name}} — автор потреби, на яку надійшли скарги. Ви щось знаєте?"
+    },
+    "reviewEscalated": {
+      "title": "Скарги на потребу",
+      "body": "Голосувати можуть менше трьох людей із 1-го рукостискання автора, тому вирішує адміністратор."
+    },
+    "inactivityWarning": {
+      "title": "Ваш профіль у Social Organizer буде видалено",
+      "body": "Ваш профіль у Social Organizer буде видалено {{date}}, бо ви не заходили 2 роки. Щоб зберегти його, просто увійдіть."
     }
   }
 }

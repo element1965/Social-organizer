@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "फ़ीड फैलाएँ",
     "feedCollapse": "फ़ीड समेटें",
@@ -1800,8 +1801,8 @@
       "body": "जिस ज़रूरत की सूचना आपको मिली थी, वह बंद हो गई है।"
     },
     "goalReached": {
-      "title": "ज़रूरी राशि की सूचना मिली",
-      "body": "आपकी ज़रूरत के लिए दर्ज भागीदारी ज़रूरी राशि तक पहुँच गई है।"
+      "title": "इरादे ज़रूरी राशि तक पहुँच गए",
+      "body": "आपकी ज़रूरत के लिए इरादे पूरी राशि के लिए काफ़ी हैं। देखने के लिए ऐप खोलें।"
     },
     "connectionNew": {
       "title": "जुड़ने का नया अनुरोध",
@@ -1820,8 +1821,8 @@
       "body": "आपके पहले हाथ मिलाने वाले किसी व्यक्ति ने अपना खाता हटा दिया है।"
     },
     "newParticipation": {
-      "title": "नई भागीदारी",
-      "body": "आपकी ज़रूरत के लिए नई भागीदारी दर्ज हुई है। भाग लेने वालों को देखने के लिए ऐप खोलें।"
+      "title": "नए इरादे",
+      "body": "लोगों ने आपकी ज़रूरत के लिए इरादे बताए हैं। उन्हें देखने के लिए ऐप खोलें।"
     },
     "cycleReminder": {
       "title": "3 दिन में नया चक्र",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "नया चक्र शुरू हुआ",
       "body": "जिस ज़रूरत में आप भाग ले रहे हैं, उसका नया 28-दिन का चक्र शुरू हो गया है।"
+    },
+    "skillMatchOffered": {
+      "title": "मेल",
+      "body": "आपके नेटवर्क में कोई वह दे सकता है जिसकी आपको ज़रूरत है। देखने के लिए ऐप खोलें।"
+    },
+    "skillMatchWanted": {
+      "title": "मेल",
+      "body": "आपके नेटवर्क में किसी को वह चाहिए जो आप दे सकते हैं। देखने के लिए ऐप खोलें।"
+    },
+    "reviewOpened": {
+      "title": "एक ज़रूरत पर शिकायतें",
+      "body": "{{name}} की बताई ज़रूरत पर लोगों ने शिकायत की है। क्या आप कुछ जानते हैं?"
+    },
+    "reviewEscalated": {
+      "title": "एक ज़रूरत पर शिकायतें",
+      "body": "लेखक के पहले हाथ मिलाने वालों में से तीन से कम लोग वोट दे सकते हैं, इसलिए एडमिन फ़ैसला करता है।"
+    },
+    "inactivityWarning": {
+      "title": "Social Organizer में आपकी प्रोफ़ाइल हटा दी जाएगी",
+      "body": "Social Organizer में आपकी प्रोफ़ाइल {{date}} को हटा दी जाएगी, क्योंकि आपने 2 साल से साइन इन नहीं किया है। इसे रखने के लिए बस साइन इन करें।"
     }
   }
 }

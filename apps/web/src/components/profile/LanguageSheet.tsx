@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
 import { languageNames, type SupportedLanguage } from '@so/i18n/languages';
 import { useAuth } from '../../hooks/useAuth';
 import { trpc } from '../../lib/trpc';
@@ -31,6 +32,7 @@ export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () =>
   const saveLanguage = (code: SupportedLanguage) =>
     saveDisplaySetting(utils.client, userId, 'language', code, () => void utils.settings.get.invalidate());
   const current = useCurrentLanguage();
+  const [params, setParams] = useSearchParams();
   const listRef = useRef<HTMLDivElement>(null);
 
   // The current language may be far down the list (Русский is last): bring it into view when the sheet opens.
@@ -51,6 +53,12 @@ export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () =>
     }
     if (code !== current) void i18n.changeLanguage(code);
     if (isAuthenticated) saveLanguage(code);
+    // The picked language replaces the link's `?lang=`: a reload or the next sign-in step must not bring it back
+    if (params.has('lang')) {
+      const next = new URLSearchParams(params);
+      next.delete('lang');
+      setParams(next, { replace: true });
+    }
   };
 
   return (

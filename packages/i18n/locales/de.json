@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Feed aufklappen",
     "feedCollapse": "Feed zuklappen",
@@ -1800,8 +1801,8 @@
       "body": "Ein Bedarf, über den Sie benachrichtigt wurden, ist geschlossen."
     },
     "goalReached": {
-      "title": "Benötigter Betrag gemeldet",
-      "body": "Die gemeldete Beteiligung an Ihrem Bedarf erreicht den benötigten Betrag."
+      "title": "Absichten haben den Betrag erreicht",
+      "body": "Die Absichten zu Ihrem Bedarf decken den ganzen Betrag. Öffnen Sie die App, um es anzusehen."
     },
     "connectionNew": {
       "title": "Neue Verbindungsanfrage",
@@ -1820,8 +1821,8 @@
       "body": "Eine Person aus Ihrem 1. Handschlag hat ihr Konto gelöscht."
     },
     "newParticipation": {
-      "title": "Neue Beteiligung",
-      "body": "Es wurde neue Beteiligung an Ihrem Bedarf gemeldet. Öffnen Sie die App, um zu sehen, wer sich beteiligt."
+      "title": "Neue Absichten",
+      "body": "Zu Ihrem Bedarf wurden neue Absichten angegeben. Öffnen Sie die App, um sie anzusehen."
     },
     "cycleReminder": {
       "title": "Neuer Zyklus in 3 Tagen",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "Neuer Zyklus gestartet",
       "body": "Für einen Bedarf, an dem Sie sich beteiligen, hat ein neuer 28-Tage-Zyklus begonnen."
+    },
+    "skillMatchOffered": {
+      "title": "Übereinstimmung",
+      "body": "Jemand in Ihrem Netzwerk bietet an, was Sie brauchen. Öffnen Sie die App, um es anzusehen."
+    },
+    "skillMatchWanted": {
+      "title": "Übereinstimmung",
+      "body": "Jemand in Ihrem Netzwerk sucht, was Sie anbieten können. Öffnen Sie die App, um es anzusehen."
+    },
+    "reviewOpened": {
+      "title": "Meldungen zu einem Bedarf",
+      "body": "{{name}} hat einen Bedarf gemeldet, zu dem es Meldungen gibt. Wissen Sie etwas darüber?"
+    },
+    "reviewEscalated": {
+      "title": "Meldungen zu einem Bedarf",
+      "body": "Weniger als drei Personen aus dem 1. Handschlag des Autors können abstimmen, daher entscheidet eine Admin-Person."
+    },
+    "inactivityWarning": {
+      "title": "Ihr Profil bei Social Organizer wird gelöscht",
+      "body": "Ihr Profil bei Social Organizer wird am {{date}} gelöscht, weil Sie sich 2 Jahre lang nicht angemeldet haben. Um es zu behalten, melden Sie sich einfach an."
     }
   }
 }

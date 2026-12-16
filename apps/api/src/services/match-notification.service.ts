@@ -2,7 +2,7 @@ import { WEB_APP_URL } from '../deployment.js';
 import type { PrismaClient } from '@so/db';
 import { resources } from '@so/i18n';
 import { sendTelegramMessage, type TgReplyMarkup } from './telegram-bot.service.js';
-import { sendPushNotification } from './push.service.js';
+import { localizedPush, sendPushToUsers } from './push-copy.js';
 import { getNetworkUserIds } from './bfs.service.js';
 
 
@@ -93,8 +93,8 @@ function m(youHelp: string, theyHelp: string, write: string, profile: string): M
 
 const MATCH_MSG: Record<string, MatchMsgSet> = {
   ru: m(
-    'Совпадение!|Вы можете предложить участие: {n} · {s}|Напишите, чтобы обсудить детали.',
-    'Совпадение!|{n} может предложить вам участие: {s}|Напишите, чтобы обсудить детали.',
+    'Совпадение!|{n} ищет: {s}. Вы можете это предложить.|Напишите, чтобы обсудить детали.',
+    'Совпадение!|{n} предлагает то, что вам нужно: {s}|Напишите, чтобы обсудить детали.',
     'Написать', 'Открыть профиль',
   ),
   en: m(
@@ -382,18 +382,13 @@ export async function createSkillMatchNotifications(
 
   console.log(`[SkillMatch] Created ${matches.length} notifications for user ${skillOwnerId}`);
 
-  // Web Push
+  // Web Push: the people who need it hear that someone offers it, the skill owner that someone needs it
   const matchedUserIds = [...new Set(matches.map((m) => m.userId))];
-  sendPushNotification(db, matchedUserIds, {
-    title: 'Skill Match',
-    body: 'Someone in your network can help you!',
-    url: `${WEB_APP_URL}/matches`,
-  }).catch((err) => console.error('[WebPush SkillMatch] Failed:', err));
-  sendPushNotification(db, [skillOwnerId], {
-    title: 'Skill Match',
-    body: 'You can help someone in your network!',
-    url: `${WEB_APP_URL}/matches`,
-  }).catch((err) => console.error('[WebPush SkillMatch] Failed:', err));
+  const matchesUrl = `${WEB_APP_URL}/matches`;
+  sendPushToUsers(db, matchedUserIds, (lang) => localizedPush(lang, 'skillMatchOffered', matchesUrl))
+    .catch((err) => console.error('[WebPush SkillMatch] Failed:', err));
+  sendPushToUsers(db, [skillOwnerId], (lang) => localizedPush(lang, 'skillMatchWanted', matchesUrl))
+    .catch((err) => console.error('[WebPush SkillMatch] Failed:', err));
 
   // Send TG notifications (grouped by person)
   try {
@@ -483,18 +478,13 @@ export async function createNeedMatchNotifications(
 
   console.log(`[SkillMatch] Created ${matches.length} need-match notifications for user ${needOwnerId}`);
 
-  // Web Push
+  // Web Push: the need owner hears that someone offers it, the skill owners that someone needs it
   const matchedUserIds = [...new Set(matches.map((m) => m.userId))];
-  sendPushNotification(db, [needOwnerId], {
-    title: 'Skill Match',
-    body: 'Someone in your network can help you!',
-    url: `${WEB_APP_URL}/matches`,
-  }).catch((err) => console.error('[WebPush NeedMatch] Failed:', err));
-  sendPushNotification(db, matchedUserIds, {
-    title: 'Skill Match',
-    body: 'You can help someone in your network!',
-    url: `${WEB_APP_URL}/matches`,
-  }).catch((err) => console.error('[WebPush NeedMatch] Failed:', err));
+  const matchesUrl = `${WEB_APP_URL}/matches`;
+  sendPushToUsers(db, [needOwnerId], (lang) => localizedPush(lang, 'skillMatchOffered', matchesUrl))
+    .catch((err) => console.error('[WebPush NeedMatch] Failed:', err));
+  sendPushToUsers(db, matchedUserIds, (lang) => localizedPush(lang, 'skillMatchWanted', matchesUrl))
+    .catch((err) => console.error('[WebPush NeedMatch] Failed:', err));
 
   // Send TG notifications (grouped by person)
   try {

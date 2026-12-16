@@ -262,7 +262,8 @@
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
       "confirmedBody_two": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "להרחיב את הפיד",
     "feedCollapse": "לכווץ את הפיד",
@@ -1820,8 +1821,8 @@
       "body": "צורך שקיבלתם עליו הודעה נסגר."
     },
     "goalReached": {
-      "title": "דווח על הסכום הדרוש",
-      "body": "סכום ההשתתפות שדווח עבור הצורך שלכם הגיע לסכום הדרוש."
+      "title": "הכוונות הגיעו לסכום",
+      "body": "הכוונות בצורך שלכם מכסות את כל הסכום. פתחו את האפליקציה כדי לראות."
     },
     "connectionNew": {
       "title": "בקשת חיבור חדשה",
@@ -1840,8 +1841,8 @@
       "body": "אדם מלחיצת היד הראשונה שלכם מחק את החשבון שלו."
     },
     "newParticipation": {
-      "title": "השתתפות חדשה",
-      "body": "דווח על השתתפות חדשה בצורך שלכם. פתחו את האפליקציה כדי לראות מי משתתף."
+      "title": "כוונות חדשות",
+      "body": "אנשים הצהירו על כוונות בצורך שלכם. פתחו את האפליקציה כדי לראות אותן."
     },
     "cycleReminder": {
       "title": "מחזור חדש בעוד 3 ימים",
@@ -1850,6 +1851,26 @@
     "cycleStarted": {
       "title": "התחיל מחזור חדש",
       "body": "התחיל מחזור חדש של 28 ימים לצורך שאתם משתתפים בו."
+    },
+    "skillMatchOffered": {
+      "title": "התאמה",
+      "body": "מישהו ברשת שלכם מציע את מה שאתם צריכים. פתחו את האפליקציה כדי לראות."
+    },
+    "skillMatchWanted": {
+      "title": "התאמה",
+      "body": "מישהו ברשת שלכם מחפש את מה שאתם יכולים להציע. פתחו את האפליקציה כדי לראות."
+    },
+    "reviewOpened": {
+      "title": "דיווחים על צורך",
+      "body": "אנשים דיווחו על צורך של {{name}}. אתם יודעים משהו?"
+    },
+    "reviewEscalated": {
+      "title": "דיווחים על צורך",
+      "body": "פחות משלושה אנשים מלחיצת היד הראשונה של היוצר יכולים להצביע, ולכן מנהל מחליט."
+    },
+    "inactivityWarning": {
+      "title": "הפרופיל שלכם ב-Social Organizer יימחק",
+      "body": "הפרופיל שלכם ב-Social Organizer יימחק ב-{{date}}, כי לא נכנסתם במשך שנתיים. כדי לשמור אותו, פשוט היכנסו."
     }
   }
 }

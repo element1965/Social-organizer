@@ -252,7 +252,8 @@
       "seeNetwork": "See the network",
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Mở rộng bảng tin",
     "feedCollapse": "Thu gọn bảng tin",
@@ -1780,8 +1781,8 @@
       "body": "Một nhu cầu mà bạn từng nhận thông báo đã được đóng."
     },
     "goalReached": {
-      "title": "Đã khai báo đủ số tiền cần thiết",
-      "body": "Số tiền tham gia đã khai báo cho nhu cầu của bạn đạt mức cần thiết."
+      "title": "Các dự định đã đủ số tiền",
+      "body": "Các dự định cho nhu cầu của bạn đã đủ toàn bộ số tiền. Mở ứng dụng để xem."
     },
     "connectionNew": {
       "title": "Yêu cầu kết nối mới",
@@ -1800,8 +1801,8 @@
       "body": "Một người trong nhóm bắt tay thứ nhất của bạn đã xóa tài khoản."
     },
     "newParticipation": {
-      "title": "Có người tham gia mới",
-      "body": "Có người mới đăng ký tham gia vào nhu cầu của bạn. Hãy mở ứng dụng để xem họ là ai."
+      "title": "Dự định mới",
+      "body": "Có dự định mới cho nhu cầu của bạn. Mở ứng dụng để xem."
     },
     "cycleReminder": {
       "title": "Chu kỳ mới sau 3 ngày",
@@ -1810,6 +1811,26 @@
     "cycleStarted": {
       "title": "Chu kỳ mới đã bắt đầu",
       "body": "Một nhu cầu bạn đang tham gia đã bắt đầu chu kỳ 28 ngày mới."
+    },
+    "skillMatchOffered": {
+      "title": "Phù hợp",
+      "body": "Một người trong mạng lưới của bạn đang đề nghị thứ bạn cần. Mở ứng dụng để xem."
+    },
+    "skillMatchWanted": {
+      "title": "Phù hợp",
+      "body": "Một người trong mạng lưới của bạn đang tìm thứ bạn có thể đề nghị. Mở ứng dụng để xem."
+    },
+    "reviewOpened": {
+      "title": "Báo cáo về một nhu cầu",
+      "body": "Có người đã báo cáo nhu cầu của {{name}}. Bạn có biết gì không?"
+    },
+    "reviewEscalated": {
+      "title": "Báo cáo về một nhu cầu",
+      "body": "Có dưới ba người trong nhóm bắt tay thứ nhất của người tạo có thể bỏ phiếu, nên quản trị viên quyết định."
+    },
+    "inactivityWarning": {
+      "title": "Hồ sơ Social Organizer của bạn sẽ bị xóa",
+      "body": "Hồ sơ Social Organizer của bạn sẽ bị xóa vào {{date}} vì bạn chưa đăng nhập trong 2 năm. Để giữ lại, bạn chỉ cần đăng nhập."
     }
   }
 }
