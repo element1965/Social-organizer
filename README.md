@@ -1,8 +1,10 @@
 # Social Organizer
 
-Social Organizer is an open-source tool for risk sharing in a network of people who know each other, where a Need notifies up to one person per dollar requested, nearest by handshakes first, and any money moves directly between people outside the app.
+Social Organizer is a non-commercial, open-source utility for peer-to-peer mutual aid. People use it to inform each other of urgent or recurring financial needs and indicate whether and how much they're willing to contribute. They do this through their network of direct and indirect relationships. Arrangements and transfers happen directly between people. The utility never holds or moves money.
 
 It is the open-source utility of **EXODUS 2.0**, a digital societal innovation: direct peer-to-peer coordination of people who are already connected, without a central authority.
+
+A Need notifies up to one person per dollar requested, nearest by handshakes first.
 
 <img src="apps/web/public/landing/app/circle-graph-dark.webp" width="200" alt="The Circle screen showing a network of acquaintances by handshake distance">
 
