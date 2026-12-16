@@ -1776,5 +1776,51 @@
     "sheetTitle": "App fürs Telefon",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Neuer Bedarf",
+      "body": "Jemand in Ihrem Netzwerk hat einen Bedarf gemeldet."
+    },
+    "needReminder": {
+      "title": "Erinnerung",
+      "body": "Ein Bedarf in Ihrem Netzwerk ist noch offen."
+    },
+    "needClosed": {
+      "title": "Bedarf geschlossen",
+      "body": "Ein Bedarf, über den Sie benachrichtigt wurden, ist geschlossen."
+    },
+    "goalReached": {
+      "title": "Benötigter Betrag gemeldet",
+      "body": "Die gemeldete Beteiligung an Ihrem Bedarf erreicht den benötigten Betrag."
+    },
+    "connectionNew": {
+      "title": "Neue Verbindungsanfrage",
+      "body": "Jemand möchte sich mit Ihnen verbinden. Öffnen Sie die App, um zu antworten."
+    },
+    "connectionAccepted": {
+      "title": "Anfrage angenommen",
+      "body": "Ihre Verbindungsanfrage wurde angenommen."
+    },
+    "connectionDeclined": {
+      "title": "Anfrage abgelehnt",
+      "body": "Ihre Verbindungsanfrage wurde abgelehnt."
+    },
+    "networkMemberLeft": {
+      "title": "Jemand hat das Netzwerk verlassen",
+      "body": "Eine Person aus Ihrem 1. Handschlag hat ihr Konto gelöscht."
+    },
+    "newParticipation": {
+      "title": "Neue Beteiligung",
+      "body": "Es wurde neue Beteiligung an Ihrem Bedarf gemeldet. Öffnen Sie die App, um zu sehen, wer sich beteiligt."
+    },
+    "cycleReminder": {
+      "title": "Neuer Zyklus in 3 Tagen",
+      "body": "In 3 Tagen beginnt ein neuer 28-Tage-Zyklus für einen Bedarf, an dem Sie sich beteiligen."
+    },
+    "cycleStarted": {
+      "title": "Neuer Zyklus gestartet",
+      "body": "Für einen Bedarf, an dem Sie sich beteiligen, hat ein neuer 28-Tage-Zyklus begonnen."
+    }
   }
 }

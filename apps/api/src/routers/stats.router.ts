@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { TRPCError } from '@trpc/server';
 import { router, protectedProcedure, publicProcedure } from '../trpc.js';
-import { ADMIN_IDS } from '../admin.js';
+import { ADMIN_IDS, isAdmin } from '../admin.js';
 import { findClusters } from '../services/cluster.service.js';
 import { networkReach, publicFigure } from '../services/network.service.js';
 import { accountScope, assertAccount } from '../services/account-scope.js';
@@ -63,6 +63,9 @@ export const statsRouter = router({
     .input(z.object({ userId: z.string().optional() }).optional())
     .query(async ({ ctx, input }) => {
       const targetUserId = input?.userId ?? ctx.userId;
+      if (targetUserId !== ctx.userId && !isAdmin(ctx.userId)) {
+        throw new TRPCError({ code: 'FORBIDDEN' });
+      }
 
       const [
         connectionsCount, collectionsCreated, collectionsActive,

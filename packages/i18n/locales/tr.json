@@ -1776,5 +1776,51 @@
     "sheetTitle": "Telefon uygulaması",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Yeni ihtiyaç",
+      "body": "Ağınızdan biri bir ihtiyaç bildirdi."
+    },
+    "needReminder": {
+      "title": "Hatırlatma",
+      "body": "Ağınızdaki bir ihtiyaç hâlâ açık."
+    },
+    "needClosed": {
+      "title": "İhtiyaç kapandı",
+      "body": "Size bildirilen bir ihtiyaç kapandı."
+    },
+    "goalReached": {
+      "title": "Gerekli tutar bildirildi",
+      "body": "İhtiyacınız için bildirilen katılım gereken tutara ulaştı."
+    },
+    "connectionNew": {
+      "title": "Yeni bağlantı isteği",
+      "body": "Biri sizinle bağlantı kurmak istiyor. Yanıtlamak için uygulamayı açın."
+    },
+    "connectionAccepted": {
+      "title": "İstek kabul edildi",
+      "body": "Bağlantı isteğiniz kabul edildi."
+    },
+    "connectionDeclined": {
+      "title": "İstek reddedildi",
+      "body": "Bağlantı isteğiniz reddedildi."
+    },
+    "networkMemberLeft": {
+      "title": "Biri ağdan ayrıldı",
+      "body": "İlk tokalaşmanızdaki bir kişi hesabını sildi."
+    },
+    "newParticipation": {
+      "title": "Yeni katılım",
+      "body": "İhtiyacınıza yeni katılım bildirildi. Kimin katıldığını görmek için uygulamayı açın."
+    },
+    "cycleReminder": {
+      "title": "3 gün sonra yeni döngü",
+      "body": "Katıldığınız bir ihtiyaç için 3 gün sonra 28 günlük yeni bir döngü başlayacak."
+    },
+    "cycleStarted": {
+      "title": "Yeni döngü başladı",
+      "body": "Katıldığınız bir ihtiyaç için 28 günlük yeni bir döngü başladı."
+    }
   }
 }

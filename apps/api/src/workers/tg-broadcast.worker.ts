@@ -2,7 +2,6 @@ import type { Job } from 'bullmq';
 import { getDb } from '@so/db';
 import { isRequest, runNeedDelivery, type NeedDelivery } from '../services/need-delivery-state.js';
 import { deliverNeedRequestBatch, REQUEST_BATCH_SIZE, TELEGRAM_BATCH_DELAY_MS, type NeedRequestMessage } from '../services/delivery.service.js';
-import type { WebPushPayload } from '../services/push.service.js';
 import { sendTelegramMessage, sendTelegramMessageOutcome, type TgReplyMarkup } from '../services/telegram-bot.service.js';
 
 export interface TgBroadcastMessage {
@@ -10,7 +9,6 @@ export interface TgBroadcastMessage {
   text: string;
   replyMarkup?: TgReplyMarkup;
   delivery?: NeedDelivery;
-  requestPush?: WebPushPayload;
 }
 
 export function isNeedRequestMessage(msg: TgBroadcastMessage): msg is NeedRequestMessage {

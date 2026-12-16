@@ -1776,5 +1776,51 @@
     "sheetTitle": "App för telefonen",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nytt behov",
+      "body": "Någon i ditt nätverk har anmält ett behov."
+    },
+    "needReminder": {
+      "title": "Påminnelse",
+      "body": "Ett behov i ditt nätverk är fortfarande öppet."
+    },
+    "needClosed": {
+      "title": "Behovet är stängt",
+      "body": "Ett behov som du fick en avisering om har stängts."
+    },
+    "goalReached": {
+      "title": "Beloppet har anmälts",
+      "body": "Det anmälda deltagandet i ditt behov har nått det belopp som behövs."
+    },
+    "connectionNew": {
+      "title": "Ny anslutningsförfrågan",
+      "body": "Någon vill ansluta till dig. Öppna appen för att svara."
+    },
+    "connectionAccepted": {
+      "title": "Förfrågan accepterad",
+      "body": "Din anslutningsförfrågan har accepterats."
+    },
+    "connectionDeclined": {
+      "title": "Förfrågan avvisad",
+      "body": "Din anslutningsförfrågan har avvisats."
+    },
+    "networkMemberLeft": {
+      "title": "Någon lämnade nätverket",
+      "body": "En person från ditt första handslag har tagit bort sitt konto."
+    },
+    "newParticipation": {
+      "title": "Nytt deltagande",
+      "body": "Nytt deltagande i ditt behov har anmälts. Öppna appen för att se vilka som deltar."
+    },
+    "cycleReminder": {
+      "title": "Ny cykel om 3 dagar",
+      "body": "Om 3 dagar börjar en ny 28-dagarscykel för ett behov som du deltar i."
+    },
+    "cycleStarted": {
+      "title": "En ny cykel har börjat",
+      "body": "En ny 28-dagarscykel har börjat för ett behov som du deltar i."
+    }
   }
 }

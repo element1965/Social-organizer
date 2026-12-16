@@ -1776,5 +1776,51 @@
     "sheetTitle": "Puhelinsovellus",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Uusi tarve",
+      "body": "Joku verkostossasi on ilmoittanut tarpeesta."
+    },
+    "needReminder": {
+      "title": "Muistutus",
+      "body": "Verkostossasi on tarve, joka on yhä avoinna."
+    },
+    "needClosed": {
+      "title": "Tarve on suljettu",
+      "body": "Tarve, josta sait ilmoituksen, on suljettu."
+    },
+    "goalReached": {
+      "title": "Tarvittava summa ilmoitettu",
+      "body": "Tarpeeseesi ilmoitettu osallistuminen kattaa nyt tarvittavan summan."
+    },
+    "connectionNew": {
+      "title": "Uusi yhteyspyyntö",
+      "body": "Joku haluaa luoda yhteyden kanssasi. Avaa sovellus ja vastaa."
+    },
+    "connectionAccepted": {
+      "title": "Yhteyspyyntö hyväksytty",
+      "body": "Yhteyspyyntösi on hyväksytty."
+    },
+    "connectionDeclined": {
+      "title": "Yhteyspyyntö hylätty",
+      "body": "Yhteyspyyntösi on hylätty."
+    },
+    "networkMemberLeft": {
+      "title": "Joku poistui verkostosta",
+      "body": "Ensimmäiseen kädenpuristukseesi kuuluva henkilö on poistanut tilinsä."
+    },
+    "newParticipation": {
+      "title": "Uutta osallistumista",
+      "body": "Tarpeeseesi on ilmoitettu uutta osallistumista. Avaa sovellus nähdäksesi, ketkä osallistuvat."
+    },
+    "cycleReminder": {
+      "title": "Uusi jakso 3 päivän kuluttua",
+      "body": "Tarpeelle, johon osallistut, alkaa uusi 28 päivän jakso 3 päivän kuluttua."
+    },
+    "cycleStarted": {
+      "title": "Uusi jakso alkoi",
+      "body": "Tarpeelle, johon osallistut, on alkanut uusi 28 päivän jakso."
+    }
   }
 }

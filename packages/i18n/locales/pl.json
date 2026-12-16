@@ -1812,5 +1812,51 @@
     "sheetTitle": "Aplikacja na telefon",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nowa potrzeba",
+      "body": "Ktoś z Twojej sieci zgłosił potrzebę."
+    },
+    "needReminder": {
+      "title": "Przypomnienie",
+      "body": "Potrzeba w Twojej sieci jest nadal otwarta."
+    },
+    "needClosed": {
+      "title": "Potrzeba zamknięta",
+      "body": "Potrzeba, o której Cię powiadomiono, została zamknięta."
+    },
+    "goalReached": {
+      "title": "Zadeklarowano potrzebną kwotę",
+      "body": "Zgłoszony udział w Twojej potrzebie pokrywa już potrzebną kwotę."
+    },
+    "connectionNew": {
+      "title": "Nowe zaproszenie do połączenia",
+      "body": "Ktoś chce nawiązać z Tobą połączenie. Otwórz aplikację, aby odpowiedzieć."
+    },
+    "connectionAccepted": {
+      "title": "Zaproszenie przyjęte",
+      "body": "Twoje zaproszenie do połączenia zostało przyjęte."
+    },
+    "connectionDeclined": {
+      "title": "Zaproszenie odrzucone",
+      "body": "Twoje zaproszenie do połączenia zostało odrzucone."
+    },
+    "networkMemberLeft": {
+      "title": "Ktoś opuścił sieć",
+      "body": "Osoba z Twojego 1. uścisku dłoni usunęła swoje konto."
+    },
+    "newParticipation": {
+      "title": "Nowy udział",
+      "body": "Zgłoszono nowy udział w Twojej potrzebie. Otwórz aplikację, aby zobaczyć, kto się zgłosił."
+    },
+    "cycleReminder": {
+      "title": "Nowy cykl za 3 dni",
+      "body": "Za 3 dni rozpocznie się nowy 28-dniowy cykl potrzeby, w której bierzesz udział."
+    },
+    "cycleStarted": {
+      "title": "Rozpoczął się nowy cykl",
+      "body": "Rozpoczął się nowy 28-dniowy cykl potrzeby, w której bierzesz udział."
+    }
   }
 }

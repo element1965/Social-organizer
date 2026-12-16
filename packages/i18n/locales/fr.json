@@ -1794,5 +1794,51 @@
     "sheetTitle": "L'application mobile",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nouveau besoin",
+      "body": "Une personne de votre réseau a signalé un besoin."
+    },
+    "needReminder": {
+      "title": "Rappel",
+      "body": "Un besoin de votre réseau est toujours ouvert."
+    },
+    "needClosed": {
+      "title": "Besoin clôturé",
+      "body": "Un besoin dont vous avez été informé a été clôturé."
+    },
+    "goalReached": {
+      "title": "Montant nécessaire déclaré",
+      "body": "Les participations déclarées pour votre besoin ont atteint le montant nécessaire."
+    },
+    "connectionNew": {
+      "title": "Nouvelle demande de connexion",
+      "body": "Une personne souhaite se connecter à vous. Ouvrez l’application pour répondre."
+    },
+    "connectionAccepted": {
+      "title": "Demande acceptée",
+      "body": "Votre demande de connexion a été acceptée."
+    },
+    "connectionDeclined": {
+      "title": "Demande refusée",
+      "body": "Votre demande de connexion a été refusée."
+    },
+    "networkMemberLeft": {
+      "title": "Une personne a quitté le réseau",
+      "body": "Une personne de votre première poignée de main a supprimé son compte."
+    },
+    "newParticipation": {
+      "title": "Nouvelle participation",
+      "body": "De nouvelles participations à votre besoin ont été déclarées. Ouvrez l’application pour voir qui participe."
+    },
+    "cycleReminder": {
+      "title": "Nouveau cycle dans 3 jours",
+      "body": "Un nouveau cycle de 28 jours commence dans 3 jours pour un besoin auquel vous participez."
+    },
+    "cycleStarted": {
+      "title": "Un nouveau cycle a commencé",
+      "body": "Un nouveau cycle de 28 jours a commencé pour un besoin auquel vous participez."
+    }
   }
 }

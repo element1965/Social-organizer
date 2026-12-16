@@ -1776,5 +1776,51 @@
     "sheetTitle": "App voor je telefoon",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nieuwe behoefte",
+      "body": "Iemand in je netwerk heeft een behoefte gemeld."
+    },
+    "needReminder": {
+      "title": "Herinnering",
+      "body": "Een behoefte in je netwerk staat nog open."
+    },
+    "needClosed": {
+      "title": "Behoefte gesloten",
+      "body": "Een behoefte waarover je een melding kreeg, is gesloten."
+    },
+    "goalReached": {
+      "title": "Benodigd bedrag toegezegd",
+      "body": "De gemelde deelname aan je behoefte bereikt het benodigde bedrag."
+    },
+    "connectionNew": {
+      "title": "Nieuw verbindingsverzoek",
+      "body": "Iemand wil een verbinding met je maken. Open de app om te reageren."
+    },
+    "connectionAccepted": {
+      "title": "Verzoek geaccepteerd",
+      "body": "Je verbindingsverzoek is geaccepteerd."
+    },
+    "connectionDeclined": {
+      "title": "Verzoek afgewezen",
+      "body": "Je verbindingsverzoek is afgewezen."
+    },
+    "networkMemberLeft": {
+      "title": "Iemand heeft het netwerk verlaten",
+      "body": "Iemand uit je 1e handdruk heeft het eigen account verwijderd."
+    },
+    "newParticipation": {
+      "title": "Nieuwe deelname",
+      "body": "Er is nieuwe deelname aan je behoefte gemeld. Open de app om te zien wie deelneemt."
+    },
+    "cycleReminder": {
+      "title": "Nieuwe cyclus over 3 dagen",
+      "body": "Over 3 dagen begint een nieuwe cyclus van 28 dagen voor een behoefte waaraan je deelneemt."
+    },
+    "cycleStarted": {
+      "title": "Nieuwe cyclus gestart",
+      "body": "Er is een nieuwe cyclus van 28 dagen gestart voor een behoefte waaraan je deelneemt."
+    }
   }
 }

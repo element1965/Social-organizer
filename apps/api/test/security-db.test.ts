@@ -16,8 +16,7 @@ vi.hoisted(() => {
     'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'APNS_KEY', 'RESEND_API_KEY',
   ]) delete process.env[key];
   process.env.JWT_SECRET = 'local-security-db-test-key';
-  // One known admin, for the admin REST check (the account is created with this id below)
-  process.env.ADMIN_IDS = 'sec-admin-boundary';
+  process.env.ADMIN_IDS = 'sec-admin-boundary,sec-admin-profile';
 });
 
 // No mail leaves the test: the code is read from the call instead
@@ -294,6 +293,22 @@ describe('session boundaries outside tRPC', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   }, 30_000);
+});
+
+describe('profile stats access', () => {
+  it('allows self and admin reads and rejects other callers', async () => {
+    const owner = 'profile-owner';
+    const reader = 'profile-reader';
+    const admin = 'sec-admin-profile';
+    await db.user.createMany({ data: [owner, reader, admin].map((id) => ({ id, name: id })) });
+    await db.collection.create({ data: { creatorId: owner, type: 'EMERGENCY', amount: 20, chatLink: '' } });
+
+    const ownStats = await caller(owner).stats.profile();
+    expect(ownStats.collectionsCreated).toBe(1);
+    await expect(caller(owner).stats.profile({ userId: owner })).resolves.toEqual(ownStats);
+    await expect(caller(admin).stats.profile({ userId: owner })).resolves.toEqual(ownStats);
+    await expect(caller(reader).stats.profile({ userId: owner })).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  });
 });
 
 describe('sign-in limits and retired procedures', () => {

@@ -1794,5 +1794,51 @@
     "sheetTitle": "Aplicația pentru telefon",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nevoie nouă",
+      "body": "Cineva din rețeaua ta a semnalat o nevoie."
+    },
+    "needReminder": {
+      "title": "Memento",
+      "body": "O nevoie din rețeaua ta este încă deschisă."
+    },
+    "needClosed": {
+      "title": "Nevoie închisă",
+      "body": "O nevoie despre care ai primit o notificare a fost închisă."
+    },
+    "goalReached": {
+      "title": "Suma necesară a fost declarată",
+      "body": "Participarea declarată pentru nevoia ta a atins suma necesară."
+    },
+    "connectionNew": {
+      "title": "Cerere nouă de conectare",
+      "body": "Cineva vrea să se conecteze cu tine. Deschide aplicația ca să răspunzi."
+    },
+    "connectionAccepted": {
+      "title": "Cerere acceptată",
+      "body": "Cererea ta de conectare a fost acceptată."
+    },
+    "connectionDeclined": {
+      "title": "Cerere respinsă",
+      "body": "Cererea ta de conectare a fost respinsă."
+    },
+    "networkMemberLeft": {
+      "title": "Cineva a părăsit rețeaua",
+      "body": "O persoană din prima ta strângere de mână și-a șters contul."
+    },
+    "newParticipation": {
+      "title": "Participare nouă",
+      "body": "S-a declarat o nouă participare la nevoia ta. Deschide aplicația ca să vezi cine participă."
+    },
+    "cycleReminder": {
+      "title": "Un ciclu nou peste 3 zile",
+      "body": "Peste 3 zile începe un nou ciclu de 28 de zile pentru o nevoie la care participi."
+    },
+    "cycleStarted": {
+      "title": "A început un ciclu nou",
+      "body": "A început un nou ciclu de 28 de zile pentru o nevoie la care participi."
+    }
   }
 }

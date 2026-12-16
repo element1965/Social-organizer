@@ -7,7 +7,7 @@ import { findRecipientsViaBfs, walkRings, type BfsRecipient } from './bfs.servic
 import { planWave } from './notify-routing.service.js';
 import { timedWalk } from './runtime-metrics.service.js';
 import type { TgReplyMarkup } from './telegram-bot.service.js';
-import { deliver, deliverMany, requestPushPayload } from './delivery.service.js';
+import { deliver, deliverMany, localizedPush, requestPushPayload } from './delivery.service.js';
 import { tgEscape } from './tg-html.js';
 import { transactionWithRetry } from '../lib/tx-retry.js';
 import { findNeedForUpdate } from './collection-state.js';
@@ -249,7 +249,7 @@ export async function sendCollectionClosedTg(
   await deliverMany(db, recipientUserIds, () => ({
     key: `col:${collectionId}:closed`,
     kind: 'collection',
-    push: { title: 'Need closed', body: 'A Need you were notified about has been closed.', url: webAppLink },
+    push: (lang) => localizedPush(lang, 'needClosed', webAppLink),
     telegram: (lang) => ({
       text: `✅ <b>${tg(lang, 'closed')}</b>\n\n${tg(lang, 'from')}: <b>${tgEscape(creator.name)}</b>${amountStr ? `\n${tg(lang, 'amount')}: ${amountStr}` : ''}\n\n${tg(lang, 'closedBody')}`,
       replyMarkup: { inline_keyboard: [[{ text: `📱 ${tg(lang, 'view')}`, web_app: { url: webAppLink } }]] },
@@ -280,7 +280,7 @@ export async function sendGoalReachedToCreator(
   await deliver(db, creatorId, {
     key: `goal:${collectionId}:${stamp}`,
     kind: 'response',
-    push: { title: 'Amount reported', body: 'Participation reported in your Need has reached the amount needed.', url: webAppLink },
+    push: (lang) => localizedPush(lang, 'goalReached', webAppLink),
     telegram: (lang) => {
       const buttons: TgReplyMarkup['inline_keyboard'] = [];
       if (collection.chatLink) buttons.push([{ text: `💬 ${tg(lang, 'open')}`, url: collection.chatLink }]);
@@ -314,7 +314,7 @@ export async function sendPendingNotification(
     await deliver(db, recipientUserId, {
       key: `req:${ref}`,
       kind: 'request',
-      push: { title: 'New connection request', body: 'Someone wants to connect with you. Open the app to answer.', url: notificationsUrl },
+      push: (lang) => localizedPush(lang, 'connectionNew', notificationsUrl),
       telegram: (lang) => {
         const title = tg(lang, 'pendingNew') || 'New connection request';
         const body = (tg(lang, 'pendingNewBody') || '{{name}} wants to connect').replace('{{name}}', tgEscape(actorName));
@@ -338,9 +338,7 @@ export async function sendPendingNotification(
   await deliver(db, recipientUserId, {
     key: `reqans:${ref}`,
     kind: 'requestAnswer',
-    push: accepted
-      ? { title: 'Request accepted', body: 'Your connection request was accepted.', url: dashboardUrl }
-      : { title: 'Request declined', body: 'Your connection request was declined.', url: dashboardUrl },
+    push: (lang) => localizedPush(lang, accepted ? 'connectionAccepted' : 'connectionDeclined', dashboardUrl),
     telegram: (lang) => ({
       text: accepted
         ? `✅ <b>${tg(lang, 'pendingAccepted') || 'Request accepted'}</b>\n\n${tgEscape(actorName)}`
@@ -362,7 +360,7 @@ export async function sendUserDeletedNotification(
   await deliver(db, inviterUserId, {
     key: `left:${deletedUserId ?? deletedUserName}`,
     kind: 'network',
-    push: { title: 'Someone left', body: 'A person from your 1st handshake deleted their account.', url: `${WEB_APP_URL}/network` },
+    push: (lang) => localizedPush(lang, 'networkMemberLeft', `${WEB_APP_URL}/network`),
     telegram: (lang) => ({
       text: `👋 <b>${tg(lang, 'userDeleted') || 'User left'}</b>\n\n${(tg(lang, 'userDeletedBody') || '{{name}} from your 1st handshake deleted their account.').replace('{{name}}', tgEscape(deletedUserName))}`,
     }),
@@ -407,7 +405,7 @@ export async function sendResponseDigest(
   const outcome = await deliver(db, collection.creatorId, {
     key: `resp:${collectionId}:${fresh[0]!.id}`,
     kind: 'response',
-    push: { title: 'New Participation', body: 'People reported Participation in your Need. Open the app to see them.', url: webAppLink },
+    push: (lang) => localizedPush(lang, 'newParticipation', webAppLink),
     telegram: (lang) => ({
       text: `🤝 <b>${tg(lang, 'responsesTitle')}</b>\n\n${tg(lang, 'responsesBody').replace('{{count}}', String(count))}`,
       replyMarkup: { inline_keyboard: [[{ text: `📱 ${tg(lang, 'view')}`, web_app: { url: webAppLink } }]] },
@@ -518,7 +516,7 @@ export async function sendCycleRenewalReminderTg(
   await deliverMany(db, recipientUserIds, (userId) => contributions.has(userId) ? ({
     key: `cycle:${collectionId}:${cycleNumber}:reminder`,
     kind: 'cycle',
-    push: { title: 'New cycle in 3 days', body: 'A Need you take part in (every 28 days) starts a new cycle in 3 days.', url: webAppLink },
+    push: (lang) => localizedPush(lang, 'cycleReminder', webAppLink),
     telegram: (lang) => ({
       text: `🔔 <b>${tg(lang, 'renewalReminderTitle')}</b>\n\n${tg(lang, 'renewalReminderBody').replace('{{name}}', tgEscape(names.get(userId))).replace('{{creator}}', tgEscape(creator.name))}${cycleDetails(lang, contributions.get(userId), periodStart, periodEnd)}`,
       replyMarkup: { inline_keyboard: [[{ text: `📱 ${tg(lang, 'open')}`, web_app: { url: webAppLink } }]] },
@@ -560,7 +558,7 @@ export async function sendCycleRenewedTg(
   await deliverMany(db, recipientUserIds, (userId) => contributions.has(userId) ? ({
     key: `cycle:${collectionId}:${cycleNumber}:start`,
     kind: 'cycle',
-    push: { title: 'New cycle started', body: 'A Need you take part in (every 28 days) has started a new cycle.', url: webAppLink },
+    push: (lang) => localizedPush(lang, 'cycleStarted', webAppLink),
     telegram: (lang) => ({
       text: `🔁 <b>${tg(lang, 'renewalStartTitle')}</b>\n\n${tg(lang, 'renewalStartBody').replace('{{name}}', tgEscape(names.get(userId))).replace('{{creator}}', tgEscape(creator.name))}${cycleDetails(lang, contributions.get(userId), periodStart, periodEnd)}`,
       replyMarkup: { inline_keyboard: [[{ text: `📱 ${tg(lang, 'view')}`, web_app: { url: webAppLink } }]] },
@@ -594,12 +592,10 @@ export async function sendNeedRequestNotices(
   const isEmergency = collection.type === 'EMERGENCY';
   const amountStr = collection.amount != null ? `${groupNumber(collection.amount)}\u00a0USD` : '';
   const webAppLink = `${WEB_APP_URL}/collection/${collectionId}`;
-  const push = requestPushPayload(notice);
-
   const outcomes = await deliverMany(db, userIds, () => ({
     key: `col:${collectionId}:new`, // one message per person per collection, whatever the wave
     kind: 'newCollection',
-    push,
+    push: (lang) => requestPushPayload(lang, notice),
     telegram: (lang) => ({
       text: `${isEmergency ? '🚨' : '📢'} <b>${isEmergency ? tg(lang, 'newEmergency') : tg(lang, 'newRegular')}</b>\n\n${tg(lang, 'from')}: <b>${tgEscape(creator.name)}</b>${amountStr ? `\n${tg(lang, 'amount')}: ${amountStr}` : ''}\n\n${tg(lang, 'networkSupport')}`,
       replyMarkup: { inline_keyboard: [[{ text: `📱 ${tg(lang, 'open')}`, web_app: { url: webAppLink } }]] },

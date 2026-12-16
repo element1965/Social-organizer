@@ -1776,5 +1776,51 @@
     "sheetTitle": "App til telefonen",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nyt behov",
+      "body": "En person i dit netværk har meldt et behov."
+    },
+    "needReminder": {
+      "title": "Påmindelse",
+      "body": "Et behov i dit netværk er stadig åbent."
+    },
+    "needClosed": {
+      "title": "Behovet er lukket",
+      "body": "Et behov, du fik besked om, er blevet lukket."
+    },
+    "goalReached": {
+      "title": "Det nødvendige beløb er meldt",
+      "body": "Den indmeldte deltagelse i dit behov har nået det nødvendige beløb."
+    },
+    "connectionNew": {
+      "title": "Ny forbindelsesanmodning",
+      "body": "En person vil gerne oprette forbindelse til dig. Åbn appen for at svare."
+    },
+    "connectionAccepted": {
+      "title": "Anmodning accepteret",
+      "body": "Din forbindelsesanmodning er blevet accepteret."
+    },
+    "connectionDeclined": {
+      "title": "Anmodning afvist",
+      "body": "Din forbindelsesanmodning er blevet afvist."
+    },
+    "networkMemberLeft": {
+      "title": "En person forlod netværket",
+      "body": "En person fra dit første håndtryk har slettet sin konto."
+    },
+    "newParticipation": {
+      "title": "Ny deltagelse",
+      "body": "Der er meldt ny deltagelse i dit behov. Åbn appen for at se, hvem der deltager."
+    },
+    "cycleReminder": {
+      "title": "Ny cyklus om 3 dage",
+      "body": "Om 3 dage starter en ny cyklus på 28 dage for et behov, du deltager i."
+    },
+    "cycleStarted": {
+      "title": "Ny cyklus er startet",
+      "body": "En ny cyklus på 28 dage er startet for et behov, du deltager i."
+    }
   }
 }
