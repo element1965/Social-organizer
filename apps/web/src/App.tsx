@@ -242,13 +242,10 @@ function GoogleAuthDeepLinkHandler() {
 /** Guest home is the landing page. A signed-in home is the circle, inside the shell. */
 function CampaignAndLanguage() {
   const { search } = useLocation();
-  // `?lang=` is applied once per value: other query changes (a sign-in step) keep the language the visitor picked
-  const appliedLang = useRef<string | null>(null);
+  // `?lang=` is applied once per value in a session (lib/linkLanguageOnce.ts): other query changes (a sign-in
+  // step) and Back to an old entry keep the language the visitor picked
   useEffect(() => {
     if (!useAuth.getState().isAuthenticated) rememberCampaign(search);
-    const lang = new URLSearchParams(search).get('lang');
-    if (lang === appliedLang.current) return;
-    appliedLang.current = lang;
     applyLinkLanguage(search);
   }, [search]);
   return null;

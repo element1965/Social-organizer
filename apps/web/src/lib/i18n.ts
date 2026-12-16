@@ -1,6 +1,7 @@
 import i18n, { type BackendModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { linkLanguage, RTL_LANGUAGES } from '@so/i18n/languages';
+import { takeLinkLanguage, wasLinkLanguageApplied } from './linkLanguageOnce';
 
 /**
  * Locales are loaded on demand: each `locales/<lang>.json` becomes its own chunk, and the app downloads only the
@@ -17,11 +18,19 @@ for (const [path, load] of Object.entries(loaders)) {
 /** Languages that have a locale file, in a stable order. */
 export const availableLanguages = Object.keys(localeLoaders).sort();
 
+// The saved choice for this page as well, for a device whose storage is blocked
+let savedInMemory: string | undefined;
+
+/** Save the visitor's language on this device: the picker, a link's `?lang=`, a newcomer's invite language. */
+export function saveLanguage(code: string) {
+  savedInMemory = code;
+  try { localStorage.setItem('language', code); } catch { /* storage unavailable */ }
+}
+
+/** A link's `?lang=` the first time this session sees that value (lib/linkLanguageOnce.ts), saved as the choice. */
 function rememberLinkLanguage(search: string) {
-  const linked = linkLanguage(new URLSearchParams(search).get('lang'));
-  if (linked) {
-    try { localStorage.setItem('language', linked); } catch { /* storage unavailable */ }
-  }
+  const linked = takeLinkLanguage(linkLanguage(new URLSearchParams(search).get('lang')));
+  if (linked) saveLanguage(linked);
   return linked;
 }
 
@@ -30,16 +39,22 @@ export function applyLinkLanguage(search: string) {
   if (linked && linked !== i18n.language) void i18n.changeLanguage(linked);
 }
 
+/** The link's language unless this session has already applied that value (then the saved choice decides). */
+export function freshLinkLanguage(value: string | null) {
+  const linked = linkLanguage(value);
+  return linked && !wasLinkLanguageApplied(linked) ? linked : undefined;
+}
+
 export function readSavedLanguage() {
   try {
-    return linkLanguage(localStorage.getItem('language'));
+    return linkLanguage(localStorage.getItem('language')) ?? linkLanguage(savedInMemory);
   } catch {
-    return undefined;
+    return linkLanguage(savedInMemory);
   }
 }
 
 function detectLanguage(): string {
-  // An explicit link takes precedence and is remembered like the language picker.
+  // An explicit link takes precedence and is remembered like the language picker (once per value in a session).
   const linked = rememberLinkLanguage(window.location.search);
   if (linked) return linked;
 
