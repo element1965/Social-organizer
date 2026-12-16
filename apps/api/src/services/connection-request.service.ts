@@ -53,6 +53,25 @@ export async function countConnections(db: Db, userId: string): Promise<number> 
   return db.connection.count({ where: { OR: [{ userAId: userId }, { userBId: userId }] } });
 }
 
+/** Where-clause for a person's connections whose other side is not a deleted account. */
+export function liveConnectionsWhere(userId: string): Prisma.ConnectionWhereInput {
+  return {
+    OR: [
+      { userAId: userId, userB: { deletedAt: null } },
+      { userBId: userId, userA: { deletedAt: null } },
+    ],
+  };
+}
+
+/**
+ * Connections shown to people: deleted accounts that still hold a connection row (muted by the bot,
+ * or removed before deletion started clearing connections) are left out, so every screen shows the
+ * same number as the network graph. Limits and thresholds keep using countConnections.
+ */
+export async function countLiveConnections(db: Db, userId: string): Promise<number> {
+  return db.connection.count({ where: liveConnectionsWhere(userId) });
+}
+
 /** Every acceptance locks the sorted user pair before locking any pending request for that pair. */
 export async function lockConnectionPair(tx: Prisma.TransactionClient, userAId: string, userBId: string): Promise<void> {
   await tx.$queryRaw`SELECT id FROM users WHERE id IN (${userAId}, ${userBId}) ORDER BY id FOR UPDATE`;

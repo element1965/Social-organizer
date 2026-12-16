@@ -5,7 +5,7 @@ import { router, publicProcedure, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { sendPendingNotification } from '../services/notification.service.js';
 import { scanMatchesForUser } from '../services/match-notification.service.js';
-import { respondToConnectionRequest, createConnectionWithinLimit, connectInPersonWithPairLocked, lockConnectionPair, openConnectionRequest, assertConnectionSlots } from '../services/connection-request.service.js';
+import { respondToConnectionRequest, createConnectionWithinLimit, connectInPersonWithPairLocked, lockConnectionPair, openConnectionRequest, assertConnectionSlots, countLiveConnections } from '../services/connection-request.service.js';
 import { sendTelegramMessage, type TgReplyMarkup } from '../services/telegram-bot.service.js';
 import { syncMilestonesForPair } from '../services/milestone.service.js';
 import { translateWithCache } from '../services/translate.service.js';
@@ -333,13 +333,8 @@ export const inviteRouter = router({
   getByToken: publicProcedure
     .input(z.object({ token: z.string() }))
     .query(async ({ ctx, input }) => {
-      const getNetworkCount = async (userId: string) => {
-        const [connectionsFrom, connectionsTo] = await Promise.all([
-          ctx.db.connection.count({ where: { userAId: userId } }),
-          ctx.db.connection.count({ where: { userBId: userId } }),
-        ]);
-        return connectionsFrom + connectionsTo;
-      };
+      // Same number as the inviter's 1st-handshake list: deleted accounts are not counted
+      const getNetworkCount = (userId: string) => countLiveConnections(ctx.db, userId);
 
       // Try single-use invite first
       const invite = await ctx.db.inviteLink.findUnique({

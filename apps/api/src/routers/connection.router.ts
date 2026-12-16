@@ -5,7 +5,7 @@ import { GRAPH_SLICE_DEPTH } from '@so/shared';
 import { getGraphSlice, findPathBetweenUsers } from '../services/bfs.service.js';
 import { canViewContacts } from '../services/visibility.service.js';
 import { isAdmin } from '../admin.js';
-import { countConnections } from '../services/connection-request.service.js';
+import { countLiveConnections, liveConnectionsWhere } from '../services/connection-request.service.js';
 import { bfsNetwork, networkReach, publicFigure, VISIBLE_RINGS } from '../services/network.service.js';
 import { accountScope, assertAccount } from '../services/account-scope.js';
 import { getGraph, invalidateGraph } from '../services/graph-cache.service.js';
@@ -49,7 +49,7 @@ async function networkRoot(db: Parameters<typeof getGraph>[0], userId: string): 
 export const connectionRouter = router({
   list: protectedProcedure.query(async ({ ctx }) => {
     const connections = await ctx.db.connection.findMany({
-      where: { OR: [{ userAId: ctx.userId }, { userBId: ctx.userId }] },
+      where: liveConnectionsWhere(ctx.userId),
       include: {
         userA: { select: { id: true, name: true, photoUrl: true, remainingBudget: true } },
         userB: { select: { id: true, name: true, photoUrl: true, remainingBudget: true } },
@@ -88,7 +88,7 @@ export const connectionRouter = router({
       if (!canView) return [];
 
       const connections = await ctx.db.connection.findMany({
-        where: { OR: [{ userAId: input.userId }, { userBId: input.userId }] },
+        where: liveConnectionsWhere(input.userId),
         include: {
           userA: { select: { id: true, name: true, photoUrl: true, remainingBudget: true } },
           userB: { select: { id: true, name: true, photoUrl: true, remainingBudget: true } },
@@ -122,8 +122,9 @@ export const connectionRouter = router({
   suggestions: protectedProcedure.query(({ ctx }) => suggestAcquaintances(ctx.db, ctx.userId)),
 
   getCount: protectedProcedure.query(async ({ ctx }) => {
-    // Confirmed acquaintances — the same number the server uses for SOS and the 150 limit (SO-15)
-    const count = await countConnections(ctx.db, ctx.userId);
+    // Confirmed acquaintances with live accounts: the number the 1st-handshake list and the graph show.
+    // The SOS threshold and the 150 limit keep counting every connection row (countConnections).
+    const count = await countLiveConnections(ctx.db, ctx.userId);
     return { count };
   }),
 
