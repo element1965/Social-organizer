@@ -38,7 +38,7 @@ import { clearInviteSrc, firstOpenOf, readInviteSrc, rememberInviteSrc } from '.
 import { SITE_ORIGIN, storeLinks, useDevice } from '../lib/device';
 import { QR_LOGO_LEVEL, qrLogo } from '../lib/qrLogo';
 import { IconApple, IconPlay } from '../components/site/icons';
-import { freshLinkLanguage, readSavedLanguage, saveLanguage } from '../lib/i18n';
+import i18n, { freshLinkLanguage, readSavedLanguage, saveLanguage } from '../lib/i18n';
 
 /** Thin-space thousands, as everywhere in the app ("1 240"). */
 const num = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -85,7 +85,9 @@ function isDeadError(err: TrpcLikeError): boolean {
 export function InvitePage() {
   const { token = '' } = useParams<{ token: string }>();
   const [search] = useSearchParams();
-  const { i18n } = useTranslation();
+  // The i18next instance itself, not useTranslation's wrapper: the wrapper is a new object after every
+  // language change, which would rerun the effects below and loop between the two languages.
+  useTranslation();
   const [languageReadyFor, setLanguageReadyFor] = useState<string | null>(null);
   // A `?lang=` this session has already applied (Back to an old entry) gives way to the saved choice
   const linkedLanguage = freshLinkLanguage(search.get('lang'));
@@ -135,7 +137,7 @@ export function InvitePage() {
       if (active) setLanguageReadyFor(token);
     });
     return () => { active = false; };
-  }, [i18n, inviteLoaded, inviterLanguage, languageReadyFor, linkedLanguage, token]);
+  }, [inviteLoaded, inviterLanguage, languageReadyFor, linkedLanguage, token]);
 
   // Leaving the page gives the visitor's language back, unless they chose one here (the picker or `?lang=`
   // saves it) or have just signed up from this invite: a newcomer goes on in the language they signed up in, and
@@ -157,12 +159,21 @@ export function InvitePage() {
     }
     // The last change wins in i18next, so this also cancels a switch still loading its locale
     void i18n.changeLanguage(borrowed.own);
-  }, [i18n]);
+  }, []);
 
   const me = trpc.user.me.useQuery(undefined, { enabled: isRealUser, retry: 1 });
   // The account's own language, for the cleanup below: the device keeps the invite's language only if it agrees
   const account = useRef<{ id: string; language: string | null } | null>(null);
   account.current = me.data ? { id: me.data.id, language: me.data.language } : null;
+  // Save the newcomer's language as soon as the new account confirms it, not only on leaving: the install step
+  // opens the store in another tab, and a visitor may never leave this page in the same tab.
+  const meId = me.data?.id;
+  const meLanguage = me.data?.language;
+  useEffect(() => {
+    const borrowed = borrowedLanguage.current;
+    if (!borrowed || !meId || meLanguage !== borrowed.borrowed || readSavedLanguage()) return;
+    if (signedUpFromInvite(meId, token)) saveLanguage(borrowed.borrowed);
+  }, [meId, meLanguage, token]);
   const sessionDead = isRealUser && me.error?.data?.code === 'UNAUTHORIZED';
 
   // A stale session: drop it and show the guest screen

@@ -4,9 +4,12 @@ import { sendPushNotification, type WebPushPayload } from './push.service.js';
 
 export type PushKey = keyof typeof resources.en.push;
 
-/** The recipient's language as one of ours: the exact code, else its first two letters (a legacy `ru-RU`), else English. */
+/**
+ * The recipient's language as one of ours: the exact code, else its base before `-` or `_` (a legacy `ru-RU`),
+ * else English. Never a prefix of a longer code: `fil` must not become `fi`.
+ */
 export function pushLanguage(lang: string | null | undefined): SupportedLanguage {
-  return linkLanguage(lang) ?? linkLanguage(lang?.trim().slice(0, 2)) ?? 'en';
+  return linkLanguage(lang) ?? linkLanguage(lang?.trim().split(/[-_]/)[0]?.toLowerCase()) ?? 'en';
 }
 
 /**

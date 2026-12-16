@@ -845,7 +845,7 @@
         "full": "From here the network runs into the size of real communities",
         "restart": "Start over",
         "hint": "Tap the model to start from someone else",
-        "note": "This is a simplified model. In real life acquaintances overlap, so each handshake adds fewer new people.",
+        "note": "This is a simplified model. In real life people share many acquaintances, so each handshake adds fewer new people.",
         "axisX": "handshakes",
         "axisY": "people"
       },
@@ -943,7 +943,7 @@
         "Each of the six has their own six. <b>36 people</b> you do not know, but someone of yours does.",
         "One more step gives <b>216 people</b>. The message reaches them too, through those who know you."
       ],
-      "sumNote": "if everyone named {{share}}. A simplified example: in real life acquaintances overlap, and nobody has to take part"
+      "sumNote": "if everyone named {{share}}. A simplified example: in real life people share many acquaintances, and nobody has to take part"
     },
     "chain": {
       "title": "A path through people you know",

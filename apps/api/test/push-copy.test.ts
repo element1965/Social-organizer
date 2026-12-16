@@ -24,8 +24,10 @@ describe('push copy in the recipient language', () => {
     expect(body).not.toContain('{{');
   });
 
-  it('falls back to the first two letters of a legacy code before English', () => {
+  it('falls back to the base of a legacy code before English', () => {
     expect(pushLanguage('ru-RU')).toBe('ru');
+    expect(pushLanguage('fil')).toBe('en');
+    expect(pushLanguage('fil-PH')).toBe('en');
     expect(pushLanguage('PT_br')).toBe('pt');
     expect(pushLanguage(' de ')).toBe('de');
     expect(pushLanguage('xx-YY')).toBe('en');
