@@ -598,7 +598,7 @@ describe('Need concurrency regressions', () => {
     await dispatchPendingNeedNotices(db, ['closed'], need.id);
     expect(webPushTransport).toHaveBeenCalledWith(expect.objectContaining({ endpoint: endpoint + 'a' }), JSON.stringify({
       title: 'Потребность закрыта',
-      body: 'Потребность, о которой вы получили уведомление, закрыта.',
+      body: 'Потребность, о которой мы сообщали, закрыта.',
       url: `${WEB_APP_URL}/collection/${need.id}`,
     }), expect.anything());
     const receipt = `col:${need.id}:closed`;

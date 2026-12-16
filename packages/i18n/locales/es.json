@@ -262,7 +262,8 @@
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Expandir el feed",
     "feedCollapse": "Contraer el feed",
@@ -1820,8 +1821,8 @@
       "body": "Se ha cerrado una necesidad sobre la que recibió un aviso."
     },
     "goalReached": {
-      "title": "Importe declarado",
-      "body": "La participación declarada en su necesidad ha alcanzado el importe necesario."
+      "title": "Las intenciones alcanzaron el importe",
+      "body": "Las intenciones en su necesidad cubren todo el importe. Abra la aplicación para verlo."
     },
     "connectionNew": {
       "title": "Nueva solicitud de conexión",
@@ -1840,8 +1841,8 @@
       "body": "Una persona de su primer apretón de manos eliminó su cuenta."
     },
     "newParticipation": {
-      "title": "Nueva participación",
-      "body": "Hay nuevas participaciones declaradas en su necesidad. Abra la aplicación para ver quién participa."
+      "title": "Nuevas intenciones",
+      "body": "Hay nuevas intenciones en su necesidad. Abra la aplicación para verlas."
     },
     "cycleReminder": {
       "title": "Nuevo ciclo en 3 días",
@@ -1850,6 +1851,26 @@
     "cycleStarted": {
       "title": "Empezó un nuevo ciclo",
       "body": "Empezó un nuevo ciclo de 28 días de una necesidad en la que participa."
+    },
+    "skillMatchOffered": {
+      "title": "Coincidencia",
+      "body": "Alguien de su red ofrece lo que usted necesita. Abra la aplicación para verlo."
+    },
+    "skillMatchWanted": {
+      "title": "Coincidencia",
+      "body": "Alguien de su red busca lo que usted puede ofrecer. Abra la aplicación para verlo."
+    },
+    "reviewOpened": {
+      "title": "Denuncias sobre una necesidad",
+      "body": "{{name}} comunicó una necesidad que otras personas denunciaron. ¿Sabe algo?"
+    },
+    "reviewEscalated": {
+      "title": "Denuncias sobre una necesidad",
+      "body": "Menos de tres personas del primer apretón de manos de quien la abrió pueden votar, así que decide un administrador."
+    },
+    "inactivityWarning": {
+      "title": "Su perfil en Social Organizer se eliminará",
+      "body": "Su perfil en Social Organizer se eliminará el {{date}} porque no ha iniciado sesión en 2 años. Para conservarlo, solo inicie sesión."
     }
   }
 }

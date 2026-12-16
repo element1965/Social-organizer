@@ -262,7 +262,8 @@
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Прошири фид",
     "feedCollapse": "Скупи фид",
@@ -1820,8 +1821,8 @@
       "body": "Потреба о којој сте добили обавештење је затворена."
     },
     "goalReached": {
-      "title": "Потребан износ је пријављен",
-      "body": "Пријављено учешће у вашој потреби достигло је потребан износ."
+      "title": "Намере су достигле износ",
+      "body": "Намере у вашој потреби покривају цео износ. Отворите апликацију да видите."
     },
     "connectionNew": {
       "title": "Нови захтев за повезивање",
@@ -1840,8 +1841,8 @@
       "body": "Особа из вашег 1. руковања обрисала је свој налог."
     },
     "newParticipation": {
-      "title": "Ново учешће",
-      "body": "Има нових пријава учешћа у вашој потреби. Отворите апликацију да видите ко се пријавио."
+      "title": "Нове намере",
+      "body": "У вашој потреби појавиле су се нове намере. Отворите апликацију да их видите."
     },
     "cycleReminder": {
       "title": "Нови циклус за 3 дана",
@@ -1850,6 +1851,26 @@
     "cycleStarted": {
       "title": "Почео је нови циклус",
       "body": "Почео је нови циклус од 28 дана за потребу у којој учествујете."
+    },
+    "skillMatchOffered": {
+      "title": "Поклапање",
+      "body": "Неко из ваше мреже нуди оно што вам треба. Отворите апликацију да видите."
+    },
+    "skillMatchWanted": {
+      "title": "Поклапање",
+      "body": "Неко из ваше мреже тражи оно што можете да понудите. Отворите апликацију да видите."
+    },
+    "reviewOpened": {
+      "title": "Пријаве за потребу",
+      "body": "Људи су пријавили потребу особе {{name}}. Да ли знате нешто о томе?"
+    },
+    "reviewEscalated": {
+      "title": "Пријаве за потребу",
+      "body": "Гласати може мање од три особе из 1. руковања аутора, па одлучује администратор."
+    },
+    "inactivityWarning": {
+      "title": "Ваш профил на Social Organizer биће обрисан",
+      "body": "Ваш профил на Social Organizer биће обрисан {{date}}, јер се нисте пријавили 2 године. Да бисте га задржали, само се пријавите."
     }
   }
 }

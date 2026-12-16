@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Fold feedet ud",
     "feedCollapse": "Fold feedet sammen",
@@ -1800,8 +1801,8 @@
       "body": "Et behov, du fik besked om, er blevet lukket."
     },
     "goalReached": {
-      "title": "Det nødvendige beløb er meldt",
-      "body": "Den indmeldte deltagelse i dit behov har nået det nødvendige beløb."
+      "title": "Hensigterne har nået beløbet",
+      "body": "Hensigterne i dit behov dækker hele beløbet. Åbn appen for at se det."
     },
     "connectionNew": {
       "title": "Ny forbindelsesanmodning",
@@ -1820,8 +1821,8 @@
       "body": "En person fra dit første håndtryk har slettet sin konto."
     },
     "newParticipation": {
-      "title": "Ny deltagelse",
-      "body": "Der er meldt ny deltagelse i dit behov. Åbn appen for at se, hvem der deltager."
+      "title": "Nye hensigter",
+      "body": "Der er meldt nye hensigter i dit behov. Åbn appen for at se dem."
     },
     "cycleReminder": {
       "title": "Ny cyklus om 3 dage",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "Ny cyklus er startet",
       "body": "En ny cyklus på 28 dage er startet for et behov, du deltager i."
+    },
+    "skillMatchOffered": {
+      "title": "Match",
+      "body": "En person i dit netværk tilbyder det, du har brug for. Åbn appen for at se det."
+    },
+    "skillMatchWanted": {
+      "title": "Match",
+      "body": "En person i dit netværk søger det, du kan tilbyde. Åbn appen for at se det."
+    },
+    "reviewOpened": {
+      "title": "Anmeldelser af et behov",
+      "body": "{{name}} har oprettet et behov, som andre har anmeldt. Ved du noget om det?"
+    },
+    "reviewEscalated": {
+      "title": "Anmeldelser af et behov",
+      "body": "Færre end tre personer fra opretterens første håndtryk kan stemme, så en administrator beslutter."
+    },
+    "inactivityWarning": {
+      "title": "Din profil i Social Organizer bliver slettet",
+      "body": "Din profil i Social Organizer bliver slettet den {{date}}, fordi du ikke har logget ind i 2 år. Log blot ind for at beholde den."
     }
   }
 }

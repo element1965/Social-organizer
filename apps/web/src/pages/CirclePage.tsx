@@ -32,6 +32,7 @@ import { useFarRings } from '../components/circle/far-rings';
 import { StartCard } from '../components/circle/StartCard';
 import { WaitingCard, type WaitingPerson } from '../components/circle/WaitingCard';
 import { JoinCard } from '../components/circle/JoinCard';
+import { firstConnectionCount } from '../components/circle/first-connection';
 import { GetAppCard } from '../components/app/GetApp';
 import { useCircleNetwork } from '../components/circle/network';
 import { IconAim, IconFit, IconMinus, IconPlus, IconShrink, IconUp } from '../components/circle/icons';
@@ -400,7 +401,8 @@ export function CirclePage() {
   // It waits while another sheet is open (acquaintance, path to request, contacts…).
   const autoMilestone = useRef(false);
   const firstMilestone = events.some((e) => e.kind === 'milestone' && e.milestone === 'FIRST_CONNECTION');
-  const hasNetworkCount = peopleCount !== null && peopleCount >= direct;
+  // The first-connection screen shows this number when it is known; without it the screen still lets the person on
+  const firstConnectionPeople = firstConnectionCount(peopleCount, direct);
   const otherSheetOpen = acquaint != null || pathOpen;
   useEffect(() => {
     if (autoMilestone.current || !firstMilestone || otherSheetOpen) return;
@@ -412,12 +414,25 @@ export function CirclePage() {
     return () => window.clearTimeout(timer);
   }, [firstMilestone, otherSheetOpen]);
 
-  // Seen as soon as it is shown, not only when closed with the button: leaving the screen (Android back,
-  // another tab) used to keep it unseen, so the same "First handshake with …" came back on every device
+  // Seen once its first screen is on a visible page, not only when closed with the button: leaving the screen
+  // (Android back, another tab) used to keep it unseen, so the same "First handshake with …" came back on every
+  // device. A sheet opened while the page is in the background waits until the person comes back to it.
   const markMilestoneRef = useRef(markMilestone.mutate);
   markMilestoneRef.current = markMilestone.mutate;
   useEffect(() => {
-    if (milestone && milestone !== 'FIRST_CONNECTION_INVITE') markMilestoneRef.current({ kind: milestone });
+    if (!milestone || milestone === 'FIRST_CONNECTION_INVITE') return;
+    const kind = milestone;
+    if (document.visibilityState === 'visible') {
+      markMilestoneRef.current({ kind });
+      return;
+    }
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      document.removeEventListener('visibilitychange', onVisible);
+      markMilestoneRef.current({ kind });
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
   }, [milestone]);
   const closeMilestone = () => setMilestone(null);
 
@@ -503,11 +518,13 @@ export function CirclePage() {
     : firstConnectionInvite ? t('circle.milestone.inviteTitle')
     : milestone ? t(MILESTONE_KEYS[milestone].title) : '';
   const milestoneDescription = firstConnection
-    ? hasNetworkCount ? t('circle.milestone.confirmedBody', { count: peopleCount }) : t('common.loading')
+    ? firstConnectionPeople !== null
+      ? t('circle.milestone.confirmedBody', { count: firstConnectionPeople })
+      : t('circle.milestone.confirmedBodyNoCount')
     : firstConnectionInvite ? t('circle.milestone.inviteBody')
     : milestone ? t(MILESTONE_KEYS[milestone].body, { tab: t('nav.ask') }) : undefined;
   const milestoneAction = firstConnection
-    ? <Button disabled={!hasNetworkCount} onClick={() => setMilestone('FIRST_CONNECTION_INVITE')}>{t('circle.milestone.seeNetwork')}</Button>
+    ? <Button onClick={() => setMilestone('FIRST_CONNECTION_INVITE')}>{t('circle.milestone.seeNetwork')}</Button>
     : firstConnectionInvite ? (
       <Button onClick={() => {
         closeMilestone();

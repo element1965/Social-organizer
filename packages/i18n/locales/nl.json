@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Feed uitklappen",
     "feedCollapse": "Feed inklappen",
@@ -1800,8 +1801,8 @@
       "body": "Een behoefte waarover je een melding kreeg, is gesloten."
     },
     "goalReached": {
-      "title": "Benodigd bedrag toegezegd",
-      "body": "De gemelde deelname aan je behoefte bereikt het benodigde bedrag."
+      "title": "Intenties hebben het bedrag bereikt",
+      "body": "De intenties voor je behoefte dekken het hele bedrag. Open de app om het te bekijken."
     },
     "connectionNew": {
       "title": "Nieuw verbindingsverzoek",
@@ -1820,8 +1821,8 @@
       "body": "Iemand uit je 1e handdruk heeft het eigen account verwijderd."
     },
     "newParticipation": {
-      "title": "Nieuwe deelname",
-      "body": "Er is nieuwe deelname aan je behoefte gemeld. Open de app om te zien wie deelneemt."
+      "title": "Nieuwe intenties",
+      "body": "Er zijn nieuwe intenties voor je behoefte. Open de app om ze te bekijken."
     },
     "cycleReminder": {
       "title": "Nieuwe cyclus over 3 dagen",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "Nieuwe cyclus gestart",
       "body": "Er is een nieuwe cyclus van 28 dagen gestart voor een behoefte waaraan je deelneemt."
+    },
+    "skillMatchOffered": {
+      "title": "Match",
+      "body": "Iemand in je netwerk biedt aan wat jij nodig hebt. Open de app om het te bekijken."
+    },
+    "skillMatchWanted": {
+      "title": "Match",
+      "body": "Iemand in je netwerk zoekt wat jij kunt aanbieden. Open de app om het te bekijken."
+    },
+    "reviewOpened": {
+      "title": "Meldingen over een behoefte",
+      "body": "Mensen hebben een behoefte van {{name}} gemeld. Weet jij er iets van?"
+    },
+    "reviewEscalated": {
+      "title": "Meldingen over een behoefte",
+      "body": "Minder dan drie mensen uit de 1e handdruk van de maker kunnen stemmen, dus een admin beslist."
+    },
+    "inactivityWarning": {
+      "title": "Je Social Organizer-profiel wordt verwijderd",
+      "body": "Je Social Organizer-profiel wordt op {{date}} verwijderd, omdat je 2 jaar niet bent ingelogd. Log gewoon in om het te houden."
     }
   }
 }

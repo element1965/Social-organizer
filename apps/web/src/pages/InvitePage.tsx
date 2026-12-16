@@ -113,17 +113,39 @@ export function InvitePage() {
   const invite = trpc.invite.getByToken.useQuery({ token }, { enabled: !!token });
   const inviterLanguage = linkLanguage(invite.data?.inviter.language);
   const inviteLoaded = !!invite.data;
+  // The language borrowed from the inviter for this visit, and the visitor's own language to give back.
+  const borrowedLanguage = useRef<{ own: string } | null>(null);
   // Use the inviter's language as this visit's default without saving it as the visitor's choice.
   useEffect(() => {
     if (!inviteLoaded || languageReadyFor === token) return;
     let active = true;
-    const language = linkedLanguage ?? readSavedLanguage() ?? inviterLanguage;
-    const switching = language && language !== i18n.language ? i18n.changeLanguage(language) : Promise.resolve();
+    const chosen = linkedLanguage ?? readSavedLanguage();
+    const language = chosen ?? inviterLanguage;
+    const own = i18n.language;
+    // Decided before the switch: a locale already loaded (English always is) changes the language at once
+    if (!chosen && language && language !== own) borrowedLanguage.current ??= { own };
+    const switching = language && language !== own ? i18n.changeLanguage(language) : Promise.resolve();
     void switching.then(() => {
       if (active) setLanguageReadyFor(token);
     });
     return () => { active = false; };
   }, [i18n, inviteLoaded, inviterLanguage, languageReadyFor, linkedLanguage, token]);
+
+  // Leaving the page gives the visitor's language back, unless they chose one here (the picker or `?lang=`
+  // saves it) or signed in through this invite: a newcomer goes on in the language they signed up in.
+  // Sign-in logs in and leaves the page in one step, so the cleanup reads the auth store, not this render.
+  const keepLanguage = useRef(cameThroughInvite);
+  keepLanguage.current = cameThroughInvite;
+  const seenAsGuest = useRef(false);
+  if (!isAuthenticated) seenAsGuest.current = true;
+  useEffect(() => () => {
+    const borrowed = borrowedLanguage.current;
+    borrowedLanguage.current = null;
+    const signedInHere = seenAsGuest.current && useAuth.getState().isAuthenticated;
+    if (!borrowed || keepLanguage.current || signedInHere || readSavedLanguage()) return;
+    // The last change wins in i18next, so this also cancels a switch still loading its locale
+    void i18n.changeLanguage(borrowed.own);
+  }, [i18n]);
 
   const me = trpc.user.me.useQuery(undefined, { enabled: isRealUser, retry: 1 });
   const sessionDead = isRealUser && me.error?.data?.code === 'UNAUTHORIZED';

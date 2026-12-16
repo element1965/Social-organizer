@@ -277,7 +277,8 @@
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
       "confirmedBody_two": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_zero": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "توسيع الموجز",
     "feedCollapse": "طي الموجز",
@@ -1880,8 +1881,8 @@
       "body": "أُغلق أحد الاحتياجات التي تلقيت إشعارًا بشأنها."
     },
     "goalReached": {
-      "title": "تم الإعلان عن المبلغ المطلوب",
-      "body": "بلغت المشاركات المُعلنة في احتياجك المبلغ المطلوب."
+      "title": "بلغت النوايا المبلغ المطلوب",
+      "body": "النوايا في احتياجك تكفي المبلغ كاملًا. افتح التطبيق للاطلاع."
     },
     "connectionNew": {
       "title": "طلب اتصال جديد",
@@ -1900,8 +1901,8 @@
       "body": "حذف شخص من مصافحتك الأولى حسابه."
     },
     "newParticipation": {
-      "title": "مشاركة جديدة",
-      "body": "أُعلن عن مشاركات جديدة في احتياجك. افتح التطبيق لمعرفة من يشارك."
+      "title": "نوايا جديدة",
+      "body": "أعلن أشخاص عن نوايا في احتياجك. افتح التطبيق لرؤيتها."
     },
     "cycleReminder": {
       "title": "دورة جديدة بعد 3 أيام",
@@ -1910,6 +1911,26 @@
     "cycleStarted": {
       "title": "بدأت دورة جديدة",
       "body": "بدأت دورة جديدة مدتها 28 يومًا لاحتياج تشارك فيه."
+    },
+    "skillMatchOffered": {
+      "title": "تطابق",
+      "body": "شخص في شبكتك يعرض ما تحتاج إليه. افتح التطبيق للاطلاع."
+    },
+    "skillMatchWanted": {
+      "title": "تطابق",
+      "body": "شخص في شبكتك يبحث عمّا يمكنك تقديمه. افتح التطبيق للاطلاع."
+    },
+    "reviewOpened": {
+      "title": "بلاغات عن احتياج",
+      "body": "أبلغ أشخاص عن احتياج نشره {{name}}. هل تعرف شيئًا؟"
+    },
+    "reviewEscalated": {
+      "title": "بلاغات عن احتياج",
+      "body": "أقل من ثلاثة أشخاص من المصافحة الأولى لصاحب الاحتياج يمكنهم التصويت، لذلك يقرّر مشرف."
+    },
+    "inactivityWarning": {
+      "title": "سيُحذف ملفك في Social Organizer",
+      "body": "سيُحذف ملفك في Social Organizer في {{date}} لأنك لم تسجّل الدخول منذ عامين. للاحتفاظ به، سجّل الدخول فقط."
     }
   }
 }

@@ -262,7 +262,8 @@
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Extinde fluxul",
     "feedCollapse": "Restrânge fluxul",
@@ -1820,8 +1821,8 @@
       "body": "O nevoie despre care ai primit o notificare a fost închisă."
     },
     "goalReached": {
-      "title": "Suma necesară a fost declarată",
-      "body": "Participarea declarată pentru nevoia ta a atins suma necesară."
+      "title": "Intențiile au atins suma",
+      "body": "Intențiile pentru nevoia ta acoperă toată suma. Deschide aplicația ca să vezi."
     },
     "connectionNew": {
       "title": "Cerere nouă de conectare",
@@ -1840,8 +1841,8 @@
       "body": "O persoană din prima ta strângere de mână și-a șters contul."
     },
     "newParticipation": {
-      "title": "Participare nouă",
-      "body": "S-a declarat o nouă participare la nevoia ta. Deschide aplicația ca să vezi cine participă."
+      "title": "Intenții noi",
+      "body": "Au apărut intenții noi pentru nevoia ta. Deschide aplicația ca să le vezi."
     },
     "cycleReminder": {
       "title": "Un ciclu nou peste 3 zile",
@@ -1850,6 +1851,26 @@
     "cycleStarted": {
       "title": "A început un ciclu nou",
       "body": "A început un nou ciclu de 28 de zile pentru o nevoie la care participi."
+    },
+    "skillMatchOffered": {
+      "title": "Potrivire",
+      "body": "Cineva din rețeaua ta oferă ce îți trebuie. Deschide aplicația ca să vezi."
+    },
+    "skillMatchWanted": {
+      "title": "Potrivire",
+      "body": "Cineva din rețeaua ta caută ce poți oferi. Deschide aplicația ca să vezi."
+    },
+    "reviewOpened": {
+      "title": "Raportări despre o nevoie",
+      "body": "Oamenii au raportat o nevoie semnalată de {{name}}. Știi ceva?"
+    },
+    "reviewEscalated": {
+      "title": "Raportări despre o nevoie",
+      "body": "Mai puțin de trei persoane din prima strângere de mână a autorului pot vota, așa că decide un admin."
+    },
+    "inactivityWarning": {
+      "title": "Profilul tău Social Organizer va fi șters",
+      "body": "Profilul tău Social Organizer va fi șters pe {{date}}, pentru că nu te-ai conectat de 2 ani. Ca să-l păstrezi, doar conectează-te."
     }
   }
 }

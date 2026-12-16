@@ -252,7 +252,8 @@
       "seeNetwork": "See the network",
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "피드 펼치기",
     "feedCollapse": "피드 접기",
@@ -1780,8 +1781,8 @@
       "body": "알림을 받은 필요가 닫혔어요."
     },
     "goalReached": {
-      "title": "필요한 금액이 등록됐어요",
-      "body": "내 필요에 등록된 참여 금액이 필요한 금액에 도달했어요."
+      "title": "의향이 필요한 금액에 도달했어요",
+      "body": "내 필요에 모인 의향으로 전체 금액을 채울 수 있어요. 앱을 열어 확인하세요."
     },
     "connectionNew": {
       "title": "새 연결 요청",
@@ -1800,8 +1801,8 @@
       "body": "내 1차 악수에 해당하는 사람이 계정을 삭제했어요."
     },
     "newParticipation": {
-      "title": "새 참여",
-      "body": "내 필요에 새 참여가 등록됐어요. 앱을 열어 누가 참여하는지 확인하세요."
+      "title": "새 의향",
+      "body": "내 필요에 새 의향이 생겼어요. 앱을 열어 확인하세요."
     },
     "cycleReminder": {
       "title": "3일 후 새 주기 시작",
@@ -1810,6 +1811,26 @@
     "cycleStarted": {
       "title": "새 주기가 시작됐어요",
       "body": "참여 중인 필요의 새 28일 주기가 시작됐어요."
+    },
+    "skillMatchOffered": {
+      "title": "매칭",
+      "body": "네트워크의 누군가가 내게 필요한 것을 제공할 수 있어요. 앱을 열어 확인하세요."
+    },
+    "skillMatchWanted": {
+      "title": "매칭",
+      "body": "네트워크의 누군가가 내가 제공할 수 있는 것을 찾고 있어요. 앱을 열어 확인하세요."
+    },
+    "reviewOpened": {
+      "title": "필요에 대한 신고",
+      "body": "{{name}} 님이 올린 필요에 신고가 들어왔어요. 알고 있는 것이 있나요?"
+    },
+    "reviewEscalated": {
+      "title": "필요에 대한 신고",
+      "body": "작성자의 1차 악수에서 투표할 수 있는 사람이 3명보다 적어서 관리자가 정해요."
+    },
+    "inactivityWarning": {
+      "title": "Social Organizer 프로필이 삭제될 예정이에요",
+      "body": "2년 동안 로그인하지 않아 Social Organizer 프로필이 {{date}}에 삭제돼요. 유지하려면 로그인하기만 하면 돼요."
     }
   }
 }

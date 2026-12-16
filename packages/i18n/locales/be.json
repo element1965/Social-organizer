@@ -267,7 +267,8 @@
       "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Разгарнуць стужку",
     "feedCollapse": "Згарнуць стужку",
@@ -1840,8 +1841,8 @@
       "body": "Патрэба, пра якую вы атрымалі апавяшчэнне, закрытая."
     },
     "goalReached": {
-      "title": "Патрэбная сума заяўлена",
-      "body": "Заяўленага ўдзелу дастаткова, каб пакрыць вашу патрэбу."
+      "title": "Намеры дасягнулі патрэбнай сумы",
+      "body": "Намераў у вашай патрэбе хапае на ўсю суму. Адкрыйце праграму, каб паглядзець."
     },
     "connectionNew": {
       "title": "Новая заяўка на падключэнне",
@@ -1860,8 +1861,8 @@
       "body": "Чалавек з вашага 1-га поціску рукі выдаліў свой акаўнт."
     },
     "newParticipation": {
-      "title": "Новы ўдзел",
-      "body": "У вашай патрэбе з’явіліся новыя адзнакі аб удзеле. Адкрыйце праграму, каб іх паглядзець."
+      "title": "Новыя намеры",
+      "body": "У вашай патрэбе з’явіліся новыя намеры. Адкрыйце праграму, каб іх паглядзець."
     },
     "cycleReminder": {
       "title": "Новы цыкл праз 3 дні",
@@ -1870,6 +1871,26 @@
     "cycleStarted": {
       "title": "Пачаўся новы цыкл",
       "body": "У патрэбы, у якой вы ўдзельнічаеце, пачаўся новы 28-дзённы цыкл."
+    },
+    "skillMatchOffered": {
+      "title": "Супадзенне",
+      "body": "Хтосьці ў вашай сетцы прапануе тое, што вам патрэбна. Адкрыйце праграму, каб паглядзець."
+    },
+    "skillMatchWanted": {
+      "title": "Супадзенне",
+      "body": "Хтосьці ў вашай сетцы шукае тое, што вы можаце прапанаваць. Адкрыйце праграму, каб паглядзець."
+    },
+    "reviewOpened": {
+      "title": "Скаргі на патрэбу",
+      "body": "{{name}} — аўтар патрэбы, на якую паступілі скаргі. Вы нешта ведаеце?"
+    },
+    "reviewEscalated": {
+      "title": "Скаргі на патрэбу",
+      "body": "Галасаваць могуць менш за трох чалавек з 1-га поціску рукі аўтара, таму вырашае адміністратар."
+    },
+    "inactivityWarning": {
+      "title": "Ваш профіль у Social Organizer будзе выдалены",
+      "body": "Ваш профіль у Social Organizer будзе выдалены {{date}}, бо вы не заходзілі 2 гады. Каб захаваць яго, проста ўвайдзіце."
     }
   }
 }

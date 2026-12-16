@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Utvid feeden",
     "feedCollapse": "Skjul feeden",
@@ -1800,8 +1801,8 @@
       "body": "Et behov du fikk varsel om, er lukket."
     },
     "goalReached": {
-      "title": "Nødvendig beløp er meldt inn",
-      "body": "Den innmeldte deltakelsen i behovet ditt har nådd det nødvendige beløpet."
+      "title": "Intensjonene har nådd beløpet",
+      "body": "Intensjonene i behovet ditt dekker hele beløpet. Åpne appen for å se."
     },
     "connectionNew": {
       "title": "Ny tilkoblingsforespørsel",
@@ -1820,8 +1821,8 @@
       "body": "En person fra ditt første håndtrykk har slettet kontoen sin."
     },
     "newParticipation": {
-      "title": "Ny deltakelse",
-      "body": "Det er meldt inn ny deltakelse i behovet ditt. Åpne appen for å se hvem som deltar."
+      "title": "Nye intensjoner",
+      "body": "Det er meldt inn nye intensjoner i behovet ditt. Åpne appen for å se dem."
     },
     "cycleReminder": {
       "title": "Ny syklus om 3 dager",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "Ny syklus er i gang",
       "body": "En ny 28-dagerssyklus har startet for et behov du deltar i."
+    },
+    "skillMatchOffered": {
+      "title": "Treff",
+      "body": "Noen i nettverket ditt tilbyr det du trenger. Åpne appen for å se."
+    },
+    "skillMatchWanted": {
+      "title": "Treff",
+      "body": "Noen i nettverket ditt ser etter det du kan tilby. Åpne appen for å se."
+    },
+    "reviewOpened": {
+      "title": "Rapporter om et behov",
+      "body": "Folk har rapportert et behov fra {{name}}. Vet du noe om det?"
+    },
+    "reviewEscalated": {
+      "title": "Rapporter om et behov",
+      "body": "Færre enn tre personer fra forfatterens første håndtrykk kan stemme, så en administrator avgjør."
+    },
+    "inactivityWarning": {
+      "title": "Profilen din i Social Organizer blir slettet",
+      "body": "Profilen din i Social Organizer blir slettet den {{date}} fordi du ikke har logget inn på 2 år. Logg inn for å beholde den."
     }
   }
 }

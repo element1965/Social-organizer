@@ -252,7 +252,8 @@
       "seeNetwork": "See the network",
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "展开动态",
     "feedCollapse": "收起动态",
@@ -1780,8 +1781,8 @@
       "body": "你收到过通知的一项需求已关闭。"
     },
     "goalReached": {
-      "title": "已申报所需金额",
-      "body": "为你的需求申报的参与金额已达到所需金额。"
+      "title": "意向已达到所需金额",
+      "body": "你的需求收到的意向已足够覆盖全部金额。打开应用查看。"
     },
     "connectionNew": {
       "title": "新的连接申请",
@@ -1800,8 +1801,8 @@
       "body": "你第 1 次握手范围内的一位成员注销了账号。"
     },
     "newParticipation": {
-      "title": "新的参与",
-      "body": "有人报告了对你需求的新参与。打开应用查看参与者。"
+      "title": "新的意向",
+      "body": "有人对你的需求表明了意向。打开应用查看。"
     },
     "cycleReminder": {
       "title": "3 天后开始新一轮",
@@ -1810,6 +1811,26 @@
     "cycleStarted": {
       "title": "新一轮已开始",
       "body": "你参与的一项需求已开始新的 28 天周期。"
+    },
+    "skillMatchOffered": {
+      "title": "匹配",
+      "body": "你人际网络中有人能提供你需要的东西。打开应用查看。"
+    },
+    "skillMatchWanted": {
+      "title": "匹配",
+      "body": "你人际网络中有人在找你能提供的东西。打开应用查看。"
+    },
+    "reviewOpened": {
+      "title": "需求收到举报",
+      "body": "{{name}} 发布的需求被人举报了。你知道些什么吗？"
+    },
+    "reviewEscalated": {
+      "title": "需求收到举报",
+      "body": "发起人第 1 次握手范围内能投票的人少于三位，因此由管理员决定。"
+    },
+    "inactivityWarning": {
+      "title": "你的 Social Organizer 个人资料将被删除",
+      "body": "由于你已 2 年未登录，你的 Social Organizer 个人资料将于 {{date}} 删除。如需保留，只需登录即可。"
     }
   }
 }

@@ -209,7 +209,7 @@
       "quietBody": "Needs, new people and cycles will show up here.",
       "dismiss": "Hide: {{name}}",
       "milestoneUnlocked": "You can report a Need",
-      "milestoneUnlockedSub": "You have enough people in your network",
+      "milestoneUnlockedSub": "You have enough direct connections and people in your network",
       "milestoneFirstNeed": "First Need",
       "milestoneFirstNeedSub": "The message is travelling by handshakes",
       "milestoneFirstPart": "First Participation",
@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Expand the feed",
     "feedCollapse": "Collapse the feed",
@@ -339,7 +340,7 @@
     "opened": "opened {{when}}",
     "closedOn": "closed {{date}}",
     "cycleOrdinal": "cycle {{count}}",
-    "closesNote": "{{name}} closes the Need. Reported Participation may not reach the amount needed.",
+    "closesNote": "{{name}} closes the Need. Intentions may not cover the whole amount.",
     "noGoal": "No amount yet",
     "saveGoal": "Save amount",
     "yourAmount": "Your amount",
@@ -376,7 +377,7 @@
     "qrSheetTitle": "Need QR",
     "qrLead": "The same public link as Share.",
     "qrPrint": "Download for print",
-    "publicWarning": "The Need page is public: the name, amount and reported Participation are visible to everyone. Anyone who joins from the link becomes your 1st handshake.",
+    "publicWarning": "The Need page is public: the name, the amount and the total of intentions are visible to everyone. Whoever signs in through the link becomes your 1st handshake.",
     "closeTitle": "Close the Need?",
     "closeBody": "{{current}} of {{goal}} reported.",
     "payTitle": "Mark that you received money from {{name}}?",
@@ -1672,7 +1673,7 @@
   "moderation": {
     "complain": "Complain",
     "complainTitle": "Complain about this Need",
-    "complainBody": "The author’s direct connections see the report. The author sees neither individual reports nor names.",
+    "complainBody": "People in the author’s 1st handshake see the report. The author does not see individual reports, and we do not show names.",
     "comment": "Comment",
     "commentHint": "Optional, up to 280 characters.",
     "submit": "Send report",
@@ -1694,11 +1695,11 @@
       "UNKNOWN": "I don't know"
     },
     "voted": "Answer saved",
-    "heldTitle": "Need paused by the network",
+    "heldTitle": "Need paused by the author’s acquaintances",
     "heldOwner": "People close to you decided this.",
     "adminOpen": "Open network questions",
     "adminEmpty": "No open questions",
-    "adminEscalation": "Fewer than three of the author’s direct connections can vote. An admin decides.",
+    "adminEscalation": "Fewer than three people in the author’s 1st handshake can vote, so an admin decides.",
     "adminMeta": "{{complaints}} reports · {{votes}} of {{audience}} answered",
     "uphold": "Pause",
     "dismiss": "Drop reports",
@@ -1708,7 +1709,7 @@
       "ALREADY": "You already complained about this Need",
       "BANNED": "After two dropped reports, new ones are unavailable for 30 days",
       "UNAVAILABLE": "You can't complain about this Need",
-      "REVIEW_OPEN": "The network is already reviewing this Need",
+      "REVIEW_OPEN": "Reports on this Need are already under review",
       "ESCALATED": "An admin is already looking at this Need",
       "COOLDOWN": "This Need was just reviewed. New complaints wait 30 days",
       "TOO_SOON": "Participants can complain an hour after they report Participation",
@@ -1800,8 +1801,8 @@
       "body": "A Need you were notified about has been closed."
     },
     "goalReached": {
-      "title": "Amount reported",
-      "body": "Participation reported in your Need has reached the amount needed."
+      "title": "Intentions reached the amount",
+      "body": "The intentions in your Need cover the whole amount. Open the app to see."
     },
     "connectionNew": {
       "title": "New connection request",
@@ -1820,8 +1821,8 @@
       "body": "A person from your 1st handshake deleted their account."
     },
     "newParticipation": {
-      "title": "New Participation",
-      "body": "People reported Participation in your Need. Open the app to see them."
+      "title": "New intentions",
+      "body": "People stated intentions in your Need. Open the app to see them."
     },
     "cycleReminder": {
       "title": "New cycle in 3 days",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "New cycle started",
       "body": "A Need you take part in (every 28 days) has started a new cycle."
+    },
+    "skillMatchOffered": {
+      "title": "Match",
+      "body": "Someone in your network offers what you need. Open the app to see it."
+    },
+    "skillMatchWanted": {
+      "title": "Match",
+      "body": "Someone in your network is looking for what you can offer. Open the app to see it."
+    },
+    "reviewOpened": {
+      "title": "Complaints about a Need",
+      "body": "{{name}} posted a Need that people reported. Do you know anything?"
+    },
+    "reviewEscalated": {
+      "title": "Complaints about a Need",
+      "body": "Fewer than three people in the author’s 1st handshake can vote, so an admin decides."
+    },
+    "inactivityWarning": {
+      "title": "Your Social Organizer profile will be deleted",
+      "body": "Your Social Organizer profile will be deleted on {{date}} because you have not signed in for 2 years. To keep it, just sign in."
     }
   }
 }

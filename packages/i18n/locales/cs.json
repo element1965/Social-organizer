@@ -267,7 +267,8 @@
       "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Rozbalit přehled",
     "feedCollapse": "Sbalit přehled",
@@ -1840,8 +1841,8 @@
       "body": "Potřeba, na kterou jste byli upozorněni, byla uzavřena."
     },
     "goalReached": {
-      "title": "Potřebná částka přislíbena",
-      "body": "Nahlášená účast na vaší potřebě už pokrývá potřebnou částku."
+      "title": "Záměry dosáhly potřebné částky",
+      "body": "Záměry u vaší potřeby pokrývají celou částku. Otevřete aplikaci a podívejte se."
     },
     "connectionNew": {
       "title": "Nová žádost o propojení",
@@ -1860,8 +1861,8 @@
       "body": "Člověk z vašeho 1. podání ruky smazal svůj účet."
     },
     "newParticipation": {
-      "title": "Nová účast",
-      "body": "Někdo nahlásil účast na vaší potřebě. V aplikaci uvidíte, kdo to byl."
+      "title": "Nové záměry",
+      "body": "U vaší potřeby se objevily nové záměry. Otevřete aplikaci a podívejte se na ně."
     },
     "cycleReminder": {
       "title": "Nový cyklus za 3 dny",
@@ -1870,6 +1871,26 @@
     "cycleStarted": {
       "title": "Začal nový cyklus",
       "body": "Začal nový 28denní cyklus potřeby, na které se podílíte."
+    },
+    "skillMatchOffered": {
+      "title": "Shoda",
+      "body": "Někdo z vaší sítě nabízí to, co potřebujete. Otevřete aplikaci a podívejte se."
+    },
+    "skillMatchWanted": {
+      "title": "Shoda",
+      "body": "Někdo z vaší sítě hledá to, co můžete nabídnout. Otevřete aplikaci a podívejte se."
+    },
+    "reviewOpened": {
+      "title": "Hlášení k potřebě",
+      "body": "Lidé nahlásili potřebu, kterou zveřejňuje {{name}}. Víte o tom něco?"
+    },
+    "reviewEscalated": {
+      "title": "Hlášení k potřebě",
+      "body": "Hlasovat mohou méně než tři lidé z 1. podání ruky autora, proto rozhodne správce."
+    },
+    "inactivityWarning": {
+      "title": "Váš profil v Social Organizer bude smazán",
+      "body": "Váš profil v Social Organizer bude smazán {{date}}, protože jste se 2 roky nepřihlásili. Pokud si ho chcete ponechat, stačí se přihlásit."
     }
   }
 }

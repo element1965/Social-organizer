@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Akışı genişlet",
     "feedCollapse": "Akışı daralt",
@@ -1800,8 +1801,8 @@
       "body": "Size bildirilen bir ihtiyaç kapandı."
     },
     "goalReached": {
-      "title": "Gerekli tutar bildirildi",
-      "body": "İhtiyacınız için bildirilen katılım gereken tutara ulaştı."
+      "title": "Niyetler tutara ulaştı",
+      "body": "İhtiyacınızdaki niyetler tutarın tamamını karşılıyor. Görmek için uygulamayı açın."
     },
     "connectionNew": {
       "title": "Yeni bağlantı isteği",
@@ -1820,8 +1821,8 @@
       "body": "İlk tokalaşmanızdaki bir kişi hesabını sildi."
     },
     "newParticipation": {
-      "title": "Yeni katılım",
-      "body": "İhtiyacınıza yeni katılım bildirildi. Kimin katıldığını görmek için uygulamayı açın."
+      "title": "Yeni niyetler",
+      "body": "İhtiyacınıza yeni niyetler bildirildi. Görmek için uygulamayı açın."
     },
     "cycleReminder": {
       "title": "3 gün sonra yeni döngü",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "Yeni döngü başladı",
       "body": "Katıldığınız bir ihtiyaç için 28 günlük yeni bir döngü başladı."
+    },
+    "skillMatchOffered": {
+      "title": "Eşleşme",
+      "body": "Ağınızdan biri ihtiyacınız olanı sunuyor. Görmek için uygulamayı açın."
+    },
+    "skillMatchWanted": {
+      "title": "Eşleşme",
+      "body": "Ağınızdan biri sunabileceğiniz şeyi arıyor. Görmek için uygulamayı açın."
+    },
+    "reviewOpened": {
+      "title": "Bir ihtiyaçla ilgili bildirimler",
+      "body": "{{name}} adlı kişinin ihtiyacı bildirildi. Bir şey biliyor musunuz?"
+    },
+    "reviewEscalated": {
+      "title": "Bir ihtiyaçla ilgili bildirimler",
+      "body": "Yazarın ilk tokalaşmasından üçten az kişi oy verebiliyor, bu yüzden yönetici karar verir."
+    },
+    "inactivityWarning": {
+      "title": "Social Organizer profiliniz silinecek",
+      "body": "2 yıldır giriş yapmadığınız için Social Organizer profiliniz {{date}} tarihinde silinecek. Korumak için giriş yapmanız yeterli."
     }
   }
 }

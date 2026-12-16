@@ -257,7 +257,8 @@
       "inviteTitle": "The network grows through people you know personally.",
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Laajenna syöte",
     "feedCollapse": "Pienennä syöte",
@@ -1800,8 +1801,8 @@
       "body": "Tarve, josta sait ilmoituksen, on suljettu."
     },
     "goalReached": {
-      "title": "Tarvittava summa ilmoitettu",
-      "body": "Tarpeeseesi ilmoitettu osallistuminen kattaa nyt tarvittavan summan."
+      "title": "Aikomukset kattavat summan",
+      "body": "Tarpeesi aikomukset kattavat koko summan. Avaa sovellus nähdäksesi."
     },
     "connectionNew": {
       "title": "Uusi yhteyspyyntö",
@@ -1820,8 +1821,8 @@
       "body": "Ensimmäiseen kädenpuristukseesi kuuluva henkilö on poistanut tilinsä."
     },
     "newParticipation": {
-      "title": "Uutta osallistumista",
-      "body": "Tarpeeseesi on ilmoitettu uutta osallistumista. Avaa sovellus nähdäksesi, ketkä osallistuvat."
+      "title": "Uusia aikomuksia",
+      "body": "Tarpeeseesi on ilmoitettu uusia aikomuksia. Avaa sovellus nähdäksesi ne."
     },
     "cycleReminder": {
       "title": "Uusi jakso 3 päivän kuluttua",
@@ -1830,6 +1831,26 @@
     "cycleStarted": {
       "title": "Uusi jakso alkoi",
       "body": "Tarpeelle, johon osallistut, on alkanut uusi 28 päivän jakso."
+    },
+    "skillMatchOffered": {
+      "title": "Osuma",
+      "body": "Joku verkostossasi tarjoaa sitä, mitä tarvitset. Avaa sovellus nähdäksesi."
+    },
+    "skillMatchWanted": {
+      "title": "Osuma",
+      "body": "Joku verkostossasi etsii sitä, mitä voit tarjota. Avaa sovellus nähdäksesi."
+    },
+    "reviewOpened": {
+      "title": "Ilmoituksia tarpeesta",
+      "body": "{{name}} on julkaissut tarpeen, josta on tehty ilmoituksia. Tiedätkö asiasta jotain?"
+    },
+    "reviewEscalated": {
+      "title": "Ilmoituksia tarpeesta",
+      "body": "Alle kolme henkilöä tekijän ensimmäisestä kädenpuristuksesta voi äänestää, joten ylläpitäjä päättää."
+    },
+    "inactivityWarning": {
+      "title": "Social Organizer -profiilisi poistetaan",
+      "body": "Social Organizer -profiilisi poistetaan {{date}}, koska et ole kirjautunut sisään 2 vuoteen. Jos haluat säilyttää sen, kirjaudu sisään."
     }
   }
 }

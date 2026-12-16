@@ -262,7 +262,8 @@
       "inviteBody": "Send an invitation to those you care about.",
       "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
       "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
     },
     "feedExpand": "Espandi il feed",
     "feedCollapse": "Comprimi il feed",
@@ -1820,8 +1821,8 @@
       "body": "Un bisogno di cui avevi ricevuto notifica è stato chiuso."
     },
     "goalReached": {
-      "title": "Importo necessario dichiarato",
-      "body": "Le partecipazioni dichiarate per il tuo bisogno hanno raggiunto l’importo necessario."
+      "title": "Le intenzioni hanno raggiunto l’importo",
+      "body": "Le intenzioni per il tuo bisogno coprono l’intero importo. Apri l’app per vedere."
     },
     "connectionNew": {
       "title": "Nuova richiesta di connessione",
@@ -1840,8 +1841,8 @@
       "body": "Una persona della tua prima stretta di mano ha eliminato il suo account."
     },
     "newParticipation": {
-      "title": "Nuova partecipazione",
-      "body": "Sono state dichiarate nuove partecipazioni al tuo bisogno. Apri l’app per vedere chi partecipa."
+      "title": "Nuove intenzioni",
+      "body": "Ci sono nuove intenzioni per il tuo bisogno. Apri l’app per vederle."
     },
     "cycleReminder": {
       "title": "Nuovo ciclo tra 3 giorni",
@@ -1850,6 +1851,26 @@
     "cycleStarted": {
       "title": "Nuovo ciclo iniziato",
       "body": "È iniziato un nuovo ciclo di 28 giorni per un bisogno a cui partecipi."
+    },
+    "skillMatchOffered": {
+      "title": "Corrispondenza",
+      "body": "Una persona della tua rete offre ciò di cui hai bisogno. Apri l’app per vedere."
+    },
+    "skillMatchWanted": {
+      "title": "Corrispondenza",
+      "body": "Una persona della tua rete cerca ciò che puoi offrire. Apri l’app per vedere."
+    },
+    "reviewOpened": {
+      "title": "Segnalazioni su un bisogno",
+      "body": "Alcune persone hanno segnalato un bisogno di {{name}}. Ne sai qualcosa?"
+    },
+    "reviewEscalated": {
+      "title": "Segnalazioni su un bisogno",
+      "body": "Meno di tre persone della prima stretta di mano dell’autore possono votare, quindi decide un admin."
+    },
+    "inactivityWarning": {
+      "title": "Il tuo profilo Social Organizer verrà eliminato",
+      "body": "Il tuo profilo Social Organizer verrà eliminato il {{date}} perché non accedi da 2 anni. Per conservarlo, basta accedere."
     }
   }
 }
