@@ -1,6 +1,6 @@
 # Social Organizer
 
-Social Organizer is a non-commercial, open-source utility for peer-to-peer mutual aid. People use it to inform each other of urgent or recurring financial needs and indicate whether and how much they're willing to contribute. They do this through their network of direct and indirect relationships. Arrangements and transfers happen directly between people. The utility never holds or moves money.
+Social Organizer is a non-commercial, open-source utility that helps people self-organize into a referential network for peer-to-peer mutual aid and direct cooperation. People use it to map their direct and indirect relationships, making existing but latent social connections visible. Through this network, they inform each other of urgent and recurring financial needs and indicate their willingness to contribute. The utility keeps a record of participants' activity. It neither holds nor transfers money. People make arrangements and transfer money directly outside the utility.
 
 It is the open-source utility of **EXODUS 2.0**, a digital societal innovation: direct peer-to-peer coordination of people who are already connected, without a central authority.
 
