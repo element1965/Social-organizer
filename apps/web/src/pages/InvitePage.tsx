@@ -132,17 +132,14 @@ export function InvitePage() {
   }, [i18n, inviteLoaded, inviterLanguage, languageReadyFor, linkedLanguage, token]);
 
   // Leaving the page gives the visitor's language back, unless they chose one here (the picker or `?lang=`
-  // saves it) or signed in through this invite: a newcomer goes on in the language they signed up in.
-  // Sign-in logs in and leaves the page in one step, so the cleanup reads the auth store, not this render.
-  const keepLanguage = useRef(cameThroughInvite);
-  keepLanguage.current = cameThroughInvite;
-  const seenAsGuest = useRef(false);
-  if (!isAuthenticated) seenAsGuest.current = true;
+  // saves it) or have just signed up: a newcomer goes on in the language they signed up in. A returning account
+  // gets its own language back. Read from the stores at cleanup: sign-in can log in and leave in one step.
   useEffect(() => () => {
     const borrowed = borrowedLanguage.current;
     borrowedLanguage.current = null;
-    const signedInHere = seenAsGuest.current && useAuth.getState().isAuthenticated;
-    if (!borrowed || keepLanguage.current || signedInHere || readSavedLanguage()) return;
+    const auth = useAuth.getState();
+    const newcomer = auth.isAuthenticated && isFirstRunPending(auth.userId);
+    if (!borrowed || newcomer || readSavedLanguage()) return;
     // The last change wins in i18next, so this also cancels a switch still loading its locale
     void i18n.changeLanguage(borrowed.own);
   }, [i18n]);
