@@ -94,6 +94,31 @@ export function setPendingInvite(token: string | null): void {
   }
 }
 
+const SIGNED_UP_FROM_INVITE_KEY = 'so.signedUpFromInvite';
+
+/**
+ * The account created at the last sign-in in this tab and the invite it was created from, or nothing. Every
+ * sign-in through `afterSignInPath` writes or clears it, so a first-run flag left from an older visit does not
+ * count. Session only: it survives the OAuth round trip in this tab, not the next start of the app.
+ */
+function rememberSignUpFromInvite(userId: string, inviteToken: string | null): void {
+  try {
+    if (inviteToken) window.sessionStorage.setItem(SIGNED_UP_FROM_INVITE_KEY, `${userId}:${inviteToken}`);
+    else window.sessionStorage.removeItem(SIGNED_UP_FROM_INVITE_KEY);
+  } catch {
+    /* storage blocked: the invite gives the visitor's own language back */
+  }
+}
+
+/** True when this account was created right now, by signing up from this invite (no account before). */
+export function signedUpFromInvite(userId: string | null, inviteToken: string): boolean {
+  try {
+    return !!userId && window.sessionStorage.getItem(SIGNED_UP_FROM_INVITE_KEY) === `${userId}:${inviteToken}`;
+  } catch {
+    return false;
+  }
+}
+
 /** The intro for a newcomer; `next` (a safe path) is where the name step continues to. */
 export function introPath(next?: string | null): string {
   const target = safePath(next);
@@ -164,12 +189,16 @@ export function telegramStartPath(startParam: string | null): string | null {
  * Where to go right after a sign-in. An invite target is opened first (the invite page sends a newcomer on to
  * the intro after accepting). A newcomer who came for a Need goes to that Need (through the name step) and is
  * offered the intro after taking part; any other target waits behind the intro for a new account.
+ * `isNew` starts the first run (an old account that never finished onboarding too); `created` is the server's
+ * own "this account was just created", which alone lets an invite keep its language for the newcomer.
  */
-export function afterSignInPath(userId: string, isNew: boolean, redirect?: string | null): string {
+export function afterSignInPath(userId: string, isNew: boolean, redirect?: string | null, created = isNew): string {
   const pendingNeed = takePendingSosPath();
   const pendingInvite = readPendingInvite();
   const target = safePath(redirect) ?? pendingNeed ?? (pendingInvite ? `/invite/${pendingInvite}` : null);
   if (isNew) markFirstRun(userId);
+  const inviteToken = target?.match(/^\/invite\/([\w-]+)/)?.[1] ?? null;
+  rememberSignUpFromInvite(userId, created ? inviteToken : null);
 
   if (target?.startsWith('/invite/')) return target;
   if (target && /^\/collection\/[\w-]+(?:[?#]|$)/.test(target)) {

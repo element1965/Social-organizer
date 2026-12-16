@@ -130,7 +130,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
     if (method) markLoginMethod(method);
     // Old accounts that never finished onboarding get the first run too
     const isNew = !!data.isNew || !(await isOnboarded(data.accessToken));
-    const path = afterSignInPath(data.userId, isNew, explicitRedirect);
+    const path = afterSignInPath(data.userId, isNew, explicitRedirect, !!data.isNew);
     login(data.accessToken, data.refreshToken, data.userId);
     navigate(path, { replace: true });
   };

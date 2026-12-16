@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { isTelegramWebApp } from '@so/tg-adapter';
@@ -18,6 +18,7 @@ import {
   isFirstRunPending,
   readPendingInvite as readPending,
   setPendingInvite as setPending,
+  signedUpFromInvite,
 } from '../components/onboarding/flow';
 import { useNetLabels } from '../components/onboarding/figureLabels';
 import {
@@ -37,7 +38,7 @@ import { clearInviteSrc, firstOpenOf, readInviteSrc, rememberInviteSrc } from '.
 import { SITE_ORIGIN, storeLinks, useDevice } from '../lib/device';
 import { QR_LOGO_LEVEL, qrLogo } from '../lib/qrLogo';
 import { IconApple, IconPlay } from '../components/site/icons';
-import { readSavedLanguage } from '../lib/i18n';
+import { freshLinkLanguage, readSavedLanguage, saveLanguage } from '../lib/i18n';
 
 /** Thin-space thousands, as everywhere in the app ("1 240"). */
 const num = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -86,7 +87,8 @@ export function InvitePage() {
   const [search] = useSearchParams();
   const { i18n } = useTranslation();
   const [languageReadyFor, setLanguageReadyFor] = useState<string | null>(null);
-  const linkedLanguage = linkLanguage(search.get('lang'));
+  // A `?lang=` this session has already applied (Back to an old entry) gives way to the saved choice
+  const linkedLanguage = freshLinkLanguage(search.get('lang'));
   const addressee = safeAddressee(search.get('to'));
   // Which way the link travelled (funnel only): `?src=` of the shared address, or the bot's Mini App
   const srcParam = inviteSrcParam(search.get('src'));
@@ -114,7 +116,9 @@ export function InvitePage() {
   const inviterLanguage = linkLanguage(invite.data?.inviter.language);
   const inviteLoaded = !!invite.data;
   // The language borrowed from the inviter for this visit, and the visitor's own language to give back.
-  const borrowedLanguage = useRef<{ own: string } | null>(null);
+  const borrowedLanguage = useRef<{ own: string; borrowed: string } | null>(null);
+  const tokenNow = useRef(token);
+  tokenNow.current = token;
   // Use the inviter's language as this visit's default without saving it as the visitor's choice.
   useEffect(() => {
     if (!inviteLoaded || languageReadyFor === token) return;
@@ -123,7 +127,9 @@ export function InvitePage() {
     const language = chosen ?? inviterLanguage;
     const own = i18n.language;
     // Decided before the switch: a locale already loaded (English always is) changes the language at once
-    if (!chosen && language && language !== own) borrowedLanguage.current ??= { own };
+    if (!chosen && language && language !== own) {
+      borrowedLanguage.current = { own: borrowedLanguage.current?.own ?? own, borrowed: language };
+    }
     const switching = language && language !== own ? i18n.changeLanguage(language) : Promise.resolve();
     void switching.then(() => {
       if (active) setLanguageReadyFor(token);
@@ -132,19 +138,31 @@ export function InvitePage() {
   }, [i18n, inviteLoaded, inviterLanguage, languageReadyFor, linkedLanguage, token]);
 
   // Leaving the page gives the visitor's language back, unless they chose one here (the picker or `?lang=`
-  // saves it) or have just signed up: a newcomer goes on in the language they signed up in. A returning account
-  // gets its own language back. Read from the stores at cleanup: sign-in can log in and leave in one step.
-  useEffect(() => () => {
+  // saves it) or have just signed up from this invite: a newcomer goes on in the language they signed up in, and
+  // it is saved like a pick, so the next start shows the language the account got. Saved only when the account
+  // has that language (a sign-up made elsewhere on the site may have taken another one). Any account that existed
+  // before gets its own language back, a stale first-run flag or not (flow.ts, signedUpFromInvite).
+  // Read from the stores at cleanup: sign-in can log in and leave in one step. A layout-effect cleanup runs
+  // before the next screen paints, so it never shows once in the inviter's language.
+  useLayoutEffect(() => () => {
     const borrowed = borrowedLanguage.current;
     borrowedLanguage.current = null;
+    if (!borrowed || readSavedLanguage()) return;
     const auth = useAuth.getState();
-    const newcomer = auth.isAuthenticated && isFirstRunPending(auth.userId);
-    if (!borrowed || newcomer || readSavedLanguage()) return;
+    const signedUp = auth.isAuthenticated && signedUpFromInvite(auth.userId, tokenNow.current);
+    const accountAgrees = account.current?.id === auth.userId && account.current?.language === borrowed.borrowed;
+    if (signedUp && accountAgrees) {
+      saveLanguage(borrowed.borrowed);
+      return;
+    }
     // The last change wins in i18next, so this also cancels a switch still loading its locale
     void i18n.changeLanguage(borrowed.own);
   }, [i18n]);
 
   const me = trpc.user.me.useQuery(undefined, { enabled: isRealUser, retry: 1 });
+  // The account's own language, for the cleanup below: the device keeps the invite's language only if it agrees
+  const account = useRef<{ id: string; language: string | null } | null>(null);
+  account.current = me.data ? { id: me.data.id, language: me.data.language } : null;
   const sessionDead = isRealUser && me.error?.data?.code === 'UNAUTHORIZED';
 
   // A stale session: drop it and show the guest screen

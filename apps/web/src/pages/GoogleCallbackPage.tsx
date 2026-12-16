@@ -129,7 +129,7 @@ export function GoogleCallbackPage() {
             const isNew = !!data.isNew || !(await isOnboarded(data.accessToken));
             // The person left the page while it was checked: neither sign in nor take them anywhere
             if (!mounted.current) return;
-            const path = afterSignInPath(data.userId, isNew, redirect);
+            const path = afterSignInPath(data.userId, isNew, redirect, !!data.isNew);
             login(data.accessToken, data.refreshToken, data.userId);
             navigate(path, { replace: true });
           }

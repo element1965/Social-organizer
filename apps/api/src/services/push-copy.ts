@@ -4,9 +4,9 @@ import { sendPushNotification, type WebPushPayload } from './push.service.js';
 
 export type PushKey = keyof typeof resources.en.push;
 
-/** The recipient's language as one of ours; anything unknown reads English. */
+/** The recipient's language as one of ours: the exact code, else its first two letters (a legacy `ru-RU`), else English. */
 export function pushLanguage(lang: string | null | undefined): SupportedLanguage {
-  return linkLanguage(lang) ?? 'en';
+  return linkLanguage(lang) ?? linkLanguage(lang?.trim().slice(0, 2)) ?? 'en';
 }
 
 /**
@@ -25,9 +25,18 @@ export function localizedPush(
   return { title: fill(copy?.title ?? fallback.title), body: fill(copy?.body ?? fallback.body), url };
 }
 
+// Serbian dates take the month in the genitive ("16. децембра"); ICU gives the nominative "децембар".
+const SERBIAN_MONTHS_GENITIVE = [
+  'јануара', 'фебруара', 'марта', 'априла', 'маја', 'јуна',
+  'јула', 'августа', 'септембра', 'октобра', 'новембра', 'децембра',
+];
+
 /** A long date ("16 December 2028") in the recipient's language, as the push copy around it. */
 export function pushDate(lang: string | null | undefined, date: Date): string {
-  return date.toLocaleDateString(pushLanguage(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const language = pushLanguage(lang);
+  // Serbian: genitive month and no closing period, which would double with the copy's own comma ("2028., јер")
+  if (language === 'sr') return `${date.getUTCDate()}. ${SERBIAN_MONTHS_GENITIVE[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  return date.toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
 /** One push per language: people who read the same language share one payload. */
