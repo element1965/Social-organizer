@@ -203,7 +203,7 @@ export async function runNeedDelivery(
 }
 
 export type RequestTarget =
-  | { channel: 'APP'; destinationOwned: boolean }
+  | { channel: 'APP'; destinationOwned: boolean; lang: string }
   | { channel: 'TELEGRAM'; telegramId: string };
 
 type RequestAuthorization = {
@@ -231,7 +231,7 @@ async function authorizeRequests(
     pushPlatform: destination?.kind === 'native' ? destination.platform : null,
     kind: notice.type === 'new' ? 'NEW_COLLECTION' : 'RE_NOTIFY',
   }));
-  const rows = await db.$queryRaw<Array<{ id: string; channel: Channel; telegramId: string | null; destinationOwned: boolean }>>`
+  const rows = await db.$queryRaw<Array<{ id: string; channel: Channel; telegramId: string | null; destinationOwned: boolean; language: string | null }>>`
     WITH requests AS MATERIALIZED (
       SELECT * FROM jsonb_to_recordset(${JSON.stringify(inputs)}::jsonb)
         AS r(
@@ -255,7 +255,7 @@ async function authorizeRequests(
       WHERE d."eventKey" LIKE 'col:%:new' AND d."createdAt" >= ${dbClock} - interval '7 days'
       GROUP BY d."userId"
     ), eligible AS (
-      SELECT r.id, u."notifyChannel", telegram."platformId" AS "telegramId",
+      SELECT r.id, u.language, u."notifyChannel", telegram."platformId" AS "telegramId",
         EXISTS (SELECT 1 FROM push_subscriptions WHERE "userId" = u.id)
         OR EXISTS (SELECT 1 FROM native_push_tokens WHERE "userId" = u.id) AS "hasPush",
         CASE r."pushKind"
@@ -302,11 +302,11 @@ async function authorizeRequests(
         ELSE 'APP'
       END AS channel FROM eligible
     )
-    SELECT id, channel, "telegramId", "destinationOwned" FROM routed
+    SELECT id, channel, "telegramId", "destinationOwned", language FROM routed
     WHERE (channel = 'APP' AND "hasPush") OR channel = 'TELEGRAM'
   `;
-  return new Map(rows.map(({ id, channel, telegramId, destinationOwned }) => [
-    id, channel === 'APP' ? { channel, destinationOwned } : { channel, telegramId: telegramId! },
+  return new Map(rows.map(({ id, channel, telegramId, destinationOwned, language }) => [
+    id, channel === 'APP' ? { channel, destinationOwned, lang: language || 'en' } : { channel, telegramId: telegramId! },
   ]));
 }
 

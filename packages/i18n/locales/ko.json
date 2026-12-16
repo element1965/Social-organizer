@@ -1765,5 +1765,51 @@
     "sheetTitle": "휴대폰용 앱",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "새 필요",
+      "body": "네트워크의 한 사람이 필요를 알렸어요."
+    },
+    "needReminder": {
+      "title": "알림",
+      "body": "네트워크에 아직 열려 있는 필요가 있어요."
+    },
+    "needClosed": {
+      "title": "필요가 닫혔어요",
+      "body": "알림을 받은 필요가 닫혔어요."
+    },
+    "goalReached": {
+      "title": "필요한 금액이 등록됐어요",
+      "body": "내 필요에 등록된 참여 금액이 필요한 금액에 도달했어요."
+    },
+    "connectionNew": {
+      "title": "새 연결 요청",
+      "body": "나와 연결하고 싶어 하는 사람이 있어요. 앱을 열어 답해 주세요."
+    },
+    "connectionAccepted": {
+      "title": "요청이 수락됐어요",
+      "body": "내 연결 요청이 수락됐어요."
+    },
+    "connectionDeclined": {
+      "title": "요청이 거절됐어요",
+      "body": "내 연결 요청이 거절됐어요."
+    },
+    "networkMemberLeft": {
+      "title": "누군가 네트워크를 떠났어요",
+      "body": "내 1차 악수에 해당하는 사람이 계정을 삭제했어요."
+    },
+    "newParticipation": {
+      "title": "새 참여",
+      "body": "내 필요에 새 참여가 등록됐어요. 앱을 열어 누가 참여하는지 확인하세요."
+    },
+    "cycleReminder": {
+      "title": "3일 후 새 주기 시작",
+      "body": "참여 중인 필요의 새 28일 주기가 3일 후에 시작돼요."
+    },
+    "cycleStarted": {
+      "title": "새 주기가 시작됐어요",
+      "body": "참여 중인 필요의 새 28일 주기가 시작됐어요."
+    }
   }
 }

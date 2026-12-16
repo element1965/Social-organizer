@@ -1765,5 +1765,51 @@
     "sheetTitle": "Aplikasi untuk ponsel",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Kebutuhan baru",
+      "body": "Seseorang di jaringan Anda telah melaporkan sebuah kebutuhan."
+    },
+    "needReminder": {
+      "title": "Pengingat",
+      "body": "Sebuah kebutuhan di jaringan Anda masih terbuka."
+    },
+    "needClosed": {
+      "title": "Kebutuhan ditutup",
+      "body": "Kebutuhan yang pernah diberitahukan kepada Anda telah ditutup."
+    },
+    "goalReached": {
+      "title": "Jumlah yang dibutuhkan telah dilaporkan",
+      "body": "Partisipasi yang dilaporkan untuk kebutuhan Anda telah mencapai jumlah yang diperlukan."
+    },
+    "connectionNew": {
+      "title": "Permintaan koneksi baru",
+      "body": "Seseorang ingin terhubung dengan Anda. Buka aplikasi untuk menanggapi."
+    },
+    "connectionAccepted": {
+      "title": "Permintaan diterima",
+      "body": "Permintaan koneksi Anda telah diterima."
+    },
+    "connectionDeclined": {
+      "title": "Permintaan ditolak",
+      "body": "Permintaan koneksi Anda telah ditolak."
+    },
+    "networkMemberLeft": {
+      "title": "Seseorang keluar dari jaringan",
+      "body": "Seseorang dari jabat tangan pertama Anda telah menghapus akunnya."
+    },
+    "newParticipation": {
+      "title": "Partisipasi baru",
+      "body": "Ada partisipasi baru yang dilaporkan untuk kebutuhan Anda. Buka aplikasi untuk melihat siapa yang berpartisipasi."
+    },
+    "cycleReminder": {
+      "title": "Siklus baru dalam 3 hari",
+      "body": "Kebutuhan yang Anda ikuti akan memulai siklus 28 hari baru dalam 3 hari."
+    },
+    "cycleStarted": {
+      "title": "Siklus baru dimulai",
+      "body": "Kebutuhan yang Anda ikuti telah memulai siklus 28 hari baru."
+    }
   }
 }

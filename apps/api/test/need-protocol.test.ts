@@ -589,12 +589,18 @@ describe('Need concurrency regressions', () => {
   it('records push delivery only when at least one device accepts the handoff', async () => {
     const { member, need } = await setup('notice-push', { status: 'CLOSED' });
     const endpoint = 'https://fcm.googleapis.com/fcm/send/test-notice';
+    await db.user.update({ where: { id: member }, data: { language: 'ru' } });
     await db.pushSubscription.createMany({ data: ['a', 'b'].map((suffix) => ({
       userId: member, endpoint: endpoint + suffix, p256dh: 'test', auth: 'test',
     })) });
     await enqueueNeedNotice(db, 'closed', need.id, 0, [member]);
     webPushTransport.mockRejectedValueOnce({ statusCode: 503 }).mockRejectedValueOnce({ statusCode: 503 });
     await dispatchPendingNeedNotices(db, ['closed'], need.id);
+    expect(webPushTransport).toHaveBeenCalledWith(expect.objectContaining({ endpoint: endpoint + 'a' }), JSON.stringify({
+      title: 'Потребность закрыта',
+      body: 'Потребность, о которой вы получили уведомление, закрыта.',
+      url: `${WEB_APP_URL}/collection/${need.id}`,
+    }), expect.anything());
     const receipt = `col:${need.id}:closed`;
     const pending = `need-notice:closed:${need.id}:0`;
     expect(await db.notificationDelivery.findMany({ where: { userId: member }, select: { eventKey: true } }))
@@ -811,7 +817,7 @@ describe('Need concurrency regressions', () => {
     try {
       await Promise.race([claimed.promise, running.then(() => { throw new Error('Worker skipped claiming the request'); })]);
       await db.pushSubscription.create({ data: { userId: app, endpoint, p256dh: 'key', auth: 'key' } });
-      await db.user.update({ where: { id: app }, data: { notifyChannel: 'APP' } });
+      await db.user.update({ where: { id: app }, data: { notifyChannel: 'APP', language: 'ru' } });
       await db.user.update({ where: { id: muted }, data: { notifyNewCollections: false } });
       await db.platformAccount.update({
         where: { platform_platformId: { platform: 'TELEGRAM', platformId: `test-${changedChat}` } },
@@ -824,7 +830,11 @@ describe('Need concurrency regressions', () => {
       await running;
       expect(sendsTo('current-telegram-chat')).toHaveLength(1);
       for (const id of circle) expect(sendsTo(`test-${id}`)).toHaveLength(0);
-      expect(webPushTransport).toHaveBeenCalledWith(expect.objectContaining({ endpoint }), expect.any(String), expect.anything());
+      expect(webPushTransport).toHaveBeenCalledWith(expect.objectContaining({ endpoint }), JSON.stringify({
+        title: 'Новая потребность',
+        body: 'Кто-то в вашей сети сообщил о потребности.',
+        url: `${WEB_APP_URL}/collection/${need.id}`,
+      }), expect.anything());
       expect(await db.notificationDelivery.findMany({
         where: { eventKey }, select: { userId: true, channel: true }, orderBy: { userId: 'asc' },
       })).toEqual([{ userId: changedChat, channel: 'TELEGRAM' }, { userId: app, channel: 'APP' }]);

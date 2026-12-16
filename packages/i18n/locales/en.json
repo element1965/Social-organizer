@@ -1785,5 +1785,51 @@
     "sheetTitle": "App for your phone",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "New Need",
+      "body": "Someone in your network has reported a Need."
+    },
+    "needReminder": {
+      "title": "Reminder",
+      "body": "A Need in your network is still open."
+    },
+    "needClosed": {
+      "title": "Need closed",
+      "body": "A Need you were notified about has been closed."
+    },
+    "goalReached": {
+      "title": "Amount reported",
+      "body": "Participation reported in your Need has reached the amount needed."
+    },
+    "connectionNew": {
+      "title": "New connection request",
+      "body": "Someone wants to connect with you. Open the app to answer."
+    },
+    "connectionAccepted": {
+      "title": "Request accepted",
+      "body": "Your connection request was accepted."
+    },
+    "connectionDeclined": {
+      "title": "Request declined",
+      "body": "Your connection request was declined."
+    },
+    "networkMemberLeft": {
+      "title": "Someone left",
+      "body": "A person from your 1st handshake deleted their account."
+    },
+    "newParticipation": {
+      "title": "New Participation",
+      "body": "People reported Participation in your Need. Open the app to see them."
+    },
+    "cycleReminder": {
+      "title": "New cycle in 3 days",
+      "body": "A Need you take part in (every 28 days) starts a new cycle in 3 days."
+    },
+    "cycleStarted": {
+      "title": "New cycle started",
+      "body": "A Need you take part in (every 28 days) has started a new cycle."
+    }
   }
 }

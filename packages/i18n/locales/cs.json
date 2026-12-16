@@ -1825,5 +1825,51 @@
     "sheetTitle": "Aplikace do telefonu",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nová potřeba",
+      "body": "Někdo z vaší sítě oznámil potřebu."
+    },
+    "needReminder": {
+      "title": "Připomenutí",
+      "body": "Potřeba ve vaší síti je stále otevřená."
+    },
+    "needClosed": {
+      "title": "Potřeba uzavřena",
+      "body": "Potřeba, na kterou jste byli upozorněni, byla uzavřena."
+    },
+    "goalReached": {
+      "title": "Potřebná částka přislíbena",
+      "body": "Nahlášená účast na vaší potřebě už pokrývá potřebnou částku."
+    },
+    "connectionNew": {
+      "title": "Nová žádost o propojení",
+      "body": "Někdo se s vámi chce propojit. Otevřete aplikaci a odpovězte."
+    },
+    "connectionAccepted": {
+      "title": "Žádost přijata",
+      "body": "Vaše žádost o propojení byla přijata."
+    },
+    "connectionDeclined": {
+      "title": "Žádost zamítnuta",
+      "body": "Vaše žádost o propojení byla zamítnuta."
+    },
+    "networkMemberLeft": {
+      "title": "Někdo opustil síť",
+      "body": "Člověk z vašeho 1. podání ruky smazal svůj účet."
+    },
+    "newParticipation": {
+      "title": "Nová účast",
+      "body": "Někdo nahlásil účast na vaší potřebě. V aplikaci uvidíte, kdo to byl."
+    },
+    "cycleReminder": {
+      "title": "Nový cyklus za 3 dny",
+      "body": "Za 3 dny začne nový 28denní cyklus potřeby, na které se podílíte."
+    },
+    "cycleStarted": {
+      "title": "Začal nový cyklus",
+      "body": "Začal nový 28denní cyklus potřeby, na které se podílíte."
+    }
   }
 }

@@ -1765,5 +1765,51 @@
     "sheetTitle": "Ứng dụng điện thoại",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nhu cầu mới",
+      "body": "Một người trong mạng lưới của bạn đã thông báo một nhu cầu."
+    },
+    "needReminder": {
+      "title": "Nhắc nhở",
+      "body": "Một nhu cầu trong mạng lưới của bạn vẫn đang mở."
+    },
+    "needClosed": {
+      "title": "Nhu cầu đã đóng",
+      "body": "Một nhu cầu mà bạn từng nhận thông báo đã được đóng."
+    },
+    "goalReached": {
+      "title": "Đã khai báo đủ số tiền cần thiết",
+      "body": "Số tiền tham gia đã khai báo cho nhu cầu của bạn đạt mức cần thiết."
+    },
+    "connectionNew": {
+      "title": "Yêu cầu kết nối mới",
+      "body": "Có người muốn kết nối với bạn. Hãy mở ứng dụng để trả lời."
+    },
+    "connectionAccepted": {
+      "title": "Yêu cầu đã được chấp nhận",
+      "body": "Yêu cầu kết nối của bạn đã được chấp nhận."
+    },
+    "connectionDeclined": {
+      "title": "Yêu cầu đã bị từ chối",
+      "body": "Yêu cầu kết nối của bạn đã bị từ chối."
+    },
+    "networkMemberLeft": {
+      "title": "Có người rời mạng lưới",
+      "body": "Một người trong nhóm bắt tay thứ nhất của bạn đã xóa tài khoản."
+    },
+    "newParticipation": {
+      "title": "Có người tham gia mới",
+      "body": "Có người mới đăng ký tham gia vào nhu cầu của bạn. Hãy mở ứng dụng để xem họ là ai."
+    },
+    "cycleReminder": {
+      "title": "Chu kỳ mới sau 3 ngày",
+      "body": "Một nhu cầu bạn đang tham gia sẽ bắt đầu chu kỳ 28 ngày mới sau 3 ngày nữa."
+    },
+    "cycleStarted": {
+      "title": "Chu kỳ mới đã bắt đầu",
+      "body": "Một nhu cầu bạn đang tham gia đã bắt đầu chu kỳ 28 ngày mới."
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { WEB_APP_URL } from '../deployment.js';
 import type { PrismaClient } from '@so/db';
+import { linkLanguage, resources } from '@so/i18n';
 import { sendTelegramMessageOutcome, sendTgMessages, type TgReplyMarkup } from './telegram-bot.service.js';
 import { sendPushNotification, type WebPushPayload } from './push.service.js';
 import {
@@ -33,7 +34,7 @@ export interface OutgoingEvent {
   key: string;
   kind: EventKind;
   /** Short push: a reason to open the app, without contacts, amounts or details of the problem */
-  push: WebPushPayload;
+  push: (lang: string) => WebPushPayload;
   /** Telegram text in the person's language (null = nothing to send there) */
   telegram: (lang: string) => { text: string; replyMarkup?: TgReplyMarkup } | null;
 }
@@ -125,11 +126,14 @@ export const TELEGRAM_BATCH_DELAY_MS = 1050;
 
 export type NeedRequestMessage = TgBroadcastMessage & { delivery: NeedDelivery };
 
-export function requestPushPayload({ type, collectionId }: NeedNotice): WebPushPayload {
-  const url = `${WEB_APP_URL}/collection/${collectionId}`;
-  return type === 'repeat'
-    ? { title: 'Reminder', body: 'A Need in your network is still open.', url }
-    : { title: 'New Need', body: 'Someone in your network has reported a Need.', url };
+export function localizedPush(lang: string, key: keyof typeof resources.en.push, url: string): WebPushPayload {
+  const copy = resources[linkLanguage(lang) ?? 'en'].push?.[key];
+  const fallback = resources.en.push[key];
+  return { title: copy?.title ?? fallback.title, body: copy?.body ?? fallback.body, url };
+}
+
+export function requestPushPayload(lang: string, { type, collectionId }: NeedNotice): WebPushPayload {
+  return localizedPush(lang, type === 'repeat' ? 'needReminder' : 'newNeed', `${WEB_APP_URL}/collection/${collectionId}`);
 }
 
 export function deliverNeedRequestBatch(db: PrismaClient, messages: NeedRequestMessage[]) {
@@ -144,22 +148,21 @@ export function deliverNeedRequestBatch(db: PrismaClient, messages: NeedRequestM
 
       let authorizedPush = false;
       const { userId, notice } = msg.delivery;
-      const payload = msg.requestPush ?? requestPushPayload(notice);
-      const sendPush = async () =>
-        (await sendPushNotification(db, [userId], payload, async (destination) => {
+      const sendPush = async (lang: string) =>
+        (await sendPushNotification(db, [userId], requestPushPayload(lang, notice), async (destination) => {
           const current = await refresh(destination);
           if (current?.channel !== 'APP') return false;
           if (!current.destinationOwned) return 'skip';
           authorizedPush = true;
           return true;
         })).get(userId) ?? 'retired';
-      let outcome = await sendPush();
+      let outcome = await sendPush(target.lang);
       // Settings may have changed again while the push service loaded device endpoints.
       const current = authorizedPush ? undefined : await refresh();
       if (current?.channel === 'TELEGRAM') return sendTelegram(current.telegramId);
       if (current?.channel === 'APP') {
         // A reachable app target can have a replacement device that the first lookup missed.
-        outcome = await sendPush();
+        outcome = await sendPush(current.lang);
         if (!authorizedPush && outcome === 'retired') outcome = 'retry';
       }
       return { channel: 'APP', outcome };
@@ -181,7 +184,7 @@ async function deliverRequests(
     const copy = event.telegram(target?.lang ?? 'en');
     if (!copy) continue; // Need requests have Telegram copy in every supported language.
     const message = {
-      ...copy, telegramId: target?.telegramId ?? '', requestPush: event.push,
+      ...copy, telegramId: target?.telegramId ?? '',
       delivery: { userId, eventKey: event.key, notice },
     };
     (target?.channel === 'TELEGRAM' ? telegram : app).push(message);
@@ -253,11 +256,12 @@ export async function deliverMany(
       tgMessages.push({ telegramId: target.telegramId, ...tgMessage, delivery });
     } else if (delivery) {
       const result = await runNeedDelivery(db, delivery, 'APP', async (beforeHandoff) =>
-        (await sendPushNotification(db, [userId], event.push, beforeHandoff)).get(userId) ?? 'retired');
+        (await sendPushNotification(db, [userId], event.push(target.lang), beforeHandoff)).get(userId) ?? 'retired');
       outcomes.set(userId, result);
     } else {
-      const k = JSON.stringify(event.push);
-      const group = pushByPayload.get(k) ?? { payload: event.push, userIds: [] };
+      const payload = event.push(target.lang);
+      const k = JSON.stringify(payload);
+      const group = pushByPayload.get(k) ?? { payload, userIds: [] };
       group.userIds.push(userId);
       pushByPayload.set(k, group);
     }

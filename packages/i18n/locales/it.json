@@ -1805,5 +1805,51 @@
     "sheetTitle": "L'app per il telefono",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nuovo bisogno",
+      "body": "Una persona della tua rete ha segnalato un bisogno."
+    },
+    "needReminder": {
+      "title": "Promemoria",
+      "body": "Un bisogno nella tua rete è ancora aperto."
+    },
+    "needClosed": {
+      "title": "Bisogno chiuso",
+      "body": "Un bisogno di cui avevi ricevuto notifica è stato chiuso."
+    },
+    "goalReached": {
+      "title": "Importo necessario dichiarato",
+      "body": "Le partecipazioni dichiarate per il tuo bisogno hanno raggiunto l’importo necessario."
+    },
+    "connectionNew": {
+      "title": "Nuova richiesta di connessione",
+      "body": "Qualcuno vuole connettersi con te. Apri l’app per rispondere."
+    },
+    "connectionAccepted": {
+      "title": "Richiesta accettata",
+      "body": "La tua richiesta di connessione è stata accettata."
+    },
+    "connectionDeclined": {
+      "title": "Richiesta rifiutata",
+      "body": "La tua richiesta di connessione è stata rifiutata."
+    },
+    "networkMemberLeft": {
+      "title": "Qualcuno ha lasciato la rete",
+      "body": "Una persona della tua prima stretta di mano ha eliminato il suo account."
+    },
+    "newParticipation": {
+      "title": "Nuova partecipazione",
+      "body": "Sono state dichiarate nuove partecipazioni al tuo bisogno. Apri l’app per vedere chi partecipa."
+    },
+    "cycleReminder": {
+      "title": "Nuovo ciclo tra 3 giorni",
+      "body": "Tra 3 giorni inizierà un nuovo ciclo di 28 giorni per un bisogno a cui partecipi."
+    },
+    "cycleStarted": {
+      "title": "Nuovo ciclo iniziato",
+      "body": "È iniziato un nuovo ciclo di 28 giorni per un bisogno a cui partecipi."
+    }
   }
 }

@@ -1765,5 +1765,51 @@
     "sheetTitle": "手机应用",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "新需求",
+      "body": "你的人际网络中有人报告了一项需求。"
+    },
+    "needReminder": {
+      "title": "提醒",
+      "body": "你的人际网络中有一项需求仍未关闭。"
+    },
+    "needClosed": {
+      "title": "需求已关闭",
+      "body": "你收到过通知的一项需求已关闭。"
+    },
+    "goalReached": {
+      "title": "已申报所需金额",
+      "body": "为你的需求申报的参与金额已达到所需金额。"
+    },
+    "connectionNew": {
+      "title": "新的连接申请",
+      "body": "有人想与你建立连接。请打开应用回复。"
+    },
+    "connectionAccepted": {
+      "title": "申请已接受",
+      "body": "你的连接申请已被接受。"
+    },
+    "connectionDeclined": {
+      "title": "申请已拒绝",
+      "body": "你的连接申请已被拒绝。"
+    },
+    "networkMemberLeft": {
+      "title": "有人离开了网络",
+      "body": "你第 1 次握手范围内的一位成员注销了账号。"
+    },
+    "newParticipation": {
+      "title": "新的参与",
+      "body": "有人报告了对你需求的新参与。打开应用查看参与者。"
+    },
+    "cycleReminder": {
+      "title": "3 天后开始新一轮",
+      "body": "你参与的一项需求将在 3 天后开始新的 28 天周期。"
+    },
+    "cycleStarted": {
+      "title": "新一轮已开始",
+      "body": "你参与的一项需求已开始新的 28 天周期。"
+    }
   }
 }

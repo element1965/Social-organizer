@@ -1785,5 +1785,51 @@
     "sheetTitle": "App for telefonen",
     "play": "Google Play",
     "appstore": "App Store"
+  },
+  "push": {
+    "newNeed": {
+      "title": "Nytt behov",
+      "body": "Noen i nettverket ditt har meldt inn et behov."
+    },
+    "needReminder": {
+      "title": "Påminnelse",
+      "body": "Et behov i nettverket ditt er fortsatt åpent."
+    },
+    "needClosed": {
+      "title": "Behovet er lukket",
+      "body": "Et behov du fikk varsel om, er lukket."
+    },
+    "goalReached": {
+      "title": "Nødvendig beløp er meldt inn",
+      "body": "Den innmeldte deltakelsen i behovet ditt har nådd det nødvendige beløpet."
+    },
+    "connectionNew": {
+      "title": "Ny tilkoblingsforespørsel",
+      "body": "Noen ønsker å koble seg til deg. Åpne appen for å svare."
+    },
+    "connectionAccepted": {
+      "title": "Forespørsel godtatt",
+      "body": "Tilkoblingsforespørselen din er godtatt."
+    },
+    "connectionDeclined": {
+      "title": "Forespørsel avslått",
+      "body": "Tilkoblingsforespørselen din er avslått."
+    },
+    "networkMemberLeft": {
+      "title": "Noen forlot nettverket",
+      "body": "En person fra ditt første håndtrykk har slettet kontoen sin."
+    },
+    "newParticipation": {
+      "title": "Ny deltakelse",
+      "body": "Det er meldt inn ny deltakelse i behovet ditt. Åpne appen for å se hvem som deltar."
+    },
+    "cycleReminder": {
+      "title": "Ny syklus om 3 dager",
+      "body": "Om 3 dager starter en ny 28-dagerssyklus for et behov du deltar i."
+    },
+    "cycleStarted": {
+      "title": "Ny syklus er i gang",
+      "body": "En ny 28-dagerssyklus har startet for et behov du deltar i."
+    }
   }
 }
