@@ -159,7 +159,10 @@
       "peopleShort_few": "{{count}} persoane",
       "peopleShort_one": "{{count}} persoană",
       "peopleShort_other": "{{count}} de persoane",
-      "empty": "Rețeaua ta începe cu o persoană pe care o cunoști"
+      "empty": "Rețeaua ta începe cu o persoană pe care o cunoști",
+      "summary_few": "Your network: {{people}} members, intentions {{amount}}",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "prima",
@@ -252,7 +255,14 @@
       "ok": "Grozav",
       "unlockedBody": "În cercul și în rețeaua ta sunt acum destui oameni. Când e nevoie, deschide fila „{{tab}}”: mesajul va merge pe strângeri de mână.",
       "firstNeedBody": "Mesajul despre nevoia ta merge pe strângeri de mână, de la cei mai apropiați la cei mai îndepărtați. Cine hotărăște să participe apare pe pagina nevoii și în chatul participanților.",
-      "firstPartBody": "Ai anunțat participarea. Ce faci mai departe și cum, stabilești direct cu autorul, în chatul participanților."
+      "firstPartBody": "Ai anunțat participarea. Ce faci mai departe și cum, stabilești direct cu autorul, în chatul participanților.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Extinde fluxul",
     "feedCollapse": "Restrânge fluxul",
@@ -266,7 +276,8 @@
       "title": "Așteptăm confirmarea de la {{name}}",
       "text": "După ce {{name}} confirmă că vă cunoașteți, aici apar oamenii pe care {{name}} îi cunoaște și cunoscuții lor.",
       "remindText": "Salut, {{name}}! Sunt acum în Social Organizer. Te rog, confirmă că ne cunoaștem."
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

@@ -27,6 +27,12 @@ vi.mock('../src/services/mail.service.js', async (importOriginal) => ({
   sendMail: vi.fn(async (msg: { to: string; text: string }) => { sent.push(msg); }),
 }));
 
+vi.mock('../src/services/google.service.js', () => ({
+  verifyGoogleIdToken: async (token: string) => token === 'signup-language'
+    ? { sub: 'signup-language-google', email: 'signup-google@test.local', email_verified: true, name: 'Google User' }
+    : null,
+}));
+
 const { appRouter } = await import('../src/routers/index.js');
 const { EMAIL_CODE_MAX_ATTEMPTS } = await import('../src/services/email-code.service.js');
 const { verifyToken, tokenIssuedMs, createRefreshToken } = await import('../src/services/auth.service.js');
@@ -86,6 +92,41 @@ async function codeOf(promise: Promise<unknown>): Promise<string> {
     return (err as { message?: string }).message?.split(':')[0] ?? 'ERR';
   }
 }
+
+describe('sign-up language', () => {
+  const savedLanguage = async (userId: string) =>
+    (await db.user.findUniqueOrThrow({ where: { id: userId }, select: { language: true } })).language;
+
+  it('uses the Google sign-up language on creation only', async () => {
+    const idToken = 'signup-language';
+    const created = await caller().auth.loginWithGoogle({ idToken, language: 'ru' });
+    expect(created.isNew).toBe(true);
+    const signedIn = await caller().auth.loginWithGoogle({ idToken, language: 'fr' });
+    expect(signedIn).toMatchObject({ isNew: false, userId: created.userId });
+    expect(await savedLanguage(created.userId)).toBe('ru');
+  });
+
+  it('uses the Apple sign-up language on creation only', async () => {
+    const apple = { sub: 'signup-language-apple', email: null, email_verified: false };
+    const created = await findOrCreateAppleUser(db, apple, 'Apple User', undefined, [], undefined, 'pl');
+    expect(created.isNew).toBe(true);
+    const signedIn = await findOrCreateAppleUser(db, apple, 'Apple User', undefined, [], undefined, 'ru');
+    expect(signedIn).toMatchObject({ isNew: false, userId: created.userId });
+    expect(await savedLanguage(created.userId)).toBe('pl');
+  });
+
+  it('uses the e-mail sign-up language on creation only', async () => {
+    const email = 'signup-email@test.local';
+    const code = '909123';
+    await issueCode(email, code);
+    const created = await caller().auth.verifyEmailCode({ email, code, language: 'es' });
+    expect(created.isNew).toBe(true);
+    await issueCode(email, '909124');
+    const signedIn = await caller().auth.verifyEmailCode({ email, code: '909124', language: 'ru' });
+    expect(signedIn).toMatchObject({ isNew: false, userId: created.userId });
+    expect(await savedLanguage(created.userId)).toBe('es');
+  });
+});
 
 describe('e-mail codes', () => {
   it('never compares more than the attempt cap, however many guesses run at once', async () => {

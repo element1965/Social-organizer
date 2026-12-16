@@ -1,4 +1,5 @@
 import { firstTouchCampaign } from '../../lib/campaign';
+import { useCurrentLanguage } from '../profile/LanguageSheet';
 import { TELEGRAM_BOT_USERNAME, APPLE_RETURN_URL, GOOGLE_RETURN_URL } from '../../lib/deployment';
 /*
  * Every sign-in path of the app in one hook, shared by the Login and Invite screens.
@@ -79,6 +80,7 @@ export interface UseSignInOptions {
 
 export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInOptions = {}) {
   const { t, i18n } = useTranslation();
+  const language = useCurrentLanguage();
   const navigate = useNavigate();
   const login = useAuth((s) => s.login);
   const inTelegram = isTelegramWebApp();
@@ -193,7 +195,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
   const submitCode = (email: string, value: string) => {
     if (value.length !== 6 || verifyCode.isPending) return;
     setError('');
-    verifyCode.mutate({ email: email.trim(), code: value, campaign: firstTouchCampaign() });
+    verifyCode.mutate({ email: email.trim(), code: value, campaign: firstTouchCampaign(), language });
   };
 
   // ---- Password: sign-in only, for accounts created with a password (only via /login?mode=password).
@@ -281,7 +283,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
         scope: 'openid email profile',
         nonce: Math.random().toString(36).slice(2),
         // p: the callback page sends iOS back by the URL scheme and Android by an intent:// link
-        state: JSON.stringify({ native: '1', p: Capacitor.getPlatform(), campaign: firstTouchCampaign() }),
+        state: JSON.stringify({ native: '1', p: Capacitor.getPlatform(), campaign: firstTouchCampaign(), language }),
       });
       Browser.open({ url: `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}` });
       return;
@@ -299,10 +301,10 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
       nonce: randomHex(),
       prompt: 'select_account',
       // s: checked against this tab's copy on return (login CSRF); r: the ?redirect= to come back to
-      state: JSON.stringify({ s: newGoogleState(), r: explicitRedirect ?? undefined }),
+      state: JSON.stringify({ s: newGoogleState(), r: explicitRedirect ?? undefined, language }),
     });
     window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
-  }, [t, inTelegram, sosId, explicitRedirect, setError]);
+  }, [t, inTelegram, sosId, explicitRedirect, language, setError]);
 
   // ---- Apple ----
   const handleApple = useCallback(() => {
@@ -316,7 +318,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
     saveSignInRedirect(explicitRedirect);
     markLoginMethod('apple');
     // state.p tells the backend where to bounce the result; inv carries the invite through the round-trip
-    const stateObj = { p: Capacitor.getPlatform(), inv: pendingInviteToken || undefined, campaign: firstTouchCampaign() };
+    const stateObj = { p: Capacitor.getPlatform(), inv: pendingInviteToken || undefined, campaign: firstTouchCampaign(), language };
     const params = new URLSearchParams({
       response_type: 'code id_token',
       response_mode: 'form_post',
@@ -329,7 +331,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
     const url = `https://appleid.apple.com/auth/authorize?${params.toString()}`;
     if (Capacitor.isNativePlatform()) Browser.open({ url });
     else window.location.href = url;
-  }, [t, inTelegram, pendingInviteToken, sosId, explicitRedirect, setError]);
+  }, [t, inTelegram, pendingInviteToken, sosId, explicitRedirect, language, setError]);
 
   // ---- Which buttons, in which order ----
   const device = detectDevice();

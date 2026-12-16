@@ -157,7 +157,9 @@
       "people_other": "आपके नेटवर्क में {{count}} लोग",
       "peopleShort_one": "{{count}} व्यक्ति",
       "peopleShort_other": "{{count}} लोग",
-      "empty": "आपका नेटवर्क एक परिचित व्यक्ति से शुरू होता है"
+      "empty": "आपका नेटवर्क एक परिचित व्यक्ति से शुरू होता है",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "पहला",
@@ -249,7 +251,13 @@
       "ok": "बहुत अच्छा",
       "unlockedBody": "आपके वृत्त और नेटवर्क में अब पर्याप्त लोग हैं। जब ज़रूरत पड़े, “{{tab}}” टैब खोलें: सूचना हाथ मिलाने के रास्ते आगे बढ़ेगी।",
       "firstNeedBody": "आपकी ज़रूरत की सूचना हाथ मिलाने के रास्ते आगे बढ़ती है, निकटतम से दूर तक। जो भागीदारी का निर्णय लेगा, वह ज़रूरत के पन्ने पर और भागीदारों की चैट में दिखेगा।",
-      "firstPartBody": "आपने भागीदारी की जानकारी दी है। आगे क्या और कैसे करना है, यह आप ज़रूरत बताने वाले से सीधे, भागीदारों की चैट में तय करते हैं।"
+      "firstPartBody": "आपने भागीदारी की जानकारी दी है। आगे क्या और कैसे करना है, यह आप ज़रूरत बताने वाले से सीधे, भागीदारों की चैट में तय करते हैं।",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "फ़ीड फैलाएँ",
     "feedCollapse": "फ़ीड समेटें",
@@ -263,7 +271,8 @@
       "title": "इंतज़ार है कि {{name}} पुष्टि करें",
       "text": "जब {{name}} पुष्टि करें कि आप एक-दूसरे को जानते हैं, तो यहाँ वे लोग दिखेंगे जिनसे {{name}} परिचित हैं, और उन लोगों के परिचित भी।",
       "remindText": "नमस्ते {{name}}! अब मैं Social Organizer में हूँ। कृपया पुष्टि करो कि हम एक-दूसरे को जानते हैं।"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

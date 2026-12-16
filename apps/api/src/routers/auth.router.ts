@@ -21,6 +21,7 @@ import { resolveExternalIdentity, AccountExistsError } from '../services/identit
 import { requestEmailCode, verifyEmailCode, EmailCodeError } from '../services/email-code.service.js';
 import { isMailConfigured, MailUnavailableError } from '../services/mail.service.js';
 import { campaignFrom, type Campaign, DEFAULT_INTENTION_AMOUNT, LINKING_CODE_TTL_MINUTES } from '@so/shared';
+import { SUPPORTED_LANGUAGES } from '@so/i18n';
 import { restoreMutedAccount } from '../services/account-restore.service.js';
 import { invalidateGraph } from '../services/graph-cache.service.js';
 
@@ -223,6 +224,7 @@ export const authRouter = router({
       idToken: z.string().min(1),
       campaign: z.unknown().optional(),
       linkCode: z.string().length(6).optional(),
+      language: z.enum(SUPPORTED_LANGUAGES).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const googleUser = await verifyGoogleIdToken(input.idToken);
@@ -269,6 +271,7 @@ export const authRouter = router({
           platform: 'GOOGLE',
           platformId: googleUser.sub,
           campaign: campaignFrom(input.campaign),
+          language: input.language,
           verifiedEmail: googleUser.email_verified ? googleUser.email : null,
           name: googleUser.name,
           photoUrl: googleUser.picture || null,
@@ -309,10 +312,15 @@ export const authRouter = router({
 
   /** Checks the code: the proven address signs in to its account or creates one. */
   verifyEmailCode: authAttemptProcedure
-    .input(z.object({ email: z.string().trim().email().max(254), code: z.string().regex(/^\d{6}$/), campaign: z.unknown().optional() }))
+    .input(z.object({
+      email: z.string().trim().email().max(254),
+      code: z.string().regex(/^\d{6}$/),
+      campaign: z.unknown().optional(),
+      language: z.enum(SUPPORTED_LANGUAGES).optional(),
+    }))
     .mutation(async ({ ctx, input }) => {
       try {
-        const { userId, isNew } = await verifyEmailCode(ctx.db, input.email, input.code, campaignFrom(input.campaign));
+        const { userId, isNew } = await verifyEmailCode(ctx.db, input.email, input.code, campaignFrom(input.campaign), input.language);
         return { ...(await issueSignInTokens(ctx.db, userId)), userId, isNew };
       } catch (err) {
         throw toEmailCodeTrpcError(err);

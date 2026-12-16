@@ -155,7 +155,8 @@
       "weekDelta": "+{{amount}} minggu ini",
       "people_other": "{{count}} orang di jaringan Anda",
       "peopleShort_other": "{{count}} orang",
-      "empty": "Jaringan Anda dimulai dari satu orang yang Anda kenal"
+      "empty": "Jaringan Anda dimulai dari satu orang yang Anda kenal",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "jabat tangan ke-1",
@@ -246,7 +247,12 @@
       "ok": "Bagus",
       "unlockedBody": "Di lingkaran dan jaringan Anda kini sudah ada cukup orang. Saat dibutuhkan, buka tab “{{tab}}”: pesan akan berjalan lewat jabat tangan.",
       "firstNeedBody": "Pesan tentang kebutuhan Anda berjalan lewat jabat tangan, dari yang terdekat ke yang lebih jauh. Siapa pun yang memutuskan ikut serta akan muncul di halaman kebutuhan dan di chat peserta.",
-      "firstPartBody": "Anda telah menyampaikan partisipasi. Apa dan bagaimana langkah selanjutnya, Anda sepakati langsung dengan penyampai kebutuhan, di chat peserta."
+      "firstPartBody": "Anda telah menyampaikan partisipasi. Apa dan bagaimana langkah selanjutnya, Anda sepakati langsung dengan penyampai kebutuhan, di chat peserta.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Luaskan umpan",
     "feedCollapse": "Ciutkan umpan",
@@ -260,7 +266,8 @@
       "title": "Menunggu konfirmasi {{name}}",
       "text": "Setelah {{name}} mengonfirmasi bahwa kalian saling kenal, orang-orang yang dikenal {{name}} dan kenalan mereka akan muncul di sini.",
       "remindText": "Halo {{name}}! Aku sekarang sudah di Social Organizer. Tolong konfirmasi bahwa kita saling kenal, ya."
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

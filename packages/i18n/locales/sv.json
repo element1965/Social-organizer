@@ -157,7 +157,9 @@
       "people_other": "{{count}} personer i ditt nätverk",
       "peopleShort_one": "{{count}} person",
       "peopleShort_other": "{{count}} personer",
-      "empty": "Ditt nätverk börjar med en person du känner"
+      "empty": "Ditt nätverk börjar med en person du känner",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1:a",
@@ -249,7 +251,13 @@
       "ok": "Toppen",
       "unlockedBody": "Nu finns det tillräckligt många i din krets och ditt nätverk. När du behöver det öppnar du fliken ”{{tab}}”: meddelandet går via handslag.",
       "firstNeedBody": "Meddelandet om ditt behov går via handslag, de närmaste först. Den som bestämmer sig för att delta dyker upp på behovssidan och i deltagarnas chatt.",
-      "firstPartBody": "Du har anmält ditt deltagande. Vad som ska göras härnäst och hur avtalar du direkt med den som anmälde behovet, i deltagarnas chatt."
+      "firstPartBody": "Du har anmält ditt deltagande. Vad som ska göras härnäst och hur avtalar du direkt med den som anmälde behovet, i deltagarnas chatt.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Fäll ut flödet",
     "feedCollapse": "Fäll ihop flödet",
@@ -263,7 +271,8 @@
       "title": "Väntar på att {{name}} bekräftar",
       "text": "När {{name}} bekräftar att ni känner varandra visas här de människor som {{name}} känner, och deras bekanta.",
       "remindText": "Hej {{name}}! Nu är jag med i Social Organizer. Kan du bekräfta att vi känner varandra?"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

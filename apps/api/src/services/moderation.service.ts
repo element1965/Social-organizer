@@ -312,12 +312,12 @@ async function notifyAdmins(db: PrismaClient, reviewId: string): Promise<void> {
   await Promise.all([...buckets.entries()].map(async ([lang, ids]) => {
     const payload = lang === 'ru'
       ? {
-          title: 'Жалобы на сбор',
-          body: 'В круге автора меньше трёх человек. Нужно решение администратора.',
+          title: 'Жалобы на потребность',
+          body: 'В голосовании могут участвовать меньше трёх прямых знакомых автора. Решение принимает администратор.',
         }
       : {
-          title: 'Reports on a collection',
-          body: 'The author has fewer than three close contacts. An admin needs to decide.',
+          title: 'Complaints about a Need',
+          body: 'Fewer than three of the author’s direct connections can vote. An admin decides.',
         };
     await sendPushNotification(db, ids, { ...payload, url });
   }));
@@ -535,10 +535,10 @@ async function sendHackedNotice(db: PrismaClient, creatorId: string, reviewId: s
   const email = user.email;
   const ru = user.language.toLowerCase().startsWith('ru');
   const link = `${WEB_APP_URL}/collection/${review.collectionId}`;
-  const subject = ru ? 'Ваш сбор приостановлен' : 'Your collection was paused';
+  const subject = ru ? 'Ваша потребность приостановлена' : 'Your Need was paused';
   const text = ru
-    ? `Ближний круг приостановил ваш сбор: в большинстве жалоб указано, что аккаунт могли взломать. Если это были не вы, напишите в поддержку. Письмо пришло на почту аккаунта, чтобы вы узнали даже без приложения.\n\n${link}`
-    : `Your close circle paused your collection. Most reports said the account may have been taken over. If that was not you, write to support. This message went to the account email so you can read it without the app.\n\n${link}`;
+    ? `Ваши ближайшие знакомые приостановили потребность. В большинстве жалоб указано, что аккаунт могли взломать. Если аккаунтом воспользовался кто-то другой, напишите в поддержку. Письмо пришло на почту аккаунта, чтобы вы узнали даже без приложения.\n\n${link}`
+    : `Your direct connections paused your Need. Most reports said the account may have been taken over. If someone else used the account, contact support. This message went to the account email so you can read it without the app.\n\n${link}`;
   await deliverWithRetry(reviewId, () => sendMail({
     to: email,
     subject,

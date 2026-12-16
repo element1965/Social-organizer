@@ -1,6 +1,6 @@
 import { registerLandingEndpoints } from './services/landing.service.js';
 import { startDirectNeedNoticeDrain } from './services/notice-delivery.js';
-import { linkLanguage, SUPPORTED_LANGUAGES } from '@so/i18n';
+import { linkLanguage, SUPPORTED_LANGUAGES, type SupportedLanguage } from '@so/i18n';
 import { campaignFrom, isProductionWebRoute, type Campaign, publicPagePath, renderPublicSitemap, WEB_ROUTES } from '@so/shared';
 import { WEB_APP_URL, WEB_APP_ALT_URL, ANDROID_APP_PACKAGE, APPLE_TEAM_ID, APPLE_BUNDLE_ID, NATIVE_AUTH_SCHEME } from './deployment.js';
 import { hit, clientIp, MINUTE } from './services/rate-limit.service.js';
@@ -360,12 +360,14 @@ async function start() {
       let linkCode: string | undefined;
       let invite: string | undefined;
       let campaign: Campaign | undefined;
+      let language: SupportedLanguage | undefined;
       try {
         const s = JSON.parse(body.state || '{}');
         platform = s.p || 'web';
         linkCode = s.lc || undefined;
         invite = s.inv || undefined;
         campaign = campaignFrom(s.campaign);
+        language = linkLanguage(s.language);
       } catch { /* no/invalid state → treat as web */ }
 
       // Apple sends the user's name only on the FIRST authorization, as a JSON string.
@@ -392,7 +394,7 @@ async function start() {
       if (!apple) return sendBack(null);
 
       try {
-        const result = await findOrCreateAppleUser(getDb(), apple, displayName, linkCode, [`ip:${clientIp(req.raw)}`], campaign);
+        const result = await findOrCreateAppleUser(getDb(), apple, displayName, linkCode, [`ip:${clientIp(req.raw)}`], campaign, language);
         return sendBack(result);
       } catch (err) {
         if (err instanceof AccountExistsError) return sendBack(null, 'account_exists', err.maskedEmail);
@@ -436,9 +438,12 @@ async function start() {
       const indexHtmlPath = resolve(WEB_DIST, 'index.html');
       let indexHtml: string | null = null;
       const readIndex = async () => indexHtml ??= await readFile(indexHtmlPath, 'utf8');
-      const version = (req: FastifyRequest, fallback = 'en') => {
+      const version = (req: FastifyRequest, { inviterLanguage, fallback }: { inviterLanguage?: string; fallback?: string } = {}) => {
         const query = new URLSearchParams(req.url.split('?')[1]);
-        return { lang: pickLanguage(query.get('lang'), req.headers['accept-language'], fallback), explicit: linkLanguage(query.get('lang')) };
+        return {
+          lang: pickLanguage(query.get('lang'), req.headers['accept-language'], inviterLanguage, fallback),
+          explicit: linkLanguage(query.get('lang')),
+        };
       };
       const localizedShell = async (req: FastifyRequest) => renderHtmlLanguage(await readIndex(), version(req).lang);
       const sendSpa = (reply: FastifyReply, html: string, status = 200) =>
@@ -451,7 +456,7 @@ async function start() {
         try {
           const preview = await findInvitePreview(getDb(), token);
           if (preview) {
-            const { lang, explicit } = version(req, preview.language);
+            const { lang, explicit } = version(req, { inviterLanguage: preview.language });
             const q = new URLSearchParams(req.url.split('?')[1]);
             const url = new URL(req.url.split('?')[0]!, WEB_APP_URL);
             if (explicit) url.searchParams.set('lang', explicit);
@@ -476,7 +481,7 @@ async function start() {
         try {
           const preview = await findSosPreview(getDb(), (req.params as { collectionId: string }).collectionId);
           if (preview) {
-            const { lang, explicit } = version(req, preview.language);
+            const { lang, explicit } = version(req, { fallback: preview.language });
             const url = new URL(path, WEB_APP_URL);
             if (explicit) url.searchParams.set('lang', explicit);
             return sendSpa(reply, renderSosPreview(await readIndex(), preview, { lang, url: url.href, origin: WEB_APP_URL }));

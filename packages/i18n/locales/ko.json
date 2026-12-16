@@ -155,7 +155,8 @@
       "weekDelta": "이번 주 +{{amount}}",
       "people_other": "내 네트워크에 {{count}}명",
       "peopleShort_other": "{{count}}명",
-      "empty": "내 네트워크는 아는 사람 한 명에서 시작돼요"
+      "empty": "내 네트워크는 아는 사람 한 명에서 시작돼요",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1차",
@@ -246,7 +247,12 @@
       "ok": "좋아요",
       "unlockedBody": "이제 서클과 네트워크에 사람이 충분해요. 필요할 때 “{{tab}}” 탭을 열어 보세요. 알림이 악수를 따라 이동해요.",
       "firstNeedBody": "내 필요에 대한 알림이 가까운 사람부터 악수를 따라 이동해요. 참여하기로 한 사람은 필요 페이지와 참여자 채팅에 나타나요.",
-      "firstPartBody": "참여를 알렸어요. 이후에 무엇을 어떻게 할지는 참여자 채팅에서 필요를 올린 사람과 직접 정하면 돼요."
+      "firstPartBody": "참여를 알렸어요. 이후에 무엇을 어떻게 할지는 참여자 채팅에서 필요를 올린 사람과 직접 정하면 돼요.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "피드 펼치기",
     "feedCollapse": "피드 접기",
@@ -260,7 +266,8 @@
       "title": "{{name}}님의 확인을 기다리는 중",
       "text": "{{name}}님이 서로 아는 사이라고 확인하면, {{name}}님이 아는 사람들과 그들의 지인이 여기에 나타나요.",
       "remindText": "{{name}}님, 안녕하세요! 이제 Social Organizer를 쓰고 있어요. 서로 아는 사이라고 확인해 주세요."
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { isTelegramWebApp } from '@so/tg-adapter';
+import { linkLanguage } from '@so/i18n/languages';
 import { QRCodeCanvas } from 'qrcode.react';
 import { useTranslation } from 'react-i18next';
 import { trpc } from '../lib/trpc';
@@ -36,6 +37,7 @@ import { clearInviteSrc, firstOpenOf, readInviteSrc, rememberInviteSrc } from '.
 import { SITE_ORIGIN, storeLinks, useDevice } from '../lib/device';
 import { QR_LOGO_LEVEL, qrLogo } from '../lib/qrLogo';
 import { IconApple, IconPlay } from '../components/site/icons';
+import { readSavedLanguage } from '../lib/i18n';
 
 /** Thin-space thousands, as everywhere in the app ("1 240"). */
 const num = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -82,6 +84,9 @@ function isDeadError(err: TrpcLikeError): boolean {
 export function InvitePage() {
   const { token = '' } = useParams<{ token: string }>();
   const [search] = useSearchParams();
+  const { i18n } = useTranslation();
+  const [languageReadyFor, setLanguageReadyFor] = useState<string | null>(null);
+  const linkedLanguage = linkLanguage(search.get('lang'));
   const addressee = safeAddressee(search.get('to'));
   // Which way the link travelled (funnel only): `?src=` of the shared address, or the bot's Mini App
   const srcParam = inviteSrcParam(search.get('src'));
@@ -106,6 +111,20 @@ export function InvitePage() {
   }
 
   const invite = trpc.invite.getByToken.useQuery({ token }, { enabled: !!token });
+  const inviterLanguage = linkLanguage(invite.data?.inviter.language);
+  const inviteLoaded = !!invite.data;
+  // Use the inviter's language as this visit's default without saving it as the visitor's choice.
+  useEffect(() => {
+    if (!inviteLoaded || languageReadyFor === token) return;
+    let active = true;
+    const language = linkedLanguage ?? readSavedLanguage() ?? inviterLanguage;
+    const switching = language && language !== i18n.language ? i18n.changeLanguage(language) : Promise.resolve();
+    void switching.then(() => {
+      if (active) setLanguageReadyFor(token);
+    });
+    return () => { active = false; };
+  }, [i18n, inviteLoaded, inviterLanguage, languageReadyFor, linkedLanguage, token]);
+
   const me = trpc.user.me.useQuery(undefined, { enabled: isRealUser, retry: 1 });
   const sessionDead = isRealUser && me.error?.data?.code === 'UNAUTHORIZED';
 
@@ -122,7 +141,6 @@ export function InvitePage() {
   // The source survives sign-in the same way; a guest opening a live invite is counted once per session
   const opened = trpc.invite.opened.useMutation({ meta: { notifyOnError: false } });
   const countOpen = opened.mutate;
-  const inviteLoaded = !!invite.data;
   useEffect(() => {
     if (isRealUser || !token || !inviteLoaded || !firstOpenOf(token)) return;
     // A fresh visit decides the source: one kept from an older link must not label this one
@@ -144,7 +162,7 @@ export function InvitePage() {
 
   if (dead) return <DeadLink signedIn={isRealUser && !sessionDead} reason={deadReason(invite.error, usedByOther)} />;
   if (transient) return <RetryScreen onRetry={() => void invite.refetch()} busy={invite.isFetching} />;
-  if (invite.isLoading || (isRealUser && me.isLoading)) return <Loading />;
+  if (invite.isLoading || (inviteLoaded && languageReadyFor !== token) || (isRealUser && me.isLoading)) return <Loading />;
   if (!invite.data) return <DeadLink signedIn={isRealUser} reason="notFound" />;
 
   const inviter = invite.data.inviter;
@@ -206,7 +224,7 @@ function InviteHero({
   }, [expiresAt, liveQr]);
   const message = signedIn
     ? liveQr ? 'invite.sayKnownQr' : 'invite.sayKnown'
-    : liveQr ? 'invite.sayQr' : 'invite.say';
+    : 'invite.sayQr';
   const isolatedName = `\u2068${firstName(name)}\u2069`;
   return (
     <>
@@ -234,7 +252,7 @@ function InviteHero({
         {addressee ? <><bdi>{addressee}</bdi>{', '}</> : null}
         {t('invite.calls', { name: `\u2068${name}\u2069` })}
       </h1>
-      {showInstruction ? (
+      {showInstruction && (signedIn || liveQr) ? (
         <p className="mt-2.5 max-w-[36ch] text-body-s text-ink-muted">
           {t(message, { name: isolatedName, action: t('invite.known') })}
         </p>
@@ -346,7 +364,7 @@ function AcceptView({
         <Avatar name={inviterName} src={inviterPhotoUrl} size={88} className="mt-10" />
         <StepText centre title={t('invite.ownTitle')}>{t('invite.ownText')}</StepText>
         <div className="mt-4 flex justify-center">
-          <Pill className="max-w-full truncate">{buildWebInviteUrl(token).replace(/^https?:\/\/(www\.)?/, '')}</Pill>
+          <Pill className="max-w-full truncate">{buildWebInviteUrl(token).replace(/^https?:\/\//, '')}</Pill>
         </div>
       </OnboardingFrame>
     );

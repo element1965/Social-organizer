@@ -1,4 +1,5 @@
 import { campaignFrom } from '@so/shared';
+import { linkLanguage, type SupportedLanguage } from '@so/i18n/languages';
 import { firstTouchCampaign } from '../lib/campaign';
 import { WEB_APP_URL } from '../lib/deployment';
 import { useEffect, useRef, useState } from 'react';
@@ -52,6 +53,7 @@ export function GoogleCallbackPage() {
     /** Web: the random value the sign-in tab stored before leaving for Google. */
     let webState: unknown;
     let campaign = firstTouchCampaign();
+    let language: SupportedLanguage | undefined;
     try {
       const stateRaw = hashParams.get('state') || '';
       const stateObj = JSON.parse(stateRaw);
@@ -59,6 +61,7 @@ export function GoogleCallbackPage() {
       // p: the app's platform (since 2026-11-19); older states fall back to this browser's device
       if (isNativeCallback) platform = nativePlatform(stateObj.p);
       linkCode = stateObj.lc || undefined;
+      language = linkLanguage(stateObj.language);
       if (isNativeCallback) campaign = campaignFrom(stateObj.campaign);
       else {
         redirect = safePath(stateObj.r);
@@ -107,7 +110,7 @@ export function GoogleCallbackPage() {
     }
 
     mutateRef.current(
-      { idToken, linkCode, campaign },
+      { idToken, linkCode, campaign, language },
       {
         async onSuccess(data) {
           if (!data?.accessToken) { goError(); return; }

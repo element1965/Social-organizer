@@ -1,13 +1,13 @@
 import { WEB_APP_URL } from '../../lib/deployment';
-import { DEFAULT_WEB_APP_ALT_URL } from '@so/shared';
+import { DEFAULT_WEB_APP_URL } from '@so/shared';
 
-/** Label shown on the card: host "orginizer.com/i" + slug "anna". The host drops a leading www. */
+/** Label shown on the card: host "www.orginizer.com/i" + slug "anna". */
 export function prettyInvite(slug: string): { host: string; slug: string } {
-  let host = new URL(DEFAULT_WEB_APP_ALT_URL).host;
+  let host = new URL(DEFAULT_WEB_APP_URL).host;
   try {
-    host = new URL(WEB_APP_URL).host.replace(/^www\./, '');
+    host = new URL(WEB_APP_URL).host;
   } catch {
-    host = new URL(DEFAULT_WEB_APP_ALT_URL).host;
+    // Keep the production host if the configured URL is invalid.
   }
   return { host: `${host}/i`, slug };
 }

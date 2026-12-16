@@ -93,13 +93,13 @@ function m(youHelp: string, theyHelp: string, write: string, profile: string): M
 
 const MATCH_MSG: Record<string, MatchMsgSet> = {
   ru: m(
-    'Совпадение!|Ты можешь помочь {n} — {s}|Напиши — обсудите как вы можете помочь друг другу.',
-    'Совпадение!|{n} может помочь тебе — {s}|Напиши — обсудите как вы можете помочь друг другу.',
+    'Совпадение!|Вы можете предложить участие: {n} · {s}|Напишите, чтобы обсудить детали.',
+    'Совпадение!|{n} может предложить вам участие: {s}|Напишите, чтобы обсудить детали.',
     'Написать', 'Открыть профиль',
   ),
   en: m(
-    'Match!|You can help {n} with {s}|Reach out to discuss how you can help each other.',
-    'Match!|{n} can help you with {s}|Reach out to discuss how you can help each other.',
+    'Match!|You can offer to take part: {n} · {s}|Reach out to discuss the details.',
+    'Match!|{n} can offer Participation: {s}|Reach out to discuss the details.',
     'Write', 'Open profile',
   ),
   uk: m(

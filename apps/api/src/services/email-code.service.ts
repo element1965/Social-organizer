@@ -1,4 +1,5 @@
 import type { Campaign } from '@so/shared';
+import type { SupportedLanguage } from '@so/i18n';
 import { createUserWithReferralSlug } from './referral-slug.service.js';
 import crypto from 'node:crypto';
 import type { PrismaClient } from '@so/db';
@@ -113,7 +114,9 @@ export async function requestEmailCode(db: PrismaClient, rawEmail: string, lang 
 }
 
 /** Checks the code and returns the user (existing or new) for this proven address. */
-export async function verifyEmailCode(db: PrismaClient, rawEmail: string, code: string, campaign?: Campaign): Promise<{ userId: string; isNew: boolean }> {
+export async function verifyEmailCode(
+  db: PrismaClient, rawEmail: string, code: string, campaign?: Campaign, language?: SupportedLanguage,
+): Promise<{ userId: string; isNew: boolean }> {
   const email = normalizeEmail(rawEmail);
   const latest = await db.emailLoginCode.findFirst({ where: { email }, orderBy: { createdAt: 'desc' } });
   if (!latest || latest.consumedAt) throw new EmailCodeError('INVALID_CODE');
@@ -148,7 +151,7 @@ export async function verifyEmailCode(db: PrismaClient, rawEmail: string, code: 
       AND "expiresAt" > (now() AT TIME ZONE 'UTC')`;
   if (used === 0) throw new EmailCodeError(await refusalOf(db, latest.id, 'INVALID_CODE'));
 
-  return findOrCreateEmailUser(db, email, campaign);
+  return findOrCreateEmailUser(db, email, campaign, language);
 }
 
 /** Why a conditional update of a code matched nothing: used or replaced, expired, or else `otherwise`. */
@@ -162,7 +165,9 @@ async function refusalOf(db: PrismaClient, id: string, otherwise: EmailCodeError
   return otherwise;
 }
 
-async function findOrCreateEmailUser(db: PrismaClient, email: string, campaign?: Campaign): Promise<{ userId: string; isNew: boolean }> {
+async function findOrCreateEmailUser(
+  db: PrismaClient, email: string, campaign?: Campaign, language?: SupportedLanguage,
+): Promise<{ userId: string; isNew: boolean }> {
   const existing = await db.user.findUnique({ where: { email } });
   if (existing) {
     // An account the Telegram bot muted comes back when its owner signs in again
@@ -179,6 +184,7 @@ async function findOrCreateEmailUser(db: PrismaClient, email: string, campaign?:
   try {
     const user = await createUserWithReferralSlug(db, {
       email,
+      language,
       emailVerifiedAt: sessionClockDate(),
       name: email.split('@')[0] || 'User',
       monthlyBudget: DEFAULT_INTENTION_AMOUNT,

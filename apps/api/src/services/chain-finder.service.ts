@@ -225,28 +225,28 @@ const CHAIN_MSG: Record<string, {
 }> = {
   ru: {
     pair: (name, give, get) =>
-      `🔄 <b>Взаимозачёт найден!</b>\n\nТы и <b>${name}</b> можете помочь друг другу:\n• Ты даёшь: <b>${give}</b>\n• Ты получаешь: <b>${get}</b>\n\nНапишите друг другу и договоритесь о деталях!`,
+      `🔄 <b>Взаимозачёт найден!</b>\n\nВы и <b>${name}</b> можете договориться об участии:\n• Вы даёте: <b>${give}</b>\n• Вы получаете: <b>${get}</b>\n\nНапишите друг другу и договоритесь о деталях!`,
     chain: (youGive, receiver, youGet, giver, desc) =>
       `🔄 <b>Цепочка взаимозачёта найдена!</b>\n\n` +
-      `👉 Ты помогаешь <b>${receiver}</b> с: <b>${youGive}</b>\n` +
-      `👈 <b>${giver}</b> помогает тебе с: <b>${youGet}</b>\n\n` +
+      `👉 Ваше участие для <b>${receiver}</b>: <b>${youGive}</b>\n` +
+      `👈 Участие для вас от <b>${giver}</b>: <b>${youGet}</b>\n\n` +
       `Вся цепочка:\n${desc}\n\n` +
-      `Напиши этим двум людям — договоритесь о деталях!`,
-    youHelpBtn: 'Ты помогаешь',
-    helpsYouBtn: 'Помогает тебе',
+      `Напишите этим двум людям, чтобы договориться о деталях!`,
+    youHelpBtn: 'Ваше участие',
+    helpsYouBtn: 'Участие для вас',
     openBtn: 'Открыть совпадения',
   },
   en: {
     pair: (name, give, get) =>
-      `🔄 <b>Clearing match found!</b>\n\nYou and <b>${name}</b> can help each other:\n• You give: <b>${give}</b>\n• You get: <b>${get}</b>\n\nReach out and discuss the details!`,
+      `🔄 <b>Clearing match found!</b>\n\nYou and <b>${name}</b> can discuss taking part:\n• You give: <b>${give}</b>\n• You get: <b>${get}</b>\n\nReach out and discuss the details!`,
     chain: (youGive, receiver, youGet, giver, desc) =>
       `🔄 <b>Clearing chain found!</b>\n\n` +
-      `👉 You help <b>${receiver}</b> with: <b>${youGive}</b>\n` +
-      `👈 <b>${giver}</b> helps you with: <b>${youGet}</b>\n\n` +
+      `👉 Your Participation for <b>${receiver}</b>: <b>${youGive}</b>\n` +
+      `👈 Participation from <b>${giver}</b> for you: <b>${youGet}</b>\n\n` +
       `Full chain:\n${desc}\n\n` +
       `Write to these two people to discuss details!`,
-    youHelpBtn: 'You help',
-    helpsYouBtn: 'Helps you',
+    youHelpBtn: 'Your Participation',
+    helpsYouBtn: 'Participation for you',
     openBtn: 'Open matches',
   },
 };
@@ -359,8 +359,8 @@ async function notifyChainParticipants(
           const g = userMap.get(edge.from);
           const r = userMap.get(edge.to);
           const cat = catMap.get(edge.categoryId) || '?';
-          const gName = edge.from === participantId ? (user.lang === 'ru' ? 'Ты' : 'You') : (g?.name || '?');
-          const rName = edge.to === participantId ? (user.lang === 'ru' ? 'тебе' : 'you') : (r?.name || '?');
+          const gName = edge.from === participantId ? (user.lang === 'ru' ? 'Вы' : 'You') : (g?.name || '?');
+          const rName = edge.to === participantId ? (user.lang === 'ru' ? 'вам' : 'you') : (r?.name || '?');
           lines.push(`${j + 1}. <b>${gName}</b> → ${rName}: <b>${cat}</b>`);
         }
 

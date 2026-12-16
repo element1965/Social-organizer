@@ -157,7 +157,9 @@
       "people_other": "{{count}} henkilöä verkostossasi",
       "peopleShort_one": "{{count}} henkilö",
       "peopleShort_other": "{{count}} henkilöä",
-      "empty": "Verkostosi alkaa yhdestä tutusta ihmisestä"
+      "empty": "Verkostosi alkaa yhdestä tutusta ihmisestä",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -249,7 +251,13 @@
       "ok": "Hienoa",
       "unlockedBody": "Piirissäsi ja verkostossasi on nyt riittävästi ihmisiä. Kun tarve tulee, avaa välilehti ”{{tab}}”: viesti kulkee kädenpuristuksia pitkin.",
       "firstNeedBody": "Viesti tarpeestasi kulkee kädenpuristuksia pitkin, lähimmistä kauempiin. Kuka tahansa osallistumisen päättävä näkyy tarpeen sivulla ja osallistujien keskustelussa.",
-      "firstPartBody": "Olet ilmoittanut osallistumisesta. Mitä tehdä seuraavaksi ja miten, sovit suoraan tarpeen ilmoittajan kanssa osallistujien keskustelussa."
+      "firstPartBody": "Olet ilmoittanut osallistumisesta. Mitä tehdä seuraavaksi ja miten, sovit suoraan tarpeen ilmoittajan kanssa osallistujien keskustelussa.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Laajenna syöte",
     "feedCollapse": "Pienennä syöte",
@@ -263,7 +271,8 @@
       "title": "Odotetaan vahvistusta: {{name}}",
       "text": "Kun {{name}} vahvistaa, että tunnette toisenne, tänne ilmestyvät ihmiset, jotka {{name}} tuntee, ja heidän tuttunsa.",
       "remindText": "Hei {{name}}! Olen nyt Social Organizerissa. Vahvistatko, että tunnemme toisemme?"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

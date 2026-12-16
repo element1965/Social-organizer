@@ -159,7 +159,10 @@
       "peopleShort_many": "{{count}} de personnes",
       "peopleShort_one": "{{count}} personne",
       "peopleShort_other": "{{count}} personnes",
-      "empty": "Votre réseau commence par une personne que vous connaissez"
+      "empty": "Votre réseau commence par une personne que vous connaissez",
+      "summary_many": "Your network: {{people}} members, intentions {{amount}}",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1re",
@@ -252,7 +255,14 @@
       "ok": "Parfait",
       "unlockedBody": "Votre cercle et votre réseau comptent maintenant assez de monde. Le moment venu, ouvrez l’onglet « {{tab}} » : le message circulera par les poignées de main.",
       "firstNeedBody": "Le message sur votre besoin circule par les poignées de main, des plus proches aux plus lointains. Qui décide de participer apparaît sur la page du besoin et dans le chat des participants.",
-      "firstPartBody": "Vous avez annoncé votre participation. Ce qu’il faut faire ensuite et comment, vous en convenez directement avec l’auteur du besoin, dans le chat des participants."
+      "firstPartBody": "Vous avez annoncé votre participation. Ce qu’il faut faire ensuite et comment, vous en convenez directement avec l’auteur du besoin, dans le chat des participants.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Déplier le fil",
     "feedCollapse": "Replier le fil",
@@ -266,7 +276,8 @@
       "title": "En attente de la confirmation de {{name}}",
       "text": "Dès que {{name}} confirme que vous vous connaissez, les personnes que {{name}} connaît apparaissent ici, avec leurs connaissances.",
       "remindText": "Salut {{name}} ! Je suis sur Social Organizer. Peux-tu confirmer qu’on se connaît ?"
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

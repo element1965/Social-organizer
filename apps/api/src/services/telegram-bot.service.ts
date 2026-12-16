@@ -303,17 +303,17 @@ export const INVITER_NOTIFY_MESSAGES = [
 export const BOT_START_REMINDERS = [
   {
     level: 1,
-    text: '👋 Ты ещё не открыл приложение. Нажми кнопку — это займёт минуту!',
+    text: '👋 Вы ещё не открыли приложение. Нажмите кнопку. Это займёт минуту!',
     buttonText: 'Открыть приложение',
   },
   {
     level: 2,
-    text: '🤝 {inviterName} приглашает тебя в свою сеть. Открой приложение, регистрация займёт минуту.',
+    text: '🤝 {inviterName} приглашает подтвердить личное знакомство. Откройте приложение. Регистрация займёт минуту.',
     buttonText: 'Присоединиться',
   },
   {
     level: 3,
-    text: '🔔 Последнее напоминание: твоё приглашение от {inviterName} ещё действует. Нажми кнопку, чтобы присоединиться.',
+    text: '🔔 Последнее напоминание. Ваше приглашение от {inviterName} ещё действует. Нажмите кнопку, чтобы присоединиться.',
     buttonText: 'Открыть',
   },
 ] as const;
@@ -322,17 +322,17 @@ export const BOT_START_REMINDERS = [
 export const ONBOARDING_REMINDERS = [
   {
     level: 1,
-    text: '👋 Почти готово! Добавь один контакт — и ты в сети.',
+    text: '👋 Почти готово! Пригласите человека, которого знаете лично, чтобы начать строить свою сеть.',
     buttonText: 'Открыть приложение',
   },
   {
     level: 2,
-    text: '🤝 {inviterName} ждёт тебя. Заверши профиль — это займёт 1 минуту.',
+    text: '🤝 {inviterName} ждёт вас. Завершите настройку профиля. Это займёт минуту.',
     buttonText: 'Завершить профиль',
   },
   {
     level: 3,
-    text: '🔗 Твоё место в сети {inviterName} всё ещё открыто. Не упусти!',
+    text: '🔗 Приглашение от {inviterName} ещё действует. Откройте приложение, чтобы присоединиться.',
     buttonText: 'Присоединиться',
   },
 ] as const;
@@ -663,7 +663,7 @@ export type InviteStats = { people: number; declaredUsd: number };
 
 /**
  * The inviter's own network, counted exactly as their Profile shows it: the network figure (people up to the
- * 6th handshake and their "Declared participation of the network", networkReach), and nothing finer. The old message summed every
+ * 6th handshake and their network intentions, networkReach), and nothing finer. The old message summed every
  * account in the database, deleted ones included, with their monthlyBudget, so its numbers matched nothing in the app.
  */
 async function inviterNetworkStats(userId: string): Promise<InviteStats | null> {
@@ -680,16 +680,16 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   en: makeBotLocale(
     "welcome to",
     {
-      invite: "<b>{inv}</b> invites you to their network on Social Organizer.\nPeople in the network: {p}. Declared participation of the network: {usd}.",
-      inviteNoStats: "<b>{inv}</b> invites you to their network on Social Organizer.",
+      invite: "<b>{inv}</b> invites you to confirm you know each other personally.\nPeople in the network: {p}. Network intentions: {usd}.",
+      inviteNoStats: "<b>{inv}</b> invites you to confirm you know each other personally.",
       welcome: "A network of people you know in person. When one of you has a hard time, the others can share the load.",
     },
     "Accept Invitation", "Open App", "Learn more"),
   ru: makeBotLocale(
     "добро пожаловать в",
     {
-      invite: "<b>{inv}</b> приглашает вас в свою сеть в Social Organizer.\nЛюдей в сети: {p}. Заявленное участие сети: {usd}.",
-      inviteNoStats: "<b>{inv}</b> приглашает вас в свою сеть в Social Organizer.",
+      invite: "<b>{inv}</b> приглашает подтвердить личное знакомство.\nЛюдей в сети: {p}. Намерения сети: {usd}.",
+      inviteNoStats: "<b>{inv}</b> приглашает подтвердить личное знакомство.",
       welcome: "Сеть из людей, которых вы знаете лично. Когда кому-то из вас трудно, остальные могут разделить ношу.",
     },
     "Принять приглашение", "Открыть приложение", "Узнать больше"),
@@ -1204,8 +1204,8 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
 
       const greeting = name ? `${name}, ` : '';
       const SOS_MSG: Record<string, (g: string, c: string, a: string) => string> = {
-        en: (g, c, a) => `🆘 ${g}<b>${c}</b> needs help${a}.\n\nYou're invited as a <b>direct participant</b> — no approval needed. Click the button to join immediately.`,
-        ru: (g, c, a) => `🆘 ${g}<b>${c}</b> просит о помощи${a}.\n\nВы приглашены как <b>прямой участник</b> — без ожидания подтверждения. Нажмите кнопку, чтобы присоединиться сразу.`,
+        en: (g, c, a) => `🆘 ${g}<b>${c}</b> reports a Need to the network${a}.\n\nTap the button to join immediately as a <b>direct participant</b>.`,
+        ru: (g, c, a) => `🆘 ${g}<b>${c}</b> сообщает сети о потребности${a}.\n\nНажмите кнопку, чтобы сразу присоединиться как <b>прямой участник</b>.`,
         uk: (g, c, a) => `🆘 ${g}<b>${c}</b> просить про допомогу${a}.\n\nВас запрошено як <b>прямого учасника</b> — без очікування підтвердження.`,
       };
       const msgFn = SOS_MSG[lang] ?? SOS_MSG.en!;

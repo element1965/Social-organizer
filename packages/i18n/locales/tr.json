@@ -157,7 +157,9 @@
       "people_other": "Ağınızda {{count}} kişi",
       "peopleShort_one": "{{count}} kişi",
       "peopleShort_other": "{{count}} kişi",
-      "empty": "Ağınız tanıdığınız bir kişiyle başlar"
+      "empty": "Ağınız tanıdığınız bir kişiyle başlar",
+      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
+      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -249,7 +251,13 @@
       "ok": "Harika",
       "unlockedBody": "Çevrenizde ve ağınızda artık yeterince insan var. Gerektiğinde “{{tab}}” sekmesini açın: bildirim tokalaşmalarla ilerler.",
       "firstNeedBody": "İhtiyaç bildiriminiz tokalaşmalarla, en yakından uzağa doğru ilerler. Katılmaya karar eden kişi ihtiyaç sayfasında ve katılımcı sohbetinde görünür.",
-      "firstPartBody": "Katılımınızı bildirdiniz. Bundan sonra ne yapılacağını ve nasıl yapılacağını, katılımcı sohbetinde ihtiyacı bildiren kişiyle doğrudan kararlaştırırsınız."
+      "firstPartBody": "Katılımınızı bildirdiniz. Bundan sonra ne yapılacağını ve nasıl yapılacağını, katılımcı sohbetinde ihtiyacı bildiren kişiyle doğrudan kararlaştırırsınız.",
+      "confirmedTitle": "Connection confirmed.",
+      "seeNetwork": "See the network",
+      "inviteTitle": "The network grows through people you know personally.",
+      "inviteBody": "Send an invitation to those you care about.",
+      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
+      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people."
     },
     "feedExpand": "Akışı genişlet",
     "feedCollapse": "Akışı daralt",
@@ -263,7 +271,8 @@
       "title": "{{name}} adlı kişinin onayı bekleniyor",
       "text": "{{name}} tanıştığınızı onayladığında, {{name}} adlı kişinin tanıdıkları ve onların tanıdıkları burada görünür.",
       "remindText": "Merhaba {{name}}! Artık Social Organizer'dayım. Lütfen birbirimizi tanıdığımızı onayla."
-    }
+    },
+    "invite": "Invite"
   },
   "people": {
     "title": "{{ring}} · {{count}}",

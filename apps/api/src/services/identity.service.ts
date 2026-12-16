@@ -1,4 +1,5 @@
 import type { Campaign } from '@so/shared';
+import type { SupportedLanguage } from '@so/i18n';
 import { createUserWithReferralSlug } from './referral-slug.service.js';
 import { Prisma, type PrismaClient } from '@so/db';
 import { DEFAULT_INTENTION_AMOUNT } from '@so/shared';
@@ -45,6 +46,7 @@ export interface ExternalIdentity {
   photoUrl?: string | null;
   accessToken?: string | null;
   campaign?: Campaign;
+  language?: SupportedLanguage;
 }
 
 export function isUniqueViolation(err: unknown): boolean {
@@ -95,6 +97,7 @@ async function resolveOnce(db: PrismaClient, id: ExternalIdentity): Promise<{ us
   const user = await createUserWithReferralSlug(db, {
     name: id.name,
     email,
+    language: id.language,
     emailVerifiedAt: email ? sessionClockDate() : null,
     photoUrl: id.photoUrl || null,
     monthlyBudget: DEFAULT_INTENTION_AMOUNT,
