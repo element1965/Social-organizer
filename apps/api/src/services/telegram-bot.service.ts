@@ -696,7 +696,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   uk: makeBotLocale(
     "ласкаво просимо до",
     {
-      invite: "<b>{inv}</b> запрошує вас до своєї мережі в Social Organizer.\nЛюдей у мережі: {p}. Заявлена участь мережі: {usd}.",
+      invite: "<b>{inv}</b> запрошує вас до своєї мережі в Social Organizer.\nЛюдей у мережі: {p}. Наміри мережі: {usd}.",
       inviteNoStats: "<b>{inv}</b> запрошує вас до своєї мережі в Social Organizer.",
       welcome: "Мережа людей, яких ви знаєте особисто. Коли комусь із вас важко, решта можуть розділити ношу.",
     },
@@ -704,7 +704,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   be: makeBotLocale(
     "вітаем у",
     {
-      invite: "<b>{inv}</b> запрашае вас у сваю сетку ў Social Organizer.\nЛюдзей у сетцы: {p}. Заяўлены ўдзел сеткі: {usd}.",
+      invite: "<b>{inv}</b> запрашае вас у сваю сетку ў Social Organizer.\nЛюдзей у сетцы: {p}. Намеры сеткі: {usd}.",
       inviteNoStats: "<b>{inv}</b> запрашае вас у сваю сетку ў Social Organizer.",
       welcome: "Сетка людзей, якіх вы ведаеце асабіста. Калі камусьці з вас цяжка, астатнія могуць падзяліць цяжар.",
     },
@@ -712,7 +712,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   es: makeBotLocale(
     "bienvenido a",
     {
-      invite: "<b>{inv}</b> les invita a su red en Social Organizer.\nPersonas en la red: {p}. Participación declarada de la red: {usd}.",
+      invite: "<b>{inv}</b> les invita a su red en Social Organizer.\nPersonas en la red: {p}. Intenciones de la red: {usd}.",
       inviteNoStats: "<b>{inv}</b> les invita a su red en Social Organizer.",
       welcome: "Una red de personas que conoce en persona. Cuando a uno de ustedes le va mal, los demás pueden repartirse la carga.",
     },
@@ -720,7 +720,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   fr: makeBotLocale(
     "bienvenue sur",
     {
-      invite: "<b>{inv}</b> vous invite dans son réseau sur Social Organizer.\nPersonnes dans le réseau: {p}. Participation déclarée du réseau: {usd}.",
+      invite: "<b>{inv}</b> vous invite dans son réseau sur Social Organizer.\nPersonnes dans le réseau: {p}. Intentions du réseau: {usd}.",
       inviteNoStats: "<b>{inv}</b> vous invite dans son réseau sur Social Organizer.",
       welcome: "Un réseau de personnes que vous connaissez en personne. Quand l’un de vous traverse une période difficile, les autres peuvent l’aider à porter le poids.",
     },
@@ -728,7 +728,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   de: makeBotLocale(
     "willkommen bei",
     {
-      invite: "<b>{inv}</b> lädt Sie in sein Netzwerk bei Social Organizer ein.\nMenschen im Netzwerk: {p}. Erklärte Beteiligung des Netzwerks: {usd}.",
+      invite: "<b>{inv}</b> lädt Sie in sein Netzwerk bei Social Organizer ein.\nMenschen im Netzwerk: {p}. Absichten des Netzwerks: {usd}.",
       inviteNoStats: "<b>{inv}</b> lädt Sie in sein Netzwerk bei Social Organizer ein.",
       welcome: "Ein Netzwerk aus Menschen, die Sie persönlich kennen. Wenn es einem von Ihnen schlecht geht, können die anderen die Last mittragen.",
     },
@@ -736,7 +736,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   pt: makeBotLocale(
     "bem-vindo ao",
     {
-      invite: "<b>{inv}</b> convida você para a rede dele no Social Organizer.\nPessoas na rede: {p}. Participação declarada da rede: {usd}.",
+      invite: "<b>{inv}</b> convida você para a rede dele no Social Organizer.\nPessoas na rede: {p}. Intenções da rede: {usd}.",
       inviteNoStats: "<b>{inv}</b> convida você para a rede dele no Social Organizer.",
       welcome: "Uma rede de pessoas que você conhece pessoalmente. Quando alguém do grupo passa por um aperto, os outros podem dividir o peso.",
     },
@@ -744,7 +744,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   it: makeBotLocale(
     "benvenuto in",
     {
-      invite: "<b>{inv}</b> ti invita nella sua rete su Social Organizer.\nPersone nella rete: {p}. Partecipazione dichiarata della rete: {usd}.",
+      invite: "<b>{inv}</b> ti invita nella sua rete su Social Organizer.\nPersone nella rete: {p}. Intenzioni della rete: {usd}.",
       inviteNoStats: "<b>{inv}</b> ti invita nella sua rete su Social Organizer.",
       welcome: "Una rete di persone che conosci di persona. Quando uno di voi è in difficoltà, gli altri possono dividersi il peso.",
     },
@@ -752,7 +752,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   pl: makeBotLocale(
     "witaj w",
     {
-      invite: "<b>{inv}</b> zaprasza Cię do swojej sieci w Social Organizer.\nOsób w sieci: {p}. Zadeklarowany udział sieci: {usd}.",
+      invite: "<b>{inv}</b> zaprasza Cię do swojej sieci w Social Organizer.\nOsób w sieci: {p}. Zamiary sieci: {usd}.",
       inviteNoStats: "<b>{inv}</b> zaprasza Cię do swojej sieci w Social Organizer.",
       welcome: "Sieć ludzi, których znasz osobiście. Gdy komuś z was jest ciężko, pozostali mogą pomóc udźwignąć ten ciężar.",
     },
@@ -760,7 +760,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   nl: makeBotLocale(
     "welkom bij",
     {
-      invite: "<b>{inv}</b> nodigt je uit voor zijn netwerk op Social Organizer.\nMensen in het netwerk: {p}. Aangegeven deelname van het netwerk: {usd}.",
+      invite: "<b>{inv}</b> nodigt je uit voor zijn netwerk op Social Organizer.\nMensen in het netwerk: {p}. Intenties van het netwerk: {usd}.",
       inviteNoStats: "<b>{inv}</b> nodigt je uit voor zijn netwerk op Social Organizer.",
       welcome: "Een netwerk van mensen die je persoonlijk kent. Heeft iemand van jullie het moeilijk, dan kunnen de anderen de last delen.",
     },
@@ -768,7 +768,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   cs: makeBotLocale(
     "vítej v",
     {
-      invite: "<b>{inv}</b> vás zve do své sítě v Social Organizer.\nLidí v síti: {p}. Deklarovaná účast sítě: {usd}.",
+      invite: "<b>{inv}</b> vás zve do své sítě v Social Organizer.\nLidí v síti: {p}. Záměry sítě: {usd}.",
       inviteNoStats: "<b>{inv}</b> vás zve do své sítě v Social Organizer.",
       welcome: "Síť lidí, které znáte osobně. Když je někomu z vás těžko, ostatní mu mohou pomoct unést břemeno.",
     },
@@ -776,7 +776,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   ro: makeBotLocale(
     "bun venit la",
     {
-      invite: "<b>{inv}</b> te invită în rețeaua lui pe Social Organizer.\nOameni în rețea: {p}. Participarea declarată a rețelei: {usd}.",
+      invite: "<b>{inv}</b> te invită în rețeaua lui pe Social Organizer.\nOameni în rețea: {p}. Intențiile rețelei: {usd}.",
       inviteNoStats: "<b>{inv}</b> te invită în rețeaua lui pe Social Organizer.",
       welcome: "O rețea de oameni pe care îi cunoști personal. Când unuia dintre voi îi e greu, ceilalți pot duce greul împreună.",
     },
@@ -784,7 +784,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   tr: makeBotLocale(
     "hoş geldin,",
     {
-      invite: "<b>{inv}</b> sizi Social Organizer üzerindeki ağına davet ediyor.\nAğdaki kişi sayısı: {p}. Ağın beyan ettiği katılım: {usd}.",
+      invite: "<b>{inv}</b> sizi Social Organizer üzerindeki ağına davet ediyor.\nAğdaki kişi sayısı: {p}. Ağın niyetleri: {usd}.",
       inviteNoStats: "<b>{inv}</b> sizi Social Organizer üzerindeki ağına davet ediyor.",
       welcome: "Yüz yüze tanıdığınız insanlardan oluşan bir ağ. Biriniz zor durumda kaldığında diğerleri yükü paylaşabilir.",
     },
@@ -792,7 +792,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   ar: makeBotLocale(
     "مرحباً بك في",
     {
-      invite: "يدعوك <b>{inv}</b> إلى شبكته على Social Organizer.\nالأشخاص في الشبكة: {p}. المشاركة المعلنة للشبكة: {usd}.",
+      invite: "يدعوك <b>{inv}</b> إلى شبكته على Social Organizer.\nالأشخاص في الشبكة: {p}. نوايا الشبكة: {usd}.",
       inviteNoStats: "يدعوك <b>{inv}</b> إلى شبكته على Social Organizer.",
       welcome: "شبكة من أشخاص تعرفهم شخصيًا. عندما يمر أحدكم بوقت صعب، يتقاسم الباقون العبء.",
     },
@@ -800,7 +800,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   he: makeBotLocale(
     "ברוך הבא ל",
     {
-      invite: "הוזמנתם לרשת של <b>{inv}</b> ב-Social Organizer.\nאנשים ברשת: {p}. ההשתתפות המוצהרת של הרשת: {usd}.",
+      invite: "הוזמנתם לרשת של <b>{inv}</b> ב-Social Organizer.\nאנשים ברשת: {p}. הכוונות של הרשת: {usd}.",
       inviteNoStats: "הוזמנתם לרשת של <b>{inv}</b> ב-Social Organizer.",
       welcome: "רשת של אנשים שאתם מכירים אישית. כשלאחד מכם קשה, האחרים יכולים לחלוק איתו בנטל.",
     },
@@ -808,7 +808,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   hi: makeBotLocale(
     "में आपका स्वागत है,",
     {
-      invite: "<b>{inv}</b> आपको Social Organizer पर अपने नेटवर्क में आमंत्रित करते हैं।\nनेटवर्क में लोग: {p}. नेटवर्क की घोषित भागीदारी: {usd}.",
+      invite: "<b>{inv}</b> आपको Social Organizer पर अपने नेटवर्क में आमंत्रित करते हैं।\nनेटवर्क में लोग: {p}. नेटवर्क के इरादे: {usd}.",
       inviteNoStats: "<b>{inv}</b> आपको Social Organizer पर अपने नेटवर्क में आमंत्रित करते हैं।",
       welcome: "उन लोगों का नेटवर्क जिन्हें आप व्यक्तिगत रूप से जानते हैं। जब आप में से किसी पर मुश्किल आती है, बाकी लोग बोझ बाँट सकते हैं।",
     },
@@ -816,7 +816,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   zh: makeBotLocale(
     "欢迎来到",
     {
-      invite: "<b>{inv}</b> 邀请你加入自己在 Social Organizer 上的网络。\n网络中的人数: {p}. 网络已表明的参与: {usd}.",
+      invite: "<b>{inv}</b> 邀请你加入自己在 Social Organizer 上的网络。\n网络中的人数: {p}. 网络的意向: {usd}.",
       inviteNoStats: "<b>{inv}</b> 邀请你加入自己在 Social Organizer 上的网络。",
       welcome: "由你亲自认识的人组成的网络。你们当中有人遇到困难时，其他人可以一起分担。",
     },
@@ -824,7 +824,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   ja: makeBotLocale(
     "へようこそ、",
     {
-      invite: "<b>{inv}</b> さんが Social Organizer の自分のネットワークにあなたを招待しています。\nネットワークの人数: {p}. ネットワークの表明された参加: {usd}.",
+      invite: "<b>{inv}</b> さんが Social Organizer の自分のネットワークにあなたを招待しています。\nネットワークの人数: {p}. ネットワークの意向: {usd}.",
       inviteNoStats: "<b>{inv}</b> さんが Social Organizer の自分のネットワークにあなたを招待しています。",
       welcome: "直接知っている人たちのネットワークです。誰かが困っているとき、ほかの人たちは負担を分け合えます。",
     },
@@ -832,7 +832,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   ko: makeBotLocale(
     "에 오신 것을 환영합니다,",
     {
-      invite: "<b>{inv}</b> 님이 Social Organizer의 네트워크에 초대했어요.\n네트워크 인원: {p}. 네트워크가 밝힌 참여: {usd}.",
+      invite: "<b>{inv}</b> 님이 Social Organizer의 네트워크에 초대했어요.\n네트워크 인원: {p}. 네트워크의 의향: {usd}.",
       inviteNoStats: "<b>{inv}</b> 님이 Social Organizer의 네트워크에 초대했어요.",
       welcome: "직접 아는 사람들로 이루어진 네트워크예요. 누군가 어려울 때 다른 사람들이 짐을 나눠 질 수 있어요.",
     },
@@ -840,7 +840,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   th: makeBotLocale(
     "ยินดีต้อนรับสู่",
     {
-      invite: "<b>{inv}</b> เชิญคุณเข้าร่วมเครือข่ายของเขาบน Social Organizer\nจำนวนคนในเครือข่าย: {p}. การมีส่วนร่วมที่เครือข่ายแจ้งไว้: {usd}.",
+      invite: "<b>{inv}</b> เชิญคุณเข้าร่วมเครือข่ายของเขาบน Social Organizer\nจำนวนคนในเครือข่าย: {p}. ความตั้งใจของเครือข่าย: {usd}.",
       inviteNoStats: "<b>{inv}</b> เชิญคุณเข้าร่วมเครือข่ายของเขาบน Social Organizer",
       welcome: "เครือข่ายของคนที่คุณรู้จักตัวต่อตัว เมื่อใครสักคนในกลุ่มลำบาก คนอื่นก็ช่วยกันแบกได้",
     },
@@ -848,7 +848,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   vi: makeBotLocale(
     "chào mừng đến với",
     {
-      invite: "<b>{inv}</b> mời bạn vào mạng lưới của họ trên Social Organizer.\nSố người trong mạng lưới: {p}. Mức tham gia đã nêu của mạng lưới: {usd}.",
+      invite: "<b>{inv}</b> mời bạn vào mạng lưới của họ trên Social Organizer.\nSố người trong mạng lưới: {p}. Dự định của mạng lưới: {usd}.",
       inviteNoStats: "<b>{inv}</b> mời bạn vào mạng lưới của họ trên Social Organizer.",
       welcome: "Một mạng lưới những người bạn quen trực tiếp. Khi một người trong các bạn gặp khó khăn, những người còn lại có thể san sẻ gánh nặng.",
     },
@@ -856,7 +856,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   id: makeBotLocale(
     "selamat datang di",
     {
-      invite: "<b>{inv}</b> mengundang Anda ke jaringannya di Social Organizer.\nOrang dalam jaringan: {p}. Partisipasi jaringan yang dinyatakan: {usd}.",
+      invite: "<b>{inv}</b> mengundang Anda ke jaringannya di Social Organizer.\nOrang dalam jaringan: {p}. Niat jaringan: {usd}.",
       inviteNoStats: "<b>{inv}</b> mengundang Anda ke jaringannya di Social Organizer.",
       welcome: "Jaringan orang yang Anda kenal secara pribadi. Kalau salah satu dari Anda sedang kesulitan, yang lain bisa ikut menanggung bebannya.",
     },
@@ -864,7 +864,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   sv: makeBotLocale(
     "välkommen till",
     {
-      invite: "<b>{inv}</b> bjuder in dig till sitt nätverk på Social Organizer.\nPersoner i nätverket: {p}. Nätverkets angivna deltagande: {usd}.",
+      invite: "<b>{inv}</b> bjuder in dig till sitt nätverk på Social Organizer.\nPersoner i nätverket: {p}. Nätverkets avsikter: {usd}.",
       inviteNoStats: "<b>{inv}</b> bjuder in dig till sitt nätverk på Social Organizer.",
       welcome: "Ett nätverk av människor du känner personligen. När någon av er har det svårt kan de andra dela bördan.",
     },
@@ -872,7 +872,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   da: makeBotLocale(
     "velkommen til",
     {
-      invite: "<b>{inv}</b> inviterer dig til sit netværk på Social Organizer.\nMennesker i netværket: {p}. Netværkets erklærede deltagelse: {usd}.",
+      invite: "<b>{inv}</b> inviterer dig til sit netværk på Social Organizer.\nMennesker i netværket: {p}. Netværkets hensigter: {usd}.",
       inviteNoStats: "<b>{inv}</b> inviterer dig til sit netværk på Social Organizer.",
       welcome: "Et netværk af mennesker, du kender personligt. Når en af jer har det svært, kan de andre dele byrden.",
     },
@@ -880,7 +880,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   fi: makeBotLocale(
     "tervetuloa palveluun",
     {
-      invite: "<b>{inv}</b> kutsuu sinut verkostoonsa Social Organizerissa.\nIhmisiä verkostossa: {p}. Verkoston ilmoitettu osallistuminen: {usd}.",
+      invite: "<b>{inv}</b> kutsuu sinut verkostoonsa Social Organizerissa.\nIhmisiä verkostossa: {p}. Verkoston aikomukset: {usd}.",
       inviteNoStats: "<b>{inv}</b> kutsuu sinut verkostoonsa Social Organizerissa.",
       welcome: "Verkosto ihmisistä, jotka tunnet henkilökohtaisesti. Kun yhdellä teistä on vaikeaa, muut voivat jakaa taakan.",
     },
@@ -888,7 +888,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   no: makeBotLocale(
     "velkommen til",
     {
-      invite: "<b>{inv}</b> inviterer deg til nettverket sitt på Social Organizer.\nPersoner i nettverket: {p}. Nettverkets oppgitte deltakelse: {usd}.",
+      invite: "<b>{inv}</b> inviterer deg til nettverket sitt på Social Organizer.\nPersoner i nettverket: {p}. Nettverkets intensjoner: {usd}.",
       inviteNoStats: "<b>{inv}</b> inviterer deg til nettverket sitt på Social Organizer.",
       welcome: "Et nettverk av folk du kjenner personlig. Når en av dere har det vanskelig, kan de andre dele byrden.",
     },
@@ -896,7 +896,7 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   sr: makeBotLocale(
     "добродошли у",
     {
-      invite: "<b>{inv}</b> вас позива у своју мрежу у Social Organizer.\nЉуди у мрежи: {p}. Изјављено учешће мреже: {usd}.",
+      invite: "<b>{inv}</b> вас позива у своју мрежу у Social Organizer.\nЉуди у мрежи: {p}. Намере мреже: {usd}.",
       inviteNoStats: "<b>{inv}</b> вас позива у своју мрежу у Social Organizer.",
       welcome: "Мрежа људи које лично познајете. Када је неком од вас тешко, остали могу да поделе терет.",
     },

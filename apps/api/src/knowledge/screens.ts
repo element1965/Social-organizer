@@ -31,7 +31,7 @@ NEED (/collection/:id)
 One Need. Author, one time or every 28 days, handshake path, reported Participation against the amount needed, and the participants' chat.
 States:
 - Open (ACTIVE). Anyone in reach can report Participation ("Report Participation" / «Сообщить об участии») with a whole-dollar amount (minimum 1 $). The field suggests their intention. The stage line shows Amount → Chat → Closed. Participation is a voluntary intention, not a payment.
-- Amount needed is reported (BLOCKED, no reason): reported Participation covers the amount needed. No new Participation. It does not mean anything was handed over.
+- Intentions have reached the amount needed (BLOCKED, no reason): reported Participation covers the amount needed. No new Participation. It does not mean anything was handed over.
 - Paused (BLOCKED with a reason): an admin pause, or a community hold. New Participation and the chat stop. The owner sees the reason and can write to the assistant. On lists this shows as paused.
 - New cycle: a Need's next 28 days (every 28 days). Current participants confirm the amount (waiting / confirmed). Confirming does not change the total already reported.
 - Closed (CLOSED or CANCELLED): past. Opens from Needs in Profile. The author can close an open Need and mark from whom they received money ("Mark as received" / «Отметить полученное»): that is the author's own mark, Social Organizer does not see or verify transfers. A participant can withdraw ("Withdraw Participation" / «Отозвать участие»). The author can set a missing amount and share a public link (/sos/:id). A person who joins from that public link becomes a direct handshake.

@@ -24,6 +24,7 @@ import { campaignFrom, type Campaign, DEFAULT_INTENTION_AMOUNT, LINKING_CODE_TTL
 import { SUPPORTED_LANGUAGES } from '@so/i18n';
 import { restoreMutedAccount } from '../services/account-restore.service.js';
 import { invalidateGraph } from '../services/graph-cache.service.js';
+import { pushLanguage } from '../services/push-copy.js';
 
 /**
  * Link-code redemption for tRPC callers: limited per IP, 429 when over the limit (SO-14). The code is spent
@@ -45,7 +46,7 @@ async function linkCodeOrThrow(ctx: { db: Context['db']; ip: string }, code: str
  * web Login Widget) and refresh the profile photo and @username contact. Returns the userId and whether the
  * account was created just now (the client starts the first run for a new one, as for the other sign-ins).
  */
-async function signInTelegramUser(
+export async function signInTelegramUser(
   db: Context['db'],
   tgUser: TelegramUserData,
   platformToken: string,
@@ -94,7 +95,8 @@ async function signInTelegramUser(
     if (orphanedAccounts.length > 0) invalidateGraph(orphanedAccounts.map((oa) => oa.userId));
 
     const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || `User_${platformId}`;
-    const lang = tgUser.language_code?.slice(0, 2) || 'en';
+    // One of our languages, as for push copy: `fil` (Filipino) must not become `fi` (Finnish)
+    const lang = pushLanguage(tgUser.language_code);
     const user = await createUserWithReferralSlug(db, {
       name,
       photoUrl: tgUser.photo_url || null,

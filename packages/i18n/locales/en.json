@@ -401,7 +401,7 @@
       "RULES_VIOLATION": "Rules violation",
       "AUTHOR_REQUEST": "At the author's request"
     },
-    "goalReached": "Amount needed is reported",
+    "goalReached": "Intentions have reached the amount needed",
     "pastCrumb": "Activity",
     "chatLabel": "Participants’ chat",
     "openTitle": "Open",
@@ -534,7 +534,7 @@
     "hideContacts": "Hide contacts",
     "hideContactsHint": "When enabled, only your direct connections and people who get notified when you report a Need can see your contacts",
     "connectTelegram": "Connect Telegram",
-    "connectTelegramHint": "Sign in through Telegram to the same account — no second account will be created.",
+    "connectTelegramHint": "Sign in through Telegram to the same account. No second account will be created.",
     "telegramConnected": "Telegram is connected to your account",
     "telegramLinkConflict": "This Telegram already has a separate account with data, so it was not connected. Write to support and we will merge them.",
     "telegramLinkInvalid": "The link has expired. Press «Connect Telegram» in the app settings again.",
@@ -852,7 +852,7 @@
       "next": {
         "label": "Next",
         "title": "Participation from {{min}} is only the beginning",
-        "text": "By taking part now, you also back your future self: next time the network responds to your Need. Over time we want people to use the network of acquaintances to find a recommended tradesperson, partners for a joint project, like-minded people for their own initiative, and to agree with each other directly, as they do now.",
+        "text": "Right now people in the network split the amount needed among many: each names their own share. Over time we want people to use the network of acquaintances to find a recommended tradesperson, partners for a joint project, like-minded people for their own initiative, and to agree with each other directly, as they do now.",
         "now": "Now",
         "later": "Later",
         "need": "Need",
@@ -1073,7 +1073,7 @@
   },
   "groups": {
     "meta": {
-      "title": "For groups — Social Organizer",
+      "title": "Social Organizer for groups",
       "description": "How to bring your group into Social Organizer together: why a group starts faster than one person, the first steps, and texts to copy into your group chat."
     },
     "hero": {
@@ -1308,7 +1308,7 @@
     "closedBody": "The author has closed the Need.",
     "open": "Open",
     "view": "View",
-    "blocked": "Intentions reached the amount",
+    "blocked": "Intentions have reached the amount needed",
     "blockedBody": "How to hand over money is agreed directly between participants in the chat. Social Organizer takes no part in it.",
     "pendingNew": "New connection request",
     "pendingNewBody": "{{name}} wants to connect",
@@ -1325,7 +1325,7 @@
     "period": "Period",
     "pendingAcceptBtn": "Accept",
     "pendingRejectBtn": "Decline",
-    "pendingRejectedNext": "Invite someone you know personally — open the app.",
+    "pendingRejectedNext": "Open the app and invite someone you know personally.",
     "pendingDoneAccepted": "Done: you know each other",
     "pendingDoneRejected": "Request declined",
     "pendingErrLimitSelf": "You already have 150 acquaintances",
@@ -1355,7 +1355,7 @@
     "openTelegram": "Open in Telegram",
     "closedLine": "This Need is closed.",
     "suspendedLine": "This Need is paused.",
-    "fullLine": "The amount needed is reported.",
+    "fullLine": "Intentions have reached the amount needed.",
     "takePart": "Take part",
     "nextTitle": "If you take part",
     "next1": "You name an amount for your Participation. You can start at {{amount}}.",
@@ -1690,7 +1690,7 @@
     "reasonsHeading": "Reasons",
     "openCollection": "Open Need",
     "vote": {
-      "PROBLEM": "Yes, there is a problem — pause it",
+      "PROBLEM": "Yes, there is a problem: pause it",
       "OK": "It is fine, this is a mistake",
       "UNKNOWN": "I don't know"
     },
@@ -1733,8 +1733,8 @@
     "connections": "Direct connections",
     "needsCreated": "Needs created",
     "needsOpen": "Needs open now",
-    "needsWithHelp": "Needs with participation",
-    "tookPartIn": "Took part in needs",
+    "needsWithHelp": "Needs that got intentions",
+    "tookPartIn": "Intentions in others’ Needs",
     "historyLabel": "Participation history",
     "given": "Gave · {{n}}",
     "received": "Received · {{n}}",
@@ -1801,7 +1801,7 @@
       "body": "A Need you were notified about has been closed."
     },
     "goalReached": {
-      "title": "Intentions reached the amount",
+      "title": "Intentions have reached the amount needed",
       "body": "The intentions in your Need cover the whole amount. Open the app to see."
     },
     "connectionNew": {

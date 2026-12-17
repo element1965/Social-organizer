@@ -10,7 +10,7 @@ const meta = (page: string, key: string) =>
 
 const states = [
   { status: 'ACTIVE', blockReason: null, en: 'By joining, you confirm that you know this person personally.', ru: 'Присоединяясь, вы подтверждаете, что знаете этого человека лично.' },
-  { status: 'BLOCKED', blockReason: null, en: 'The amount needed is reported.', ru: 'Нужная сумма заявлена.' },
+  { status: 'BLOCKED', blockReason: null, en: 'Intentions have reached the amount needed.', ru: 'Сбор намерений достиг нужной суммы.' },
   { status: 'BLOCKED', blockReason: 'COMPLAINTS', en: 'This Need is paused.', ru: 'Потребность приостановлена.' },
   { status: 'CLOSED', blockReason: null, en: 'This Need is closed.', ru: 'Потребность закрыта.' },
 ];

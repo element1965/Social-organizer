@@ -6,7 +6,7 @@ describe('push copy in the recipient language', () => {
   it('fills placeholders from the recipient locale', () => {
     expect(localizedPush('ru', 'reviewOpened', 'https://app.test/x', { name: 'Анна' })).toEqual({
       title: 'Жалобы на потребность',
-      body: 'Анна — автор потребности, на которую поступили жалобы. Вы что-то знаете?',
+      body: 'Поступили жалобы на потребность. Автор: Анна. Вы что-то знаете?',
       url: 'https://app.test/x',
     });
   });
