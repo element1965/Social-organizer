@@ -39,6 +39,7 @@ const { isActiveAccount } = await import('../src/services/active-account.js');
 const { mergeEmptyAccountInto, linkTelegramByCode } = await import('../src/services/telegram-link.service.js');
 const { findOrCreateAppleUser } = await import('../src/services/apple.service.js');
 const { createContext } = await import('../src/context.js');
+const { signInTelegramUser } = await import('../src/routers/auth.router.js');
 const { activeAdminFromAuthHeader } = await import('../src/services/admin-session.js');
 const { startGunRelay } = await import('../src/gun-relay.js');
 const { registerTrpcApi } = await import('../src/trpc-http.js');
@@ -124,6 +125,15 @@ describe('sign-up language', () => {
     const signedIn = await caller().auth.verifyEmailCode({ email, code: '909124', language: 'ru' });
     expect(signedIn).toMatchObject({ isNew: false, userId: created.userId });
     expect(await savedLanguage(created.userId)).toBe('es');
+  });
+
+  it('stores the Telegram language as one of ours, never the prefix of a longer code', async () => {
+    const cases: Array<[string | undefined, string]> = [['fil', 'en'], ['fil-PH', 'en'], ['pt-br', 'pt'], ['uk', 'uk'], ['fi', 'fi'], [undefined, 'en']];
+    for (const [i, [code, expected]] of cases.entries()) {
+      const { userId, isNew } = await signInTelegramUser(db, { id: 880_100 + i, first_name: 'Tg', language_code: code }, `tg-language-${i}`);
+      expect(isNew).toBe(true);
+      expect(await savedLanguage(userId)).toBe(expected);
+    }
   });
 });
 
