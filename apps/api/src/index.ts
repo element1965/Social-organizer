@@ -16,6 +16,7 @@ import multipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
 import { registerTrpcApi } from './trpc-http.js';
 import { setupQueues } from './workers/index.js';
+import { expirePendingRequests } from './services/connection-request.service.js';
 import { handleTelegramUpdate, setTelegramWebhook, uploadMediaToTelegram, getTelegramFileUrl } from './services/telegram-bot.service.js';
 import { registerTelegramWebhook } from './services/telegram-webhook.js';
 import { fetchAvatarImage } from './services/image-proxy.service.js';
@@ -527,6 +528,12 @@ async function start() {
     // (an advisory lock keeps it to one run at a time across replicas)
     if (!queuesStarted) {
       startInactiveCleanupTimer(getDb());
+      // Unconfirmed requests past 24 hours are deleted here too (reads ignore them anyway)
+      const expireTimer = setInterval(() => {
+        expirePendingRequests(getDb()).catch((err) => console.error('[Pending Expire] failed:', err));
+      }, 15 * 60 * 1000);
+      expireTimer.unref();
+      app.addHook('onClose', async () => clearInterval(expireTimer));
     }
     logInactiveCleanupConfig();
 

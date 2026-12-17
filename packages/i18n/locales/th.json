@@ -1322,7 +1322,9 @@
     "pendingErrResolved": "คำขอนี้มีการตอบแล้ว",
     "pendingErrNotYours": "คำขอนี้ไม่ใช่สำหรับบัญชี Telegram นี้",
     "responsesTitle": "การมีส่วนร่วมใหม่ในความต้องการของคุณ",
-    "responsesBody": "ข้อความการมีส่วนร่วมใหม่: {{count}} เปิดความต้องการเพื่อดู"
+    "responsesBody": "ข้อความการมีส่วนร่วมใหม่: {{count}} เปิดความต้องการเพื่อดู",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "สมาชิก",
@@ -1831,6 +1833,10 @@
     "inactivityWarning": {
       "title": "โปรไฟล์ Social Organizer ของคุณจะถูกลบ",
       "body": "โปรไฟล์ Social Organizer ของคุณจะถูกลบในวันที่ {{date}} เพราะคุณไม่ได้เข้าสู่ระบบมา 2 ปี หากต้องการเก็บไว้ เพียงเข้าสู่ระบบ"
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

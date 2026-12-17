@@ -1346,7 +1346,9 @@
     "pendingErrResolved": "La această cerere s-a răspuns deja",
     "pendingErrNotYours": "Această cerere nu este pentru acest cont Telegram",
     "responsesTitle": "Participare nouă la nevoia ta",
-    "responsesBody": "Mesaje noi despre participare: {{count}}. Deschide nevoia ca să le vezi."
+    "responsesBody": "Mesaje noi despre participare: {{count}}. Deschide nevoia ca să le vezi.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Membri",
@@ -1871,6 +1873,10 @@
     "inactivityWarning": {
       "title": "Profilul tău Social Organizer va fi șters",
       "body": "Profilul tău Social Organizer va fi șters pe {{date}}, pentru că nu te-ai conectat de 2 ani. Ca să-l păstrezi, doar conectează-te."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

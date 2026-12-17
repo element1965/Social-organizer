@@ -29,12 +29,13 @@ export async function runSpecialNotify(db: PrismaClient): Promise<number> {
   let total = 0;
   for (const col of collections) {
     try {
+      // One-way mute: people who muted the author are left out
       const ignore = await db.ignoreEntry.findMany({
-        where: { OR: [{ fromUserId: col.creatorId }, { toUserId: col.creatorId }] },
-        select: { fromUserId: true, toUserId: true },
+        where: { toUserId: col.creatorId },
+        select: { fromUserId: true },
       });
       const excluded = new Set<string>([col.creatorId]);
-      for (const e of ignore) excluded.add(e.fromUserId === col.creatorId ? e.toUserId : e.fromUserId);
+      for (const e of ignore) excluded.add(e.fromUserId);
 
       const users = await db.user.findMany({
         where: {

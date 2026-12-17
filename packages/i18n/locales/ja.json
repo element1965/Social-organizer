@@ -1322,7 +1322,9 @@
     "pendingErrResolved": "このリクエストにはすでに返答されています",
     "pendingErrNotYours": "このリクエストはこのTelegramアカウント宛てではありません",
     "responsesTitle": "あなたのニーズへの新しい参加",
-    "responsesBody": "新しい参加のメッセージ: {{count}}。ニーズを開いて確認してください。"
+    "responsesBody": "新しい参加のメッセージ: {{count}}。ニーズを開いて確認してください。",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "メンバー",
@@ -1831,6 +1833,10 @@
     "inactivityWarning": {
       "title": "Social Organizerのプロフィールが削除されます",
       "body": "2年間ログインがないため、Social Organizerのプロフィールは{{date}}に削除されます。残すには、ログインするだけです。"
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

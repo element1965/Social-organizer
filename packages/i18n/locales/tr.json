@@ -1334,7 +1334,9 @@
     "pendingErrResolved": "Bu isteğe zaten yanıt verildi",
     "pendingErrNotYours": "Bu istek bu Telegram hesabı için değil",
     "responsesTitle": "İhtiyacınıza yeni katılım",
-    "responsesBody": "Yeni katılım bildirimleri: {{count}}. Görmek için ihtiyacı açın."
+    "responsesBody": "Yeni katılım bildirimleri: {{count}}. Görmek için ihtiyacı açın.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Üyeler",
@@ -1851,6 +1853,10 @@
     "inactivityWarning": {
       "title": "Social Organizer profiliniz silinecek",
       "body": "2 yıldır giriş yapmadığınız için Social Organizer profiliniz {{date}} tarihinde silinecek. Korumak için giriş yapmanız yeterli."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

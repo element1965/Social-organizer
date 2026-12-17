@@ -1346,7 +1346,9 @@
     "pendingErrResolved": "Questa richiesta ha già una risposta",
     "pendingErrNotYours": "Questa richiesta non è per questo account Telegram",
     "responsesTitle": "Nuova partecipazione al tuo bisogno",
-    "responsesBody": "Nuovi messaggi di partecipazione: {{count}}. Apri il bisogno per vederli."
+    "responsesBody": "Nuovi messaggi di partecipazione: {{count}}. Apri il bisogno per vederli.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Membri",
@@ -1871,6 +1873,10 @@
     "inactivityWarning": {
       "title": "Il tuo profilo Social Organizer verrà eliminato",
       "body": "Il tuo profilo Social Organizer verrà eliminato il {{date}} perché non accedi da 2 anni. Per conservarlo, basta accedere."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

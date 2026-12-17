@@ -1322,7 +1322,9 @@
     "pendingErrResolved": "Permintaan ini sudah dijawab",
     "pendingErrNotYours": "Permintaan ini bukan untuk akun Telegram ini",
     "responsesTitle": "Partisipasi baru pada kebutuhan Anda",
-    "responsesBody": "Pesan partisipasi baru: {{count}}. Buka kebutuhan untuk melihatnya."
+    "responsesBody": "Pesan partisipasi baru: {{count}}. Buka kebutuhan untuk melihatnya.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Anggota",
@@ -1831,6 +1833,10 @@
     "inactivityWarning": {
       "title": "Profil Social Organizer Anda akan dihapus",
       "body": "Profil Social Organizer Anda akan dihapus pada {{date}} karena Anda tidak masuk selama 2 tahun. Untuk menyimpannya, cukup masuk."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

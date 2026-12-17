@@ -1,4 +1,6 @@
 export const MAX_CONNECTIONS = 150;
+/** An unconfirmed connection request lives this long; then it is deleted with its feed entry. */
+export const PENDING_REQUEST_TTL_HOURS = 24;
 /** Participation in a Need: at least 1 $ (1 $ = 1 person reached). */
 export const MIN_OBLIGATION_AMOUNT = 1;
 /**

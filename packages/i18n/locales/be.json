@@ -1358,7 +1358,9 @@
     "pendingErrResolved": "На гэтую заяўку ўжо адказалі",
     "pendingErrNotYours": "Гэтая заяўка не для гэтага акаўнта Telegram",
     "responsesTitle": "Новы ўдзел у вашай патрэбе",
-    "responsesBody": "Новых паведамленняў пра ўдзел: {{count}}. Адкрыйце патрэбу, каб паглядзець."
+    "responsesBody": "Новых паведамленняў пра ўдзел: {{count}}. Адкрыйце патрэбу, каб паглядзець.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Удзельнікаў",
@@ -1891,6 +1893,10 @@
     "inactivityWarning": {
       "title": "Ваш профіль у Social Organizer будзе выдалены",
       "body": "Ваш профіль у Social Organizer будзе выдалены {{date}}, бо вы не заходзілі 2 гады. Каб захаваць яго, проста ўвайдзіце."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

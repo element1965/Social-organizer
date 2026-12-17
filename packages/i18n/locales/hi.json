@@ -1334,7 +1334,9 @@
     "pendingErrResolved": "इस अनुरोध का जवाब पहले ही दिया जा चुका है",
     "pendingErrNotYours": "यह अनुरोध इस Telegram अकाउंट के लिए नहीं है",
     "responsesTitle": "आपकी ज़रूरत में नई भागीदारी",
-    "responsesBody": "भागीदारी के नए संदेश: {{count}}। देखने के लिए ज़रूरत खोलें।"
+    "responsesBody": "भागीदारी के नए संदेश: {{count}}। देखने के लिए ज़रूरत खोलें।",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "सदस्य",
@@ -1851,6 +1853,10 @@
     "inactivityWarning": {
       "title": "Social Organizer में आपकी प्रोफ़ाइल हटा दी जाएगी",
       "body": "Social Organizer में आपकी प्रोफ़ाइल {{date}} को हटा दी जाएगी, क्योंकि आपने 2 साल से साइन इन नहीं किया है। इसे रखने के लिए बस साइन इन करें।"
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

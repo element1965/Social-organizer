@@ -1334,7 +1334,9 @@
     "pendingErrResolved": "Förfrågan har redan besvarats",
     "pendingErrNotYours": "Förfrågan är inte till det här Telegram-kontot",
     "responsesTitle": "Nytt deltagande i ditt behov",
-    "responsesBody": "Nya meddelanden om deltagande: {{count}}. Öppna behovet för att se dem."
+    "responsesBody": "Nya meddelanden om deltagande: {{count}}. Öppna behovet för att se dem.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Medlemmar",
@@ -1851,6 +1853,10 @@
     "inactivityWarning": {
       "title": "Din profil i Social Organizer tas bort",
       "body": "Din profil i Social Organizer tas bort den {{date}} eftersom du inte har loggat in på 2 år. Logga bara in för att behålla den."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

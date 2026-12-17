@@ -1334,7 +1334,9 @@
     "pendingErrResolved": "Forespørselen er allerede besvart",
     "pendingErrNotYours": "Forespørselen er ikke til denne Telegram-kontoen",
     "responsesTitle": "Ny deltakelse i behovet ditt",
-    "responsesBody": "Nye meldinger om deltakelse: {{count}}. Åpne behovet for å se dem."
+    "responsesBody": "Nye meldinger om deltakelse: {{count}}. Åpne behovet for å se dem.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Medlemmer",
@@ -1851,6 +1853,10 @@
     "inactivityWarning": {
       "title": "Profilen din i Social Organizer blir slettet",
       "body": "Profilen din i Social Organizer blir slettet den {{date}} fordi du ikke har logget inn på 2 år. Logg inn for å beholde den."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

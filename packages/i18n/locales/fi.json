@@ -1334,7 +1334,9 @@
     "pendingErrResolved": "Tähän pyyntöön on jo vastattu",
     "pendingErrNotYours": "Tämä pyyntö ei ole tälle Telegram-tilille",
     "responsesTitle": "Uutta osallistumista tarpeeseesi",
-    "responsesBody": "Uusia osallistumisilmoituksia: {{count}}. Avaa tarve nähdäksesi ne."
+    "responsesBody": "Uusia osallistumisilmoituksia: {{count}}. Avaa tarve nähdäksesi ne.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Jäsenet",
@@ -1851,6 +1853,10 @@
     "inactivityWarning": {
       "title": "Social Organizer -profiilisi poistetaan",
       "body": "Social Organizer -profiilisi poistetaan {{date}}, koska et ole kirjautunut sisään 2 vuoteen. Jos haluat säilyttää sen, kirjaudu sisään."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

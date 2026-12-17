@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { router, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { sendPendingNotification } from '../services/notification.service.js';
-import { cooldownUntil, openConnectionRequest, respondToConnectionRequest } from '../services/connection-request.service.js';
+import { cooldownUntil, countLiveConnections, isExpiredPending, livePendingWhere, openConnectionRequest, respondToConnectionRequest } from '../services/connection-request.service.js';
 import { syncMilestones } from '../services/milestone.service.js';
 
 export { REQUEST_COOLDOWN_MS } from '../services/connection-request.service.js';
@@ -14,7 +14,7 @@ export const SEEN_GRACE_MS = 30 * 60 * 1000;
 export const pendingRouter = router({
   incoming: protectedProcedure.query(async ({ ctx }) => {
     return ctx.db.pendingConnection.findMany({
-      where: { toUserId: ctx.userId, status: 'PENDING' },
+      where: livePendingWhere({ toUserId: ctx.userId }),
       include: { fromUser: { select: { id: true, name: true, photoUrl: true, createdAt: true } } },
       orderBy: { createdAt: 'desc' },
     });
@@ -22,7 +22,7 @@ export const pendingRouter = router({
 
   myPending: protectedProcedure.query(async ({ ctx }) => {
     return ctx.db.pendingConnection.findMany({
-      where: { fromUserId: ctx.userId, status: 'PENDING' },
+      where: livePendingWhere({ fromUserId: ctx.userId }),
       include: { toUser: { select: { id: true, name: true, photoUrl: true } } },
       orderBy: { createdAt: 'desc' },
     });
@@ -38,9 +38,7 @@ export const pendingRouter = router({
       orderBy: { createdAt: 'desc' },
       include: { toUser: { select: { id: true, name: true, photoUrl: true, deletedAt: true } } },
     });
-    const connectionCount = await ctx.db.connection.count({
-      where: { OR: [{ userAId: ctx.userId }, { userBId: ctx.userId }] },
-    });
+    const connectionCount = await countLiveConnections(ctx.db, ctx.userId);
     if (!pending) return { state: 'none' as const, person: null, connectionCount };
 
     const person = { id: pending.toUser.id, name: pending.toUser.name, photoUrl: pending.toUser.photoUrl };
@@ -58,6 +56,8 @@ export const pendingRouter = router({
       return { state: 'connected' as const, person, connectionCount, isFirstHandshake: first?.relatedUserId === person.id };
     }
     if (pending.toUser.deletedAt) return { state: 'personDeleted' as const, person, connectionCount };
+    // Past 24 hours an unanswered request is gone: nothing to wait for
+    if (isExpiredPending(pending)) return { state: 'none' as const, person: null, connectionCount };
     if (pending.status === 'PENDING') return { state: 'waiting' as const, person, connectionCount };
     if (pending.status === 'REJECTED') return { state: 'declined' as const, person, connectionCount };
     return { state: 'none' as const, person: null, connectionCount };
@@ -117,7 +117,7 @@ export const pendingRouter = router({
 
   incomingCount: protectedProcedure.query(async ({ ctx }) => {
     const count = await ctx.db.pendingConnection.count({
-      where: { toUserId: ctx.userId, status: 'PENDING' },
+      where: livePendingWhere({ toUserId: ctx.userId }),
     });
     return { count };
   }),
@@ -149,12 +149,12 @@ export const pendingRouter = router({
       }
 
       const existingPending = await ctx.db.pendingConnection.findFirst({
-        where: {
+        where: livePendingWhere({
           OR: [
-            { fromUserId: ctx.userId, toUserId: input.targetUserId, status: 'PENDING' },
-            { fromUserId: input.targetUserId, toUserId: ctx.userId, status: 'PENDING' },
+            { fromUserId: ctx.userId, toUserId: input.targetUserId },
+            { fromUserId: input.targetUserId, toUserId: ctx.userId },
           ],
-        },
+        }),
       });
 
       // If reverse pending exists (target already sent request to me) — sending back counts as consent
@@ -198,7 +198,7 @@ export const pendingRouter = router({
         },
         orderBy: { createdAt: 'desc' },
       });
-      if (!pending) return { status: 'none' as const, retryAt: null, mine: false };
+      if (!pending || isExpiredPending(pending)) return { status: 'none' as const, retryAt: null, mine: false };
       // After the current user withdrew a request: when a new one can be sent (null once the cooldown is over)
       const until = pending.status === 'CANCELLED' && pending.fromUserId === ctx.userId ? cooldownUntil(pending.resolvedAt) : 0;
       return {
@@ -218,7 +218,7 @@ export const pendingRouter = router({
     .mutation(async ({ ctx, input }) => {
       const now = new Date();
       const res = await ctx.db.pendingConnection.updateMany({
-        where: { fromUserId: ctx.userId, toUserId: input.targetUserId, status: 'PENDING' },
+        where: livePendingWhere({ fromUserId: ctx.userId, toUserId: input.targetUserId }),
         data: { status: 'CANCELLED', resolvedAt: now },
       });
       return { cancelled: res.count > 0, retryAt: new Date(cooldownUntil(now)).toISOString() };

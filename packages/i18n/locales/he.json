@@ -1346,7 +1346,9 @@
     "pendingErrResolved": "כבר ענו על הבקשה הזו",
     "pendingErrNotYours": "הבקשה הזו אינה לחשבון Telegram הזה",
     "responsesTitle": "השתתפות חדשה בצורך שלכם",
-    "responsesBody": "הודעות חדשות על השתתפות: {{count}}. פתחו את הצורך כדי לראות."
+    "responsesBody": "הודעות חדשות על השתתפות: {{count}}. פתחו את הצורך כדי לראות.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "חברים",
@@ -1871,6 +1873,10 @@
     "inactivityWarning": {
       "title": "הפרופיל שלכם ב-Social Organizer יימחק",
       "body": "הפרופיל שלכם ב-Social Organizer יימחק ב-{{date}}, כי לא נכנסתם במשך שנתיים. כדי לשמור אותו, פשוט היכנסו."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

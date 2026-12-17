@@ -1,6 +1,6 @@
 import type { PrismaClient, Prisma } from '@so/db';
 import { TRPCError } from '@trpc/server';
-import { MAX_CONNECTIONS, type ConnectionSource } from '@so/shared';
+import { MAX_CONNECTIONS, PENDING_REQUEST_TTL_HOURS, type ConnectionSource } from '@so/shared';
 import { sendPendingNotification } from './notification.service.js';
 import { syncMilestonesForPair } from './milestone.service.js';
 import { invalidateGraph } from './graph-cache.service.js';
@@ -34,7 +34,34 @@ export const REQUEST_ERRORS = {
   requesterGone: 'REQUESTER_DELETED',
   limitSelf: 'CONNECTION_LIMIT_SELF',
   limitOther: 'CONNECTION_LIMIT_OTHER',
+  expired: 'REQUEST_EXPIRED',
 } as const;
+
+/** An unconfirmed request is deleted after this long (worker), and every read ignores it before that. */
+export const PENDING_REQUEST_TTL_MS = PENDING_REQUEST_TTL_HOURS * 60 * 60 * 1000;
+
+/** Requests created before this moment have expired. */
+export function pendingCutoff(now = Date.now()): Date {
+  return new Date(now - PENDING_REQUEST_TTL_MS);
+}
+
+/** A waiting request that has not expired: the only kind any screen, badge or answer may see. */
+export function livePendingWhere(extra: Prisma.PendingConnectionWhereInput = {}): Prisma.PendingConnectionWhereInput {
+  return { ...extra, status: 'PENDING', createdAt: { gt: pendingCutoff() } };
+}
+
+export function isExpiredPending(row: { status: string; createdAt: Date }, now = Date.now()): boolean {
+  return row.status === 'PENDING' && row.createdAt.getTime() <= now - PENDING_REQUEST_TTL_MS;
+}
+
+/**
+ * Deletes unconfirmed requests older than PENDING_REQUEST_TTL_MS, so they leave feeds and badges and never
+ * block a new request. Run by the pending-expire worker; safe to call any time.
+ */
+export async function expirePendingRequests(db: PrismaClient, now = Date.now()): Promise<number> {
+  const res = await db.pendingConnection.deleteMany({ where: { status: 'PENDING', createdAt: { lte: pendingCutoff(now) } } });
+  return res.count;
+}
 
 function sortPair(a: string, b: string): [string, string] {
   return a < b ? [a, b] : [b, a];
@@ -47,7 +74,7 @@ type Db = PrismaClient | Prisma.TransactionClient;
  * on either side of the pair. Invite links and pending requests are not acquaintances.
  * Pairs are stored sorted and unique (userAId_userBId), and self-pairs are never created,
  * so the count has no duplicates and never includes the user.
- * Used for the SOS threshold, the 150 limit and the account deletion scenario.
+ * Used for the SOS threshold and the account deletion scenario. The 150 limit counts live connections only.
  */
 export async function countConnections(db: Db, userId: string): Promise<number> {
   return db.connection.count({ where: { OR: [{ userAId: userId }, { userBId: userId }] } });
@@ -66,7 +93,8 @@ export function liveConnectionsWhere(userId: string): Prisma.ConnectionWhereInpu
 /**
  * Connections shown to people: deleted accounts that still hold a connection row (muted by the bot,
  * or removed before deletion started clearing connections) are left out, so every screen shows the
- * same number as the network graph. Limits and thresholds keep using countConnections.
+ * same number as the network graph. The 150 limit uses this count too, so a deleted account does not hold a
+ * slot forever; the SOS threshold keeps using countConnections.
  */
 export async function countLiveConnections(db: Db, userId: string): Promise<number> {
   return db.connection.count({ where: liveConnectionsWhere(userId) });
@@ -103,7 +131,7 @@ async function createConnectionWithPairLocked(
   const [userAId, userBId] = sortPair(actorId, otherId);
   const existing = await tx.connection.findUnique({ where: { userAId_userBId: { userAId, userBId } } });
   if (existing) return 'exists';
-  const [mine, theirs] = await Promise.all([countConnections(tx, actorId), countConnections(tx, otherId)]);
+  const [mine, theirs] = await Promise.all([countLiveConnections(tx, actorId), countLiveConnections(tx, otherId)]);
   if (mine >= MAX_CONNECTIONS) {
     throw new TRPCError({ code: 'PRECONDITION_FAILED', message: REQUEST_ERRORS.limitSelf });
   }
@@ -159,11 +187,11 @@ export async function connectInPersonWithPairLocked(
 }
 
 /** Throws if adding a new connection between the two users would exceed the limit for either of them. */
-export async function assertConnectionSlots(db: PrismaClient, actorId: string, otherId: string): Promise<void> {
+export async function assertConnectionSlots(db: Db, actorId: string, otherId: string): Promise<void> {
   const [userAId, userBId] = sortPair(actorId, otherId);
   const existing = await db.connection.findUnique({ where: { userAId_userBId: { userAId, userBId } } });
   if (existing) return; // already connected, no new slot is used
-  const [mine, theirs] = await Promise.all([countConnections(db, actorId), countConnections(db, otherId)]);
+  const [mine, theirs] = await Promise.all([countLiveConnections(db, actorId), countLiveConnections(db, otherId)]);
   if (mine >= MAX_CONNECTIONS) {
     throw new TRPCError({ code: 'PRECONDITION_FAILED', message: REQUEST_ERRORS.limitSelf });
   }
@@ -184,6 +212,11 @@ export async function respondToConnectionRequest(
   });
   if (!pending) throw new TRPCError({ code: 'NOT_FOUND', message: REQUEST_ERRORS.notFound });
   if (pending.toUserId !== actorId) throw new TRPCError({ code: 'FORBIDDEN', message: REQUEST_ERRORS.forbidden });
+  if (isExpiredPending(pending)) {
+    // Past 24 hours: gone, as if the worker had already deleted it
+    await db.pendingConnection.deleteMany({ where: { id: pending.id, status: 'PENDING' } });
+    throw new TRPCError({ code: 'NOT_FOUND', message: REQUEST_ERRORS.expired });
+  }
 
   const base = { fromUserId: pending.fromUserId, toUserId: pending.toUserId };
   const resolved = (status: string): RespondResult => {
@@ -204,14 +237,18 @@ export async function respondToConnectionRequest(
   const changed = await transactionWithRetry(db, async (tx) => {
     if (action === 'accept') await lockConnectionPair(tx, pending.fromUserId, pending.toUserId);
     const res = await tx.pendingConnection.updateMany({
-      where: { id: pendingId, status: 'PENDING' },
+      where: { id: pendingId, status: 'PENDING', createdAt: { gt: pendingCutoff() } },
       data: { status, resolvedAt: new Date() },
     });
     if (res.count === 0) return false;
     if (action === 'accept') {
       // Limit is re-checked under row locks; a failure rolls back the status change too
       // The connection keeps the way the request came in
-      await createConnectionWithPairLocked(tx, pending.toUserId, pending.fromUserId, { source: pending.source });
+      await createConnectionWithPairLocked(tx, pending.toUserId, pending.fromUserId, {
+        source: pending.source,
+        // A request from a Need page: the Need is recorded on the connection the author confirms
+        viaCollectionId: pending.viaCollectionId ?? undefined,
+      });
     }
     return true;
   });
@@ -250,15 +287,17 @@ export function cooldownUntil(resolvedAt: Date | null): number {
  * Returns the new row, or null when a parallel call created it first (that call sends the notification).
  */
 export async function openConnectionRequest(
-  db: PrismaClient,
+  db: PrismaClient | Prisma.TransactionClient,
   fromUserId: string,
   toUserId: string,
   source: ConnectionSource,
+  options?: { viaCollectionId?: string },
 ): Promise<{ id: string } | null> {
   const previous = await db.pendingConnection.findUnique({
     where: { fromUserId_toUserId: { fromUserId, toUserId } },
   });
-  if (previous?.status === 'PENDING') return null;
+  // An expired request the worker has not deleted yet makes room for a new one, like an old row
+  if (previous?.status === 'PENDING' && !isExpiredPending(previous)) return null;
   if (previous?.status === 'REJECTED') {
     throw new TRPCError({ code: 'CONFLICT', message: 'Request declined' });
   }
@@ -270,7 +309,7 @@ export async function openConnectionRequest(
   }
   try {
     return await db.pendingConnection.create({
-      data: { fromUserId, toUserId, source, createdAt: new Date() },
+      data: { fromUserId, toUserId, source, viaCollectionId: options?.viaCollectionId ?? null, createdAt: new Date() },
       select: { id: true },
     });
   } catch (err: unknown) {

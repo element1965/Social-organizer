@@ -1346,7 +1346,9 @@
     "pendingErrResolved": "На овај захтев је већ одговорено",
     "pendingErrNotYours": "Овај захтев није за овај Telegram налог",
     "responsesTitle": "Ново учешће у вашој потреби",
-    "responsesBody": "Нових порука о учешћу: {{count}}. Отворите потребу да их видите."
+    "responsesBody": "Нових порука о учешћу: {{count}}. Отворите потребу да их видите.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Чланови",
@@ -1871,6 +1873,10 @@
     "inactivityWarning": {
       "title": "Ваш профил на Social Organizer биће обрисан",
       "body": "Ваш профил на Social Organizer биће обрисан {{date}}, јер се нисте пријавили 2 године. Да бисте га задржали, само се пријавите."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

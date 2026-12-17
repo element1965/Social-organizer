@@ -32,3 +32,12 @@ export const APPLE_TEAM_ID = process.env.APPLE_TEAM_ID || DEFAULT_APPLE_TEAM_ID;
 export const APPLE_BUNDLE_ID = process.env.APPLE_BUNDLE_ID || DEFAULT_APPLE_BUNDLE_ID;
 export const NATIVE_AUTH_SCHEME = process.env.NATIVE_AUTH_SCHEME || DEFAULT_NATIVE_AUTH_SCHEME;
 export const SUPPORT_CHAT_ID = Number(process.env.SUPPORT_CHAT_ID || '-4946509857');
+
+/**
+ * Old reusable personal links (`/i/<slug>`, `/i/<user id>`) already sent before one-time links.
+ * On (default): opening one still sends a request the inviter confirms. Set LEGACY_SLUG_INVITES=off
+ * to retire them: the page then says the link no longer works and to ask for a new one.
+ */
+export function legacySlugInvites(): boolean {
+  return !['0', 'off', 'false', 'no'].includes((process.env.LEGACY_SLUG_INVITES ?? '').trim().toLowerCase());
+}

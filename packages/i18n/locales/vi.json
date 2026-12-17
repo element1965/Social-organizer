@@ -1322,7 +1322,9 @@
     "pendingErrResolved": "Yêu cầu này đã được trả lời",
     "pendingErrNotYours": "Yêu cầu này không dành cho tài khoản Telegram này",
     "responsesTitle": "Có người tham gia mới vào nhu cầu của bạn",
-    "responsesBody": "Thông báo tham gia mới: {{count}}. Mở nhu cầu để xem."
+    "responsesBody": "Thông báo tham gia mới: {{count}}. Mở nhu cầu để xem.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Thành viên",
@@ -1831,6 +1833,10 @@
     "inactivityWarning": {
       "title": "Hồ sơ Social Organizer của bạn sẽ bị xóa",
       "body": "Hồ sơ Social Organizer của bạn sẽ bị xóa vào {{date}} vì bạn chưa đăng nhập trong 2 năm. Để giữ lại, bạn chỉ cần đăng nhập."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

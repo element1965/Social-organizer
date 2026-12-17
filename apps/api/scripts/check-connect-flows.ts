@@ -137,10 +137,13 @@ async function main() {
   const r3: any = await call(id('dan')).invite.accept({ token: id('anna') });
   check('reverse request exists → link connects at once', await connected('dan', 'anna'), JSON.stringify(r3));
 
-  console.log('\n— Live QR (in person, connected at once)');
+  console.log('\n— Live QR (in person, the owner confirms)');
   const qr: any = await call(id('anna')).invite.generate({ ttl: 60 });
   const r4: any = await call(id('eva')).invite.accept({ token: qr.token });
-  check('QR scan → connected immediately', r4.pending !== true && (await connected('eva', 'anna')), JSON.stringify(r4));
+  check('QR scan → a request, not a connection', r4.pending === true && !(await connected('eva', 'anna')), JSON.stringify(r4));
+  const qrRequest = (await call(id('anna')).pending.incoming()).find((row: any) => row.fromUserId === id('eva'));
+  await call(id('anna')).pending.accept({ pendingId: qrRequest!.id });
+  check('…confirmed by the QR owner → connected', await connected('eva', 'anna'));
   check('the same QR by someone else → "already used"', (await errOf(call(id('fil')).invite.accept({ token: qr.token }))) === 'BAD_REQUEST:Invite already used');
   const r4b: any = await call(id('eva')).invite.accept({ token: qr.token });
   check('the same person scans again → alreadyConnected', r4b.alreadyConnected === true, JSON.stringify(r4b));

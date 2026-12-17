@@ -92,14 +92,13 @@ async function sendWave(
   db: PrismaClient, collectionId: string, creatorId: string, type: WaveType,
   wave: number, maxRecipients?: number, due?: DueRepeat,
 ): Promise<{ count: number; wave: number } | undefined> {
+  // People who muted the author (PersonPage) hear nothing about the author's Needs. A mute is one-way:
+  // it never keeps the muted person from hearing the Needs of whoever muted them.
   const ignoreEntries = await db.ignoreEntry.findMany({
-    where: { OR: [{ fromUserId: creatorId }, { toUserId: creatorId }] },
-    select: { fromUserId: true, toUserId: true },
+    where: { toUserId: creatorId },
+    select: { fromUserId: true },
   });
-  const ignoredUserIds = new Set<string>();
-  for (const entry of ignoreEntries) {
-    ignoredUserIds.add(entry.fromUserId === creatorId ? entry.toUserId : entry.fromUserId);
-  }
+  const ignoredUserIds = new Set<string>(ignoreEntries.map((entry) => entry.fromUserId));
 
   const alreadyNotified = await db.notification.findMany({
     where: { collectionId },
@@ -300,7 +299,7 @@ export async function sendGoalReachedToCreator(
 export async function sendPendingNotification(
   db: PrismaClient,
   recipientUserId: string,
-  type: 'new' | 'accepted' | 'rejected',
+  type: 'new' | 'invited' | 'accepted' | 'rejected',
   actorName: string,
   actorTgUsername?: string,
   pendingId?: string,
@@ -309,6 +308,31 @@ export async function sendPendingNotification(
   const dashboardUrl = `${WEB_APP_URL}/dashboard`;
   // Without a request id (old callers) the key falls back to the name and the day
   const ref = pendingId ?? `${actorName}:${new Date().toISOString().slice(0, 10)}`;
+
+  if (type === 'invited') {
+    // Someone accepted this person's one-time invite, meeting QR or Need link: they confirm at once.
+    // Push AND Telegram, whatever channel they picked; the feed row is the request itself.
+    await deliver(db, recipientUserId, {
+      key: `req:${ref}`,
+      kind: 'request',
+      allChannels: true,
+      push: (lang) => localizedPush(lang, 'connectionInvited', notificationsUrl, { name: actorName }),
+      telegram: (lang) => {
+        const body = (tg(lang, 'pendingInvited') || 'Invitation accepted: {{name}}. Confirm that you know each other.')
+          .replace('{{name}}', tgEscape(actorName));
+        const rows: TgReplyMarkup['inline_keyboard'] = [];
+        if (pendingId) {
+          rows.push([
+            { text: `✅ ${tg(lang, 'pendingAcceptBtn')}`, callback_data: `pc_a:${pendingId}` },
+            { text: `✖️ ${tg(lang, 'pendingRejectBtn')}`, callback_data: `pc_r:${pendingId}` },
+          ]);
+        }
+        rows.push([{ text: `📱 ${tg(lang, 'pendingView') || 'View'}`, web_app: { url: notificationsUrl } }]);
+        return { text: `🔔 ${body}`, replyMarkup: { inline_keyboard: rows } };
+      },
+    });
+    return;
+  }
 
   if (type === 'new') {
     await deliver(db, recipientUserId, {

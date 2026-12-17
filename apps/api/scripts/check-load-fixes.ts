@@ -26,6 +26,13 @@ process.env.REACH_FAR_REUSE_MIN = '1';
 
 const { appRouter } = await import('../src/routers/index.js');
 const { getGraph, graphStats, graphVersion, invalidateGraph } = await import('../src/services/graph-cache.service.js');
+
+/** There is no user-facing removal any more (owner decision 2026-12-17): the check deletes the row itself. */
+async function removeConnection(a: string, b: string): Promise<void> {
+  const [userAId, userBId] = [a, b].sort() as [string, string];
+  await getDb().connection.delete({ where: { userAId_userBId: { userAId, userBId } } });
+  invalidateGraph([userAId, userBId]);
+}
 const { networkReach, clearReachCache } = await import('../src/services/network.service.js');
 const { findRecipientsViaBfs, walkRings } = await import('../src/services/bfs.service.js');
 const { planWave } = await import('../src/services/notify-routing.service.js');
@@ -140,13 +147,13 @@ try {
   check('a full walk then counts the far newcomer too', fresh6.exact === before6.exact + 2 &&
     fresh6.canHelp === before6.canHelp + 7, `exact ${fresh6.exact}, canHelp ${fresh6.canHelp}`);
   // Back to the network the next checks expect
-  await call(id('5')).connection.revoke({ targetUserId: id('near') });
-  await call(id('1')).connection.revoke({ targetUserId: id('far') });
+  await removeConnection(id('5'), id('near'));
+  await removeConnection(id('1'), id('far'));
   await db.user.deleteMany({ where: { id: { in: [id('near'), id('far')] } } });
 
   /* ---------- A removed connection: only the two people are read again ---------- */
   const fullBeforeDelete = fullLoads();
-  await call(id('root')).connection.revoke({ targetUserId: id('new') });
+  await removeConnection(id('root'), id('new'));
   const r4 = await networkReach(db, id('root'));
   check('a removed connection leaves the numbers at once', r4.exact === 36, `exact=${r4.exact}`);
   check('…without reading the whole table again', fullLoads() === fullBeforeDelete, `full reads +${fullLoads() - fullBeforeDelete}`);

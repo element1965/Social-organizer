@@ -1334,7 +1334,9 @@
     "pendingErrResolved": "This request has already been answered",
     "pendingErrNotYours": "This request is not for this Telegram account",
     "responsesTitle": "New intentions in your Need",
-    "responsesBody": "New intentions: {{count}}. Open the Need to see them."
+    "responsesBody": "New intentions: {{count}}. Open the Need to see them.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Members",
@@ -1851,6 +1853,10 @@
     "inactivityWarning": {
       "title": "Your Social Organizer profile will be deleted",
       "body": "Your Social Organizer profile will be deleted on {{date}} because you have not signed in for 2 years. To keep it, just sign in."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

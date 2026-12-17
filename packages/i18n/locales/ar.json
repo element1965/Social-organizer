@@ -1382,7 +1382,9 @@
     "pendingErrResolved": "تم الرد على هذا الطلب مسبقاً",
     "pendingErrNotYours": "هذا الطلب ليس لحساب Telegram هذا",
     "responsesTitle": "مشاركة جديدة في احتياجك",
-    "responsesBody": "رسائل مشاركة جديدة: {{count}}. افتح الاحتياج لتراها."
+    "responsesBody": "رسائل مشاركة جديدة: {{count}}. افتح الاحتياج لتراها.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "أعضاء",
@@ -1931,6 +1933,10 @@
     "inactivityWarning": {
       "title": "سيُحذف ملفك في Social Organizer",
       "body": "سيُحذف ملفك في Social Organizer في {{date}} لأنك لم تسجّل الدخول منذ عامين. للاحتفاظ به، سجّل الدخول فقط."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

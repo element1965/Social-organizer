@@ -1322,7 +1322,9 @@
     "pendingErrResolved": "这个申请已经回复过了",
     "pendingErrNotYours": "这个申请不是发给这个 Telegram 账号的",
     "responsesTitle": "你的需求有新的参与",
-    "responsesBody": "新的参与告知：{{count}}。打开需求查看。"
+    "responsesBody": "新的参与告知：{{count}}。打开需求查看。",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "成员",
@@ -1831,6 +1833,10 @@
     "inactivityWarning": {
       "title": "你的 Social Organizer 个人资料将被删除",
       "body": "由于你已 2 年未登录，你的 Social Organizer 个人资料将于 {{date}} 删除。如需保留，只需登录即可。"
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

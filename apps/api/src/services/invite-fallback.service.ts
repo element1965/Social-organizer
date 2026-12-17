@@ -1,21 +1,29 @@
 import type { PrismaClient } from '@so/db';
 import { sendPendingNotification } from './notification.service.js';
-import { openConnectionRequest } from './connection-request.service.js';
+import { livePendingWhere, openConnectionRequest } from './connection-request.service.js';
+import { legacySlugInvites } from '../deployment.js';
 
 /**
  * Resolve an invite token to the inviter's userId.
  * Mirrors invite.accept resolution: single-use InviteLink → userId → referralSlug.
  */
-async function resolveInviterId(db: PrismaClient, token: string): Promise<string | null> {
-  const invite = await db.inviteLink.findUnique({ where: { token }, select: { inviterId: true } });
-  if (invite) return invite.inviterId;
+async function resolveInviterId(
+  db: PrismaClient, token: string, userId: string,
+): Promise<{ inviterId: string; inviteId?: string } | null> {
+  const invite = await db.inviteLink.findUnique({ where: { token }, select: { id: true, inviterId: true, usedById: true } });
+  if (invite) {
+    // A one-time token someone else used is spent
+    if (invite.usedById && invite.usedById !== userId) return null;
+    return { inviterId: invite.inviterId, inviteId: invite.id };
+  }
+  if (!legacySlugInvites()) return null;
   const byId = await db.user.findUnique({ where: { id: token }, select: { id: true } });
-  if (byId) return byId.id;
+  if (byId) return { inviterId: byId.id };
   const bySlug = await db.user.findUnique({
     where: { referralSlug: token.toLowerCase() },
     select: { id: true },
   });
-  return bySlug?.id ?? null;
+  return bySlug ? { inviterId: bySlug.id } : null;
 }
 
 /**
@@ -40,10 +48,11 @@ export async function applyBotStartInvite(
   const token = botStart?.inviteToken;
   if (!token) return;
 
-  const inviterId = await resolveInviterId(db, token);
+  const resolved = await resolveInviterId(db, token, userId);
   // Consume the token so it is not re-applied on every login
   await db.botStart.update({ where: { chatId }, data: { inviteToken: null } }).catch(() => {});
-  if (!inviterId || inviterId === userId) return;
+  if (!resolved || resolved.inviterId === userId) return;
+  const { inviterId, inviteId } = resolved;
 
   const [userAId, userBId] = [userId, inviterId].sort() as [string, string];
   const connected = await db.connection.findUnique({
@@ -52,18 +61,27 @@ export async function applyBotStartInvite(
   if (connected) return;
 
   const pending = await db.pendingConnection.findFirst({
-    where: {
+    where: livePendingWhere({
       OR: [
-        { fromUserId: userId, toUserId: inviterId, status: 'PENDING' },
-        { fromUserId: inviterId, toUserId: userId, status: 'PENDING' },
+        { fromUserId: userId, toUserId: inviterId },
+        { fromUserId: inviterId, toUserId: userId },
       ],
-    },
+    }),
   });
   if (pending) return;
 
   // A deleted inviter can never answer: no dead request
   const inviter = await db.user.findUnique({ where: { id: inviterId }, select: { deletedAt: true } });
   if (!inviter || inviter.deletedAt) return;
+
+  // A one-time token goes to the first person only
+  if (inviteId) {
+    const claimed = await db.inviteLink.updateMany({
+      where: { id: inviteId, OR: [{ usedById: null }, { usedById: userId }] },
+      data: { usedById: userId, usedAt: new Date() },
+    });
+    if (claimed.count === 0) return;
+  }
 
   // Same rules as the link itself: a declined or recently withdrawn request is not reopened
   const created = await openConnectionRequest(db, userId, inviterId, 'bot').catch(() => null);
@@ -72,7 +90,7 @@ export async function applyBotStartInvite(
   console.log('[invite-fallback] pending connection created from botStart:', userId, '->', inviterId);
 
   const applicant = await db.user.findUnique({ where: { id: userId }, select: { name: true } });
-  sendPendingNotification(db, inviterId, 'new', applicant?.name || '', undefined, created.id).catch((err) => {
+  sendPendingNotification(db, inviterId, 'invited', applicant?.name || '', undefined, created.id).catch((err) => {
     console.error('[invite-fallback] pending notification failed:', err);
   });
 }

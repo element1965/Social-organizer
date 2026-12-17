@@ -292,12 +292,11 @@ async function authorizeRequests(
         )
         AND NOT EXISTS (
           SELECT 1 FROM ignore_entries i
-          WHERE (i."fromUserId" = c."creatorId" AND i."toUserId" = u.id)
-             OR (i."fromUserId" = u.id AND i."toUserId" = c."creatorId")
+          WHERE i."fromUserId" = u.id AND i."toUserId" = c."creatorId"
         )
     ), routed AS (
       SELECT *, CASE
-        WHEN "notifyChannel" = 'APP' THEN 'APP'
+        WHEN "notifyChannel" = 'APP' AND ("hasPush" OR "telegramId" IS NULL) THEN 'APP'
         WHEN "telegramId" IS NOT NULL AND ("notifyChannel" = 'TELEGRAM' OR NOT "hasPush") THEN 'TELEGRAM'
         ELSE 'APP'
       END AS channel FROM eligible

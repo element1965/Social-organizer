@@ -1322,7 +1322,9 @@
     "pendingErrResolved": "이미 응답한 요청이에요",
     "pendingErrNotYours": "이 Telegram 계정에 온 요청이 아니에요",
     "responsesTitle": "내 필요에 새 참여가 있어요",
-    "responsesBody": "새 참여 알림: {{count}}. 필요를 열어 확인하세요."
+    "responsesBody": "새 참여 알림: {{count}}. 필요를 열어 확인하세요.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "회원",
@@ -1831,6 +1833,10 @@
     "inactivityWarning": {
       "title": "Social Organizer 프로필이 삭제될 예정이에요",
       "body": "2년 동안 로그인하지 않아 Social Organizer 프로필이 {{date}}에 삭제돼요. 유지하려면 로그인하기만 하면 돼요."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

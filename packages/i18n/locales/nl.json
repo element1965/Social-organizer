@@ -1334,7 +1334,9 @@
     "pendingErrResolved": "Dit verzoek is al beantwoord",
     "pendingErrNotYours": "Dit verzoek is niet voor dit Telegram-account",
     "responsesTitle": "Nieuwe deelname aan je behoefte",
-    "responsesBody": "Nieuwe meldingen van deelname: {{count}}. Open de behoefte om ze te zien."
+    "responsesBody": "Nieuwe meldingen van deelname: {{count}}. Open de behoefte om ze te zien.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Leden",
@@ -1851,6 +1853,10 @@
     "inactivityWarning": {
       "title": "Je Social Organizer-profiel wordt verwijderd",
       "body": "Je Social Organizer-profiel wordt op {{date}} verwijderd, omdat je 2 jaar niet bent ingelogd. Log gewoon in om het te houden."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

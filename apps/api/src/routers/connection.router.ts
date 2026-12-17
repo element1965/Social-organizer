@@ -1,14 +1,13 @@
 import { z } from 'zod';
 import { router, protectedProcedure } from '../trpc.js';
-import { TRPCError } from '@trpc/server';
 import { GRAPH_SLICE_DEPTH } from '@so/shared';
 import { getGraphSlice, findPathBetweenUsers } from '../services/bfs.service.js';
 import { canViewContacts } from '../services/visibility.service.js';
 import { isAdmin } from '../admin.js';
-import { countLiveConnections, liveConnectionsWhere } from '../services/connection-request.service.js';
+import { countLiveConnections, liveConnectionsWhere, livePendingWhere } from '../services/connection-request.service.js';
 import { bfsNetwork, networkReach, publicFigure, VISIBLE_RINGS } from '../services/network.service.js';
 import { accountScope, assertAccount } from '../services/account-scope.js';
-import { getGraph, invalidateGraph } from '../services/graph-cache.service.js';
+import { getGraph } from '../services/graph-cache.service.js';
 import { suggestAcquaintances } from '../services/suggestion.service.js';
 import { ringPeople, RING_SORTS } from '../services/ring-people.service.js';
 
@@ -39,7 +38,7 @@ async function networkRoot(db: Parameters<typeof getGraph>[0], userId: string): 
   });
   if (hasConn) return userId;
   const pending = await db.pendingConnection.findFirst({
-    where: { fromUserId: userId, status: 'PENDING' },
+    where: livePendingWhere({ fromUserId: userId }),
     select: { toUserId: true },
     orderBy: { createdAt: 'desc' },
   });
@@ -306,34 +305,8 @@ export const connectionRouter = router({
       return { success: true, nickname: value };
     }),
 
-  revoke: protectedProcedure
-    .input(z.object({ targetUserId: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      const [userAId, userBId] = [ctx.userId, input.targetUserId].sort();
-      const conn = await ctx.db.connection.findUnique({
-        where: { userAId_userBId: { userAId: userAId!, userBId: userBId! } },
-      });
-      if (!conn) throw new TRPCError({ code: 'NOT_FOUND', message: 'Connection not found' });
-
-      // "Remove from circle" is final: no request comes back. The old request rows between the two go too,
-      // so a later shake, QR or "We know each other" starts clean (the pair is unique per direction).
-      await ctx.db.$transaction([
-        ctx.db.connection.delete({
-          where: { userAId_userBId: { userAId: userAId!, userBId: userBId! } },
-        }),
-        ctx.db.pendingConnection.deleteMany({
-          where: {
-            OR: [
-              { fromUserId: ctx.userId, toUserId: input.targetUserId },
-              { fromUserId: input.targetUserId, toUserId: ctx.userId },
-            ],
-          },
-        }),
-      ]);
-      invalidateGraph([userAId!, userBId!]);
-
-      return { success: true };
-    }),
+  // No "remove connection": a confirmed acquaintance stays (owner decision 2026-12-17). People mute instead
+  // (settings.addIgnore). Account deletion and a Need author's removeJoiner still delete rows.
 
   growthHistory: protectedProcedure.query(async ({ ctx }) => {
     // Get user's registration date to show full history from day 1

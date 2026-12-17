@@ -1358,7 +1358,9 @@
     "pendingErrResolved": "На цю заявку вже відповіли",
     "pendingErrNotYours": "Ця заявка не для цього акаунта Telegram",
     "responsesTitle": "Нова участь у вашій потребі",
-    "responsesBody": "Нових повідомлень про участь: {{count}}. Відкрийте потребу, щоб переглянути."
+    "responsesBody": "Нових повідомлень про участь: {{count}}. Відкрийте потребу, щоб переглянути.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Учасників",
@@ -1891,6 +1893,10 @@
     "inactivityWarning": {
       "title": "Ваш профіль у Social Organizer буде видалено",
       "body": "Ваш профіль у Social Organizer буде видалено {{date}}, бо ви не заходили 2 роки. Щоб зберегти його, просто увійдіть."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

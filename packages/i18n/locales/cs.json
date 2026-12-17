@@ -1358,7 +1358,9 @@
     "pendingErrResolved": "Na tuto žádost už bylo odpovězeno",
     "pendingErrNotYours": "Tato žádost není pro tento účet Telegram",
     "responsesTitle": "Nová účast ve vaší potřebě",
-    "responsesBody": "Nových oznámení o účasti: {{count}}. Otevřete potřebu a podívejte se."
+    "responsesBody": "Nových oznámení o účasti: {{count}}. Otevřete potřebu a podívejte se.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Členové",
@@ -1891,6 +1893,10 @@
     "inactivityWarning": {
       "title": "Váš profil v Social Organizer bude smazán",
       "body": "Váš profil v Social Organizer bude smazán {{date}}, protože jste se 2 roky nepřihlásili. Pokud si ho chcete ponechat, stačí se přihlásit."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }
