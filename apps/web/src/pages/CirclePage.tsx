@@ -30,6 +30,8 @@ import { PersonCard, type CardPerson } from '../components/circle/PersonCard';
 import { RingChips } from '../components/circle/RingChips';
 import { useFarRings } from '../components/circle/far-rings';
 import { StartCard } from '../components/circle/StartCard';
+import { GrowthCard } from '../components/circle/GrowthCard';
+import { NetworkBar } from '../components/circle/NetworkBar';
 import { WaitingCard, type WaitingPerson } from '../components/circle/WaitingCard';
 import { JoinCard } from '../components/circle/JoinCard';
 import { firstConnectionCount } from '../components/circle/first-connection';
@@ -161,7 +163,7 @@ export function CirclePage() {
   const lastNodeTap = useRef(0);
   const [acquaint, setAcquaint] = useState<AcquaintRequest | null>(null);
   const [pathOpen, setPathOpen] = useState(false);
-  const [milestone, setMilestone] = useState<MilestoneKind | 'FIRST_CONNECTION_INVITE' | null>(null);
+  const [milestone, setMilestone] = useState<MilestoneKind | null>(null);
   const [hint, setHint] = useState(false);
 
   /* ----- numbers ----- */
@@ -178,7 +180,6 @@ export function CirclePage() {
   const peopleCount = figure?.people ?? null;
   const far = useFarRings(figure?.far);
   const farRings = far.dots;
-  const canHelp = figure?.canHelp ?? null;
   // An empty circle waiting for my first request: who has to confirm it (the inviter, usually)
   const intro = trpc.pending.introStatus.useQuery(undefined, { enabled: empty, staleTime: 30_000, refetchInterval: empty ? 30_000 : false });
   const waitingFor: WaitingPerson | null = empty && intro.data?.state === 'waiting' && intro.data.person
@@ -420,7 +421,7 @@ export function CirclePage() {
   const markMilestoneRef = useRef(markMilestone.mutate);
   markMilestoneRef.current = markMilestone.mutate;
   useEffect(() => {
-    if (!milestone || milestone === 'FIRST_CONNECTION_INVITE') return;
+    if (!milestone) return;
     const kind = milestone;
     if (document.visibilityState === 'visible') {
       markMilestoneRef.current({ kind });
@@ -485,11 +486,7 @@ export function CirclePage() {
           onDismiss={dismissEvent}
         />
       ) : null}
-      <StartCard
-        intention={me.data?.monthlyBudget ?? null}
-        direct={direct}
-        waiting={waitingFor != null || events.some((e) => e.kind === 'waiting')}
-      />
+      <StartCard waiting={waitingFor != null || events.some((e) => e.kind === 'waiting')} />
       {waitingFor ? <WaitingCard person={waitingFor} /> : null}
       <GetAppCard />
     </>
@@ -507,30 +504,30 @@ export function CirclePage() {
         onOpen={openEvent}
         onDismiss={dismissEvent}
       />
+      {/* Below the events (what waits for the person comes first): the network's potential and its growth */}
+      <GrowthCard people={peopleCount} first={figure ? counts[1] : null} />
       {/* Below the events: what waits for the person matters more than the install prompt */}
       <GetAppCard />
     </>
   );
 
+  // The first confirmed connection: one screen with the newcomer's network (essentially the inviter's), the bar
+  // to 10 000 and the invitation. Without a usable number the title says the connection is confirmed.
   const firstConnection = milestone === 'FIRST_CONNECTION';
-  const firstConnectionInvite = milestone === 'FIRST_CONNECTION_INVITE';
-  const milestoneTitle = firstConnection ? t('circle.milestone.confirmedTitle')
-    : firstConnectionInvite ? t('circle.milestone.inviteTitle')
+  const milestoneTitle = firstConnection
+    ? firstConnectionPeople !== null
+      ? t('circle.growth.firstTitle', { people: new Intl.NumberFormat(i18n.language).format(firstConnectionPeople) })
+      : t('circle.milestone.confirmedTitle')
     : milestone ? t(MILESTONE_KEYS[milestone].title) : '';
   const milestoneDescription = firstConnection
-    ? firstConnectionPeople !== null
-      ? t('circle.milestone.confirmedBody', { count: firstConnectionPeople })
-      : t('circle.milestone.confirmedBodyNoCount')
-    : firstConnectionInvite ? t('circle.milestone.inviteBody')
+    ? undefined
     : milestone ? t(MILESTONE_KEYS[milestone].body, { tab: t('nav.ask') }) : undefined;
-  const milestoneAction = firstConnection
-    ? <Button onClick={() => setMilestone('FIRST_CONNECTION_INVITE')}>{t('circle.milestone.seeNetwork')}</Button>
-    : firstConnectionInvite ? (
-      <Button onClick={() => {
-        closeMilestone();
-        navigate('/add');
-      }}>{t('circle.invite')}</Button>
-    ) : <Button onClick={closeMilestone}>{t('circle.milestone.ok')}</Button>;
+  const milestoneAction = firstConnection ? (
+    <Button onClick={() => {
+      closeMilestone();
+      navigate('/add');
+    }}>{t('circle.invite')}</Button>
+  ) : <Button onClick={closeMilestone}>{t('circle.milestone.ok')}</Button>;
 
   const sheets = (
     <>
@@ -542,7 +539,9 @@ export function CirclePage() {
         title={milestoneTitle}
         description={milestoneDescription}
         footer={milestoneAction}
-      />
+      >
+        {firstConnection && firstConnectionPeople !== null ? <NetworkBar people={firstConnectionPeople} /> : null}
+      </Sheet>
     </>
   );
 
@@ -556,7 +555,7 @@ export function CirclePage() {
         counts={counts}
         farLabel={far.label}
         hiddenRings={hiddenRings}
-        stats={<NetStats variant="card" people={peopleCount} canHelp={canHelp} />}
+        stats={<NetStats variant="card" people={peopleCount} />}
         newCount={events.filter((e) => e.hot).length}
         feed={feedBody}
         person={cardPerson ? <PersonCard person={cardPerson} variant="column" onClose={closeCard} step={step} /> : null}
@@ -574,7 +573,7 @@ export function CirclePage() {
       counts={counts}
       farLabel={far.label}
       hiddenRings={hiddenRings}
-      stats={<NetStats variant="header" people={peopleCount} canHelp={canHelp} />}
+      stats={<NetStats variant="header" people={peopleCount} />}
       feed={feedBody}
       hint={hint}
       person={cardPerson ? <PersonCard person={cardPerson} variant="floating" onClose={closeCard} step={step} /> : null}

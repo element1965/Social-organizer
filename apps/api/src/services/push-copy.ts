@@ -2,7 +2,8 @@ import type { PrismaClient } from '@so/db';
 import { linkLanguage, resources, type SupportedLanguage } from '@so/i18n';
 import { sendPushNotification, type WebPushPayload } from './push.service.js';
 
-export type PushKey = keyof typeof resources.en.push;
+/** Keys with a plain title and body; `networkReminder` has plural bodies and its own builder (network-growth.service). */
+export type PushKey = Exclude<keyof typeof resources.en.push, 'networkReminder'>;
 
 /**
  * The recipient's language as one of ours: the exact code, else its base before `-` or `_` (a legacy `ru-RU`),

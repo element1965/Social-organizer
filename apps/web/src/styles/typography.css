@@ -119,3 +119,51 @@ body {
     animation: none;
   }
 }
+
+/* The network potential slider: a 28px thumb for touch, the track in surface tokens, the filled part in care. */
+.so-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+.so-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--so-surface-2));
+}
+.so-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--so-surface-2));
+}
+.so-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--so-care));
+}
+.so-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border-radius: 999px;
+  background: rgb(var(--so-care));
+  border: 3px solid rgb(var(--so-surface));
+  box-shadow: 0 1px 4px rgb(var(--so-ink) / 0.25);
+}
+.so-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgb(var(--so-care));
+  border: 3px solid rgb(var(--so-surface));
+}
+.so-range:focus-visible {
+  outline: 2px solid rgb(var(--so-care));
+  outline-offset: 4px;
+  border-radius: 999px;
+}

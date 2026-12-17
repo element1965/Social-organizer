@@ -15,14 +15,15 @@ import { Input } from '../components/ui2/Input';
 import { PersonRow } from '../components/ui2/PersonRow';
 import { Screen } from '../components/ui2/Screen';
 import { Segmented } from '../components/ui2/Segmented';
-import { formatMoney } from '../components/ui2/format';
 import { AcquaintSheet, type AcquaintRequest } from '../components/circle/AcquaintSheet';
 import { useCircleStore, type Ring } from '../components/circle/circle-store';
 import { NETWORK_STALE_MS, useCircleNetwork } from '../components/circle/network';
+import { CHECKPOINT } from '../components/circle/growth';
+import { useGrowth } from '../hooks/useGrowth';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
-/** List order. "brought" exists only for the 1st handshake, where we know whom each person added. */
+/** List order. "brought" (new people for me) exists only for the 1st handshake. */
 type SortKey = 'recent' | 'name' | 'brought';
 const SORT_KEY = 'so.people.sort';
 
@@ -48,11 +49,9 @@ type Entry = {
   id: string;
   name: string;
   subtitle: string;
-  /** Their intention, shown at the row end ("15 $"); null when not set. */
-  value: string | null;
   photoUrl: string | null;
   at: number;
-  /** People they added besides you (1st handshake only). */
+  /** People new for me that they bring (1st handshake only); -1 while unknown. */
   brought: number;
   /** Incoming request: opens the acquaintance sheet instead of the Person screen. */
   pendingId?: string;
@@ -122,6 +121,8 @@ export function PeoplePage() {
 
   const net = useCircleNetwork();
   const stats = useCachedNetworkStats();
+  // How many new people each of my people brings me (computed for me on the server); no number while it loads
+  const growth = useGrowth(ring === 1);
   const incoming = trpc.pending.incoming.useQuery(undefined, { enabled: ring === 1 });
   const hiddenRings = useCircleStore((s) => s.hiddenRings);
   const setRingHidden = useCircleStore((s) => s.setRingHidden);
@@ -155,29 +156,24 @@ export function PeoplePage() {
     return (list: Entry[], key: SortKey) => [...list].sort(order[key]);
   }, [i18n.language]);
 
-  // The person's saved intention contributes to the network figure.
-  // Shown at the row end, so a long chain of acquaintances keeps the subtitle to itself
-  const pledged = (budget: number | null | undefined) => (budget != null && budget > 0 ? formatMoney(Math.round(budget)) : null);
-
   const first = useMemo<Entry[]>(
     () =>
       (net.connections.data ?? []).map((c) => {
-        const others = Math.max(0, c.connectionCount - 1);
+        const fresh = growth.newForYou(c.userId);
         const parts: string[] = [];
         if (c.nickname && c.nickname !== c.name) parts.push(c.name);
-        // People they connected besides you: how many they brought into the network
-        parts.push(others > 0 ? t('people.brought', { count: others }) : t('people.noneYet'));
+        // People they bring me that I do not have yet (their contacts minus me and my own first handshake)
+        if (fresh != null) parts.push(fresh > 0 ? t('people.newForYou', { count: fresh }) : t('people.noneNew'));
         return {
           id: c.userId,
           name: c.displayName,
           subtitle: parts.join(' · '),
-          value: pledged(c.remainingBudget),
           photoUrl: c.photoUrl,
           at: new Date(c.createdAt).getTime(),
-          brought: others,
+          brought: fresh ?? -1,
         };
       }),
-    [net.connections.data, t], // eslint-disable-line react-hooks/exhaustive-deps
+    [net.connections.data, growth.data, t], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const deepEntry = (r: 2 | 3, u: DepthUser): Entry => {
@@ -187,7 +183,6 @@ export function PeoplePage() {
       id: u.id,
       name: net.displayName(u.id, u.name),
       subtitle: via.length ? t('people.via', { path: via.join(' → ') }) : t(`circle.rings.full${r}`),
-      value: pledged(u.remainingBudget),
       photoUrl: u.photoUrl,
       at: new Date(u.connectedAt ?? u.createdAt ?? 0).getTime(),
       brought: 0,
@@ -293,7 +288,6 @@ export function PeoplePage() {
             id: p.fromUser.id,
             name: p.fromUser.name,
             subtitle: t('people.confirm'),
-            value: null,
             photoUrl: p.fromUser.photoUrl,
             at: new Date(p.createdAt).getTime(),
             brought: 0,
@@ -343,8 +337,6 @@ export function PeoplePage() {
         name={entry.name}
         subtitle={entry.subtitle}
         subtitleLines={2}
-        value={entry.value ?? undefined}
-        valueCaption={entry.value ? t('people.sortIntention') : undefined}
         src={entry.photoUrl}
         onClick={() => open(entry)}
       />
@@ -418,6 +410,14 @@ export function PeoplePage() {
             onChange={(value) => navigate(`/people/${value}`, { replace: true })}
             options={ringOptions}
           />
+          {/* Beside the real 2nd handshake: what it would be if everyone knew 50 people (a simulation) */}
+          {ring === 2 && first.length > 0 ? (
+            <p className="px-1 text-label font-semibold text-ink-muted">
+              {t('circle.growth.modelSecond', { value: new Intl.NumberFormat(i18n.language).format(first.length * CHECKPOINT) })}
+              {' · '}
+              <span className="text-care">{t('circle.growth.simulation')}</span>
+            </p>
+          ) : null}
           <Input
             variant="search"
             type="search"

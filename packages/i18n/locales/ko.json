@@ -268,7 +268,26 @@
       "text": "{{name}}님이 서로 아는 사이라고 확인하면, {{name}}님이 아는 사람들과 그들의 지인이 여기에 나타나요.",
       "remindText": "{{name}}님, 안녕하세요! 이제 Social Organizer를 쓰고 있어요. 서로 아는 사이라고 확인해 주세요."
     },
-    "invite": "Invite"
+    "invite": "Invite",
+    "growth": {
+      "potentialTitle": "Your network's potential",
+      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
+      "sliderLabel": "People in the first handshake",
+      "valueText": "{{value}} in the first handshake",
+      "yours": "you: {{value}}",
+      "simulation": "simulation",
+      "networkBar": "Your network: {{people}} of {{goal}}",
+      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "remind": "Remind them",
+      "remindAgain": "You can remind them again on {{date}}",
+      "remindSent": "Reminder sent",
+      "remindDone": "They were already reminded in the last 7 days",
+      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
+      "firstTitle": "Your network: {{people}}",
+      "modelSecond": "first × 50 = {{value}}",
+      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+    }
   },
   "people": {
     "title": "{{ring}} · {{count}}",
@@ -296,7 +315,9 @@
     "ringHint2": "그들의 지인: 사이에 한 사람이 있어요.",
     "ringHint3": "한 걸음 더: 사이에 두 사람이 있어요.",
     "empty1": "아는 사이가 확인되면 직접 아는 사람들이 여기에 나타나요.",
-    "empty2": "지인들의 서클이 커지면 여기에 사람들이 나타나요."
+    "empty2": "지인들의 서클이 커지면 여기에 사람들이 나타나요.",
+    "newForYou": "New for you: {{count}}",
+    "noneNew": "Nobody new for you yet"
   },
   "offline": {
     "banner": "연결되지 않았습니다. 이 기기에 저장된 사본을 표시하고 있습니다({{time}}).",
@@ -1831,6 +1852,10 @@
     "inactivityWarning": {
       "title": "Social Organizer 프로필이 삭제될 예정이에요",
       "body": "2년 동안 로그인하지 않아 Social Organizer 프로필이 {{date}}에 삭제돼요. 유지하려면 로그인하기만 하면 돼요."
+    },
+    "networkReminder": {
+      "title": "{{name}}",
+      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
     }
   }
 }

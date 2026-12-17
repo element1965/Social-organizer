@@ -273,7 +273,27 @@
       "text": "Når {{name}} bekrefter at dere kjenner hverandre, dukker menneskene {{name}} kjenner opp her, sammen med deres bekjente.",
       "remindText": "Hei {{name}}! Nå er jeg på Social Organizer. Kan du bekrefte at vi kjenner hverandre?"
     },
-    "invite": "Invite"
+    "invite": "Invite",
+    "growth": {
+      "potentialTitle": "Your network's potential",
+      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
+      "sliderLabel": "People in the first handshake",
+      "valueText": "{{value}} in the first handshake",
+      "yours": "you: {{value}}",
+      "simulation": "simulation",
+      "networkBar": "Your network: {{people}} of {{goal}}",
+      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
+      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "remind": "Remind them",
+      "remindAgain": "You can remind them again on {{date}}",
+      "remindSent": "Reminder sent",
+      "remindDone": "They were already reminded in the last 7 days",
+      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
+      "firstTitle": "Your network: {{people}}",
+      "modelSecond": "first × 50 = {{value}}",
+      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+    }
   },
   "people": {
     "title": "{{ring}} · {{count}}",
@@ -301,7 +321,9 @@
     "ringHint2": "Dem de kjenner: én person mellom dere.",
     "ringHint3": "Ett steg lenger: to personer mellom dere.",
     "empty1": "Folk du kjenner personlig, vises her når bekjentskapet er bekreftet.",
-    "empty2": "Folk vises her når kretsene til dem du kjenner vokser."
+    "empty2": "Folk vises her når kretsene til dem du kjenner vokser.",
+    "newForYou": "New for you: {{count}}",
+    "noneNew": "Nobody new for you yet"
   },
   "offline": {
     "banner": "Ingen tilkobling. Viser kopien som er lagret på denne enheten, {{time}}.",
@@ -1851,6 +1873,11 @@
     "inactivityWarning": {
       "title": "Profilen din i Social Organizer blir slettet",
       "body": "Profilen din i Social Organizer blir slettet den {{date}} fordi du ikke har logget inn på 2 år. Logg inn for å beholde den."
+    },
+    "networkReminder": {
+      "title": "{{name}}",
+      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
     }
   }
 }

@@ -273,7 +273,27 @@
       "text": "जब {{name}} पुष्टि करें कि आप एक-दूसरे को जानते हैं, तो यहाँ वे लोग दिखेंगे जिनसे {{name}} परिचित हैं, और उन लोगों के परिचित भी।",
       "remindText": "नमस्ते {{name}}! अब मैं Social Organizer में हूँ। कृपया पुष्टि करो कि हम एक-दूसरे को जानते हैं।"
     },
-    "invite": "Invite"
+    "invite": "Invite",
+    "growth": {
+      "potentialTitle": "Your network's potential",
+      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
+      "sliderLabel": "People in the first handshake",
+      "valueText": "{{value}} in the first handshake",
+      "yours": "you: {{value}}",
+      "simulation": "simulation",
+      "networkBar": "Your network: {{people}} of {{goal}}",
+      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
+      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "remind": "Remind them",
+      "remindAgain": "You can remind them again on {{date}}",
+      "remindSent": "Reminder sent",
+      "remindDone": "They were already reminded in the last 7 days",
+      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
+      "firstTitle": "Your network: {{people}}",
+      "modelSecond": "first × 50 = {{value}}",
+      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+    }
   },
   "people": {
     "title": "{{ring}} · {{count}}",
@@ -301,7 +321,9 @@
     "ringHint2": "उनके जानने वाले: बीच में एक व्यक्ति।",
     "ringHint3": "एक कदम आगे: बीच में दो लोग।",
     "empty1": "जान-पहचान की पुष्टि होने पर आपके व्यक्तिगत परिचित यहाँ दिखेंगे।",
-    "empty2": "आपके परिचितों के वृत्त बढ़ने पर यहाँ लोग दिखेंगे।"
+    "empty2": "आपके परिचितों के वृत्त बढ़ने पर यहाँ लोग दिखेंगे।",
+    "newForYou": "New for you: {{count}}",
+    "noneNew": "Nobody new for you yet"
   },
   "offline": {
     "banner": "कनेक्शन नहीं है। इस डिवाइस पर सहेजी गई कॉपी दिखाई जा रही है, {{time}}।",
@@ -1851,6 +1873,11 @@
     "inactivityWarning": {
       "title": "Social Organizer में आपकी प्रोफ़ाइल हटा दी जाएगी",
       "body": "Social Organizer में आपकी प्रोफ़ाइल {{date}} को हटा दी जाएगी, क्योंकि आपने 2 साल से साइन इन नहीं किया है। इसे रखने के लिए बस साइन इन करें।"
+    },
+    "networkReminder": {
+      "title": "{{name}}",
+      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
     }
   }
 }

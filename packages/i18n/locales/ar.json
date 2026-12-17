@@ -293,7 +293,31 @@
       "text": "عندما يؤكد {{name}} أنكما تعرفان بعضكما، سيظهر هنا الأشخاص الذين يعرفهم {{name}} ومعارف هؤلاء الأشخاص.",
       "remindText": "مرحبًا {{name}}! صرت في Social Organizer. يرجى تأكيد أننا نعرف بعضنا."
     },
-    "invite": "Invite"
+    "invite": "Invite",
+    "growth": {
+      "potentialTitle": "Your network's potential",
+      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
+      "sliderLabel": "People in the first handshake",
+      "valueText": "{{value}} in the first handshake",
+      "yours": "you: {{value}}",
+      "simulation": "simulation",
+      "networkBar": "Your network: {{people}} of {{goal}}",
+      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_few": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_many": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
+      "quietCount_two": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_zero": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "remind": "Remind them",
+      "remindAgain": "You can remind them again on {{date}}",
+      "remindSent": "Reminder sent",
+      "remindDone": "They were already reminded in the last 7 days",
+      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
+      "firstTitle": "Your network: {{people}}",
+      "modelSecond": "first × 50 = {{value}}",
+      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+    }
   },
   "people": {
     "title": "{{ring}} · {{count}}",
@@ -321,7 +345,9 @@
     "ringHint2": "معارفهم: بينك وبينهم شخص واحد.",
     "ringHint3": "أبعد بخطوة: بينك وبينهم شخصان.",
     "empty1": "سيظهر هنا الأشخاص الذين تعرفهم شخصيًا عند تأكيد التعارف.",
-    "empty2": "سيظهر هنا أشخاص كلما كبرت دوائر معارفك."
+    "empty2": "سيظهر هنا أشخاص كلما كبرت دوائر معارفك.",
+    "newForYou": "New for you: {{count}}",
+    "noneNew": "Nobody new for you yet"
   },
   "offline": {
     "banner": "لا يوجد اتصال. يتم عرض النسخة المحفوظة على هذا الجهاز، {{time}}.",
@@ -1931,6 +1957,15 @@
     "inactivityWarning": {
       "title": "سيُحذف ملفك في Social Organizer",
       "body": "سيُحذف ملفك في Social Organizer في {{date}} لأنك لم تسجّل الدخول منذ عامين. للاحتفاظ به، سجّل الدخول فقط."
+    },
+    "networkReminder": {
+      "title": "{{name}}",
+      "body_few": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_many": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_two": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_zero": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
     }
   }
 }
