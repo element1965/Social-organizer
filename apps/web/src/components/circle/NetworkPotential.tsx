@@ -91,10 +91,10 @@ export function NetworkPotential({ real }: { real: number }) {
       <div className="mt-3 flex items-center justify-between gap-3">
         <span className="text-micro font-bold uppercase tracking-wide text-care">{t('circle.growth.simulation')}</span>
       </div>
-      <dl className="mt-1 grid grid-cols-3 gap-2" aria-live="polite">
+      <dl className="mt-1 grid grid-cols-3 gap-2">
         {([1, 2, 3] as const).map((ring) => (
           <div key={ring} className="min-w-0 rounded-md bg-surface-2 px-2 py-1.5">
-            <dt className="truncate text-micro font-semibold text-ink-muted">{t(`circle.rings.full${ring}`)}</dt>
+            <dt className="truncate text-micro font-semibold text-ink-muted"><span aria-hidden>{t(`circle.rings.short${ring}`)}</span><span className="sr-only">{t(`circle.rings.full${ring}`)}</span></dt>
             <dd className="truncate text-body font-extrabold tabular-nums tracking-tight text-ink">
               <bdi>{nf.format(rings[ring - 1] ?? 0)}</bdi>
             </dd>
