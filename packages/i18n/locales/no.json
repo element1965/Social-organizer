@@ -1492,8 +1492,6 @@
     },
     "seed": {
       "failed": "Kunne ikke lagre. Sjekk tilkoblingen og prøv igjen.",
-      "sent": "Forespørsel sendt.",
-      "sentText": "Når {{name}} bekrefter, blir personen ditt 1. håndtrykk.",
       "connected": "{{name}} er ditt 1. håndtrykk.",
       "go": "Lagre og fortsett",
       "name": "Navnet mitt",
@@ -1647,7 +1645,6 @@
     "factsReported": "Meldt deltakelse",
     "factsMarked": "Merket som mottatt av forfattere",
     "factsNote": "For lukkede Behov. Merket settes av forfatteren av et Behov; Social Organizer kontrollerer det ikke.",
-    "requestDeclined": "Bekjentskapet ble ikke bekreftet. Hvis dere kjenner hverandre, vis hverandre QR-koden når dere møtes.",
     "prevPerson": "Forrige person",
     "nextPerson": "Neste person",
     "badgeCircle": "i kretsen",
@@ -1655,7 +1652,8 @@
     "intentionIs": "Intensjon: {{amount}}",
     "noSharedBody": "Når én av dere deltar i den andres behov, vises det her.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Spørsmål og svar",

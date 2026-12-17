@@ -1492,8 +1492,6 @@
     },
     "seed": {
       "failed": "Could not save. Check your connection and try again.",
-      "sent": "Request sent.",
-      "sentText": "Once {{name}} confirms, they become your 1st handshake.",
       "connected": "{{name}} is your 1st handshake.",
       "go": "Save and continue",
       "name": "My name",
@@ -1647,7 +1645,6 @@
     "factsReported": "Participation reported",
     "factsMarked": "Marked as received by authors",
     "factsNote": "For closed Needs. The mark is set by the author of a Need; Social Organizer does not verify it.",
-    "requestDeclined": "The acquaintance was not confirmed. If you know each other, show each other your QR code when you meet.",
     "prevPerson": "Previous person",
     "nextPerson": "Next person",
     "badgeCircle": "in their network",
@@ -1655,7 +1652,8 @@
     "intentionIs": "Intention: {{amount}}",
     "noSharedBody": "When one of you takes part in the other's Need, it appears here.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Questions and answers",

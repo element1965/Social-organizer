@@ -7,6 +7,7 @@ import { CONTACT_TYPES, CONTACT_TYPE_IDS, MAX_CONTACT_VALUE_LENGTH, hasForeignSc
 import { canViewContacts } from '../services/visibility.service.js';
 import { deleteUserAccount } from '../services/account-deletion.service.js';
 import { ensureReferralSlug, isReferralSlugConflict } from '../services/referral-slug.service.js';
+import { liveConnectionsWhere } from '../services/connection-request.service.js';
 
 export const userRouter = router({
   me: protectedProcedure.query(async ({ ctx }) => {
@@ -76,9 +77,8 @@ export const userRouter = router({
     .input(z.object({ userId: z.string() }))
     .query(async ({ ctx, input }) => {
       const [connectionsCount, collectionsCount, obligationsCount] = await Promise.all([
-        ctx.db.connection.count({
-          where: { OR: [{ userAId: input.userId }, { userBId: input.userId }] },
-        }),
+        // Same as every count shown beside the 150 limit: deleted accounts are left out
+        ctx.db.connection.count({ where: liveConnectionsWhere(input.userId) }),
         ctx.db.collection.count({ where: { creatorId: input.userId } }),
         ctx.db.obligation.count({ where: { userId: input.userId } }),
       ]);

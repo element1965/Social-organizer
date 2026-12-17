@@ -1,6 +1,7 @@
 import type { PrismaClient } from '@so/db';
 import { sendPendingNotification } from './notification.service.js';
-import { livePendingWhere, openConnectionRequest } from './connection-request.service.js';
+import { livePendingWhere, lockConnectionPair, openConnectionRequest } from './connection-request.service.js';
+import { transactionWithRetry } from '../lib/tx-retry.js';
 import { legacySlugInvites } from '../deployment.js';
 
 /**
@@ -74,17 +75,20 @@ export async function applyBotStartInvite(
   const inviter = await db.user.findUnique({ where: { id: inviterId }, select: { deletedAt: true } });
   if (!inviter || inviter.deletedAt) return;
 
-  // A one-time token goes to the first person only
-  if (inviteId) {
-    const claimed = await db.inviteLink.updateMany({
-      where: { id: inviteId, OR: [{ usedById: null }, { usedById: userId }] },
-      data: { usedById: userId, usedAt: new Date() },
-    });
-    if (claimed.count === 0) return;
-  }
-
-  // Same rules as the link itself: a declined or recently withdrawn request is not reopened
-  const created = await openConnectionRequest(db, userId, inviterId, 'bot').catch(() => null);
+  // As in invite.accept: under the pair lock, a one-time token is claimed in the same transaction as the
+  // request, so the invite page racing this login sees both or neither, and a refused request (declined
+  // before, cooldown) leaves the token unused
+  const created = await transactionWithRetry(db, async (tx) => {
+    await lockConnectionPair(tx, userId, inviterId);
+    if (inviteId) {
+      const claimed = await tx.inviteLink.updateMany({
+        where: { id: inviteId, OR: [{ usedById: null }, { usedById: userId }] },
+        data: { usedById: userId, usedAt: new Date() },
+      });
+      if (claimed.count === 0) return null;
+    }
+    return openConnectionRequest(tx, userId, inviterId, 'bot');
+  }).catch(() => null);
   if (!created) return;
 
   console.log('[invite-fallback] pending connection created from botStart:', userId, '->', inviterId);

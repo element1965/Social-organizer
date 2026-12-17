@@ -1492,8 +1492,6 @@
     },
     "seed": {
       "failed": "Tallennus ei onnistunut. Tarkista yhteys ja yritä uudelleen.",
-      "sent": "Pyyntö lähetetty.",
-      "sentText": "Kun {{name}} vahvistaa, hänestä tulee 1. kädenpuristuksesi.",
       "connected": "{{name}} on 1. kädenpuristuksesi.",
       "go": "Tallenna ja jatka",
       "name": "Nimeni",
@@ -1647,7 +1645,6 @@
     "factsReported": "Ilmoitetut osallistumiset",
     "factsMarked": "Tekijöiden saaduksi merkitsemä",
     "factsNote": "Suljettujen tarpeiden osalta. Merkinnän tekee tarpeen tekijä; Social Organizer ei tarkista sitä.",
-    "requestDeclined": "Tuttavuutta ei vahvistettu. Jos tunnette toisenne, näyttäkää toisillenne QR-koodi tavatessanne.",
     "prevPerson": "Edellinen henkilö",
     "nextPerson": "Seuraava henkilö",
     "badgeCircle": "piirissä",
@@ -1655,7 +1652,8 @@
     "intentionIs": "Aikomus: {{amount}}",
     "noSharedBody": "Kun jompikumpi osallistuu toisen tarpeeseen, se näkyy täällä.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Kysymykset ja vastaukset",

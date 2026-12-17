@@ -1477,8 +1477,6 @@
     },
     "seed": {
       "failed": "Tidak dapat menyimpan. Periksa koneksi dan coba lagi.",
-      "sent": "Permintaan terkirim.",
-      "sentText": "Setelah {{name}} mengonfirmasi, mereka menjadi jabat tangan ke-1 Anda.",
       "connected": "{{name}} adalah jabat tangan ke-1 Anda.",
       "go": "Simpan dan lanjutkan",
       "name": "Nama saya",
@@ -1627,7 +1625,6 @@
     "factsReported": "Partisipasi dinyatakan",
     "factsMarked": "Ditandai diterima oleh penulis",
     "factsNote": "Untuk Kebutuhan yang sudah ditutup. Tanda ini diberikan oleh penulis Kebutuhan; Social Organizer tidak memeriksanya.",
-    "requestDeclined": "Perkenalan tidak dikonfirmasi. Jika kalian saling kenal, tunjukkan kode QR satu sama lain saat bertemu.",
     "prevPerson": "Orang sebelumnya",
     "nextPerson": "Orang berikutnya",
     "badgeCircle": "di lingkarannya",
@@ -1635,7 +1632,8 @@
     "intentionIs": "Niat: {{amount}}",
     "noSharedBody": "Jika salah satu dari Anda berpartisipasi dalam kebutuhan yang lain, partisipasi itu muncul di sini.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Pertanyaan dan jawaban",

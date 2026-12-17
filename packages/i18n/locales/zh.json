@@ -1477,8 +1477,6 @@
     },
     "seed": {
       "failed": "无法保存。请检查网络后重试。",
-      "sent": "申请已发送。",
-      "sentText": "{{name}} 确认后，就会成为你的第1次握手。",
       "connected": "{{name}} 是你的第1次握手。",
       "go": "保存并继续",
       "name": "我的名字",
@@ -1627,7 +1625,6 @@
     "factsReported": "参与告知数",
     "factsMarked": "作者标记为已收到",
     "factsNote": "针对已关闭的需求。标记由需求的作者设置，Social Organizer 不核实。",
-    "requestDeclined": "相识未被确认。如果你们认识，见面时互相出示二维码即可。",
     "prevPerson": "上一位",
     "nextPerson": "下一位",
     "badgeCircle": "圈子",
@@ -1635,7 +1632,8 @@
     "intentionIs": "意向：{{amount}}",
     "noSharedBody": "当你们中的一人参与对方的需求时，这里会显示这次参与。",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "常见问题",

@@ -151,7 +151,7 @@ export function SeedPage() {
               <b className="font-bold">{t('intro.seed.connected', { name: inviter.name })}</b>
             ) : (
               <>
-                <b className="font-bold">{t('intro.seed.sent')}</b> {t('intro.seed.sentText', { name: inviter.name.split(/\s+/)[0] })}
+                <b className="font-bold">{t('invite.consentSent')}</b> {t('invite.consentSentText', { name: inviter.name.split(/\s+/)[0] })}
               </>
             )}
           </span>

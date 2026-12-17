@@ -1507,8 +1507,6 @@
     },
     "seed": {
       "failed": "Nu s-a putut salva. Verifică conexiunea și încearcă din nou.",
-      "sent": "Cerere trimisă.",
-      "sentText": "Când {{name}} confirmă, devine prima ta strângere de mână.",
       "connected": "{{name}} e prima ta strângere de mână.",
       "go": "Salvează și continuă",
       "name": "Numele meu",
@@ -1667,7 +1665,6 @@
     "factsReported": "Participare declarată",
     "factsMarked": "Marcat de autori ca primit",
     "factsNote": "Pentru Nevoile închise. Marcajul este pus de autorul Nevoii; Social Organizer nu îl verifică.",
-    "requestDeclined": "Cunoștința nu a fost confirmată. Dacă vă cunoașteți, arătați-vă codul QR când vă vedeți.",
     "prevPerson": "Persoana anterioară",
     "nextPerson": "Persoana următoare",
     "badgeCircle": "în cercul său",
@@ -1675,7 +1672,8 @@
     "intentionIs": "Intenție: {{amount}}",
     "noSharedBody": "Când unul dintre voi participă la o nevoie a celuilalt, participarea apare aici.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Întrebări și răspunsuri",

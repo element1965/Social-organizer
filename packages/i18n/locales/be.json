@@ -1522,8 +1522,6 @@
     },
     "seed": {
       "failed": "Не ўдалося захаваць. Праверце інтэрнэт і паспрабуйце яшчэ раз.",
-      "sent": "Заяўка адпраўлена.",
-      "sentText": "Калі {{name}} пацвердзіць, стане вашым 1-ым поціскам рукі.",
       "connected": "{{name}} — ваш 1-ы поціск рукі.",
       "go": "Захаваць і працягнуць",
       "name": "Маё імя",
@@ -1687,7 +1685,6 @@
     "factsReported": "Паведамленняў пра ўдзел",
     "factsMarked": "Адзначана аўтарамі як атрыманае",
     "factsNote": "Па закрытых патрэбах. Адзнаку ставіць аўтар патрэбы, Social Organizer яе не правярае.",
-    "requestDeclined": "Знаёмства не пацвердзілі. Калі вы знаёмыя, пры сустрэчы пакажыце адно аднаму QR-код.",
     "prevPerson": "Папярэдні чалавек",
     "nextPerson": "Наступны чалавек",
     "badgeCircle": "у коле",
@@ -1695,7 +1692,8 @@
     "intentionIs": "Намер: {{amount}}",
     "noSharedBody": "Калі хтосьці з вас возьме ўдзел у патрэбе іншага, гэта з’явіцца тут.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Пытанні і адказы",

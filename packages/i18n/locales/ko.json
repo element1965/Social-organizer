@@ -1477,8 +1477,6 @@
     },
     "seed": {
       "failed": "저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
-      "sent": "신청을 보냈어요.",
-      "sentText": "{{name}}님이 확인하면 1차 악수가 돼요.",
       "connected": "{{name}}님은 1차 악수예요.",
       "go": "저장하고 계속",
       "name": "내 이름",
@@ -1627,7 +1625,6 @@
     "factsReported": "알린 참여 수",
     "factsMarked": "작성자가 받음으로 표시",
     "factsNote": "닫힌 필요가 대상이에요. 표시는 필요의 작성자가 하며, Social Organizer는 확인하지 않아요.",
-    "requestDeclined": "아는 사이로 확인되지 않았어요. 서로 아는 사이라면 만났을 때 QR 코드를 보여 주세요.",
     "prevPerson": "이전 사람",
     "nextPerson": "다음 사람",
     "badgeCircle": "서클",
@@ -1635,7 +1632,8 @@
     "intentionIs": "의향: {{amount}}",
     "noSharedBody": "두 사람 중 한 사람이 상대방의 필요에 참여하면 여기에 표시돼요.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "자주 묻는 질문",

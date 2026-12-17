@@ -1552,8 +1552,6 @@
     },
     "seed": {
       "failed": "تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.",
-      "sent": "أُرسل الطلب.",
-      "sentText": "عندما يؤكّد {{name}}، يصبح مصافحتك الأولى.",
       "connected": "{{name}} مصافحتك الأولى.",
       "go": "حفظ ومتابعة",
       "name": "اسمي",
@@ -1727,7 +1725,6 @@
     "factsReported": "بلاغات المشاركة",
     "factsMarked": "حددها المؤلفون كمستلمة",
     "factsNote": "للاحتياجات المغلقة. العلامة يضعها صاحب الاحتياج، ولا يتحقق منها Social Organizer.",
-    "requestDeclined": "لم يتم تأكيد التعارف. إن كنتما تعرفان بعضكما، فاعرضا رمز QR على بعضكما عند اللقاء.",
     "prevPerson": "الشخص السابق",
     "nextPerson": "الشخص التالي",
     "badgeCircle": "في الدائرة",
@@ -1735,7 +1732,8 @@
     "intentionIs": "النيّة: {{amount}}",
     "noSharedBody": "عندما يشارك أيٌّ منكما في احتياج الآخر، يظهر ذلك هنا.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "أسئلة وأجوبة",

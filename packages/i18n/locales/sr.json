@@ -1507,8 +1507,6 @@
     },
     "seed": {
       "failed": "Чување није успело. Проверите везу и покушајте поново.",
-      "sent": "Захтев је послат.",
-      "sentText": "Кад {{name}} потврди, постаје ваше 1. руковање.",
       "connected": "{{name}} је ваше 1. руковање.",
       "go": "Сачувајте и наставите",
       "name": "Моје име",
@@ -1667,7 +1665,6 @@
     "factsReported": "Пријава о учешћу",
     "factsMarked": "Аутори означили као примљено",
     "factsNote": "За затворене потребе. Ознаку поставља аутор потребе, Social Organizer је не проверава.",
-    "requestDeclined": "Познанство није потврђено. Ако се познајете, покажите једно другом QR код кад се видите.",
     "prevPerson": "Претходна особа",
     "nextPerson": "Следећа особа",
     "badgeCircle": "у кругу",
@@ -1675,7 +1672,8 @@
     "intentionIs": "Намера: {{amount}}",
     "noSharedBody": "Када једно од вас учествује у потреби другог, то ће се појавити овде.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Питања и одговори",

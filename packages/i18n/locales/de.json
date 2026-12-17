@@ -1492,8 +1492,6 @@
     },
     "seed": {
       "failed": "Speichern fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
-      "sent": "Anfrage gesendet.",
-      "sentText": "Sobald {{name}} bestätigt, wird die Person Ihr 1. Handschlag.",
       "connected": "{{name}} ist Ihr 1. Handschlag.",
       "go": "Speichern und weiter",
       "name": "Mein Name",
@@ -1647,7 +1645,6 @@
     "factsReported": "Beteiligungsmeldungen",
     "factsMarked": "Von Autoren als erhalten markiert",
     "factsNote": "Bei geschlossenen Bedarfen. Die Markierung setzt der Autor eines Bedarfs; Social Organizer prüft sie nicht.",
-    "requestDeclined": "Die Bekanntschaft wurde nicht bestätigt. Wenn ihr euch kennt, zeigt euch beim Treffen gegenseitig den QR-Code.",
     "prevPerson": "Vorherige Person",
     "nextPerson": "Nächste Person",
     "badgeCircle": "im Kreis",
@@ -1655,7 +1652,8 @@
     "intentionIs": "Absicht: {{amount}}",
     "noSharedBody": "Wenn sich eine Person am Bedarf der anderen beteiligt, erscheint das hier.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Fragen und Antworten",

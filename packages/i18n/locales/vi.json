@@ -1477,8 +1477,6 @@
     },
     "seed": {
       "failed": "Không lưu được. Hãy kiểm tra kết nối và thử lại.",
-      "sent": "Đã gửi yêu cầu.",
-      "sentText": "Khi {{name}} xác nhận, họ trở thành cái bắt tay thứ 1 của bạn.",
       "connected": "{{name}} là cái bắt tay thứ 1 của bạn.",
       "go": "Lưu và tiếp tục",
       "name": "Tên của tôi",
@@ -1627,7 +1625,6 @@
     "factsReported": "Số lần báo tham gia",
     "factsMarked": "Tác giả đánh dấu đã nhận",
     "factsNote": "Tính theo các Nhu cầu đã đóng. Dấu do tác giả của Nhu cầu đặt, Social Organizer không kiểm tra.",
-    "requestDeclined": "Mối quen biết chưa được xác nhận. Nếu hai người quen nhau, hãy cho nhau xem mã QR khi gặp.",
     "prevPerson": "Người trước",
     "nextPerson": "Người tiếp theo",
     "badgeCircle": "trong vòng tròn",
@@ -1635,7 +1632,8 @@
     "intentionIs": "Dự định: {{amount}}",
     "noSharedBody": "Khi một trong hai người tham gia vào nhu cầu của người kia, lượt tham gia đó sẽ hiện ở đây.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Câu hỏi thường gặp",

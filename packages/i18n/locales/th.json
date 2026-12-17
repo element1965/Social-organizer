@@ -1477,8 +1477,6 @@
     },
     "seed": {
       "failed": "บันทึกไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
-      "sent": "ส่งคำขอแล้ว",
-      "sentText": "เมื่อ {{name}} ยืนยัน จะเป็นการจับมือครั้งที่ 1 ของคุณ",
       "connected": "{{name}} คือการจับมือครั้งที่ 1 ของคุณ",
       "go": "บันทึกและไปต่อ",
       "name": "ชื่อของฉัน",
@@ -1627,7 +1625,6 @@
     "factsReported": "แจ้งการมีส่วนร่วม",
     "factsMarked": "ผู้เขียนทำเครื่องหมายว่าได้รับ",
     "factsNote": "สำหรับความต้องการที่ปิดแล้ว ผู้เขียนความต้องการเป็นผู้ทำเครื่องหมาย Social Organizer ไม่ตรวจสอบ",
-    "requestDeclined": "ยังไม่ได้ยืนยันว่ารู้จักกัน หากรู้จักกันจริง ให้แสดงคิวอาร์โค้ดให้กันดูเมื่อพบกัน",
     "prevPerson": "คนก่อนหน้า",
     "nextPerson": "คนถัดไป",
     "badgeCircle": "ในวง",
@@ -1635,7 +1632,8 @@
     "intentionIs": "ความตั้งใจ: {{amount}}",
     "noSharedBody": "เมื่อคุณคนใดคนหนึ่งมีส่วนร่วมในความต้องการของอีกคน การมีส่วนร่วมนั้นจะแสดงที่นี่",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "คำถามและคำตอบ",

@@ -1507,8 +1507,6 @@
     },
     "seed": {
       "failed": "לא הצלחנו לשמור. בדקו את החיבור ונסו שוב.",
-      "sent": "הבקשה נשלחה.",
-      "sentText": "ברגע ש-{{name}} יאשר, זו תהיה לחיצת היד ה-1 שלכם.",
       "connected": "{{name}} הוא לחיצת היד ה-1 שלכם.",
       "go": "שמירה והמשך",
       "name": "השם שלי",
@@ -1667,7 +1665,6 @@
     "factsReported": "דיווחי השתתפות",
     "factsMarked": "סומן כהתקבל על ידי היוצרים",
     "factsNote": "לגבי צרכים סגורים. הסימון נעשה על ידי יוצר הצורך; Social Organizer אינו בודק אותו.",
-    "requestDeclined": "ההיכרות לא אושרה. אם אתם מכירים, הראו זה לזה את קוד ה־QR כשאתם נפגשים.",
     "prevPerson": "האדם הקודם",
     "nextPerson": "האדם הבא",
     "badgeCircle": "במעגל",
@@ -1675,7 +1672,8 @@
     "intentionIs": "כוונה: {{amount}}",
     "noSharedBody": "כשאחד מכם משתתף בצורך של האחר, ההשתתפות תופיע כאן.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "שאלות ותשובות",

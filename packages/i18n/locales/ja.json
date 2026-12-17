@@ -1477,8 +1477,6 @@
     },
     "seed": {
       "failed": "保存できませんでした。接続を確認して、もう一度お試しください。",
-      "sent": "申請を送りました。",
-      "sentText": "{{name}}が確認すると、あなたの1次の握手になります。",
       "connected": "{{name}}は、あなたの1次の握手です。",
       "go": "保存して続ける",
       "name": "私の名前",
@@ -1627,7 +1625,6 @@
     "factsReported": "知らせた参加の数",
     "factsMarked": "作成者が受け取り済みと記録",
     "factsNote": "終了したニーズが対象です。記録はニーズの作成者が付けるもので、Social Organizer は確認しません。",
-    "requestDeclined": "知り合いであることは確認されませんでした。知り合いなら、会ったときにお互いの QR コードを見せ合ってください。",
     "prevPerson": "前の人",
     "nextPerson": "次の人",
     "badgeCircle": "サークル",
@@ -1635,7 +1632,8 @@
     "intentionIs": "意向: {{amount}}",
     "noSharedBody": "どちらかが相手のニーズに参加すると、ここに表示されます。",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "よくある質問",

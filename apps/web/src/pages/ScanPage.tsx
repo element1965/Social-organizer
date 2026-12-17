@@ -37,6 +37,10 @@ function failureKey(error: unknown): string {
   if (/not[_\s-]?found/i.test(message)) return 'add.notFound';
   if (message.includes('CONNECTION_LIMIT_SELF')) return 'add.limitSelf';
   if (message.includes('CONNECTION_LIMIT_OTHER')) return 'add.limitOther';
+  // A meeting QR is a request now: the same refusals as a link (declined before, a fresh withdrawal)
+  if (message.includes('Request declined')) return 'person.requestDeclinedFinal';
+  if (message.includes('REQUEST_COOLDOWN')) return 'person.requestCooldownSoon';
+  if (message.includes('INVITE_RETIRED')) return 'add.notFound';
   return 'add.scanError';
 }
 

@@ -6,6 +6,7 @@ import { findClusters } from '../services/cluster.service.js';
 import { networkReach, publicFigure } from '../services/network.service.js';
 import { accountScope, assertAccount } from '../services/account-scope.js';
 import { funnelReport } from '../services/funnel.service.js';
+import { liveConnectionsWhere } from '../services/connection-request.service.js';
 
 /** Cache for the public site numbers: every guest hits the landing page, the count changes slowly. */
 const PUBLIC_TTL_MS = 10 * 60 * 1000;
@@ -72,9 +73,8 @@ export const statsRouter = router({
         obligationsGiven, obligationsReceived,
         collectionsWithHelp, helpedCollections,
       ] = await Promise.all([
-        ctx.db.connection.count({
-          where: { OR: [{ userAId: targetUserId }, { userBId: targetUserId }] },
-        }),
+        // Same as every count shown beside the 150 limit: deleted accounts are left out
+        ctx.db.connection.count({ where: liveConnectionsWhere(targetUserId) }),
         ctx.db.collection.count({ where: { creatorId: targetUserId } }),
         ctx.db.collection.count({ where: { creatorId: targetUserId, status: 'ACTIVE' } }),
         ctx.db.obligation.count({ where: { userId: targetUserId } }),

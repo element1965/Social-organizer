@@ -1507,8 +1507,6 @@
     },
     "seed": {
       "failed": "Salvataggio non riuscito. Controlla la connessione e riprova.",
-      "sent": "Richiesta inviata.",
-      "sentText": "Quando {{name}} conferma, diventa la tua 1ª stretta di mano.",
       "connected": "{{name}} è la tua 1ª stretta di mano.",
       "go": "Salva e continua",
       "name": "Il mio nome",
@@ -1667,7 +1665,6 @@
     "factsReported": "Partecipazioni comunicate",
     "factsMarked": "Segnato come ricevuto dagli autori",
     "factsNote": "Per i Bisogni chiusi. Il segno lo mette l'autore del Bisogno; Social Organizer non lo verifica.",
-    "requestDeclined": "La conoscenza non è stata confermata. Se vi conoscete, mostratevi il codice QR quando vi incontrate.",
     "prevPerson": "Persona precedente",
     "nextPerson": "Persona successiva",
     "badgeCircle": "nel suo cerchio",
@@ -1675,7 +1672,8 @@
     "intentionIs": "Intenzione: {{amount}}",
     "noSharedBody": "Quando una persona partecipa a un bisogno dell’altra, la partecipazione appare qui.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Domande e risposte",

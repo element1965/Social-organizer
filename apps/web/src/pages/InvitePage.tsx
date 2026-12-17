@@ -415,9 +415,12 @@ function AcceptView({
       >
         <Avatar name={inviterName} src={inviterPhotoUrl} size={88} className="mt-10" />
         <StepText centre title={t('invite.ownTitle')}>{t('invite.ownText')}</StepText>
-        <div className="mt-4 flex justify-center">
-          <Pill className="max-w-full truncate">{buildWebInviteUrl(token).replace(/^https?:\/\//, '')}</Pill>
-        </div>
+        {/* Only a one-time link is shown: an old reusable address (slug, id) is no longer handed out */}
+        {/^[a-f0-9]{32}$/.test(token) ? (
+          <div className="mt-4 flex justify-center">
+            <Pill className="max-w-full truncate">{buildWebInviteUrl(token).replace(/^https?:\/\//, '')}</Pill>
+          </div>
+        ) : null}
       </OnboardingFrame>
     );
   }
@@ -436,7 +439,7 @@ function AcceptView({
       : accept.error.message === 'CONNECTION_LIMIT_OTHER'
         ? t('add.limitOther')
         : accept.error.message === 'Request declined'
-          ? t('person.requestDeclined')
+          ? t('person.requestDeclinedFinal')
           : accept.error.message === 'REQUEST_COOLDOWN'
             ? t('person.requestCooldownSoon')
             : t('invite.failed')

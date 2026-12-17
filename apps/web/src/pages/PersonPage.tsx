@@ -337,7 +337,7 @@ function PersonScreen() {
         <div className="mt-5">
           {declined ? (
             <p className="rounded-lg bg-surface px-4 py-3 text-body-s font-semibold text-ink-muted shadow-card">
-              {t('person.requestDeclined')}
+              {t('person.requestDeclinedFinal')}
             </p>
           ) : requestSent ? (
             <div className="flex items-center gap-3 rounded-lg bg-care-soft py-1 ps-4 pe-1">

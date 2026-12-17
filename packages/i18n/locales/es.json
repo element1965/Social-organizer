@@ -1507,8 +1507,6 @@
     },
     "seed": {
       "failed": "No se pudo guardar. Revise la conexión e inténtelo de nuevo.",
-      "sent": "Solicitud enviada.",
-      "sentText": "Cuando {{name}} lo confirme, pasará a ser su 1.er apretón.",
       "connected": "{{name}} es su 1.er apretón.",
       "go": "Guardar y continuar",
       "name": "Mi nombre",
@@ -1667,7 +1665,6 @@
     "factsReported": "Participaciones declaradas",
     "factsMarked": "Marcado como recibido por autores",
     "factsNote": "Sobre Necesidades cerradas. La marca la pone el autor de la Necesidad; Social Organizer no la verifica.",
-    "requestDeclined": "No se confirmó el conocimiento. Si os conocéis, mostraos el código QR cuando os veáis.",
     "prevPerson": "Persona anterior",
     "nextPerson": "Persona siguiente",
     "badgeCircle": "en su círculo",
@@ -1675,7 +1672,8 @@
     "intentionIs": "Intención: {{amount}}",
     "noSharedBody": "Cuando una de las dos personas participa en una necesidad de la otra, aparece aquí.",
     "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Preguntas y respuestas",
