@@ -5,9 +5,6 @@ import type { TFunction } from 'i18next';
 import { ASK_MIN_DIRECT, ASK_MIN_NETWORK, MIN_OBLIGATION_AMOUNT } from '@so/shared';
 import { TELEGRAM_BOT_URL, TELEGRAM_BOT_USERNAME } from '../lib/deployment';
 import { heroCta, useDevice } from '../lib/device';
-import { trpc } from '../lib/trpc';
-import { useAuth } from '../hooks/useAuth';
-import { permanentInviteUrl } from '../components/add/links';
 import { useStoreLinks } from '../components/site/DeviceEntry';
 import { Reveal } from '../components/site/hooks';
 import { useLoginHref } from '../components/site/SiteHeader';
@@ -94,11 +91,10 @@ export function GroupsPage() {
   const device = useDevice();
   const links = useStoreLinks();
   const loginHref = useLoginHref();
-  const signedIn = useAuth((s) => s.isAuthenticated);
-  const profile = trpc.user.me.useQuery(undefined, { enabled: signedIn, retry: 1 });
-  const slug = signedIn ? profile.data?.referralSlug : null;
-  const ownLink = slug ? permanentInviteUrl(slug) : null;
-  const linkPending = signedIn && profile.isPending;
+  // Personal links are one-time now (one person each): a group text never carries one. People paste a fresh
+  // link from Add for each person, so the texts keep the placeholder.
+  const ownLink: string | null = null;
+  const linkPending = false;
   const [lang, setLang] = useState<TextLanguage>('page');
   const [copied, setCopied] = useState<TextId | null>(null);
   const [copyFailed, setCopyFailed] = useState<TextId | null>(null);

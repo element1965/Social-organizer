@@ -195,7 +195,6 @@
       "joinedTitle": "Nieuwe deelname",
       "joined": "Iemand heeft deelname gemeld bij je behoefte",
       "incoming": "Bevestig dat jullie elkaar kennen",
-      "waiting": "Wachten op bevestiging",
       "mineTitle": "Je behoefte",
       "mineProgress": "{{collected}} van {{goal}} genoemd",
       "mineCollected": "{{collected}} genoemd",
@@ -224,7 +223,8 @@
         "names": "{{names}} en nog {{count}}",
         "more": "Nog {{count}} tonen",
         "less": "Minder tonen"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Je kring begint bij jou.",
@@ -243,7 +243,8 @@
       "no": "We kennen elkaar niet",
       "connected": "Jullie zijn nu elkaars 1e handdruk",
       "errGone": "Dit account is verwijderd.",
-      "errResolved": "Dit verzoek is al afgehandeld."
+      "errResolved": "Dit verzoek is al afgehandeld.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "Eerste handdruk",
@@ -269,9 +270,9 @@
       "added": "Je netwerk is gegroeid: +{{count}}"
     },
     "waiting": {
-      "title": "Wachten op bevestiging van {{name}}",
       "text": "Zodra {{name}} bevestigt dat jullie elkaar kennen, verschijnen hier de mensen die {{name}} kent, en hun kennissen.",
-      "remindText": "Hoi {{name}}! Ik zit nu op Social Organizer. Wil je bevestigen dat we elkaar kennen?"
+      "remindText": "Hoi {{name}}! Ik zit nu op Social Organizer. Wil je bevestigen dat we elkaar kennen?",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -569,7 +570,8 @@
     "notifyNewCollections": "Nieuwe behoeften",
     "notifyNewCollectionsHint": "Laat het weten wanneer iemand over wie ik een melding kan krijgen een behoefte meldt",
     "notifyMyEventsHint": "Verbindingsverzoeken en deelname aan mijn behoefte komen altijd binnen. Deelname komt in één bericht.",
-    "telegramLinkMerged": "Telegram is gekoppeld. Je bent ingelogd op je bestaande account. Het lege tweede account is verwijderd. Log op je andere apparaten op dezelfde manier in."
+    "telegramLinkMerged": "Telegram is gekoppeld. Je bent ingelogd op je bestaande account. Het lege tweede account is verwijderd. Log op je andere apparaten op dezelfde manier in.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Veelgestelde vragen",
@@ -675,11 +677,9 @@
   "invite": {
     "calls": "{{name}} nodigt je uit",
     "say": "Log in om {{name}} te vragen te bevestigen dat jullie elkaar kennen.",
-    "sayQr": "Een netwerk van mensen die elkaar persoonlijk kennen. Log in voordat de QR-code verloopt om meteen te bevestigen dat je {{name}} kent.",
     "known": "We kennen elkaar",
     "notNow": "Niet nu",
     "toCircle": "Naar de kring",
-    "sentText": "Zodra {{name}} bevestigt, is dat je 1e handdruk.",
     "connected": "Jij en {{name}} kennen elkaar.",
     "failed": "Het verzoek kon niet worden verstuurd. Probeer het opnieuw.",
     "deadTitle": "Deze link werkt niet meer",
@@ -690,10 +690,8 @@
     "ownText": "Mensen die je kent, komen via deze link bij je. Stuur hem naar iemand die je persoonlijk kent.",
     "shareOwn": "Link delen",
     "sayKnown": "Tik op ‘{{action}}’ om {{name}} om bevestiging te vragen.",
-    "sayKnownQr": "Tik op ‘{{action}}’ voordat de QR-code verloopt om je verbinding met {{name}} meteen te bevestigen.",
     "loadFailedTitle": "De uitnodiging kon niet worden geopend",
     "loadFailedText": "Het lijkt erop dat er geen verbinding is. De link is bewaard; probeer het opnieuw.",
-    "waiting": "Wachten op bevestiging.",
     "network_one": "{{name}} heeft {{n}} directe verbinding",
     "network_other": "{{name}} heeft {{n}} directe verbindingen",
     "invitation": "Uitnodiging",
@@ -703,7 +701,9 @@
       "usedTitle": "Deze uitnodiging is al gebruikt",
       "usedText": "Een eenmalige uitnodiging werkt voor één persoon. Vraag om een nieuwe link of laat je QR zien als jullie elkaar zien.",
       "notFoundTitle": "Link niet gevonden",
-      "notFoundText": "Controleer of de hele link is gekopieerd, of vraag om een nieuwe."
+      "notFoundText": "Controleer of de hele link is gekopieerd, of vraag om een nieuwe.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Verzoek verzonden",
@@ -716,7 +716,9 @@
       "continueWeb": "Verder in de browser",
       "qrText": "Richt de camera van je telefoon op de code: de appwinkel gaat open."
     },
-    "howItWorks": "Zo werkt Social Organizer"
+    "howItWorks": "Zo werkt Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1356,7 +1358,9 @@
     "pendingErrResolved": "Dit verzoek is al beantwoord",
     "pendingErrNotYours": "Dit verzoek is niet voor dit Telegram-account",
     "responsesTitle": "Nieuwe deelname aan je behoefte",
-    "responsesBody": "Nieuwe meldingen van deelname: {{count}}. Open de behoefte om ze te zien."
+    "responsesBody": "Nieuwe meldingen van deelname: {{count}}. Open de behoefte om ze te zien.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Leden",
@@ -1510,8 +1514,6 @@
     },
     "seed": {
       "failed": "Opslaan mislukt. Controleer je verbinding en probeer opnieuw.",
-      "sent": "Verzoek verstuurd.",
-      "sentText": "Zodra {{name}} bevestigt, is dat je 1e handdruk.",
       "connected": "{{name}} is je 1e handdruk.",
       "go": "Opslaan en doorgaan",
       "name": "Mijn naam",
@@ -1523,12 +1525,10 @@
     "haveTelegramLink": "Al eerder Social Organizer via Telegram gebruikt? Telegram koppelen"
   },
   "add": {
-    "linkLabel": "Je link",
     "inPerson": "In persoon",
     "share": "Delen",
     "shareText": "{{name}} nodigt je uit in hun kring.",
     "shareError": "Delen mislukt. Probeer opnieuw.",
-    "rules": "Mensen die je link openen, verschijnen hier, en jij bevestigt dat je ze kent. Een live QR bij een ontmoeting bevestigt meteen dat jullie elkaar kennen.",
     "myQr": "Mijn QR",
     "scan": "Scannen",
     "arrivals": "Via je link gekomen · {{count}}",
@@ -1540,13 +1540,11 @@
     "inCircleYesterday": "In de kring sinds gisteren",
     "empty": "Er is nog niemand via je link gekomen. Stuur hem naar iemand die je persoonlijk kent.",
     "loadError": "De lijst kon niet worden geladen.",
-    "qrHint": "De code geldt een minuut en bevestigt meteen dat jullie elkaar kennen: jullie zijn er allebei. Daarna ververst hij vanzelf.",
     "qrTimeLeft": "Resterende tijd: {{time}}",
     "connectedHere": "Hier gemaakte verbindingen: {{connections}}",
     "scanOther": "Die van hen scannen",
     "qrError": "De code kon niet worden ververst. Tik om het opnieuw te proberen.",
     "aim": "Richt op de QR van de persoon",
-    "aimHint": "Een live code op een scherm bevestigt meteen. Een geprinte wacht op bevestiging.",
     "showMine": "De mijne tonen",
     "torch": "Flits",
     "noCameraTitle": "Geen camera",
@@ -1571,7 +1569,6 @@
     "resultHandshake": "Nu je 1e handdruk",
     "resultJoined": "Jullie kennen elkaar nu",
     "resultAlready": "Jullie zitten al in dezelfde kring",
-    "resultPending": "Verzoek verstuurd. {{name}} bevestigt dat jullie elkaar kennen",
     "resultConfirmed": "Aan beide kanten bevestigd dat jullie elkaar kennen",
     "nicknameHint": "Zo zie je {{name}} op de graaf en in lijsten. Alleen jij ziet dit.",
     "know": "We kennen elkaar",
@@ -1584,21 +1581,23 @@
     "sortNew": "Nieuwste eerst",
     "sortName": "A–Z",
     "showMore": "Meer tonen · nog {{total}}",
-    "editLink": "Link wijzigen",
-    "linkPlaceholder": "je naam of bijnaam",
-    "linkEditHint": "links met het oude adres werken dan niet meer",
     "suggest": {
       "title": "Misschien kennen jullie elkaar",
       "hint": "Mensen die je kennissen kennen. Bevestig alleen wie je persoonlijk kent.",
       "mutual": "Gemeenschappelijke kennissen: {{count}}"
     },
-    "readyLine": "Hebben {{min}} eigen verbindingen: {{count}} van {{total}}"
+    "readyLine": "Hebben {{min}} eigen verbindingen: {{count}} van {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Voornaam",
     "lastName": "Achternaam",
-    "yourLink": "Je link",
-    "linkHint": "{{host}}/",
     "phone": "Telefoon",
     "email": "E-mail",
     "telegram": "Telegram",
@@ -1610,8 +1609,6 @@
     "deleteTitle": "Het account verwijderen?",
     "deleteConfirm": "Voor altijd verwijderen",
     "keep": "Houden",
-    "slugTaken": "Die link is al in gebruik",
-    "slugInvalid": "3 tot 30 tekens: letters, cijfers, _ en -",
     "phoneInvalid": "Gebruik + en 10–15 cijfers",
     "nameRequired": "Vul een naam in",
     "changePhoto": "Foto wijzigen",
@@ -1650,11 +1647,6 @@
     "acquainted": "We kennen elkaar",
     "acquaintedHint": "Die persoon krijgt een verzoek en bevestigt dat jullie elkaar kennen.",
     "requestSent": "Verzoek verstuurd",
-    "remove": "Uit de kring halen",
-    "removeTitle": "{{name}} uit je kring halen?",
-    "removeBody": "De verbinding verdwijnt voor jullie allebei. Mensen die je via deze persoon zag, verdwijnen van de graaf, tenzij er een andere weg naar hen is. Eerdere behoeften blijven.",
-    "removeConfirm": "Verwijderen",
-    "keep": "Houden",
     "openNeed": "Open de behoefte",
     "shared": "Gezamenlijke deelname",
     "noShared": "Nog geen gezamenlijke deelname",
@@ -1675,13 +1667,15 @@
     "factsReported": "Gemelde deelname",
     "factsMarked": "Door auteurs als ontvangen gemarkeerd",
     "factsNote": "Voor gesloten Behoeften. De markering wordt gezet door de auteur van een Behoefte; Social Organizer controleert die niet.",
-    "requestDeclined": "De kennismaking is niet bevestigd. Kennen jullie elkaar, laat elkaar dan je QR-code zien als jullie elkaar zien.",
     "prevPerson": "Vorige persoon",
     "nextPerson": "Volgende persoon",
     "badgeCircle": "in hun kring",
     "badgeIntention": "intentie",
     "intentionIs": "Intentie: {{amount}}",
-    "noSharedBody": "Als een van jullie deelneemt aan een behoefte van de ander, verschijnt dat hier."
+    "noSharedBody": "Als een van jullie deelneemt aan een behoefte van de ander, verschijnt dat hier.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Vragen en antwoorden",
@@ -1878,6 +1872,10 @@
       "title": "{{name}}",
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

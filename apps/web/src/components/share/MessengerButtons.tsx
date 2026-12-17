@@ -19,26 +19,32 @@ export function MessengerButtons({
   onOpen,
 }: {
   text: string;
-  urlFor: (messenger: Messenger) => string;
+  /** null while the link is not ready yet (a one-time invite being made): the button waits */
+  urlFor: (messenger: Messenger) => string | null;
   className?: string;
   onOpen?: (messenger: Messenger) => void;
 }) {
   return (
     <div className={cn('grid grid-cols-2 gap-2.5', className)}>
-      {MESSENGERS.map((m) => (
-        <Button
-          key={m.id}
-          variant="secondary"
-          className="w-full min-w-0"
-          icon={<SocialIcon type={m.icon} className="h-5 w-5 shrink-0" />}
-          onClick={() => {
-            openMessengerShare(m.id, text, urlFor(m.id));
-            onOpen?.(m.id);
-          }}
-        >
-          {m.label}
-        </Button>
-      ))}
+      {MESSENGERS.map((m) => {
+        const url = urlFor(m.id);
+        return (
+          <Button
+            key={m.id}
+            variant="secondary"
+            className="w-full min-w-0"
+            icon={<SocialIcon type={m.icon} className="h-5 w-5 shrink-0" />}
+            loading={url === null}
+            onClick={() => {
+              if (!url) return;
+              openMessengerShare(m.id, text, url);
+              onOpen?.(m.id);
+            }}
+          >
+            {m.label}
+          </Button>
+        );
+      })}
     </div>
   );
 }

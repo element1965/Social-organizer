@@ -192,7 +192,6 @@
       "joinedTitle": "新的参与",
       "joined": "有人告知了对你的需求的参与",
       "incoming": "确认你们认识",
-      "waiting": "等待确认",
       "mineTitle": "你的需求",
       "mineProgress": "需要 {{goal}}，已表明 {{collected}}",
       "mineCollected": "已表明 {{collected}}",
@@ -220,7 +219,8 @@
         "names": "{{names}} 及另外 {{count}} 人",
         "more": "还有 {{count}} 人",
         "less": "收起"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "你的圈子从你开始。",
@@ -239,7 +239,8 @@
       "no": "我们不认识",
       "connected": "你们现在互为第1次握手",
       "errGone": "这个账号已删除。",
-      "errResolved": "这个申请已经处理过了。"
+      "errResolved": "这个申请已经处理过了。",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "第1次握手",
@@ -264,9 +265,9 @@
       "added": "你的网络扩大了：+{{count}}"
     },
     "waiting": {
-      "title": "等待 {{name}} 确认",
       "text": "{{name}} 确认你们相识后，{{name}} 认识的人以及他们的熟人会出现在这里。",
-      "remindText": "{{name}}，你好！我现在在用 Social Organizer。请确认我们彼此认识。"
+      "remindText": "{{name}}，你好！我现在在用 Social Organizer。请确认我们彼此认识。",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -563,7 +564,8 @@
     "notifyNewCollections": "新的需求",
     "notifyNewCollectionsHint": "当我可能收到其通知的人告知需求时告诉我",
     "notifyMyEventsHint": "认识申请和对我需求的参与告知总会发来。参与合在一条消息里。",
-    "telegramLinkMerged": "Telegram 已连接。你现在在原来的账户里，空的第二个账户已删除。在其他设备上也请用同样的方式登录。"
+    "telegramLinkMerged": "Telegram 已连接。你现在在原来的账户里，空的第二个账户已删除。在其他设备上也请用同样的方式登录。",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "常见问题",
@@ -669,11 +671,9 @@
   "invite": {
     "calls": "{{name}} 邀请你",
     "say": "登录后，向{{name}}发送请求，请对方确认你们认识。",
-    "sayQr": "这是一个由现实中相识的人组成的网络。请在二维码失效前登录，即可当场确认你认识 {{name}}。",
     "known": "我们认识",
     "notNow": "暂时不",
     "toCircle": "进入圈子",
-    "sentText": "{{name}} 确认后，就会成为你的第1次握手。",
     "connected": "你和 {{name}} 认识。",
     "failed": "申请没能发出。请重试。",
     "deadTitle": "这个链接已失效",
@@ -684,10 +684,8 @@
     "ownText": "你认识的人会通过它加入。发给你亲自认识的人。",
     "shareOwn": "分享链接",
     "sayKnown": "点按“{{action}}”，请 {{name}} 确认你们认识。",
-    "sayKnownQr": "在二维码失效前点按“{{action}}”，即可当场确认你和 {{name}} 的联系。",
     "loadFailedTitle": "无法打开邀请",
     "loadFailedText": "好像没有网络。链接已保存，请重试。",
-    "waiting": "等待确认。",
     "network_other": "{{name}}有 {{n}} 个直接联系",
     "invitation": "邀请",
     "dead": {
@@ -696,7 +694,9 @@
       "usedTitle": "此邀请已被使用",
       "usedText": "一次性邀请只适用于一个人。请索取新链接，或见面时出示你的二维码。",
       "notFoundTitle": "未找到链接",
-      "notFoundText": "请检查链接是否完整复制，或索取新链接。"
+      "notFoundText": "请检查链接是否完整复制，或索取新链接。",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "请求已发送",
@@ -709,7 +709,9 @@
       "continueWeb": "在浏览器中继续",
       "qrText": "用手机摄像头对准二维码，即可打开应用商店。"
     },
-    "howItWorks": "Social Organizer 如何运作"
+    "howItWorks": "Social Organizer 如何运作",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1343,7 +1345,9 @@
     "pendingErrResolved": "这个申请已经回复过了",
     "pendingErrNotYours": "这个申请不是发给这个 Telegram 账号的",
     "responsesTitle": "你的需求有新的参与",
-    "responsesBody": "新的参与告知：{{count}}。打开需求查看。"
+    "responsesBody": "新的参与告知：{{count}}。打开需求查看。",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "成员",
@@ -1494,8 +1498,6 @@
     },
     "seed": {
       "failed": "无法保存。请检查网络后重试。",
-      "sent": "申请已发送。",
-      "sentText": "{{name}} 确认后，就会成为你的第1次握手。",
       "connected": "{{name}} 是你的第1次握手。",
       "go": "保存并继续",
       "name": "我的名字",
@@ -1507,12 +1509,10 @@
     "haveTelegramLink": "以前通过 Telegram 用过 Social Organizer？连接 Telegram"
   },
   "add": {
-    "linkLabel": "你的链接",
     "inPerson": "当面添加",
     "share": "分享",
     "shareText": "{{name}} 邀请你加入圈子。",
     "shareError": "无法分享。请重试。",
-    "rules": "打开你链接的人会出现在这里，由你确认你们认识。见面时的动态二维码会立刻确认认识。",
     "myQr": "我的二维码",
     "scan": "扫描",
     "arrivals": "通过你的链接来的 · {{count}}",
@@ -1524,13 +1524,11 @@
     "inCircleYesterday": "昨天起在圈子里",
     "empty": "还没有人通过你的链接来。把它发给你亲自认识的人。",
     "loadError": "无法加载列表。",
-    "qrHint": "二维码有效一分钟，并且会立刻确认认识：你们都在场。然后它会自动刷新。",
     "qrTimeLeft": "剩余时间：{{time}}",
     "connectedHere": "在这里添加的人数：{{connections}}",
     "scanOther": "扫描对方的",
     "qrError": "无法刷新二维码。点按重试。",
     "aim": "对准对方的二维码",
-    "aimHint": "屏幕上的动态码会立刻确认认识。打印的码需要等待确认。",
     "showMine": "出示我的",
     "torch": "闪光灯",
     "noCameraTitle": "没有摄像头",
@@ -1555,7 +1553,6 @@
     "resultHandshake": "现在是你的第1次握手",
     "resultJoined": "你们现在认识了",
     "resultAlready": "你们已经在同一个圈子里",
-    "resultPending": "申请已发送。{{name}} 会确认你们认识",
     "resultConfirmed": "双方都已确认认识",
     "nicknameHint": "你会这样在图谱和列表里看到 {{name}}。只有你能看到。",
     "know": "我们认识",
@@ -1567,21 +1564,23 @@
     "sortNew": "最新优先",
     "sortName": "按名称",
     "showMore": "显示更多 · 还有 {{total}} 人",
-    "editLink": "修改链接",
-    "linkPlaceholder": "你的名字或昵称",
-    "linkEditHint": "旧地址的链接将失效",
     "suggest": {
       "title": "你们可能认识",
       "hint": "你的熟人认识的人。只确认你本人认识的人。",
       "mutual": "共同熟人：{{count}}"
     },
-    "readyLine": "已有 {{min}} 个自己的联系：{{count}} / {{total}}"
+    "readyLine": "已有 {{min}} 个自己的联系：{{count}} / {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "名",
     "lastName": "姓",
-    "yourLink": "你的链接",
-    "linkHint": "{{host}}/",
     "phone": "电话",
     "email": "邮箱",
     "telegram": "Telegram",
@@ -1593,8 +1592,6 @@
     "deleteTitle": "删除账号？",
     "deleteConfirm": "永久删除",
     "keep": "保留",
-    "slugTaken": "这个链接已被占用",
-    "slugInvalid": "3 到 30 个字符：字母、数字、_ 和 -",
     "phoneInvalid": "使用 + 和 10–15 位数字",
     "nameRequired": "请填写名字",
     "changePhoto": "更换照片",
@@ -1629,11 +1626,6 @@
     "acquainted": "我们认识",
     "acquaintedHint": "对方会收到申请，并确认你们认识。",
     "requestSent": "申请已发送",
-    "remove": "移出圈子",
-    "removeTitle": "把 {{name}} 移出你的圈子？",
-    "removeBody": "这段联系对双方都会消失。你通过此人看到的人，如果没有其他路径，也会从图谱上消失。过往的需求会保留。",
-    "removeConfirm": "移出",
-    "keep": "保留",
     "openNeed": "打开需求",
     "shared": "共同参与",
     "noShared": "还没有共同参与",
@@ -1654,13 +1646,15 @@
     "factsReported": "参与告知数",
     "factsMarked": "作者标记为已收到",
     "factsNote": "针对已关闭的需求。标记由需求的作者设置，Social Organizer 不核实。",
-    "requestDeclined": "相识未被确认。如果你们认识，见面时互相出示二维码即可。",
     "prevPerson": "上一位",
     "nextPerson": "下一位",
     "badgeCircle": "圈子",
     "badgeIntention": "意向",
     "intentionIs": "意向：{{amount}}",
-    "noSharedBody": "当你们中的一人参与对方的需求时，这里会显示这次参与。"
+    "noSharedBody": "当你们中的一人参与对方的需求时，这里会显示这次参与。",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "常见问题",
@@ -1856,6 +1850,10 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

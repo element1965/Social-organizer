@@ -207,7 +207,6 @@
       "joinedTitle": "مشاركة جديدة",
       "joined": "أعلن أحدهم عن مشاركته في احتياجك",
       "incoming": "أكّد أننا نعرف بعضنا",
-      "waiting": "بانتظار التأكيد",
       "mineTitle": "احتياجك",
       "mineProgress": "المُعلَن {{collected}} من {{goal}}",
       "mineCollected": "المُعلَن {{collected}}",
@@ -240,7 +239,8 @@
         "names": "{{names}} و{{count}} غيرهم",
         "more": "عرض المزيد ({{count}})",
         "less": "عرض أقل"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "دائرتك تبدأ بك.",
@@ -259,7 +259,8 @@
       "no": "نحن لا نعرف بعضنا",
       "connected": "أنتما الآن المصافحة الأولى لبعضكما",
       "errGone": "حُذف هذا الحساب.",
-      "errResolved": "تمت معالجة هذا الطلب بالفعل."
+      "errResolved": "تمت معالجة هذا الطلب بالفعل.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "المصافحة الأولى",
@@ -289,9 +290,9 @@
       "added": "كبرت شبكتك: +{{count}}"
     },
     "waiting": {
-      "title": "ننتظر أن يؤكد {{name}} أنكما تعرفان بعضكما",
       "text": "عندما يؤكد {{name}} أنكما تعرفان بعضكما، سيظهر هنا الأشخاص الذين يعرفهم {{name}} ومعارف هؤلاء الأشخاص.",
-      "remindText": "مرحبًا {{name}}! صرت في Social Organizer. يرجى تأكيد أننا نعرف بعضنا."
+      "remindText": "مرحبًا {{name}}! صرت في Social Organizer. يرجى تأكيد أننا نعرف بعضنا.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -593,7 +594,8 @@
     "notifyNewCollections": "احتياجات جديدة",
     "notifyNewCollectionsHint": "أخبرني عندما يعلن عن احتياج شخص يمكن أن تصلني عنه إشعارات",
     "notifyMyEventsHint": "طلبات التعارف والإعلانات عن المشاركة في احتياجي تصل دائمًا. تصل المشاركات في رسالة واحدة.",
-    "telegramLinkMerged": "تم ربط Telegram. أنت في حسابك السابق، وحُذف الحساب الثاني الفارغ. سجّل الدخول بالطريقة نفسها على أجهزتك الأخرى."
+    "telegramLinkMerged": "تم ربط Telegram. أنت في حسابك السابق، وحُذف الحساب الثاني الفارغ. سجّل الدخول بالطريقة نفسها على أجهزتك الأخرى.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "الأسئلة الشائعة",
@@ -699,11 +701,9 @@
   "invite": {
     "calls": "دعوة من {{name}}",
     "say": "سجّل الدخول لتطلب من {{name}} تأكيد أنكما تعرفان بعضكما.",
-    "sayQr": "شبكة من أشخاص يعرف بعضهم بعضًا شخصيًا. سجّل الدخول قبل انتهاء صلاحية رمز QR لتأكيد معرفتك بـ {{name}} فورًا.",
     "known": "نحن نعرف بعضنا",
     "notNow": "ليس الآن",
     "toCircle": "إلى الدائرة",
-    "sentText": "عندما يؤكّد {{name}}، يصبح مصافحتك الأولى.",
     "connected": "أنت و{{name}} تعرفان بعضكما.",
     "failed": "تعذّر إرسال الطلب. حاول مرة أخرى.",
     "deadTitle": "لم يعد هذا الرابط يعمل",
@@ -714,10 +714,8 @@
     "ownText": "ينضم عبره أشخاص تعرفهم. أرسله إلى شخص تعرفه شخصيًا.",
     "shareOwn": "مشاركة الرابط",
     "sayKnown": "اضغط على «{{action}}» لتطلب من {{name}} تأكيد معرفتكما.",
-    "sayKnownQr": "اضغط على «{{action}}» قبل انتهاء صلاحية رمز QR لتأكيد معرفتك بـ {{name}} فورًا.",
     "loadFailedTitle": "تعذّر فتح الدعوة",
     "loadFailedText": "يبدو أنه لا يوجد اتصال. الرابط محفوظ، حاول مرة أخرى.",
-    "waiting": "بانتظار التأكيد.",
     "network_few": "لدى {{name}} {{n}} علاقات مباشرة",
     "network_many": "لدى {{name}} {{n}} علاقة مباشرة",
     "network_one": "لدى {{name}} {{n}} علاقة مباشرة",
@@ -731,7 +729,9 @@
       "usedTitle": "استُخدمت هذه الدعوة بالفعل",
       "usedText": "الدعوة لمرة واحدة صالحة لشخص واحد. اطلب رابطًا جديدًا أو اعرض رمز QR الخاص بك عند اللقاء.",
       "notFoundTitle": "الرابط غير موجود",
-      "notFoundText": "تأكد من نسخ الرابط كاملًا، أو اطلب رابطًا جديدًا."
+      "notFoundText": "تأكد من نسخ الرابط كاملًا، أو اطلب رابطًا جديدًا.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "تم إرسال الطلب",
@@ -744,7 +744,9 @@
       "continueWeb": "المتابعة في المتصفح",
       "qrText": "وجّه كاميرا الهاتف نحو الرمز — سيفتح متجر التطبيقات."
     },
-    "howItWorks": "كيف يعمل Social Organizer"
+    "howItWorks": "كيف يعمل Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1408,7 +1410,9 @@
     "pendingErrResolved": "تم الرد على هذا الطلب مسبقاً",
     "pendingErrNotYours": "هذا الطلب ليس لحساب Telegram هذا",
     "responsesTitle": "مشاركة جديدة في احتياجك",
-    "responsesBody": "رسائل مشاركة جديدة: {{count}}. افتح الاحتياج لتراها."
+    "responsesBody": "رسائل مشاركة جديدة: {{count}}. افتح الاحتياج لتراها.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "أعضاء",
@@ -1574,8 +1578,6 @@
     },
     "seed": {
       "failed": "تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.",
-      "sent": "أُرسل الطلب.",
-      "sentText": "عندما يؤكّد {{name}}، يصبح مصافحتك الأولى.",
       "connected": "{{name}} مصافحتك الأولى.",
       "go": "حفظ ومتابعة",
       "name": "اسمي",
@@ -1587,12 +1589,10 @@
     "haveTelegramLink": "هل استخدمت Social Organizer عبر Telegram من قبل؟ اربطه"
   },
   "add": {
-    "linkLabel": "رابطك",
     "inPerson": "وجهًا لوجه",
     "share": "مشاركة",
     "shareText": "{{name}} يدعوك إلى دائرته.",
     "shareError": "تعذّرت المشاركة. حاول مرة أخرى.",
-    "rules": "من يفتح رابطك يظهر هنا، وأنت تؤكّد أنك تعرفه. QR حي عند اللقاء يؤكّد المعرفة فورًا.",
     "myQr": "QR الخاص بي",
     "scan": "مسح",
     "arrivals": "جاءوا عبر رابطك · {{count}}",
@@ -1604,13 +1604,11 @@
     "inCircleYesterday": "في الدائرة منذ أمس",
     "empty": "لم يأتِ أحد عبر رابطك بعد. أرسله إلى شخص تعرفه شخصيًا.",
     "loadError": "تعذّر تحميل القائمة.",
-    "qrHint": "يعيش الرمز دقيقة ويؤكّد المعرفة فورًا: أنتما هنا معًا. ثم يتجدد من تلقاء نفسه.",
     "qrTimeLeft": "الوقت المتبقي: {{time}}",
     "connectedHere": "عدد المعارف الذين أضفتهم هنا: {{connections}}",
     "scanOther": "مسح رمزه",
     "qrError": "تعذّر تحديث الرمز. اضغط للمحاولة مرة أخرى.",
     "aim": "وجّه نحو QR الشخص",
-    "aimHint": "الرمز الحي على الشاشة يؤكّد فورًا. المطبوع ينتظر التأكيد.",
     "showMine": "إظهار رمزي",
     "torch": "الفلاش",
     "noCameraTitle": "لا كاميرا",
@@ -1635,7 +1633,6 @@
     "resultHandshake": "الآن مصافحتك الأولى",
     "resultJoined": "أنتما تعرفان بعضكما الآن",
     "resultAlready": "أنتما بالفعل في الدائرة نفسها",
-    "resultPending": "أُرسل الطلب. سيؤكّد {{name}} أننا نعرف بعضنا",
     "resultConfirmed": "تأكّدت المعرفة من الطرفين",
     "nicknameHint": "هكذا سترى {{name}} على الرسم وفي القوائم. أنت وحدك تراه.",
     "know": "نحن نعرف بعضنا",
@@ -1652,21 +1649,23 @@
     "sortNew": "الأحدث أولاً",
     "sortName": "أ–ي",
     "showMore": "عرض المزيد · متبقٍ {{total}}",
-    "editLink": "تغيير الرابط",
-    "linkPlaceholder": "اسمك أو اسمك المستعار",
-    "linkEditHint": "ستتوقف الروابط ذات العنوان القديم عن العمل",
     "suggest": {
       "title": "ربما تعرفان بعضكما",
       "hint": "أشخاص يعرفهم معارفك. أكِّد فقط من تعرفه شخصيًا.",
       "mutual": "معارف مشتركون: {{count}}"
     },
-    "readyLine": "لديهم {{min}} روابط خاصة بهم: {{count}} من {{total}}"
+    "readyLine": "لديهم {{min}} روابط خاصة بهم: {{count}} من {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "الاسم",
     "lastName": "اسم العائلة",
-    "yourLink": "رابطك",
-    "linkHint": "{{host}}/",
     "phone": "الهاتف",
     "email": "البريد الإلكتروني",
     "telegram": "Telegram",
@@ -1678,8 +1677,6 @@
     "deleteTitle": "حذف الحساب؟",
     "deleteConfirm": "حذف نهائي",
     "keep": "إبقاء",
-    "slugTaken": "هذا الرابط محجوز بالفعل",
-    "slugInvalid": "من 3 إلى 30 حرفًا: حروف وأرقام و _ و -",
     "phoneInvalid": "استخدم + ومن 10 إلى 15 رقمًا",
     "nameRequired": "أدخل اسمًا",
     "changePhoto": "تغيير الصورة",
@@ -1734,11 +1731,6 @@
     "acquainted": "نحن نعرف بعضنا",
     "acquaintedHint": "سيتلقى الشخص طلبًا ويؤكّد أننا نعرف بعضنا.",
     "requestSent": "أُرسل الطلب",
-    "remove": "إزالة من الدائرة",
-    "removeTitle": "إزالة {{name}} من دائرتك؟",
-    "removeBody": "يختفي الارتباط لديكما. يغادر الرسم من كنت تراهم عبر هذا الشخص، إلا إذا كان هناك طريق آخر إليهم. تبقى الاحتياجات السابقة.",
-    "removeConfirm": "إزالة",
-    "keep": "إبقاء",
     "openNeed": "فتح الاحتياج",
     "shared": "مشاركة مشتركة",
     "noShared": "لا مشاركة مشتركة بعد",
@@ -1759,13 +1751,15 @@
     "factsReported": "بلاغات المشاركة",
     "factsMarked": "حددها المؤلفون كمستلمة",
     "factsNote": "للاحتياجات المغلقة. العلامة يضعها صاحب الاحتياج، ولا يتحقق منها Social Organizer.",
-    "requestDeclined": "لم يتم تأكيد التعارف. إن كنتما تعرفان بعضكما، فاعرضا رمز QR على بعضكما عند اللقاء.",
     "prevPerson": "الشخص السابق",
     "nextPerson": "الشخص التالي",
     "badgeCircle": "في الدائرة",
     "badgeIntention": "النيّة",
     "intentionIs": "النيّة: {{amount}}",
-    "noSharedBody": "عندما يشارك أيٌّ منكما في احتياج الآخر، يظهر ذلك هنا."
+    "noSharedBody": "عندما يشارك أيٌّ منكما في احتياج الآخر، يظهر ذلك هنا.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "أسئلة وأجوبة",
@@ -1966,6 +1960,10 @@
       "body_two": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_zero": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

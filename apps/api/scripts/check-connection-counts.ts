@@ -154,10 +154,11 @@ async function main() {
   await db.collection.create({ data: { creatorId: id('full'), type: 'EMERGENCY', amount: 100, chatLink: chat, status: 'ACTIVE' } as any });
   {
     const col = await db.collection.findFirst({ where: { creatorId: id('full') }, select: { id: true } });
-    const err = await errorOf(caller(id('sos')).invite.acceptSos({ collectionId: col!.id }));
+    const res = await caller(id('sos')).invite.acceptSos({ collectionId: col!.id });
     const n = await db.connection.count({ where: pair(id('sos'), id('full')) });
-    check('SOS link to an author with 150 → refused, no connection', !!err?.includes('CONNECTION_LIMIT_OTHER') && n === 0, `${err}; rows=${n}`);
-    rows.push(['150', 'SOS link to an author who has 150', '150', `refused (${err})`]);
+    const asked = await db.pendingConnection.count({ where: { fromUserId: id('sos'), toUserId: id('full') } });
+    check('SOS link to an author with 150 → no request, no connection', res.state === 'unavailable' && n === 0 && asked === 0, `${res.state}; rows=${n}`);
+    rows.push(['150', 'SOS link to an author who has 150', '150', `no request (${res.state})`]);
   }
 
   // --- one-sided add no longer exists

@@ -37,6 +37,11 @@ export interface OutgoingEvent {
   push: (lang: string) => WebPushPayload;
   /** Telegram text in the person's language (null = nothing to send there) */
   telegram: (lang: string) => { text: string; replyMarkup?: TgReplyMarkup } | null;
+  /**
+   * Both channels, whatever the person picked: push if they have it AND Telegram if linked.
+   * Only for an event the person must act on at once (an accepted invitation to confirm).
+   */
+  allChannels?: boolean;
 }
 
 export type DeliveryOutcome = ProviderOutcome | 'queued' | 'pending' | 'duplicate' | 'muted' | 'noRecipient';
@@ -68,6 +73,8 @@ export async function reachableForNewCollections(db: PrismaClient, userIds: stri
 /**
  * The person's single channel.
  * - Explicit choice wins. Telegram chosen but no longer linked → app (the only channel left).
+ * - App chosen but no push subscription or device token (push off, app removed): Telegram if linked, since
+ *   the app channel would reach them only when they open the app. The in-app journal keeps the event anyway.
  * - No choice yet: app if the person has a browser/device push subscription, otherwise Telegram if linked,
  *   otherwise app (the event stays in the in-app journal).
  */
@@ -77,7 +84,7 @@ export function pickChannel(u: {
   telegramId: string | null;
 }): Channel {
   if (u.notifyChannel === 'TELEGRAM') return u.telegramId ? 'TELEGRAM' : 'APP';
-  if (u.notifyChannel === 'APP') return 'APP';
+  if (u.notifyChannel === 'APP') return u.hasPush || !u.telegramId ? 'APP' : 'TELEGRAM';
   if (u.hasPush) return 'APP';
   return u.telegramId ? 'TELEGRAM' : 'APP';
 }
@@ -237,6 +244,25 @@ export async function deliverMany(
     if (!target || !event || (event.kind === 'newCollection' && !target.newCollections)) {
       outcomes.set(userId, target && event ? 'muted' : 'noRecipient');
       retired.push(userId);
+      continue;
+    }
+
+    if (event.allChannels && !needNotice) {
+      // Push (when the person has it) and Telegram (when linked), one claim for the event
+      const tgCopy = target.telegramId ? event.telegram(target.lang) : null;
+      if (!(await claim(db, userId, event.key, tgCopy ? 'TELEGRAM' : 'APP'))) {
+        outcomes.set(userId, 'duplicate');
+        continue;
+      }
+      if (tgCopy && target.telegramId) tgMessages.push({ telegramId: target.telegramId, ...tgCopy });
+      if (target.hasPush) {
+        const payload = event.push(target.lang);
+        const k = JSON.stringify(payload);
+        const group = pushByPayload.get(k) ?? { payload, userIds: [] };
+        group.userIds.push(userId);
+        pushByPayload.set(k, group);
+      }
+      outcomes.set(userId, 'sent');
       continue;
     }
 

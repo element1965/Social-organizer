@@ -1,0 +1,286 @@
+import type { PrismaClient } from '@so/db';
+import { MAX_CONNECTIONS } from '@so/shared';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { appRouter } from '../src/routers/index.js';
+import {
+  assertConnectionSlots, expirePendingRequests, PENDING_REQUEST_TTL_MS, respondToConnectionRequest,
+} from '../src/services/connection-request.service.js';
+import { pickChannel } from '../src/services/delivery.service.js';
+import { sendPendingNotification } from '../src/services/notification.service.js';
+import { createTestDatabase } from './test-database.js';
+
+const { webPushTransport } = vi.hoisted(() => {
+  for (const key of [
+    'ADMIN_IDS', 'TELEGRAM_BOT_TOKEN', 'REDIS_URL', 'FIREBASE_SERVICE_ACCOUNT',
+    'VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'APNS_KEY', 'RESEND_API_KEY', 'LEGACY_SLUG_INVITES',
+  ]) delete process.env[key];
+  process.env.JWT_SECRET = 'local-one-time-invite-test-key';
+  process.env.TELEGRAM_BOT_TOKEN = 'test-bot-token';
+  process.env.VAPID_PUBLIC_KEY = 'test-public';
+  process.env.VAPID_PRIVATE_KEY = 'test-private';
+  return { webPushTransport: vi.fn(async (_subscription: { endpoint: string }, _payload?: string, _options?: unknown) => ({})) };
+});
+
+vi.mock('web-push', () => ({
+  default: { setVapidDetails: vi.fn(), sendNotification: webPushTransport },
+}));
+
+const telegramFetch = vi.fn<typeof fetch>(async (input) => {
+  if (new URL(String(input)).hostname !== 'api.telegram.org') throw new Error('Unexpected network request');
+  return Response.json({ ok: true, result: { message_id: 1 } });
+});
+function telegramTo(chat: string) {
+  return telegramFetch.mock.calls
+    .filter(([url, init]) => String(url).endsWith('/sendMessage') && init?.body && String(JSON.parse(String(init.body)).chat_id) === chat)
+    .map(([, init]) => JSON.parse(String(init!.body)) as { text: string; reply_markup?: { inline_keyboard: Array<Array<{ callback_data?: string }>> } });
+}
+
+let db: PrismaClient;
+let dispose: (() => Promise<void>) | undefined;
+beforeAll(async () => {
+  vi.stubGlobal('fetch', telegramFetch);
+  ({ db, dispose } = await createTestDatabase());
+}, 60_000);
+afterAll(async () => {
+  vi.unstubAllGlobals();
+  await dispose?.();
+}, 30_000);
+afterEach(() => {
+  delete process.env.LEGACY_SLUG_INVITES;
+  telegramFetch.mockClear();
+  webPushTransport.mockClear();
+});
+
+function caller(userId: string | null) {
+  return appRouter.createCaller({ db, userId, ip: '127.0.0.1' });
+}
+async function people<const T extends readonly string[]>(prefix: string, names: T): Promise<{ [K in keyof T]: string }> {
+  const ids = names.map((n) => `${prefix}-${n}`);
+  await db.user.createMany({ data: ids.map((id) => ({ id, name: id, language: 'ru' })) });
+  return ids as unknown as { [K in keyof T]: string };
+}
+async function connect(a: string, b: string) {
+  const [userAId, userBId] = [a, b].sort() as [string, string];
+  await db.connection.create({ data: { userAId, userBId } });
+}
+const hours = (n: number) => n * 60 * 60 * 1000;
+
+describe('one-time personal invite links', () => {
+  it('sends a request to the inviter and is spent for anyone else', async () => {
+    const [inviter, first, second] = await people('once', ['inviter', 'first', 'second']);
+    const { token, id } = await caller(inviter).invite.generate();
+
+    expect(await caller(first).invite.accept({ token, viaLink: true })).toMatchObject({ pending: true, connectedWith: inviter });
+    expect(await db.connection.count({ where: { OR: [{ userAId: inviter }, { userBId: inviter }] } })).toBe(0);
+    expect(await db.inviteLink.findUniqueOrThrow({ where: { id } })).toMatchObject({ usedById: first });
+    const request = await db.pendingConnection.findUniqueOrThrow({
+      where: { fromUserId_toUserId: { fromUserId: first, toUserId: inviter } },
+    });
+    expect(request).toMatchObject({ status: 'PENDING', source: 'link' });
+
+    // The same person again (another device) is fine; anyone else sees a used link
+    expect(await caller(first).invite.accept({ token, viaLink: true })).toMatchObject({ pending: true });
+    await expect(caller(second).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'Invite already used' });
+    expect(await caller(second).invite.getByToken({ token })).toMatchObject({ usedById: 'someone-else' });
+    expect(await db.pendingConnection.count({ where: { toUserId: inviter } })).toBe(1);
+
+    // Confirming makes the first acquaintance
+    await caller(inviter).pending.accept({ pendingId: request.id });
+    expect(await db.connection.count({ where: { OR: [{ userAId: inviter }, { userBId: inviter }] } })).toBe(1);
+  });
+
+  it('gives a token to exactly one of two people pressing at once', async () => {
+    const [inviter, a, b] = await people('race', ['inviter', 'a', 'b']);
+    const { token } = await caller(inviter).invite.generate();
+    const results = await Promise.allSettled([
+      caller(a).invite.accept({ token, viaLink: true }),
+      caller(b).invite.accept({ token, viaLink: true }),
+    ]);
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    expect(results.filter((r) => r.status === 'rejected')).toHaveLength(1);
+    expect(await db.pendingConnection.count({ where: { toUserId: inviter } })).toBe(1);
+  });
+
+  it('stays unused when the request cannot be sent', async () => {
+    const [inviter, declined, other] = await people('unused', ['inviter', 'declined', 'other']);
+    await db.pendingConnection.create({
+      data: { fromUserId: declined, toUserId: inviter, status: 'REJECTED', resolvedAt: new Date() },
+    });
+    const { token, id } = await caller(inviter).invite.generate();
+    await expect(caller(declined).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ code: 'CONFLICT' });
+    expect(await db.inviteLink.findUniqueOrThrow({ where: { id } })).toMatchObject({ usedById: null });
+    expect(await caller(other).invite.accept({ token, viaLink: true })).toMatchObject({ pending: true });
+  });
+
+  it('treats a spent token replayed after its request expired as used', async () => {
+    const [inviter, guest] = await people('replay', ['inviter', 'guest']);
+    const { token } = await caller(inviter).invite.generate();
+    await caller(guest).invite.accept({ token, viaLink: true });
+    await db.pendingConnection.updateMany({ where: { fromUserId: guest }, data: { createdAt: new Date(Date.now() - hours(25)) } });
+    await expect(caller(guest).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'Invite already used' });
+  });
+
+  it('keeps old reusable links behind LEGACY_SLUG_INVITES', async () => {
+    const [inviter, guest] = await people('legacy', ['inviter', 'guest']);
+    await db.user.update({ where: { id: inviter }, data: { referralSlug: 'legacy-anna' } });
+    expect(await caller(guest).invite.getByToken({ token: 'legacy-anna' })).toMatchObject({ inviterId: inviter });
+
+    process.env.LEGACY_SLUG_INVITES = 'off';
+    await expect(caller(guest).invite.getByToken({ token: 'legacy-anna' })).rejects.toMatchObject({ message: 'INVITE_RETIRED' });
+    await expect(caller(guest).invite.accept({ token: inviter, viaLink: true })).rejects.toMatchObject({ message: 'INVITE_RETIRED' });
+    expect(await db.pendingConnection.count({ where: { toUserId: inviter } })).toBe(0);
+
+    delete process.env.LEGACY_SLUG_INVITES;
+    expect(await caller(guest).invite.accept({ token: 'legacy-anna', viaLink: true })).toMatchObject({ pending: true });
+  });
+});
+
+describe('meeting QR and Need links open requests', () => {
+  it('a scanned QR asks the owner, who confirms it', async () => {
+    const [owner, scanner] = await people('qr', ['owner', 'scanner']);
+    const { token } = await caller(owner).invite.generate({ ttl: 60 });
+    expect(await caller(scanner).invite.accept({ token })).toMatchObject({ pending: true });
+    expect(await db.connection.count({ where: { OR: [{ userAId: owner }, { userBId: owner }] } })).toBe(0);
+    const [request] = await caller(owner).pending.incoming();
+    expect(request).toMatchObject({ fromUserId: scanner, source: 'qr' });
+    await caller(owner).pending.accept({ pendingId: request!.id });
+    const [userAId, userBId] = [owner, scanner].sort() as [string, string];
+    expect(await db.connection.findUnique({ where: { userAId_userBId: { userAId, userBId } } })).toMatchObject({ source: 'qr' });
+  });
+
+  it('a Need link asks the author; the Need is written on the confirmed connection', async () => {
+    const [author, visitor] = await people('need', ['author', 'visitor']);
+    const need = await db.collection.create({
+      data: { creatorId: author, type: 'EMERGENCY', amount: 20, chatLink: 'https://example.test/chat' },
+    });
+    expect(await caller(visitor).invite.acceptSos({ collectionId: need.id })).toMatchObject({ state: 'sent', pending: true });
+    expect(await caller(visitor).invite.acceptSos({ collectionId: need.id })).toMatchObject({ state: 'pending' });
+    expect(await db.connection.count({ where: { viaCollectionId: need.id } })).toBe(0);
+    const request = await db.pendingConnection.findUniqueOrThrow({
+      where: { fromUserId_toUserId: { fromUserId: visitor, toUserId: author } },
+    });
+    expect(request).toMatchObject({ source: 'need', viaCollectionId: need.id });
+
+    // Viewing and declaring an intention do not wait for the author
+    await expect(caller(visitor).collection.getById({ id: need.id })).resolves.toMatchObject({ id: need.id });
+
+    await respondToConnectionRequest(db, request.id, author, 'accept');
+    const [userAId, userBId] = [author, visitor].sort() as [string, string];
+    expect(await db.connection.findUnique({ where: { userAId_userBId: { userAId, userBId } } }))
+      .toMatchObject({ source: 'need', viaCollectionId: need.id });
+  });
+
+  it('a Need link that cannot send a request still lets the person view', async () => {
+    const [author, declined] = await people('need-declined', ['author', 'declined']);
+    const need = await db.collection.create({
+      data: { creatorId: author, type: 'EMERGENCY', amount: 20, chatLink: 'https://example.test/chat' },
+    });
+    await db.pendingConnection.create({
+      data: { fromUserId: declined, toUserId: author, status: 'REJECTED', resolvedAt: new Date() },
+    });
+    expect(await caller(declined).invite.acceptSos({ collectionId: need.id })).toMatchObject({ state: 'unavailable' });
+  });
+});
+
+describe('unconfirmed requests expire after 24 hours', () => {
+  it('are hidden at once, refused when answered, deleted by the worker, and do not block a new request', async () => {
+    const [to, from, fresh] = await people('expire', ['to', 'from', 'fresh']);
+    const old = await db.pendingConnection.create({
+      data: { fromUserId: from, toUserId: to, createdAt: new Date(Date.now() - PENDING_REQUEST_TTL_MS - 60_000) },
+    });
+    const live = await db.pendingConnection.create({ data: { fromUserId: fresh, toUserId: to } });
+
+    expect((await caller(to).pending.incoming()).map((r) => r.id)).toEqual([live.id]);
+    expect(await caller(to).pending.incomingCount()).toEqual({ count: 1 });
+    expect(await caller(from).pending.myPending()).toEqual([]);
+    expect(await caller(from).pending.directStatus({ targetUserId: to })).toMatchObject({ status: 'none' });
+
+    await expect(respondToConnectionRequest(db, old.id, to, 'accept')).rejects.toMatchObject({ message: 'REQUEST_EXPIRED' });
+    expect(await db.pendingConnection.findUnique({ where: { id: old.id } })).toBeNull();
+
+    const older = await db.pendingConnection.create({
+      data: { fromUserId: from, toUserId: to, createdAt: new Date(Date.now() - hours(30)) },
+    });
+    expect(await expirePendingRequests(db)).toBeGreaterThanOrEqual(1);
+    expect(await db.pendingConnection.findUnique({ where: { id: older.id } })).toBeNull();
+    expect(await db.pendingConnection.findUnique({ where: { id: live.id } })).not.toBeNull();
+
+    // An expired row the worker has not reached yet makes room for a new request
+    await db.pendingConnection.create({
+      data: { fromUserId: from, toUserId: to, createdAt: new Date(Date.now() - hours(25)) },
+    });
+    await expect(caller(from).pending.sendDirectRequest({ targetUserId: to })).resolves.toMatchObject({ success: true });
+    expect((await caller(to).pending.incoming()).map((r) => r.fromUserId).sort()).toEqual([fresh, from].sort());
+  });
+});
+
+describe('the 150 limit', () => {
+  it('counts only connections to live accounts', async () => {
+    const [full, next] = await people('limit', ['full', 'next']);
+    const others = Array.from({ length: MAX_CONNECTIONS }, (_, i) => `limit-peer-${i}`);
+    await db.user.createMany({ data: others.map((id) => ({ id, name: id })) });
+    await db.connection.createMany({
+      data: others.map((id) => {
+        const [userAId, userBId] = [full, id].sort() as [string, string];
+        return { userAId, userBId };
+      }),
+    });
+    await expect(assertConnectionSlots(db, full, next)).rejects.toMatchObject({ message: 'CONNECTION_LIMIT_SELF' });
+    await db.user.update({ where: { id: others[0]! }, data: { deletedAt: new Date() } });
+    await expect(assertConnectionSlots(db, full, next)).resolves.toBeUndefined();
+  });
+});
+
+describe('mute instead of removal', () => {
+  it('has no user-facing removal and a mute that is idempotent both ways', async () => {
+    const [me, them] = await people('mute', ['me', 'them']);
+    await connect(me, them);
+    expect(Object.keys(appRouter._def.procedures)).not.toContain('connection.revoke');
+    const settings = caller(me).settings;
+    await settings.addIgnore({ userId: them });
+    await settings.addIgnore({ userId: them });
+    expect(await settings.isIgnored({ userId: them })).toEqual({ muted: true });
+    expect(await db.ignoreEntry.count({ where: { fromUserId: me } })).toBe(1);
+    await settings.removeIgnore({ userId: them });
+    await settings.removeIgnore({ userId: them });
+    expect(await settings.isIgnored({ userId: them })).toEqual({ muted: false });
+  });
+});
+
+describe('notifications for an accepted invitation', () => {
+  it('reach the inviter by push and Telegram, with buttons to confirm, whatever the channel', async () => {
+    const [inviter, guest] = await people('notify', ['inviter', 'guest']);
+    await db.user.update({ where: { id: inviter }, data: { notifyChannel: 'APP' } });
+    await db.platformAccount.create({ data: { userId: inviter, platform: 'TELEGRAM', platformId: 'tg-notify-inviter' } });
+    await db.pushSubscription.create({ data: { userId: inviter, endpoint: 'https://fcm.googleapis.com/fcm/send/notify-inviter', p256dh: 'k', auth: 'k' } });
+    const { token } = await caller(inviter).invite.generate();
+    await caller(guest).invite.accept({ token, viaLink: true });
+    const request = await db.pendingConnection.findUniqueOrThrow({
+      where: { fromUserId_toUserId: { fromUserId: guest, toUserId: inviter } },
+    });
+
+    await expect.poll(() => telegramTo('tg-notify-inviter').length).toBe(1);
+    await expect.poll(() => webPushTransport.mock.calls.length).toBe(1);
+    const [message] = telegramTo('tg-notify-inviter');
+    expect(message!.text).toContain('Приглашение принято');
+    expect(message!.text).toContain(guest);
+    expect(JSON.stringify(message!.reply_markup)).toContain(`pc_a:${request.id}`);
+    const pushBody = JSON.parse(String(webPushTransport.mock.calls[0]![1])) as { title: string };
+    expect(pushBody.title).toBe('Приглашение принято');
+    // Not the old "accepted" text on creation
+    expect(message!.text).not.toContain('Знакомство подтверждено');
+  });
+
+  it('falls back to Telegram when the app channel has no push', async () => {
+    expect(pickChannel({ notifyChannel: 'APP', hasPush: false, telegramId: 'chat' })).toBe('TELEGRAM');
+    expect(pickChannel({ notifyChannel: 'APP', hasPush: true, telegramId: 'chat' })).toBe('APP');
+    expect(pickChannel({ notifyChannel: 'APP', hasPush: false, telegramId: null })).toBe('APP');
+
+    const [requester, answerer] = await people('fallback', ['requester', 'answerer']);
+    await db.user.update({ where: { id: requester }, data: { notifyChannel: 'APP' } });
+    await db.platformAccount.create({ data: { userId: requester, platform: 'TELEGRAM', platformId: 'tg-fallback' } });
+    await sendPendingNotification(db, requester, 'accepted', answerer);
+    expect(telegramTo('tg-fallback')).toHaveLength(1);
+    expect(await caller(requester).settings.get()).toMatchObject({ notifyChannel: 'APP', effectiveChannel: 'TELEGRAM' });
+  });
+});

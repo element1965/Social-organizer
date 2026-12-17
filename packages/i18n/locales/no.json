@@ -195,7 +195,6 @@
       "joinedTitle": "Ny deltakelse",
       "joined": "Noen meldte om deltakelse i behovet ditt",
       "incoming": "Bekreft at dere kjenner hverandre",
-      "waiting": "Venter på bekreftelse",
       "mineTitle": "Behovet ditt",
       "mineProgress": "Oppgitt {{collected}} av {{goal}}",
       "mineCollected": "Oppgitt {{collected}}",
@@ -224,7 +223,8 @@
         "names": "{{names}} og {{count}} til",
         "more": "Vis {{count}} til",
         "less": "Vis mindre"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Kretsen din begynner med deg.",
@@ -243,7 +243,8 @@
       "no": "Vi kjenner ikke hverandre",
       "connected": "Dere er nå hverandres 1. håndtrykk",
       "errGone": "Denne kontoen er slettet.",
-      "errResolved": "Denne forespørselen er allerede behandlet."
+      "errResolved": "Denne forespørselen er allerede behandlet.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "Første håndtrykk",
@@ -269,9 +270,9 @@
       "added": "Nettverket ditt vokste: +{{count}}"
     },
     "waiting": {
-      "title": "Venter på at {{name}} bekrefter",
       "text": "Når {{name}} bekrefter at dere kjenner hverandre, dukker menneskene {{name}} kjenner opp her, sammen med deres bekjente.",
-      "remindText": "Hei {{name}}! Nå er jeg på Social Organizer. Kan du bekrefte at vi kjenner hverandre?"
+      "remindText": "Hei {{name}}! Nå er jeg på Social Organizer. Kan du bekrefte at vi kjenner hverandre?",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -569,7 +570,8 @@
     "notifyNewCollections": "Nye behov",
     "notifyNewCollectionsHint": "Si fra når noen jeg kan få varsel om, melder om et behov",
     "notifyMyEventsHint": "Tilkoblingsforespørsler og meldinger om deltakelse i behovet mitt kommer alltid. Deltakelse kommer i én melding.",
-    "telegramLinkMerged": "Telegram er koblet til. Du er logget inn på den eksisterende kontoen din, og den tomme ekstrakontoen er fjernet. Logg inn på samme måte på de andre enhetene dine."
+    "telegramLinkMerged": "Telegram er koblet til. Du er logget inn på den eksisterende kontoen din, og den tomme ekstrakontoen er fjernet. Logg inn på samme måte på de andre enhetene dine.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Ofte stilte spørsmål",
@@ -675,11 +677,9 @@
   "invite": {
     "calls": "{{name}} inviterer deg",
     "say": "Logg inn for å be {{name}} bekrefte at dere kjenner hverandre.",
-    "sayQr": "Et nettverk av mennesker som kjenner hverandre personlig. Logg inn før QR-koden utløper for å bekrefte med en gang at du kjenner {{name}}.",
     "known": "Vi kjenner hverandre",
     "notNow": "Ikke nå",
     "toCircle": "Til kretsen",
-    "sentText": "Når {{name}} bekrefter, blir personen ditt 1. håndtrykk.",
     "connected": "Du og {{name}} kjenner hverandre.",
     "failed": "Kunne ikke sende forespørselen. Prøv igjen.",
     "deadTitle": "Denne lenken virker ikke lenger",
@@ -690,10 +690,8 @@
     "ownText": "Personer du kjenner, blir med gjennom den. Send den til noen du kjenner personlig.",
     "shareOwn": "Del lenken",
     "sayKnown": "Trykk på «{{action}}» for å be {{name}} om å bekrefte det.",
-    "sayKnownQr": "Trykk på «{{action}}» før QR-koden utløper for å bekrefte forbindelsen med {{name}} med en gang.",
     "loadFailedTitle": "Kunne ikke åpne invitasjonen",
     "loadFailedText": "Det ser ut som det ikke er noen forbindelse. Lenken er lagret. Prøv igjen.",
-    "waiting": "Venter på bekreftelse.",
     "network_one": "{{name}} har {{n}} direkte forbindelse",
     "network_other": "{{name}} har {{n}} direkte forbindelser",
     "invitation": "Invitasjon",
@@ -703,7 +701,9 @@
       "usedTitle": "Denne invitasjonen er allerede brukt",
       "usedText": "En engangsinvitasjon gjelder for én person. Be om en ny lenke eller vis QR-koden din når dere møtes.",
       "notFoundTitle": "Fant ikke lenken",
-      "notFoundText": "Sjekk at hele lenken ble kopiert, eller be om en ny."
+      "notFoundText": "Sjekk at hele lenken ble kopiert, eller be om en ny.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Forespørsel sendt",
@@ -716,7 +716,9 @@
       "continueWeb": "Fortsett i nettleseren",
       "qrText": "Rett telefonkameraet mot koden – appbutikken åpnes."
     },
-    "howItWorks": "Slik fungerer Social Organizer"
+    "howItWorks": "Slik fungerer Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1356,7 +1358,9 @@
     "pendingErrResolved": "Forespørselen er allerede besvart",
     "pendingErrNotYours": "Forespørselen er ikke til denne Telegram-kontoen",
     "responsesTitle": "Ny deltakelse i behovet ditt",
-    "responsesBody": "Nye meldinger om deltakelse: {{count}}. Åpne behovet for å se dem."
+    "responsesBody": "Nye meldinger om deltakelse: {{count}}. Åpne behovet for å se dem.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Medlemmer",
@@ -1510,8 +1514,6 @@
     },
     "seed": {
       "failed": "Kunne ikke lagre. Sjekk tilkoblingen og prøv igjen.",
-      "sent": "Forespørsel sendt.",
-      "sentText": "Når {{name}} bekrefter, blir personen ditt 1. håndtrykk.",
       "connected": "{{name}} er ditt 1. håndtrykk.",
       "go": "Lagre og fortsett",
       "name": "Navnet mitt",
@@ -1523,12 +1525,10 @@
     "haveTelegramLink": "Har du brukt Social Organizer via Telegram før? Koble til Telegram"
   },
   "add": {
-    "linkLabel": "Lenken din",
     "inPerson": "Ansikt til ansikt",
     "share": "Del",
     "shareText": "{{name}} inviterer deg til kretsen sin.",
     "shareError": "Kunne ikke dele. Prøv igjen.",
-    "rules": "Personer som åpner lenken din, vises her, og du bekrefter at du kjenner dem. En levende QR ved et møte bekrefter bekjentskapet med en gang.",
     "myQr": "Min QR",
     "scan": "Skann",
     "arrivals": "Kom via lenken din · {{count}}",
@@ -1540,13 +1540,11 @@
     "inCircleYesterday": "I kretsen siden i går",
     "empty": "Ingen har kommet via lenken din ennå. Send den til noen du kjenner personlig.",
     "loadError": "Kunne ikke laste listen.",
-    "qrHint": "Koden varer et minutt og bekrefter bekjentskapet med en gang: dere er begge her. Deretter oppdateres den av seg selv.",
     "qrTimeLeft": "Tid igjen: {{time}}",
     "connectedHere": "Forbindelser opprettet her: {{connections}}",
     "scanOther": "Skann deres",
     "qrError": "Kunne ikke oppdatere koden. Trykk for å prøve igjen.",
     "aim": "Pek på personens QR",
-    "aimHint": "En levende kode på en skjerm bekrefter med en gang. En utskrevet venter på bekreftelse.",
     "showMine": "Vis min",
     "torch": "Blits",
     "noCameraTitle": "Ingen kamera",
@@ -1571,7 +1569,6 @@
     "resultHandshake": "Nå ditt 1. håndtrykk",
     "resultJoined": "Dere kjenner hverandre nå",
     "resultAlready": "Dere er allerede i samme krets",
-    "resultPending": "Forespørsel sendt. {{name}} bekrefter at dere kjenner hverandre",
     "resultConfirmed": "Bekjentskapet er bekreftet fra begge sider",
     "nicknameHint": "Slik vil du se {{name}} i grafen og i lister. Bare du kan se det.",
     "know": "Vi kjenner hverandre",
@@ -1584,21 +1581,23 @@
     "sortNew": "Nyeste først",
     "sortName": "A–Å",
     "showMore": "Vis flere · {{total}} igjen",
-    "editLink": "Endre lenke",
-    "linkPlaceholder": "navnet ditt eller et kallenavn",
-    "linkEditHint": "lenker med den gamle adressen slutter å virke",
     "suggest": {
       "title": "Dere kjenner kanskje hverandre",
       "hint": "Personer som dine bekjente kjenner. Bekreft bare dem du kjenner personlig.",
       "mutual": "Felles bekjente: {{count}}"
     },
-    "readyLine": "Har {{min}} egne forbindelser: {{count}} av {{total}}"
+    "readyLine": "Har {{min}} egne forbindelser: {{count}} av {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Fornavn",
     "lastName": "Etternavn",
-    "yourLink": "Lenken din",
-    "linkHint": "{{host}}/",
     "phone": "Telefon",
     "email": "E-post",
     "telegram": "Telegram",
@@ -1610,8 +1609,6 @@
     "deleteTitle": "Slette kontoen?",
     "deleteConfirm": "Slett for alltid",
     "keep": "Behold",
-    "slugTaken": "Den lenken er allerede tatt",
-    "slugInvalid": "3 til 30 tegn: bokstaver, tall, _ og -",
     "phoneInvalid": "Bruk + og 10–15 sifre",
     "nameRequired": "Skriv inn et navn",
     "changePhoto": "Endre bilde",
@@ -1650,11 +1647,6 @@
     "acquainted": "Vi kjenner hverandre",
     "acquaintedHint": "Personen får en forespørsel og bekrefter at dere kjenner hverandre.",
     "requestSent": "Forespørsel sendt",
-    "remove": "Fjern fra kretsen",
-    "removeTitle": "Fjerne {{name}} fra kretsen din?",
-    "removeBody": "Forbindelsen forsvinner for dere begge. Personer du så gjennom denne personen, forsvinner fra grafen hvis det ikke finnes en annen vei til dem. Tidligere behov blir værende.",
-    "removeConfirm": "Fjern",
-    "keep": "Behold",
     "openNeed": "Åpne behovet",
     "shared": "Felles deltakelse",
     "noShared": "Ingen felles deltakelse ennå",
@@ -1675,13 +1667,15 @@
     "factsReported": "Meldt deltakelse",
     "factsMarked": "Merket som mottatt av forfattere",
     "factsNote": "For lukkede Behov. Merket settes av forfatteren av et Behov; Social Organizer kontrollerer det ikke.",
-    "requestDeclined": "Bekjentskapet ble ikke bekreftet. Hvis dere kjenner hverandre, vis hverandre QR-koden når dere møtes.",
     "prevPerson": "Forrige person",
     "nextPerson": "Neste person",
     "badgeCircle": "i kretsen",
     "badgeIntention": "intensjon",
     "intentionIs": "Intensjon: {{amount}}",
-    "noSharedBody": "Når én av dere deltar i den andres behov, vises det her."
+    "noSharedBody": "Når én av dere deltar i den andres behov, vises det her.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Spørsmål og svar",
@@ -1878,6 +1872,10 @@
       "title": "{{name}}",
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

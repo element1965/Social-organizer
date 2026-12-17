@@ -192,7 +192,6 @@
       "joinedTitle": "Sự tham gia mới",
       "joined": "Có người thông báo tham gia vào nhu cầu của bạn",
       "incoming": "Xác nhận là quen nhau",
-      "waiting": "Đang chờ xác nhận",
       "mineTitle": "Nhu cầu của bạn",
       "mineProgress": "Đã nêu {{collected}} trên {{goal}}",
       "mineCollected": "Đã nêu {{collected}}",
@@ -220,7 +219,8 @@
         "names": "{{names}} và {{count}} người khác",
         "more": "Thêm {{count}} người",
         "less": "Thu gọn"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Vòng tròn của bạn bắt đầu từ bạn.",
@@ -239,7 +239,8 @@
       "no": "Chúng tôi không quen nhau",
       "connected": "Giờ hai bạn là cái bắt tay thứ 1 của nhau",
       "errGone": "Tài khoản này đã bị xóa.",
-      "errResolved": "Yêu cầu này đã được xử lý."
+      "errResolved": "Yêu cầu này đã được xử lý.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "Cái bắt tay thứ 1",
@@ -264,9 +265,9 @@
       "added": "Mạng lưới của bạn tăng: +{{count}}"
     },
     "waiting": {
-      "title": "Đang chờ {{name}} xác nhận",
       "text": "Khi {{name}} xác nhận hai người quen nhau, những người {{name}} quen và người quen của họ sẽ hiện ở đây.",
-      "remindText": "Chào {{name}}! Mình đã vào Social Organizer. Bạn xác nhận giúp là mình quen nhau nhé."
+      "remindText": "Chào {{name}}! Mình đã vào Social Organizer. Bạn xác nhận giúp là mình quen nhau nhé.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -563,7 +564,8 @@
     "notifyNewCollections": "Nhu cầu mới",
     "notifyNewCollectionsHint": "Báo tôi khi người mà tôi có thể nhận thông báo về họ thông báo một nhu cầu",
     "notifyMyEventsHint": "Yêu cầu kết nối và thông báo tham gia vào nhu cầu của tôi luôn đến. Các thông báo tham gia đến trong một tin.",
-    "telegramLinkMerged": "Telegram đã được kết nối. Bạn đang ở tài khoản cũ của mình, tài khoản thứ hai trống đã bị xóa. Trên các thiết bị khác, hãy đăng nhập theo cách tương tự."
+    "telegramLinkMerged": "Telegram đã được kết nối. Bạn đang ở tài khoản cũ của mình, tài khoản thứ hai trống đã bị xóa. Trên các thiết bị khác, hãy đăng nhập theo cách tương tự.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Câu hỏi thường gặp",
@@ -669,11 +671,9 @@
   "invite": {
     "calls": "{{name}} mời bạn",
     "say": "Đăng nhập để đề nghị {{name}} xác nhận hai bạn quen nhau.",
-    "sayQr": "Một mạng lưới những người quen biết nhau ngoài đời. Hãy đăng nhập trước khi mã QR hết hạn để xác nhận ngay rằng bạn quen {{name}}.",
     "known": "Chúng tôi quen nhau",
     "notNow": "Để sau",
     "toCircle": "Vào vòng tròn",
-    "sentText": "Khi {{name}} xác nhận, họ trở thành cái bắt tay thứ 1 của bạn.",
     "connected": "Bạn và {{name}} quen nhau.",
     "failed": "Không gửi được yêu cầu. Vui lòng thử lại.",
     "deadTitle": "Liên kết này không còn dùng được",
@@ -684,10 +684,8 @@
     "ownText": "Người bạn quen sẽ vào qua liên kết này. Hãy gửi cho người bạn quen trực tiếp.",
     "shareOwn": "Chia sẻ liên kết",
     "sayKnown": "Chạm vào “{{action}}” để nhờ {{name}} xác nhận.",
-    "sayKnownQr": "Chạm vào “{{action}}” trước khi mã QR hết hạn để xác nhận ngay kết nối với {{name}}.",
     "loadFailedTitle": "Không mở được lời mời",
     "loadFailedText": "Có vẻ mất kết nối. Liên kết đã được lưu; vui lòng thử lại.",
-    "waiting": "Đang chờ xác nhận.",
     "network_other": "{{name}} có {{n}} mối quan hệ trực tiếp",
     "invitation": "Lời mời",
     "dead": {
@@ -696,7 +694,9 @@
       "usedTitle": "Lời mời này đã được sử dụng",
       "usedText": "Lời mời dùng một lần chỉ dành cho một người. Hãy xin liên kết mới hoặc đưa mã QR của bạn khi gặp nhau.",
       "notFoundTitle": "Không tìm thấy liên kết",
-      "notFoundText": "Kiểm tra xem liên kết đã được sao chép đầy đủ chưa, hoặc xin liên kết mới."
+      "notFoundText": "Kiểm tra xem liên kết đã được sao chép đầy đủ chưa, hoặc xin liên kết mới.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Đã gửi yêu cầu",
@@ -709,7 +709,9 @@
       "continueWeb": "Tiếp tục trên trình duyệt",
       "qrText": "Hướng camera điện thoại vào mã — cửa hàng ứng dụng sẽ mở."
     },
-    "howItWorks": "Social Organizer hoạt động thế nào"
+    "howItWorks": "Social Organizer hoạt động thế nào",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1343,7 +1345,9 @@
     "pendingErrResolved": "Yêu cầu này đã được trả lời",
     "pendingErrNotYours": "Yêu cầu này không dành cho tài khoản Telegram này",
     "responsesTitle": "Có người tham gia mới vào nhu cầu của bạn",
-    "responsesBody": "Thông báo tham gia mới: {{count}}. Mở nhu cầu để xem."
+    "responsesBody": "Thông báo tham gia mới: {{count}}. Mở nhu cầu để xem.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Thành viên",
@@ -1494,8 +1498,6 @@
     },
     "seed": {
       "failed": "Không lưu được. Hãy kiểm tra kết nối và thử lại.",
-      "sent": "Đã gửi yêu cầu.",
-      "sentText": "Khi {{name}} xác nhận, họ trở thành cái bắt tay thứ 1 của bạn.",
       "connected": "{{name}} là cái bắt tay thứ 1 của bạn.",
       "go": "Lưu và tiếp tục",
       "name": "Tên của tôi",
@@ -1507,12 +1509,10 @@
     "haveTelegramLink": "Đã dùng Social Organizer qua Telegram? Hãy kết nối"
   },
   "add": {
-    "linkLabel": "Liên kết của bạn",
     "inPerson": "Khi gặp trực tiếp",
     "share": "Chia sẻ",
     "shareText": "{{name}} mời bạn vào vòng tròn của họ.",
     "shareError": "Không chia sẻ được. Hãy thử lại.",
-    "rules": "Người mở liên kết của bạn sẽ hiện ở đây, và bạn xác nhận là quen họ. QR trực tiếp khi gặp xác nhận quen nhau ngay.",
     "myQr": "QR của tôi",
     "scan": "Quét",
     "arrivals": "Vào bằng liên kết của bạn · {{count}}",
@@ -1524,13 +1524,11 @@
     "inCircleYesterday": "Trong vòng tròn từ hôm qua",
     "empty": "Chưa có ai vào bằng liên kết của bạn. Hãy gửi cho người bạn quen biết trực tiếp.",
     "loadError": "Không tải được danh sách.",
-    "qrHint": "Mã sống một phút và xác nhận quen nhau ngay: cả hai đang ở đây. Rồi mã tự làm mới.",
     "qrTimeLeft": "Thời gian còn lại: {{time}}",
     "connectedHere": "Đã kết nối tại đây: {{connections}}",
     "scanOther": "Quét mã của họ",
     "qrError": "Không làm mới được mã. Nhấn để thử lại.",
     "aim": "Hướng vào QR của người đó",
-    "aimHint": "Mã trực tiếp trên màn hình xác nhận ngay. Mã in ra thì chờ xác nhận.",
     "showMine": "Hiện mã của tôi",
     "torch": "Đèn flash",
     "noCameraTitle": "Không có camera",
@@ -1555,7 +1553,6 @@
     "resultHandshake": "Giờ là cái bắt tay thứ 1 của bạn",
     "resultJoined": "Giờ hai bạn quen nhau",
     "resultAlready": "Hai bạn đã ở cùng một vòng tròn",
-    "resultPending": "Đã gửi yêu cầu. {{name}} sẽ xác nhận là quen nhau",
     "resultConfirmed": "Đã xác nhận quen nhau từ cả hai phía",
     "nicknameHint": "Bạn sẽ thấy {{name}} như thế này trên sơ đồ và trong danh sách. Chỉ bạn thấy.",
     "know": "Chúng tôi quen nhau",
@@ -1567,21 +1564,23 @@
     "sortNew": "Mới nhất trước",
     "sortName": "A–Z",
     "showMore": "Xem thêm · còn {{total}}",
-    "editLink": "Đổi liên kết",
-    "linkPlaceholder": "tên hoặc biệt danh của bạn",
-    "linkEditHint": "các liên kết với địa chỉ cũ sẽ ngừng hoạt động",
     "suggest": {
       "title": "Có thể hai bạn quen nhau",
       "hint": "Những người mà người quen của bạn biết. Chỉ xác nhận những người bạn quen trực tiếp.",
       "mutual": "Người quen chung: {{count}}"
     },
-    "readyLine": "Đã có {{min}} kết nối riêng: {{count}} trên {{total}}"
+    "readyLine": "Đã có {{min}} kết nối riêng: {{count}} trên {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Tên",
     "lastName": "Họ",
-    "yourLink": "Liên kết của bạn",
-    "linkHint": "{{host}}/",
     "phone": "Điện thoại",
     "email": "Email",
     "telegram": "Telegram",
@@ -1593,8 +1592,6 @@
     "deleteTitle": "Xóa tài khoản?",
     "deleteConfirm": "Xóa vĩnh viễn",
     "keep": "Giữ",
-    "slugTaken": "Liên kết này đã có người dùng",
-    "slugInvalid": "3 đến 30 ký tự: chữ, số, _ và -",
     "phoneInvalid": "Dùng + và 10–15 chữ số",
     "nameRequired": "Hãy nhập tên",
     "changePhoto": "Đổi ảnh",
@@ -1629,11 +1626,6 @@
     "acquainted": "Chúng tôi quen nhau",
     "acquaintedHint": "Họ sẽ nhận một yêu cầu và xác nhận là quen nhau.",
     "requestSent": "Đã gửi yêu cầu",
-    "remove": "Gỡ khỏi vòng tròn",
-    "removeTitle": "Gỡ {{name}} khỏi vòng tròn của bạn?",
-    "removeBody": "Kết nối biến mất với cả hai. Những người bạn thấy qua người này sẽ rời sơ đồ, trừ khi còn đường khác tới họ. Các nhu cầu trước đây vẫn giữ nguyên.",
-    "removeConfirm": "Gỡ",
-    "keep": "Giữ",
     "openNeed": "Mở nhu cầu",
     "shared": "Cùng tham gia",
     "noShared": "Chưa có sự cùng tham gia",
@@ -1654,13 +1646,15 @@
     "factsReported": "Số lần báo tham gia",
     "factsMarked": "Tác giả đánh dấu đã nhận",
     "factsNote": "Tính theo các Nhu cầu đã đóng. Dấu do tác giả của Nhu cầu đặt, Social Organizer không kiểm tra.",
-    "requestDeclined": "Mối quen biết chưa được xác nhận. Nếu hai người quen nhau, hãy cho nhau xem mã QR khi gặp.",
     "prevPerson": "Người trước",
     "nextPerson": "Người tiếp theo",
     "badgeCircle": "trong vòng tròn",
     "badgeIntention": "dự định",
     "intentionIs": "Dự định: {{amount}}",
-    "noSharedBody": "Khi một trong hai người tham gia vào nhu cầu của người kia, lượt tham gia đó sẽ hiện ở đây."
+    "noSharedBody": "Khi một trong hai người tham gia vào nhu cầu của người kia, lượt tham gia đó sẽ hiện ở đây.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Câu hỏi thường gặp",
@@ -1856,6 +1850,10 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

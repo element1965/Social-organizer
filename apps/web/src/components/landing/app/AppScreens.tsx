@@ -25,7 +25,6 @@ import {
   DEMO_OPENED_AGO_MS,
   DEMO_PEOPLE,
   DEMO_RINGS,
-  DEMO_SLUG,
   DEMO_TOM_AMOUNT,
 } from './demo';
 import { PHONE_SCREEN, SCENE_BOX } from './scene-box';
@@ -220,7 +219,7 @@ export function AddScreen({ cast }: { cast: Cast }) {
   return (
     <Screen shell="tabs" width="column" className="pt-[var(--sa-top)]">
       <h1 className="pt-6 text-h1 font-extrabold text-ink">{t('nav.add')}</h1>
-      <LinkCardView slug={DEMO_SLUG} shareText={t('add.shareText', { name: cast.you })} urlFor={() => WEB_APP_URL} />
+      <LinkCardView shareText={t('add.shareText', { name: cast.you })} urlFor={() => WEB_APP_URL} />
     </Screen>
   );
 }

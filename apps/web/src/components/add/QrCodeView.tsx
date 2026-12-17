@@ -62,7 +62,7 @@ export function QrCodeView({ url, fraction, timeLabel, failed, retrying, onRetry
       >
         {timeLabel ?? '1:00'}
       </p>
-      <p className="mt-1.5 max-w-[30ch] text-caption font-semibold text-ink-muted">{t('add.qrHint')}</p>
+      <p className="mt-1.5 max-w-[30ch] text-caption font-semibold text-ink-muted">{t('add.qrHintConfirm')}</p>
       {failed ? (
         <button
           type="button"

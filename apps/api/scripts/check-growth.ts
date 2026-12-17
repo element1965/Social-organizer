@@ -71,9 +71,10 @@ try {
     (await sourceOf('l1', 'host')) === 'link' && (await sourceOf('l2', 'host')) === 'link_wa',
     `${await sourceOf('l1', 'host')}, ${await sourceOf('l2', 'host')}`);
 
-  // Live QR: connected at once
+  // Live QR: a request the owner confirms
   const live = await call(id('host')).invite.generate({ ttl: 60 });
   await call(id('q1')).invite.accept({ token: live.token });
+  for (const row of await call(id('host')).pending.incoming()) await call(id('host')).pending.accept({ pendingId: row.id });
   check('a live QR connection is marked "qr"', (await sourceOf('q1', 'host')) === 'qr', String(await sourceOf('q1', 'host')));
 
   // A public Need page
@@ -81,6 +82,7 @@ try {
     data: { creatorId: id('host'), type: 'EMERGENCY', amount: 20, currency: 'USD', chatLink: 'https://t.me/gr_check' },
   });
   await call(id('n1')).invite.acceptSos({ collectionId: col.id });
+  for (const row of await call(id('host')).pending.incoming()) await call(id('host')).pending.accept({ pendingId: row.id });
   check('a connection from a Need page is marked "need"', (await sourceOf('n1', 'host')) === 'need');
 
   // A direct request from a person's page

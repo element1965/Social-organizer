@@ -44,7 +44,7 @@ export function WaitingCard({ person }: { person: WaitingPerson }) {
             <IconClock className="h-3 w-3" />
           </span>
         </span>
-        <p className="min-w-0 text-body-s font-extrabold text-ink">{t('circle.waiting.title', { name })}</p>
+        <p className="min-w-0 text-body-s font-extrabold text-ink">{t('circle.waiting.titleSent', { name })}</p>
       </div>
       <p className="mt-2.5 text-caption font-semibold text-ink-muted">{t('circle.waiting.text', { name })}</p>
       <Button variant="secondary" size="md" className="mt-3 w-full" onClick={() => void remind()}>

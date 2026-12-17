@@ -201,7 +201,6 @@
       "joinedTitle": "Новы ўдзел",
       "joined": "Хтосьці паведаміў пра ўдзел у вашай патрэбе",
       "incoming": "Пацвердзіце, што вы знаёмыя",
-      "waiting": "Чакаем пацверджання",
       "mineTitle": "Ваша патрэба",
       "mineProgress": "Заяўлена {{collected}} з {{goal}}",
       "mineCollected": "Заяўлена {{collected}}",
@@ -232,7 +231,8 @@
         "names": "{{names}} і яшчэ {{count}}",
         "more": "Яшчэ {{count}}",
         "less": "Згарнуць"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Ваша кола пачынаецца з вас.",
@@ -251,7 +251,8 @@
       "no": "Мы не знаёмыя",
       "connected": "Цяпер вы адно для аднаго — 1-ы поціск рукі",
       "errGone": "Гэты акаўнт выдалены.",
-      "errResolved": "Заяўка ўжо апрацавана."
+      "errResolved": "Заяўка ўжо апрацавана.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "Першы поціск рукі",
@@ -279,9 +280,9 @@
       "added": "Сетка вырасла: +{{count}}"
     },
     "waiting": {
-      "title": "Чакаем, пакуль {{name}} пацвердзіць знаёмства",
       "text": "Калі {{name}} пацвердзіць, што вы знаёмыя, тут з'явяцца людзі, якіх ведае {{name}}, і іх знаёмыя.",
-      "remindText": "{{name}}, прывітанне! Я цяпер у Social Organizer. Пацвердзі, калі ласка, што мы знаёмыя."
+      "remindText": "{{name}}, прывітанне! Я цяпер у Social Organizer. Пацвердзі, калі ласка, што мы знаёмыя.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -581,7 +582,8 @@
     "notifyNewCollections": "Новыя патрэбы",
     "notifyNewCollectionsHint": "Паведамляць, калі пра патрэбу паведамляе чалавек, пра якога мне могуць прыходзіць апавяшчэнні",
     "notifyMyEventsHint": "Заяўкі на знаёмства і паведамленні пра ўдзел у маёй патрэбе прыходзяць заўсёды. Удзел прыходзіць адным паведамленнем.",
-    "telegramLinkMerged": "Telegram падключаны. Вы ў сваім ранейшым акаўнце, пусты другі выдалены. На іншых прыладах увайдзіце гэтак жа."
+    "telegramLinkMerged": "Telegram падключаны. Вы ў сваім ранейшым акаўнце, пусты другі выдалены. На іншых прыладах увайдзіце гэтак жа.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Частыя пытанні",
@@ -687,11 +689,9 @@
   "invite": {
     "calls": "{{name}} запрашае вас",
     "say": "Увайдзіце, каб адправіць запыт. {{name}} зможа пацвердзіць, што вы знаёмыя.",
-    "sayQr": "Сетка людзей, якія ведаюць адно аднаго асабіста. Увайдзіце, пакуль QR-код дзейнічае, каб адразу пацвердзіць знаёмства з {{name}}.",
     "known": "Мы знаёмыя",
     "notNow": "Не зараз",
     "toCircle": "У кола",
-    "sentText": "Калі {{name}} пацвердзіць, стане вашым 1-ым поціскам рукі.",
     "connected": "Вы і {{name}} знаёмыя.",
     "failed": "Не ўдалося адправіць заяўку. Паспрабуйце яшчэ раз.",
     "deadTitle": "Гэтая спасылка ўжо не працуе",
@@ -702,10 +702,8 @@
     "ownText": "Па ёй да вас прыйдуць знаёмыя. Дашліце яе чалавеку, якога ведаеце асабіста.",
     "shareOwn": "Падзяліцца спасылкай",
     "sayKnown": "Націсніце «{{action}}», каб {{name}} атрымаў запыт на пацвярджэнне.",
-    "sayKnownQr": "Націсніце «{{action}}», пакуль QR-код дзейнічае, каб адразу пацвердзіць знаёмства з {{name}}.",
     "loadFailedTitle": "Не ўдалося адкрыць запрашэнне",
     "loadFailedText": "Здаецца, няма сувязі. Спасылка захавана, паспрабуйце яшчэ раз.",
-    "waiting": "Чакаем пацверджання.",
     "network_few": "У {{name}} {{n}} прамыя сувязі",
     "network_many": "У {{name}} {{n}} прамых сувязей",
     "network_one": "У {{name}} {{n}} прамая сувязь",
@@ -717,7 +715,9 @@
       "usedTitle": "Гэта запрашэнне ўжо выкарыстана",
       "usedText": "Аднаразовае запрашэнне працуе для аднаго чалавека. Папрасіце новую спасылку або пакажыце свой QR пры сустрэчы.",
       "notFoundTitle": "Спасылка не знойдзена",
-      "notFoundText": "Праверце, што спасылка скапіравана цалкам, або папрасіце новую."
+      "notFoundText": "Праверце, што спасылка скапіравана цалкам, або папрасіце новую.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Заяўка адпраўлена",
@@ -730,7 +730,9 @@
       "continueWeb": "Працягнуць у браўзеры",
       "qrText": "Навядзіце камеру тэлефона на код — адкрыецца крама праграм."
     },
-    "howItWorks": "Як уладкаваны Social Organizer"
+    "howItWorks": "Як уладкаваны Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1382,7 +1384,9 @@
     "pendingErrResolved": "На гэтую заяўку ўжо адказалі",
     "pendingErrNotYours": "Гэтая заяўка не для гэтага акаўнта Telegram",
     "responsesTitle": "Новы ўдзел у вашай патрэбе",
-    "responsesBody": "Новых паведамленняў пра ўдзел: {{count}}. Адкрыйце патрэбу, каб паглядзець."
+    "responsesBody": "Новых паведамленняў пра ўдзел: {{count}}. Адкрыйце патрэбу, каб паглядзець.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Удзельнікаў",
@@ -1542,8 +1546,6 @@
     },
     "seed": {
       "failed": "Не ўдалося захаваць. Праверце інтэрнэт і паспрабуйце яшчэ раз.",
-      "sent": "Заяўка адпраўлена.",
-      "sentText": "Калі {{name}} пацвердзіць, стане вашым 1-ым поціскам рукі.",
       "connected": "{{name}} — ваш 1-ы поціск рукі.",
       "go": "Захаваць і працягнуць",
       "name": "Маё імя",
@@ -1555,12 +1557,10 @@
     "haveTelegramLink": "Ужо ўваходзілі праз Telegram? Падключыце яго"
   },
   "add": {
-    "linkLabel": "Ваша спасылка",
     "inPerson": "Пры сустрэчы",
     "share": "Падзяліцца",
     "shareText": "{{name}} запрашае вас у сваё кола.",
     "shareError": "Не ўдалося падзяліцца. Паспрабуйце яшчэ раз.",
-    "rules": "Хто прыйдзе па спасылцы, з'явіцца ў стужцы: вы пацвердзіце, што знаёмыя. Жывы QR пры сустрэчы пацвярджае знаёмства адразу.",
     "myQr": "Мой QR",
     "scan": "Счытаць",
     "arrivals": "Прыйшлі па вашай спасылцы · {{count}}",
@@ -1572,13 +1572,11 @@
     "inCircleYesterday": "У коле з учорашняга дня",
     "empty": "Пакуль ніхто не прыйшоў па вашай спасылцы. Адпраўце яе чалавеку, якога ведаеце асабіста.",
     "loadError": "Не ўдалося загрузіць спіс.",
-    "qrHint": "Код жыве хвіліну і пацвярджае знаёмства адразу: вы абодва тут. Потым абновіцца сам.",
     "qrTimeLeft": "Засталося часу: {{time}}",
     "connectedHere": "Знаёмстваў тут: {{connections}}",
     "scanOther": "Счытаць чужы",
     "qrError": "Не ўдалося абнавіць код. Націсніце, каб паспрабаваць зноў.",
     "aim": "Накіруйце на QR чалавека",
-    "aimHint": "Жывы код з экрана — знаёмства адразу. Надрукаваны — пасля пацверджання.",
     "showMine": "Паказаць мой",
     "torch": "Успышка",
     "noCameraTitle": "Камеры няма",
@@ -1603,7 +1601,6 @@
     "resultHandshake": "Цяпер ваш 1-ы поціск рукі",
     "resultJoined": "Цяпер вы знаёмыя",
     "resultAlready": "Вы ўжо ў адным коле",
-    "resultPending": "Заяўка адпраўлена. {{name}} пацвердзіць, што вы знаёмыя",
     "resultConfirmed": "Знаёмства пацверджана з абодвух бакоў",
     "nicknameHint": "Так вы будзеце бачыць {{name}} на графе і ў спісах. Бачна толькі вам.",
     "know": "Мы знаёмыя",
@@ -1618,21 +1615,23 @@
     "sortNew": "Спачатку новыя",
     "sortName": "А–Я",
     "showMore": "Паказаць яшчэ · засталося {{total}}",
-    "editLink": "Змяніць спасылку",
-    "linkPlaceholder": "ваша імя або нік",
-    "linkEditHint": "спасылкі са старым адрасам перастануць працаваць",
     "suggest": {
       "title": "Магчыма, вы знаёмыя",
       "hint": "Людзі, якіх ведаюць вашы знаёмыя. Пацвярджайце толькі тых, каго ведаеце асабіста.",
       "mutual": "Агульных знаёмых: {{count}}"
     },
-    "readyLine": "Набралі {{min}} сваіх сувязей: {{count}} з {{total}}"
+    "readyLine": "Набралі {{min}} сваіх сувязей: {{count}} з {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Імя",
     "lastName": "Прозвішча",
-    "yourLink": "Ваша спасылка",
-    "linkHint": "{{host}}/",
     "phone": "Тэлефон",
     "email": "Пошта",
     "telegram": "Telegram",
@@ -1644,8 +1643,6 @@
     "deleteTitle": "Выдаліць акаўнт?",
     "deleteConfirm": "Выдаліць назаўжды",
     "keep": "Пакінуць",
-    "slugTaken": "Такая спасылка ўжо занята",
-    "slugInvalid": "Ад 3 да 30 знакаў: літары, лічбы, _ і -",
     "phoneInvalid": "Тэлефон у фармаце + і 10–15 лічбаў",
     "nameRequired": "Пазначце імя",
     "changePhoto": "Змяніць фота",
@@ -1692,11 +1689,6 @@
     "acquainted": "Мы знаёмыя",
     "acquaintedHint": "Чалавек атрымае заяўку і пацвердзіць, што вы знаёмыя.",
     "requestSent": "Заяўка адпраўлена",
-    "remove": "Прыбраць з кола",
-    "removeTitle": "Прыбраць з кола: {{name}}?",
-    "removeBody": "Сувязь знікне ў абодвух. Людзі, якіх вы бачылі праз гэтага чалавека, прападуць з графа, калі да іх няма іншага шляху. Мінулыя патрэбы застануцца.",
-    "removeConfirm": "Прыбраць",
-    "keep": "Пакінуць",
     "openNeed": "Адкрыць патрэбу",
     "shared": "Агульны ўдзел",
     "noShared": "Агульнага ўдзелу пакуль няма",
@@ -1717,13 +1709,15 @@
     "factsReported": "Паведамленняў пра ўдзел",
     "factsMarked": "Адзначана аўтарамі як атрыманае",
     "factsNote": "Па закрытых патрэбах. Адзнаку ставіць аўтар патрэбы, Social Organizer яе не правярае.",
-    "requestDeclined": "Знаёмства не пацвердзілі. Калі вы знаёмыя, пры сустрэчы пакажыце адно аднаму QR-код.",
     "prevPerson": "Папярэдні чалавек",
     "nextPerson": "Наступны чалавек",
     "badgeCircle": "у коле",
     "badgeIntention": "намер",
     "intentionIs": "Намер: {{amount}}",
-    "noSharedBody": "Калі хтосьці з вас возьме ўдзел у патрэбе іншага, гэта з’явіцца тут."
+    "noSharedBody": "Калі хтосьці з вас возьме ўдзел у патрэбе іншага, гэта з’явіцца тут.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Пытанні і адказы",
@@ -1922,6 +1916,10 @@
       "body_many": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

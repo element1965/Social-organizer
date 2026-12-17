@@ -195,7 +195,6 @@
       "joinedTitle": "नई भागीदारी",
       "joined": "किसी ने आपकी ज़रूरत में भागीदारी की जानकारी दी",
       "incoming": "पुष्टि करें कि आप एक-दूसरे को जानते हैं",
-      "waiting": "पुष्टि का इंतज़ार",
       "mineTitle": "आपकी ज़रूरत",
       "mineProgress": "{{goal}} में से {{collected}} बताया गया",
       "mineCollected": "{{collected}} बताया गया",
@@ -224,7 +223,8 @@
         "names": "{{names}} और {{count}} अन्य",
         "more": "{{count}} और",
         "less": "कम दिखाएँ"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "आपका वृत्त आपसे शुरू होता है।",
@@ -243,7 +243,8 @@
       "no": "हम एक-दूसरे को नहीं जानते",
       "connected": "अब आप एक-दूसरे का पहला हाथ मिलाना हैं",
       "errGone": "यह खाता हटा दिया गया है।",
-      "errResolved": "यह अनुरोध पहले ही निपटाया जा चुका है।"
+      "errResolved": "यह अनुरोध पहले ही निपटाया जा चुका है।",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "पहला हाथ मिलाना",
@@ -269,9 +270,9 @@
       "added": "आपका नेटवर्क बढ़ा: +{{count}}"
     },
     "waiting": {
-      "title": "इंतज़ार है कि {{name}} पुष्टि करें",
       "text": "जब {{name}} पुष्टि करें कि आप एक-दूसरे को जानते हैं, तो यहाँ वे लोग दिखेंगे जिनसे {{name}} परिचित हैं, और उन लोगों के परिचित भी।",
-      "remindText": "नमस्ते {{name}}! अब मैं Social Organizer में हूँ। कृपया पुष्टि करो कि हम एक-दूसरे को जानते हैं।"
+      "remindText": "नमस्ते {{name}}! अब मैं Social Organizer में हूँ। कृपया पुष्टि करो कि हम एक-दूसरे को जानते हैं।",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -569,7 +570,8 @@
     "notifyNewCollections": "नई ज़रूरतें",
     "notifyNewCollectionsHint": "बताएँ, जब कोई ऐसा व्यक्ति ज़रूरत की सूचना दे जिसके बारे में मुझे सूचना आ सकती है",
     "notifyMyEventsHint": "जान-पहचान के अनुरोध और मेरी ज़रूरत में भागीदारी की जानकारी हमेशा आती हैं। भागीदारी की जानकारी एक संदेश में आती है।",
-    "telegramLinkMerged": "Telegram जुड़ गया है। आप अपने पुराने खाते में हैं, खाली दूसरा खाता हटा दिया गया। अपने दूसरे डिवाइस पर भी इसी तरह साइन इन करें।"
+    "telegramLinkMerged": "Telegram जुड़ गया है। आप अपने पुराने खाते में हैं, खाली दूसरा खाता हटा दिया गया। अपने दूसरे डिवाइस पर भी इसी तरह साइन इन करें।",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "अक्सर पूछे जाने वाले प्रश्न",
@@ -675,11 +677,9 @@
   "invite": {
     "calls": "{{name}} आपको आमंत्रित करते हैं",
     "say": "साइन इन करें और {{name}} से पुष्टि करने को कहें कि आप एक-दूसरे को जानते हैं।",
-    "sayQr": "ऐसे लोगों का नेटवर्क जो एक-दूसरे को व्यक्तिगत रूप से जानते हैं। QR कोड की समय-सीमा खत्म होने से पहले साइन इन करके तुरंत पुष्टि करें कि आप {{name}} को जानते हैं।",
     "known": "हम एक-दूसरे को जानते हैं",
     "notNow": "अभी नहीं",
     "toCircle": "वृत्त में",
-    "sentText": "जब {{name}} पुष्टि कर देंगे, वे आपका पहला हाथ मिलाना बन जाएँगे।",
     "connected": "आप और {{name}} एक-दूसरे को जानते हैं।",
     "failed": "अनुरोध नहीं भेजा जा सका। कृपया फिर कोशिश करें।",
     "deadTitle": "यह लिंक अब काम नहीं करता",
@@ -690,10 +690,8 @@
     "ownText": "जिन्हें आप जानते हैं, वे इससे आपसे जुड़ते हैं। जिसे आप व्यक्तिगत रूप से जानते हैं, उन्हें भेजें।",
     "shareOwn": "लिंक साझा करें",
     "sayKnown": "«{{action}}» पर टैप करके {{name}} से पुष्टि करने को कहें।",
-    "sayKnownQr": "QR कोड की समय-सीमा खत्म होने से पहले «{{action}}» पर टैप करें और {{name}} से अपना संबंध तुरंत पक्का करें।",
     "loadFailedTitle": "न्योता नहीं खुल सका",
     "loadFailedText": "लगता है कनेक्शन नहीं है। लिंक सहेज लिया गया है, कृपया फिर कोशिश करें।",
-    "waiting": "पुष्टि का इंतज़ार।",
     "network_one": "{{name}} का {{n}} सीधा संबंध",
     "network_other": "{{name}} के {{n}} सीधे संबंध",
     "invitation": "निमंत्रण",
@@ -703,7 +701,9 @@
       "usedTitle": "यह निमंत्रण पहले ही इस्तेमाल हो चुका है",
       "usedText": "एक बार का निमंत्रण एक ही व्यक्ति के लिए है। नया लिंक माँगें या मिलने पर अपना QR दिखाएँ।",
       "notFoundTitle": "लिंक नहीं मिला",
-      "notFoundText": "जाँचें कि पूरा लिंक कॉपी हुआ है, या नया लिंक माँगें।"
+      "notFoundText": "जाँचें कि पूरा लिंक कॉपी हुआ है, या नया लिंक माँगें।",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "अनुरोध भेजा गया",
@@ -716,7 +716,9 @@
       "continueWeb": "ब्राउज़र में जारी रखें",
       "qrText": "फ़ोन का कैमरा कोड पर रखें — ऐप स्टोर खुल जाएगा।"
     },
-    "howItWorks": "Social Organizer कैसे काम करता है"
+    "howItWorks": "Social Organizer कैसे काम करता है",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1356,7 +1358,9 @@
     "pendingErrResolved": "इस अनुरोध का जवाब पहले ही दिया जा चुका है",
     "pendingErrNotYours": "यह अनुरोध इस Telegram अकाउंट के लिए नहीं है",
     "responsesTitle": "आपकी ज़रूरत में नई भागीदारी",
-    "responsesBody": "भागीदारी के नए संदेश: {{count}}। देखने के लिए ज़रूरत खोलें।"
+    "responsesBody": "भागीदारी के नए संदेश: {{count}}। देखने के लिए ज़रूरत खोलें।",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "सदस्य",
@@ -1510,8 +1514,6 @@
     },
     "seed": {
       "failed": "सहेजा नहीं जा सका। कनेक्शन जाँचें और फिर कोशिश करें।",
-      "sent": "अनुरोध भेज दिया गया।",
-      "sentText": "जब {{name}} पुष्टि कर देंगे, वे आपका पहला हाथ मिलाना बन जाएँगे।",
       "connected": "{{name}} आपका पहला हाथ मिलाना हैं।",
       "go": "सहेजें और आगे बढ़ें",
       "name": "मेरा नाम",
@@ -1523,12 +1525,10 @@
     "haveTelegramLink": "पहले Telegram से Social Organizer इस्तेमाल किया है? Telegram जोड़ें"
   },
   "add": {
-    "linkLabel": "आपका लिंक",
     "inPerson": "आमने-सामने",
     "share": "साझा करें",
     "shareText": "{{name}} आपको अपने वृत्त में बुला रहे हैं।",
     "shareError": "साझा नहीं हो सका। फिर कोशिश करें।",
-    "rules": "जो आपका लिंक खोलेंगे, वे यहाँ दिखेंगे, और आप पुष्टि करेंगे कि आप उन्हें जानते हैं। मिलने पर लाइव QR से जान-पहचान तुरंत पक्की हो जाती है।",
     "myQr": "मेरा QR",
     "scan": "स्कैन",
     "arrivals": "आपके लिंक से आए · {{count}}",
@@ -1540,13 +1540,11 @@
     "inCircleYesterday": "कल से वृत्त में",
     "empty": "आपके लिंक से अभी तक कोई नहीं आया। इसे किसी व्यक्तिगत परिचित को भेजें।",
     "loadError": "सूची लोड नहीं हो सकी।",
-    "qrHint": "कोड एक मिनट रहता है और जान-पहचान तुरंत पक्की करता है: आप दोनों यहीं हैं। फिर यह अपने आप बदल जाता है।",
     "qrTimeLeft": "बचा समय: {{time}}",
     "connectedHere": "यहाँ बने संपर्क: {{connections}}",
     "scanOther": "उनका स्कैन करें",
     "qrError": "कोड रीफ़्रेश नहीं हो सका। फिर कोशिश के लिए दबाएँ।",
     "aim": "व्यक्ति के QR पर तानें",
-    "aimHint": "स्क्रीन का लाइव कोड तुरंत पक्का करता है। छपा हुआ कोड पुष्टि का इंतज़ार करता है।",
     "showMine": "मेरा दिखाएँ",
     "torch": "फ़्लैश",
     "noCameraTitle": "कैमरा नहीं है",
@@ -1571,7 +1569,6 @@
     "resultHandshake": "अब आपका पहला हाथ मिलाना",
     "resultJoined": "अब आप एक-दूसरे को जानते हैं",
     "resultAlready": "आप पहले से एक ही वृत्त में हैं",
-    "resultPending": "अनुरोध भेज दिया। {{name}} पुष्टि करेंगे कि आप एक-दूसरे को जानते हैं",
     "resultConfirmed": "जान-पहचान दोनों तरफ़ पक्की हो गई",
     "nicknameHint": "ग्राफ़ और सूचियों में {{name}} आपको ऐसे दिखेंगे। सिर्फ़ आप देख सकते हैं।",
     "know": "हम एक-दूसरे को जानते हैं",
@@ -1584,21 +1581,23 @@
     "sortNew": "नए पहले",
     "sortName": "A–Z",
     "showMore": "और दिखाएँ · {{total}} बाकी",
-    "editLink": "लिंक बदलें",
-    "linkPlaceholder": "आपका नाम या निकनेम",
-    "linkEditHint": "पुराने पते वाले लिंक काम करना बंद कर देंगे",
     "suggest": {
       "title": "शायद आप एक-दूसरे को जानते हैं",
       "hint": "वे लोग जिन्हें आपके परिचित जानते हैं। केवल उन्हीं की पुष्टि करें जिन्हें आप व्यक्तिगत रूप से जानते हैं।",
       "mutual": "साझा परिचित: {{count}}"
     },
-    "readyLine": "जिनके अपने {{min}} संपर्क हैं: {{total}} में से {{count}}"
+    "readyLine": "जिनके अपने {{min}} संपर्क हैं: {{total}} में से {{count}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "नाम",
     "lastName": "उपनाम",
-    "yourLink": "आपका लिंक",
-    "linkHint": "{{host}}/",
     "phone": "फ़ोन",
     "email": "ईमेल",
     "telegram": "Telegram",
@@ -1610,8 +1609,6 @@
     "deleteTitle": "खाता हटाएँ?",
     "deleteConfirm": "हमेशा के लिए हटाएँ",
     "keep": "रखें",
-    "slugTaken": "यह लिंक पहले से लिया जा चुका है",
-    "slugInvalid": "3 से 30 अक्षर: अक्षर, अंक, _ और -",
     "phoneInvalid": "+ और 10–15 अंक लिखें",
     "nameRequired": "नाम लिखें",
     "changePhoto": "फ़ोटो बदलें",
@@ -1650,11 +1647,6 @@
     "acquainted": "हम एक-दूसरे को जानते हैं",
     "acquaintedHint": "उन्हें अनुरोध मिलेगा, और वे पुष्टि करेंगे कि आप एक-दूसरे को जानते हैं।",
     "requestSent": "अनुरोध भेज दिया",
-    "remove": "वृत्त से हटाएँ",
-    "removeTitle": "{{name}} को अपने वृत्त से हटाएँ?",
-    "removeBody": "संबंध आप दोनों के लिए खत्म हो जाएगा। इस व्यक्ति के ज़रिए दिखने वाले लोग ग्राफ़ से हट जाएँगे, जब तक उन तक दूसरा रास्ता न हो। पिछली ज़रूरतें बनी रहेंगी।",
-    "removeConfirm": "हटाएँ",
-    "keep": "रखें",
     "openNeed": "ज़रूरत खोलें",
     "shared": "साथ की भागीदारी",
     "noShared": "अभी तक साथ की कोई भागीदारी नहीं",
@@ -1675,13 +1667,15 @@
     "factsReported": "बताई गई भागीदारी",
     "factsMarked": "लेखकों द्वारा मिला हुआ चिह्नित",
     "factsNote": "बंद ज़रूरतों के लिए। चिह्न ज़रूरत का लेखक लगाता है; Social Organizer उसकी जाँच नहीं करता।",
-    "requestDeclined": "जान-पहचान की पुष्टि नहीं हुई। अगर आप एक-दूसरे को जानते हैं, तो मिलने पर एक-दूसरे को QR कोड दिखाएँ।",
     "prevPerson": "पिछला व्यक्ति",
     "nextPerson": "अगला व्यक्ति",
     "badgeCircle": "वृत्त में",
     "badgeIntention": "इरादा",
     "intentionIs": "इरादा: {{amount}}",
-    "noSharedBody": "जब आप में से कोई एक दूसरे की ज़रूरत में भाग लेता है, तो वह भागीदारी यहाँ दिखती है।"
+    "noSharedBody": "जब आप में से कोई एक दूसरे की ज़रूरत में भाग लेता है, तो वह भागीदारी यहाँ दिखती है।",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "सवाल और जवाब",
@@ -1878,6 +1872,10 @@
       "title": "{{name}}",
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

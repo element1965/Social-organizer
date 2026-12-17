@@ -197,7 +197,6 @@
       "joinedTitle": "New participation",
       "joined": "Someone reported Participation in your Need",
       "incoming": "Confirm you know each other",
-      "waiting": "Waiting for confirmation",
       "mineTitle": "Your Need",
       "mineProgress": "{{collected}} of {{goal}} reported",
       "mineCollected": "{{collected}} reported",
@@ -224,7 +223,8 @@
         "names": "{{names}} and {{count}} more",
         "more": "{{count}} more",
         "less": "Show less"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Your network starts with you.",
@@ -243,7 +243,8 @@
       "no": "We don't know each other",
       "connected": "You are now each other’s 1st handshake",
       "errGone": "This account was deleted.",
-      "errResolved": "This request has already been handled."
+      "errResolved": "This request has already been handled.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "First handshake",
@@ -269,9 +270,9 @@
       "added": "Your network grew: +{{count}}"
     },
     "waiting": {
-      "title": "Waiting for {{name}} to confirm",
       "text": "Once {{name}} confirms that you know each other, the people {{name}} knows appear here, along with their acquaintances.",
-      "remindText": "Hi {{name}}! I'm in Social Organizer now. Please confirm that we know each other."
+      "remindText": "Hi {{name}}! I'm in Social Organizer now. Please confirm that we know each other.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -569,7 +570,8 @@
     "notifyNewCollections": "New Needs",
     "notifyNewCollectionsHint": "Tell me when someone I can be notified about reports a Need",
     "notifyMyEventsHint": "Connection requests and Participation in my Need always come. Participation arrives as one message.",
-    "telegramLinkMerged": "Telegram is connected. You are in your existing account; the empty second one was removed. Sign in the same way on your other devices."
+    "telegramLinkMerged": "Telegram is connected. You are in your existing account; the empty second one was removed. Sign in the same way on your other devices.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Questions and answers",
@@ -675,14 +677,12 @@
   "invite": {
     "calls": "{{name}} invites you to confirm you know each other personally.",
     "say": "Sign in to ask {{name}} to confirm that you know each other.",
-    "sayQr": "A network of people who know each other in person. Sign in before the QR code expires to confirm that you know {{name}} right away.",
     "network_one": "{{name}} has {{n}} direct connection",
     "network_other": "{{name}} has {{n}} direct connections",
     "invitation": "Invitation",
     "known": "Confirm",
     "notNow": "Not now",
     "toCircle": "To the network",
-    "sentText": "Once {{name}} confirms, they become your 1st handshake.",
     "connected": "You and {{name}} know each other.",
     "failed": "Could not send the request. Please try again.",
     "deadTitle": "This link no longer works",
@@ -693,10 +693,8 @@
     "ownText": "People you know join you through it. Send it to someone you know personally.",
     "shareOwn": "Share the link",
     "sayKnown": "Tap “{{action}}” to ask {{name}} to confirm.",
-    "sayKnownQr": "Tap “{{action}}” before the QR code expires to confirm your connection with {{name}} right away.",
     "loadFailedTitle": "Could not open the invite",
     "loadFailedText": "It looks like there is no connection. The link is saved; please try again.",
-    "waiting": "Waiting for confirmation.",
     "howItWorks": "How Social Organizer works",
     "dead": {
       "deletedTitle": "This person has left Social Organizer",
@@ -704,7 +702,9 @@
       "usedTitle": "This invite has already been used",
       "usedText": "A one-time invite works for one person. Ask for a new link or show your QR when you meet.",
       "notFoundTitle": "Link not found",
-      "notFoundText": "Check that the whole link was copied, or ask for a new one."
+      "notFoundText": "Check that the whole link was copied, or ask for a new one.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Request sent",
@@ -716,7 +716,9 @@
       "later": "Later, continue in the browser",
       "continueWeb": "Continue in the browser",
       "qrText": "Point your phone camera at the code: it opens the app store."
-    }
+    },
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1120,13 +1122,13 @@
       "title": "How to start",
       "s1": "Install the app and sign in. Open “{{add}}” and send your link to the group chat with “{{share}}”.",
       "s2": "Each person who opens your link and taps “{{known}}” comes to you. Confirm the people you know in person.",
-      "s3": "Meet once. In the app, one of you opens “{{myQr}}” and the other taps “{{scan}}”. A live code confirms the acquaintance at once, so in one evening each of you can confirm {{direct}} others.",
+      "s3": "Meet once. In the app, one of you opens “{{myQr}}” and the other taps “{{scan}}”; the code’s owner confirms the acquaintance right on that screen. So in one evening each of you can confirm {{direct}} others.",
       "s4": "Each of you sets “{{stake}}”: the amount you are usually ready to give when someone in the network is in trouble. Then invite the people you know outside the group."
     },
     "texts": {
       "title": "Texts for your group chat",
       "lead": "Copy a text into your group chat and change anything you like.",
-      "linkNote": "Your personal link is in the app, on the “{{add}}” screen. Paste it in place of {{placeholder}}.",
+      "linkNote": "Invite links are one-time: take a new one on the “{{add}}” screen for each person and paste it in place of {{placeholder}}.",
       "linkMine": "Your own link is already in the texts.",
       "placeholder": "[your link]",
       "copy": "Copy text",
@@ -1139,7 +1141,7 @@
       "confirmLabel": "Confirm each other",
       "invite": "I've joined Social Organizer. People who know each other in person build a network there. If one of us reports a Need because of a job loss or urgent surgery, the people who know that person hear first, then the people they know. No money goes through the app. Join through my link, and I'll confirm that we know each other: {{link}}",
       "explain": "Social Organizer brings together people who know each other in person. When one of us reports a Need, each person decides whether to take part, from {{min}}, and any money goes directly between people. {{link}}",
-      "confirm": "To everyone who has joined: to report a Need, each of us needs 5 confirmed acquaintances and 10 people in the network. Post your own link here (“{{add}}” → “{{share}}”). Open the links of people you know in person and tap “{{known}}”. When someone comes through your link, confirm them. At our next meeting we can do it faster: “{{myQr}}” and “{{scan}}”."
+      "confirm": "To everyone who has joined: to report a Need, each of us needs 5 confirmed acquaintances and 10 people in the network. Links in the app are one-time (“{{add}}” → “{{share}}”): send each person you know a link of their own. Open the links sent to you and tap “{{known}}”. When someone comes through your link, confirm them. At our next meeting we can do it faster: “{{myQr}}” and “{{scan}}”."
     },
     "honest": {
       "title": "Tell your group plainly",
@@ -1356,7 +1358,9 @@
     "pendingErrResolved": "This request has already been answered",
     "pendingErrNotYours": "This request is not for this Telegram account",
     "responsesTitle": "New intentions in your Need",
-    "responsesBody": "New intentions: {{count}}. Open the Need to see them."
+    "responsesBody": "New intentions: {{count}}. Open the Need to see them.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Members",
@@ -1510,8 +1514,6 @@
     },
     "seed": {
       "failed": "Could not save. Check your connection and try again.",
-      "sent": "Request sent.",
-      "sentText": "Once {{name}} confirms, they become your 1st handshake.",
       "connected": "{{name}} is your 1st handshake.",
       "go": "Save and continue",
       "name": "My name",
@@ -1523,12 +1525,10 @@
     "haveTelegramLink": "Already used Social Organizer through Telegram? Connect it"
   },
   "add": {
-    "linkLabel": "Your link",
     "inPerson": "In person",
     "share": "Share",
     "shareText": "{{name}} invites you to confirm you know each other personally.",
     "shareError": "Could not share. Try again.",
-    "rules": "People who open your link show up here, and you confirm that you know them. A live QR at a meeting confirms the acquaintance right away.",
     "myQr": "My QR",
     "scan": "Scan",
     "arrivals": "Came through your link · {{count}}",
@@ -1542,13 +1542,11 @@
     "inCircleYesterday": "In the network since yesterday",
     "empty": "No one has come through your link yet. Send it to someone you know personally.",
     "loadError": "Could not load the list.",
-    "qrHint": "The code lasts a minute and confirms the acquaintance right away: you are both here. Then it refreshes on its own.",
     "qrTimeLeft": "Time left: {{time}}",
     "connectedHere": "Connected here: {{connections}}",
     "scanOther": "Scan theirs",
     "qrError": "Could not refresh the code. Tap to try again.",
     "aim": "Point at the person’s QR",
-    "aimHint": "A live code on a screen confirms right away. A printed one waits for confirmation.",
     "showMine": "Show mine",
     "torch": "Flash",
     "noCameraTitle": "No camera",
@@ -1573,7 +1571,6 @@
     "resultHandshake": "Now your 1st handshake",
     "resultJoined": "You know each other now",
     "resultAlready": "You’ve already confirmed that you know each other",
-    "resultPending": "Request sent. {{name}} will confirm you know each other",
     "resultConfirmed": "Acquaintance confirmed on both sides",
     "nicknameHint": "This is how you will see {{name}} on the graph and in lists. Only you can see it.",
     "know": "We know each other",
@@ -1584,21 +1581,23 @@
     "sortNew": "Newest first",
     "sortName": "A–Z",
     "showMore": "Show more · {{total}} left",
-    "editLink": "Change link",
-    "linkPlaceholder": "your name or nickname",
-    "linkEditHint": "links with the old address will stop working",
     "suggest": {
       "title": "You may know each other",
       "hint": "People your acquaintances know. Confirm only those you know in person.",
       "mutual": "Shared acquaintances: {{count}}"
     },
-    "readyLine": "Have {{min}} connections of their own: {{count}} of {{total}}"
+    "readyLine": "Have {{min}} connections of their own: {{count}} of {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "First name",
     "lastName": "Last name",
-    "yourLink": "Your link",
-    "linkHint": "{{host}}/",
     "phone": "Phone",
     "email": "Email",
     "telegram": "Telegram",
@@ -1610,8 +1609,6 @@
     "deleteTitle": "Delete the account?",
     "deleteConfirm": "Delete forever",
     "keep": "Keep",
-    "slugTaken": "That link is already taken",
-    "slugInvalid": "3 to 30 characters: letters, numbers, _ and -",
     "phoneInvalid": "Use + and 10–15 digits",
     "nameRequired": "Enter a name",
     "changePhoto": "Change photo",
@@ -1650,11 +1647,6 @@
     "acquainted": "We know each other",
     "acquaintedHint": "They will get a request and confirm that you know each other.",
     "requestSent": "Request sent",
-    "remove": "Remove from network",
-    "removeTitle": "Remove {{name}} from your network?",
-    "removeBody": "The connection disappears for both of you. People you saw through this person leave the graph unless there is another path to them. Past Needs stay.",
-    "removeConfirm": "Remove",
-    "keep": "Keep",
     "openNeed": "Open Need",
     "shared": "Participation together",
     "noShared": "No Participation together yet",
@@ -1675,13 +1667,15 @@
     "factsReported": "Participation reported",
     "factsMarked": "Marked as received by authors",
     "factsNote": "For closed Needs. The mark is set by the author of a Need; Social Organizer does not verify it.",
-    "requestDeclined": "The acquaintance was not confirmed. If you know each other, show each other your QR code when you meet.",
     "prevPerson": "Previous person",
     "nextPerson": "Next person",
     "badgeCircle": "in their network",
     "badgeIntention": "intention",
     "intentionIs": "Intention: {{amount}}",
-    "noSharedBody": "When one of you takes part in the other's Need, it appears here."
+    "noSharedBody": "When one of you takes part in the other's Need, it appears here.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Questions and answers",
@@ -1878,6 +1872,10 @@
       "title": "{{name}}",
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

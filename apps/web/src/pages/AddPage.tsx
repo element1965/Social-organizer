@@ -21,9 +21,6 @@ interface ConfirmPerson {
 export function AddPage() {
   const { t } = useTranslation();
   const me = trpc.user.me.useQuery();
-  const invite = trpc.user.inviteSlug.useQuery();
-  // If the short slug cannot be fetched, the permanent id link still works (old /i/<id> links resolve forever)
-  const slug = invite.data?.referralSlug ?? me.data?.referralSlug ?? (invite.isError ? me.data?.id : undefined);
   // A request through my link can arrive while this screen is open: the app-wide pulse re-reads the list
   const incoming = trpc.pending.incoming.useQuery();
   const connections = trpc.connection.list.useQuery();
@@ -52,11 +49,11 @@ export function AddPage() {
   return (
     <Screen width="column">
       <h1 className="pt-6 text-h1 font-extrabold text-ink">{t('nav.add')}</h1>
-      {me.data && slug ? (
-        <LinkCard slug={slug} name={me.data.name} />
-      ) : me.isError || invite.isError ? (
+      {me.data ? (
+        <LinkCard userId={me.data.id} name={me.data.name} />
+      ) : me.isError ? (
         <Card className="mt-4">
-          <QueryState isError onRetry={() => { void me.refetch(); void invite.refetch(); }} />
+          <QueryState isError onRetry={() => { void me.refetch(); }} />
         </Card>
       ) : (
         <Card className="mt-4" aria-busy="true">

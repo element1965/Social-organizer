@@ -1,26 +1,34 @@
-import { WEB_APP_URL } from '../deployment.js';
+import { WEB_APP_URL, legacySlugInvites } from '../deployment.js';
 import { z } from 'zod';
+import type { PrismaClient } from '@so/db';
 import { randomBytes } from 'crypto';
 import { router, publicProcedure, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { sendPendingNotification } from '../services/notification.service.js';
-import { scanMatchesForUser } from '../services/match-notification.service.js';
-import { respondToConnectionRequest, createConnectionWithinLimit, connectInPersonWithPairLocked, lockConnectionPair, openConnectionRequest, assertConnectionSlots, countLiveConnections } from '../services/connection-request.service.js';
+import { respondToConnectionRequest, lockConnectionPair, openConnectionRequest, assertConnectionSlots, countLiveConnections, livePendingWhere } from '../services/connection-request.service.js';
 import { sendTelegramMessage, type TgReplyMarkup } from '../services/telegram-bot.service.js';
-import { syncMilestonesForPair } from '../services/milestone.service.js';
 import { translateWithCache } from '../services/translate.service.js';
-import { INVITE_SRC_PARAMS, linkSource } from '@so/shared';
+import { INVITE_SRC_PARAMS, linkSource, type ConnectionSource } from '@so/shared';
 import { hit, MINUTE } from '../services/rate-limit.service.js';
 import { transactionWithRetry } from '../lib/tx-retry.js';
-import { lockNeed } from '../services/collection-state.js';
 
 const INVITE_EXPIRED_MESSAGE = 'INVITE_EXPIRED: This invite has expired';
+/** An old reusable personal link after LEGACY_SLUG_INVITES was switched off */
+const LEGACY_INVITE_RETIRED = 'INVITE_RETIRED';
+
+/** Marks a one-time token as used by this person (a repeat by the same person keeps the first time). */
+async function claimInvite(db: PrismaClient, id: string, userId: string, usedAt: Date | null): Promise<void> {
+  await db.inviteLink.updateMany({
+    where: { id, OR: [{ usedById: null }, { usedById: userId }] },
+    data: { usedById: userId, usedAt: usedAt ?? new Date() },
+  });
+}
 
 export const inviteRouter = router({
   /**
-   * Without ttl: the usual single-use link (no expiry), exactly as before.
-   * With ttl (seconds): a short-lived in-person token (live QR). Accepting it connects both people
-   * immediately, with no pending confirmation: meeting in person is the first handshake.
+   * A new one-time token. Without ttl: a personal invite link for one person (no expiry); every copy or share
+   * in the app takes a new one. With ttl (seconds): a short-lived meeting QR token.
+   * Either way, opening it and pressing "We know each other" sends a request the owner confirms.
    */
   generate: protectedProcedure
     .input(z.object({ ttl: z.number().int().min(10).max(24 * 60 * 60).optional() }).optional())
@@ -33,6 +41,10 @@ export const inviteRouter = router({
       return { token: invite.token, id: invite.id, expiresAt: invite.expiresAt };
     }),
 
+  /**
+   * The QR owner's screen polls its codes. A claimed code brings the person who scanned it and their request,
+   * so the owner can confirm right there; `connected` once confirmed (here or anywhere else).
+   */
   liveClaims: protectedProcedure
     .input(z.object({ inviteIds: z.array(z.string().min(1).max(64)).min(1).max(60) }))
     .query(async ({ ctx, input }) => {
@@ -51,34 +63,55 @@ export const inviteRouter = router({
           usedBy: { select: { id: true, name: true, photoUrl: true, deletedAt: true } },
         },
       });
-      return invites.map(({ id, usedAt, usedBy }) => ({
-        id,
-        claimed: usedAt != null,
-        person: usedBy && !usedBy.deletedAt ? { id: usedBy.id, name: usedBy.name, photoUrl: usedBy.photoUrl } : null,
-      }));
+      const people = invites.flatMap(({ usedBy }) => (usedBy && !usedBy.deletedAt ? [usedBy.id] : []));
+      const [requests, connections] = people.length
+        ? await Promise.all([
+          ctx.db.pendingConnection.findMany({
+            where: livePendingWhere({ toUserId: ctx.userId, fromUserId: { in: people } }),
+            select: { id: true, fromUserId: true },
+          }),
+          ctx.db.connection.findMany({
+            where: { OR: [{ userAId: ctx.userId, userBId: { in: people } }, { userBId: ctx.userId, userAId: { in: people } }] },
+            select: { userAId: true, userBId: true },
+          }),
+        ])
+        : [[], []];
+      const pendingBy = new Map(requests.map((r) => [r.fromUserId, r.id]));
+      const connected = new Set(connections.map((c) => (c.userAId === ctx.userId ? c.userBId : c.userAId)));
+      return invites.map(({ id, usedAt, usedBy }) => {
+        const person = usedBy && !usedBy.deletedAt ? { id: usedBy.id, name: usedBy.name, photoUrl: usedBy.photoUrl } : null;
+        return {
+          id,
+          claimed: usedAt != null,
+          person,
+          pendingId: person ? pendingBy.get(person.id) ?? null : null,
+          connected: person ? connected.has(person.id) : false,
+        };
+      });
     }),
 
+  /**
+   * "We know each other" on an invite page, or a scanned meeting QR: a request from the current user to the
+   * link's owner, who confirms it (first acquaintance needs both). Nothing connects at once.
+   * - One-time token (InviteLink): claimed by the first person in the same transaction as their request, so
+   *   a failed request (declined before, cooldown, 150 limit) leaves it unused. Anyone else gets "already used".
+   * - Meeting QR token: the same, while it lives. Expired: only from the invite page (viaLink), as a
+   *   newcomer may take longer than a minute to sign up.
+   * - Old reusable personal link (slug or user id): while LEGACY_SLUG_INVITES is on, the same request.
+   */
   accept: protectedProcedure
     .input(z.object({
       token: z.string(),
-      /**
-       * Opened as a link (the guest invite page), not scanned in the app. A live QR that expired while a
-       * newcomer was signing up then becomes an ordinary request to the inviter instead of a dead link.
-       */
+      /** Opened as a link (the guest invite page), not scanned in the app. */
       viaLink: z.boolean().optional(),
       /** `?src=` of the shared address the person came through (funnel only) */
       src: z.enum(INVITE_SRC_PARAMS).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
-      console.log('[invite.accept] userId:', ctx.userId, 'token:', input.token.slice(0, 8) + '...');
-
-      // Try single-use invite token first
-      const invite = await ctx.db.inviteLink.findUnique({
-        where: { token: input.token },
-      });
+      const invite = await ctx.db.inviteLink.findUnique({ where: { token: input.token } });
 
       let inviterId: string;
-      let inPerson = false;
+      let source: ConnectionSource = linkSource(input.src);
 
       if (invite) {
         // The same person opening their link again (another device, a repeat after login) is not an error
@@ -89,114 +122,93 @@ export const inviteRouter = router({
           throw new TRPCError({ code: 'BAD_REQUEST', message: 'Cannot accept own invite' });
         }
         inviterId = invite.inviterId;
-        // In-person only while the token is live. A replay of an old token by the person who used it
-        // (e.g. after the inviter removed them) becomes an ordinary request the inviter confirms.
-        inPerson = invite.expiresAt != null && invite.expiresAt.getTime() > Date.now();
-
-        if (!invite.usedById) {
-          if (invite.expiresAt && invite.expiresAt.getTime() <= Date.now()) {
-            if (!input.viaLink) throw new TRPCError({ code: 'NOT_FOUND', message: INVITE_EXPIRED_MESSAGE });
-            // Too late for an in-person connection: a request the inviter confirms, as with their personal link
-            inPerson = false;
-          }
-          // In-person tokens are claimed later, in the same transaction as the connection
-          if (!invite.expiresAt) {
-            await ctx.db.inviteLink.updateMany({
-              where: { id: invite.id, usedById: null },
-              data: { usedById: ctx.userId, usedAt: new Date() },
-            });
+        if (invite.expiresAt) {
+          source = 'qr';
+          if (!invite.usedById && invite.expiresAt.getTime() <= Date.now() && !input.viaLink) {
+            throw new TRPCError({ code: 'NOT_FOUND', message: INVITE_EXPIRED_MESSAGE });
           }
         }
       } else {
-        // Try as permanent link (token = userId), then by referralSlug
-        let user = await ctx.db.user.findUnique({ where: { id: input.token } });
-        if (!user) {
-          user = await ctx.db.user.findUnique({ where: { referralSlug: input.token.toLowerCase() } });
-        }
+        // Old reusable link: token = user id or referralSlug
+        let user = await ctx.db.user.findUnique({ where: { id: input.token }, select: { id: true } });
+        if (!user) user = await ctx.db.user.findUnique({ where: { referralSlug: input.token.toLowerCase() }, select: { id: true } });
         if (!user) throw new TRPCError({ code: 'NOT_FOUND', message: 'Invite not found' });
+        if (!legacySlugInvites()) throw new TRPCError({ code: 'NOT_FOUND', message: LEGACY_INVITE_RETIRED });
         if (user.id === ctx.userId) {
           throw new TRPCError({ code: 'BAD_REQUEST', message: 'Cannot connect to yourself' });
         }
         inviterId = user.id;
       }
 
-      // A deleted inviter can never answer — tell the newcomer instead of creating a dead request
+      // A deleted inviter can never answer: tell the newcomer instead of creating a dead request
       const inviter = await ctx.db.user.findUnique({ where: { id: inviterId }, select: { deletedAt: true } });
       if (!inviter || inviter.deletedAt) {
         throw new TRPCError({ code: 'NOT_FOUND', message: 'INVITER_DELETED' });
       }
 
-      // Check if already connected
       const [userAId, userBId] = [ctx.userId, inviterId].sort();
       const existingConnection = await ctx.db.connection.findUnique({
         where: { userAId_userBId: { userAId: userAId!, userBId: userBId! } },
       });
       if (existingConnection) {
-        console.log('[invite.accept] already connected:', ctx.userId, '<->', inviterId);
+        // Already acquainted: the one-time link stays unused for someone else
         return { success: true, alreadyConnected: true, connectedWith: inviterId };
       }
 
-      // In-person (QR) token: the meeting is the first handshake, so connect right away, no confirmation step
-      if (inPerson) {
-        // Claim + connection are atomic: if the 150 limit fails, the token stays unused
-        await transactionWithRetry(ctx.db, async (tx) => {
-          await lockConnectionPair(tx, ctx.userId, inviterId);
-          const claimed = await tx.inviteLink.updateMany({
-            where: {
-              id: invite!.id,
-              expiresAt: { gt: new Date() },
-              OR: [{ usedById: null }, { usedById: ctx.userId }],
-            },
-            data: { usedById: ctx.userId, usedAt: invite!.usedAt ?? new Date() },
-          });
-          if (claimed.count === 0) {
-            throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invite already used' });
-          }
-          await connectInPersonWithPairLocked(tx, ctx.userId, inviterId, 'qr');
+      // My own token again (another device, after sign-in): my request still waits, or the token is spent
+      if (invite?.usedById === ctx.userId) {
+        const mine = await ctx.db.pendingConnection.findFirst({
+          where: livePendingWhere({ fromUserId: ctx.userId, toUserId: inviterId }),
+          select: { id: true },
         });
-        await syncMilestonesForPair(ctx.db, ctx.userId, inviterId);
-        const scanner = await ctx.db.user.findUnique({ where: { id: ctx.userId }, select: { name: true } });
-        sendPendingNotification(ctx.db, inviterId, 'accepted', scanner?.name || '').catch(() => {});
-        scanMatchesForUser(ctx.db, ctx.userId).catch(() => {});
-        scanMatchesForUser(ctx.db, inviterId).catch(() => {});
-        return { success: true, alreadyConnected: false, connectedWith: inviterId };
+        if (mine) return { success: true, pending: true, connectedWith: inviterId };
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invite already used' });
       }
 
-      // Check if pending connection already exists in either direction
-      const existingPending = await ctx.db.pendingConnection.findFirst({
-        where: {
-          OR: [
-            { fromUserId: ctx.userId, toUserId: inviterId, status: 'PENDING' },
-            { fromUserId: inviterId, toUserId: ctx.userId, status: 'PENDING' },
-          ],
-        },
+      // The inviter already asked me (a request from their side): pressing "We know each other" confirms it
+      const reverse = await ctx.db.pendingConnection.findFirst({
+        where: livePendingWhere({ fromUserId: inviterId, toUserId: ctx.userId }),
+        select: { id: true },
       });
-
-      // If reverse pending exists (inviter already sent request to me) — auto-connect
-      if (existingPending && existingPending.fromUserId === inviterId) {
-        await respondToConnectionRequest(ctx.db, existingPending.id, ctx.userId, 'accept');
-        console.log('[invite.accept] auto-connected (reverse pending):', ctx.userId, '<->', inviterId);
+      if (reverse) {
+        if (invite) await claimInvite(ctx.db, invite.id, ctx.userId, invite.usedAt);
+        await respondToConnectionRequest(ctx.db, reverse.id, ctx.userId, 'accept');
         return { success: true, alreadyConnected: true, connectedWith: inviterId };
-      }
-
-      if (existingPending) {
-        return { success: true, pending: true, connectedWith: inviterId };
       }
 
       // Same rules as a direct request: a declined person is not asked again, a recent withdrawal waits,
-      // and an old row makes room for a new one (its own notification). Meeting in person still connects.
+      // the 150 limit is checked now (and again when the inviter confirms)
       await assertConnectionSlots(ctx.db, ctx.userId, inviterId);
-      const created = await openConnectionRequest(ctx.db, ctx.userId, inviterId, linkSource(input.src));
+      const opened = await transactionWithRetry(ctx.db, async (tx) => {
+        await lockConnectionPair(tx, ctx.userId, inviterId);
+        if (invite) {
+          const claimed = await tx.inviteLink.updateMany({
+            where: { id: invite.id, OR: [{ usedById: null }, { usedById: ctx.userId }] },
+            data: { usedById: ctx.userId, usedAt: invite.usedAt ?? new Date() },
+          });
+          if (claimed.count === 0) throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invite already used' });
+        }
+        // Two people scanning each other's codes at once: the second one confirms the first one's request
+        const crossed = await tx.pendingConnection.findFirst({
+          where: livePendingWhere({ fromUserId: inviterId, toUserId: ctx.userId }),
+          select: { id: true },
+        });
+        if (crossed) return { reverseId: crossed.id };
+        return { created: await openConnectionRequest(tx, ctx.userId, inviterId, source) };
+      });
+      if (opened.reverseId) {
+        await respondToConnectionRequest(ctx.db, opened.reverseId, ctx.userId, 'accept');
+        return { success: true, alreadyConnected: true, connectedWith: inviterId };
+      }
+      const created = opened.created ?? null;
+      // A request already waits (a repeat, another device): no second notification
       if (!created) return { success: true, pending: true, connectedWith: inviterId };
 
-      console.log('[invite.accept] pending connection created:', ctx.userId, '->', inviterId);
-
-      // TG notification to link owner (fire-and-forget)
       const applicant = await ctx.db.user.findUnique({
         where: { id: ctx.userId },
         select: { name: true, onboardingCompleted: true, language: true, platformAccounts: { where: { platform: 'TELEGRAM' }, select: { platformId: true } } },
       });
-      sendPendingNotification(ctx.db, inviterId, 'new', applicant?.name || '', undefined, created.id).catch(() => {});
+      sendPendingNotification(ctx.db, inviterId, 'invited', applicant?.name || '', undefined, created.id).catch(() => {});
 
       // Immediate CTA: if user hasn't completed onboarding, send TG message (fire-and-forget)
       if (applicant && !applicant.onboardingCompleted) {
@@ -209,9 +221,9 @@ export const inviteRouter = router({
             const missing = Math.max(0, 2 - contactCount);
             let ctaText: string;
             if (missing > 0) {
-              ctaText = `✅ Приглашение принято! Добавьте ещё ${missing} контакт(ов), чтобы завершить профиль.`;
+              ctaText = `✅ Согласие отправлено. Добавьте ещё ${missing} контакт(ов), чтобы завершить профиль.`;
             } else {
-              ctaText = '✅ Приглашение принято! Завершите профиль, чтобы начать.';
+              ctaText = '✅ Согласие отправлено. Завершите профиль, чтобы начать.';
             }
             const ctaBtnText = 'Открыть приложение';
 
@@ -236,72 +248,61 @@ export const inviteRouter = router({
       return { success: true, pending: true, connectedWith: inviterId };
     }),
 
+  /**
+   * Opening a Need's link (a one-time Need or a regular one, from the app or the bot's `/start sos_`): a request
+   * from the visitor to the Need's author, who confirms it. Source 'need'; the Need is written on the connection
+   * when the author confirms. Viewing the Need and declaring an intention do not depend on it.
+   * Never throws for a request that cannot be sent (declined before, cooldown, 150 limit): the page only views.
+   */
   acceptSos: protectedProcedure
     .input(z.object({ collectionId: z.string() }))
     .mutation(async ({ ctx, input }) => {
       const collection = await ctx.db.collection.findUnique({
         where: { id: input.collectionId },
-        select: { id: true, creatorId: true },
+        select: { id: true, creatorId: true, status: true, creator: { select: { deletedAt: true } } },
       });
       if (!collection) throw new TRPCError({ code: 'NOT_FOUND', message: 'Collection not found' });
 
       const creatorId = collection.creatorId;
-      if (creatorId === ctx.userId) {
-        return { success: true, alreadyConnected: true, connectedWith: creatorId, firstConnection: false };
-      }
+      const result = (state: 'own' | 'connected' | 'pending' | 'sent' | 'unavailable') => ({
+        success: true,
+        state,
+        alreadyConnected: state === 'own' || state === 'connected',
+        pending: state === 'pending' || state === 'sent',
+        connectedWith: creatorId,
+        /** Kept for older app builds: nothing connects on this path any more */
+        firstConnection: false,
+      });
+      if (creatorId === ctx.userId) return result('own');
 
       const [userAId, userBId] = [ctx.userId, creatorId].sort();
       const existing = await ctx.db.connection.findUnique({
         where: { userAId_userBId: { userAId: userAId!, userBId: userBId! } },
       });
-      if (existing) {
-        return { success: true, alreadyConnected: true, connectedWith: creatorId, firstConnection: false };
-      }
+      if (existing) return result('connected');
+      if (collection.creator.deletedAt || collection.status !== 'ACTIVE') return result('unavailable');
 
-      // Create direct connection (SOS bypasses pending approval, but not the 150 limit).
-      // viaCollectionId is written only on this create, never on an existing friendship.
-      const outcome = await transactionWithRetry(ctx.db, async (tx) => {
-        const need = await lockNeed(tx, collection.id);
-        if (need.status !== 'ACTIVE') {
-          // Another accept may have connected this pair before the Need closed.
-          if (await tx.connection.findUnique({
-            where: { userAId_userBId: { userAId: userAId!, userBId: userBId! } },
-          })) return 'exists';
-          throw new TRPCError({ code: 'BAD_REQUEST', message: 'Collection is not active' });
-        }
-        const created = await createConnectionWithinLimit(tx, ctx.userId, creatorId, {
-          viaCollectionId: collection.id,
-          source: 'need',
-        });
-        if (created !== 'created') return created;
-        await tx.pendingConnection.updateMany({
-          where: {
-            OR: [
-              { fromUserId: ctx.userId, toUserId: creatorId },
-              { fromUserId: creatorId, toUserId: ctx.userId },
-            ],
-            status: 'PENDING',
-          },
-          data: { status: 'ACCEPTED', resolvedAt: new Date() },
-        });
-        return created;
+      const reverse = await ctx.db.pendingConnection.findFirst({
+        where: livePendingWhere({
+          OR: [{ fromUserId: ctx.userId, toUserId: creatorId }, { fromUserId: creatorId, toUserId: ctx.userId }],
+        }),
+        select: { id: true },
       });
-      if (outcome !== 'created') {
-        return { success: true, alreadyConnected: true, connectedWith: creatorId, firstConnection: false };
+      if (reverse) return result('pending');
+
+      let created: { id: string } | null;
+      try {
+        await assertConnectionSlots(ctx.db, ctx.userId, creatorId);
+        created = await openConnectionRequest(ctx.db, ctx.userId, creatorId, 'need', { viaCollectionId: collection.id });
+      } catch (err) {
+        if (err instanceof TRPCError) return result('unavailable');
+        throw err;
       }
+      if (!created) return result('pending');
 
-      const earned = await syncMilestonesForPair(ctx.db, ctx.userId, creatorId);
-      const firstConnection = earned.some((m) => m.kind === 'FIRST_CONNECTION' && m.relatedUserId === creatorId);
-
-      const applicant = await ctx.db.user.findUnique({
-        where: { id: ctx.userId },
-        select: { name: true },
-      });
-      sendPendingNotification(ctx.db, creatorId, 'accepted', applicant?.name || '').catch(() => {});
-      scanMatchesForUser(ctx.db, ctx.userId).catch(() => {});
-      scanMatchesForUser(ctx.db, creatorId).catch(() => {});
-
-      return { success: true, alreadyConnected: false, connectedWith: creatorId, firstConnection };
+      const applicant = await ctx.db.user.findUnique({ where: { id: ctx.userId }, select: { name: true } });
+      sendPendingNotification(ctx.db, creatorId, 'invited', applicant?.name || '', undefined, created.id).catch(() => {});
+      return result('sent');
     }),
 
   /**
@@ -372,6 +373,7 @@ export const inviteRouter = router({
           select: { id: true, name: true, photoUrl: true, deletedAt: true, language: true },
         });
       }
+      if (user && !legacySlugInvites()) throw new TRPCError({ code: 'NOT_FOUND', message: LEGACY_INVITE_RETIRED });
       if (user?.deletedAt) throw new TRPCError({ code: 'NOT_FOUND', message: 'INVITER_DELETED' });
       if (user) {
         return {

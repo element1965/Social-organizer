@@ -951,13 +951,15 @@ async function handleConnectionRequestButton(cbq: NonNullable<TgUpdate['callback
     if (cbq.message) await clearInlineKeyboard(cbq.message.chat.id, cbq.message.message_id);
   } catch (err) {
     const code = (err as { message?: string }).message;
+    // A request past 24 hours is deleted (pending-expire worker), so a missing one has expired too
     const key = code === REQUEST_ERRORS.limitSelf ? 'pendingErrLimitSelf'
       : code === REQUEST_ERRORS.limitOther ? 'pendingErrLimitOther'
       : code === REQUEST_ERRORS.requesterGone ? 'pendingErrGone'
       : code === REQUEST_ERRORS.resolved ? 'pendingErrResolved'
+      : code === REQUEST_ERRORS.expired || code === REQUEST_ERRORS.notFound ? 'pendingErrExpired'
       : 'pendingErrNotYours';
     await answerCallbackQuery(cbq.id, tg(lang, key));
-    if (cbq.message && (key === 'pendingErrResolved' || key === 'pendingErrGone')) {
+    if (cbq.message && (key === 'pendingErrResolved' || key === 'pendingErrGone' || key === 'pendingErrExpired')) {
       await clearInlineKeyboard(cbq.message.chat.id, cbq.message.message_id);
     }
   }
@@ -1172,8 +1174,8 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
       const amountStr = collection?.amount ? ` ($${groupNumber(collection.amount)})` : '';
 
       const SOS_BTN: Record<string, string> = {
-        en: '🤝 Join & Help',
-        ru: '🤝 Присоединиться и помочь',
+        en: '🤝 Open the Need',
+        ru: '🤝 Открыть потребность',
         uk: '🤝 Приєднатись та допомогти',
         be: '🤝 Далучыцца і дапамагчы',
         de: '🤝 Beitreten & Helfen',
@@ -1204,9 +1206,8 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
 
       const greeting = name ? `${name}, ` : '';
       const SOS_MSG: Record<string, (g: string, c: string, a: string) => string> = {
-        en: (g, c, a) => `🆘 ${g}<b>${c}</b> reports a Need to the network${a}.\n\nTap the button to join immediately as a <b>direct participant</b>.`,
-        ru: (g, c, a) => `🆘 ${g}<b>${c}</b> сообщает сети о потребности${a}.\n\nНажмите кнопку, чтобы сразу присоединиться как <b>прямой участник</b>.`,
-        uk: (g, c, a) => `🆘 ${g}<b>${c}</b> просить про допомогу${a}.\n\nВас запрошено як <b>прямого учасника</b> — без очікування підтвердження.`,
+        en: (g, c, a) => `🆘 ${g}<b>${c}</b> reports a Need to the network${a}.\n\nTap the button to see it. <b>${c}</b> will confirm that you know each other.`,
+        ru: (g, c, a) => `🆘 ${g}<b>${c}</b> сообщает сети о потребности${a}.\n\nНажмите кнопку, чтобы её открыть. <b>${c}</b> подтвердит, что вы знакомы.`,
       };
       const msgFn = SOS_MSG[lang] ?? SOS_MSG.en!;
       const msgText = msgFn(greeting, creatorName, amountStr);

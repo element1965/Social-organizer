@@ -10,6 +10,7 @@ import { isNeedRequestMessage, processTgBroadcast, type TgBroadcastMessage } fro
 import { processScheduledPost } from './scheduled-post.worker.js';
 import { processAutoChain } from './auto-chain.worker.js';
 import { processCleanupBlockedPending } from './cleanup-blocked-pending.worker.js';
+import { processPendingExpire } from './pending-expire.worker.js';
 import { processOnboardingReminder } from './onboarding-reminder.worker.js';
 import { processReviewClose } from './review-close.worker.js';
 import { processInactiveCleanup } from './inactive-cleanup.worker.js';
@@ -91,6 +92,13 @@ export function setupQueues(): void {
   cleanupBlockedQueue.upsertJobScheduler('cleanup-blocked-pending-scheduler', {
     every: 60 * 60 * 1000, // 1 hour
   }, { name: 'cleanup-blocked-pending' });
+
+  // --- Unconfirmed connection requests past 24 hours: every 15 minutes ---
+  const pendingExpireQueue = new Queue('pending-expire', queueOpts(redis));
+  new Worker('pending-expire', processPendingExpire, { connection: redis });
+  pendingExpireQueue.upsertJobScheduler('pending-expire-scheduler', {
+    every: 15 * 60 * 1000,
+  }, { name: 'pending-expire' });
 
   // --- Onboarding reminder: every hour ---
   const onboardingReminderQueue = new Queue('onboarding-reminder', queueOpts(redis));

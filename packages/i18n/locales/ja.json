@@ -192,7 +192,6 @@
       "joinedTitle": "新しい参加",
       "joined": "あなたのニーズに、誰かが参加を知らせました",
       "incoming": "知り合いであることを確認してください",
-      "waiting": "確認を待っています",
       "mineTitle": "あなたのニーズ",
       "mineProgress": "{{goal}}のうち{{collected}}が表明されました",
       "mineCollected": "{{collected}}が表明されました",
@@ -220,7 +219,8 @@
         "names": "{{names}}ほか{{count}}人",
         "more": "さらに{{count}}人",
         "less": "折りたたむ"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "あなたのサークルは、あなたから始まります。",
@@ -239,7 +239,8 @@
       "no": "私たちは知り合いではありません",
       "connected": "お互いに、1次の握手になりました",
       "errGone": "このアカウントは削除されました。",
-      "errResolved": "この申請は、すでに処理されています。"
+      "errResolved": "この申請は、すでに処理されています。",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "最初の握手",
@@ -264,9 +265,9 @@
       "added": "ネットワークが広がりました: +{{count}}"
     },
     "waiting": {
-      "title": "{{name}}さんの確認待ち",
       "text": "{{name}}さんが知り合いだと確認すると、{{name}}さんの知り合いと、その知り合いがここに表示されます。",
-      "remindText": "{{name}}さん、こんにちは！Social Organizer に入りました。知り合いだと確認してもらえますか？"
+      "remindText": "{{name}}さん、こんにちは！Social Organizer に入りました。知り合いだと確認してもらえますか？",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -563,7 +564,8 @@
     "notifyNewCollections": "新しいニーズ",
     "notifyNewCollectionsHint": "通知を受けられる人がニーズを知らせたら教える",
     "notifyMyEventsHint": "知り合いの申請と、自分のニーズへの参加は必ず届きます。参加は一つのメッセージにまとまります。",
-    "telegramLinkMerged": "Telegramを連携しました。以前からのアカウントにログインしています。空だった2つ目のアカウントは削除されました。ほかの端末でも同じ方法でログインしてください。"
+    "telegramLinkMerged": "Telegramを連携しました。以前からのアカウントにログインしています。空だった2つ目のアカウントは削除されました。ほかの端末でも同じ方法でログインしてください。",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "よくある質問",
@@ -669,11 +671,9 @@
   "invite": {
     "calls": "{{name}}さんからの招待",
     "say": "ログインして、知り合いであることを確認するよう{{name}}さんにリクエストを送りましょう。",
-    "sayQr": "実際に会って知り合った人たちのネットワークです。QRコードの有効期限内にログインすると、{{name}}さんとのつながりをその場で確認できます。",
     "known": "私たちは知り合いです",
     "notNow": "今はしない",
     "toCircle": "サークルへ",
-    "sentText": "{{name}}が確認すると、あなたの1次の握手になります。",
     "connected": "あなたと{{name}}は知り合いです。",
     "failed": "申請を送れませんでした。もう一度お試しください。",
     "deadTitle": "このリンクはもう使えません",
@@ -684,10 +684,8 @@
     "ownText": "知っている人が、このリンクからあなたにつながります。個人的に知っている人に送ってください。",
     "shareOwn": "リンクを共有",
     "sayKnown": "「{{action}}」をタップして、{{name}}さんに確認をお願いしましょう。",
-    "sayKnownQr": "QRコードの有効期限内に「{{action}}」をタップすると、{{name}}さんとのつながりをその場で確認できます。",
     "loadFailedTitle": "招待を開けませんでした",
     "loadFailedText": "接続がないようです。リンクは保存されています。もう一度お試しください。",
-    "waiting": "確認を待っています。",
     "network_other": "{{name}}の直接のつながりは{{n}}人",
     "invitation": "招待",
     "dead": {
@@ -696,7 +694,9 @@
       "usedTitle": "この招待はすでに使われています",
       "usedText": "1回限りの招待は1人だけが使えます。新しいリンクを頼むか、会ったときにQRを見せてください。",
       "notFoundTitle": "リンクが見つかりません",
-      "notFoundText": "リンクが最後までコピーされているか確認するか、新しいリンクを頼んでください。"
+      "notFoundText": "リンクが最後までコピーされているか確認するか、新しいリンクを頼んでください。",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "リクエストを送りました",
@@ -709,7 +709,9 @@
       "continueWeb": "ブラウザで続ける",
       "qrText": "スマホのカメラをコードに向けると、アプリストアが開きます。"
     },
-    "howItWorks": "Social Organizerのしくみ"
+    "howItWorks": "Social Organizerのしくみ",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1343,7 +1345,9 @@
     "pendingErrResolved": "このリクエストにはすでに返答されています",
     "pendingErrNotYours": "このリクエストはこのTelegramアカウント宛てではありません",
     "responsesTitle": "あなたのニーズへの新しい参加",
-    "responsesBody": "新しい参加のメッセージ: {{count}}。ニーズを開いて確認してください。"
+    "responsesBody": "新しい参加のメッセージ: {{count}}。ニーズを開いて確認してください。",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "メンバー",
@@ -1494,8 +1498,6 @@
     },
     "seed": {
       "failed": "保存できませんでした。接続を確認して、もう一度お試しください。",
-      "sent": "申請を送りました。",
-      "sentText": "{{name}}が確認すると、あなたの1次の握手になります。",
       "connected": "{{name}}は、あなたの1次の握手です。",
       "go": "保存して続ける",
       "name": "私の名前",
@@ -1507,12 +1509,10 @@
     "haveTelegramLink": "Telegram で Social Organizer を使ったことがあるなら、連携してください"
   },
   "add": {
-    "linkLabel": "あなたのリンク",
     "inPerson": "直接会ったとき",
     "share": "共有",
     "shareText": "{{name}}が、あなたを自分のサークルに誘っています。",
     "shareError": "共有できませんでした。もう一度お試しください。",
-    "rules": "あなたのリンクを開いた人がここに表示され、あなたが知り合いだと確認します。会ったときのライブQRなら、知り合いであることはその場で確認されます。",
     "myQr": "自分のQR",
     "scan": "読み取る",
     "arrivals": "あなたのリンクから来ました · {{count}}",
@@ -1524,13 +1524,11 @@
     "inCircleYesterday": "昨日からサークルにいます",
     "empty": "あなたのリンクから来た人は、まだいません。直接知っている人に送りましょう。",
     "loadError": "一覧を読み込めませんでした。",
-    "qrHint": "コードは1分で、その場で知り合いであることを確認します。二人ともここにいます。その後、コードは自動で更新されます。",
     "qrTimeLeft": "残り時間：{{time}}",
     "connectedHere": "ここでつながった人数：{{connections}}人",
     "scanOther": "相手のコードを読み取る",
     "qrError": "コードを更新できませんでした。タップしてもう一度お試しください。",
     "aim": "相手のQRに向けてください",
-    "aimHint": "画面のライブコードは、その場で確認されます。印刷したコードは、確認を待ちます。",
     "showMine": "自分のコードを見せる",
     "torch": "ライト",
     "noCameraTitle": "カメラがありません",
@@ -1555,7 +1553,6 @@
     "resultHandshake": "今、あなたの1次の握手です",
     "resultJoined": "今、私たちは知り合いです",
     "resultAlready": "すでに同じサークルにいます",
-    "resultPending": "申請を送りました。{{name}}が「私たちは知り合いです」と確認します",
     "resultConfirmed": "知り合いは、双方で確認されました",
     "nicknameHint": "グラフと一覧では、{{name}}をこのように見ます。見えるのはあなただけです。",
     "know": "私たちは知り合いです",
@@ -1567,21 +1564,23 @@
     "sortNew": "新しい順",
     "sortName": "名前順",
     "showMore": "さらに表示 · 残り{{total}}人",
-    "editLink": "リンクを変更",
-    "linkPlaceholder": "名前またはニックネーム",
-    "linkEditHint": "古いアドレスのリンクは使えなくなります",
     "suggest": {
       "title": "お知り合いかもしれません",
       "hint": "あなたの知り合いが知っている人たちです。直接知っている人だけ確認してください。",
       "mutual": "共通の知り合い：{{count}}"
     },
-    "readyLine": "自分のつながりが {{min}} 件ある人：{{total}} 人中 {{count}} 人"
+    "readyLine": "自分のつながりが {{min}} 件ある人：{{total}} 人中 {{count}} 人",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "名",
     "lastName": "姓",
-    "yourLink": "あなたのリンク",
-    "linkHint": "{{host}}/",
     "phone": "電話",
     "email": "メール",
     "telegram": "Telegram",
@@ -1593,8 +1592,6 @@
     "deleteTitle": "アカウントを削除しますか？",
     "deleteConfirm": "完全に削除",
     "keep": "残す",
-    "slugTaken": "そのリンクはすでに使われています",
-    "slugInvalid": "3〜30文字です。使えるのは英字、数字、_ と - です",
     "phoneInvalid": "+ と、10〜15桁の数字を使ってください",
     "nameRequired": "名前を入力してください",
     "changePhoto": "写真を変更",
@@ -1629,11 +1626,6 @@
     "acquainted": "私たちは知り合いです",
     "acquaintedHint": "相手に申請が届き、「私たちは知り合いです」と確認します。",
     "requestSent": "申請を送りました",
-    "remove": "サークルから外す",
-    "removeTitle": "{{name}}をあなたのサークルから外しますか？",
-    "removeBody": "つながりは双方から消えます。この人を通して見えていた人は、別の経路がなければグラフから外れます。過去のニーズは残ります。",
-    "removeConfirm": "外す",
-    "keep": "残す",
     "openNeed": "ニーズを見る",
     "shared": "一緒の参加",
     "noShared": "一緒の参加は、まだありません",
@@ -1654,13 +1646,15 @@
     "factsReported": "知らせた参加の数",
     "factsMarked": "作成者が受け取り済みと記録",
     "factsNote": "終了したニーズが対象です。記録はニーズの作成者が付けるもので、Social Organizer は確認しません。",
-    "requestDeclined": "知り合いであることは確認されませんでした。知り合いなら、会ったときにお互いの QR コードを見せ合ってください。",
     "prevPerson": "前の人",
     "nextPerson": "次の人",
     "badgeCircle": "サークル",
     "badgeIntention": "意向",
     "intentionIs": "意向: {{amount}}",
-    "noSharedBody": "どちらかが相手のニーズに参加すると、ここに表示されます。"
+    "noSharedBody": "どちらかが相手のニーズに参加すると、ここに表示されます。",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "よくある質問",
@@ -1856,6 +1850,10 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

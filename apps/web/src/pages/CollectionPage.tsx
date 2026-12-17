@@ -175,13 +175,12 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   });
   const block = trpc.collection.block.useMutation({ ...local, onSuccess: refresh });
   const unblock = trpc.collection.unblock.useMutation({ ...local, onSuccess: refresh });
-  // Started by the page itself after a public-link join; a failure shows on the page with its own Retry.
-  // The join makes a connection, so the network is read again too.
+  // Started by the page itself after a public-link visit: a request to the author, who confirms the acquaintance.
+  // Nothing connects here, so the network stays as it is; a failure shows on the page with its own Retry.
   const acceptSos = trpc.invite.acceptSos.useMutation({
     ...local,
     onSuccess: () => {
       refresh();
-      void refreshNetwork(utils);
     },
   });
   // A newcomer (first run still pending) is told what happens after their first Participation here, once
@@ -525,6 +524,11 @@ function CollectionScreen({ id }: { id: string | undefined }) {
         onRetry={() => acceptSos.mutate({ collectionId: data.id })}
         retrying={acceptSos.isPending}
       />
+      {acceptSos.variables?.collectionId === data.id && acceptSos.data?.pending ? (
+        <p role="status" className="mt-3 rounded-xl bg-surface-2 px-4 py-3 text-body-s font-semibold text-ink">
+          {t('invite.consentSent')} {t('invite.consentSentText', { name: firstName(creatorName) })}
+        </p>
+      ) : null}
 
       {communityHold ? <CommunityHoldNote owner={owner} onSupport={openAssistant} /> : null}
 

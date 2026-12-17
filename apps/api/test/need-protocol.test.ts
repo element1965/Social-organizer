@@ -224,7 +224,7 @@ describe('Need concurrency regressions', () => {
     expect(await db.obligation.count({ where: { collectionId: need.id } })).toBe(1);
   });
 
-  it('rejects a new SOS connection when the Need closes after the initial read', async () => {
+  it('never connects from a Need link, even when the Need closes after the initial read', async () => {
     const { author, member, need } = await setup('sos');
     const find = db.collection.findUnique.bind(db.collection);
     const snapshot = vi.spyOn(db.collection, 'findUnique').mockImplementationOnce((args) =>
@@ -234,7 +234,8 @@ describe('Need concurrency regressions', () => {
       }) as ReturnType<typeof find>,
     );
     try {
-      await expect(caller(member).invite.acceptSos({ collectionId: need.id })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+      // The Need link only opens a request the author confirms; nothing connects at once
+      await expect(caller(member).invite.acceptSos({ collectionId: need.id })).resolves.toMatchObject({ success: true });
       expect(await db.connection.count({ where: { viaCollectionId: need.id } })).toBe(0);
     } finally {
       snapshot.mockRestore();
@@ -262,18 +263,13 @@ describe('Need concurrency regressions', () => {
     }
   });
 
-  it.each(['SOS', 'repeat wave'] as const)('blocks a concurrent closure just after the %s Need read', async (action) => {
-    const author = action === 'SOS' ? 'locked-sos-author' : 'locked-wave-author';
-    const { circle: [member] } = await seedNetwork(author, 1, 1);
+  it('blocks a concurrent closure just after the repeat wave Need read', async () => {
+    const author = 'locked-wave-author';
+    await seedNetwork(author, 1, 1);
     const need = await db.collection.create({ data: { creatorId: author, type: 'EMERGENCY', amount: 20, chatLink: 'https://example.test/chat' } });
-    if (action === 'SOS') {
-      await db.connection.deleteMany({ where: { OR: [{ userAId: member }, { userBId: member }] } });
-    }
 
     const gate = pauseAfterLockedRead(db, need.id);
-    const first = action === 'SOS'
-      ? caller(member!).invite.acceptSos({ collectionId: need.id })
-      : notifications.sendCollectionNotifications(db, need.id, author, 'RE_NOTIFY', 2, 1);
+    const first = notifications.sendCollectionNotifications(db, need.id, author, 'RE_NOTIFY', 2, 1);
     let close: ReturnType<ReturnType<typeof caller>['collection']['close']> | undefined;
     try {
       const pid = await Promise.race([gate.read, first.then(() => { throw new Error('Operation did not read the locked Need'); })]);
@@ -286,15 +282,12 @@ describe('Need concurrency regressions', () => {
       await close;
       await waitForCloseDrain(need.id);
     }
-    if (action === 'SOS') {
-      expect(await db.connection.count({ where: { viaCollectionId: need.id } })).toBe(1);
-    } else {
-      await expect.poll(() => db.notificationDelivery.count({
-        where: { eventKey: `need-notice:repeat:${need.id}:2` },
-      })).toBe(0);
-      expect(await db.notification.count({ where: { collectionId: need.id, type: 'COLLECTION_CLOSED' } })).toBe(1);
-    }
+    await expect.poll(() => db.notificationDelivery.count({
+      where: { eventKey: `need-notice:repeat:${need.id}:2` },
+    })).toBe(0);
+    expect(await db.notification.count({ where: { collectionId: need.id, type: 'COLLECTION_CLOSED' } })).toBe(1);
   });
+
 
   it('uses the user locks before the pending row for both ordinary and SOS acceptance', async () => {
     const { author, member, need } = await setup('accept-order');
@@ -304,8 +297,10 @@ describe('Need concurrency regressions', () => {
     let sos: ReturnType<ReturnType<typeof caller>['invite']['acceptSos']> | undefined;
     try {
       const pid = await Promise.race([gate.read, ordinary.then(() => { throw new Error('Acceptance did not lock the pair'); })]);
+      void pid;
+      // A Need link takes no locks now: it sees the waiting request and opens no second one
       sos = caller(member).invite.acceptSos({ collectionId: need.id });
-      await expect.poll(() => isBlockingTransaction(db, pid)).toBe(true);
+      expect(await sos).toMatchObject({ pending: true, alreadyConnected: false });
       // Ordinary acceptance holds the pair locks; the pending row must still be available.
       await db.$queryRaw`SELECT id FROM pending_connections WHERE id = ${pending.id} FOR UPDATE NOWAIT`;
     } finally {
@@ -314,7 +309,7 @@ describe('Need concurrency regressions', () => {
       await Promise.all([ordinary, sos]);
     }
     expect(await ordinary).toMatchObject({ outcome: 'accepted' });
-    expect(await sos).toMatchObject({ alreadyConnected: true });
+    expect(await db.pendingConnection.count({ where: { fromUserId: member, toUserId: author } })).toBe(0);
     expect(await db.connection.count({ where: { userAId: author, userBId: member } })).toBe(1);
   });
 
@@ -445,6 +440,7 @@ describe('Need concurrency regressions', () => {
       second = caller(member).invite.accept({ token: authorInvite.token });
       void second.catch(() => {});
       await expect.poll(() => isBlockingTransaction(db, pid)).toBe(true);
+      // The second scan waits for the first one's request, then confirms it: one connection, no second request
       const unlocked = await db.$queryRaw<{ id: string }[]>`
         SELECT id FROM invite_links WHERE id IN (${authorInvite.id}, ${memberInvite.id}) FOR UPDATE NOWAIT
       `;
@@ -793,7 +789,7 @@ describe('Need concurrency regressions', () => {
     }
   });
 
-  it('routes a queued request to the current channel and destination, and retires both ignore directions', async () => {
+  it('routes a queued request to the current channel and destination, and retires people who muted the author', async () => {
     const author = 'current-target';
     const { circle } = await seedNetwork(author, 5, 1);
     const [changedChat, app, incoming, outgoing, muted] = circle as [string, string, string, string, string];
@@ -829,7 +825,8 @@ describe('Need concurrency regressions', () => {
       resume.resolve();
       await running;
       expect(sendsTo('current-telegram-chat')).toHaveLength(1);
-      for (const id of circle) expect(sendsTo(`test-${id}`)).toHaveLength(0);
+      // A mute is one-way: the author muting someone does not keep their Needs from that person
+      for (const id of circle) expect(sendsTo(`test-${id}`)).toHaveLength(id === outgoing ? 1 : 0);
       expect(webPushTransport).toHaveBeenCalledWith(expect.objectContaining({ endpoint }), JSON.stringify({
         title: 'Новая потребность',
         body: 'Кто-то в вашей сети сообщил о потребности.',
@@ -837,9 +834,11 @@ describe('Need concurrency regressions', () => {
       }), expect.anything());
       expect(await db.notificationDelivery.findMany({
         where: { eventKey }, select: { userId: true, channel: true }, orderBy: { userId: 'asc' },
-      })).toEqual([{ userId: changedChat, channel: 'TELEGRAM' }, { userId: app, channel: 'APP' }]);
+      })).toEqual([
+        { userId: changedChat, channel: 'TELEGRAM' }, { userId: app, channel: 'APP' }, { userId: outgoing, channel: 'TELEGRAM' },
+      ].sort((a, b) => (a.userId < b.userId ? -1 : 1)));
       expect(await db.notificationDelivery.count({ where: { eventKey: `need-notice:new:${need.id}:1` } })).toBe(0);
-      expect(await db.notifyStats.count({ where: { userId: { in: [incoming, outgoing, muted] } } })).toBe(0);
+      expect(await db.notifyStats.count({ where: { userId: { in: [incoming, muted] } } })).toBe(0);
     } finally {
       resume.resolve();
       await running;
@@ -2010,7 +2009,7 @@ describe('Need participant visibility', () => {
     expect(JSON.stringify(messages)).not.toContain('https://example.com/private-chat');
   });
 
-  it('tracks claims for the inviter’s requested QR tokens even after the connection is removed', async () => {
+  it('tracks claims for the inviter’s QR tokens with the request to confirm on the QR screen', async () => {
     const [inviter, scanner, other] = ['qr-inviter', 'qr-scanner', 'qr-other'];
     await db.user.createMany({ data: [inviter, scanner, other].map((id) => ({ id, name: id })) });
     const owner = caller(inviter);
@@ -2018,13 +2017,20 @@ describe('Need participant visibility', () => {
     const { id, token } = await owner.invite.generate({ ttl: 60 });
     const unused = await owner.invite.generate({ ttl: 60 });
     const unrelated = await visitor.invite.generate({ ttl: 60 });
-    await caller(scanner).invite.accept({ token });
-    const removed = await db.connection.deleteMany({ where: { userAId: inviter, userBId: scanner } });
-    expect(removed.count).toBe(1);
+    expect(await caller(scanner).invite.accept({ token })).toMatchObject({ pending: true });
+    expect(await db.connection.count({ where: { userAId: inviter, userBId: scanner } })).toBe(0);
     expect(await owner.invite.liveClaims({ inviteIds: [unused.id, unrelated.id] })).toEqual([]);
     expect(await visitor.invite.liveClaims({ inviteIds: [id] })).toEqual([]);
+    const request = await db.pendingConnection.findUniqueOrThrow({
+      where: { fromUserId_toUserId: { fromUserId: scanner, toUserId: inviter } },
+    });
+    expect(request.source).toBe('qr');
     expect(await owner.invite.liveClaims({ inviteIds: [id, unused.id] })).toEqual([
-      { id, claimed: true, person: { id: scanner, name: scanner, photoUrl: null } },
+      { id, claimed: true, person: { id: scanner, name: scanner, photoUrl: null }, pendingId: request.id, connected: false },
+    ]);
+    await owner.pending.accept({ pendingId: request.id });
+    expect(await owner.invite.liveClaims({ inviteIds: [id] })).toEqual([
+      { id, claimed: true, person: { id: scanner, name: scanner, photoUrl: null }, pendingId: null, connected: true },
     ]);
   });
 

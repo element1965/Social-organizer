@@ -140,6 +140,17 @@ export const settingsRouter = router({
       });
     }),
 
+  /** Whether the current user muted this person's Needs (PersonPage toggle). */
+  isIgnored: protectedProcedure
+    .input(z.object({ userId: z.string() }))
+    .query(async ({ ctx, input }) => {
+      const row = await ctx.db.ignoreEntry.findUnique({
+        where: { fromUserId_toUserId: { fromUserId: ctx.userId, toUserId: input.userId } },
+        select: { id: true },
+      });
+      return { muted: !!row };
+    }),
+
   ignoreList: protectedProcedure.query(async ({ ctx }) => {
     return ctx.db.ignoreEntry.findMany({
       where: { fromUserId: ctx.userId },
@@ -150,16 +161,20 @@ export const settingsRouter = router({
   addIgnore: protectedProcedure
     .input(z.object({ userId: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      return ctx.db.ignoreEntry.create({
-        data: { fromUserId: ctx.userId, toUserId: input.userId },
+      if (input.userId === ctx.userId) throw new TRPCError({ code: 'BAD_REQUEST' });
+      // Idempotent: a second tap or another device changes nothing
+      await ctx.db.ignoreEntry.upsert({
+        where: { fromUserId_toUserId: { fromUserId: ctx.userId, toUserId: input.userId } },
+        create: { fromUserId: ctx.userId, toUserId: input.userId },
+        update: {},
       });
+      return { muted: true };
     }),
 
   removeIgnore: protectedProcedure
     .input(z.object({ userId: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      return ctx.db.ignoreEntry.delete({
-        where: { fromUserId_toUserId: { fromUserId: ctx.userId, toUserId: input.userId } },
-      });
+      await ctx.db.ignoreEntry.deleteMany({ where: { fromUserId: ctx.userId, toUserId: input.userId } });
+      return { muted: false };
     }),
 });

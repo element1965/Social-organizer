@@ -195,7 +195,6 @@
       "joinedTitle": "Uusi osallistuminen",
       "joined": "Joku ilmoitti osallistumisesta tarpeeseesi",
       "incoming": "Vahvista, että tunnette toisenne",
-      "waiting": "Odotetaan vahvistusta",
       "mineTitle": "Sinun tarpeesi",
       "mineProgress": "Ilmoitettu {{collected}} / {{goal}}",
       "mineCollected": "Ilmoitettu {{collected}}",
@@ -224,7 +223,8 @@
         "names": "{{names}} ja {{count}} muuta",
         "more": "Näytä {{count}} lisää",
         "less": "Näytä vähemmän"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Piirisi alkaa sinusta.",
@@ -243,7 +243,8 @@
       "no": "Emme tunne toisiamme",
       "connected": "Olette nyt toistenne 1. kädenpuristus",
       "errGone": "Tämä tili on poistettu.",
-      "errResolved": "Tämä pyyntö on jo käsitelty."
+      "errResolved": "Tämä pyyntö on jo käsitelty.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "Ensimmäinen kädenpuristus",
@@ -269,9 +270,9 @@
       "added": "Verkostosi kasvoi: +{{count}}"
     },
     "waiting": {
-      "title": "Odotetaan vahvistusta: {{name}}",
       "text": "Kun {{name}} vahvistaa, että tunnette toisenne, tänne ilmestyvät ihmiset, jotka {{name}} tuntee, ja heidän tuttunsa.",
-      "remindText": "Hei {{name}}! Olen nyt Social Organizerissa. Vahvistatko, että tunnemme toisemme?"
+      "remindText": "Hei {{name}}! Olen nyt Social Organizerissa. Vahvistatko, että tunnemme toisemme?",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -569,7 +570,8 @@
     "notifyNewCollections": "Uudet tarpeet",
     "notifyNewCollectionsHint": "Kerro, kun joku, josta minulle voi tulla ilmoitus, ilmoittaa tarpeesta",
     "notifyMyEventsHint": "Tuttavuuspyynnöt ja osallistumisilmoitukset tarpeeseeni tulevat aina. Osallistumiset tulevat yhdessä viestissä.",
-    "telegramLinkMerged": "Telegram on yhdistetty. Olet aiemmalla tililläsi, ja tyhjä toinen tili poistettiin. Kirjaudu samalla tavalla muilla laitteillasi."
+    "telegramLinkMerged": "Telegram on yhdistetty. Olet aiemmalla tililläsi, ja tyhjä toinen tili poistettiin. Kirjaudu samalla tavalla muilla laitteillasi.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Usein kysytyt kysymykset",
@@ -675,11 +677,9 @@
   "invite": {
     "calls": "{{name}} kutsuu sinut",
     "say": "Kirjaudu sisään ja pyydä henkilöä {{name}} vahvistamaan, että tunnette toisenne.",
-    "sayQr": "Verkosto ihmisistä, jotka tuntevat toisensa henkilökohtaisesti. Kirjaudu sisään ennen QR-koodin vanhenemista ja vahvista heti, että tunnette toisenne ({{name}}).",
     "known": "Tunnemme toisemme",
     "notNow": "Ei nyt",
     "toCircle": "Piiriin",
-    "sentText": "Kun {{name}} vahvistaa, hänestä tulee 1. kädenpuristuksesi.",
     "connected": "Sinä ja {{name}} tunnette toisenne.",
     "failed": "Pyyntöä ei voitu lähettää. Yritä uudelleen.",
     "deadTitle": "Tämä linkki ei enää toimi",
@@ -690,10 +690,8 @@
     "ownText": "Tuttavasi liittyvät sen kautta. Lähetä se jollekulle, jonka tunnet henkilökohtaisesti.",
     "shareOwn": "Jaa linkki",
     "sayKnown": "Pyydä vahvistus henkilöltä {{name}} napauttamalla ”{{action}}”.",
-    "sayKnownQr": "Vahvista yhteys henkilöön {{name}} heti napauttamalla ”{{action}}”, kun QR-koodi on vielä voimassa.",
     "loadFailedTitle": "Kutsua ei voitu avata",
     "loadFailedText": "Yhteyttä ei näytä olevan. Linkki on tallessa. Yritä uudelleen.",
-    "waiting": "Odotetaan vahvistusta.",
     "network_one": "Henkilöllä {{name}} on {{n}} suora yhteys",
     "network_other": "Henkilöllä {{name}} on {{n}} suoraa yhteyttä",
     "invitation": "Kutsu",
@@ -703,7 +701,9 @@
       "usedTitle": "Tämä kutsu on jo käytetty",
       "usedText": "Kertakutsu toimii yhdelle henkilölle. Pyydä uusi linkki tai näytä QR-koodisi tavatessanne.",
       "notFoundTitle": "Linkkiä ei löytynyt",
-      "notFoundText": "Tarkista, että koko linkki kopioitiin, tai pyydä uusi."
+      "notFoundText": "Tarkista, että koko linkki kopioitiin, tai pyydä uusi.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Pyyntö lähetetty",
@@ -716,7 +716,9 @@
       "continueWeb": "Jatka selaimessa",
       "qrText": "Osoita puhelimen kameralla koodia – sovelluskauppa avautuu."
     },
-    "howItWorks": "Miten Social Organizer toimii"
+    "howItWorks": "Miten Social Organizer toimii",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1356,7 +1358,9 @@
     "pendingErrResolved": "Tähän pyyntöön on jo vastattu",
     "pendingErrNotYours": "Tämä pyyntö ei ole tälle Telegram-tilille",
     "responsesTitle": "Uutta osallistumista tarpeeseesi",
-    "responsesBody": "Uusia osallistumisilmoituksia: {{count}}. Avaa tarve nähdäksesi ne."
+    "responsesBody": "Uusia osallistumisilmoituksia: {{count}}. Avaa tarve nähdäksesi ne.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Jäsenet",
@@ -1510,8 +1514,6 @@
     },
     "seed": {
       "failed": "Tallennus ei onnistunut. Tarkista yhteys ja yritä uudelleen.",
-      "sent": "Pyyntö lähetetty.",
-      "sentText": "Kun {{name}} vahvistaa, hänestä tulee 1. kädenpuristuksesi.",
       "connected": "{{name}} on 1. kädenpuristuksesi.",
       "go": "Tallenna ja jatka",
       "name": "Nimeni",
@@ -1523,12 +1525,10 @@
     "haveTelegramLink": "Oletko jo käyttänyt Social Organizeria Telegramin kautta? Yhdistä Telegram"
   },
   "add": {
-    "linkLabel": "Linkkisi",
     "inPerson": "Kasvotusten",
     "share": "Jaa",
     "shareText": "{{name}} kutsuu sinut piiriinsä.",
     "shareError": "Jakaminen ei onnistunut. Yritä uudelleen.",
-    "rules": "Linkkisi avaavat ihmiset näkyvät täällä, ja sinä vahvistat, että tunnet heidät. Tapaamisessa elävä QR vahvistaa tuttavuuden heti.",
     "myQr": "Oma QR",
     "scan": "Skannaa",
     "arrivals": "Tulivat linkilläsi · {{count}}",
@@ -1540,13 +1540,11 @@
     "inCircleYesterday": "Piirissä eilisestä alkaen",
     "empty": "Kukaan ei ole vielä tullut linkilläsi. Lähetä se jollekulle, jonka tunnet henkilökohtaisesti.",
     "loadError": "Listaa ei voitu ladata.",
-    "qrHint": "Koodi kestää minuutin ja vahvistaa tuttavuuden heti: olette molemmat täällä. Sitten se uusiutuu itsestään.",
     "qrTimeLeft": "Aikaa jäljellä: {{time}}",
     "connectedHere": "Tässä luodut yhteydet: {{connections}}",
     "scanOther": "Skannaa toisen",
     "qrError": "Koodia ei voitu uudistaa. Napauta yrittääksesi uudelleen.",
     "aim": "Osoita henkilön QR-koodia",
-    "aimHint": "Näytöllä oleva elävä koodi vahvistaa heti. Tulostettu odottaa vahvistusta.",
     "showMine": "Näytä oma",
     "torch": "Salama",
     "noCameraTitle": "Ei kameraa",
@@ -1571,7 +1569,6 @@
     "resultHandshake": "Nyt 1. kädenpuristuksesi",
     "resultJoined": "Tunnette nyt toisenne",
     "resultAlready": "Olette jo samassa piirissä",
-    "resultPending": "Pyyntö lähetetty. {{name}} vahvistaa, että tunnette toisenne",
     "resultConfirmed": "Tuttavuus vahvistettu molemmin puolin",
     "nicknameHint": "Näin näet henkilön {{name}} graafissa ja listoissa. Vain sinä näet sen.",
     "know": "Tunnemme toisemme",
@@ -1584,21 +1581,23 @@
     "sortNew": "Uusimmat ensin",
     "sortName": "A–Ö",
     "showMore": "Näytä lisää · jäljellä {{total}}",
-    "editLink": "Muuta linkkiä",
-    "linkPlaceholder": "nimesi tai nimimerkkisi",
-    "linkEditHint": "vanhaa osoitetta käyttävät linkit lakkaavat toimimasta",
     "suggest": {
       "title": "Saatatte tuntea toisenne",
       "hint": "Ihmisiä, jotka tuttavasi tuntevat. Vahvista vain ne, jotka tunnet henkilökohtaisesti.",
       "mutual": "Yhteisiä tuttavia: {{count}}"
     },
-    "readyLine": "Omia yhteyksiä {{min}}: {{count}} / {{total}}"
+    "readyLine": "Omia yhteyksiä {{min}}: {{count}} / {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Etunimi",
     "lastName": "Sukunimi",
-    "yourLink": "Linkkisi",
-    "linkHint": "{{host}}/",
     "phone": "Puhelin",
     "email": "Sähköposti",
     "telegram": "Telegram",
@@ -1610,8 +1609,6 @@
     "deleteTitle": "Poistetaanko tili?",
     "deleteConfirm": "Poista pysyvästi",
     "keep": "Pidä",
-    "slugTaken": "Tämä linkki on jo varattu",
-    "slugInvalid": "3–30 merkkiä: kirjaimia, numeroita, _ ja -",
     "phoneInvalid": "Käytä +-merkkiä ja 10–15 numeroa",
     "nameRequired": "Kirjoita nimi",
     "changePhoto": "Vaihda kuva",
@@ -1650,11 +1647,6 @@
     "acquainted": "Tunnemme toisemme",
     "acquaintedHint": "Hän saa pyynnön ja vahvistaa, että tunnette toisenne.",
     "requestSent": "Pyyntö lähetetty",
-    "remove": "Poista piiristä",
-    "removeTitle": "Poistetaanko {{name}} piiristäsi?",
-    "removeBody": "Yhteys katoaa teiltä molemmilta. Ihmiset, jotka näit tämän henkilön kautta, katoavat graafista, ellei heihin ole toista reittiä. Aiemmat tarpeet säilyvät.",
-    "removeConfirm": "Poista",
-    "keep": "Pidä",
     "openNeed": "Avaa tarve",
     "shared": "Yhteinen osallistuminen",
     "noShared": "Ei vielä yhteistä osallistumista",
@@ -1675,13 +1667,15 @@
     "factsReported": "Ilmoitetut osallistumiset",
     "factsMarked": "Tekijöiden saaduksi merkitsemä",
     "factsNote": "Suljettujen tarpeiden osalta. Merkinnän tekee tarpeen tekijä; Social Organizer ei tarkista sitä.",
-    "requestDeclined": "Tuttavuutta ei vahvistettu. Jos tunnette toisenne, näyttäkää toisillenne QR-koodi tavatessanne.",
     "prevPerson": "Edellinen henkilö",
     "nextPerson": "Seuraava henkilö",
     "badgeCircle": "piirissä",
     "badgeIntention": "aikomus",
     "intentionIs": "Aikomus: {{amount}}",
-    "noSharedBody": "Kun jompikumpi osallistuu toisen tarpeeseen, se näkyy täällä."
+    "noSharedBody": "Kun jompikumpi osallistuu toisen tarpeeseen, se näkyy täällä.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Kysymykset ja vastaukset",
@@ -1878,6 +1872,10 @@
       "title": "{{name}}",
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

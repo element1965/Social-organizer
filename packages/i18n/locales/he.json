@@ -198,7 +198,6 @@
       "joinedTitle": "השתתפות חדשה",
       "joined": "מישהו דיווח על השתתפות בצורך שלכם",
       "incoming": "אשרו שאתם מכירים",
-      "waiting": "ממתינים לאישור",
       "mineTitle": "הצורך שלכם",
       "mineProgress": "דווחו {{collected}} מתוך {{goal}}",
       "mineCollected": "דווחו {{collected}}",
@@ -228,7 +227,8 @@
         "names": "{{names}} ועוד {{count}}",
         "more": "עוד {{count}}",
         "less": "להציג פחות"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "המעגל שלכם מתחיל בכם.",
@@ -247,7 +247,8 @@
       "no": "אנחנו לא מכירים",
       "connected": "עכשיו אתם לחיצת היד ה-1 זה של זה",
       "errGone": "החשבון הזה נמחק.",
-      "errResolved": "הבקשה הזו כבר טופלה."
+      "errResolved": "הבקשה הזו כבר טופלה.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "לחיצת היד ה-1",
@@ -274,9 +275,9 @@
       "added": "הרשת שלך גדלה: +{{count}}"
     },
     "waiting": {
-      "title": "ממתינים לאישור היכרות: {{name}}",
       "text": "אחרי ש־{{name}} יאשר או תאשר שאתם מכירים, יופיעו כאן האנשים ש־{{name}} מכיר או מכירה, וגם המכרים שלהם.",
-      "remindText": "היי {{name}}! עכשיו אני ב־Social Organizer. אפשר לאשר שאנחנו מכירים?"
+      "remindText": "היי {{name}}! עכשיו אני ב־Social Organizer. אפשר לאשר שאנחנו מכירים?",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -575,7 +576,8 @@
     "notifyNewCollections": "צרכים חדשים",
     "notifyNewCollectionsHint": "לספר לי כשמישהו שאפשר להודיע לי עליו מדווח על צורך",
     "notifyMyEventsHint": "בקשות חיבור והודעות על השתתפות בצורך שלי מגיעות תמיד. ההשתתפות מגיעה בהודעה אחת.",
-    "telegramLinkMerged": "Telegram מחובר. אתם בחשבון הקיים שלכם, והחשבון השני הריק הוסר. במכשירים האחרים התחברו באותה דרך."
+    "telegramLinkMerged": "Telegram מחובר. אתם בחשבון הקיים שלכם, והחשבון השני הריק הוסר. במכשירים האחרים התחברו באותה דרך.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "שאלות נפוצות",
@@ -681,11 +683,9 @@
   "invite": {
     "calls": "הזמנה מאת {{name}}",
     "say": "התחברו כדי לבקש מ{{name}} לאשר שאתם מכירים.",
-    "sayQr": "רשת של אנשים שמכירים זה את זה באופן אישי. אפשר לאשר מיד את ההיכרות עם {{name}} אם נכנסים לפני שתוקף קוד ה־QR פג.",
     "known": "אנחנו מכירים",
     "notNow": "לא עכשיו",
     "toCircle": "אל המעגל",
-    "sentText": "ברגע ש-{{name}} יאשר, זו תהיה לחיצת היד ה-1 שלכם.",
     "connected": "אתם ו-{{name}} מכירים.",
     "failed": "לא הצלחנו לשלוח את הבקשה. נסו שוב.",
     "deadTitle": "הקישור הזה כבר לא עובד",
@@ -696,10 +696,8 @@
     "ownText": "אנשים שאתם מכירים מצטרפים דרכו. שלחו אותו למישהו שאתם מכירים אישית.",
     "shareOwn": "שיתוף הקישור",
     "sayKnown": "לחיצה על ״{{action}}״ תשלח ל־{{name}} בקשה לאשר את ההיכרות.",
-    "sayKnownQr": "אפשר לאשר מיד את ההיכרות עם {{name}} בלחיצה על ״{{action}}״ לפני שתוקף קוד ה־QR פג.",
     "loadFailedTitle": "לא הצלחנו לפתוח את ההזמנה",
     "loadFailedText": "נראה שאין חיבור. הקישור נשמר, נסו שוב.",
-    "waiting": "ממתינים לאישור.",
     "network_one": "ל{{name}} יש {{n}} קשר ישיר",
     "network_two": "ל{{name}} יש {{n}} קשרים ישירים",
     "network_other": "ל{{name}} יש {{n}} קשרים ישירים",
@@ -710,7 +708,9 @@
       "usedTitle": "ההזמנה הזו כבר נוצלה",
       "usedText": "הזמנה חד-פעמית מיועדת לאדם אחד. בקשו קישור חדש או הציגו את קוד ה-QR שלכם במפגש.",
       "notFoundTitle": "הקישור לא נמצא",
-      "notFoundText": "בדקו שהקישור הועתק במלואו, או בקשו קישור חדש."
+      "notFoundText": "בדקו שהקישור הועתק במלואו, או בקשו קישור חדש.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "הבקשה נשלחה",
@@ -723,7 +723,9 @@
       "continueWeb": "להמשיך בדפדפן",
       "qrText": "כוונו את מצלמת הטלפון לקוד — תיפתח חנות האפליקציות."
     },
-    "howItWorks": "איך Social Organizer עובד"
+    "howItWorks": "איך Social Organizer עובד",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1369,7 +1371,9 @@
     "pendingErrResolved": "כבר ענו על הבקשה הזו",
     "pendingErrNotYours": "הבקשה הזו אינה לחשבון Telegram הזה",
     "responsesTitle": "השתתפות חדשה בצורך שלכם",
-    "responsesBody": "הודעות חדשות על השתתפות: {{count}}. פתחו את הצורך כדי לראות."
+    "responsesBody": "הודעות חדשות על השתתפות: {{count}}. פתחו את הצורך כדי לראות.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "חברים",
@@ -1526,8 +1530,6 @@
     },
     "seed": {
       "failed": "לא הצלחנו לשמור. בדקו את החיבור ונסו שוב.",
-      "sent": "הבקשה נשלחה.",
-      "sentText": "ברגע ש-{{name}} יאשר, זו תהיה לחיצת היד ה-1 שלכם.",
       "connected": "{{name}} הוא לחיצת היד ה-1 שלכם.",
       "go": "שמירה והמשך",
       "name": "השם שלי",
@@ -1539,12 +1541,10 @@
     "haveTelegramLink": "כבר השתמשתם ב-Social Organizer דרך Telegram? חברו את Telegram"
   },
   "add": {
-    "linkLabel": "הקישור שלכם",
     "inPerson": "במפגש פנים אל פנים",
     "share": "שיתוף",
     "shareText": "{{name}} מזמין אתכם למעגל.",
     "shareError": "לא הצלחנו לשתף. נסו שוב.",
-    "rules": "מי שפותח את הקישור שלכם מופיע כאן, ואתם מאשרים שאתם מכירים. QR חי בפגישה מאשר את ההיכרות מיד.",
     "myQr": "ה-QR שלי",
     "scan": "סריקה",
     "arrivals": "הגיעו דרך הקישור שלכם · {{count}}",
@@ -1556,13 +1556,11 @@
     "inCircleYesterday": "במעגל מאתמול",
     "empty": "עדיין אף אחד לא הגיע דרך הקישור שלכם. שלחו אותו למישהו שאתם מכירים אישית.",
     "loadError": "לא הצלחנו לטעון את הרשימה.",
-    "qrHint": "הקוד חי דקה ומאשר את ההיכרות מיד: שניכם כאן. אחר כך הוא מתרענן לבד.",
     "qrTimeLeft": "זמן שנותר: {{time}}",
     "connectedHere": "קשרים שנוצרו כאן: {{connections}}",
     "scanOther": "סריקת קוד של מישהו אחר",
     "qrError": "לא הצלחנו לרענן את הקוד. לחצו כדי לנסות שוב.",
     "aim": "כוונו אל ה-QR של האדם",
-    "aimHint": "קוד חי על מסך מאשר מיד. קוד מודפס ממתין לאישור.",
     "showMine": "הצגת שלי",
     "torch": "פנס",
     "noCameraTitle": "אין מצלמה",
@@ -1587,7 +1585,6 @@
     "resultHandshake": "עכשיו לחיצת היד ה-1 שלכם",
     "resultJoined": "עכשיו אתם מכירים",
     "resultAlready": "אתם כבר באותו מעגל",
-    "resultPending": "הבקשה נשלחה. {{name}} יאשר שאתם מכירים",
     "resultConfirmed": "ההיכרות אושרה משני הצדדים",
     "nicknameHint": "ככה תראו את {{name}} בגרף וברשימות. רק אתם רואים את זה.",
     "know": "אנחנו מכירים",
@@ -1601,21 +1598,23 @@
     "sortNew": "החדשים קודם",
     "sortName": "א–ת",
     "showMore": "להציג עוד · נשארו {{total}}",
-    "editLink": "שינוי הקישור",
-    "linkPlaceholder": "השם או הכינוי שלכם",
-    "linkEditHint": "קישורים עם הכתובת הישנה יפסיקו לעבוד",
     "suggest": {
       "title": "אולי אתם מכירים",
       "hint": "אנשים שהמכרים שלכם מכירים. אשרו רק את מי שאתם מכירים אישית.",
       "mutual": "מכרים משותפים: {{count}}"
     },
-    "readyLine": "יש להם {{min}} קשרים משלהם: {{count}} מתוך {{total}}"
+    "readyLine": "יש להם {{min}} קשרים משלהם: {{count}} מתוך {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "שם פרטי",
     "lastName": "שם משפחה",
-    "yourLink": "הקישור שלכם",
-    "linkHint": "{{host}}/",
     "phone": "טלפון",
     "email": "דוא״ל",
     "telegram": "Telegram",
@@ -1627,8 +1626,6 @@
     "deleteTitle": "למחוק את החשבון?",
     "deleteConfirm": "מחיקה לתמיד",
     "keep": "השארה",
-    "slugTaken": "הקישור הזה כבר תפוס",
-    "slugInvalid": "3 עד 30 תווים: אותיות, ספרות, _ ו-",
     "phoneInvalid": "השתמשו ב-+ וב-10–15 ספרות",
     "nameRequired": "הזינו שם",
     "changePhoto": "שינוי תמונה",
@@ -1671,11 +1668,6 @@
     "acquainted": "אנחנו מכירים",
     "acquaintedHint": "האדם יקבל בקשה ויאשר שאתם מכירים.",
     "requestSent": "הבקשה נשלחה",
-    "remove": "הסרה מהמעגל",
-    "removeTitle": "להסיר את {{name}} מהמעגל?",
-    "removeBody": "הקשר נעלם לשני הצדדים. אנשים שראיתם דרך האדם הזה ייעלמו מהגרף, אלא אם יש אליהם דרך אחרת. צרכים קודמים נשארים.",
-    "removeConfirm": "הסרה",
-    "keep": "השארה",
     "openNeed": "פתיחת הצורך",
     "shared": "השתתפות משותפת",
     "noShared": "עדיין אין השתתפות משותפת",
@@ -1696,13 +1688,15 @@
     "factsReported": "דיווחי השתתפות",
     "factsMarked": "סומן כהתקבל על ידי היוצרים",
     "factsNote": "לגבי צרכים סגורים. הסימון נעשה על ידי יוצר הצורך; Social Organizer אינו בודק אותו.",
-    "requestDeclined": "ההיכרות לא אושרה. אם אתם מכירים, הראו זה לזה את קוד ה־QR כשאתם נפגשים.",
     "prevPerson": "האדם הקודם",
     "nextPerson": "האדם הבא",
     "badgeCircle": "במעגל",
     "badgeIntention": "כוונה",
     "intentionIs": "כוונה: {{amount}}",
-    "noSharedBody": "כשאחד מכם משתתף בצורך של האחר, ההשתתפות תופיע כאן."
+    "noSharedBody": "כשאחד מכם משתתף בצורך של האחר, ההשתתפות תופיע כאן.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "שאלות ותשובות",
@@ -1900,6 +1894,10 @@
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_two": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

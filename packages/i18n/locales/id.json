@@ -192,7 +192,6 @@
       "joinedTitle": "Partisipasi baru",
       "joined": "Seseorang menyampaikan partisipasi pada kebutuhan Anda",
       "incoming": "Konfirmasi bahwa Anda saling mengenal",
-      "waiting": "Menunggu konfirmasi",
       "mineTitle": "Kebutuhan Anda",
       "mineProgress": "{{collected}} dari {{goal}} dinyatakan",
       "mineCollected": "{{collected}} dinyatakan",
@@ -220,7 +219,8 @@
         "names": "{{names}} dan {{count}} lainnya",
         "more": "{{count}} lainnya",
         "less": "Ciutkan"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Lingkaran Anda dimulai dari Anda.",
@@ -239,7 +239,8 @@
       "no": "Kami tidak saling mengenal",
       "connected": "Anda sekarang menjadi jabat tangan ke-1 satu sama lain",
       "errGone": "Akun ini telah dihapus.",
-      "errResolved": "Permintaan ini sudah ditangani."
+      "errResolved": "Permintaan ini sudah ditangani.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "Jabat tangan ke-1",
@@ -264,9 +265,9 @@
       "added": "Jaringan Anda bertambah: +{{count}}"
     },
     "waiting": {
-      "title": "Menunggu konfirmasi {{name}}",
       "text": "Setelah {{name}} mengonfirmasi bahwa kalian saling kenal, orang-orang yang dikenal {{name}} dan kenalan mereka akan muncul di sini.",
-      "remindText": "Halo {{name}}! Aku sekarang sudah di Social Organizer. Tolong konfirmasi bahwa kita saling kenal, ya."
+      "remindText": "Halo {{name}}! Aku sekarang sudah di Social Organizer. Tolong konfirmasi bahwa kita saling kenal, ya.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -563,7 +564,8 @@
     "notifyNewCollections": "Kebutuhan baru",
     "notifyNewCollectionsHint": "Beri tahu saya saat seseorang yang boleh saya terima notifikasinya menyampaikan kebutuhan",
     "notifyMyEventsHint": "Permintaan perkenalan dan pesan partisipasi pada kebutuhan saya selalu datang. Partisipasi datang dalam satu pesan.",
-    "telegramLinkMerged": "Telegram terhubung. Anda berada di akun lama Anda; akun kedua yang kosong sudah dihapus. Di perangkat lain, masuk dengan cara yang sama."
+    "telegramLinkMerged": "Telegram terhubung. Anda berada di akun lama Anda; akun kedua yang kosong sudah dihapus. Di perangkat lain, masuk dengan cara yang sama.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "FAQ",
@@ -669,11 +671,9 @@
   "invite": {
     "calls": "{{name}} mengundang Anda",
     "say": "Masuk untuk meminta {{name}} mengonfirmasi bahwa kalian saling kenal.",
-    "sayQr": "Jaringan orang-orang yang saling mengenal secara langsung. Masuk sebelum kode QR kedaluwarsa untuk langsung mengonfirmasi bahwa kamu mengenal {{name}}.",
     "known": "Kami saling mengenal",
     "notNow": "Tidak sekarang",
     "toCircle": "Ke lingkaran",
-    "sentText": "Setelah {{name}} mengonfirmasi, mereka menjadi jabat tangan ke-1 Anda.",
     "connected": "Anda dan {{name}} saling mengenal.",
     "failed": "Tidak dapat mengirim permintaan. Silakan coba lagi.",
     "deadTitle": "Tautan ini tidak lagi berfungsi",
@@ -684,10 +684,8 @@
     "ownText": "Orang yang Anda kenal bergabung lewat tautan ini. Kirimkan ke seseorang yang Anda kenal secara pribadi.",
     "shareOwn": "Bagikan tautan",
     "sayKnown": "Ketuk “{{action}}” untuk meminta konfirmasi dari {{name}}.",
-    "sayKnownQr": "Ketuk “{{action}}” sebelum kode QR kedaluwarsa untuk langsung mengonfirmasi hubunganmu dengan {{name}}.",
     "loadFailedTitle": "Tidak dapat membuka undangan",
     "loadFailedText": "Sepertinya tidak ada koneksi. Tautan tersimpan; silakan coba lagi.",
-    "waiting": "Menunggu konfirmasi.",
     "network_other": "{{name}} punya {{n}} hubungan langsung",
     "invitation": "Undangan",
     "dead": {
@@ -696,7 +694,9 @@
       "usedTitle": "Undangan ini sudah dipakai",
       "usedText": "Undangan sekali pakai hanya untuk satu orang. Minta tautan baru atau tunjukkan QR Anda saat bertemu.",
       "notFoundTitle": "Tautan tidak ditemukan",
-      "notFoundText": "Pastikan tautan disalin lengkap, atau minta tautan baru."
+      "notFoundText": "Pastikan tautan disalin lengkap, atau minta tautan baru.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Permintaan terkirim",
@@ -709,7 +709,9 @@
       "continueWeb": "Lanjutkan di browser",
       "qrText": "Arahkan kamera ponsel ke kode — toko aplikasi akan terbuka."
     },
-    "howItWorks": "Cara kerja Social Organizer"
+    "howItWorks": "Cara kerja Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1343,7 +1345,9 @@
     "pendingErrResolved": "Permintaan ini sudah dijawab",
     "pendingErrNotYours": "Permintaan ini bukan untuk akun Telegram ini",
     "responsesTitle": "Partisipasi baru pada kebutuhan Anda",
-    "responsesBody": "Pesan partisipasi baru: {{count}}. Buka kebutuhan untuk melihatnya."
+    "responsesBody": "Pesan partisipasi baru: {{count}}. Buka kebutuhan untuk melihatnya.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Anggota",
@@ -1494,8 +1498,6 @@
     },
     "seed": {
       "failed": "Tidak dapat menyimpan. Periksa koneksi dan coba lagi.",
-      "sent": "Permintaan terkirim.",
-      "sentText": "Setelah {{name}} mengonfirmasi, mereka menjadi jabat tangan ke-1 Anda.",
       "connected": "{{name}} adalah jabat tangan ke-1 Anda.",
       "go": "Simpan dan lanjutkan",
       "name": "Nama saya",
@@ -1507,12 +1509,10 @@
     "haveTelegramLink": "Pernah memakai Social Organizer lewat Telegram? Hubungkan"
   },
   "add": {
-    "linkLabel": "Tautan Anda",
     "inPerson": "Saat bertemu",
     "share": "Bagikan",
     "shareText": "{{name}} mengundang Anda ke lingkarannya.",
     "shareError": "Tidak dapat membagikan. Coba lagi.",
-    "rules": "Orang yang membuka tautan Anda muncul di sini, dan Anda mengonfirmasi bahwa Anda saling mengenal. QR langsung saat bertemu mengonfirmasi kenalan seketika.",
     "myQr": "QR saya",
     "scan": "Pindai",
     "arrivals": "Datang lewat tautan Anda · {{count}}",
@@ -1524,13 +1524,11 @@
     "inCircleYesterday": "Di lingkaran sejak kemarin",
     "empty": "Belum ada yang datang lewat tautan Anda. Kirimkan ke orang yang Anda kenal secara pribadi.",
     "loadError": "Tidak dapat memuat daftar.",
-    "qrHint": "Kode berlaku semenit dan mengonfirmasi kenalan seketika: Anda berdua ada di sini. Lalu kode diperbarui sendiri.",
     "qrTimeLeft": "Waktu tersisa: {{time}}",
     "connectedHere": "Koneksi yang dibuat di sini: {{connections}}",
     "scanOther": "Pindai milik mereka",
     "qrError": "Tidak dapat memperbarui kode. Ketuk untuk mencoba lagi.",
     "aim": "Arahkan ke QR orang tersebut",
-    "aimHint": "Kode langsung di layar mengonfirmasi seketika. Kode cetak menunggu konfirmasi.",
     "showMine": "Tampilkan milik saya",
     "torch": "Lampu",
     "noCameraTitle": "Tidak ada kamera",
@@ -1555,7 +1553,6 @@
     "resultHandshake": "Sekarang jabat tangan ke-1 Anda",
     "resultJoined": "Anda saling mengenal sekarang",
     "resultAlready": "Anda sudah berada di lingkaran yang sama",
-    "resultPending": "Permintaan terkirim. {{name}} akan mengonfirmasi bahwa Anda saling mengenal",
     "resultConfirmed": "Kenalan dikonfirmasi kedua belah pihak",
     "nicknameHint": "Begini Anda akan melihat {{name}} di graf dan daftar. Hanya Anda yang bisa melihatnya.",
     "know": "Kami saling mengenal",
@@ -1567,21 +1564,23 @@
     "sortNew": "Terbaru dulu",
     "sortName": "A–Z",
     "showMore": "Tampilkan lagi · sisa {{total}}",
-    "editLink": "Ubah tautan",
-    "linkPlaceholder": "nama atau nama panggilan Anda",
-    "linkEditHint": "tautan dengan alamat lama akan berhenti berfungsi",
     "suggest": {
       "title": "Mungkin kalian saling kenal",
       "hint": "Orang yang dikenal oleh kenalan Anda. Konfirmasi hanya yang Anda kenal secara pribadi.",
       "mutual": "Kenalan bersama: {{count}}"
     },
-    "readyLine": "Punya {{min}} koneksi sendiri: {{count}} dari {{total}}"
+    "readyLine": "Punya {{min}} koneksi sendiri: {{count}} dari {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Nama depan",
     "lastName": "Nama belakang",
-    "yourLink": "Tautan Anda",
-    "linkHint": "{{host}}/",
     "phone": "Telepon",
     "email": "Email",
     "telegram": "Telegram",
@@ -1593,8 +1592,6 @@
     "deleteTitle": "Hapus akun?",
     "deleteConfirm": "Hapus selamanya",
     "keep": "Pertahankan",
-    "slugTaken": "Tautan itu sudah dipakai",
-    "slugInvalid": "3 hingga 30 karakter: huruf, angka, _ dan -",
     "phoneInvalid": "Gunakan + dan 10–15 digit",
     "nameRequired": "Masukkan nama",
     "changePhoto": "Ubah foto",
@@ -1629,11 +1626,6 @@
     "acquainted": "Kami saling mengenal",
     "acquaintedHint": "Mereka akan menerima permintaan dan mengonfirmasi bahwa Anda saling mengenal.",
     "requestSent": "Permintaan terkirim",
-    "remove": "Hapus dari lingkaran",
-    "removeTitle": "Hapus {{name}} dari lingkaran Anda?",
-    "removeBody": "Koneksi hilang untuk Anda berdua. Orang yang Anda lihat melalui orang ini keluar dari graf, kecuali ada jalur lain ke mereka. Kebutuhan lampau tetap ada.",
-    "removeConfirm": "Hapus",
-    "keep": "Pertahankan",
     "openNeed": "Buka kebutuhan",
     "shared": "Partisipasi bersama",
     "noShared": "Belum ada partisipasi bersama",
@@ -1654,13 +1646,15 @@
     "factsReported": "Partisipasi dinyatakan",
     "factsMarked": "Ditandai diterima oleh penulis",
     "factsNote": "Untuk Kebutuhan yang sudah ditutup. Tanda ini diberikan oleh penulis Kebutuhan; Social Organizer tidak memeriksanya.",
-    "requestDeclined": "Perkenalan tidak dikonfirmasi. Jika kalian saling kenal, tunjukkan kode QR satu sama lain saat bertemu.",
     "prevPerson": "Orang sebelumnya",
     "nextPerson": "Orang berikutnya",
     "badgeCircle": "di lingkarannya",
     "badgeIntention": "niat",
     "intentionIs": "Niat: {{amount}}",
-    "noSharedBody": "Jika salah satu dari Anda berpartisipasi dalam kebutuhan yang lain, partisipasi itu muncul di sini."
+    "noSharedBody": "Jika salah satu dari Anda berpartisipasi dalam kebutuhan yang lain, partisipasi itu muncul di sini.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Pertanyaan dan jawaban",
@@ -1856,6 +1850,10 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { TRPCError } from '@trpc/server';
+import { livePendingWhere } from '../services/connection-request.service.js';
 import { router, protectedProcedure, paginationInput } from '../trpc.js';
 import { dismissNeedRequests, dismissRequestEntries, NEED_REQUEST_TYPES, recordOpened } from '../services/notify-routing.service.js';
 import { VISIBLE_RINGS } from '../services/network.service.js';
@@ -181,7 +182,7 @@ export const notificationRouter = router({
         select: { collectionId: true },
       }),
       waitingNeedRenewals(ctx.db, ctx.userId),
-      ctx.db.pendingConnection.count({ where: { toUserId: ctx.userId, status: 'PENDING' } }),
+      ctx.db.pendingConnection.count({ where: livePendingWhere({ toUserId: ctx.userId }) }),
     ]);
     return { needs: needRows.length + renewals.length, incoming };
   }),

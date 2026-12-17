@@ -564,6 +564,8 @@ model PendingConnection {
   requesterDismissedAt DateTime?
   /// Where the request came from (CONNECTION_SOURCES); copied to the connection when it is confirmed
   source     String?
+  /// A request sent from a Need page: copied to Connection.viaCollectionId when the author confirms. No FK.
+  viaCollectionId String?
 
   fromUser User @relation("pendingFrom", fields: [fromUserId], references: [id], onDelete: Cascade)
   toUser   User @relation("pendingTo", fields: [toUserId], references: [id], onDelete: Cascade)

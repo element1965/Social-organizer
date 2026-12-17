@@ -1,6 +1,7 @@
 import type { PrismaClient } from '@so/db';
 import { getGraph } from './graph-cache.service.js';
 import { ACCEPTED_RECENT_MS, SEEN_GRACE_MS } from '../routers/pending.router.js';
+import { livePendingWhere } from './connection-request.service.js';
 
 /**
  * "What changed" for an open app: one light request instead of a timer per list. Every group below is a
@@ -89,12 +90,12 @@ export async function getPulse(db: PrismaClient, userId: string): Promise<Pulse>
       JOIN collections c ON c.id = n."collectionId"
       WHERE n."userId" = ${userId} AND n.status IN ('UNREAD', 'READ')`,
     db.pendingConnection.aggregate({
-      where: { toUserId: userId, status: 'PENDING' },
+      where: livePendingWhere({ toUserId: userId }),
       _count: { _all: true },
       _max: { createdAt: true },
     }),
     db.pendingConnection.aggregate({
-      where: { fromUserId: userId, status: 'PENDING' },
+      where: livePendingWhere({ fromUserId: userId }),
       _count: { _all: true },
       _max: { createdAt: true },
     }),

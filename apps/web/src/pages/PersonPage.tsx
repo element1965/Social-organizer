@@ -18,7 +18,6 @@ import { Input } from '../components/ui2/Input';
 import { Screen } from '../components/ui2/Screen';
 import { PathChain } from '../components/person/PathChain';
 import { contactHref } from '../components/person/contactHref';
-import { Sheet } from '../components/ui2/Sheet';
 import { AdminPersonPanel } from '../components/admin/AdminPersonPanel';
 import { formatIsolatedMoney, formatMoney } from '../components/ui2/format';
 import { SocialIcon } from '../components/ui/social-icons';
@@ -102,13 +101,16 @@ function PersonScreen() {
       void utils.pending.directStatus.invalidate({ targetUserId: id });
     },
   });
-  const revoke = trpc.connection.revoke.useMutation({
-    meta: { notifyOnError: false },
-    onSuccess: () => {
-      void refreshNetwork(utils);
-      navigate('/');
-    },
-  });
+  // A confirmed acquaintance is not removed (owner decision 2026-12-17): the person can only be muted,
+  // which stops notifications about their Needs. Server: settings.addIgnore / removeIgnore (IgnoreEntry).
+  const muted = trpc.settings.isIgnored.useQuery({ userId: id }, { enabled: ring1 });
+  const mute = trpc.settings.addIgnore.useMutation({ meta: { notifyOnError: false } });
+  const unmute = trpc.settings.removeIgnore.useMutation({ meta: { notifyOnError: false } });
+  const setMuted = (next: boolean) => {
+    utils.settings.isIgnored.setData({ userId: id }, { muted: next });
+    void (next ? mute : unmute).mutateAsync({ userId: id }).catch(() => undefined)
+      .finally(() => void utils.settings.isIgnored.invalidate({ userId: id }));
+  };
 
   // Keep the contacts of a direct connection for the offline copy: exactly what the server just showed this viewer
   const myId = useAuth((s) => s.userId);
@@ -122,7 +124,6 @@ function PersonScreen() {
   const [draft, setDraft] = useState<string | null>(null);
   const [contactsOpen, setContactsOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
-  const [removeOpen, setRemoveOpen] = useState(false);
   const draftRef = useRef('');
   const savedRef = useRef<string | null>(null);
   const ringRef = useRef(false);
@@ -336,7 +337,7 @@ function PersonScreen() {
         <div className="mt-5">
           {declined ? (
             <p className="rounded-lg bg-surface px-4 py-3 text-body-s font-semibold text-ink-muted shadow-card">
-              {t('person.requestDeclined')}
+              {t('person.requestDeclinedFinal')}
             </p>
           ) : requestSent ? (
             <div className="flex items-center gap-3 rounded-lg bg-care-soft py-1 ps-4 pe-1">
@@ -456,29 +457,21 @@ function PersonScreen() {
         <AdminPersonPanel userId={id} createdAt={person.createdAt} remainingBudget={person.remainingBudget} />
       ) : null}
 
-      {ring1 ? (
-        <Button variant="textDanger" className="mt-8" onClick={() => { revoke.reset(); setRemoveOpen(true); }}>
-          {t('person.remove')}
-        </Button>
+      {ring1 && !deleted ? (
+        <>
+          <Group className="mt-8">
+            <Row
+              title={t('person.mute', { name: display })}
+              variant="toggle"
+              checked={muted.data?.muted ?? false}
+              disabled={!muted.isSuccess}
+              onCheckedChange={setMuted}
+            />
+          </Group>
+          <p className="mt-2 px-1 text-caption font-semibold text-ink-muted">{t('person.muteHint')}</p>
+          <ActionError error={mute.error ?? unmute.error} />
+        </>
       ) : null}
-
-      <Sheet
-        open={removeOpen}
-        onClose={() => setRemoveOpen(false)}
-        title={t('person.removeTitle', { name: display })}
-        description={t('person.removeBody')}
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setRemoveOpen(false)}>{t('person.keep')}</Button>
-            <Button variant="danger" loading={revoke.isPending} onClick={() => revoke.mutate({ targetUserId: id })}>
-              {t('person.removeConfirm')}
-            </Button>
-          </>
-        }
-      >
-        {/* Inside the sheet: under it the line was hidden by the backdrop */}
-        <ActionError error={revoke.error} className="mt-0" />
-      </Sheet>
     </Screen>
   );
 }

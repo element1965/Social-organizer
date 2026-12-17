@@ -201,7 +201,6 @@
       "joinedTitle": "Nová účast",
       "joined": "Někdo oznámil účast ve vaší potřebě",
       "incoming": "Potvrďte, že se znáte",
-      "waiting": "Čekáme na potvrzení",
       "mineTitle": "Vaše potřeba",
       "mineProgress": "Uvedeno {{collected}} z {{goal}}",
       "mineCollected": "Uvedeno {{collected}}",
@@ -232,7 +231,8 @@
         "names": "{{names}} a další {{count}}",
         "more": "Další {{count}}",
         "less": "Zobrazit méně"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Váš kruh začíná u vás.",
@@ -251,7 +251,8 @@
       "no": "Neznáme se",
       "connected": "Teď jste si navzájem 1. podání ruky",
       "errGone": "Tento účet byl smazán.",
-      "errResolved": "Tahle žádost už je vyřízená."
+      "errResolved": "Tahle žádost už je vyřízená.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "První podání ruky",
@@ -279,9 +280,9 @@
       "added": "Síť vyrostla: +{{count}}"
     },
     "waiting": {
-      "title": "Čekáme, až {{name}} potvrdí známost",
       "text": "Až {{name}} potvrdí, že se znáte, objeví se tu lidé, které zná {{name}}, a jejich známí.",
-      "remindText": "Ahoj, {{name}}! Už jsem v Social Organizer. Potvrď prosím, že se známe."
+      "remindText": "Ahoj, {{name}}! Už jsem v Social Organizer. Potvrď prosím, že se známe.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite",
     "growth": {
@@ -581,7 +582,8 @@
     "notifyNewCollections": "Nové potřeby",
     "notifyNewCollectionsHint": "Dát vědět, když potřebu oznámí někdo, o kom mi mohou chodit oznámení",
     "notifyMyEventsHint": "Žádosti o připojení a oznámení o účasti v mé potřebě chodí vždy. Účast přijde jedním oznámením.",
-    "telegramLinkMerged": "Telegram je propojen. Jste ve svém dosavadním účtu, prázdný druhý účet byl odstraněn. Na dalších zařízeních se přihlaste stejným způsobem."
+    "telegramLinkMerged": "Telegram je propojen. Jste ve svém dosavadním účtu, prázdný druhý účet byl odstraněn. Na dalších zařízeních se přihlaste stejným způsobem.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Otázky a odpovědi",
@@ -687,11 +689,9 @@
   "invite": {
     "calls": "{{name}} vás zve",
     "say": "Přihlaste se a požádejte o potvrzení, že se s {{name}} znáte.",
-    "sayQr": "Síť lidí, kteří se osobně znají. Přihlaste se, dokud je QR kód platný, a potvrďte hned, že se s {{name}} znáte.",
     "known": "Známe se",
     "notNow": "Teď ne",
     "toCircle": "Do kruhu",
-    "sentText": "Až {{name}} potvrdí, stane se vaším 1. podáním ruky.",
     "connected": "Vy a {{name}} se znáte.",
     "failed": "Žádost se nepodařilo odeslat. Zkuste to znovu.",
     "deadTitle": "Tento odkaz už nefunguje",
@@ -702,10 +702,8 @@
     "ownText": "Přes něj k vám přijdou lidé, které znáte. Pošlete ho někomu, koho znáte osobně.",
     "shareOwn": "Sdílet odkaz",
     "sayKnown": "Klepněte na „{{action}}“ a požádejte {{name}} o potvrzení.",
-    "sayKnownQr": "Klepněte na „{{action}}“, dokud je QR kód platný, a potvrďte hned spojení s {{name}}.",
     "loadFailedTitle": "Pozvánku se nepodařilo otevřít",
     "loadFailedText": "Vypadá to, že nejste připojeni. Odkaz je uložený, zkuste to znovu.",
-    "waiting": "Čekáme na potvrzení.",
     "network_few": "{{name}} má {{n}} přímá spojení",
     "network_many": "{{name}} má {{n}} přímých spojení",
     "network_one": "{{name}} má {{n}} přímé spojení",
@@ -717,7 +715,9 @@
       "usedTitle": "Tato pozvánka už byla použita",
       "usedText": "Jednorázová pozvánka funguje pro jednoho člověka. Požádejte o nový odkaz nebo ukažte svůj QR při setkání.",
       "notFoundTitle": "Odkaz nenalezen",
-      "notFoundText": "Zkontrolujte, že je odkaz zkopírovaný celý, nebo požádejte o nový."
+      "notFoundText": "Zkontrolujte, že je odkaz zkopírovaný celý, nebo požádejte o nový.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Žádost odeslána",
@@ -730,7 +730,9 @@
       "continueWeb": "Pokračovat v prohlížeči",
       "qrText": "Namiřte fotoaparát telefonu na kód — otevře se obchod s aplikacemi."
     },
-    "howItWorks": "Jak funguje Social Organizer"
+    "howItWorks": "Jak funguje Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1382,7 +1384,9 @@
     "pendingErrResolved": "Na tuto žádost už bylo odpovězeno",
     "pendingErrNotYours": "Tato žádost není pro tento účet Telegram",
     "responsesTitle": "Nová účast ve vaší potřebě",
-    "responsesBody": "Nových oznámení o účasti: {{count}}. Otevřete potřebu a podívejte se."
+    "responsesBody": "Nových oznámení o účasti: {{count}}. Otevřete potřebu a podívejte se.",
+    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
+    "pendingErrExpired": "This request has expired: it was open for 24 hours"
   },
   "cluster": {
     "members": "Členové",
@@ -1542,8 +1546,6 @@
     },
     "seed": {
       "failed": "Nepodařilo se uložit. Zkontrolujte připojení a zkuste to znovu.",
-      "sent": "Žádost odeslána.",
-      "sentText": "Až {{name}} potvrdí, stane se vaším 1. podáním ruky.",
       "connected": "{{name}} je vaše 1. podání ruky.",
       "go": "Uložit a pokračovat",
       "name": "Moje jméno",
@@ -1555,12 +1557,10 @@
     "haveTelegramLink": "Už jste se přihlašovali přes Telegram? Propojte ho"
   },
   "add": {
-    "linkLabel": "Váš odkaz",
     "inPerson": "Osobně",
     "share": "Sdílet",
     "shareText": "{{name}} vás zve do svého kruhu.",
     "shareError": "Nepodařilo se sdílet. Zkuste to znovu.",
-    "rules": "Kdo otevře váš odkaz, objeví se tady a vy potvrdíte, že se znáte. Živý QR při setkání známost potvrdí hned.",
     "myQr": "Můj QR",
     "scan": "Skenovat",
     "arrivals": "Přišli přes váš odkaz · {{count}}",
@@ -1572,13 +1572,11 @@
     "inCircleYesterday": "V kruhu od včerejška",
     "empty": "Přes váš odkaz zatím nikdo nepřišel. Pošlete ho někomu, koho znáte osobně.",
     "loadError": "Seznam se nepodařilo načíst.",
-    "qrHint": "Kód platí minutu a známost potvrdí hned: jste tu oba. Pak se sám obnoví.",
     "qrTimeLeft": "Zbývající čas: {{time}}",
     "connectedHere": "Zde navázaná spojení: {{connections}}",
     "scanOther": "Skenovat cizí",
     "qrError": "Kód se nepodařilo obnovit. Klepněte a zkuste to znovu.",
     "aim": "Namiřte na QR člověka",
-    "aimHint": "Živý kód z obrazovky potvrdí známost hned. Vytištěný až po potvrzení.",
     "showMine": "Ukázat můj",
     "torch": "Svítilna",
     "noCameraTitle": "Žádný foťák",
@@ -1603,7 +1601,6 @@
     "resultHandshake": "Teď vaše 1. podání ruky",
     "resultJoined": "Teď se znáte",
     "resultAlready": "Už jste ve stejném kruhu",
-    "resultPending": "Žádost odeslána. {{name}} potvrdí, že se znáte",
     "resultConfirmed": "Známost je potvrzená z obou stran",
     "nicknameHint": "Tak budete {{name}} vidět v grafu a v seznamech. Vidíte to jen vy.",
     "know": "Známe se",
@@ -1618,21 +1615,23 @@
     "sortNew": "Nejnovější",
     "sortName": "A–Z",
     "showMore": "Zobrazit další · zbývá {{total}}",
-    "editLink": "Změnit odkaz",
-    "linkPlaceholder": "vaše jméno nebo přezdívka",
-    "linkEditHint": "odkazy se starou adresou přestanou fungovat",
     "suggest": {
       "title": "Možná se znáte",
       "hint": "Lidé, které znají vaši známí. Potvrzujte jen ty, které znáte osobně.",
       "mutual": "Společní známí: {{count}}"
     },
-    "readyLine": "Mají {{min}} vlastních spojení: {{count}} z {{total}}"
+    "readyLine": "Mají {{min}} vlastních spojení: {{count}} z {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Jméno",
     "lastName": "Příjmení",
-    "yourLink": "Váš odkaz",
-    "linkHint": "{{host}}/",
     "phone": "Telefon",
     "email": "E-mail",
     "telegram": "Telegram",
@@ -1644,8 +1643,6 @@
     "deleteTitle": "Smazat účet?",
     "deleteConfirm": "Smazat navždy",
     "keep": "Ponechat",
-    "slugTaken": "Tento odkaz už je zabraný",
-    "slugInvalid": "3 až 30 znaků: písmena, číslice, _ a -",
     "phoneInvalid": "Použijte + a 10–15 číslic",
     "nameRequired": "Zadejte jméno",
     "changePhoto": "Změnit fotku",
@@ -1692,11 +1689,6 @@
     "acquainted": "Známe se",
     "acquaintedHint": "Dostane žádost a potvrdí, že se znáte.",
     "requestSent": "Žádost odeslána",
-    "remove": "Odebrat z kruhu",
-    "removeTitle": "Odebrat {{name}} z vašeho kruhu?",
-    "removeBody": "Spojení zmizí u vás obou. Lidé, které jste viděli přes tohoto člověka, z grafu zmizí, pokud k nim nevede jiná cesta. Minulé potřeby zůstanou.",
-    "removeConfirm": "Odebrat",
-    "keep": "Ponechat",
     "openNeed": "Otevřít potřebu",
     "shared": "Společná účast",
     "noShared": "Zatím žádná společná účast",
@@ -1717,13 +1709,15 @@
     "factsReported": "Hlášení o účasti",
     "factsMarked": "Autory označeno jako přijaté",
     "factsNote": "U uzavřených potřeb. Značku nastavuje autor potřeby, Social Organizer ji neověřuje.",
-    "requestDeclined": "Známost nebyla potvrzena. Pokud se znáte, ukažte si při setkání QR kód.",
     "prevPerson": "Předchozí osoba",
     "nextPerson": "Další osoba",
     "badgeCircle": "v kruhu",
     "badgeIntention": "záměr",
     "intentionIs": "Záměr: {{amount}}",
-    "noSharedBody": "Když se jeden z vás zapojí do potřeby druhého, objeví se to tady."
+    "noSharedBody": "Když se jeden z vás zapojí do potřeby druhého, objeví se to tady.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {
     "faq": "Otázky a odpovědi",
@@ -1922,6 +1916,10 @@
       "body_many": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
       "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+    },
+    "connectionInvited": {
+      "title": "Invitation accepted",
+      "body": "{{name}} accepted your invitation. Confirm that you know each other."
     }
   }
 }
