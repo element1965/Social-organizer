@@ -258,7 +258,7 @@ export function useEvents(options: { displayName?: (id: string, fallback: string
         kind: 'waiting',
         at: new Date(p.createdAt).getTime(),
         title: name(p.toUser.id, p.toUser.name),
-        subtitle: t('circle.feed.waiting'),
+        subtitle: t('circle.feed.consentSent', { name: name(p.toUser.id, p.toUser.name) }),
         hot: false,
         personId: p.toUser.id,
         photoUrl: p.toUser.photoUrl,

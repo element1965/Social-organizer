@@ -2,7 +2,6 @@ import { useRef, useState, type TouchEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { buildContactUrl, isSafeContactUrl } from '@so/shared';
-import { refreshNetwork } from '../../lib/refreshNetwork';
 import { trpc } from '../../lib/trpc';
 import { cn } from '../../lib/utils';
 import { Avatar } from '../ui2/Avatar';
@@ -13,7 +12,6 @@ import { Sheet } from '../ui2/Sheet';
 import { formatIsolatedMoney } from '../ui2/format';
 import { IconBack, IconChevron } from '../ui2/icons';
 import { IconClose } from './icons';
-import { ActionError } from '../errors/ActionError';
 
 export type CardPerson = {
   id: string;
@@ -43,23 +41,11 @@ type Props = {
 export function PersonCard({ person, variant, onClose, step }: Props) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const utils = trpc.useUtils();
-  const direct = person.depth === 1;
   // Same as the person page: ask for anyone, the server decides what this viewer may see (hideContacts,
   // direct connection, a Need that reached them). Gating by the 1st ring hid contacts the profile shows.
   const contacts = trpc.user.getContacts.useQuery({ userId: person.id });
   const filled = (contacts.data ?? []).filter((c) => c.value);
   const [contactsOpen, setContactsOpen] = useState(false);
-  const [removeOpen, setRemoveOpen] = useState(false);
-  // Its failure is told inside the confirmation sheet (the app-level banner would sit outside the sheet's focus)
-  const revoke = trpc.connection.revoke.useMutation({
-    meta: { notifyOnError: false },
-    onSuccess: () => {
-      void refreshNetwork(utils);
-      setRemoveOpen(false);
-      onClose();
-    },
-  });
 
   const ring = t(`circle.rings.full${Math.min(3, Math.max(1, person.depth))}`);
   const sub = [ring, person.via.length ? t('person.via', { name: person.via[person.via.length - 1] }) : null]
@@ -198,11 +184,6 @@ export function PersonCard({ person, variant, onClose, step }: Props) {
           ))}
         </div>
       </section>
-      {variant === 'column' && direct ? (
-        <Button variant="textDanger" className="mt-3" onClick={() => { revoke.reset(); setRemoveOpen(true); }}>
-          {t('person.remove')}
-        </Button>
-      ) : null}
 
       <Sheet
         open={contactsOpen}
@@ -230,24 +211,6 @@ export function PersonCard({ person, variant, onClose, step }: Props) {
         </div>
       </Sheet>
 
-      <Sheet
-        open={removeOpen}
-        onClose={() => setRemoveOpen(false)}
-        title={t('person.removeTitle', { name: person.name })}
-        description={t('person.removeBody')}
-        footer={
-          <>
-            <Button variant="danger" loading={revoke.isPending} onClick={() => revoke.mutate({ targetUserId: person.id })}>
-              {t('person.removeConfirm')}
-            </Button>
-            <Button variant="secondary" onClick={() => setRemoveOpen(false)}>
-              {t('person.keep')}
-            </Button>
-          </>
-        }
-      >
-        <ActionError error={revoke.error} className="mt-0" />
-      </Sheet>
     </>
   );
 }

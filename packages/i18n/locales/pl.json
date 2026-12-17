@@ -201,7 +201,6 @@
       "joinedTitle": "Nowy udział",
       "joined": "Ktoś zgłosił udział w Twojej potrzebie",
       "incoming": "Potwierdź, że się znacie",
-      "waiting": "Czekamy na potwierdzenie",
       "mineTitle": "Twoja potrzeba",
       "mineProgress": "Zgłoszono {{collected}} z {{goal}}",
       "mineCollected": "Zgłoszono {{collected}}",
@@ -232,7 +231,8 @@
         "names": "{{names}} i jeszcze {{count}}",
         "more": "Jeszcze {{count}}",
         "less": "Zwiń"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Twój krąg zaczyna się od Ciebie.",
@@ -251,7 +251,8 @@
       "no": "Nie znamy się",
       "connected": "Jesteście teraz dla siebie 1. uściskiem dłoni",
       "errGone": "To konto zostało usunięte.",
-      "errResolved": "To zgłoszenie zostało już rozpatrzone."
+      "errResolved": "To zgłoszenie zostało już rozpatrzone.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "1. uścisk dłoni",
@@ -279,9 +280,9 @@
       "added": "Sieć urosła: +{{count}}"
     },
     "waiting": {
-      "title": "Czekamy, aż {{name}} potwierdzi znajomość",
       "text": "Gdy {{name}} potwierdzi, że się znacie, pojawią się tu osoby, które zna {{name}}, i ich znajomi.",
-      "remindText": "Cześć, {{name}}! Jestem już w Social Organizer. Potwierdź, proszę, że się znamy."
+      "remindText": "Cześć, {{name}}! Jestem już w Social Organizer. Potwierdź, proszę, że się znamy.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite"
   },
@@ -557,7 +558,8 @@
     "notifyNewCollections": "Nowe potrzeby",
     "notifyNewCollectionsHint": "Daj znać, gdy potrzebę zgłosi ktoś, o kim mogę dostać powiadomienie",
     "notifyMyEventsHint": "Prośby o połączenie i zgłoszenia udziału w mojej potrzebie przychodzą zawsze. Udział przychodzi jedną wiadomością.",
-    "telegramLinkMerged": "Telegram jest połączony. Jesteś na swoim dotychczasowym koncie, a puste drugie konto zostało usunięte. Na innych urządzeniach zaloguj się tak samo."
+    "telegramLinkMerged": "Telegram jest połączony. Jesteś na swoim dotychczasowym koncie, a puste drugie konto zostało usunięte. Na innych urządzeniach zaloguj się tak samo.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Najczęściej zadawane pytania",
@@ -663,11 +665,9 @@
   "invite": {
     "calls": "{{name}} zaprasza Cię",
     "say": "Zaloguj się, aby wysłać prośbę. {{name}} będzie mieć możliwość potwierdzenia, że się znacie.",
-    "sayQr": "Sieć osób, które znają się osobiście. Zaloguj się, zanim kod QR wygaśnie, żeby od razu potwierdzić znajomość z {{name}}.",
     "known": "Znamy się",
     "notNow": "Nie teraz",
     "toCircle": "Do kręgu",
-    "sentText": "Gdy {{name}} potwierdzi, stanie się Twoim 1. uściskiem dłoni.",
     "connected": "Ty i {{name}} się znacie.",
     "failed": "Nie udało się wysłać zgłoszenia. Spróbuj jeszcze raz.",
     "deadTitle": "Ten link już nie działa",
@@ -678,10 +678,8 @@
     "ownText": "Tędy dołączą osoby, które znasz. Wyślij go komuś, kogo znasz osobiście.",
     "shareOwn": "Udostępnij link",
     "sayKnown": "Naciśnij „{{action}}”, aby poprosić {{name}} o potwierdzenie znajomości.",
-    "sayKnownQr": "Naciśnij „{{action}}”, zanim kod QR wygaśnie, żeby od razu potwierdzić znajomość z {{name}}.",
     "loadFailedTitle": "Nie udało się otworzyć zaproszenia",
     "loadFailedText": "Wygląda na to, że nie ma połączenia. Link jest zapisany, spróbuj jeszcze raz.",
-    "waiting": "Czekamy na potwierdzenie.",
     "network_few": "{{name}} ma {{n}} bezpośrednie połączenia",
     "network_many": "{{name}} ma {{n}} bezpośrednich połączeń",
     "network_one": "{{name}} ma {{n}} bezpośrednie połączenie",
@@ -693,7 +691,9 @@
       "usedTitle": "To zaproszenie zostało już użyte",
       "usedText": "Jednorazowe zaproszenie działa dla jednej osoby. Poproś o nowy link lub pokaż swój kod QR przy spotkaniu.",
       "notFoundTitle": "Nie znaleziono linku",
-      "notFoundText": "Sprawdź, czy link został skopiowany w całości, albo poproś o nowy."
+      "notFoundText": "Sprawdź, czy link został skopiowany w całości, albo poproś o nowy.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Prośba wysłana",
@@ -706,7 +706,9 @@
       "continueWeb": "Kontynuuj w przeglądarce",
       "qrText": "Skieruj aparat telefonu na kod — otworzy się sklep z aplikacjami."
     },
-    "howItWorks": "Jak działa Social Organizer"
+    "howItWorks": "Jak działa Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1533,12 +1535,10 @@
     "haveTelegramLink": "Korzystasz już z Social Organizer przez Telegram? Połącz go"
   },
   "add": {
-    "linkLabel": "Twój link",
     "inPerson": "Na spotkaniu",
     "share": "Udostępnij",
     "shareText": "{{name}} zaprasza Cię do swojego kręgu.",
     "shareError": "Nie udało się udostępnić. Spróbuj jeszcze raz.",
-    "rules": "Kto otworzy Twój link, pojawi się tutaj, a Ty potwierdzisz, że się znacie. Żywy kod QR przy spotkaniu potwierdza znajomość od razu.",
     "myQr": "Mój kod QR",
     "scan": "Skanuj",
     "arrivals": "Z Twojego linku · {{count}}",
@@ -1550,13 +1550,11 @@
     "inCircleYesterday": "W kręgu od wczoraj",
     "empty": "Nikt jeszcze nie przyszedł Twoim linkiem. Wyślij go osobie, którą znasz osobiście.",
     "loadError": "Nie udało się wczytać listy.",
-    "qrHint": "Kod żyje minutę i od razu potwierdza znajomość: oboje tu jesteście. Potem odświeży się sam.",
     "qrTimeLeft": "Pozostały czas: {{time}}",
     "connectedHere": "Dodane tu kontakty: {{connections}}",
     "scanOther": "Skanuj cudzy",
     "qrError": "Nie udało się odświeżyć kodu. Stuknij, żeby spróbować jeszcze raz.",
     "aim": "Skieruj na kod QR osoby",
-    "aimHint": "Żywy kod z ekranu potwierdza znajomość od razu. Wydrukowany czeka na potwierdzenie.",
     "showMine": "Pokaż mój",
     "torch": "Latarka",
     "noCameraTitle": "Brak aparatu",
@@ -1581,7 +1579,6 @@
     "resultHandshake": "Teraz Twój 1. uścisk dłoni",
     "resultJoined": "Teraz się znacie",
     "resultAlready": "Już jesteście w jednym kręgu",
-    "resultPending": "Zgłoszenie wysłane. {{name}} potwierdzi, że się znacie",
     "resultConfirmed": "Znajomość potwierdzona z obu stron",
     "nicknameHint": "Tak będziesz widzieć {{name}} na grafie i na listach. Widzisz to tylko Ty.",
     "know": "Znamy się",
@@ -1596,21 +1593,23 @@
     "sortNew": "Najnowsze",
     "sortName": "A–Z",
     "showMore": "Pokaż więcej · zostało {{total}}",
-    "editLink": "Zmień link",
-    "linkPlaceholder": "Twoje imię lub nick",
-    "linkEditHint": "linki ze starym adresem przestaną działać",
     "suggest": {
       "title": "Możliwe, że się znacie",
       "hint": "Osoby, które znają Twoi znajomi. Potwierdzaj tylko tych, których znasz osobiście.",
       "mutual": "Wspólni znajomi: {{count}}"
     },
-    "readyLine": "Mają {{min}} własnych połączeń: {{count}} z {{total}}"
+    "readyLine": "Mają {{min}} własnych połączeń: {{count}} z {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Imię",
     "lastName": "Nazwisko",
-    "yourLink": "Twój link",
-    "linkHint": "{{host}}/",
     "phone": "Telefon",
     "email": "E-mail",
     "telegram": "Telegram",
@@ -1622,8 +1621,6 @@
     "deleteTitle": "Usunąć konto?",
     "deleteConfirm": "Usuń na zawsze",
     "keep": "Zostaw",
-    "slugTaken": "Ten link jest już zajęty",
-    "slugInvalid": "Od 3 do 30 znaków: litery, cyfry, _ i -",
     "phoneInvalid": "Użyj + i 10–15 cyfr",
     "nameRequired": "Podaj imię",
     "changePhoto": "Zmień zdjęcie",
@@ -1670,11 +1667,6 @@
     "acquainted": "Znamy się",
     "acquaintedHint": "Ta osoba dostanie zgłoszenie i potwierdzi, że się znacie.",
     "requestSent": "Zgłoszenie wysłane",
-    "remove": "Usuń z kręgu",
-    "removeTitle": "Usunąć {{name}} z Twojego kręgu?",
-    "removeBody": "Połączenie znika u was obojga. Osoby widoczne przez tę osobę znikną z grafu, jeśli nie ma do nich innej drogi. Minione potrzeby zostają.",
-    "removeConfirm": "Usuń",
-    "keep": "Zostaw",
     "openNeed": "Otwórz potrzebę",
     "shared": "Wspólny udział",
     "noShared": "Nie ma jeszcze wspólnego udziału",
@@ -1701,7 +1693,9 @@
     "badgeCircle": "w kręgu",
     "badgeIntention": "zamiar",
     "intentionIs": "Zamiar: {{amount}}",
-    "noSharedBody": "Gdy jedno z was weźmie udział w potrzebie drugiego, pojawi się to tutaj."
+    "noSharedBody": "Gdy jedno z was weźmie udział w potrzebie drugiego, pojawi się to tutaj.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
   },
   "help": {
     "faq": "Pytania i odpowiedzi",

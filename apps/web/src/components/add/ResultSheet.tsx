@@ -47,7 +47,7 @@ export function ResultSheet({ person, onClose }: ResultSheetProps) {
   const subtitle = !person
     ? ''
     : person.pending
-      ? t('add.resultPending', { name: person.name })
+      ? t('add.resultSent', { name: person.name })
       : person.already
         ? t('add.resultAlready')
         : person.first

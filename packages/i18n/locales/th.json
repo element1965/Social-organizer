@@ -192,7 +192,6 @@
       "joinedTitle": "การมีส่วนร่วมใหม่",
       "joined": "มีคนแจ้งการมีส่วนร่วมในความต้องการของคุณ",
       "incoming": "ยืนยันว่าเรารู้จักกัน",
-      "waiting": "รอการยืนยัน",
       "mineTitle": "ความต้องการของคุณ",
       "mineProgress": "แจ้งไว้ {{collected}} จาก {{goal}}",
       "mineCollected": "แจ้งไว้ {{collected}}",
@@ -220,7 +219,8 @@
         "names": "{{names}} และอีก {{count}} คน",
         "more": "อีก {{count}} รายการ",
         "less": "แสดงน้อยลง"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "วงของคุณเริ่มต้นที่คุณ",
@@ -239,7 +239,8 @@
       "no": "เราไม่รู้จักกัน",
       "connected": "ตอนนี้คุณทั้งคู่อยู่ในการจับมือครั้งที่ 1 ของกันและกัน",
       "errGone": "บัญชีนี้ถูกลบแล้ว",
-      "errResolved": "คำขอนี้ถูกจัดการแล้ว"
+      "errResolved": "คำขอนี้ถูกจัดการแล้ว",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "การจับมือครั้งที่ 1",
@@ -264,9 +265,9 @@
       "added": "เครือข่ายของคุณเพิ่มขึ้น: +{{count}}"
     },
     "waiting": {
-      "title": "รอ {{name}} ยืนยัน",
       "text": "เมื่อ {{name}} ยืนยันว่าคุณรู้จักกัน คนที่ {{name}} รู้จักและคนรู้จักของพวกเขาจะปรากฏที่นี่",
-      "remindText": "สวัสดี {{name}}! ตอนนี้เราอยู่ใน Social Organizer แล้ว ช่วยยืนยันหน่อยว่าเรารู้จักกัน"
+      "remindText": "สวัสดี {{name}}! ตอนนี้เราอยู่ใน Social Organizer แล้ว ช่วยยืนยันหน่อยว่าเรารู้จักกัน",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite"
   },
@@ -542,7 +543,8 @@
     "notifyNewCollections": "ความต้องการใหม่",
     "notifyNewCollectionsHint": "บอกฉันเมื่อคนที่ฉันอาจได้รับการแจ้งเตือนเกี่ยวกับเขาแจ้งความต้องการ",
     "notifyMyEventsHint": "คำขอเชื่อมต่อและการมีส่วนร่วมในความต้องการของฉันมาเสมอ การมีส่วนร่วมมาในข้อความเดียว",
-    "telegramLinkMerged": "เชื่อมต่อ Telegram แล้ว คุณอยู่ในบัญชีเดิมของคุณ บัญชีที่สองที่ว่างเปล่าถูกลบแล้ว ในอุปกรณ์อื่นให้เข้าสู่ระบบด้วยวิธีเดียวกัน"
+    "telegramLinkMerged": "เชื่อมต่อ Telegram แล้ว คุณอยู่ในบัญชีเดิมของคุณ บัญชีที่สองที่ว่างเปล่าถูกลบแล้ว ในอุปกรณ์อื่นให้เข้าสู่ระบบด้วยวิธีเดียวกัน",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "คำถามที่พบบ่อย",
@@ -648,11 +650,9 @@
   "invite": {
     "calls": "{{name}} เชิญคุณ",
     "say": "ลงชื่อเข้าใช้เพื่อขอให้ {{name}} ยืนยันว่าคุณทั้งคู่รู้จักกัน",
-    "sayQr": "เครือข่ายของคนที่รู้จักกันจริง ๆ เข้าสู่ระบบก่อนคิวอาร์โค้ดหมดอายุ เพื่อยืนยันได้ทันทีว่าคุณรู้จัก {{name}}",
     "known": "เรารู้จักกัน",
     "notNow": "ยังไม่ใช่ตอนนี้",
     "toCircle": "ไปที่วง",
-    "sentText": "เมื่อ {{name}} ยืนยัน จะเป็นการจับมือครั้งที่ 1 ของคุณ",
     "connected": "คุณและ {{name}} รู้จักกัน",
     "failed": "ส่งคำขอไม่สำเร็จ โปรดลองอีกครั้ง",
     "deadTitle": "ลิงก์นี้ใช้ไม่ได้แล้ว",
@@ -663,10 +663,8 @@
     "ownText": "คนที่คุณรู้จักจะมาหาคุณผ่านลิงก์นี้ ส่งให้คนที่คุณรู้จักเป็นการส่วนตัว",
     "shareOwn": "แชร์ลิงก์",
     "sayKnown": "แตะ “{{action}}” เพื่อขอให้ {{name}} ยืนยัน",
-    "sayKnownQr": "แตะ “{{action}}” ก่อนคิวอาร์โค้ดหมดอายุ เพื่อยืนยันได้ทันทีว่าคุณรู้จัก {{name}}",
     "loadFailedTitle": "เปิดคำเชิญไม่สำเร็จ",
     "loadFailedText": "ดูเหมือนไม่มีการเชื่อมต่อ ลิงก์ถูกบันทึกไว้แล้ว โปรดลองอีกครั้ง",
-    "waiting": "รอการยืนยัน",
     "network_other": "{{name}} มีการเชื่อมต่อโดยตรง {{n}} ราย",
     "invitation": "คำเชิญ",
     "dead": {
@@ -675,7 +673,9 @@
       "usedTitle": "คำเชิญนี้ถูกใช้ไปแล้ว",
       "usedText": "คำเชิญแบบใช้ครั้งเดียวใช้ได้กับหนึ่งคน ขอลิงก์ใหม่ หรือแสดง QR ของคุณเมื่อพบกัน",
       "notFoundTitle": "ไม่พบลิงก์",
-      "notFoundText": "ตรวจสอบว่าคัดลอกลิงก์ครบถ้วน หรือขอลิงก์ใหม่"
+      "notFoundText": "ตรวจสอบว่าคัดลอกลิงก์ครบถ้วน หรือขอลิงก์ใหม่",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "ส่งคำขอแล้ว",
@@ -688,7 +688,9 @@
       "continueWeb": "ใช้ต่อในเบราว์เซอร์",
       "qrText": "หันกล้องโทรศัพท์ไปที่โค้ด — ร้านแอปจะเปิดขึ้น"
     },
-    "howItWorks": "Social Organizer ทำงานอย่างไร"
+    "howItWorks": "Social Organizer ทำงานอย่างไร",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1488,12 +1490,10 @@
     "haveTelegramLink": "เคยใช้ Social Organizer ผ่าน Telegram แล้วใช่ไหม? เชื่อมต่อเลย"
   },
   "add": {
-    "linkLabel": "ลิงก์ของคุณ",
     "inPerson": "เมื่อพบกัน",
     "share": "แชร์",
     "shareText": "{{name}} เชิญคุณเข้าวง",
     "shareError": "แชร์ไม่สำเร็จ ลองอีกครั้ง",
-    "rules": "คนที่เปิดลิงก์ของคุณจะปรากฏที่นี่ แล้วคุณยืนยันว่ารู้จักกัน QR สดตอนเจอกันยืนยันความรู้จักทันที",
     "myQr": "QR ของฉัน",
     "scan": "สแกน",
     "arrivals": "มาจากลิงก์ของคุณ · {{count}}",
@@ -1505,13 +1505,11 @@
     "inCircleYesterday": "อยู่ในวงตั้งแต่วันวาน",
     "empty": "ยังไม่มีใครมาจากลิงก์ของคุณ ส่งให้คนที่คุณรู้จักเป็นการส่วนตัว",
     "loadError": "โหลดรายการไม่สำเร็จ",
-    "qrHint": "รหัสอยู่ได้หนึ่งนาทีและยืนยันความรู้จักทันที: คุณทั้งคู่อยู่ที่นี่ แล้วมันจะรีเฟรชเอง",
     "qrTimeLeft": "เวลาที่เหลือ: {{time}}",
     "connectedHere": "เพิ่มคนรู้จักที่นี่แล้ว: {{connections}}",
     "scanOther": "สแกนของอีกฝ่าย",
     "qrError": "รีเฟรชรหัสไม่สำเร็จ แตะเพื่อลองอีกครั้ง",
     "aim": "เล็งไปที่ QR ของบุคคลนั้น",
-    "aimHint": "รหัสสดบนหน้าจอยืนยันทันที รหัสที่พิมพ์ไว้รอการยืนยัน",
     "showMine": "แสดงของฉัน",
     "torch": "แฟลช",
     "noCameraTitle": "ไม่มีกล้อง",
@@ -1536,7 +1534,6 @@
     "resultHandshake": "ตอนนี้เป็นการจับมือครั้งที่ 1 ของคุณ",
     "resultJoined": "ตอนนี้เรารู้จักกัน",
     "resultAlready": "คุณอยู่ในวงเดียวกันแล้ว",
-    "resultPending": "ส่งคำขอแล้ว {{name}} จะยืนยันว่าเรารู้จักกัน",
     "resultConfirmed": "ยืนยันความรู้จักทั้งสองฝ่ายแล้ว",
     "nicknameHint": "คุณจะเห็น {{name}} แบบนี้บนกราฟและในรายการ มีเพียงคุณที่เห็น",
     "know": "เรารู้จักกัน",
@@ -1548,21 +1545,23 @@
     "sortNew": "ใหม่สุดก่อน",
     "sortName": "ก–ฮ",
     "showMore": "แสดงเพิ่ม · เหลือ {{total}}",
-    "editLink": "เปลี่ยนลิงก์",
-    "linkPlaceholder": "ชื่อหรือชื่อเล่นของคุณ",
-    "linkEditHint": "ลิงก์ที่ใช้ที่อยู่เดิมจะใช้ไม่ได้อีก",
     "suggest": {
       "title": "คุณอาจรู้จักกัน",
       "hint": "คนที่คนรู้จักของคุณรู้จัก ยืนยันเฉพาะคนที่คุณรู้จักเป็นการส่วนตัวเท่านั้น",
       "mutual": "คนรู้จักร่วมกัน: {{count}}"
     },
-    "readyLine": "มีการเชื่อมต่อของตัวเอง {{min}} รายการ: {{count}} จาก {{total}}"
+    "readyLine": "มีการเชื่อมต่อของตัวเอง {{min}} รายการ: {{count}} จาก {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "ชื่อ",
     "lastName": "นามสกุล",
-    "yourLink": "ลิงก์ของคุณ",
-    "linkHint": "{{host}}/",
     "phone": "โทรศัพท์",
     "email": "อีเมล",
     "telegram": "Telegram",
@@ -1574,8 +1573,6 @@
     "deleteTitle": "ลบบัญชี?",
     "deleteConfirm": "ลบถาวร",
     "keep": "เก็บไว้",
-    "slugTaken": "ลิงก์นั้นถูกใช้แล้ว",
-    "slugInvalid": "3 ถึง 30 อักขระ: ตัวอักษร ตัวเลข _ และ -",
     "phoneInvalid": "ใช้ + และตัวเลข 10–15 หลัก",
     "nameRequired": "ใส่ชื่อ",
     "changePhoto": "เปลี่ยนรูป",
@@ -1610,11 +1607,6 @@
     "acquainted": "เรารู้จักกัน",
     "acquaintedHint": "คนนั้นจะได้รับคำขอและยืนยันว่าเรารู้จักกัน",
     "requestSent": "ส่งคำขอแล้ว",
-    "remove": "นำออกจากวง",
-    "removeTitle": "นำ {{name}} ออกจากวงของคุณ?",
-    "removeBody": "การเชื่อมต่อจะหายไปทั้งสองฝ่าย คนที่คุณเห็นผ่านคนนี้จะหายจากกราฟ หากไม่มีเส้นทางอื่นไปหาพวกเขา ความต้องการที่ผ่านมายังอยู่",
-    "removeConfirm": "นำออก",
-    "keep": "เก็บไว้",
     "openNeed": "เปิดความต้องการ",
     "shared": "การมีส่วนร่วมร่วมกัน",
     "noShared": "ยังไม่มีการมีส่วนร่วมร่วมกัน",
@@ -1641,7 +1633,9 @@
     "badgeCircle": "ในวง",
     "badgeIntention": "ความตั้งใจ",
     "intentionIs": "ความตั้งใจ: {{amount}}",
-    "noSharedBody": "เมื่อคุณคนใดคนหนึ่งมีส่วนร่วมในความต้องการของอีกคน การมีส่วนร่วมนั้นจะแสดงที่นี่"
+    "noSharedBody": "เมื่อคุณคนใดคนหนึ่งมีส่วนร่วมในความต้องการของอีกคน การมีส่วนร่วมนั้นจะแสดงที่นี่",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
   },
   "help": {
     "faq": "คำถามและคำตอบ",

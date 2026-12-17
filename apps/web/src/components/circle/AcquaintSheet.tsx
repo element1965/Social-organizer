@@ -25,6 +25,9 @@ export function errorKey(code: string | undefined): string {
       return 'circle.acquaint.errGone';
     case 'REQUEST_ALREADY_RESOLVED':
       return 'circle.acquaint.errResolved';
+    case 'REQUEST_EXPIRED':
+    case 'REQUEST_NOT_FOUND':
+      return 'circle.acquaint.errExpired';
     default:
       return 'common.error';
   }

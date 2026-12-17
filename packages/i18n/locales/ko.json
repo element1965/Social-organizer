@@ -192,7 +192,6 @@
       "joinedTitle": "새 참여",
       "joined": "누군가 내 필요에 참여를 알렸어요",
       "incoming": "아는 사이인지 확인해 주세요",
-      "waiting": "확인을 기다리는 중이에요",
       "mineTitle": "내 필요",
       "mineProgress": "{{goal}} 중 {{collected}} 밝혔어요",
       "mineCollected": "{{collected}} 밝혔어요",
@@ -220,7 +219,8 @@
         "names": "{{names}} 외 {{count}}명",
         "more": "{{count}}명 더 보기",
         "less": "접기"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "내 서클은 나에게서 시작돼요.",
@@ -239,7 +239,8 @@
       "no": "우리는 모르는 사이예요",
       "connected": "이제 서로에게 1차 악수예요",
       "errGone": "이 계정은 삭제됐어요.",
-      "errResolved": "이 신청은 이미 처리됐어요."
+      "errResolved": "이 신청은 이미 처리됐어요.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "1차 악수",
@@ -264,9 +265,9 @@
       "added": "네트워크가 커졌어요: +{{count}}"
     },
     "waiting": {
-      "title": "{{name}}님의 확인을 기다리는 중",
       "text": "{{name}}님이 서로 아는 사이라고 확인하면, {{name}}님이 아는 사람들과 그들의 지인이 여기에 나타나요.",
-      "remindText": "{{name}}님, 안녕하세요! 이제 Social Organizer를 쓰고 있어요. 서로 아는 사이라고 확인해 주세요."
+      "remindText": "{{name}}님, 안녕하세요! 이제 Social Organizer를 쓰고 있어요. 서로 아는 사이라고 확인해 주세요.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite"
   },
@@ -542,7 +543,8 @@
     "notifyNewCollections": "새 필요",
     "notifyNewCollectionsHint": "내가 알림을 받을 수 있는 사람이 필요를 알리면 알려 주세요",
     "notifyMyEventsHint": "연결 요청과 내 필요에 대한 참여는 항상 와요. 참여는 메시지 하나로 와요.",
-    "telegramLinkMerged": "Telegram이 연결됐어요. 기존 계정으로 로그인돼 있고, 비어 있던 두 번째 계정은 삭제됐어요. 다른 기기에서도 같은 방법으로 로그인하세요."
+    "telegramLinkMerged": "Telegram이 연결됐어요. 기존 계정으로 로그인돼 있고, 비어 있던 두 번째 계정은 삭제됐어요. 다른 기기에서도 같은 방법으로 로그인하세요.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "자주 묻는 질문",
@@ -648,11 +650,9 @@
   "invite": {
     "calls": "{{name}}님의 초대",
     "say": "로그인해서 {{name}}님에게 서로 아는 사이라는 확인을 요청하세요.",
-    "sayQr": "직접 만나 서로 아는 사람들의 네트워크입니다. QR 코드가 만료되기 전에 로그인하면 {{name}}님과 아는 사이라는 것을 바로 확인할 수 있습니다.",
     "known": "우리는 아는 사이입니다",
     "notNow": "지금은 아니에요",
     "toCircle": "서클로",
-    "sentText": "{{name}}님이 확인하면 1차 악수가 돼요.",
     "connected": "{{name}}님과 우리는 아는 사이입니다.",
     "failed": "신청을 보내지 못했어요. 다시 시도해 주세요.",
     "deadTitle": "이 링크는 더 이상 쓸 수 없어요",
@@ -663,10 +663,8 @@
     "ownText": "아는 사람이 이 링크로 들어와요. 직접 아는 사람에게 보내 주세요.",
     "shareOwn": "링크 공유",
     "sayKnown": "‘{{action}}’를 눌러 {{name}}님에게 확인을 요청하세요.",
-    "sayKnownQr": "QR 코드가 만료되기 전에 ‘{{action}}’를 누르면 {{name}}님과의 연결을 바로 확인할 수 있습니다.",
     "loadFailedTitle": "초대를 열지 못했어요",
     "loadFailedText": "연결이 없는 것 같아요. 링크는 저장되어 있으니 다시 시도해 주세요.",
-    "waiting": "확인을 기다리는 중이에요.",
     "network_other": "{{name}}의 직접 연결 {{n}}개",
     "invitation": "초대",
     "dead": {
@@ -675,7 +673,9 @@
       "usedTitle": "이미 사용된 초대입니다",
       "usedText": "일회용 초대는 한 사람만 사용할 수 있습니다. 새 링크를 요청하거나 만날 때 QR을 보여 주세요.",
       "notFoundTitle": "링크를 찾을 수 없습니다",
-      "notFoundText": "링크가 전부 복사되었는지 확인하거나 새 링크를 요청하세요."
+      "notFoundText": "링크가 전부 복사되었는지 확인하거나 새 링크를 요청하세요.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "요청을 보냈습니다",
@@ -688,7 +688,9 @@
       "continueWeb": "브라우저에서 계속",
       "qrText": "휴대폰 카메라를 코드에 비추면 앱 스토어가 열립니다."
     },
-    "howItWorks": "Social Organizer 이용 방법"
+    "howItWorks": "Social Organizer 이용 방법",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1488,12 +1490,10 @@
     "haveTelegramLink": "이미 Telegram으로 Social Organizer를 썼나요? 연결해 보세요"
   },
   "add": {
-    "linkLabel": "내 링크",
     "inPerson": "직접 만났을 때",
     "share": "공유",
     "shareText": "{{name}}님이 서클로 초대해요.",
     "shareError": "공유하지 못했어요. 다시 시도해 주세요.",
-    "rules": "내 링크를 연 사람이 여기에 나타나요. 아는 사이인지 확인하면 돼요. 만났을 때 보여주는 실시간 QR은 바로 아는 사이로 확인돼요.",
     "myQr": "내 QR",
     "scan": "스캔",
     "arrivals": "내 링크로 들어옴 · {{count}}",
@@ -1505,13 +1505,11 @@
     "inCircleYesterday": "어제부터 서클에 있어요",
     "empty": "아직 내 링크로 들어온 사람이 없어요. 직접 아는 사람에게 보내 보세요.",
     "loadError": "목록을 불러오지 못했어요.",
-    "qrHint": "코드는 1분 동안 유지되고, 둘 다 여기 있으니 아는 사이를 바로 확인해요. 그다음 저절로 새로고침돼요.",
     "qrTimeLeft": "남은 시간: {{time}}",
     "connectedHere": "여기서 연결한 사람: {{connections}}명",
     "scanOther": "상대 QR 스캔",
     "qrError": "코드를 새로고치지 못했어요. 눌러서 다시 시도해 주세요.",
     "aim": "그 사람의 QR에 맞춰 주세요",
-    "aimHint": "화면의 실시간 코드는 바로 확인돼요. 인쇄한 코드는 확인을 기다려요.",
     "showMine": "내 QR 보기",
     "torch": "플래시",
     "noCameraTitle": "카메라 없음",
@@ -1536,7 +1534,6 @@
     "resultHandshake": "이제 1차 악수예요",
     "resultJoined": "이제 우리는 아는 사이입니다",
     "resultAlready": "이미 같은 서클에 있어요",
-    "resultPending": "신청을 보냈어요. {{name}}님이 아는 사이인지 확인해요",
     "resultConfirmed": "양쪽에서 아는 사이를 확인했어요",
     "nicknameHint": "그래프와 목록에서 {{name}}님을 이렇게 봐요. 나만 볼 수 있어요.",
     "know": "우리는 아는 사이입니다",
@@ -1548,21 +1545,23 @@
     "sortNew": "최신순",
     "sortName": "이름순",
     "showMore": "더 보기 · {{total}}명 남음",
-    "editLink": "링크 바꾸기",
-    "linkPlaceholder": "이름 또는 닉네임",
-    "linkEditHint": "예전 주소의 링크는 더 이상 작동하지 않아요",
     "suggest": {
       "title": "아는 사이일 수 있어요",
       "hint": "지인이 아는 사람들입니다. 직접 아는 사람만 확인하세요.",
       "mutual": "함께 아는 사람: {{count}}"
     },
-    "readyLine": "자신의 연결이 {{min}}개 있는 사람: {{total}}명 중 {{count}}명"
+    "readyLine": "자신의 연결이 {{min}}개 있는 사람: {{total}}명 중 {{count}}명",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "이름",
     "lastName": "성",
-    "yourLink": "내 링크",
-    "linkHint": "{{host}}/",
     "phone": "전화",
     "email": "이메일",
     "telegram": "Telegram",
@@ -1574,8 +1573,6 @@
     "deleteTitle": "계정을 삭제할까요?",
     "deleteConfirm": "영구 삭제",
     "keep": "두기",
-    "slugTaken": "그 링크는 이미 쓰이고 있어요",
-    "slugInvalid": "3자에서 30자: 문자, 숫자, _, -",
     "phoneInvalid": "+와 숫자 10–15자리로 입력해 주세요",
     "nameRequired": "이름을 입력해 주세요",
     "changePhoto": "사진 바꾸기",
@@ -1610,11 +1607,6 @@
     "acquainted": "우리는 아는 사이입니다",
     "acquaintedHint": "그 사람에게 신청이 가고, 아는 사이인지 확인해요.",
     "requestSent": "신청을 보냈어요",
-    "remove": "서클에서 빼기",
-    "removeTitle": "{{name}}님을 서클에서 뺄까요?",
-    "removeBody": "연결은 양쪽에서 사라져요. 이 사람을 통해 보이던 사람은, 다른 경로가 없으면 그래프에서 빠져요. 지난 필요는 그대로예요.",
-    "removeConfirm": "빼기",
-    "keep": "두기",
     "openNeed": "필요 열기",
     "shared": "함께한 참여",
     "noShared": "아직 함께한 참여가 없어요",
@@ -1641,7 +1633,9 @@
     "badgeCircle": "서클",
     "badgeIntention": "의향",
     "intentionIs": "의향: {{amount}}",
-    "noSharedBody": "두 사람 중 한 사람이 상대방의 필요에 참여하면 여기에 표시돼요."
+    "noSharedBody": "두 사람 중 한 사람이 상대방의 필요에 참여하면 여기에 표시돼요.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
   },
   "help": {
     "faq": "자주 묻는 질문",

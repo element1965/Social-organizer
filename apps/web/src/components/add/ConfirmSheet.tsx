@@ -15,13 +15,17 @@ interface ConfirmPerson {
 interface ConfirmSheetProps {
   person: ConfirmPerson | null;
   onClose: () => void;
+  /** How the person came: through a link (default) or by reading the meeting QR */
+  via?: 'link' | 'qr';
+  /** After a confirmation, besides refreshing the network */
+  onConfirmed?: () => void;
 }
 
 function givenName(name: string): string {
   return name.trim().split(/\s+/)[0] || name;
 }
 
-export function ConfirmSheet({ person, onClose }: ConfirmSheetProps) {
+export function ConfirmSheet({ person, onClose, via = 'link', onConfirmed }: ConfirmSheetProps) {
   const { t } = useTranslation();
   const utils = trpc.useUtils();
   const [error, setError] = useState<string | null>(null);
@@ -42,7 +46,10 @@ export function ConfirmSheet({ person, onClose }: ConfirmSheetProps) {
       else await reject.mutateAsync({ pendingId: person.pendingId });
       await refresh();
       // The newest connection is the person just confirmed
-      if (kind === 'accept') void announceJoin(utils, undefined, before);
+      if (kind === 'accept') {
+        void announceJoin(utils, undefined, before);
+        onConfirmed?.();
+      }
       onClose();
     } catch (err) {
       // Say what happened (limit, gone, answered elsewhere) and show the list as it is now
@@ -56,7 +63,7 @@ export function ConfirmSheet({ person, onClose }: ConfirmSheetProps) {
       open={person != null}
       onClose={onClose}
       title={person?.name ?? ''}
-      description={person ? t('add.confirmBody', { name: givenName(person.name) }) : undefined}
+      description={person ? t(via === 'qr' ? 'add.confirmBodyQr' : 'add.confirmBody', { name: givenName(person.name) }) : undefined}
     >
       {error ? <p className="text-label font-semibold text-sos">{t(error === 'common.error' ? 'add.confirmError' : error)}</p> : null}
       <div className="mt-4 flex flex-col-reverse gap-2.5 min-[1024px]:flex-row">

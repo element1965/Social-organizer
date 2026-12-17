@@ -140,11 +140,15 @@ export function ProfilePage() {
   const newCollectionsOn = prefs.notifyNewCollections;
   const flags = [cyclesOn, newCollectionsOn, soundOn, ...(pushState === null ? [] : [pushState])];
   // One external channel for event notifications (SO-45): the person's choice or the automatic one
-  const channel = prefs.effectiveChannel === 'TELEGRAM' ? 'TELEGRAM' : 'APP';
+  // The picker shows the person's choice. «App» without push still reaches them in Telegram (server fallback).
+  const channel = prefs.notifyChannel === 'APP' || prefs.effectiveChannel !== 'TELEGRAM' ? 'APP' : 'TELEGRAM';
+  const appWithoutPush = channel === 'APP' && !prefs.hasPush;
   const channelHint = [
-    channel === 'TELEGRAM' ? t('settings.notifyChannelHintTelegram') : t('settings.notifyChannelHintApp'),
+    appWithoutPush && prefs.telegramLinked
+      ? t('settings.notifyAppFallback')
+      : channel === 'TELEGRAM' ? t('settings.notifyChannelHintTelegram') : t('settings.notifyChannelHintApp'),
     prefs.telegramLinked ? null : t('profile.notifyTelegramNotLinked'),
-    channel === 'APP' && !prefs.hasPush && push.isSupported ? t('settings.notifyPushOff') : null,
+    appWithoutPush && push.isSupported ? t('settings.notifyPushOff') : null,
   ].filter(Boolean).join(' ');
   const onCount = flags.filter(Boolean).length;
   const notesValue = onCount === 0

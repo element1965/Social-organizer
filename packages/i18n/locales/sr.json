@@ -198,7 +198,6 @@
       "joinedTitle": "Ново учешће",
       "joined": "Неко је јавио о учешћу у вашој потреби",
       "incoming": "Потврдите да се познајете",
-      "waiting": "Чека се потврда",
       "mineTitle": "Ваша потреба",
       "mineProgress": "Наведено {{collected}} од {{goal}}",
       "mineCollected": "Наведено {{collected}}",
@@ -228,7 +227,8 @@
         "names": "{{names}} и још {{count}}",
         "more": "Још {{count}}",
         "less": "Прикажите мање"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Ваш круг почиње од вас.",
@@ -247,7 +247,8 @@
       "no": "Не познајемо се",
       "connected": "Сада сте једно другом 1. руковање",
       "errGone": "Овај налог је обрисан.",
-      "errResolved": "Овај захтев је већ обрађен."
+      "errResolved": "Овај захтев је већ обрађен.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "1. руковање",
@@ -274,9 +275,9 @@
       "added": "Мрежа је порасла: +{{count}}"
     },
     "waiting": {
-      "title": "Чекамо да {{name}} потврди познанство",
       "text": "Када {{name}} потврди да се познајете, овде ће се појавити људи које {{name}} познаје и њихови познаници.",
-      "remindText": "Здраво, {{name}}! Сада сам у Social Organizer. Молим те, потврди да се познајемо."
+      "remindText": "Здраво, {{name}}! Сада сам у Social Organizer. Молим те, потврди да се познајемо.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite"
   },
@@ -552,7 +553,8 @@
     "notifyNewCollections": "Нове потребе",
     "notifyNewCollectionsHint": "Јавите ми када о потреби јави особа о којој могу да добијем обавештења",
     "notifyMyEventsHint": "Захтеви за везу и поруке о учешћу у мојој потреби стижу увек. Учешће стиже у једној поруци.",
-    "telegramLinkMerged": "Telegram је повезан. Ви сте у свом постојећем налогу, а празан други налог је уклоњен. На другим уређајима се пријавите на исти начин."
+    "telegramLinkMerged": "Telegram је повезан. Ви сте у свом постојећем налогу, а празан други налог је уклоњен. На другим уређајима се пријавите на исти начин.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Питања и одговори",
@@ -658,11 +660,9 @@
   "invite": {
     "calls": "{{name}} вас позива",
     "say": "Пријавите се да пошаљете захтев. {{name}} може да потврди да се познајете.",
-    "sayQr": "Мрежа људи који се лично познају. Пријавите се док QR код важи да одмах потврдите познанство са {{name}}.",
     "known": "Ми се познајемо",
     "notNow": "Не сада",
     "toCircle": "У круг",
-    "sentText": "Кад {{name}} потврди, постаје ваше 1. руковање.",
     "connected": "Ви и {{name}} се познајете.",
     "failed": "Захтев није послат. Покушајте поново.",
     "deadTitle": "Овај линк више не ради",
@@ -673,10 +673,8 @@
     "ownText": "Преко њега вам долазе познаници. Пошаљите је некоме кога познајете лично.",
     "shareOwn": "Поделите линк",
     "sayKnown": "Додирните „{{action}}“ да затражите потврду од {{name}}.",
-    "sayKnownQr": "Додирните „{{action}}“ док QR код важи да одмах потврдите познанство са {{name}}.",
     "loadFailedTitle": "Позивница се није отворила",
     "loadFailedText": "Изгледа да нема везе. Линк је сачуван, покушајте поново.",
-    "waiting": "Чека се потврда.",
     "network_few": "{{name}} има {{n}} директне везе",
     "network_one": "{{name}} има {{n}} директну везу",
     "network_other": "{{name}} има {{n}} директних веза",
@@ -687,7 +685,9 @@
       "usedTitle": "Ова позивница је већ искоришћена",
       "usedText": "Једнократна позивница важи за једну особу. Затражите нови линк или покажите свој QR при сусрету.",
       "notFoundTitle": "Линк није пронађен",
-      "notFoundText": "Проверите да ли је линк копиран цео или затражите нови."
+      "notFoundText": "Проверите да ли је линк копиран цео или затражите нови.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Захтев је послат",
@@ -700,7 +700,9 @@
       "continueWeb": "Наставите у прегледачу",
       "qrText": "Усмерите камеру телефона на код — отвориће се продавница апликација."
     },
-    "howItWorks": "Како функционише Social Organizer"
+    "howItWorks": "Како функционише Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1518,12 +1520,10 @@
     "haveTelegramLink": "Већ сте се пријављивали преко Telegram-а? Повежите га"
   },
   "add": {
-    "linkLabel": "Ваш линк",
     "inPerson": "Уживо",
     "share": "Поделите",
     "shareText": "{{name}} вас позива у свој круг.",
     "shareError": "Дељење није успело. Покушајте поново.",
-    "rules": "Ко отвори ваш линк појављује се овде, а ви потврђујете да га познајете. Живи QR на сусрету потврђује познанство одмах.",
     "myQr": "Мој QR",
     "scan": "Скенирајте",
     "arrivals": "Дошли преко вашег линка · {{count}}",
@@ -1535,13 +1535,11 @@
     "inCircleYesterday": "У кругу од јуче",
     "empty": "Још нико није дошао преко вашег линка. Пошаљите га некоме кога познајете лично.",
     "loadError": "Списак није учитан.",
-    "qrHint": "Код траје минут и одмах потврђује познанство: обоје сте овде. Потом се сам освежи.",
     "qrTimeLeft": "Преостало време: {{time}}",
     "connectedHere": "Овде додати контакти: {{connections}}",
     "scanOther": "Скенирајте туђи",
     "qrError": "Код није освежен. Додирните да покушате поново.",
     "aim": "Уперите у QR особе",
-    "aimHint": "Живи код са екрана потврђује одмах. Одштампан чека потврду.",
     "showMine": "Покажите мој",
     "torch": "Блиц",
     "noCameraTitle": "Нема камере",
@@ -1566,7 +1564,6 @@
     "resultHandshake": "Сада ваше 1. руковање",
     "resultJoined": "Сада се познајете",
     "resultAlready": "Већ сте у истом кругу",
-    "resultPending": "Захтев је послат. {{name}} ће потврдити да се познајете",
     "resultConfirmed": "Познанство је потврђено са обе стране",
     "nicknameHint": "Овако ћете видети {{name}} на графу и у списковима. Видите само ви.",
     "know": "Ми се познајемо",
@@ -1580,21 +1577,23 @@
     "sortNew": "Најновији прво",
     "sortName": "А–Ш",
     "showMore": "Прикажи још · преостало {{total}}",
-    "editLink": "Промените линк",
-    "linkPlaceholder": "ваше име или надимак",
-    "linkEditHint": "линкови са старом адресом престаће да раде",
     "suggest": {
       "title": "Можда се познајете",
       "hint": "Људи које познају ваши познаници. Потврдите само оне које лично познајете.",
       "mutual": "Заједнички познаници: {{count}}"
     },
-    "readyLine": "Имају {{min}} својих веза: {{count}} од {{total}}"
+    "readyLine": "Имају {{min}} својих веза: {{count}} од {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Име",
     "lastName": "Презиме",
-    "yourLink": "Ваш линк",
-    "linkHint": "{{host}}/",
     "phone": "Телефон",
     "email": "Имејл",
     "telegram": "Telegram",
@@ -1606,8 +1605,6 @@
     "deleteTitle": "Обрисати налог?",
     "deleteConfirm": "Обришите заувек",
     "keep": "Оставите",
-    "slugTaken": "Тај линк је већ заузет",
-    "slugInvalid": "3 до 30 знакова: слова, бројеви, _ и -",
     "phoneInvalid": "Користите + и 10–15 цифара",
     "nameRequired": "Унесите име",
     "changePhoto": "Промените фотографију",
@@ -1650,11 +1647,6 @@
     "acquainted": "Ми се познајемо",
     "acquaintedHint": "Особа ће добити захтев и потврдити да се познајете.",
     "requestSent": "Захтев је послат",
-    "remove": "Уклоните из круга",
-    "removeTitle": "Уклонити {{name}} из круга?",
-    "removeBody": "Веза нестаје за обоје. Људи које сте видели преко ове особе нестају са графа ако до њих нема другог пута. Прошле потребе остају.",
-    "removeConfirm": "Уклоните",
-    "keep": "Оставите",
     "openNeed": "Отворите потребу",
     "shared": "Заједничко учешће",
     "noShared": "Заједничког учешћа још нема",
@@ -1681,7 +1673,9 @@
     "badgeCircle": "у кругу",
     "badgeIntention": "намера",
     "intentionIs": "Намера: {{amount}}",
-    "noSharedBody": "Када једно од вас учествује у потреби другог, то ће се појавити овде."
+    "noSharedBody": "Када једно од вас учествује у потреби другог, то ће се појавити овде.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
   },
   "help": {
     "faq": "Питања и одговори",

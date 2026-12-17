@@ -8,6 +8,17 @@ A Need notifies up to one person per dollar requested, nearest by handshakes fir
 
 <img src="apps/web/public/landing/app/circle-graph-dark.webp" width="200" alt="The Circle screen showing a network of acquaintances by handshake distance">
 
+## How people connect
+
+A person enters someone's network only by two confirmations: A sends a personal one-time link, B accepts it, and A confirms the acquaintance. Until A confirms, they are not connected and no slot is used.
+
+- **Invite link.** Every copy or share in the app makes a new link that works for one person. A second person opening a used link is asked to get a new one.
+- **Meeting QR.** A code made for the person in front of you. Reading it sends a request, and the owner confirms it right on the QR screen.
+- **Need link.** Opening someone's Need sends its author a request in the same way. Viewing the Need and declaring an intention do not wait for it.
+- **Shake** (both people accept) and a request from a person's page or from "You may know each other" work as before.
+
+The inviter is told at once, in the app and in Telegram. An unconfirmed request disappears after 24 hours. A confirmed acquaintance is never removed; a person can mute notifications about someone's Needs instead. The limit of 150 counts unique confirmed people with live accounts.
+
 ## Try it
 
 [Website](https://www.orginizer.com) · [Google Play](https://play.google.com/store/apps/details?id=com.socialorganizer.app) · [App Store](https://apps.apple.com/app/id6768132198) · [Telegram @socialorganizer_bot](https://t.me/socialorganizer_bot)

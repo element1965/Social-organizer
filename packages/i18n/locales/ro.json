@@ -198,7 +198,6 @@
       "joinedTitle": "Participare nouă",
       "joined": "Cineva a anunțat că participă la nevoia ta",
       "incoming": "Confirmă că vă cunoașteți",
-      "waiting": "Așteaptă confirmarea",
       "mineTitle": "Nevoia ta",
       "mineProgress": "Declarat {{collected}} din {{goal}}",
       "mineCollected": "Declarat {{collected}}",
@@ -228,7 +227,8 @@
         "names": "{{names}} și încă {{count}}",
         "more": "Încă {{count}}",
         "less": "Arată mai puțin"
-      }
+      },
+      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
       "lead": "Cercul tău începe cu tine.",
@@ -247,7 +247,8 @@
       "no": "Nu ne cunoaștem",
       "connected": "Acum sunteți prima strângere de mână unul pentru celălalt",
       "errGone": "Contul acesta a fost șters.",
-      "errResolved": "Cererea a fost deja rezolvată."
+      "errResolved": "Cererea a fost deja rezolvată.",
+      "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
       "firstTitle": "Prima strângere de mână",
@@ -274,9 +275,9 @@
       "added": "Rețeaua ta a crescut: +{{count}}"
     },
     "waiting": {
-      "title": "Așteptăm confirmarea de la {{name}}",
       "text": "După ce {{name}} confirmă că vă cunoașteți, aici apar oamenii pe care {{name}} îi cunoaște și cunoscuții lor.",
-      "remindText": "Salut, {{name}}! Sunt acum în Social Organizer. Te rog, confirmă că ne cunoaștem."
+      "remindText": "Salut, {{name}}! Sunt acum în Social Organizer. Te rog, confirmă că ne cunoaștem.",
+      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "invite": "Invite"
   },
@@ -552,7 +553,8 @@
     "notifyNewCollections": "Nevoi noi",
     "notifyNewCollectionsHint": "Spune-mi când cineva despre care pot primi notificări anunță o nevoie",
     "notifyMyEventsHint": "Cererile de conexiune și anunțurile de participare la nevoia mea vin mereu. Participările vin într-un singur mesaj.",
-    "telegramLinkMerged": "Telegram este conectat. Ești în contul tău existent, iar al doilea cont, gol, a fost șters. Pe celelalte dispozitive conectează-te la fel."
+    "telegramLinkMerged": "Telegram este conectat. Ești în contul tău existent, iar al doilea cont, gol, a fost șters. Pe celelalte dispozitive conectează-te la fel.",
+    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
   },
   "faq": {
     "title": "Întrebări frecvente",
@@ -658,11 +660,9 @@
   "invite": {
     "calls": "{{name}} te invită",
     "say": "Conectează-te pentru a-i cere lui {{name}} să confirme că vă cunoașteți.",
-    "sayQr": "O rețea de oameni care se cunosc personal. Autentifică-te înainte să expire codul QR pentru a confirma imediat că îl cunoști pe {{name}}.",
     "known": "Ne cunoaștem",
     "notNow": "Nu acum",
     "toCircle": "În cerc",
-    "sentText": "Când {{name}} confirmă, devine prima ta strângere de mână.",
     "connected": "Tu și {{name}} vă cunoașteți.",
     "failed": "Nu am putut trimite cererea. Încearcă din nou.",
     "deadTitle": "Linkul acesta nu mai funcționează",
@@ -673,10 +673,8 @@
     "ownText": "Prin el vin la tine oameni cunoscuți. Trimite-l cuiva pe care îl cunoști personal.",
     "shareOwn": "Distribuie linkul",
     "sayKnown": "Apasă „{{action}}” pentru a-i cere lui {{name}} să confirme.",
-    "sayKnownQr": "Apasă „{{action}}” înainte să expire codul QR pentru a confirma imediat legătura cu {{name}}.",
     "loadFailedTitle": "Nu am putut deschide invitația",
     "loadFailedText": "Pare că nu ai conexiune. Linkul e salvat; încearcă din nou.",
-    "waiting": "Se așteaptă confirmarea.",
     "network_few": "{{name}} are {{n}} legături directe",
     "network_one": "{{name}} are {{n}} legătură directă",
     "network_other": "{{name}} are {{n}} de legături directe",
@@ -687,7 +685,9 @@
       "usedTitle": "Această invitație a fost deja folosită",
       "usedText": "O invitație de unică folosință este pentru o singură persoană. Cere un link nou sau arată codul tău QR când vă vedeți.",
       "notFoundTitle": "Linkul nu a fost găsit",
-      "notFoundText": "Verifică dacă linkul a fost copiat complet sau cere unul nou."
+      "notFoundText": "Verifică dacă linkul a fost copiat complet sau cere unul nou.",
+      "retiredTitle": "This link no longer works",
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
     },
     "install": {
       "title": "Cerere trimisă",
@@ -700,7 +700,9 @@
       "continueWeb": "Continuă în browser",
       "qrText": "Îndreaptă camera telefonului spre cod: se deschide magazinul de aplicații."
     },
-    "howItWorks": "Cum funcționează Social Organizer"
+    "howItWorks": "Cum funcționează Social Organizer",
+    "consentSent": "Consent sent.",
+    "consentSentText": "{{name}} will confirm the acquaintance soon."
   },
   "landing": {
     "site": {
@@ -1518,12 +1520,10 @@
     "haveTelegramLink": "Ai folosit deja Social Organizer prin Telegram? Conectează-l"
   },
   "add": {
-    "linkLabel": "Linkul tău",
     "inPerson": "Față în față",
     "share": "Distribuie",
     "shareText": "{{name}} te invită în cercul său.",
     "shareError": "Nu s-a putut distribui. Încearcă din nou.",
-    "rules": "Cine îți deschide linkul apare aici, iar tu confirmi că vă cunoașteți. Un QR viu la o întâlnire confirmă cunoștința pe loc.",
     "myQr": "QR-ul meu",
     "scan": "Scanează",
     "arrivals": "Au venit prin linkul tău · {{count}}",
@@ -1535,13 +1535,11 @@
     "inCircleYesterday": "În cerc de ieri",
     "empty": "Nimeni nu a venit încă prin linkul tău. Trimite-l cuiva pe care îl cunoști personal.",
     "loadError": "Nu s-a putut încărca lista.",
-    "qrHint": "Codul ține un minut și confirmă cunoștința pe loc: sunteți amândoi aici. Apoi se reîmprospătează singur.",
     "qrTimeLeft": "Timp rămas: {{time}}",
     "connectedHere": "Legături făcute aici: {{connections}}",
     "scanOther": "Scanează-l pe al lor",
     "qrError": "Nu s-a putut reîmprospăta codul. Atinge ca să încerci din nou.",
     "aim": "Îndreaptă spre QR-ul persoanei",
-    "aimHint": "Un cod viu de pe ecran confirmă pe loc. Unul tipărit așteaptă confirmarea.",
     "showMine": "Arată-l pe al meu",
     "torch": "Bliț",
     "noCameraTitle": "Fără cameră",
@@ -1566,7 +1564,6 @@
     "resultHandshake": "Acum, prima ta strângere de mână",
     "resultJoined": "Acum vă cunoașteți",
     "resultAlready": "Sunteți deja în același cerc",
-    "resultPending": "Cerere trimisă. {{name}} va confirma că vă cunoașteți",
     "resultConfirmed": "Cunoștința e confirmată de ambele părți",
     "nicknameHint": "Așa vei vedea pe {{name}} pe graf și în liste. Doar tu vezi asta.",
     "know": "Ne cunoaștem",
@@ -1580,21 +1577,23 @@
     "sortNew": "Cele mai noi",
     "sortName": "A–Z",
     "showMore": "Arată mai mult · au rămas {{total}}",
-    "editLink": "Schimbă linkul",
-    "linkPlaceholder": "numele tău sau porecla",
-    "linkEditHint": "linkurile cu adresa veche nu vor mai funcționa",
     "suggest": {
       "title": "Poate vă cunoașteți",
       "hint": "Persoane pe care le cunosc cunoscuții tăi. Confirmă doar pe cei pe care îi cunoști personal.",
       "mutual": "Cunoscuți comuni: {{count}}"
     },
-    "readyLine": "Au {{min}} conexiuni proprii: {{count}} din {{total}}"
+    "readyLine": "Au {{min}} conexiuni proprii: {{count}} din {{total}}",
+    "oneTimeLabel": "Invite link",
+    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
+    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
+    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
+    "aimHintConfirm": "The code's owner confirms the acquaintance.",
+    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
+    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
   },
   "account": {
     "firstName": "Prenume",
     "lastName": "Nume",
-    "yourLink": "Linkul tău",
-    "linkHint": "{{host}}/",
     "phone": "Telefon",
     "email": "E-mail",
     "telegram": "Telegram",
@@ -1606,8 +1605,6 @@
     "deleteTitle": "Ștergi contul?",
     "deleteConfirm": "Șterge definitiv",
     "keep": "Păstrează",
-    "slugTaken": "Linkul acesta e deja luat",
-    "slugInvalid": "De la 3 la 30 de caractere: litere, cifre, _ și -",
     "phoneInvalid": "Folosește + și 10–15 cifre",
     "nameRequired": "Scrie un nume",
     "changePhoto": "Schimbă poza",
@@ -1650,11 +1647,6 @@
     "acquainted": "Ne cunoaștem",
     "acquaintedHint": "Persoana va primi o cerere și va confirma că vă cunoașteți.",
     "requestSent": "Cerere trimisă",
-    "remove": "Scoate din cerc",
-    "removeTitle": "Scoți pe {{name}} din cerc?",
-    "removeBody": "Legătura dispare pentru amândoi. Oamenii pe care îi vedeai prin persoana aceasta ies de pe graf, dacă nu mai există alt drum spre ei. Nevoile trecute rămân.",
-    "removeConfirm": "Scoate",
-    "keep": "Păstrează",
     "openNeed": "Deschide nevoia",
     "shared": "Participare comună",
     "noShared": "Încă nu există participare comună",
@@ -1681,7 +1673,9 @@
     "badgeCircle": "în cercul său",
     "badgeIntention": "intenție",
     "intentionIs": "Intenție: {{amount}}",
-    "noSharedBody": "Când unul dintre voi participă la o nevoie a celuilalt, participarea apare aici."
+    "noSharedBody": "Când unul dintre voi participă la o nevoie a celuilalt, participarea apare aici.",
+    "mute": "Don't notify me about this person's Needs",
+    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here."
   },
   "help": {
     "faq": "Întrebări și răspunsuri",

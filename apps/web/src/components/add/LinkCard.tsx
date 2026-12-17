@@ -1,43 +1,39 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { isValidReferralSlug } from '@so/shared';
-import { Button } from '../ui2/Button';
-import { Input } from '../ui2/Input';
 import { LinkCardView } from './LinkCardView';
-import { withSrc } from '../../lib/messengerShare';
-import { permanentInviteUrl, prettyInvite } from './links';
+import { useOneTimeInvites } from './useOneTimeInvites';
+import { withSrc, type Messenger } from '../../lib/messengerShare';
 import { shareLink } from '../../lib/share';
-import { trpc } from '../../lib/trpc';
-import { errorCode } from '../../lib/errors';
 
 interface LinkCardProps {
-  slug: string;
+  userId: string;
   name: string;
 }
 
-export function LinkCard({ slug, name }: LinkCardProps) {
+/** Sharing a one-time invite: each tap sends a new link for one person (useOneTimeInvites). */
+export function LinkCard({ userId, name }: LinkCardProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const utils = trpc.useUtils();
-  const updateSlug = trpc.user.updateReferralSlug.useMutation({ meta: { notifyOnError: false } });
+  const invites = useOneTimeInvites(userId);
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState('');
-  const [editError, setEditError] = useState('');
-  const pretty = prettyInvite(slug);
+  const shareText = t('add.shareText', { name });
 
   const share = async () => {
+    const url = invites.urlFor('share');
+    if (!url) {
+      // Still being made (or the server failed): ask again rather than send nothing
+      invites.retry();
+      return;
+    }
     setBusy(true);
     setFailed(false);
     try {
-      const outcome = await shareLink({
-        title: t('common.appName'),
-        text: t('add.shareText', { name }),
-        url: permanentInviteUrl(slug),
-      });
+      const outcome = await shareLink({ title: t('common.appName'), text: shareText, url });
+      // Sent or copied: that link is spoken for, the next tap gets a new one
+      if (outcome !== 'cancelled') invites.consume('share');
       if (outcome === 'copied') {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 2000);
@@ -49,79 +45,22 @@ export function LinkCard({ slug, name }: LinkCardProps) {
     }
   };
 
-  const startEdit = () => {
-    setDraft(slug);
-    setEditError('');
-    setEditing(true);
+  const urlFor = (messenger: Messenger) => {
+    const url = invites.urlFor(messenger);
+    return url ? withSrc(url, messenger) : null;
   };
-
-  const save = async () => {
-    const next = draft.trim().toLowerCase();
-    if (next === slug) {
-      setEditing(false);
-      return;
-    }
-    if (!isValidReferralSlug(next)) {
-      setEditError(t('account.slugInvalid'));
-      return;
-    }
-    try {
-      const updated = await updateSlug.mutateAsync({ slug: next });
-      await utils.user.inviteSlug.cancel();
-      utils.user.inviteSlug.setData(undefined, updated);
-      await utils.user.me.invalidate();
-      setEditing(false);
-    } catch (error) {
-      setEditError(errorCode(error) === 'CONFLICT' ? t('account.slugTaken') : t('common.error'));
-    }
-  };
-
-  const editor = editing ? (
-    <form
-      className="mt-2"
-      onSubmit={(event) => {
-        event.preventDefault();
-        void save();
-      }}
-    >
-      <Input
-        aria-label={t('add.linkLabel')}
-        value={draft}
-        autoFocus
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        maxLength={30}
-        placeholder={t('add.linkPlaceholder')}
-        hint={`${pretty.host}/${draft.trim().toLowerCase() || '…'} · ${t('add.linkEditHint')}`}
-        error={editError || undefined}
-        onChange={(event) => {
-          setDraft(event.target.value);
-          if (editError) setEditError('');
-        }}
-      />
-      <div className="mt-3 grid grid-cols-2 gap-2.5">
-        <Button type="button" className="w-full" variant="secondary" onClick={() => setEditing(false)}>
-          {t('common.cancel')}
-        </Button>
-        <Button type="submit" className="w-full" loading={updateSlug.isPending}>
-          {t('common.save')}
-        </Button>
-      </div>
-    </form>
-  ) : undefined;
 
   return (
     <LinkCardView
-      slug={slug}
-      shareText={t('add.shareText', { name })}
-      urlFor={(messenger) => withSrc(permanentInviteUrl(slug), messenger)}
-      editor={editor}
-      onEdit={startEdit}
+      shareText={shareText}
+      urlFor={urlFor}
+      // The messenger opened with this link: the next tap takes a fresh one
+      onMessengerOpen={(messenger) => invites.consume(messenger)}
       onShare={() => void share()}
       shareBusy={busy}
       copied={copied}
-      failed={failed}
+      failed={failed || invites.failed}
+      onRetry={invites.retry}
       onQr={() => navigate('/add/qr')}
       onScan={() => navigate('/add/scan')}
     />

@@ -27,8 +27,10 @@ function formatLeft(ms: number): string {
  * Fills the height its parent gives it (a `fill` Screen), buttons at the bottom. `children` go under the buttons,
  * so an extra action never pushes the screen past the viewport.
  */
-export function LiveQr({ claimedIds, onIssued, onScan, onDone, children }: {
+export function LiveQr({ claimedIds, connected, onIssued, onScan, onDone, children }: {
   claimedIds: ReadonlySet<string>;
+  /** Confirmed on this screen (a read code is only a request until the owner confirms it) */
+  connected?: number;
   onIssued: (id: string) => void;
   onScan: () => void;
   onDone: () => void;
@@ -195,7 +197,7 @@ export function LiveQr({ claimedIds, onIssued, onScan, onDone, children }: {
         onRetry={() => retryRef.current?.()}
       />
       <p className="mt-2 text-label font-bold tabular-nums text-ink-muted" role="status">
-        {t('add.connectedHere', { connections: new Intl.NumberFormat(i18n.language).format(claimedIds.size) })}
+        {t('add.connectedHere', { connections: new Intl.NumberFormat(i18n.language).format(connected ?? 0) })}
       </p>
       <div className="mt-auto w-full pt-8">
         <Button className="w-full" variant="secondary" icon={<IconScan />} onClick={onScan}>

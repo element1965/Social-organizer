@@ -12,7 +12,7 @@ export function buildWebInviteUrl(token: string): string {
  * Build SOS collection invite URL.
  * Always points to the public web landing page /sos/:id — no auth required.
  * The page shows collection info and has a button to open the Telegram Mini App.
- * Recipients are auto-connected to the collection creator (no approval needed) on entry.
+ * Opening it signed in sends the creator a request to confirm the acquaintance; nothing connects at once.
  */
 export function buildSosInviteUrl(collectionId: string): string {
   return `${WEB_APP_URL}/sos/${collectionId}`;

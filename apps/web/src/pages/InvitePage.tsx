@@ -47,10 +47,12 @@ const firstName = (name: string) => name.trim().split(/\s+/)[0] || name;
 /** Errors that mean the link itself is dead. */
 type TrpcLikeError = { message?: string; data?: { code?: string } | null } | null | undefined;
 /** Why a link is dead: each case has its own screen (SO-24 п.5). */
-type DeadReason = 'deleted' | 'used' | 'notFound';
+type DeadReason = 'deleted' | 'used' | 'notFound' | 'retired';
 function deadReason(err: TrpcLikeError, usedByOther = false): DeadReason {
   if (usedByOther || err?.message === 'Invite already used') return 'used';
   if (err?.message === 'INVITER_DELETED') return 'deleted';
+  // An old reusable link after LEGACY_SLUG_INVITES was switched off
+  if (err?.message === 'INVITE_RETIRED') return 'retired';
   return 'notFound';
 }
 
@@ -197,9 +199,12 @@ export function InvitePage() {
     countOpen({ src: srcParam ?? (inTelegram() ? 'tg' : undefined) });
   }, [isRealUser, token, inviteLoaded, srcParam, countOpen]);
 
-  const usedByOther =
-    !!invite.data?.usedById && !!me.data && invite.data.usedById !== me.data.id;
-  const dead = !token || isDeadError(invite.error) || (isRealUser && usedByOther);
+  // A one-time link someone else used. A guest sees it too (the server says 'someone-else' to anyone but the
+  // person who used it), so nobody signs up through a spent link; the person who used it can still sign in.
+  const usedByOther = !!invite.data?.usedById && (isRealUser
+    ? !!me.data && invite.data.usedById !== me.data.id
+    : invite.data.usedById === 'someone-else');
+  const dead = !token || isDeadError(invite.error) || usedByOther;
   // A network/server hiccup is not a dead link: offer a retry and keep the pending token
   const transient = !!invite.error && !dead;
 
@@ -270,9 +275,8 @@ function InviteHero({
     const timer = window.setTimeout(() => setExpiredAt(expiresAt), Math.max(0, expiresAt - Date.now()));
     return () => window.clearTimeout(timer);
   }, [expiresAt, liveQr]);
-  const message = signedIn
-    ? liveQr ? 'invite.sayKnownQr' : 'invite.sayKnown'
-    : 'invite.sayQr';
+  // A meeting QR no longer connects at once: the same request the owner confirms, as with a link
+  const message = signedIn ? 'invite.sayKnown' : 'invite.say';
   const isolatedName = `\u2068${firstName(name)}\u2069`;
   return (
     <>
@@ -450,7 +454,7 @@ function AcceptView({
         ) : (
           // Waiting is warm; it turns care when the inviter confirms (polled every 5 s)
           <Note tone="warm" icon={<ClockGlyph />} role="status">
-            <b>{t('invite.waiting')}</b> {t('invite.sentText', { name })}
+            <b>{t('invite.consentSent')}</b> {t('invite.consentSentText', { name })}
           </Note>
         )}
         <Button className="mt-4 w-full" onClick={() => navigate('/', { replace: true })}>

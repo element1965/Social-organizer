@@ -254,7 +254,7 @@ function ScannerChrome({
         {!notice ? (
           <p>
             {t('add.aim')}
-            <small className="mt-1.5 block text-label font-semibold text-node-2">{t('add.aimHint')}</small>
+            <small className="mt-1.5 block text-label font-semibold text-node-2">{t('add.aimHintConfirm')}</small>
           </p>
         ) : null}
         <div role="status">

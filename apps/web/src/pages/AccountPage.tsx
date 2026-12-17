@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CONTACT_TYPES, contactValueAllowed, isValidReferralSlug, type ContactType } from '@so/shared';
+import { CONTACT_TYPES, contactValueAllowed, type ContactType } from '@so/shared';
 import { isTelegramWebApp } from '@so/tg-adapter';
 import { trpc } from '../lib/trpc';
 import { useAuth } from '../hooks/useAuth';
@@ -14,8 +14,8 @@ import { Sheet } from '../components/ui2/Sheet';
 import { DeleteAccountSheet } from '../components/onboarding/AccountSheets';
 import { Avatar } from '../components/ui2/Avatar';
 import { QueryState } from '../components/profile/QueryState';
-import { ACCOUNT_NOTICE_KEY, publicHost } from '../components/profile/constants';
-import { actionErrorKey, errorCode, errorKind, raiseActionError } from '../lib/errors';
+import { ACCOUNT_NOTICE_KEY } from '../components/profile/constants';
+import { actionErrorKey, errorKind, raiseActionError } from '../lib/errors';
 import { useSmartBack } from '../components/profile/useSmartBack';
 
 const FIXED_TYPES = new Set(['email', 'telegram']);
@@ -41,13 +41,6 @@ function phoneOk(value: string): boolean {
   return trimmed.startsWith('+') && digits.length >= 10 && digits.length <= 15;
 }
 
-function slugOk(value: string, original: string): boolean {
-  const next = value.trim().toLowerCase();
-  if (next === original) return true;
-  if (!next && !original) return true;
-  return isValidReferralSlug(next);
-}
-
 export function AccountPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -60,13 +53,6 @@ export function AccountPage() {
   const settings = trpc.settings.get.useQuery();
   const contacts = trpc.user.getContacts.useQuery({});
   const updateUser = trpc.user.update.useMutation({ meta: { notifyOnError: false } });
-  const updateSlug = trpc.user.updateReferralSlug.useMutation({
-    meta: { notifyOnError: false },
-    onSuccess: async ({ referralSlug }) => {
-      await utils.user.inviteSlug.cancel();
-      utils.user.inviteSlug.setData(undefined, { referralSlug });
-    },
-  });
   const updateContacts = trpc.user.updateContacts.useMutation({ meta: { notifyOnError: false } });
   const showEmail = trpc.user.updateContacts.useMutation();
   const updateHide = trpc.settings.updateHideContacts.useMutation({
@@ -81,11 +67,9 @@ export function AccountPage() {
   const [phone, setPhone] = useState('');
   const [telegram, setTelegram] = useState('');
   const [telegramLocked, setTelegramLocked] = useState(false);
-  const [slug, setSlug] = useState('');
   const [extras, setExtras] = useState<ExtraContact[]>([]);
   const [nameError, setNameError] = useState('');
   const [phoneError, setPhoneError] = useState('');
-  const [slugError, setSlugError] = useState('');
   const [contactErrors, setContactErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState('');
   const [pickOpen, setPickOpen] = useState(false);
@@ -103,7 +87,6 @@ export function AccountPage() {
     setFirst(given);
     setLast(family);
     setPhone(me.data.phone ?? '');
-    setSlug(me.data.referralSlug ?? '');
     const map = new Map<string, string>();
     const extra: ExtraContact[] = [];
     for (const contact of contacts.data) {
@@ -124,7 +107,6 @@ export function AccountPage() {
   // An e-mail contact is what others see; the sign-in e-mail above is not shown unless this is on
   const emailContact = contacts.data?.find((c) => c.type === 'email')?.value ?? '';
   const emailShown = emailContact.trim().length > 0;
-  const originalSlug = (profile?.referralSlug ?? '').toLowerCase();
 
   const validate = (report: boolean): ContactInput[] | null => {
     const nextName = [first.trim(), last.trim()].filter(Boolean).join(' ');
@@ -137,10 +119,6 @@ export function AccountPage() {
       ok = false;
       if (report) setPhoneError(t('account.phoneInvalid'));
     } else if (report) setPhoneError('');
-    if (!slugOk(slug, originalSlug)) {
-      ok = false;
-      if (report) setSlugError(t('account.slugInvalid'));
-    } else if (report) setSlugError('');
 
     const payload: ContactInput[] = [{ type: 'telegram', value: telegram.trim() }];
     for (const extra of extras) payload.push({ type: extra.type, value: extra.value.trim() });
@@ -176,14 +154,10 @@ export function AccountPage() {
       if (!payload) return false;
       const nextName = [first.trim(), last.trim()].filter(Boolean).join(' ');
       const nextPhone = phone.trim();
-      const nextSlug = slug.trim().toLowerCase();
       setFormError('');
       try {
         if (nextName !== profile.name || nextPhone !== (profile.phone ?? '')) {
           await updateUser.mutateAsync({ name: nextName, phone: nextPhone });
-        }
-        if (nextSlug && nextSlug !== originalSlug) {
-          await updateSlug.mutateAsync({ slug: nextSlug });
         }
         const changed = payload.some((item) => (initialContacts.current.get(item.type) ?? '') !== item.value);
         if (changed) await updateContacts.mutateAsync(payload);
@@ -193,8 +167,7 @@ export function AccountPage() {
         ]);
         return true;
       } catch (error) {
-        if (errorCode(error) === 'CONFLICT') setSlugError(t('account.slugTaken'));
-        else setFormError(t(actionErrorKey(errorKind(error))));
+        setFormError(t(actionErrorKey(errorKind(error))));
         return false;
       }
     }
@@ -202,7 +175,6 @@ export function AccountPage() {
     const [given, family] = splitName(profile.name);
     const nextName = [first.trim(), last.trim()].filter(Boolean).join(' ');
     const nextPhone = phone.trim();
-    const nextSlug = slug.trim().toLowerCase();
     let dropped = false;
     const userPatch: { name?: string; phone?: string } = {};
     if (!nextName) {
@@ -215,9 +187,6 @@ export function AccountPage() {
     } else if (nextPhone !== (profile.phone ?? '')) {
       userPatch.phone = nextPhone;
     }
-    let slugToSave: string | null = null;
-    if (!slugOk(slug, originalSlug)) dropped = true;
-    else if (nextSlug && nextSlug !== originalSlug) slugToSave = nextSlug;
 
     const payload: ContactInput[] = [];
     if (!telegramLocked) {
@@ -243,10 +212,9 @@ export function AccountPage() {
       if (!extras.some((extra) => extra.type === type) && value.trim()) payload.push({ type, value: '' });
     }
     if (dropped) noteDropped();
-    if (!userPatch.name && userPatch.phone === undefined && !slugToSave && payload.length === 0) return !dropped;
+    if (!userPatch.name && userPatch.phone === undefined && payload.length === 0) return !dropped;
     try {
       if (userPatch.name || userPatch.phone !== undefined) await updateUser.mutateAsync(userPatch);
-      if (slugToSave) await updateSlug.mutateAsync({ slug: slugToSave });
       if (payload.length) await updateContacts.mutateAsync(payload);
       await Promise.all([
         utils.user.me.invalidate(),
@@ -311,7 +279,7 @@ export function AccountPage() {
     (contact) => !FIXED_TYPES.has(contact.type) && !extras.some((extra) => extra.type === contact.type),
   );
   const telegramLinked = profile?.platformAccounts.some((account) => account.platform === 'TELEGRAM') ?? false;
-  const saving = updateUser.isPending || updateSlug.isPending || updateContacts.isPending;
+  const saving = updateUser.isPending || updateContacts.isPending;
 
   const failed = me.isError || settings.isError || contacts.isError;
   if (failed || !ready || !profile || !settings.data) {
@@ -394,16 +362,6 @@ export function AccountPage() {
             error={contactErrors.telegram}
           />
         )}
-        <Input
-          label={t('account.yourLink')}
-          value={slug}
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-          hint={t('account.linkHint', { host: `${publicHost()}/i` })}
-          onChange={(event) => setSlug(event.target.value)}
-          error={slugError || undefined}
-        />
         {extras.map((extra) => (
           <div key={extra.type}>
             <Input
