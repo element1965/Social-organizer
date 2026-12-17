@@ -30,4 +30,7 @@ test('names a count under 10 people, a percent from 10, nothing when nobody is q
   assert.deepEqual(quietLine(3, 9), { kind: 'count', count: 3, total: 9 });
   assert.deepEqual(quietLine(7, 10), { kind: 'percent', percent: 70 });
   assert.deepEqual(quietLine(1, 3), { kind: 'count', count: 1, total: 3 });
+  assert.deepEqual(quietLine(1, 300), { kind: 'percent', percent: 1 });
+  assert.deepEqual(quietLine(299, 300), { kind: 'percent', percent: 99 });
+  assert.deepEqual(quietLine(12, 12), { kind: 'percent', percent: 100 });
 });

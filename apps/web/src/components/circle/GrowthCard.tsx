@@ -12,7 +12,7 @@ import { quietLine } from './growth';
  * The network block on the «Сеть» tab: the potential scale, the bar to 10 000, how many of my people bring
  * nobody new yet, and "Remind them". No money here.
  */
-export function GrowthCard({ people }: { people: number | null }) {
+export function GrowthCard({ people, first }: { people: number | null; first: number | null }) {
   const { t, i18n } = useTranslation();
   const utils = trpc.useUtils();
   const growth = useGrowth();
@@ -23,7 +23,9 @@ export function GrowthCard({ people }: { people: number | null }) {
   });
   const date = useMemo(() => new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long' }), [i18n.language]);
 
-  const real = data?.total ?? 0;
+  // The dot comes from the network figure (also its saved copy, so a cold start or offline shows it at once);
+  // the growth query only adds the quiet line and the button
+  const real = first ?? data?.total ?? 0;
   const line = data ? quietLine(data.quiet, data.total) : { kind: 'none' as const };
   const sentNow = remind.data?.status === 'sent';
   const availableAt = remind.data && 'availableAt' in remind.data ? remind.data.availableAt : data?.availableAt ?? null;

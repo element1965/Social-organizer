@@ -154,35 +154,42 @@ export async function remindQuietPeople(db: PrismaClient, senderId: string, now 
     return { status: 'wait', availableAt: (at ?? new Date(now.getTime() + REMIND_WINDOW_MS)).toISOString() };
   }
 
-  // Expired recipient rows go too; a fresh one (another sender a moment ago) makes the claim a duplicate
-  await db.notificationDelivery.deleteMany({ where: { userId: { in: targets }, eventKey: REMIND_RECIPIENT_KEY, createdAt: { lte: windowStart } } });
-
-  const [sender, reach] = await Promise.all([
-    db.user.findUnique({ where: { id: senderId }, select: { name: true } }),
-    networkReach(db, senderId),
-  ]);
-  const name = sender?.name?.trim() || 'Social Organizer';
-  const people = publicFigure(reach).people;
-  const url = `${WEB_APP_URL}/add`;
-  const event = (): OutgoingEvent => ({
-    key: REMIND_RECIPIENT_KEY,
-    kind: 'network',
-    push: (lang) => ({ ...reminderCopy(lang, name, people), url }),
-    telegram: (lang) => {
-      const copy = reminderCopy(lang, name, people);
-      const open = (resources[pushLanguage(lang)] as unknown as { tgBot?: { open?: string } }).tgBot?.open ?? 'Open';
-      return {
-        text: `<b>${tgEscape(copy.title)}</b>\n\n${tgEscape(copy.body)}`,
-        replyMarkup: { inline_keyboard: [[{ text: `📱 ${open}`, web_app: { url } }]] },
-      };
-    },
-  });
-  const outcomes = await deliverMany(db, targets, event);
+  const releaseWeek = () => db.notificationDelivery.deleteMany({ where: { userId: senderId, eventKey: REMIND_SENDER_KEY, createdAt: now } });
+  let outcomes: Awaited<ReturnType<typeof deliverMany>>;
+  try {
+    // Expired recipient rows go too; a fresh one (another sender a moment ago) makes the claim a duplicate
+    await db.notificationDelivery.deleteMany({ where: { userId: { in: targets }, eventKey: REMIND_RECIPIENT_KEY, createdAt: { lte: windowStart } } });
+    const [sender, reach] = await Promise.all([
+      db.user.findUnique({ where: { id: senderId }, select: { name: true } }),
+      networkReach(db, senderId),
+    ]);
+    const name = sender?.name?.trim() || 'Social Organizer';
+    const people = publicFigure(reach).people;
+    const url = `${WEB_APP_URL}/add`;
+    const event = (): OutgoingEvent => ({
+      key: REMIND_RECIPIENT_KEY,
+      kind: 'network',
+      push: (lang) => ({ ...reminderCopy(lang, name, people), url }),
+      telegram: (lang) => {
+        const copy = reminderCopy(lang, name, people);
+        const open = (resources[pushLanguage(lang)] as unknown as { tgBot?: { open?: string } }).tgBot?.open ?? 'Open';
+        return {
+          text: `<b>${tgEscape(copy.title)}</b>\n\n${tgEscape(copy.body)}`,
+          replyMarkup: { inline_keyboard: [[{ text: `📱 ${open}`, web_app: { url } }]] },
+        };
+      },
+    });
+    outcomes = await deliverMany(db, targets, event);
+  } catch (err) {
+    // The press failed before anything was handed over reliably: the sender keeps the week
+    await releaseWeek();
+    throw err;
+  }
   let sent = 0;
   for (const outcome of outcomes.values()) if (outcome !== 'duplicate' && outcome !== 'noRecipient' && outcome !== 'muted') sent++;
   if (sent === 0) {
     // Everyone was taken by another sender in the same moment: the week is not used up
-    await db.notificationDelivery.deleteMany({ where: { userId: senderId, eventKey: REMIND_SENDER_KEY, createdAt: now } });
+    await releaseWeek();
     return { status: 'nobody' };
   }
   return { status: 'sent', sent, availableAt: new Date(now.getTime() + REMIND_WINDOW_MS).toISOString() };

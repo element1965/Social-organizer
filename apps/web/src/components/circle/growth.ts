@@ -42,5 +42,7 @@ export function networkShare(people: number, goal = NETWORK_GOAL): number {
 export function quietLine(quiet: number, total: number): { kind: 'none' } | { kind: 'count'; count: number; total: number } | { kind: 'percent'; percent: number } {
   if (!(quiet > 0) || !(total > 0)) return { kind: 'none' };
   if (total < PERCENT_FROM) return { kind: 'count', count: quiet, total };
-  return { kind: 'percent', percent: Math.round((quiet / total) * 100) };
+  // Never «0%» for someone quiet, nor «100%» while someone is not
+  const raw = Math.round((quiet / total) * 100);
+  return { kind: 'percent', percent: quiet < total ? Math.min(99, Math.max(1, raw)) : 100 };
 }

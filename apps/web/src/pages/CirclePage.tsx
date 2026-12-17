@@ -505,7 +505,7 @@ export function CirclePage() {
         onDismiss={dismissEvent}
       />
       {/* Below the events (what waits for the person comes first): the network's potential and its growth */}
-      <GrowthCard people={peopleCount} />
+      <GrowthCard people={peopleCount} first={figure ? counts[1] : null} />
       {/* Below the events: what waits for the person matters more than the install prompt */}
       <GetAppCard />
     </>
