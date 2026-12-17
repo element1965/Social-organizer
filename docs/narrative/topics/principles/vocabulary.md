@@ -3,7 +3,7 @@ id: 20261118-vocabulary
 title: Vocabulary — words to use and words to avoid (EN/RU)
 tags: [vocabulary, principles]
 created: 2026-11-18
-updated: 2026-12-16
+updated: 2026-12-18
 related: [20261118-principles, 20261118-claims, 20261118-need-protocol, 20261118-invitational-coordination]
 summary: Canonical English and Russian terms for SO (Need, Participation, intention, risk sharing, handshake, participants' chat, activity…), the words that are forbidden in public, and the style rules for SO texts.
 ---
@@ -63,11 +63,13 @@ In public say "network of people you know", "risk sharing", "amounts add up, as 
 | pool, fund, pot / пул, фонд, касса | Insurance terms; China's platforms were shut as unlicensed insurers | risk sharing / распределение рисков |
 | insurance, coverage guarantee / страховка | Nobody pays in advance or promises payouts | "Is this insurance? No." |
 | donation, contribution, collection / пожертвование, взнос, сбор | One-way giving to strangers; money handled by the service | Participation, Need |
+| | Exception (owner, 2026-12-17): «Сбор намерений достиг нужной суммы». Intentions are collected, not money | «сбор намерений» only together with «намерений» |
 | commitment, obligation (public) / обязательство | Participation is voluntary and reversible | Participation, intention |
 | help guaranteed / помощь гарантирована | False | may, can, decide |
 | rating, trust score, reputation score / рейтинг | SO does not rate people | activity, facts |
 | "the app protects you", "the app helps you" | The app does not act instead of people | "people you know can share the load" |
 | reputation history (in UI and video) | Sounds like a score | activity history / история активности |
+| first circle / первый круг | Release 1 replaced «круг» with «сеть» | first handshake / первое рукопожатие, your network / твоя сеть |
 | hui table (as the model) | Irrelevant example (inspirer, 2026-11-11) | Chinese online mutual aid platforms as the comparison |
 
 ### Style rules
