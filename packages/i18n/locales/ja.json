@@ -268,7 +268,26 @@
       "text": "{{name}}さんが知り合いだと確認すると、{{name}}さんの知り合いと、その知り合いがここに表示されます。",
       "remindText": "{{name}}さん、こんにちは！Social Organizer に入りました。知り合いだと確認してもらえますか？"
     },
-    "invite": "Invite"
+    "invite": "Invite",
+    "growth": {
+      "potentialTitle": "Your network's potential",
+      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
+      "sliderLabel": "People in the first handshake",
+      "valueText": "{{value}} in the first handshake",
+      "yours": "you: {{value}}",
+      "simulation": "simulation",
+      "networkBar": "Your network: {{people}} of {{goal}}",
+      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "remind": "Remind them",
+      "remindAgain": "You can remind them again on {{date}}",
+      "remindSent": "Reminder sent",
+      "remindDone": "They were already reminded in the last 7 days",
+      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
+      "firstTitle": "Your network: {{people}}",
+      "modelSecond": "first × 50 = {{value}}",
+      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+    }
   },
   "people": {
     "title": "{{ring}} · {{count}}",
@@ -296,7 +315,9 @@
     "ringHint2": "その人たちの知り合い。間に1人います。",
     "ringHint3": "さらに一歩先。間に2人います。",
     "empty1": "知り合いであることが確認されると、直接知っている人がここに表示されます。",
-    "empty2": "知り合いのサークルが広がると、ここに人が表示されます。"
+    "empty2": "知り合いのサークルが広がると、ここに人が表示されます。",
+    "newForYou": "New for you: {{count}}",
+    "noneNew": "Nobody new for you yet"
   },
   "offline": {
     "banner": "接続されていません。この端末に保存したコピーを表示しています（{{time}}）。",
@@ -1831,6 +1852,10 @@
     "inactivityWarning": {
       "title": "Social Organizerのプロフィールが削除されます",
       "body": "2年間ログインがないため、Social Organizerのプロフィールは{{date}}に削除されます。残すには、ログインするだけです。"
+    },
+    "networkReminder": {
+      "title": "{{name}}",
+      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
     }
   }
 }

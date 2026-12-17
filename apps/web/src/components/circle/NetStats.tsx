@@ -1,28 +1,29 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/utils';
-import { groupNumber } from '@so/shared';
 import { formatIsolatedMoney, formatMoney } from '../ui2/format';
 import { IconInfo } from './icons';
 import { NetFigureSheet } from './NetFigureSheet';
+import { Button } from '../ui2/Button';
+import { Sheet } from '../ui2/Sheet';
 
 type NetStatsProps = {
   /** null while the figure is loading or unavailable: a placeholder is shown, never 0 */
   people: number | null;
-  /** The network figure's sum: what everyone up to the 6th handshake can still give (useNetworkFigure); null as above */
-  canHelp: number | null;
+  /** The network figure's sum (useNetworkFigure); only the landing demo ('scene') shows it, the app screens show people only */
+  canHelp?: number | null;
   /** Week delta. Not in the API yet (ux-audit §7.1 p.6): hidden while undefined. */
   weekDelta?: number;
   variant: 'header' | 'scene' | 'card';
   className?: string;
 };
 
-/** The network totals with an explanation of the intentions figure. */
+/** The network totals: people only on the app screens; the landing demo ('scene') also shows the intentions figure. */
 export function NetStats({ people, canHelp, weekDelta, variant, className }: NetStatsProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   // No figure yet (loading, or nothing live or saved): a placeholder, so an empty network (0) stays distinguishable
-  const waiting = people == null || canHelp == null;
+  const waiting = people == null || (variant === 'scene' && canHelp == null);
   const pending = (
     <span className="inline-block h-4 w-16 animate-pulse rounded-sm bg-line align-middle motion-reduce:animate-none" aria-hidden />
   );
@@ -49,14 +50,10 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
         </span>
       </span>
     ) : (
+      // The network screen shows no money: people only, the sheet says who they are
       <span className={cn('flex items-baseline gap-1.5 text-start text-body font-bold tabular-nums', variant === 'card' ? 'text-ink' : 'text-node-1')}>
         <span>
-          {waiting ? pending : t('circle.stats.summary', {
-            count: people,
-            people: groupNumber(people),
-            amount: formatIsolatedMoney(canHelp),
-          })}
-          {delta ? <span className={cn('block text-label', variant === 'card' ? 'text-care' : 'text-care-scene')}>{delta}</span> : null}
+          {people == null ? pending : t('circle.stats.people', { count: people })}
         </span>
         <IconInfo className="h-3.5 w-3.5 shrink-0 self-center" />
       </span>
@@ -78,7 +75,17 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
         {body}
         {waiting ? <span className="sr-only">{t('common.loading')}</span> : null}
       </button>
-      <NetFigureSheet open={open} onClose={() => setOpen(false)} />
+      {variant === 'scene' ? (
+        <NetFigureSheet open={open} onClose={() => setOpen(false)} />
+      ) : (
+        <Sheet
+          open={open}
+          onClose={() => setOpen(false)}
+          title={t('circle.stats.peopleLabel')}
+          description={t('circle.growth.networkExplain')}
+          footer={<Button variant="secondary" onClick={() => setOpen(false)}>{t('common.close')}</Button>}
+        />
+      )}
     </>
   );
 }

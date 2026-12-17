@@ -1,10 +1,11 @@
-import type { CSSProperties, Ref } from 'react';
+import { useMemo, type CSSProperties, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 import { Chip } from '../ui2/Chip';
 import type { Ring } from './circle-store';
 import { IconAim } from './icons';
+import { CHECKPOINT } from './growth';
 
 const DOT: Record<Ring, string> = { 1: 'text-node-1', 2: 'text-node-2', 3: 'text-node-3' };
 
@@ -29,8 +30,9 @@ type RingChipsProps = {
  * hides a ring on the graph is in that list.
  */
 export function RingChips({ counts, farLabel, hiddenRings, onSelf, ref, className, style, inert }: RingChipsProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const rings: Ring[] = [1, 2, 3];
+  const nf = useMemo(() => new Intl.NumberFormat(i18n.language), [i18n.language]);
 
   return (
     <div ref={ref} className={className} style={style} inert={inert}>
@@ -70,6 +72,16 @@ export function RingChips({ counts, farLabel, hiddenRings, onSelf, ref, classNam
           </Chip>
         ) : null}
       </div>
+      {/* A reference beside the real 2nd handshake: what it would be if everyone knew 50 people (a simulation) */}
+      {counts[1] > 0 ? (
+        <p className="mt-1 truncate px-1 text-micro font-semibold text-node-2">
+          {t('circle.rings.chip2')} <b className="font-extrabold tabular-nums text-node-1">{nf.format(counts[2])}</b>
+          {' · '}
+          {t('circle.growth.modelSecond', { value: nf.format(counts[1] * CHECKPOINT) })}
+          {' · '}
+          <span className="text-care-scene">{t('circle.growth.simulation')}</span>
+        </p>
+      ) : null}
     </div>
   );
 }

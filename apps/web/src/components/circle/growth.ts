@@ -1,0 +1,46 @@
+/** The first-handshake scale on the network screen runs 1–150 (about the number of people one knows personally). */
+export const SCALE_MIN = 1;
+export const SCALE_MAX = 150;
+/** The checkpoint on the scale and the reference factor for the 2nd handshake ("first × 50"). */
+export const CHECKPOINT = 50;
+/** The bar's goal: "Your network: N of 10 000". */
+export const NETWORK_GOAL = 10_000;
+/** Below this many people in the first handshake the quiet line names a count instead of a percent. */
+export const PERCENT_FROM = 10;
+
+/** The modelled network to the 3rd handshake when everyone knows `k` people: k, k², k³. */
+export function modelRings(k: number): [number, number, number] {
+  const n = Math.max(0, Math.round(k));
+  return [n, n * n, n * n * n];
+}
+
+/** Clamps a value into the scale (the slider never leaves 1–150, the dot may sit at 0 for an empty network). */
+export function clampScale(value: number, min = SCALE_MIN): number {
+  if (!Number.isFinite(value)) return min;
+  return Math.min(SCALE_MAX, Math.max(min, Math.round(value)));
+}
+
+/**
+ * A point of the scale as a share of the track (0–1). 0 sits at the start of the track: the dot of an
+ * empty network is drawn there although the slider starts at 1.
+ */
+export function scaleShare(value: number): number {
+  const v = Math.min(SCALE_MAX, Math.max(0, value));
+  return v <= SCALE_MIN ? 0 : (v - SCALE_MIN) / (SCALE_MAX - SCALE_MIN);
+}
+
+/** The share of the network bar (0–1). */
+export function networkShare(people: number, goal = NETWORK_GOAL): number {
+  if (!Number.isFinite(people) || people <= 0 || goal <= 0) return 0;
+  return Math.min(1, people / goal);
+}
+
+/**
+ * The line under the bar: hidden when nobody is quiet; a count while the first handshake is small (under 10),
+ * a percent from 10 people on.
+ */
+export function quietLine(quiet: number, total: number): { kind: 'none' } | { kind: 'count'; count: number; total: number } | { kind: 'percent'; percent: number } {
+  if (!(quiet > 0) || !(total > 0)) return { kind: 'none' };
+  if (total < PERCENT_FROM) return { kind: 'count', count: quiet, total };
+  return { kind: 'percent', percent: Math.round((quiet / total) * 100) };
+}

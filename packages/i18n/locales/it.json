@@ -278,7 +278,28 @@
       "text": "Quando {{name}} conferma che vi conoscete, qui compaiono le persone che {{name}} conosce e i loro conoscenti.",
       "remindText": "Ciao {{name}}! Ora sono su Social Organizer. Puoi confermare che ci conosciamo?"
     },
-    "invite": "Invite"
+    "invite": "Invite",
+    "growth": {
+      "potentialTitle": "Your network's potential",
+      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
+      "sliderLabel": "People in the first handshake",
+      "valueText": "{{value}} in the first handshake",
+      "yours": "you: {{value}}",
+      "simulation": "simulation",
+      "networkBar": "Your network: {{people}} of {{goal}}",
+      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_many": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
+      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "remind": "Remind them",
+      "remindAgain": "You can remind them again on {{date}}",
+      "remindSent": "Reminder sent",
+      "remindDone": "They were already reminded in the last 7 days",
+      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
+      "firstTitle": "Your network: {{people}}",
+      "modelSecond": "first × 50 = {{value}}",
+      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+    }
   },
   "people": {
     "title": "{{ring}} · {{count}}",
@@ -306,7 +327,9 @@
     "ringHint2": "Le persone che conoscono: una persona tra voi.",
     "ringHint3": "Un passo più in là: due persone tra voi.",
     "empty1": "Le persone che conosci di persona compaiono qui quando la conoscenza è confermata.",
-    "empty2": "Qui compaiono persone man mano che crescono i cerchi dei tuoi conoscenti."
+    "empty2": "Qui compaiono persone man mano che crescono i cerchi dei tuoi conoscenti.",
+    "newForYou": "New for you: {{count}}",
+    "noneNew": "Nobody new for you yet"
   },
   "offline": {
     "banner": "Nessuna connessione. Mostro la copia salvata su questo dispositivo, {{time}}.",
@@ -1871,6 +1894,12 @@
     "inactivityWarning": {
       "title": "Il tuo profilo Social Organizer verrà eliminato",
       "body": "Il tuo profilo Social Organizer verrà eliminato il {{date}} perché non accedi da 2 anni. Per conservarlo, basta accedere."
+    },
+    "networkReminder": {
+      "title": "{{name}}",
+      "body_many": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
     }
   }
 }
