@@ -475,9 +475,9 @@
       "title": "Su necesidad está en camino",
       "body": "Las personas de su red se enteran por los apretones de manos, primero las más cercanas, hasta una persona por cada dólar del importe. Envíe el enlace a sus conocidos: se puede abrir sin la app."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "¿Conoce al autor en persona? Envíe una solicitud y {{name}} confirmará que se conocen.",
+    "sosAskButton": "Enviar solicitud",
+    "sosAskUnavailable": "Ahora no se puede enviar una solicitud. Puede participar en la necesidad sin ella."
   },
   "profile": {
     "phone": "Teléfono",
@@ -714,8 +714,8 @@
       "notFoundText": "Comprueba que el enlace se copió completo o pide uno nuevo.",
       "retiredTitle": "Este enlace ya no funciona",
       "retiredText": "Los enlaces permanentes están desactivados. Pida un enlace nuevo: sirve para una sola persona.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "Este enlace ha caducado",
+      "expiredText": "La solicitud hecha con él no se confirmó en 24 horas. Pida un enlace nuevo."
     },
     "install": {
       "title": "Solicitud enviada",
@@ -1138,8 +1138,8 @@
     },
     "steps": {
       "title": "Cómo empezar",
-      "s1": "Instale la aplicación e inicie sesión. Abra «{{add}}» y envíe su enlace al chat del grupo con «{{share}}».",
-      "s2": "Quien abra su enlace y toque «{{known}}» llega a usted. Confirme a quienes conoce en persona.",
+      "s1": "Instale la aplicación e inicie sesión. Abra «{{add}}» y con «{{share}}» envíe a cada persona del grupo que conoce un enlace distinto para cada una, por mensaje privado. Un enlace sirve una vez: si se publica en el chat del grupo, solo entra una persona.",
+      "s2": "Quien abra el enlace que recibió y toque «{{known}}» le enviará una solicitud. Confirme a quienes conoce en persona en un plazo de 24 horas.",
       "s3": "Reúnanse una vez. En la aplicación, uno abre «{{myQr}}», el otro toca «{{scan}}», y quien muestra el código confirma que se conocen en esa misma pantalla. Así, en una tarde cada persona puede confirmar {{direct}} conocidos.",
       "s4": "Indique en «{{stake}}» la cantidad que normalmente podría dar si alguien de la red pasa por un mal momento. Después, invite a las personas que conoce fuera del grupo."
     },
@@ -1393,7 +1393,7 @@
     "reported": "{{amount}} declarado",
     "needed": "{{amount}} necesario",
     "peopleLine": "Participantes: {{count}} · el dinero se entrega directamente, no a través del servicio",
-    "joinCircle": "{{name}} aparecerá en su red. Así confirma que se conocen en persona.",
+    "joinCircle": "¿Se conocen en persona? Después de iniciar sesión, envíe una solicitud. Cuando {{name}} la confirme, serán el 1.er apretón el uno del otro.",
     "joinCircleBody": "Al unirse, confirma que conoce a esta persona en persona.",
     "joinNext": "Después, la entrada: Apple, Google, Telegram o correo.",
     "openTelegram": "Abrir en Telegram",
@@ -1702,8 +1702,8 @@
     "mute": "No notificarme las necesidades de esta persona",
     "muteHint": "Siguen siendo conocidos. Dejarán de llegarle las notificaciones sobre las necesidades de esta persona; puede volver a activarlas aquí.",
     "requestDeclinedFinal": "Esta persona no confirmó que se conocen, así que no se puede enviar una nueva solicitud.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "La solicitud no se confirmó en 24 horas. Podrás enviar otra después de {{when}}, o antes con un enlace nuevo de esta persona.",
+    "requestExpiredCooldownSoon": "La solicitud no se confirmó en 24 horas. Podrás enviar otra más tarde, o con un enlace nuevo de esta persona."
   },
   "help": {
     "faq": "Preguntas y respuestas",

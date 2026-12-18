@@ -469,9 +469,9 @@
       "title": "Behovet ditt er sendt",
       "body": "Folk i nettverket ditt får høre om det via håndtrykk, de nærmeste først, opptil én person per dollar av beløpet. Send lenken til folk du kjenner: den kan åpnes uten appen."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "Kjenner du forfatteren personlig? Send en forespørsel, så bekrefter {{name}} bekjentskapet.",
+    "sosAskButton": "Send en forespørsel",
+    "sosAskUnavailable": "Du kan ikke sende en forespørsel akkurat nå. Du kan delta i behovet uten."
   },
   "profile": {
     "phone": "Telefon",
@@ -707,8 +707,8 @@
       "notFoundText": "Sjekk at hele lenken ble kopiert, eller be om en ny.",
       "retiredTitle": "Denne lenken virker ikke lenger",
       "retiredText": "Faste lenker er slått av. Be om en ny lenke: den virker for én person.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "Denne lenken har utløpt",
+      "expiredText": "Forespørselen fra lenken ble ikke bekreftet innen 24 timer. Be om en ny lenke."
     },
     "install": {
       "title": "Forespørsel sendt",
@@ -1125,8 +1125,8 @@
     },
     "steps": {
       "title": "Slik kommer dere i gang",
-      "s1": "Installer appen og logg inn. Åpne «{{add}}» og send lenken din til gruppechatten med «{{share}}».",
-      "s2": "Den som åpner lenken din og trykker «{{known}}», kommer til deg. Bekreft dem du kjenner personlig.",
+      "s1": "Installer appen og logg inn. Åpne «{{add}}» og send med «{{share}}» hver person du kjenner fra gruppen sin egen lenke, i en privat melding. En lenke virker én gang: deles den i gruppechatten, slipper bare én person inn.",
+      "s2": "Den som åpner lenken sin og trykker «{{known}}», sender deg en forespørsel. Bekreft dem du kjenner personlig, innen 24 timer.",
       "s3": "Møtes én gang. I appen åpner den ene «{{myQr}}» og den andre trykker på «{{scan}}»; eieren av koden bekrefter bekjentskapet rett på skjermen. Slik kan hver av dere bekrefte {{direct}} andre på én kveld.",
       "s4": "Hver av dere stiller inn «{{stake}}»: beløpet du vanligvis er klar til å gi når noen i nettverket er i knipe. Inviter så bekjente utenfor gruppen."
     },
@@ -1380,7 +1380,7 @@
     "reported": "{{amount}} oppgitt",
     "needed": "{{amount}} trengs",
     "peopleLine": "Deltakere: {{count}} · penger overleveres direkte, ikke via tjenesten",
-    "joinCircle": "{{name}} dukker opp i nettverket ditt. Slik bekrefter du at dere kjenner hverandre personlig.",
+    "joinCircle": "Kjenner dere hverandre personlig? Send en forespørsel etter at du har logget inn. Når {{name}} bekrefter den, er dere hverandres 1. håndtrykk.",
     "joinCircleBody": "Ved å bli med bekrefter du at du kjenner denne personen personlig.",
     "joinNext": "Neste er innlogging: Apple, Google, Telegram eller e-post.",
     "openTelegram": "Åpne i Telegram",
@@ -1681,8 +1681,8 @@
     "mute": "Ikke varsle meg om behovene til denne personen",
     "muteHint": "Bekjentskapet består. Varsler om behovene til denne personen stopper; du kan slå dem på igjen her.",
     "requestDeclinedFinal": "Denne personen bekreftet ikke bekjentskapet, så du kan ikke sende en ny forespørsel.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "Forespørselen ble ikke bekreftet innen 24 timer. Du kan sende en ny etter {{when}}, eller før via en ny lenke fra denne personen.",
+    "requestExpiredCooldownSoon": "Forespørselen ble ikke bekreftet innen 24 timer. Du kan sende en ny senere, eller via en ny lenke fra denne personen."
   },
   "help": {
     "faq": "Spørsmål og svar",

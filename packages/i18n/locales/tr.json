@@ -469,9 +469,9 @@
       "title": "İhtiyacınız gönderildi",
       "body": "Ağınızdaki kişiler bunu tokalaşmalar üzerinden, en yakından başlayarak öğrenir, tutarın her doları için en fazla bir kişi. Bağlantıyı tanıdıklarınıza gönderin: uygulama olmadan da açılır."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "Yazarı şahsen tanıyor musunuz? Bir istek gönderin, {{name}} tanışıklığı onaylasın.",
+    "sosAskButton": "İstek gönder",
+    "sosAskUnavailable": "Şu anda istek gönderilemiyor. İhtiyaca istek göndermeden de katılabilirsiniz."
   },
   "profile": {
     "phone": "Telefon",
@@ -707,8 +707,8 @@
       "notFoundText": "Bağlantının tamamının kopyalandığını kontrol et ya da yenisini iste.",
       "retiredTitle": "Bu bağlantı artık çalışmıyor",
       "retiredText": "Kalıcı bağlantılar kapatıldı. Yeni bir bağlantı isteyin: tek bir kişi için çalışır.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "Bu bağlantının süresi doldu",
+      "expiredText": "Bu bağlantıyla gönderilen istek 24 saat içinde onaylanmadı. Yeni bir bağlantı isteyin."
     },
     "install": {
       "title": "İstek gönderildi",
@@ -1125,8 +1125,8 @@
     },
     "steps": {
       "title": "Nasıl başlanır",
-      "s1": "Uygulamayı yükleyip giriş yapın. “{{add}}” bölümünü açın ve bağlantınızı “{{share}}” ile grup sohbetine gönderin.",
-      "s2": "Bağlantınızı açıp “{{known}}” düğmesine dokunan herkes size gelir. Yüz yüze tanıdığınız kişileri onaylayın.",
+      "s1": "Uygulamayı yükleyip giriş yapın. “{{add}}” bölümünü açın ve “{{share}}” ile gruptan tanıdığınız herkese kendine ait bir bağlantıyı özel mesajla gönderin. Bir bağlantı tek sefer çalışır: grup sohbetine atılırsa yalnızca bir kişi girebilir.",
+      "s2": "Kendi bağlantısını açıp “{{known}}” düğmesine dokunan kişi size bir istek gönderir. Yüz yüze tanıdığınız kişileri 24 saat içinde onaylayın.",
       "s3": "Bir kez buluşun. Biriniz uygulamada «{{myQr}}» ekranını açar, diğeri «{{scan}}» düğmesine dokunur ve kodun sahibi tanışıklığı hemen o ekranda onaylar. Böylece bir akşamda her biriniz {{direct}} tanışıklık onaylayabilir.",
       "s4": "Her biriniz “{{stake}}” tutarını belirler: ağdan biri zor durumda kaldığında genelde vermeye hazır olduğunuz tutar. Sonra grubun dışındaki tanıdıklarınızı davet edin."
     },
@@ -1380,7 +1380,7 @@
     "reported": "{{amount}} belirtildi",
     "needed": "{{amount}} gerekli",
     "peopleLine": "Katılımcılar: {{count}} · para doğrudan devredilir, hizmet üzerinden değil",
-    "joinCircle": "{{name}} ağınızda görünecek. Böylece şahsen tanıştığınızı onaylamış olursunuz.",
+    "joinCircle": "Şahsen tanışıyor musunuz? Giriş yaptıktan sonra bir istek gönderin. {{name}} onayladığında birbirinizin 1. tokalaşması olursunuz.",
     "joinCircleBody": "Katılarak bu kişiyi kişisel olarak tanıdığınızı onaylarsınız.",
     "joinNext": "Sırada giriş var: Apple, Google, Telegram veya e-posta.",
     "openTelegram": "Telegram'da aç",
@@ -1681,8 +1681,8 @@
     "mute": "Bu kişinin ihtiyaçlarıyla ilgili bana bildirim gönderme",
     "muteHint": "Tanışıklık devam eder. Bu kişinin ihtiyaçlarıyla ilgili bildirimler durur, onları yine buradan açabilirsiniz.",
     "requestDeclinedFinal": "Bu kişi tanışıklığı onaylamadı, bu yüzden yeni istek gönderilemez.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "İstek 24 saat içinde onaylanmadı. Yenisini {{when}} sonrasında ya da bu kişiden gelecek yeni bir bağlantıyla daha önce gönderebilirsiniz.",
+    "requestExpiredCooldownSoon": "İstek 24 saat içinde onaylanmadı. Yenisini daha sonra ya da bu kişiden gelecek yeni bir bağlantıyla gönderebilirsiniz."
   },
   "help": {
     "faq": "Sorular ve yanıtlar",

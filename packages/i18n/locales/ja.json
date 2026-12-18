@@ -463,9 +463,9 @@
       "title": "ニーズを送りました",
       "body": "ネットワークの人たちには、握手に沿って近い人から順に、金額1ドルにつき最大1人に知らせが届きます。知り合いにリンクを送りましょう。アプリがなくても開けます。"
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "作者と直接の知り合いですか？申請を送ると、{{name}}さんが知り合いであることを確認します。",
+    "sosAskButton": "申請を送る",
+    "sosAskUnavailable": "今は申請を送れません。申請しなくても、このニーズには参加できます。"
   },
   "profile": {
     "phone": "電話番号",
@@ -700,8 +700,8 @@
       "notFoundText": "リンクが最後までコピーされているか確認するか、新しいリンクを頼んでください。",
       "retiredTitle": "このリンクはもう使えません",
       "retiredText": "固定リンクは使えなくなりました。新しいリンクを頼んでください。新しいリンクは1人だけ使えます。",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "このリンクは期限切れです",
+      "expiredText": "このリンクからの申請は24時間以内に確認されませんでした。新しいリンクを頼んでください。"
     },
     "install": {
       "title": "リクエストを送りました",
@@ -1112,8 +1112,8 @@
     },
     "steps": {
       "title": "始め方",
-      "s1": "アプリを入れてサインインします。「{{add}}」を開き、「{{share}}」で自分のリンクをグループチャットに送ります。",
-      "s2": "リンクを開いて「{{known}}」を押した人が、あなたのところに届きます。直接知っている人を確認しましょう。",
+      "s1": "アプリを入れてサインインします。「{{add}}」を開き、「{{share}}」で、グループの知り合い一人ひとりに専用のリンクを個別メッセージで送ります。リンクは1回限りです。グループチャットに投稿しても、使えるのは1人だけです。",
+      "s2": "自分のリンクを開いて「{{known}}」を押した人から、あなたに申請が届きます。直接知っている人を24時間以内に確認しましょう。",
       "s3": "一度集まりましょう。アプリで一人が「{{myQr}}」を開き、もう一人が「{{scan}}」をタップすると、コードを見せた人がその画面で知り合いであることを確認します。こうすれば一晩で、一人ひとりが{{direct}}人と確認し合えます。",
       "s4": "それぞれ「{{stake}}」を設定します。ネットワークの誰かが困ったときに、ふだん出せる金額です。それからグループ外の知り合いを招待しましょう。"
     },
@@ -1367,7 +1367,7 @@
     "reported": "{{amount}}を表明",
     "needed": "{{amount}}が必要",
     "peopleLine": "参加者：{{count}} · お金はサービスを通さず、直接手渡します",
-    "joinCircle": "{{name}}さんがあなたのネットワークに加わります。これで、直接の知り合いであることを確認したことになります。",
+    "joinCircle": "直接の知り合いですか？ログイン後に申請を送ってください。{{name}}さんが確認すると、お互いに1次の握手になります。",
     "joinCircleBody": "参加すると、この人を個人的に知っていることを確認したことになります。",
     "joinNext": "次はログインです。Apple、Google、Telegram、またはメールです。",
     "openTelegram": "Telegram で開く",
@@ -1660,8 +1660,8 @@
     "mute": "この人のニーズを通知しない",
     "muteHint": "知り合いの関係はそのままです。この人のニーズの通知は届かなくなります。ここからまたオンにできます。",
     "requestDeclinedFinal": "この人は知り合いであることを確認しなかったため、新しいリクエストは送れません。",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "申請は24時間以内に確認されませんでした。{{when}} 以降に再送できます。この人から新しいリンクをもらえば、それより前でも送れます。",
+    "requestExpiredCooldownSoon": "申請は24時間以内に確認されませんでした。後で再送するか、この人から新しいリンクをもらって送れます。"
   },
   "help": {
     "faq": "よくある質問",
