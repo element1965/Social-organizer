@@ -103,7 +103,7 @@
     "expiredText": "Je sessie is verlopen. Na het inloggen brengen we je terug naar waar je was.",
     "expiredTextLast": "Je sessie is verlopen. De vorige keer logde je in met <b>{{method}}</b>; na het inloggen brengen we je terug naar waar je was.",
     "deletedTitle": "Account verwijderd",
-    "deletedText": "Je profiel, verbindingen en open behoeften zijn verwijderd. Mensen in je kring zien “Verwijderde gebruiker”.",
+    "deletedText": "Je profiel, verbindingen en open behoeften zijn verwijderd. Mensen in je netwerk zien “Verwijderde gebruiker”.",
     "deletedHome": "Naar de startpagina",
     "deletedNew": "Nieuw account maken",
     "waitTitle": "Inloggen met {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Uitnodiging openen"
   },
   "nav": {
-    "circle": "Kring",
+    "circle": "Netwerk",
     "ask": "Behoefte",
     "add": "Toevoegen",
     "profile": "Profiel",
@@ -149,7 +149,7 @@
     "zoomOut": "Uitzoomen",
     "fit": "Netwerk in beeld",
     "stats": {
-      "canHelp": "Aangegeven deelname van het netwerk",
+      "canHelp": "Intenties van het netwerk",
       "peopleLabel": "Mensen in je netwerk",
       "explain": "De som van de intenties van de mensen in je netwerk tot de 6e handdruk. Een bericht over een behoefte gaat in golven uit, eerst naar de naasten, tot de 6e handdruk. Dit is een richtgetal, geen belofte: iedereen beslist zelf over deelname.",
       "weekDelta": "+{{amount}} deze week",
@@ -157,9 +157,9 @@
       "people_other": "{{count}} personen in je netwerk",
       "peopleShort_one": "{{count}} persoon",
       "peopleShort_other": "{{count}} personen",
-      "empty": "Je netwerk begint met één persoon die je kent",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Begin je netwerk op te bouwen door kennissen en vrienden uit te nodigen. Het netwerk groeit als iedereen hetzelfde doet.",
+      "summary_one": "Je netwerk: {{people}} deelnemer, intenties {{amount}}",
+      "summary_other": "Je netwerk: {{people}} deelnemers, intenties {{amount}}"
     },
     "rings": {
       "short1": "1e",
@@ -201,14 +201,14 @@
       "participating": "Jouw deelname · {{amount}}",
       "milestoneFirst": "Eerste handdruk",
       "milestoneWith": "Met {{name}}",
-      "milestoneGrow": "Je kring groeit",
+      "milestoneGrow": "Je netwerk groeit",
       "quietTitle": "Alles rustig",
       "quietBody": "Behoeften, nieuwe mensen en cycli verschijnen hier.",
       "dismiss": "Verbergen: {{name}}",
       "newCount_one": "{{count}} nieuw",
       "newCount_other": "{{count}} nieuwe",
       "milestoneUnlocked": "Je kunt een behoefte melden",
-      "milestoneUnlockedSub": "Je kring en netwerk zijn groot genoeg geworden",
+      "milestoneUnlockedSub": "Je hebt genoeg persoonlijke kennissen en mensen in je netwerk",
       "milestoneFirstNeed": "Eerste behoefte",
       "milestoneFirstNeedSub": "Het bericht gaat via handdrukken",
       "milestoneFirstPart": "Eerste deelname",
@@ -224,10 +224,10 @@
         "more": "Nog {{count}} tonen",
         "less": "Minder tonen"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Toestemming verstuurd. {{name}} bevestigt de kennismaking binnenkort."
     },
     "start": {
-      "lead": "Je kring begint bij jou.",
+      "lead": "Je netwerk begint bij jou.",
       "body": "Een bericht over een behoefte gaat langs bevestigde handdrukken: zolang er niemand in de buurt is, kan het signaal nergens heen.",
       "step2": "Eerste persoon",
       "step2Sub": "Stuur je link of toon de QR",
@@ -244,27 +244,27 @@
       "connected": "Jullie zijn nu elkaars 1e handdruk",
       "errGone": "Dit account is verwijderd.",
       "errResolved": "Dit verzoek is al afgehandeld.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Dit verzoek is verlopen: het stond 24 uur open."
     },
     "milestone": {
       "firstTitle": "Eerste handdruk",
       "firstBody": "Je behoefte kan nu de eerste persoon bereiken, en via die persoon verder gaan.",
       "ok": "Top",
-      "unlockedBody": "In je kring en netwerk zijn nu genoeg mensen. Open als je het nodig hebt het tabblad “{{tab}}”: het bericht gaat via handdrukken.",
+      "unlockedBody": "Je hebt nu genoeg persoonlijke kennissen en genoeg mensen in je netwerk. Als het nodig is, open je het tabblad “{{tab}}” om een bericht via handdrukken te sturen.",
       "firstNeedBody": "Het bericht over je behoefte gaat via handdrukken, eerst naar de dichtstbijzijnden. Wie besluit deel te nemen, verschijnt op de behoeftepagina en in de chat van de deelnemers.",
       "firstPartBody": "Je hebt je deelname gemeld. Wat je daarna doet en hoe, spreek je rechtstreeks af met de indiener, in de chat van de deelnemers.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Verbinding bevestigd.",
+      "seeNetwork": "Bekijk het netwerk",
+      "inviteTitle": "Het netwerk groeit via mensen die je persoonlijk kent.",
+      "inviteBody": "Stuur een uitnodiging naar de mensen om wie je geeft.",
+      "confirmedBody_one": "Nu heb je je eigen netwerk, en jij staat in het midden. Er zit al {{count}} persoon in.",
+      "confirmedBody_other": "Nu heb je je eigen netwerk, en jij staat in het midden. Er zitten al {{count}} mensen in.",
+      "confirmedBodyNoCount": "Nu heb je je eigen netwerk, en jij staat in het midden."
     },
     "feedExpand": "Feed uitklappen",
     "feedCollapse": "Feed inklappen",
     "join": {
-      "title": "{{name}} zit in je kring",
+      "title": "{{name}} zit in je netwerk",
       "loading": "Netwerk wordt geladen…",
       "ready": "Graaf bijgewerkt",
       "added": "Je netwerk is gegroeid: +{{count}}"
@@ -272,28 +272,28 @@
     "waiting": {
       "text": "Zodra {{name}} bevestigt dat jullie elkaar kennen, verschijnen hier de mensen die {{name}} kent, en hun kennissen.",
       "remindText": "Hoi {{name}}! Ik zit nu op Social Organizer. Wil je bevestigen dat we elkaar kennen?",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Toestemming verstuurd. {{name}} bevestigt de kennismaking binnenkort."
     },
-    "invite": "Invite",
+    "invite": "Uitnodigen",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "Het potentieel van je netwerk",
+      "potentialExplain": "De stip laat zien hoeveel mensen je nu in de eerste handdruk hebt. Verschuif de schuifregelaar: als iedereen in het netwerk evenveel mensen kent, zijn er zoveel mensen tot de 3e handdruk. Dit is een simulatie, geen voorspelling.",
+      "sliderLabel": "Mensen in de eerste handdruk",
+      "valueText": "{{value}} in de eerste handdruk",
+      "yours": "jij: {{value}}",
+      "simulation": "simulatie",
+      "networkBar": "Je netwerk: {{people}} van {{goal}}",
+      "quietPercent": "{{percent}}% van de mensen die je kent heeft nog niemand uitgenodigd. Daarom groeit je netwerk niet.",
+      "quietCount_one": "{{count}} van de {{total}} mensen die je kent heeft nog niemand uitgenodigd. Daarom groeit je netwerk niet.",
+      "quietCount_other": "{{count}} van de {{total}} mensen die je kent hebben nog niemand uitgenodigd. Daarom groeit je netwerk niet.",
+      "remind": "Herinner ze",
+      "remindAgain": "Je kunt ze opnieuw herinneren op {{date}}",
+      "remindSent": "Herinnering verstuurd",
+      "remindDone": "Ze zijn de afgelopen 7 dagen al herinnerd",
+      "empty": "Je netwerk tot nu toe: alleen jij. Het groeit als jij je mensen toevoegt, en zij de hunne.",
+      "firstTitle": "Je netwerk: {{people}}",
+      "modelSecond": "eerste × 50 = {{value}}",
+      "networkExplain": "Iedereen in je netwerk tot de 6e handdruk: de mensen die je kent, de mensen die zij kennen, en verder."
     }
   },
   "people": {
@@ -305,9 +305,9 @@
     "recent": "Recent",
     "all": "Alles · {{count}}",
     "confirm": "Bevestig dat jullie elkaar kennen",
-    "inCircle": "{{count}} in hun kring",
-    "noneYet": "Alleen jij in hun kring tot nu toe",
-    "brought": "Nog {{count}} in hun kring",
+    "inCircle": "{{count}} in het netwerk van deze persoon",
+    "noneYet": "Alleen jij in het netwerk van deze persoon, voorlopig",
+    "brought": "Nog {{count}} in het netwerk van deze persoon",
     "via": "via {{path}}",
     "empty": "Nog niemand",
     "notFound": "Niemand gevonden",
@@ -315,16 +315,16 @@
     "sortRecent": "Nieuwste",
     "sortName": "Naam",
     "sortIntention": "Intentie",
-    "sortBrought": "Grootte van de kring",
+    "sortBrought": "Nieuw voor jou",
     "foundElsewhere": "Niemand met die naam in deze handdruk. Gevonden in andere:",
     "alsoElsewhere": "Ook in andere handdrukken",
-    "ringHint1": "Mensen die je persoonlijk kent.",
-    "ringHint2": "Hun kennissen: één persoon tussen jullie.",
-    "ringHint3": "Een stap verder: twee personen tussen jullie.",
+    "ringHint1": "jullie kennen elkaar persoonlijk",
+    "ringHint2": "persoonlijke kennissen van je kennissen",
+    "ringHint3": "hun persoonlijke kennissen",
     "empty1": "Mensen die je persoonlijk kent, verschijnen hier zodra de kennismaking is bevestigd.",
-    "empty2": "Hier verschijnen mensen naarmate de kringen van je kennissen groeien.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "Mensen verschijnen hier naarmate de netwerken van je kennissen groeien.",
+    "newForYou": "Nieuw voor jou: {{count}}",
+    "noneNew": "Nog niemand nieuw voor jou"
   },
   "offline": {
     "banner": "Geen verbinding. De kopie die op dit apparaat is opgeslagen wordt getoond, {{time}}.",
@@ -363,7 +363,7 @@
     "opened": "geopend {{when}}",
     "closedOn": "gesloten {{date}}",
     "cycleOrdinal": "cyclus {{count}}",
-    "closesNote": "{{name}} sluit de behoefte. De gemelde deelname haalt het benodigde bedrag misschien niet.",
+    "closesNote": "{{name}} sluit de behoefte af. De intenties dekken misschien niet het hele bedrag.",
     "noGoal": "Nog geen bedrag",
     "saveGoal": "Bedrag opslaan",
     "yourAmount": "Je bedrag",
@@ -383,7 +383,7 @@
     "declineTitle": "Je deelname intrekken?",
     "stay": "Blijven",
     "cycleUntil": "Nieuwe cyclus tot {{date}}.",
-    "cycleElse": "Je {{amount}} blijft genoemd. Bevestig, zodat de maker ziet dat je in deze cyclus deelneemt.",
+    "cycleElse": "Je intentie van {{amount}} blijft staan. Bevestig, zodat de maker weet dat je meedoet in deze cyclus.",
     "confirmAmount": "{{amount}} bevestigen",
     "otherAmount": "Ander bedrag",
     "participantsCount": "Deelnemers: {{count}}",
@@ -400,14 +400,14 @@
     "qrSheetTitle": "QR van de behoefte",
     "qrLead": "Dezelfde openbare link als bij Delen.",
     "qrPrint": "Downloaden om te printen",
-    "publicWarning": "De pagina van de behoefte is openbaar: naam, bedrag en gemelde deelname zijn voor iedereen zichtbaar. Wie via de link binnenkomt, wordt je 1e handdruk.",
+    "publicWarning": "De pagina van de behoefte is openbaar: de naam, het bedrag en het totaal van de intenties zijn voor iedereen zichtbaar. Wie via de link inlogt, wordt je 1e handdruk.",
     "closeTitle": "De behoefte sluiten?",
     "closeBody": "{{current}} van {{goal}} genoemd.",
     "payTitle": "Markeren dat je geld van {{name}} hebt ontvangen?",
     "payYes": "Markeren",
     "payUndoTitle": "De markering van ontvangst van {{name}} weghalen?",
-    "removeFromCircle": "Uit de kring halen",
-    "removeTitle": "{{name}} uit je kring halen?",
+    "removeFromCircle": "Uit het netwerk verwijderen",
+    "removeTitle": "{{name}} uit je netwerk verwijderen?",
     "removeBody": "De verbinding verdwijnt. De deelname aan deze behoefte blijft.",
     "removeYes": "Verwijderen",
     "suspended": "Behoefte gepauzeerd",
@@ -424,7 +424,7 @@
       "RULES_VIOLATION": "Overtreding van de regels",
       "AUTHOR_REQUEST": "Op verzoek van de maker"
     },
-    "goalReached": "Benodigd bedrag is genoemd",
+    "goalReached": "De intenties hebben het benodigde bedrag bereikt",
     "pastCrumb": "Activiteit",
     "chatLabel": "Chat van de deelnemers",
     "openTitle": "Open",
@@ -492,7 +492,7 @@
     "notifyCyclesHint": "Een herinnering 3 dagen voor een cyclus, en nog eens op de dag dat hij begint.",
     "largeType": "Grotere tekst",
     "graphAnimation": "Graafanimatie",
-    "graphAnimationHint": "Draaiende graaf en bewegende pulsen op het scherm Kring",
+    "graphAnimationHint": "Draaien en bewegende pulsen op het tabblad “Netwerk”",
     "graphAnimationReduced": "Uitgeschakeld in je apparaatinstellingen",
     "more": "Meer",
     "about": "Over",
@@ -557,7 +557,7 @@
     "hideContacts": "Contacten verbergen",
     "hideContactsHint": "Wanneer ingeschakeld, kunnen alleen je directe verbindingen en mensen die een melding krijgen wanneer je een behoefte meldt je contacten zien",
     "connectTelegram": "Telegram koppelen",
-    "connectTelegramHint": "Log via Telegram in op hetzelfde account — er wordt geen tweede account aangemaakt.",
+    "connectTelegramHint": "Log via Telegram in op hetzelfde account. Er wordt geen tweede account aangemaakt.",
     "telegramConnected": "Telegram is gekoppeld aan je account",
     "telegramLinkConflict": "Deze Telegram heeft al een apart account met gegevens en is daarom niet gekoppeld. Schrijf naar support, dan voegen we ze samen.",
     "telegramLinkInvalid": "De link is verlopen. Tik opnieuw op ‘Telegram koppelen’ in de app-instellingen.",
@@ -571,7 +571,7 @@
     "notifyNewCollectionsHint": "Laat het weten wanneer iemand over wie ik een melding kan krijgen een behoefte meldt",
     "notifyMyEventsHint": "Verbindingsverzoeken en deelname aan mijn behoefte komen altijd binnen. Deelname komt in één bericht.",
     "telegramLinkMerged": "Telegram is gekoppeld. Je bent ingelogd op je bestaande account. Het lege tweede account is verwijderd. Log op je andere apparaten op dezelfde manier in.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "Push staat uit, dus berichten komen voorlopig ook in Telegram binnen."
   },
   "faq": {
     "title": "Veelgestelde vragen",
@@ -675,11 +675,11 @@
     "website": "Website"
   },
   "invite": {
-    "calls": "{{name}} nodigt je uit",
+    "calls": "{{name}} nodigt je uit om te bevestigen dat jullie elkaar persoonlijk kennen.",
     "say": "Log in om {{name}} te vragen te bevestigen dat jullie elkaar kennen.",
-    "known": "We kennen elkaar",
+    "known": "Bevestigen",
     "notNow": "Niet nu",
-    "toCircle": "Naar de kring",
+    "toCircle": "Naar het netwerk",
     "connected": "Jij en {{name}} kennen elkaar.",
     "failed": "Het verzoek kon niet worden verstuurd. Probeer het opnieuw.",
     "deadTitle": "Deze link werkt niet meer",
@@ -702,8 +702,8 @@
       "usedText": "Een eenmalige uitnodiging werkt voor één persoon. Vraag om een nieuwe link of laat je QR zien als jullie elkaar zien.",
       "notFoundTitle": "Link niet gevonden",
       "notFoundText": "Controleer of de hele link is gekopieerd, of vraag om een nieuwe.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Deze link werkt niet meer",
+      "retiredText": "Vaste links zijn uitgeschakeld. Vraag om een nieuwe link: die werkt voor één persoon."
     },
     "install": {
       "title": "Verzoek verzonden",
@@ -717,8 +717,8 @@
       "qrText": "Richt de camera van je telefoon op de code: de appwinkel gaat open."
     },
     "howItWorks": "Zo werkt Social Organizer",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Toestemming verstuurd.",
+    "consentSentText": "{{name}} bevestigt de kennismaking binnenkort."
   },
   "landing": {
     "site": {
@@ -849,7 +849,7 @@
       },
       "app": {
         "title": "De app zelf",
-        "circle": "Je Kring: de mensen die je kent en de mensen die zij kennen. De Behoefte van Sanne bereikt je via Jeroen.",
+        "circle": "Je netwerk: de mensen die je kent en de mensen die zij kennen. De behoefte van Sanne bereikt je via Jeroen.",
         "circleSubtitle": "Behoefte · via Jeroen",
         "need": "De Behoefte van Sanne: je meldt jouw deel, en de deelnemers spreken af in hun eigen chat.",
         "add": "Hier begint het: stuur je link of laat je QR zien aan mensen die je persoonlijk kent."
@@ -869,14 +869,14 @@
         "full": "Vanaf hier begrenst de omvang van echte gemeenschappen de groei",
         "restart": "Opnieuw beginnen",
         "hint": "Tik op het model om bij iemand anders te beginnen",
-        "note": "Dit is een vereenvoudigd model. Kennissenkringen overlappen elkaar, waardoor er bij elke volgende handdruk minder nieuwe mensen bijkomen.",
+        "note": "Dit is een vereenvoudigd model. In het echt hebben mensen veel gemeenschappelijke kennissen, dus elke handdruk voegt minder nieuwe mensen toe.",
         "axisX": "handdrukken",
         "axisY": "mensen"
       },
       "next": {
         "label": "Vooruitblik",
         "title": "Deelname vanaf {{min}} is pas het begin",
-        "text": "Door nu mee te doen, denk je ook aan jezelf: de volgende keer reageert het netwerk op jouw behoefte. Op termijn willen we dat mensen via hun netwerk een vakman op aanbeveling vinden, partners voor een gezamenlijk project of gelijkgestemden voor een eigen initiatief. En dat ze rechtstreeks afspraken maken, zoals nu al gebeurt.",
+        "text": "Nu verdelen mensen in het netwerk het benodigde bedrag over velen: ieder noemt een eigen deel. Op termijn willen we dat mensen via het netwerk van kennissen een aanbevolen vakman vinden, partners voor een gezamenlijk project, gelijkgestemden voor hun eigen initiatief, en dat ze, net als nu, rechtstreeks met elkaar afspraken maken.",
         "now": "Nu",
         "later": "Later",
         "need": "Behoefte",
@@ -963,11 +963,11 @@
         "3e handdruk"
       ],
       "says": [
-        "<b>Zes mensen die je kent.</b> Dat is de kring: mensen van wie je hebt bevestigd dat je ze kent.",
-        "Elk van de zes heeft een eigen zes. <b>36 mensen</b> die jij niet kent, maar iemand van jou wel.",
-        "Nog een stap en het zijn <b>216 mensen</b>. Het bericht bereikt hen ook, via degenen die jou kennen."
+        "<b>Zes mensen die je kent.</b> Dit is je 1e handdruk: mensen van wie je hebt bevestigd dat je ze kent.",
+        "Elk van de zes heeft eigen zes. <b>36 mensen</b> die jij niet kent, maar iemand van jouw mensen wel.",
+        "Nog een stap en het zijn al <b>216 mensen</b>. Het bericht bereikt ook hen, via de mensen die jou kennen."
       ],
-      "sumNote": "als iedereen {{share}} zou noemen. Een vereenvoudigd voorbeeld: in het echt overlappen kringen, en niemand is verplicht deel te nemen"
+      "sumNote": "als iedereen {{share}} zou noemen. Een vereenvoudigd voorbeeld: in het echt hebben mensen veel gemeenschappelijke kennissen, en niemand hoeft mee te doen"
     },
     "chain": {
       "title": "Een pad via mensen die je kent",
@@ -995,7 +995,7 @@
       "net": {
         "you": "Jij",
         "chatTitle": "Chat van de deelnemers",
-        "aria": "Je kring"
+        "aria": "Netwerkschema"
       },
       "orbit": {
         "you": "Jij",
@@ -1097,7 +1097,7 @@
   },
   "groups": {
     "meta": {
-      "title": "Voor groepen — Social Organizer",
+      "title": "Social Organizer voor groepen",
       "description": "Zo kom je met je hele groep naar Social Organizer: waarom een groep sneller begint dan één persoon, de eerste stappen en teksten voor je groepschat."
     },
     "hero": {
@@ -1106,7 +1106,7 @@
     },
     "why": {
       "title": "Waarom als groep beginnen",
-      "lead": "Om een behoefte te melden heb je <b>{{direct}} mensen in je kring</b> nodig die bevestigd hebben dat ze je kennen, en <b>{{network}} mensen in je netwerk</b>, tot de 6e handdruk. Je kring telt mee in het netwerk, jij zelf niet.",
+      "lead": "Om een behoefte te melden heb je <b>{{direct}} mensen in je 1e handdruk</b> nodig die hebben bevestigd dat ze je kennen, en <b>{{network}} mensen in je netwerk</b>, geteld tot de 6e handdruk. Je 1e handdruk telt mee in je netwerk; jij zelf niet.",
       "aloneLabel": "Alleen",
       "alone": "Beide tellers beginnen bij nul en je wacht tot elke kennis erbij komt.",
       "groupLabel": "Met {{n}} personen",
@@ -1122,13 +1122,13 @@
       "title": "Zo begin je",
       "s1": "Installeer de app en log in. Open ‘{{add}}’ en stuur je link met ‘{{share}}’ naar de groepschat.",
       "s2": "Wie je link opent en op ‘{{known}}’ tikt, komt bij jou. Bevestig de mensen die je persoonlijk kent.",
-      "s3": "Kom één keer bij elkaar. In de app opent de een ‘{{myQr}}’ en tikt de ander op ‘{{scan}}’. Een live code bevestigt de kennismaking meteen, dus op één avond kan ieder {{direct}} anderen bevestigen.",
+      "s3": "Spreek één keer af. In de app opent de een “{{myQr}}” en tikt de ander op “{{scan}}”; de eigenaar van de code bevestigt de kennismaking meteen op dat scherm. Zo kan ieder van jullie op één avond {{direct}} anderen bevestigen.",
       "s4": "Ieder stelt ‘{{stake}}’ in: het bedrag dat je meestal wilt geven als iemand in het netwerk in de problemen zit. Nodig daarna kennissen buiten de groep uit."
     },
     "texts": {
       "title": "Teksten voor je groepschat",
       "lead": "Kopieer een tekst naar de groepschat en verander wat je wilt.",
-      "linkNote": "Je persoonlijke link staat in de app, op het scherm ‘{{add}}’. Plak hem op de plek van {{placeholder}}.",
+      "linkNote": "Uitnodigingslinks zijn eenmalig: haal voor elke persoon een nieuwe op het scherm “{{add}}” en plak die in plaats van {{placeholder}}.",
       "linkMine": "Je eigen link staat al in de teksten.",
       "placeholder": "[jouw link]",
       "copy": "Tekst kopiëren",
@@ -1141,7 +1141,7 @@
       "confirmLabel": "Elkaar bevestigen",
       "invite": "Ik zit nu op Social Organizer. Mensen die elkaar persoonlijk kennen bouwen daar een netwerk. Als iemand uit onze groep een behoefte meldt na baanverlies of voor een spoedoperatie, horen de kennissen van die persoon het eerst, daarna hun kennissen. Er gaat geen geld via de app. Doe mee via mijn link, dan bevestig ik dat we elkaar kennen: {{link}}",
       "explain": "Social Organizer brengt mensen samen die elkaar persoonlijk kennen. Als een van ons een behoefte meldt, bepaal je zelf of je meedoet. Dat kan vanaf {{min}}. Geld gaat, als het zover komt, rechtstreeks tussen mensen. {{link}}",
-      "confirm": "Aan iedereen die al meedoet: om een behoefte te melden heeft ieder van ons 5 bevestigde kennissen en 10 mensen in het netwerk nodig. Zet hier je eigen link neer (‘{{add}}’ → ‘{{share}}’). Open de links van mensen die je persoonlijk kent en tik op ‘{{known}}’. Komt iemand via jouw link binnen, bevestig die dan. Bij de volgende bijeenkomst gaat het sneller: ‘{{myQr}}’ en ‘{{scan}}’."
+      "confirm": "Aan iedereen die al meedoet: om een behoefte te melden heeft ieder van ons 5 bevestigde kennismakingen en 10 mensen in het netwerk nodig. Links in de app zijn eenmalig (“{{add}}” → “{{share}}”): stuur iedereen die je kent een eigen link. Open de links die je krijgt en tik op “{{known}}”. Komt iemand via jouw link binnen, bevestig die persoon dan. Bij onze volgende bijeenkomst gaat het sneller: “{{myQr}}” en “{{scan}}”."
     },
     "honest": {
       "title": "Zeg het je groep eerlijk",
@@ -1204,7 +1204,7 @@
     "shots": {
       "title": "Screenshots",
       "lead": "Schermen van de app in het Engels. De mensen en bedragen zijn een voorbeeld.",
-      "circle": "Je kring: het netwerk van mensen die je kent",
+      "circle": "Je netwerk: mensen die je kent en de mensen die zij kennen",
       "need": "Een behoefte, zoals iemand die meedoet die ziet",
       "ask": "Een behoefte melden",
       "banner": "Banner voor de store"
@@ -1332,7 +1332,7 @@
     "closedBody": "De maker heeft de behoefte gesloten.",
     "open": "Openen",
     "view": "Bekijken",
-    "blocked": "Benodigd bedrag is genoemd",
+    "blocked": "De intenties hebben het benodigde bedrag bereikt",
     "blockedBody": "Hoe geld wordt overgedragen, spreken de deelnemers rechtstreeks met elkaar af in de chat. Social Organizer neemt daar geen deel aan.",
     "pendingNew": "Nieuw verbindingsverzoek",
     "pendingNewBody": "{{name}} wil verbinden",
@@ -1349,7 +1349,7 @@
     "period": "Periode",
     "pendingAcceptBtn": "Accepteren",
     "pendingRejectBtn": "Afwijzen",
-    "pendingRejectedNext": "Nodig iemand uit die je persoonlijk kent. Open de app.",
+    "pendingRejectedNext": "Open de app en nodig iemand uit die je persoonlijk kent.",
     "pendingDoneAccepted": "Klaar: jullie kennen elkaar",
     "pendingDoneRejected": "Verzoek afgewezen",
     "pendingErrLimitSelf": "Je hebt al 150 kennissen",
@@ -1357,31 +1357,31 @@
     "pendingErrGone": "Deze persoon heeft het account verwijderd",
     "pendingErrResolved": "Dit verzoek is al beantwoord",
     "pendingErrNotYours": "Dit verzoek is niet voor dit Telegram-account",
-    "responsesTitle": "Nieuwe deelname aan je behoefte",
-    "responsesBody": "Nieuwe meldingen van deelname: {{count}}. Open de behoefte om ze te zien.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "Nieuwe intenties bij je behoefte",
+    "responsesBody": "Nieuwe intenties: {{count}}. Open de behoefte om ze te bekijken.",
+    "pendingInvited": "Uitnodiging geaccepteerd: <b>{{name}}</b>. Bevestig dat jullie elkaar kennen.",
+    "pendingErrExpired": "Dit verzoek is verlopen: het stond 24 uur open"
   },
   "cluster": {
     "members": "Leden",
-    "budget": "Verklaard"
+    "budget": "Intenties"
   },
   "validation": {
     "invalidContact": "Ongeldig formaat"
   },
   "sos": {
-    "headline": "{{name}} heeft hulp nodig",
+    "headline": "{{name}} meldt een behoefte",
     "ofGoal": "van {{amount}}",
     "reported": "{{amount}} genoemd",
     "needed": "{{amount}} nodig",
     "peopleLine": "Deelnemers: {{count}} · geld wordt rechtstreeks overgedragen, niet via de dienst",
-    "joinCircle": "{{name}} verschijnt in je kring. Zo bevestig je dat jullie elkaar persoonlijk kennen.",
+    "joinCircle": "{{name}} verschijnt in je netwerk. Zo bevestig je dat jullie elkaar persoonlijk kennen.",
     "joinCircleBody": "Door mee te doen, bevestig je dat je deze persoon persoonlijk kent.",
     "joinNext": "Daarna log je in: Apple, Google, Telegram of e-mail.",
     "openTelegram": "Openen in Telegram",
     "closedLine": "Deze behoefte is gesloten.",
     "suspendedLine": "Deze behoefte is gepauzeerd.",
-    "fullLine": "Het benodigde bedrag is genoemd.",
+    "fullLine": "De intenties hebben het benodigde bedrag bereikt.",
     "takePart": "Doe mee",
     "nextTitle": "Als je meedoet",
     "next1": "Je noemt het bedrag waarmee je wilt meedoen. Je kunt beginnen met {{amount}}.",
@@ -1397,7 +1397,7 @@
     "search": "Zoeken op naam...",
     "noResults": "Geen resultaten",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Mensen per week van aanmelding, laatste 8 weken. “Uitnodiging geopend” telt bezoekers van uitnodigingspagina’s in dezelfde week.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1426,8 +1426,8 @@
   "ask": {
     "title": "Behoefte",
     "amountLabel": "Hoeveel is er nodig",
-    "amountHint": "De aangegeven deelname van je netwerk is ongeveer {{amount}}",
-    "amountWarn": "De aangegeven deelname van je netwerk is nu ongeveer {{amount}}, dus de gemelde deelname kan tekortschieten",
+    "amountHint": "Intenties van je netwerk: {{amount}}",
+    "amountWarn": "Intenties van je netwerk: {{amount}}. De deelname dekt misschien niet het hele bedrag.",
     "minAmount": "Minimaal 10 $",
     "whole": "Alleen hele dollars",
     "typeLabel": "Hoe vaak",
@@ -1468,7 +1468,7 @@
     "appOther": "Anders",
     "preview": "Zo ziet het eruit",
     "previewHide": "Voorbeeld verbergen",
-    "previewCaption": "Zo ziet een behoefte eruit in de kring",
+    "previewCaption": "Zo ziet een behoefte eruit in het netwerk",
     "allLink": "Activiteit · {{count}}",
     "allLinkPlain": "Activiteit"
   },
@@ -1477,7 +1477,7 @@
     "titleEmpty": "Je kunt een behoefte melden zodra er mensen om je heen zijn",
     "titleOpen": "Je kunt een behoefte melden",
     "lead": "Mensen horen via handdrukken over een behoefte, de dichtstbijzijnden eerst. Twee stappen om je eerste behoefte te melden.",
-    "circle": "Je kring",
+    "circle": "Mensen die je persoonlijk kent",
     "network": "Netwerk",
     "of": "{{count}} van {{goal}}",
     "circleNote": "Mensen die je persoonlijk kent. Een link, of de QR als je elkaar ziet.",
@@ -1495,7 +1495,7 @@
     "progress": "Intro-beelden",
     "frame": "Beeld {{n}} van {{total}}",
     "s1": {
-      "title": "Jij staat in het midden van je kring",
+      "title": "Jij staat in het midden van je netwerk",
       "text": "Om je heen staan <b>mensen die je persoonlijk kent</b>. Via hen zie je de mensen die zij kennen: je 2e en 3e handdruk."
     },
     "s2": {
@@ -1510,7 +1510,7 @@
       "you": "Jij",
       "amount": "300 $",
       "chatTitle": "Chat van de deelnemers",
-      "aria": "Schema van de kring"
+      "aria": "Netwerkschema"
     },
     "seed": {
       "failed": "Opslaan mislukt. Controleer je verbinding en probeer opnieuw.",
@@ -1518,7 +1518,7 @@
       "go": "Opslaan en doorgaan",
       "name": "Mijn naam",
       "namePlaceholder": "Voor- en achternaam",
-      "nameHint": "Zo zien mensen uit je kring je.",
+      "nameHint": "Zo zien mensen in je netwerk jou.",
       "nameMin": "Vul je naam in",
       "nameTitle": "Je naam"
     },
@@ -1527,7 +1527,7 @@
   "add": {
     "inPerson": "In persoon",
     "share": "Delen",
-    "shareText": "{{name}} nodigt je uit in hun kring.",
+    "shareText": "{{name}} nodigt je uit om te bevestigen dat jullie elkaar persoonlijk kennen.",
     "shareError": "Delen mislukt. Probeer opnieuw.",
     "myQr": "Mijn QR",
     "scan": "Scannen",
@@ -1535,9 +1535,9 @@
     "confirmCue": "bevestig dat jullie elkaar kennen",
     "whenToday": "Vandaag",
     "whenYesterday": "Gisteren",
-    "inCircleSince": "In de kring sinds {{date}}",
-    "inCircleToday": "In de kring sinds vandaag",
-    "inCircleYesterday": "In de kring sinds gisteren",
+    "inCircleSince": "In het netwerk sinds {{date}}",
+    "inCircleToday": "In het netwerk sinds vandaag",
+    "inCircleYesterday": "In het netwerk sinds gisteren",
     "empty": "Er is nog niemand via je link gekomen. Stuur hem naar iemand die je persoonlijk kent.",
     "loadError": "De lijst kon niet worden geladen.",
     "qrTimeLeft": "Resterende tijd: {{time}}",
@@ -1568,7 +1568,7 @@
     "reading": "Code lezen…",
     "resultHandshake": "Nu je 1e handdruk",
     "resultJoined": "Jullie kennen elkaar nu",
-    "resultAlready": "Jullie zitten al in dezelfde kring",
+    "resultAlready": "Jullie hebben al bevestigd dat jullie elkaar kennen",
     "resultConfirmed": "Aan beide kanten bevestigd dat jullie elkaar kennen",
     "nicknameHint": "Zo zie je {{name}} op de graaf en in lijsten. Alleen jij ziet dit.",
     "know": "We kennen elkaar",
@@ -1587,13 +1587,13 @@
       "mutual": "Gemeenschappelijke kennissen: {{count}}"
     },
     "readyLine": "Hebben {{min}} eigen verbindingen: {{count}} van {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Uitnodigingslink",
+    "oneTimeNote": "Elke link werkt voor één persoon. Stuur hem naar iemand die je persoonlijk kent.",
+    "rulesConfirm": "De ander stuurt toestemming, daarna bevestig jij de kennismaking. Zonder antwoord verdwijnt het verzoek na 24 uur.",
+    "qrHintConfirm": "De code is een minuut geldig en vernieuwt zichzelf. Wie hem scant, stuurt je een verzoek: bevestig het hier.",
+    "aimHintConfirm": "De eigenaar van de code bevestigt de kennismaking.",
+    "resultSent": "Toestemming verstuurd. {{name}} bevestigt de kennismaking binnenkort.",
+    "confirmBodyQr": "{{name}} heeft je QR-code gescand. Bevestig dat jullie elkaar kennen."
   },
   "account": {
     "firstName": "Voornaam",
@@ -1640,7 +1640,7 @@
     "accountName": "In het account: {{name}}",
     "ringN": "Handdruk {{n}}",
     "via": "via {{name}}",
-    "nickname": "Naam in de kring",
+    "nickname": "Naam in het netwerk",
     "nicknameHint": "Alleen jij ziet dit",
     "contactsHidden": "Contacten zijn verborgen",
     "noContacts": "Geen contacten",
@@ -1651,7 +1651,7 @@
     "shared": "Gezamenlijke deelname",
     "noShared": "Nog geen gezamenlijke deelname",
     "moreContacts": "nog {{count}}",
-    "notInCircle": "Deze persoon zit niet in je kring",
+    "notInCircle": "Deze persoon zit niet in je netwerk",
     "deleted": "Verwijderd account",
     "contacts": "Contacten",
     "helpedYou": "Deelname aan je behoefte",
@@ -1669,13 +1669,13 @@
     "factsNote": "Voor gesloten Behoeften. De markering wordt gezet door de auteur van een Behoefte; Social Organizer controleert die niet.",
     "prevPerson": "Vorige persoon",
     "nextPerson": "Volgende persoon",
-    "badgeCircle": "in hun kring",
+    "badgeCircle": "in het netwerk",
     "badgeIntention": "intentie",
     "intentionIs": "Intentie: {{amount}}",
     "noSharedBody": "Als een van jullie deelneemt aan een behoefte van de ander, verschijnt dat hier.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Geen meldingen over de behoeften van deze persoon",
+    "muteHint": "De kennismaking blijft. Meldingen over de behoeften van deze persoon stoppen; je kunt ze hier weer aanzetten.",
+    "requestDeclinedFinal": "Deze persoon heeft de kennismaking niet bevestigd, dus een nieuw verzoek sturen kan niet."
   },
   "help": {
     "faq": "Vragen en antwoorden",
@@ -1689,7 +1689,7 @@
   "moderation": {
     "complain": "Klacht indienen",
     "complainTitle": "Klacht indienen over deze behoefte",
-    "complainBody": "De nabije kring van de maker ziet de melding. De maker ziet geen losse meldingen, en namen blijven verborgen.",
+    "complainBody": "Mensen in de 1e handdruk van de maker zien de klacht. De maker ziet geen afzonderlijke klachten, en we tonen geen namen.",
     "comment": "Opmerking",
     "commentHint": "Optioneel, tot 280 tekens.",
     "submit": "Melding versturen",
@@ -1706,16 +1706,16 @@
     "reasonsHeading": "Redenen",
     "openCollection": "Behoefte openen",
     "vote": {
-      "PROBLEM": "Ja, er is een probleem — pauzeren",
+      "PROBLEM": "Ja, er is een probleem: pauzeren",
       "OK": "Het klopt, dit is een vergissing",
       "UNKNOWN": "Ik weet het niet"
     },
     "voted": "Antwoord opgeslagen",
-    "heldTitle": "Behoefte gepauzeerd door de kring",
+    "heldTitle": "Behoefte gepauzeerd door kennissen van de maker",
     "heldOwner": "Mensen dicht bij je hebben dit besloten.",
-    "adminOpen": "Open vragen van de kring",
+    "adminOpen": "Open vragen in het netwerk",
     "adminEmpty": "Geen open vragen",
-    "adminEscalation": "Minder dan 3 mensen in de kring — een admin beslist",
+    "adminEscalation": "Minder dan drie mensen in de 1e handdruk van de maker kunnen stemmen, dus een beheerder beslist.",
     "adminMeta": "{{complaints}} meldingen · {{votes}} van {{audience}} geantwoord",
     "uphold": "Pauzeren",
     "dismiss": "Meldingen schrappen",
@@ -1725,7 +1725,7 @@
       "ALREADY": "Je hebt al een klacht ingediend over deze behoefte",
       "BANNED": "Na twee geschrapte meldingen zijn nieuwe meldingen 30 dagen niet beschikbaar",
       "UNAVAILABLE": "Over deze behoefte kan geen klacht worden ingediend",
-      "REVIEW_OPEN": "De kring bekijkt deze behoefte al",
+      "REVIEW_OPEN": "Klachten over deze behoefte worden al beoordeeld",
       "ESCALATED": "Een admin bekijkt deze behoefte al",
       "COOLDOWN": "Deze behoefte is net beoordeeld. Nieuwe klachten wachten 30 dagen",
       "TOO_SOON": "Deelnemers kunnen een klacht indienen een uur nadat ze hun deelname hebben gemeld",
@@ -1737,7 +1737,7 @@
   },
   "nativePush": {
     "promptTitle": "Meldingen inschakelen?",
-    "promptBody": "Je hoort meteen over verzoeken en behoeften in je netwerk. Zonder meldingen staat alles in het gebeurtenissenlogboek, en je kunt ze later in de instellingen aanzetten.",
+    "promptBody": "Je hoort meteen over verzoeken en behoeften in je netwerk. Je vindt ze ook in de feed op het tabblad “Netwerk”, en je kunt meldingen later aanzetten in Instellingen.",
     "enable": "Zet meldingen aan",
     "requesting": "Aanvragen…",
     "notNow": "Niet nu"
@@ -1749,8 +1749,8 @@
     "connections": "Directe verbindingen",
     "needsCreated": "Aangemaakte behoeften",
     "needsOpen": "Nu open",
-    "needsWithHelp": "Behoeften met deelname",
-    "tookPartIn": "Deelgenomen aan behoeften",
+    "needsWithHelp": "Behoeften met intenties",
+    "tookPartIn": "Intenties in behoeften van anderen",
     "historyLabel": "Deelnamegeschiedenis",
     "given": "Gaf · {{n}}",
     "received": "Ontving · {{n}}",
@@ -1796,7 +1796,7 @@
   },
   "getApp": {
     "title": "Installeer de app",
-    "text": "Meldingen komen betrouwbaarder binnen en je Kring is één tik verwijderd op je beginscherm.",
+    "text": "Meldingen komen beter door, en je netwerk staat met één tik op je beginscherm.",
     "dismiss": "Verbergen",
     "row": "App voor je telefoon",
     "sheetTitle": "App voor je telefoon",
@@ -1870,12 +1870,12 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_one": "Ons gedeelde netwerk telt {{count}} persoon: mijn vrienden en hun vrienden. Het netwerk groeit als jij je mensen toevoegt, en zij de hunne.",
+      "body_other": "Ons gedeelde netwerk telt {{count}} mensen: mijn vrienden en hun vrienden. Het netwerk groeit als jij je mensen toevoegt, en zij de hunne."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Uitnodiging geaccepteerd",
+      "body": "{{name}} heeft je uitnodiging geaccepteerd. Bevestig dat jullie elkaar kennen."
     }
   }
 }

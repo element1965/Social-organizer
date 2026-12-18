@@ -103,7 +103,7 @@
     "expiredText": "세션이 만료됐어요. 로그인하면 있던 곳으로 돌아갈게요.",
     "expiredTextLast": "세션이 만료됐어요. 지난번 로그인 방법은 <b>{{method}}</b>였고, 로그인하면 있던 곳으로 돌아갈게요.",
     "deletedTitle": "계정을 삭제했어요",
-    "deletedText": "프로필, 연결, 열린 필요가 삭제됐어요. 서클의 사람들에게는 “삭제된 사용자”로 보여요.",
+    "deletedText": "프로필, 연결, 열려 있던 필요가 삭제됐어요. 내 네트워크의 사람들에게는 “삭제된 사용자”로 보여요.",
     "deletedHome": "홈으로",
     "deletedNew": "새 계정 만들기",
     "waitTitle": "{{provider}}로 로그인하는 중…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "초대 열기"
   },
   "nav": {
-    "circle": "서클",
+    "circle": "네트워크",
     "ask": "필요",
     "add": "추가",
     "profile": "프로필",
@@ -149,14 +149,14 @@
     "zoomOut": "축소",
     "fit": "네트워크 맞추기",
     "stats": {
-      "canHelp": "네트워크가 밝힌 참여",
+      "canHelp": "네트워크의 의향",
       "peopleLabel": "내 네트워크의 사람들",
       "explain": "내 네트워크에 속한 사람들(6차 악수까지)의 의향을 합한 금액이에요. 필요 알림은 가장 가까운 사람부터 6차 악수까지 차례로 퍼져요. 이는 참고 수치일 뿐 약속이 아니에요. 참여할지는 각자 정해요.",
       "weekDelta": "이번 주 +{{amount}}",
       "people_other": "내 네트워크에 {{count}}명",
       "peopleShort_other": "{{count}}명",
-      "empty": "내 네트워크는 아는 사람 한 명에서 시작돼요",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "아는 사람과 친구를 초대해서 내 네트워크를 만들어 보세요. 모두가 똑같이 하면 네트워크가 자라요.",
+      "summary_other": "내 네트워크: {{people}}명, 의향 {{amount}}"
     },
     "rings": {
       "short1": "1차",
@@ -198,13 +198,13 @@
       "participating": "내 참여 · {{amount}}",
       "milestoneFirst": "1차 악수",
       "milestoneWith": "{{name}}님과 함께",
-      "milestoneGrow": "서클이 커지고 있어요",
+      "milestoneGrow": "내 네트워크가 자라고 있어요",
       "quietTitle": "조용해요",
       "quietBody": "필요, 새 사람, 주기가 여기에 나타나요.",
       "dismiss": "숨기기: {{name}}",
       "newCount_other": "새 {{count}}",
       "milestoneUnlocked": "필요를 알릴 수 있어요",
-      "milestoneUnlockedSub": "서클과 네트워크가 충분히 커졌어요",
+      "milestoneUnlockedSub": "직접 아는 사람과 네트워크의 사람이 충분해요",
       "milestoneFirstNeed": "첫 필요",
       "milestoneFirstNeedSub": "알림이 악수를 따라 이동하고 있어요",
       "milestoneFirstPart": "첫 참여",
@@ -220,10 +220,10 @@
         "more": "{{count}}명 더 보기",
         "less": "접기"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "동의를 보냈어요. {{name}} 님이 곧 아는 사이를 확인할 거예요."
     },
     "start": {
-      "lead": "내 서클은 나에게서 시작돼요.",
+      "lead": "내 네트워크는 나에게서 시작돼요.",
       "body": "필요 알림은 확인된 악수를 따라 이동해요. 주변에 아무도 없으면 신호가 갈 곳이 없어요.",
       "step2": "첫 사람",
       "step2Sub": "링크를 보내거나 QR을 보여 주세요",
@@ -240,26 +240,26 @@
       "connected": "이제 서로에게 1차 악수예요",
       "errGone": "이 계정은 삭제됐어요.",
       "errResolved": "이 신청은 이미 처리됐어요.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "이 신청은 만료됐어요. 24시간 동안 유효했어요."
     },
     "milestone": {
       "firstTitle": "1차 악수",
       "firstBody": "이제 내 필요가 첫 사람에게 닿고, 그 사람을 통해 더 멀리 갈 수 있어요.",
       "ok": "좋아요",
-      "unlockedBody": "이제 서클과 네트워크에 사람이 충분해요. 필요할 때 “{{tab}}” 탭을 열어 보세요. 알림이 악수를 따라 이동해요.",
+      "unlockedBody": "이제 직접 아는 사람도, 네트워크의 사람도 충분해요. 필요할 때 “{{tab}}” 탭을 열면 메시지가 악수를 따라 전해져요.",
       "firstNeedBody": "내 필요에 대한 알림이 가까운 사람부터 악수를 따라 이동해요. 참여하기로 한 사람은 필요 페이지와 참여자 채팅에 나타나요.",
       "firstPartBody": "참여를 알렸어요. 이후에 무엇을 어떻게 할지는 참여자 채팅에서 필요를 올린 사람과 직접 정하면 돼요.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "연결이 확인됐어요.",
+      "seeNetwork": "네트워크 보기",
+      "inviteTitle": "네트워크는 직접 아는 사람들을 통해 자라요.",
+      "inviteBody": "마음이 쓰이는 사람들에게 초대를 보내세요.",
+      "confirmedBody_other": "이제 나만의 네트워크가 생겼고, 내가 그 중심에 있어요. 벌써 {{count}}명이 있어요.",
+      "confirmedBodyNoCount": "이제 나만의 네트워크가 생겼고, 내가 그 중심에 있어요."
     },
     "feedExpand": "피드 펼치기",
     "feedCollapse": "피드 접기",
     "join": {
-      "title": "{{name}} 님이 내 서클에 들어왔어요",
+      "title": "{{name}} 님이 내 네트워크에 있어요",
       "loading": "네트워크를 불러오는 중…",
       "ready": "그래프가 업데이트되었어요",
       "added": "네트워크가 커졌어요: +{{count}}"
@@ -267,27 +267,27 @@
     "waiting": {
       "text": "{{name}}님이 서로 아는 사이라고 확인하면, {{name}}님이 아는 사람들과 그들의 지인이 여기에 나타나요.",
       "remindText": "{{name}}님, 안녕하세요! 이제 Social Organizer를 쓰고 있어요. 서로 아는 사이라고 확인해 주세요.",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "동의를 보냈어요. {{name}} 님이 곧 아는 사이를 확인할 거예요."
     },
-    "invite": "Invite",
+    "invite": "초대하기",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "내 네트워크의 잠재력",
+      "potentialExplain": "점은 지금 내 1차 악수에 있는 사람 수예요. 슬라이더를 움직여 보세요. 네트워크의 모든 사람이 이만큼 사람을 안다면, 3차 악수까지 이만큼의 사람이 생겨요. 이건 예측이 아니라 시뮬레이션이에요.",
+      "sliderLabel": "1차 악수에 있는 사람",
+      "valueText": "1차 악수에 {{value}}명",
+      "yours": "나: {{value}}",
+      "simulation": "시뮬레이션",
+      "networkBar": "내 네트워크: {{goal}} 중 {{people}}",
+      "quietPercent": "내가 아는 사람의 {{percent}}%가 아직 아무도 초대하지 않았어요. 그래서 내 네트워크가 자라지 않아요.",
+      "quietCount_other": "내가 아는 사람 {{total}}명 중 {{count}}명이 아직 아무도 초대하지 않았어요. 그래서 내 네트워크가 자라지 않아요.",
+      "remind": "알림 보내기",
+      "remindAgain": "{{date}}에 다시 알릴 수 있어요",
+      "remindSent": "알림을 보냈어요",
+      "remindDone": "최근 7일 안에 이미 알림을 보냈어요",
+      "empty": "지금 내 네트워크에는 나뿐이에요. 내가 아는 사람을 추가하고, 그들이 또 자기가 아는 사람을 추가하면 네트워크가 자라요.",
+      "firstTitle": "내 네트워크: {{people}}",
+      "modelSecond": "1차 × 50 = {{value}}",
+      "networkExplain": "6차 악수까지 내 네트워크에 있는 모든 사람이에요. 내가 아는 사람, 그들이 아는 사람, 그다음 사람들까지요."
     }
   },
   "people": {
@@ -299,9 +299,9 @@
     "recent": "최근",
     "all": "전체 · {{count}}",
     "confirm": "아는 사이인지 확인",
-    "inCircle": "서클에 {{count}}명",
-    "noneYet": "서클에 아직 나뿐이에요",
-    "brought": "서클에 {{count}}명 더",
+    "inCircle": "이 사람의 네트워크에 {{count}}명",
+    "noneYet": "아직 이 사람의 네트워크에는 나뿐이에요",
+    "brought": "이 사람의 네트워크에 {{count}}명 더",
     "via": "{{path}} 경유",
     "empty": "아직 아무도 없어요",
     "notFound": "아무도 찾지 못했어요",
@@ -309,16 +309,16 @@
     "sortRecent": "최신",
     "sortName": "이름",
     "sortIntention": "의향",
-    "sortBrought": "서클 크기",
+    "sortBrought": "나에게 새로운 사람",
     "foundElsewhere": "이 악수에는 해당 이름이 없습니다. 다른 악수에서 찾았습니다:",
     "alsoElsewhere": "다른 악수에도",
-    "ringHint1": "직접 아는 사람들이에요.",
-    "ringHint2": "그들의 지인: 사이에 한 사람이 있어요.",
-    "ringHint3": "한 걸음 더: 사이에 두 사람이 있어요.",
+    "ringHint1": "직접 아는 사이",
+    "ringHint2": "내 지인이 직접 아는 사람",
+    "ringHint3": "그들이 직접 아는 사람",
     "empty1": "아는 사이가 확인되면 직접 아는 사람들이 여기에 나타나요.",
-    "empty2": "지인들의 서클이 커지면 여기에 사람들이 나타나요.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "내 지인들의 네트워크가 자라면 여기에 사람들이 나타나요.",
+    "newForYou": "나에게 새로운 사람: {{count}}",
+    "noneNew": "아직 나에게 새로운 사람이 없어요"
   },
   "offline": {
     "banner": "연결되지 않았습니다. 이 기기에 저장된 사본을 표시하고 있습니다({{time}}).",
@@ -357,7 +357,7 @@
     "opened": "{{when}}에 알림",
     "closedOn": "{{date}}에 닫힘",
     "cycleOrdinal": "{{count}}번째 주기",
-    "closesNote": "{{name}}님이 필요를 닫아요. 밝힌 참여가 필요한 금액에 못 미칠 수 있어요.",
+    "closesNote": "필요는 {{name}} 님이 닫아요. 의향이 전체 금액에 못 미칠 수 있어요.",
     "noGoal": "아직 금액이 없어요",
     "saveGoal": "금액 저장",
     "yourAmount": "내 금액",
@@ -377,7 +377,7 @@
     "declineTitle": "참여를 거둘까요?",
     "stay": "남기",
     "cycleUntil": "{{date}}까지가 새 주기예요.",
-    "cycleElse": "내 {{amount}}는 계속 밝힌 금액으로 남아 있어요. 이번 주기에도 참여한다고 확인해 주세요. 그래야 작성자가 알 수 있어요.",
+    "cycleElse": "{{amount}}의 내 의향은 그대로예요. 이번 주기에도 참여한다는 걸 작성자가 알 수 있게 확인해 주세요.",
     "confirmAmount": "{{amount}} 확인",
     "otherAmount": "다른 금액",
     "participantsCount": "참여자 {{count}}명",
@@ -394,14 +394,14 @@
     "qrSheetTitle": "필요 QR",
     "qrLead": "공유와 같은 공개 링크예요.",
     "qrPrint": "인쇄용 다운로드",
-    "publicWarning": "필요 페이지는 공개예요. 이름, 금액, 밝힌 참여가 모두에게 보여요. 링크로 들어온 사람은 1차 악수가 돼요.",
+    "publicWarning": "필요 페이지는 공개돼요. 이름, 금액, 의향 합계를 누구나 볼 수 있어요. 링크로 로그인한 사람은 내 1차 악수가 돼요.",
     "closeTitle": "필요를 닫을까요?",
     "closeBody": "{{goal}} 중 {{current}} 밝혔어요.",
     "payTitle": "{{name}}님에게 돈을 받았다고 표시할까요?",
     "payYes": "표시",
     "payUndoTitle": "{{name}}님에게 받은 표시를 지울까요?",
-    "removeFromCircle": "서클에서 빼기",
-    "removeTitle": "{{name}}님을 서클에서 뺄까요?",
+    "removeFromCircle": "네트워크에서 빼기",
+    "removeTitle": "{{name}} 님을 내 네트워크에서 뺄까요?",
     "removeBody": "연결은 사라져요. 이 필요에 대한 참여는 그대로예요.",
     "removeYes": "빼기",
     "suspended": "필요가 일시정지됐어요",
@@ -418,7 +418,7 @@
       "RULES_VIOLATION": "규칙 위반",
       "AUTHOR_REQUEST": "작성자의 부탁으로"
     },
-    "goalReached": "필요한 금액을 밝혔어요",
+    "goalReached": "의향이 필요한 금액에 도달했어요",
     "pastCrumb": "활동",
     "chatLabel": "참여자 채팅",
     "openTitle": "열린 필요",
@@ -486,7 +486,7 @@
     "notifyCyclesHint": "주기가 시작되기 3일 전과, 시작되는 날에 알려 드려요.",
     "largeType": "큰 글자",
     "graphAnimation": "그래프 애니메이션",
-    "graphAnimationHint": "서클 화면에서 그래프가 회전하고 펄스가 움직입니다",
+    "graphAnimationHint": "“네트워크” 탭의 회전과 움직이는 펄스",
     "graphAnimationReduced": "기기 설정에서 꺼져 있습니다",
     "more": "더보기",
     "about": "앱 정보",
@@ -551,7 +551,7 @@
     "hideContacts": "연락처 숨기기",
     "hideContactsHint": "켜 두면 직접 연결된 사람과, 내가 필요를 알릴 때 알림을 받는 사람만 연락처를 볼 수 있어요",
     "connectTelegram": "Telegram 연결",
-    "connectTelegramHint": "Telegram으로 같은 계정에 로그인해요. 두 번째 계정은 만들어지지 않아요.",
+    "connectTelegramHint": "Telegram으로 같은 계정에 로그인하세요. 두 번째 계정은 만들어지지 않아요.",
     "telegramConnected": "Telegram이 계정에 연결됐어요",
     "telegramLinkConflict": "이 Telegram에는 이미 데이터가 있는 별도 계정이 있어서 연결하지 않았어요. 지원팀에 쓰면 합쳐 드릴게요.",
     "telegramLinkInvalid": "링크가 만료됐어요. 앱 설정에서 “Telegram 연결”을 다시 눌러 주세요.",
@@ -565,7 +565,7 @@
     "notifyNewCollectionsHint": "내가 알림을 받을 수 있는 사람이 필요를 알리면 알려 주세요",
     "notifyMyEventsHint": "연결 요청과 내 필요에 대한 참여는 항상 와요. 참여는 메시지 하나로 와요.",
     "telegramLinkMerged": "Telegram이 연결됐어요. 기존 계정으로 로그인돼 있고, 비어 있던 두 번째 계정은 삭제됐어요. 다른 기기에서도 같은 방법으로 로그인하세요.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "푸시가 꺼져 있어서 당분간 메시지가 Telegram으로도 와요."
   },
   "faq": {
     "title": "자주 묻는 질문",
@@ -669,11 +669,11 @@
     "website": "웹사이트"
   },
   "invite": {
-    "calls": "{{name}}님의 초대",
+    "calls": "{{name}} 님이 직접 아는 사이인지 확인해 달라고 초대했어요.",
     "say": "로그인해서 {{name}}님에게 서로 아는 사이라는 확인을 요청하세요.",
-    "known": "우리는 아는 사이입니다",
+    "known": "확인",
     "notNow": "지금은 아니에요",
-    "toCircle": "서클로",
+    "toCircle": "네트워크로",
     "connected": "{{name}}님과 우리는 아는 사이입니다.",
     "failed": "신청을 보내지 못했어요. 다시 시도해 주세요.",
     "deadTitle": "이 링크는 더 이상 쓸 수 없어요",
@@ -695,8 +695,8 @@
       "usedText": "일회용 초대는 한 사람만 사용할 수 있습니다. 새 링크를 요청하거나 만날 때 QR을 보여 주세요.",
       "notFoundTitle": "링크를 찾을 수 없습니다",
       "notFoundText": "링크가 전부 복사되었는지 확인하거나 새 링크를 요청하세요.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "이 링크는 더 이상 작동하지 않아요",
+      "retiredText": "고정 링크는 더 이상 쓰지 않아요. 새 링크를 요청하세요. 새 링크는 한 사람에게만 쓸 수 있어요."
     },
     "install": {
       "title": "요청을 보냈습니다",
@@ -710,8 +710,8 @@
       "qrText": "휴대폰 카메라를 코드에 비추면 앱 스토어가 열립니다."
     },
     "howItWorks": "Social Organizer 이용 방법",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "동의를 보냈어요.",
+    "consentSentText": "{{name}} 님이 곧 아는 사이를 확인할 거예요."
   },
   "landing": {
     "site": {
@@ -840,7 +840,7 @@
       },
       "app": {
         "title": "앱 그대로",
-        "circle": "서클: 내가 아는 사람들과 그들이 아는 사람들. 혜진 씨의 필요가 민수 씨를 거쳐 나에게 와요.",
+        "circle": "내 네트워크: 내가 아는 사람들과 그들이 아는 사람들. 혜진 씨의 필요가 민수 씨를 거쳐 나에게 닿아요.",
         "circleSubtitle": "필요 · 민수 경유",
         "need": "혜진 씨의 필요: 내 몫을 알리면, 참여자들이 자기들 채팅에서 의논해요.",
         "add": "여기서 시작해요. 직접 아는 사람에게 링크를 보내거나 QR을 보여 주세요."
@@ -857,14 +857,14 @@
         "full": "여기서부터는 실제 공동체의 규모가 네트워크의 성장을 제한합니다",
         "restart": "다시 시작",
         "hint": "모델을 누르면 다른 사람에게서 시작해요",
-        "note": "단순화한 모델입니다. 지인 관계가 서로 겹치므로 악수를 한 번 더 거칠 때마다 새롭게 연결되는 비율이 낮아집니다.",
+        "note": "단순화한 모델이에요. 실제로는 서로 겹치는 지인이 많아서, 악수를 한 단계 거칠 때마다 새로 더해지는 사람은 줄어들어요.",
         "axisX": "악수 횟수",
         "axisY": "사람"
       },
       "next": {
         "label": "다음",
         "title": "{{min}}부터 시작하는 참여는 첫걸음일 뿐입니다",
-        "text": "지금 참여하는 일은 미래의 나를 위한 일이기도 합니다. 다음번에는 네트워크가 여러분의 필요에 응답합니다. 앞으로는 지인 네트워크를 통해 추천받은 기술자, 공동 프로젝트를 함께할 동료, 자신의 활동에 뜻을 같이할 사람도 찾을 수 있기를 바랍니다. 이야기는 지금처럼 당사자끼리 직접 나눕니다.",
+        "text": "지금 네트워크에서는 필요한 금액을 여러 사람이 나눠요. 각자 자기 몫을 밝혀요. 앞으로는 지인 네트워크를 통해 추천받은 기술자, 함께할 프로젝트 파트너, 내 일을 함께할 뜻이 맞는 사람을 찾고, 지금처럼 서로 직접 약속하게 하고 싶어요.",
         "now": "지금",
         "later": "나중에",
         "need": "필요",
@@ -950,11 +950,11 @@
         "3차 악수"
       ],
       "says": [
-        "<b>내가 아는 여섯 사람.</b> 이게 서클이에요. 아는 사이라고 확인한 사람들이에요.",
-        "여섯 사람 각자에게 자신의 여섯이 있어요. 나는 모르지만 내 사람은 아는 <b>36명</b>이에요.",
-        "한 단계 더 가면 <b>216명</b>이에요. 나를 아는 사람을 통해 알림이 그들에게도 닿아요."
+        "<b>내가 아는 여섯 사람.</b> 이것이 1차 악수예요. 아는 사이를 확인한 사람들이에요.",
+        "여섯 사람에게는 각자 여섯 사람이 있어요. 내가 모르지만 내 사람 중 누군가가 아는 <b>36명</b>이에요.",
+        "한 단계 더 가면 <b>216명</b>이 돼요. 나를 아는 사람들을 통해 메시지가 그들에게도 닿아요."
       ],
-      "sumNote": "모두가 {{share}}를 밝힌다면. 단순화한 예시예요. 실제로는 서클이 겹치고, 참여할 의무는 아무에게도 없어요"
+      "sumNote": "모두가 {{share}}을 밝힌다면요. 단순화한 예시예요. 실제로는 서로 겹치는 지인이 많고, 누구도 참여할 의무는 없어요"
     },
     "chain": {
       "title": "아는 사람으로 이어진 길",
@@ -982,7 +982,7 @@
       "net": {
         "you": "나",
         "chatTitle": "참여자 채팅",
-        "aria": "내 서클"
+        "aria": "네트워크 도식"
       },
       "orbit": {
         "you": "나",
@@ -1084,7 +1084,7 @@
   },
   "groups": {
     "meta": {
-      "title": "그룹 안내 — Social Organizer",
+      "title": "그룹을 위한 Social Organizer",
       "description": "그룹이 함께 Social Organizer에 들어오는 방법: 그룹이 한 사람보다 빨리 시작하는 이유, 첫 단계, 그룹 채팅에 올릴 문구."
     },
     "hero": {
@@ -1093,7 +1093,7 @@
     },
     "why": {
       "title": "그룹으로 시작하는 이유",
-      "lead": "필요를 알리려면 아는 사이라고 확인해 준 <b>서클의 {{direct}}명</b>과 6차 악수까지의 <b>네트워크 {{network}}명</b>이 있어야 해요. 서클 사람들은 네트워크에 포함되지만, 나 자신은 포함되지 않아요.",
+      "lead": "필요를 알리려면 나를 안다고 확인한 <b>1차 악수의 사람 {{direct}}명</b>과 6차 악수까지 센 <b>네트워크의 사람 {{network}}명</b>이 필요해요. 1차 악수는 네트워크 수에 들어가지만 나 자신은 들어가지 않아요.",
       "aloneLabel": "혼자일 때",
       "alone": "두 숫자 모두 0에서 시작하고, 아는 사람이 한 명씩 들어오기를 기다려야 해요.",
       "groupLabel": "{{n}}명이 함께일 때",
@@ -1109,13 +1109,13 @@
       "title": "시작하는 방법",
       "s1": "앱을 설치하고 로그인하세요. ‘{{add}}’ 화면을 열고 ‘{{share}}’ 버튼으로 내 링크를 그룹 채팅에 보내세요.",
       "s2": "내 링크를 열고 ‘{{known}}’ 버튼을 누른 사람이 나에게 와요. 직접 아는 사람을 확인해 주세요.",
-      "s3": "한 번 모이세요. 앱에서 한 사람은 ‘{{myQr}}’ 화면을 열고, 다른 사람은 ‘{{scan}}’ 버튼을 눌러요. 실시간 코드는 바로 아는 사이를 확인해 주니, 하룻저녁에 각자 {{direct}}명과 확인할 수 있어요.",
+      "s3": "한 번 만나세요. 한 사람은 앱에서 “{{myQr}}”를 열고, 다른 사람은 “{{scan}}”을 눌러요. 코드 주인은 그 화면에서 바로 아는 사이를 확인해요. 이렇게 하면 하룻저녁에 각자 {{direct}}명을 확인할 수 있어요.",
       "s4": "각자 ‘{{stake}}’ 항목을 정하세요. 네트워크의 누군가 어려울 때 보통 내줄 수 있는 금액이에요. 그다음 그룹 밖의 지인을 초대하세요."
     },
     "texts": {
       "title": "그룹 채팅용 문구",
       "lead": "문구를 그룹 채팅에 복사하고 마음대로 고쳐 쓰세요.",
-      "linkNote": "내 링크는 앱의 ‘{{add}}’ 화면에 있어요. {{placeholder}} 자리에 붙여 넣으세요.",
+      "linkNote": "초대 링크는 한 번만 쓸 수 있어요. 사람마다 “{{add}}” 화면에서 새 링크를 받아 {{placeholder}} 자리에 붙여 넣으세요.",
       "linkMine": "내 링크가 이미 문구에 들어가 있어요.",
       "placeholder": "[내 링크]",
       "copy": "문구 복사",
@@ -1128,7 +1128,7 @@
       "confirmLabel": "서로 확인하기",
       "invite": "Social Organizer에 들어왔어요. 직접 아는 사람들끼리 네트워크를 만드는 곳이에요. 우리 중 누군가 실직이나 급한 수술처럼 정말 어려운 일로 필요를 알리면, 그 사람의 지인이 먼저, 그다음 그 지인의 지인이 알게 돼요. 앱으로는 돈이 오가지 않아요. 내 링크로 들어오면 아는 사이라고 확인해 줄게요: {{link}}",
       "explain": "Social Organizer는 직접 아는 사람들을 이어 줘요. 우리 중 누군가 필요를 알리면 참여할지는 각자 정하고, {{min}}부터예요. 돈이 오간다면 사람 사이에 직접 오가요. {{link}}",
-      "confirm": "들어온 모두에게: 필요를 알리려면 각자 확인된 지인 5명과 네트워크 10명이 필요해요. 여기에 각자 링크를 올려 주세요(‘{{add}}’ → ‘{{share}}’). 직접 아는 사람의 링크를 열고 ‘{{known}}’ 버튼을 누르세요. 내 링크로 들어온 사람은 확인해 주세요. 다음 모임에서는 ‘{{myQr}}’ 화면과 ‘{{scan}}’ 버튼으로 더 빨리 할 수 있어요."
+      "confirm": "이미 들어온 모든 분께: 필요를 알리려면 각자 확인된 아는 사이 5명과 네트워크의 사람 10명이 있어야 해요. 앱의 링크는 한 번만 쓸 수 있어요(“{{add}}” → “{{share}}”). 아는 사람마다 따로 링크를 보내세요. 받은 링크를 열고 “{{known}}”을 누르세요. 누군가 내 링크로 들어오면 확인해 주세요. 다음 모임에서는 “{{myQr}}”와 “{{scan}}”으로 더 빨리 할 수 있어요."
     },
     "honest": {
       "title": "그룹에 솔직하게 말해 주세요",
@@ -1191,7 +1191,7 @@
     "shots": {
       "title": "스크린샷",
       "lead": "영어로 된 앱 화면이에요. 화면 속 사람과 금액은 예시예요.",
-      "circle": "내 서클: 아는 사람들의 네트워크",
+      "circle": "내 네트워크: 내가 아는 사람들과 그들이 아는 사람들",
       "need": "참여하는 사람이 보는 필요",
       "ask": "필요 알리기",
       "banner": "스토어 배너"
@@ -1319,7 +1319,7 @@
     "closedBody": "작성자가 필요를 닫았어요.",
     "open": "열기",
     "view": "보기",
-    "blocked": "필요한 금액을 밝혔어요",
+    "blocked": "의향이 필요한 금액에 도달했어요",
     "blockedBody": "돈을 어떻게 건넬지는 참여자들이 채팅에서 직접 정해요. Social Organizer는 여기에 관여하지 않아요.",
     "pendingNew": "새 연결 요청",
     "pendingNewBody": "{{name}}님이 연결을 원해요",
@@ -1336,7 +1336,7 @@
     "period": "기간",
     "pendingAcceptBtn": "수락",
     "pendingRejectBtn": "거절",
-    "pendingRejectedNext": "직접 아는 사람을 초대해 주세요. 앱을 열어 주세요.",
+    "pendingRejectedNext": "앱을 열고 직접 아는 사람을 초대하세요.",
     "pendingDoneAccepted": "완료: 우리는 아는 사이입니다",
     "pendingDoneRejected": "요청을 거절했어요",
     "pendingErrLimitSelf": "지인이 이미 150명이에요",
@@ -1344,31 +1344,31 @@
     "pendingErrGone": "이 사람이 계정을 삭제했어요",
     "pendingErrResolved": "이미 응답한 요청이에요",
     "pendingErrNotYours": "이 Telegram 계정에 온 요청이 아니에요",
-    "responsesTitle": "내 필요에 새 참여가 있어요",
-    "responsesBody": "새 참여 알림: {{count}}. 필요를 열어 확인하세요.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "내 필요에 새 의향이 생겼어요",
+    "responsesBody": "새 의향: {{count}}개. 필요를 열어 확인하세요.",
+    "pendingInvited": "초대가 수락됐어요: <b>{{name}}</b>. 서로 아는 사이인지 확인해 주세요.",
+    "pendingErrExpired": "이 신청은 만료됐어요. 24시간 동안 유효했어요"
   },
   "cluster": {
     "members": "회원",
-    "budget": "선언함"
+    "budget": "의향"
   },
   "validation": {
     "invalidContact": "잘못된 형식"
   },
   "sos": {
-    "headline": "{{name}}님이 도움을 요청해요",
+    "headline": "{{name}} 님이 필요를 알렸어요",
     "ofGoal": "{{amount}} 중",
     "reported": "{{amount}} 밝힘",
     "needed": "{{amount}} 필요",
     "peopleLine": "참여자 {{count}}명 · 돈은 서비스를 거치지 않고 직접 건네요",
-    "joinCircle": "{{name}} 님이 내 인맥에 추가돼요. 이렇게 서로 직접 아는 사이라는 걸 확인해요.",
+    "joinCircle": "{{name}} 님이 내 네트워크에 나타나요. 이렇게 직접 아는 사이임을 확인해요.",
     "joinCircleBody": "참여하면 이 사람을 직접 안다는 것을 확인하는 거예요.",
     "joinNext": "다음은 로그인이에요. Apple, Google, Telegram, 또는 이메일이요.",
     "openTelegram": "Telegram에서 열기",
     "closedLine": "이 필요는 닫혔어요.",
     "suspendedLine": "이 필요는 일시정지됐어요.",
-    "fullLine": "필요한 금액을 밝혔어요.",
+    "fullLine": "의향이 필요한 금액에 도달했어요.",
     "takePart": "참여하기",
     "nextTitle": "참여하기로 한다면",
     "next1": "얼마로 참여할지 알려요. {{amount}}부터 시작할 수 있어요.",
@@ -1384,7 +1384,7 @@
     "search": "이름으로 검색...",
     "noResults": "결과가 없어요",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "가입한 주별 사람 수, 최근 8주. “초대를 열었어요”는 같은 주에 초대 페이지를 방문한 사람 수예요.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1413,8 +1413,8 @@
   "ask": {
     "title": "필요",
     "amountLabel": "필요한 금액",
-    "amountHint": "내 네트워크가 밝힌 참여는 약 {{amount}}이에요",
-    "amountWarn": "지금 내 네트워크가 밝힌 참여는 약 {{amount}}이라서, 알린 참여가 모자랄 수 있어요",
+    "amountHint": "내 네트워크의 의향: {{amount}}",
+    "amountWarn": "내 네트워크의 의향: {{amount}}. 참여가 전체 금액에 못 미칠 수 있어요.",
     "minAmount": "최소 10 $",
     "whole": "정수 달러만 돼요",
     "typeLabel": "얼마나 자주",
@@ -1453,7 +1453,7 @@
     "appOther": "기타",
     "preview": "이렇게 보여요",
     "previewHide": "예시 숨기기",
-    "previewCaption": "서클에서 필요는 이렇게 보여요",
+    "previewCaption": "네트워크에서 필요는 이렇게 보여요",
     "allLink": "활동 · {{count}}",
     "allLinkPlain": "활동"
   },
@@ -1462,7 +1462,7 @@
     "titleEmpty": "주변에 사람이 있어야 필요를 알릴 수 있어요",
     "titleOpen": "필요를 알릴 수 있어요",
     "lead": "사람들은 악수로 이어진 관계를 통해 가까운 순서대로 필요를 알게 됩니다. 첫 필요를 알리기까지 두 단계가 남았습니다.",
-    "circle": "내 서클",
+    "circle": "직접 아는 사람",
     "network": "네트워크",
     "of": "{{count}} / {{goal}}",
     "circleNote": "직접 아는 사람이에요. 링크나, 만났을 때의 QR로 추가해요.",
@@ -1479,7 +1479,7 @@
     "progress": "소개 화면",
     "frame": "{{total}} 중 {{n}}번째 화면",
     "s1": {
-      "title": "서클의 중심에 내가 있어요",
+      "title": "내가 내 네트워크의 중심이에요",
       "text": "주변에는 <b>직접 아는 사람</b>이 있어요. 그 사람을 통해 그 사람이 아는 사람이 보여요. 2차 악수와 3차 악수예요."
     },
     "s2": {
@@ -1494,7 +1494,7 @@
       "you": "나",
       "amount": "300 $",
       "chatTitle": "참여자 채팅",
-      "aria": "서클 그림"
+      "aria": "네트워크 도식"
     },
     "seed": {
       "failed": "저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
@@ -1502,7 +1502,7 @@
       "go": "저장하고 계속",
       "name": "내 이름",
       "namePlaceholder": "이름과 성",
-      "nameHint": "내 서클의 사람들에게 이렇게 보여요.",
+      "nameHint": "내 네트워크의 사람들에게 이렇게 보여요.",
       "nameMin": "이름을 입력하세요",
       "nameTitle": "내 이름"
     },
@@ -1511,7 +1511,7 @@
   "add": {
     "inPerson": "직접 만났을 때",
     "share": "공유",
-    "shareText": "{{name}}님이 서클로 초대해요.",
+    "shareText": "{{name}} 님이 직접 아는 사이인지 확인해 달라고 초대했어요.",
     "shareError": "공유하지 못했어요. 다시 시도해 주세요.",
     "myQr": "내 QR",
     "scan": "스캔",
@@ -1519,9 +1519,9 @@
     "confirmCue": "아는 사이인지 확인해 주세요",
     "whenToday": "오늘",
     "whenYesterday": "어제",
-    "inCircleSince": "{{date}}부터 서클에 있어요",
-    "inCircleToday": "오늘부터 서클에 있어요",
-    "inCircleYesterday": "어제부터 서클에 있어요",
+    "inCircleSince": "{{date}}부터 네트워크에 있어요",
+    "inCircleToday": "오늘부터 네트워크에 있어요",
+    "inCircleYesterday": "어제부터 네트워크에 있어요",
     "empty": "아직 내 링크로 들어온 사람이 없어요. 직접 아는 사람에게 보내 보세요.",
     "loadError": "목록을 불러오지 못했어요.",
     "qrTimeLeft": "남은 시간: {{time}}",
@@ -1552,7 +1552,7 @@
     "reading": "코드를 읽고 있어요…",
     "resultHandshake": "이제 1차 악수예요",
     "resultJoined": "이제 우리는 아는 사이입니다",
-    "resultAlready": "이미 같은 서클에 있어요",
+    "resultAlready": "이미 아는 사이를 확인했어요",
     "resultConfirmed": "양쪽에서 아는 사이를 확인했어요",
     "nicknameHint": "그래프와 목록에서 {{name}}님을 이렇게 봐요. 나만 볼 수 있어요.",
     "know": "우리는 아는 사이입니다",
@@ -1570,13 +1570,13 @@
       "mutual": "함께 아는 사람: {{count}}"
     },
     "readyLine": "자신의 연결이 {{min}}개 있는 사람: {{total}}명 중 {{count}}명",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "초대 링크",
+    "oneTimeNote": "링크 하나는 한 사람에게만 쓸 수 있어요. 직접 아는 사람에게 보내 주세요.",
+    "rulesConfirm": "상대가 동의를 보내면 내가 아는 사이를 확인해요. 답이 없으면 신청은 24시간 뒤에 사라져요.",
+    "qrHintConfirm": "코드는 1분 동안 유효하고 저절로 새로 바뀌어요. 코드를 읽은 사람이 신청을 보내면 여기서 확인해 주세요.",
+    "aimHintConfirm": "아는 사이는 코드 주인이 확인해요.",
+    "resultSent": "동의를 보냈어요. {{name}} 님이 곧 아는 사이를 확인할 거예요.",
+    "confirmBodyQr": "{{name}} 님이 내 QR 코드를 읽었어요. 서로 아는 사이인지 확인해 주세요."
   },
   "account": {
     "firstName": "이름",
@@ -1619,7 +1619,7 @@
     "accountName": "계정의 이름: {{name}}",
     "ringN": "{{n}}차 악수",
     "via": "{{name}} 경유",
-    "nickname": "서클에서의 이름",
+    "nickname": "네트워크에서 쓰는 이름",
     "nicknameHint": "나만 봐요",
     "contactsHidden": "연락처가 숨겨져 있어요",
     "noContacts": "연락처가 없어요",
@@ -1630,7 +1630,7 @@
     "shared": "함께한 참여",
     "noShared": "아직 함께한 참여가 없어요",
     "moreContacts": "{{count}}개 더",
-    "notInCircle": "이 사람은 내 서클에 없어요",
+    "notInCircle": "이 사람은 내 네트워크에 없어요",
     "deleted": "삭제된 계정",
     "contacts": "연락처",
     "helpedYou": "내 필요에 대한 참여",
@@ -1648,13 +1648,13 @@
     "factsNote": "닫힌 필요가 대상이에요. 표시는 필요의 작성자가 하며, Social Organizer는 확인하지 않아요.",
     "prevPerson": "이전 사람",
     "nextPerson": "다음 사람",
-    "badgeCircle": "서클",
+    "badgeCircle": "네트워크에 있음",
     "badgeIntention": "의향",
     "intentionIs": "의향: {{amount}}",
     "noSharedBody": "두 사람 중 한 사람이 상대방의 필요에 참여하면 여기에 표시돼요.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "이 사람의 필요 알림 받지 않기",
+    "muteHint": "아는 사이는 그대로예요. 이 사람의 필요 알림만 멈추고, 여기서 다시 켤 수 있어요.",
+    "requestDeclinedFinal": "이 사람이 아는 사이를 확인하지 않아서 새 신청을 보낼 수 없어요."
   },
   "help": {
     "faq": "자주 묻는 질문",
@@ -1668,7 +1668,7 @@
   "moderation": {
     "complain": "신고하기",
     "complainTitle": "이 필요 신고",
-    "complainBody": "신고는 작성자의 가까운 서클에 보여요. 작성자는 개별 신고를 보지 못하고, 이름은 숨겨져요.",
+    "complainBody": "신고는 작성자의 1차 악수에 있는 사람들이 봐요. 작성자는 개별 신고를 볼 수 없고, 이름도 보여 주지 않아요.",
     "comment": "댓글",
     "commentHint": "선택이에요. 280자까지예요.",
     "submit": "신고 보내기",
@@ -1685,16 +1685,16 @@
     "reasonsHeading": "이유",
     "openCollection": "필요 열기",
     "vote": {
-      "PROBLEM": "네, 문제가 있어요. 일시정지해요",
+      "PROBLEM": "네, 문제가 있어요. 일시 중지해 주세요",
       "OK": "문제없어요. 오해예요",
       "UNKNOWN": "모르겠어요"
     },
     "voted": "답을 저장했어요",
-    "heldTitle": "서클이 필요를 일시정지했어요",
+    "heldTitle": "작성자의 지인들이 이 필요를 일시 중지했어요",
     "heldOwner": "가까운 사람들이 이렇게 정했어요.",
-    "adminOpen": "열린 서클 질문",
+    "adminOpen": "네트워크의 열린 문제",
     "adminEmpty": "열린 질문이 없어요",
-    "adminEscalation": "서클에 3명보다 적으면 관리자가 정해요",
+    "adminEscalation": "작성자의 1차 악수에서 투표할 수 있는 사람이 세 명보다 적어서 관리자가 결정해요.",
     "adminMeta": "신고 {{complaints}}건 · {{audience}}명 중 {{votes}}명이 답함",
     "uphold": "일시정지",
     "dismiss": "신고 철회",
@@ -1704,7 +1704,7 @@
       "ALREADY": "이 필요는 이미 신고했어요",
       "BANNED": "신고가 두 번 기각되면 30일 동안 새로 신고할 수 없어요",
       "UNAVAILABLE": "이 필요는 신고할 수 없어요",
-      "REVIEW_OPEN": "이 필요는 서클이 이미 보고 있어요",
+      "REVIEW_OPEN": "이 필요에 대한 신고를 이미 검토하고 있어요",
       "ESCALATED": "이 필요는 이미 관리자가 보고 있어요",
       "COOLDOWN": "이 필요는 방금 검토됐어요. 새 신고는 30일 뒤에 할 수 있어요",
       "TOO_SOON": "참여를 알리고 한 시간이 지나야 신고할 수 있어요",
@@ -1716,7 +1716,7 @@
   },
   "nativePush": {
     "promptTitle": "알림을 켤까요?",
-    "promptBody": "내 네트워크의 요청과 필요를 바로 알 수 있어요. 알림이 없어도 모든 내용은 이벤트 기록에 있고, 나중에 설정에서 켤 수 있어요.",
+    "promptBody": "내 네트워크의 신청과 필요를 바로 알 수 있어요. “네트워크” 탭의 피드에서도 볼 수 있고, 알림은 나중에 설정에서 켤 수 있어요.",
     "enable": "알림 켜기",
     "requesting": "요청하는 중…",
     "notNow": "나중에"
@@ -1728,8 +1728,8 @@
     "connections": "직접 연결",
     "needsCreated": "만든 필요",
     "needsOpen": "현재 진행 중",
-    "needsWithHelp": "참여가 있는 필요",
-    "tookPartIn": "참여한 필요",
+    "needsWithHelp": "의향이 모인 필요",
+    "tookPartIn": "다른 사람의 필요에 낸 의향",
     "historyLabel": "참여 기록",
     "given": "준 · {{n}}",
     "received": "받은 · {{n}}",
@@ -1775,7 +1775,7 @@
   },
   "getApp": {
     "title": "앱 설치하기",
-    "text": "알림이 더 안정적으로 오고, 홈 화면에서 한 번만 누르면 서클이 열립니다.",
+    "text": "알림이 더 확실하게 오고, 홈 화면에서 한 번만 누르면 내 네트워크가 열려요.",
     "dismiss": "숨기기",
     "row": "휴대폰용 앱",
     "sheetTitle": "휴대폰용 앱",
@@ -1849,11 +1849,11 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_other": "우리 공동 네트워크에는 {{count}}명이 있어. 내 친구들과 그 친구들이야. 네가 네 사람들을 추가하고, 그 사람들이 또 자기 사람들을 추가하면 네트워크가 커져."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "초대가 수락됐어요",
+      "body": "{{name}} 님이 초대를 수락했어요. 서로 아는 사이인지 확인해 주세요."
     }
   }
 }
