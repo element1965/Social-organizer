@@ -103,7 +103,7 @@
     "expiredText": "登录已过期。登录后会回到你刚才的位置。",
     "expiredTextLast": "登录已过期。上次你通过 <b>{{method}}</b> 登录；登录后会回到你刚才的位置。",
     "deletedTitle": "账号已删除",
-    "deletedText": "资料、联系和进行中的需求已删除。圈子里的人会看到“已删除的用户”。",
+    "deletedText": "你的资料、联系和未关闭的需求已删除。你网络中的人会看到“已删除的用户”。",
     "deletedHome": "回到首页",
     "deletedNew": "创建新账号",
     "waitTitle": "正在通过 {{provider}} 登录…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "打开邀请"
   },
   "nav": {
-    "circle": "圈子",
+    "circle": "网络",
     "ask": "需求",
     "add": "添加",
     "profile": "资料",
@@ -149,14 +149,14 @@
     "zoomOut": "缩小",
     "fit": "适配网络",
     "stats": {
-      "canHelp": "网络已表明的参与",
+      "canHelp": "网络的意向",
       "peopleLabel": "你的网络人数",
       "explain": "这是你网络中最远到第6度握手的人的意向总和。需求消息会分批发出，从最近的人开始，最远到第6度握手。这只是参考数字，不是承诺：是否参与，每个人自己决定。",
       "weekDelta": "本周 +{{amount}}",
       "people_other": "你的网络里有 {{count}} 人",
       "peopleShort_other": "{{count}} 人",
-      "empty": "你的网络从一位熟人开始",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "邀请熟人和朋友，开始建立你的网络。每个人都这样做，网络就会扩大。",
+      "summary_other": "你的网络：{{people}} 位成员，意向 {{amount}}"
     },
     "rings": {
       "short1": "第1次",
@@ -198,13 +198,13 @@
       "participating": "你的参与 · {{amount}}",
       "milestoneFirst": "第1次握手",
       "milestoneWith": "与 {{name}}",
-      "milestoneGrow": "你的圈子在扩大",
+      "milestoneGrow": "你的网络正在扩大",
       "quietTitle": "暂无动态",
       "quietBody": "需求、新人和周期会出现在这里。",
       "dismiss": "隐藏：{{name}}",
       "newCount_other": "{{count}} 条新的",
       "milestoneUnlocked": "可以告知需求了",
-      "milestoneUnlockedSub": "你的圈子和网络已经足够大",
+      "milestoneUnlockedSub": "你亲自认识的人和网络中的人已经足够",
       "milestoneFirstNeed": "第一个需求",
       "milestoneFirstNeedSub": "消息正沿握手传递",
       "milestoneFirstPart": "第一次参与",
@@ -220,10 +220,10 @@
         "more": "还有 {{count}} 人",
         "less": "收起"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "同意已发送。{{name}} 很快会确认相识。"
     },
     "start": {
-      "lead": "你的圈子从你开始。",
+      "lead": "你的网络从你开始。",
       "body": "需求消息沿已确认的握手传递：附近还没有人，信号就无处可去。",
       "step2": "第一个人",
       "step2Sub": "发送链接或出示二维码",
@@ -240,26 +240,26 @@
       "connected": "你们现在互为第1次握手",
       "errGone": "这个账号已删除。",
       "errResolved": "这个申请已经处理过了。",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "这个申请已过期：有效期为 24 小时。"
     },
     "milestone": {
       "firstTitle": "第1次握手",
       "firstBody": "现在你的需求消息可以到达第一个人，并经他们继续传递。",
       "ok": "好",
-      "unlockedBody": "现在你的圈子和网络里已有足够多的人。需要时，打开“{{tab}}”标签页：消息会沿握手传递。",
+      "unlockedBody": "你亲自认识的人和网络中的人都已经足够。需要时，打开“{{tab}}”标签页，消息会沿着握手传出去。",
       "firstNeedBody": "关于你需求的消息沿握手传递，由近及远。决定参与的人会出现在需求页面和参与者聊天中。",
       "firstPartBody": "你已告知参与。接下来做什么、怎么做，请在参与者聊天中直接与需求发起人商定。",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "联系已确认。",
+      "seeNetwork": "查看网络",
+      "inviteTitle": "网络通过你亲自认识的人扩大。",
+      "inviteBody": "把邀请发给你在乎的人。",
+      "confirmedBody_other": "现在你有了自己的网络，你就在它的中心。网络中已经有 {{count}} 人。",
+      "confirmedBodyNoCount": "现在你有了自己的网络，你就在它的中心。"
     },
     "feedExpand": "展开动态",
     "feedCollapse": "收起动态",
     "join": {
-      "title": "{{name}} 已在你的圈子里",
+      "title": "{{name}} 在你的网络中",
       "loading": "正在加载人脉网络…",
       "ready": "图谱已更新",
       "added": "你的网络扩大了：+{{count}}"
@@ -267,27 +267,27 @@
     "waiting": {
       "text": "{{name}} 确认你们相识后，{{name}} 认识的人以及他们的熟人会出现在这里。",
       "remindText": "{{name}}，你好！我现在在用 Social Organizer。请确认我们彼此认识。",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "同意已发送。{{name}} 很快会确认相识。"
     },
-    "invite": "Invite",
+    "invite": "邀请",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "你的网络的潜力",
+      "potentialExplain": "圆点表示你现在第1次握手中有多少人。拖动滑块：如果网络中每个人都认识这么多人，到第3次握手就会有这么多人。这是模拟，不是预测。",
+      "sliderLabel": "第1次握手中的人数",
+      "valueText": "第1次握手中有 {{value}} 人",
+      "yours": "你：{{value}}",
+      "simulation": "模拟",
+      "networkBar": "你的网络：{{people}} / {{goal}}",
+      "quietPercent": "你认识的人中有 {{percent}}% 还没有邀请任何人。所以你的网络没有扩大。",
+      "quietCount_other": "你认识的 {{total}} 人中，有 {{count}} 人还没有邀请任何人。所以你的网络没有扩大。",
+      "remind": "提醒他们",
+      "remindAgain": "{{date}} 可以再次提醒",
+      "remindSent": "提醒已发送",
+      "remindDone": "最近 7 天内已经提醒过他们",
+      "empty": "你的网络目前只有你自己。你添加你认识的人，他们再添加他们认识的人，网络就会扩大。",
+      "firstTitle": "你的网络：{{people}}",
+      "modelSecond": "第1次 × 50 = {{value}}",
+      "networkExplain": "你的网络中直到第6次握手的所有人：你认识的人、他们认识的人，以及更远的人。"
     }
   },
   "people": {
@@ -299,9 +299,9 @@
     "recent": "最近",
     "all": "全部 · {{count}}",
     "confirm": "确认你们认识",
-    "inCircle": "其圈子里有 {{count}} 人",
-    "noneYet": "圈子里暂时只有你",
-    "brought": "圈子里还有 {{count}} 人",
+    "inCircle": "此人的网络中有 {{count}} 人",
+    "noneYet": "此人的网络中暂时只有你",
+    "brought": "此人的网络中还有 {{count}} 人",
     "via": "经由 {{path}}",
     "empty": "还没有人",
     "notFound": "没有找到",
@@ -309,16 +309,16 @@
     "sortRecent": "最新",
     "sortName": "姓名",
     "sortIntention": "意向",
-    "sortBrought": "圈子大小",
+    "sortBrought": "对你来说是新人",
     "foundElsewhere": "这次握手中没有这个名字。在其他握手中找到:",
     "alsoElsewhere": "其他握手中也有",
-    "ringHint1": "你亲自认识的人。",
-    "ringHint2": "他们认识的人：你们之间隔着一个人。",
-    "ringHint3": "再远一步：你们之间隔着两个人。",
+    "ringHint1": "你们亲自相识",
+    "ringHint2": "你熟人亲自认识的人",
+    "ringHint3": "他们亲自认识的人",
     "empty1": "相识得到确认后，你亲自认识的人会出现在这里。",
-    "empty2": "随着你熟人的圈子扩大，这里会出现更多人。",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "随着你熟人的网络扩大，这里会出现更多人。",
+    "newForYou": "对你来说是新人：{{count}}",
+    "noneNew": "暂时没有对你来说的新人"
   },
   "offline": {
     "banner": "无网络连接。正在显示保存在此设备上的副本，{{time}}。",
@@ -357,7 +357,7 @@
     "opened": "于 {{when}} 开启",
     "closedOn": "于 {{date}} 关闭",
     "cycleOrdinal": "第{{count}}轮",
-    "closesNote": "需求由 {{name}} 关闭。已表明的参与可能达不到所需金额。",
+    "closesNote": "需求由 {{name}} 关闭。意向可能不够覆盖全部金额。",
     "noGoal": "尚未注明金额",
     "saveGoal": "保存金额",
     "yourAmount": "你的金额",
@@ -377,7 +377,7 @@
     "declineTitle": "撤回参与？",
     "stay": "留下",
     "cycleUntil": "新一轮至 {{date}}。",
-    "cycleElse": "你的 {{amount}} 仍列为已表明。请确认，让作者知道你参与本周期。",
+    "cycleElse": "你 {{amount}} 的意向仍然有效。请确认，让发起人知道你参与这一轮。",
     "confirmAmount": "确认 {{amount}}",
     "otherAmount": "其他金额",
     "participantsCount": "参与人数：{{count}}",
@@ -394,14 +394,14 @@
     "qrSheetTitle": "需求二维码",
     "qrLead": "和“分享”里的公开链接相同。",
     "qrPrint": "下载用于打印",
-    "publicWarning": "需求页面是公开的：名字、金额和已表明的参与所有人可见。通过链接加入的人会成为你的第1度握手。",
+    "publicWarning": "需求页面是公开的：名字、金额和意向总额所有人都能看到。通过链接登录的人会成为你的第1次握手。",
     "closeTitle": "关闭这个需求？",
     "closeBody": "需要 {{goal}}，已表明 {{current}}。",
     "payTitle": "标记已收到 {{name}} 的钱？",
     "payYes": "标记",
     "payUndoTitle": "取消 {{name}} 的已收到标记？",
-    "removeFromCircle": "移出圈子",
-    "removeTitle": "把 {{name}} 移出你的圈子？",
+    "removeFromCircle": "从网络中移除",
+    "removeTitle": "要把 {{name}} 从你的网络中移除吗？",
     "removeBody": "联系会消失。此人对这个需求的参与会保留。",
     "removeYes": "移出",
     "suspended": "需求已暂停",
@@ -418,7 +418,7 @@
       "RULES_VIOLATION": "违反规则",
       "AUTHOR_REQUEST": "应发起人要求"
     },
-    "goalReached": "所需金额已表明",
+    "goalReached": "意向已达到所需金额",
     "pastCrumb": "活动",
     "chatLabel": "参与者聊天",
     "openTitle": "进行中",
@@ -486,7 +486,7 @@
     "notifyCyclesHint": "一轮开始前 3 天提醒一次，开始当天再提醒一次。",
     "largeType": "更大文字",
     "graphAnimation": "图谱动画",
-    "graphAnimationHint": "圈子页面上的图谱旋转和脉冲移动",
+    "graphAnimationHint": "“网络”标签页上的旋转和移动的脉冲",
     "graphAnimationReduced": "已在设备设置中关闭",
     "more": "更多",
     "about": "关于",
@@ -551,7 +551,7 @@
     "hideContacts": "隐藏联系方式",
     "hideContactsHint": "启用后，只有你的直接联系人，以及你告知需求时会收到通知的人，才能看到你的联系方式",
     "connectTelegram": "连接 Telegram",
-    "connectTelegramHint": "通过 Telegram 登录同一个账户——不会创建第二个账户。",
+    "connectTelegramHint": "通过 Telegram 登录同一个账号。不会创建第二个账号。",
     "telegramConnected": "Telegram 已连接到你的账户",
     "telegramLinkConflict": "该 Telegram 已有一个包含数据的独立账户，因此未连接。请联系客服，我们会为你合并。",
     "telegramLinkInvalid": "链接已过期。请在应用设置中再次点击“连接 Telegram”。",
@@ -565,7 +565,7 @@
     "notifyNewCollectionsHint": "当我可能收到其通知的人告知需求时告诉我",
     "notifyMyEventsHint": "认识申请和对我需求的参与告知总会发来。参与合在一条消息里。",
     "telegramLinkMerged": "Telegram 已连接。你现在在原来的账户里，空的第二个账户已删除。在其他设备上也请用同样的方式登录。",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "推送已关闭，所以消息暂时也会发到 Telegram。"
   },
   "faq": {
     "title": "常见问题",
@@ -669,11 +669,11 @@
     "website": "网站"
   },
   "invite": {
-    "calls": "{{name}} 邀请你",
+    "calls": "{{name}} 邀请你确认你们亲自相识。",
     "say": "登录后，向{{name}}发送请求，请对方确认你们认识。",
-    "known": "我们认识",
+    "known": "确认",
     "notNow": "暂时不",
-    "toCircle": "进入圈子",
+    "toCircle": "进入网络",
     "connected": "你和 {{name}} 认识。",
     "failed": "申请没能发出。请重试。",
     "deadTitle": "这个链接已失效",
@@ -695,8 +695,8 @@
       "usedText": "一次性邀请只适用于一个人。请索取新链接，或见面时出示你的二维码。",
       "notFoundTitle": "未找到链接",
       "notFoundText": "请检查链接是否完整复制，或索取新链接。",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "这个链接已失效",
+      "retiredText": "长期链接已停用。请索取一个新链接：它只对一个人有效。"
     },
     "install": {
       "title": "请求已发送",
@@ -710,8 +710,8 @@
       "qrText": "用手机摄像头对准二维码，即可打开应用商店。"
     },
     "howItWorks": "Social Organizer 如何运作",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "同意已发送。",
+    "consentSentText": "{{name}} 很快会确认相识。"
   },
   "landing": {
     "site": {
@@ -840,7 +840,7 @@
       },
       "app": {
         "title": "应用本身",
-        "circle": "你的圈子：你认识的人，以及他们认识的人。王芳的需求经由张伟传到你这里。",
+        "circle": "你的网络：你认识的人和他们认识的人。王芳的需求通过张伟传到你这里。",
         "circleSubtitle": "需求 · 经由 张伟",
         "need": "王芳的需求：你告知自己出多少，参与者在他们自己的聊天里商量。",
         "add": "一切从这里开始：把你的链接发给你本人认识的人，或者给他们看你的二维码。"
@@ -857,14 +857,14 @@
         "full": "再往后，网络的增长就会受到现实社群规模的限制",
         "restart": "重新开始",
         "hint": "点击模型，换一个人作为起点",
-        "note": "这是一个简化模型。熟人圈彼此重叠，每多经过一次握手，新面孔所占的比例就会降低。",
+        "note": "这是简化的模型。现实中人们有很多共同的熟人，所以每多一次握手，新增的人会更少。",
         "axisX": "握手次数",
         "axisY": "人"
       },
       "next": {
         "label": "下一步",
         "title": "从 {{min}} 起的参与，只是个开始",
-        "text": "现在参与也是在为自己做准备：下次网络就会响应你的需求。未来，我们希望大家能通过熟人网络，找到别人推荐的师傅、一起做项目的伙伴，或愿意一起开展自己发起的活动的同道中人。大家仍然像现在一样直接商量。",
+        "text": "现在，网络中的人把所需金额分给很多人：每个人说出自己的一份。以后，我们希望人们通过熟人网络找到别人推荐的师傅、共同项目的伙伴、自己倡议的志同道合者，并像现在一样直接商量。",
         "now": "现在",
         "later": "以后",
         "need": "需求",
@@ -950,11 +950,11 @@
         "第3次握手"
       ],
       "says": [
-        "<b>六个你认识的人。</b>这就是圈子：你已确认认识的人。",
-        "这六人各有自己的六人。<b>36 人</b>你不认识，但你的人认识。",
-        "再走一步就是 <b>216 人</b>。消息也会到达他们，经由认识你的人。"
+        "<b>你认识的六个人。</b>这是你的第1次握手：与你确认相识的人。",
+        "这六个人各自又认识六个人。<b>36 个人</b>你不认识，但你认识的人中有人认识他们。",
+        "再走一步，就是<b>216 个人</b>。消息也会通过认识你的人传到他们那里。"
       ],
-      "sumNote": "如果每个人都表明 {{share}}。这是简化的例子：现实中圈子会重叠，也没有人必须参与"
+      "sumNote": "如果每个人都说出 {{share}}。这是简化的例子：现实中人们有很多共同的熟人，而且谁都不必参与"
     },
     "chain": {
       "title": "一条经由熟人的路径",
@@ -982,7 +982,7 @@
       "net": {
         "you": "你",
         "chatTitle": "参与者聊天",
-        "aria": "你的圈子"
+        "aria": "网络示意图"
       },
       "orbit": {
         "you": "你",
@@ -1084,7 +1084,7 @@
   },
   "groups": {
     "meta": {
-      "title": "面向群体 — Social Organizer",
+      "title": "面向群体的 Social Organizer",
       "description": "如何带着整个群体一起加入 Social Organizer：为什么一个群体比一个人起步更快、最初的几步，以及可以发到群聊里的文字。"
     },
     "hero": {
@@ -1093,7 +1093,7 @@
     },
     "why": {
       "title": "为什么以群体起步",
-      "lead": "要告知需求，你需要<b>圈子里 {{direct}} 个人</b>确认认识你，并且<b>网络里有 {{network}} 个人</b>（算到第6次握手）。圈子里的人算在网络里，你自己不算。",
+      "lead": "要告知需求，你需要<b>第1次握手中的 {{direct}} 人</b>，即确认认识你的人，以及数到第6次握手的<b>网络中的 {{network}} 人</b>。第1次握手计入网络人数，你自己不计入。",
       "aloneLabel": "一个人时",
       "alone": "两个数字都从零开始，你只能等认识的人一个个加入。",
       "groupLabel": "{{n}} 个人一起时",
@@ -1109,13 +1109,13 @@
       "title": "怎么开始",
       "s1": "安装应用并登录。打开“{{add}}”，用“{{share}}”把你的链接发到群聊里。",
       "s2": "打开你的链接并点“{{known}}”的人会来到你这里。确认那些你当面认识的人。",
-      "s3": "聚一次。在应用里，一个人打开“{{myQr}}”，另一个人点“{{scan}}”。实时码会当场确认相识，所以一个晚上每个人就能确认 {{direct}} 个人。",
+      "s3": "见一次面。一个人在应用里打开“{{myQr}}”，另一个人点“{{scan}}”，二维码的主人就在那个屏幕上确认相识。这样一个晚上，每个人都能确认 {{direct}} 个人。",
       "s4": "每人设定“{{stake}}”：当网络里有人遇到困难时，你通常愿意拿出的金额。然后邀请群体之外的熟人。"
     },
     "texts": {
       "title": "发到群聊的文字",
       "lead": "把文字复制到群聊，想怎么改都行。",
-      "linkNote": "你的个人链接在应用的“{{add}}”页面。把它粘贴在 {{placeholder}} 的位置。",
+      "linkNote": "邀请链接只能用一次：每个人都要在“{{add}}”页面取一个新链接，粘贴到 {{placeholder}} 的位置。",
       "linkMine": "你的链接已经放进文字里了。",
       "placeholder": "[你的链接]",
       "copy": "复制文字",
@@ -1128,7 +1128,7 @@
       "confirmLabel": "互相确认",
       "invite": "我加入了 Social Organizer。在那里，当面认识的人一起建立网络。如果我们中有人因为失业或需要紧急手术等难事而告知需求，认识这个人的人会先收到通知，然后才是这些人的熟人。钱不经过这个应用。用我的链接加入吧，我会确认我们认识：{{link}}",
       "explain": "Social Organizer 把当面认识的人联系在一起。我们中有人告知需求时，每个人自己决定是否参与，{{min}}起；如果涉及钱，钱在人与人之间直接往来。{{link}}",
-      "confirm": "致所有已加入的人：要告知需求，我们每人需要 5 个确认过的熟人和网络里的 10 个人。请把自己的链接发到这里（“{{add}}” → “{{share}}”）。打开你当面认识的人的链接，点“{{known}}”。有人通过你的链接加入时，请确认你认识对方。下次聚会会更快：“{{myQr}}”和“{{scan}}”。"
+      "confirm": "致所有已加入的人：要告知需求，我们每个人需要 5 个已确认的相识和网络中的 10 个人。应用里的链接只能用一次（“{{add}}” → “{{share}}”）：给你认识的每个人单独发一个链接。打开别人发给你的链接，点“{{known}}”。有人通过你的链接进来时，请确认对方。下次见面我们可以更快：“{{myQr}}”和“{{scan}}”。"
     },
     "honest": {
       "title": "跟群体坦白说清楚",
@@ -1191,7 +1191,7 @@
     "shots": {
       "title": "截图",
       "lead": "英文版应用的界面。其中的人和金额只是示例。",
-      "circle": "你的圈子：你认识的人组成的网络",
+      "circle": "你的网络：你认识的人和他们认识的人",
       "need": "参与者眼中的一个需求",
       "ask": "告知需求",
       "banner": "应用商店横幅"
@@ -1319,7 +1319,7 @@
     "closedBody": "作者关闭了需求。",
     "open": "打开",
     "view": "查看",
-    "blocked": "所需金额已表明",
+    "blocked": "意向已达到所需金额",
     "blockedBody": "如何交付钱款，由参与者在聊天里直接商定。Social Organizer 不参与其中。",
     "pendingNew": "新的连接申请",
     "pendingNewBody": "{{name}} 想要连接",
@@ -1336,7 +1336,7 @@
     "period": "周期",
     "pendingAcceptBtn": "接受",
     "pendingRejectBtn": "拒绝",
-    "pendingRejectedNext": "邀请一个你亲自认识的人——打开应用。",
+    "pendingRejectedNext": "打开应用，邀请一个你亲自认识的人。",
     "pendingDoneAccepted": "完成：你们认识",
     "pendingDoneRejected": "申请已拒绝",
     "pendingErrLimitSelf": "你已有 150 位认识的人",
@@ -1344,31 +1344,31 @@
     "pendingErrGone": "此人已删除账号",
     "pendingErrResolved": "这个申请已经回复过了",
     "pendingErrNotYours": "这个申请不是发给这个 Telegram 账号的",
-    "responsesTitle": "你的需求有新的参与",
-    "responsesBody": "新的参与告知：{{count}}。打开需求查看。",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "你的需求有新的意向",
+    "responsesBody": "新的意向：{{count}}。打开需求查看。",
+    "pendingInvited": "邀请已接受：<b>{{name}}</b>。请确认你们相识。",
+    "pendingErrExpired": "这个申请已过期：有效期为 24 小时"
   },
   "cluster": {
     "members": "成员",
-    "budget": "已申报"
+    "budget": "意向"
   },
   "validation": {
     "invalidContact": "格式无效"
   },
   "sos": {
-    "headline": "{{name}} 需要互助",
+    "headline": "{{name}} 告知了一个需求",
     "ofGoal": "/ {{amount}}",
     "reported": "已表明 {{amount}}",
     "needed": "需要 {{amount}}",
     "peopleLine": "参与者：{{count}} · 钱款由参与者直接交付，不经过本服务",
-    "joinCircle": "{{name}} 会出现在你的熟人圈中。这样，你就确认了你们在现实中认识。",
+    "joinCircle": "{{name}} 会出现在你的网络中。这样就确认了你们亲自相识。",
     "joinCircleBody": "加入即表示你确认亲自认识这个人。",
     "joinNext": "下一步是登录：Apple、Google、Telegram 或邮箱。",
     "openTelegram": "在 Telegram 中打开",
     "closedLine": "这个需求已关闭。",
     "suspendedLine": "这个需求已暂停。",
-    "fullLine": "所需金额已表明。",
+    "fullLine": "意向已达到所需金额。",
     "takePart": "参与",
     "nextTitle": "如果你决定参与",
     "next1": "你可以报出自己愿意参与的金额，最低为 {{amount}}。",
@@ -1384,7 +1384,7 @@
     "search": "按名字搜索...",
     "noResults": "没有结果",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "按注册周统计的人数，最近 8 周。“打开了邀请”指同一周内访问邀请页面的访客。",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1413,8 +1413,8 @@
   "ask": {
     "title": "需求",
     "amountLabel": "需要多少",
-    "amountHint": "你的网络已表明的参与约为 {{amount}}",
-    "amountWarn": "你的网络目前已表明的参与约为 {{amount}}：已表明的参与可能不够",
+    "amountHint": "你的网络的意向：{{amount}}",
+    "amountWarn": "你的网络的意向：{{amount}}。参与可能不够覆盖全部金额。",
     "minAmount": "最少 10 $",
     "whole": "只能填整数美元",
     "typeLabel": "频率",
@@ -1453,7 +1453,7 @@
     "appOther": "其他",
     "preview": "看起来是什么样",
     "previewHide": "隐藏示例",
-    "previewCaption": "需求在圈子里是这样显示的",
+    "previewCaption": "需求在网络中是这样显示的",
     "allLink": "活动 · {{count}}",
     "allLinkPlain": "活动"
   },
@@ -1462,7 +1462,7 @@
     "titleEmpty": "附近有人之后，才能告知需求",
     "titleOpen": "可以告知需求了",
     "lead": "人们通过握手关系得知需求，关系最近的人最先知道。发布你的第一个需求只需两步。",
-    "circle": "你的圈子",
+    "circle": "亲自认识的人",
     "network": "网络",
     "of": "{{count}} / {{goal}}",
     "circleNote": "你亲自认识的人。发链接，或见面时出示二维码。",
@@ -1479,7 +1479,7 @@
     "progress": "介绍画面",
     "frame": "第 {{n}} 幅，共 {{total}}",
     "s1": {
-      "title": "你在自己圈子的中心",
+      "title": "你在自己网络的中心",
       "text": "你周围是<b>你亲自认识的人</b>。通过他们，你能看到他们认识的人：你的第2次和第3次握手。"
     },
     "s2": {
@@ -1494,7 +1494,7 @@
       "you": "你",
       "amount": "300 $",
       "chatTitle": "参与者聊天",
-      "aria": "圈子示意图"
+      "aria": "网络示意图"
     },
     "seed": {
       "failed": "无法保存。请检查网络后重试。",
@@ -1502,7 +1502,7 @@
       "go": "保存并继续",
       "name": "我的名字",
       "namePlaceholder": "姓名",
-      "nameHint": "你圈子里的人会这样看到你。",
+      "nameHint": "你网络中的人会这样看到你。",
       "nameMin": "请输入名字",
       "nameTitle": "你的名字"
     },
@@ -1511,7 +1511,7 @@
   "add": {
     "inPerson": "当面添加",
     "share": "分享",
-    "shareText": "{{name}} 邀请你加入圈子。",
+    "shareText": "{{name}} 邀请你确认你们亲自相识。",
     "shareError": "无法分享。请重试。",
     "myQr": "我的二维码",
     "scan": "扫描",
@@ -1519,9 +1519,9 @@
     "confirmCue": "确认你们认识",
     "whenToday": "今天",
     "whenYesterday": "昨天",
-    "inCircleSince": "自 {{date}} 起在圈子里",
-    "inCircleToday": "今天起在圈子里",
-    "inCircleYesterday": "昨天起在圈子里",
+    "inCircleSince": "自 {{date}} 起在网络中",
+    "inCircleToday": "从今天起在网络中",
+    "inCircleYesterday": "从昨天起在网络中",
     "empty": "还没有人通过你的链接来。把它发给你亲自认识的人。",
     "loadError": "无法加载列表。",
     "qrTimeLeft": "剩余时间：{{time}}",
@@ -1552,7 +1552,7 @@
     "reading": "正在读取…",
     "resultHandshake": "现在是你的第1次握手",
     "resultJoined": "你们现在认识了",
-    "resultAlready": "你们已经在同一个圈子里",
+    "resultAlready": "你们已经确认相识了",
     "resultConfirmed": "双方都已确认认识",
     "nicknameHint": "你会这样在图谱和列表里看到 {{name}}。只有你能看到。",
     "know": "我们认识",
@@ -1570,13 +1570,13 @@
       "mutual": "共同熟人：{{count}}"
     },
     "readyLine": "已有 {{min}} 个自己的联系：{{count}} / {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "邀请链接",
+    "oneTimeNote": "每个链接只对一个人有效。请发给你亲自认识的人。",
+    "rulesConfirm": "对方发送同意，然后由你确认相识。如果没有回应，申请会在 24 小时后消失。",
+    "qrHintConfirm": "二维码有效期一分钟，会自动更新。扫码的人会给你发来申请：在这里确认即可。",
+    "aimHintConfirm": "由二维码的主人确认相识。",
+    "resultSent": "同意已发送。{{name}} 很快会确认相识。",
+    "confirmBodyQr": "{{name}} 扫描了你的二维码。请确认你们相识。"
   },
   "account": {
     "firstName": "名",
@@ -1619,7 +1619,7 @@
     "accountName": "账号中的名字：{{name}}",
     "ringN": "第{{n}}次握手",
     "via": "经由 {{name}}",
-    "nickname": "在圈子里的名字",
+    "nickname": "网络中的名字",
     "nicknameHint": "只有你能看到",
     "contactsHidden": "联系方式已隐藏",
     "noContacts": "没有联系方式",
@@ -1630,7 +1630,7 @@
     "shared": "共同参与",
     "noShared": "还没有共同参与",
     "moreContacts": "还有 {{count}} 个",
-    "notInCircle": "此人不在你的圈子里",
+    "notInCircle": "此人不在你的网络中",
     "deleted": "已删除的账号",
     "contacts": "联系方式",
     "helpedYou": "对你的需求的参与",
@@ -1648,13 +1648,13 @@
     "factsNote": "针对已关闭的需求。标记由需求的作者设置，Social Organizer 不核实。",
     "prevPerson": "上一位",
     "nextPerson": "下一位",
-    "badgeCircle": "圈子",
+    "badgeCircle": "在网络中",
     "badgeIntention": "意向",
     "intentionIs": "意向：{{amount}}",
     "noSharedBody": "当你们中的一人参与对方的需求时，这里会显示这次参与。",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "不再通知我此人的需求",
+    "muteHint": "相识关系保留。此人需求的通知会停止，你可以在这里重新开启。",
+    "requestDeclinedFinal": "此人没有确认相识，所以不能再发送新申请。"
   },
   "help": {
     "faq": "常见问题",
@@ -1668,7 +1668,7 @@
   "moderation": {
     "complain": "投诉",
     "complainTitle": "投诉这个需求",
-    "complainBody": "发起人圈子里较近的人会看到举报。发起人看不到单条举报，名字也不会显示。",
+    "complainBody": "发起人第1次握手中的人会看到投诉。发起人看不到单个投诉，我们也不显示名字。",
     "comment": "备注",
     "commentHint": "可选，最多 280 个字符。",
     "submit": "提交举报",
@@ -1685,16 +1685,16 @@
     "reasonsHeading": "原因",
     "openCollection": "打开需求",
     "vote": {
-      "PROBLEM": "对，有问题——暂停它",
+      "PROBLEM": "是的，有问题：暂停",
       "OK": "没问题，这是误报",
       "UNKNOWN": "我不知道"
     },
     "voted": "回答已保存",
-    "heldTitle": "需求已被圈子暂停",
+    "heldTitle": "发起人的熟人已暂停这个需求",
     "heldOwner": "这是你圈子里较近的人决定的。",
-    "adminOpen": "圈子里待处理的问题",
+    "adminOpen": "网络中的待处理问题",
     "adminEmpty": "没有待处理的问题",
-    "adminEscalation": "圈子里少于 3 人——由管理员决定",
+    "adminEscalation": "发起人的第1次握手中能投票的人少于三个，所以由管理员决定。",
     "adminMeta": "{{complaints}} 条举报 · 已回答 {{votes}} / {{audience}}",
     "uphold": "暂停",
     "dismiss": "撤销举报",
@@ -1704,7 +1704,7 @@
       "ALREADY": "你已经投诉过这个需求",
       "BANNED": "两次举报被撤销后，30 天内不能再举报",
       "UNAVAILABLE": "这个需求不能投诉",
-      "REVIEW_OPEN": "圈子已在审议这个需求",
+      "REVIEW_OPEN": "对这个需求的投诉已在审核中",
       "ESCALATED": "管理员已在查看这个需求",
       "COOLDOWN": "这个需求刚做出过决定。新的投诉要等 30 天",
       "TOO_SOON": "参与者在告知参与一小时后可以投诉",
@@ -1716,7 +1716,7 @@
   },
   "nativePush": {
     "promptTitle": "开启通知?",
-    "promptBody": "你会第一时间知道网络中的请求和需求。不开启通知，所有内容仍在事件记录中，之后也可以在设置里开启。",
+    "promptBody": "你会第一时间知道网络中的申请和需求。你也可以在“网络”标签页的动态中看到它们，以后再到设置里开启通知。",
     "enable": "打开通知",
     "requesting": "正在请求…",
     "notNow": "暂不"
@@ -1728,8 +1728,8 @@
     "connections": "直接联系",
     "needsCreated": "发起的需求",
     "needsOpen": "当前开放",
-    "needsWithHelp": "有参与的需求",
-    "tookPartIn": "参与过的需求",
+    "needsWithHelp": "收到意向的需求",
+    "tookPartIn": "在他人需求中的意向",
     "historyLabel": "参与记录",
     "given": "给予 · {{n}}",
     "received": "收到 · {{n}}",
@@ -1775,7 +1775,7 @@
   },
   "getApp": {
     "title": "安装应用",
-    "text": "通知更可靠，主屏幕上轻点一下即可打开你的圈子。",
+    "text": "通知送达更可靠，在主屏幕上点一下就能打开你的网络。",
     "dismiss": "隐藏",
     "row": "手机应用",
     "sheetTitle": "手机应用",
@@ -1849,11 +1849,11 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_other": "我们共同的网络里有 {{count}} 人：我的朋友和他们的朋友。你添加你认识的人，他们再添加他们认识的人，网络就会扩大。"
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "邀请已接受",
+      "body": "{{name}} 接受了你的邀请。请确认你们相识。"
     }
   }
 }

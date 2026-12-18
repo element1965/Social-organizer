@@ -103,7 +103,7 @@
     "expiredText": "Sesiunea a expirat. După conectare te ducem înapoi unde erai.",
     "expiredTextLast": "Sesiunea a expirat. Data trecută te-ai conectat cu <b>{{method}}</b>; după conectare te ducem înapoi unde erai.",
     "deletedTitle": "Cont șters",
-    "deletedText": "Profilul, legăturile și nevoile deschise sunt șterse. Oamenii din cercul tău vor vedea „Utilizator șters”.",
+    "deletedText": "Profilul, legăturile și nevoile deschise au fost șterse. Oamenii din rețeaua ta vor vedea „Utilizator șters”.",
     "deletedHome": "La pagina principală",
     "deletedNew": "Creează un cont nou",
     "waitTitle": "Te conectăm cu {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Deschide invitația"
   },
   "nav": {
-    "circle": "Cercul",
+    "circle": "Rețea",
     "ask": "Nevoie",
     "add": "Adaugă",
     "profile": "Profil",
@@ -149,7 +149,7 @@
     "zoomOut": "Micșorează",
     "fit": "Încadrează rețeaua",
     "stats": {
-      "canHelp": "Participarea declarată a rețelei",
+      "canHelp": "Intențiile rețelei",
       "peopleLabel": "Persoane din rețeaua ta",
       "explain": "Suma intențiilor oamenilor din rețeaua ta până la a 6-a strângere de mână. Mesajul despre o nevoie pleacă în valuri, de la cei mai apropiați, până la a 6-a strângere de mână. E o valoare orientativă, nu o promisiune: fiecare decide singur dacă participă.",
       "weekDelta": "+{{amount}} săptămâna aceasta",
@@ -159,10 +159,10 @@
       "peopleShort_few": "{{count}} persoane",
       "peopleShort_one": "{{count}} persoană",
       "peopleShort_other": "{{count}} de persoane",
-      "empty": "Rețeaua ta începe cu o persoană pe care o cunoști",
-      "summary_few": "Your network: {{people}} members, intentions {{amount}}",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Începe să-ți construiești rețeaua invitându-ți cunoscuții și prietenii. Rețeaua crește când fiecare face la fel.",
+      "summary_few": "Rețeaua ta: {{people}} participanți, intenții {{amount}}",
+      "summary_one": "Rețeaua ta: {{people}} participant, intenții {{amount}}",
+      "summary_other": "Rețeaua ta: {{people}} de participanți, intenții {{amount}}"
     },
     "rings": {
       "short1": "prima",
@@ -204,7 +204,7 @@
       "participating": "Participarea ta · {{amount}}",
       "milestoneFirst": "Prima strângere de mână",
       "milestoneWith": "Cu {{name}}",
-      "milestoneGrow": "Cercul tău crește",
+      "milestoneGrow": "Rețeaua ta crește",
       "quietTitle": "Liniște",
       "quietBody": "Nevoile, oamenii noi și ciclurile apar aici.",
       "dismiss": "Ascunde: {{name}}",
@@ -212,7 +212,7 @@
       "newCount_one": "{{count}} noutate",
       "newCount_other": "{{count}} de noutăți",
       "milestoneUnlocked": "Poți anunța o nevoie",
-      "milestoneUnlockedSub": "Cercul și rețeaua ta au crescut destul",
+      "milestoneUnlockedSub": "Ai deja destule cunoștințe personale și destui oameni în rețea",
       "milestoneFirstNeed": "Prima nevoie",
       "milestoneFirstNeedSub": "Mesajul merge pe strângeri de mână",
       "milestoneFirstPart": "Prima participare",
@@ -228,10 +228,10 @@
         "more": "Încă {{count}}",
         "less": "Arată mai puțin"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Acordul a fost trimis. {{name}} va confirma în curând cunoștința."
     },
     "start": {
-      "lead": "Cercul tău începe cu tine.",
+      "lead": "Rețeaua ta începe cu tine.",
       "body": "Mesajul despre o nevoie merge pe strângerile de mână confirmate: dacă nu e nimeni aproape, semnalul nu are unde să ajungă.",
       "step2": "Prima persoană",
       "step2Sub": "Trimite linkul sau arată codul QR",
@@ -248,28 +248,28 @@
       "connected": "Acum sunteți prima strângere de mână unul pentru celălalt",
       "errGone": "Contul acesta a fost șters.",
       "errResolved": "Cererea a fost deja rezolvată.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Cererea a expirat: a fost valabilă 24 de ore."
     },
     "milestone": {
       "firstTitle": "Prima strângere de mână",
       "firstBody": "Acum mesajul despre nevoia ta poate ajunge la prima persoană și, prin ea, mai departe.",
       "ok": "Grozav",
-      "unlockedBody": "În cercul și în rețeaua ta sunt acum destui oameni. Când e nevoie, deschide fila „{{tab}}”: mesajul va merge pe strângeri de mână.",
+      "unlockedBody": "Ai acum destule cunoștințe personale și destui oameni în rețea. Când ai nevoie, deschide fila „{{tab}}”: mesajul va merge din strângere de mână în strângere de mână.",
       "firstNeedBody": "Mesajul despre nevoia ta merge pe strângeri de mână, de la cei mai apropiați la cei mai îndepărtați. Cine hotărăște să participe apare pe pagina nevoii și în chatul participanților.",
       "firstPartBody": "Ai anunțat participarea. Ce faci mai departe și cum, stabilești direct cu autorul, în chatul participanților.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Legătură confirmată.",
+      "seeNetwork": "Vezi rețeaua",
+      "inviteTitle": "Rețeaua crește prin oamenii pe care îi cunoști personal.",
+      "inviteBody": "Trimite o invitație celor la care ții.",
+      "confirmedBody_few": "Acum ai propria rețea, iar tu ești în centrul ei. Are deja {{count}} oameni.",
+      "confirmedBody_one": "Acum ai propria rețea, iar tu ești în centrul ei. Are deja {{count}} om.",
+      "confirmedBody_other": "Acum ai propria rețea, iar tu ești în centrul ei. Are deja {{count}} de oameni.",
+      "confirmedBodyNoCount": "Acum ai propria rețea, iar tu ești în centrul ei."
     },
     "feedExpand": "Extinde fluxul",
     "feedCollapse": "Restrânge fluxul",
     "join": {
-      "title": "{{name}} este în cercul tău",
+      "title": "{{name}} e în rețeaua ta",
       "loading": "Se încarcă rețeaua…",
       "ready": "Graf actualizat",
       "added": "Rețeaua ta a crescut: +{{count}}"
@@ -277,29 +277,29 @@
     "waiting": {
       "text": "După ce {{name}} confirmă că vă cunoașteți, aici apar oamenii pe care {{name}} îi cunoaște și cunoscuții lor.",
       "remindText": "Salut, {{name}}! Sunt acum în Social Organizer. Te rog, confirmă că ne cunoaștem.",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Acordul a fost trimis. {{name}} va confirma în curând cunoștința."
     },
-    "invite": "Invite",
+    "invite": "Invită",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_few": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "Potențialul rețelei tale",
+      "potentialExplain": "Punctul arată câți oameni ai acum în prima strângere de mână. Mută cursorul: dacă fiecare din rețea cunoaște tot atâția oameni, atâția oameni vor fi până la a 3-a strângere de mână. E o simulare, nu o prognoză.",
+      "sliderLabel": "Oameni în prima strângere de mână",
+      "valueText": "{{value}} în prima strângere de mână",
+      "yours": "tu: {{value}}",
+      "simulation": "simulare",
+      "networkBar": "Rețeaua ta: {{people}} din {{goal}}",
+      "quietPercent": "{{percent}}% dintre cunoscuții tăi n-au invitat încă pe nimeni. De aceea rețeaua ta nu crește.",
+      "quietCount_few": "Dintre cunoscuții tăi, {{count}} din {{total}} n-au invitat încă pe nimeni. De aceea rețeaua ta nu crește.",
+      "quietCount_one": "Dintre cunoscuții tăi, {{count}} din {{total}} n-a invitat încă pe nimeni. De aceea rețeaua ta nu crește.",
+      "quietCount_other": "Dintre cunoscuții tăi, {{count}} din {{total}} n-au invitat încă pe nimeni. De aceea rețeaua ta nu crește.",
+      "remind": "Amintește-le",
+      "remindAgain": "Le poți aminti din nou pe {{date}}",
+      "remindSent": "Mementoul a fost trimis",
+      "remindDone": "Li s-a amintit deja în ultimele 7 zile",
+      "empty": "Rețeaua ta deocamdată: doar tu. Crește când tu îi adaugi pe ai tăi, iar ei pe ai lor.",
+      "firstTitle": "Rețeaua ta: {{people}}",
+      "modelSecond": "prima × 50 = {{value}}",
+      "networkExplain": "Toți oamenii din rețeaua ta până la a 6-a strângere de mână: cunoscuții tăi, cunoscuții lor și mai departe."
     }
   },
   "people": {
@@ -311,9 +311,9 @@
     "recent": "Recente",
     "all": "Toți · {{count}}",
     "confirm": "Confirmă că vă cunoașteți",
-    "inCircle": "{{count}} în cercul lor",
-    "noneYet": "Deocamdată doar tu în cercul său",
-    "brought": "Încă {{count}} în cercul său",
+    "inCircle": "{{count}} în rețeaua acestei persoane",
+    "noneYet": "În rețeaua acestei persoane deocamdată ești doar tu",
+    "brought": "Încă {{count}} în rețeaua acestei persoane",
     "via": "prin {{path}}",
     "empty": "Nimeni încă",
     "notFound": "Nu am găsit pe nimeni",
@@ -321,16 +321,16 @@
     "sortRecent": "Recenți",
     "sortName": "Nume",
     "sortIntention": "Intenție",
-    "sortBrought": "Mărimea cercului",
+    "sortBrought": "Noi pentru tine",
     "foundElsewhere": "Nimeni cu acest nume în această strângere de mână. Găsiți în altele:",
     "alsoElsewhere": "Și în alte strângeri de mână",
-    "ringHint1": "Oameni pe care îi cunoști personal.",
-    "ringHint2": "Cunoscuții lor: o persoană între voi.",
-    "ringHint3": "Un pas mai departe: două persoane între voi.",
+    "ringHint1": "vă cunoașteți personal",
+    "ringHint2": "cunoștințele personale ale cunoscuților tăi",
+    "ringHint3": "cunoștințele lor personale",
     "empty1": "Oamenii pe care îi cunoști personal apar aici după ce cunoștința e confirmată.",
-    "empty2": "Aici apar oameni pe măsură ce cresc cercurile cunoscuților tăi.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "Oamenii apar aici când cresc rețelele cunoscuților tăi.",
+    "newForYou": "Noi pentru tine: {{count}}",
+    "noneNew": "Deocamdată nimeni nou pentru tine"
   },
   "offline": {
     "banner": "Fără conexiune. Se afișează copia salvată pe acest dispozitiv, {{time}}.",
@@ -369,7 +369,7 @@
     "opened": "deschisă {{when}}",
     "closedOn": "închisă {{date}}",
     "cycleOrdinal": "ciclul {{count}}",
-    "closesNote": "Nevoia o închide {{name}}. Participarea declarată poate să nu ajungă la suma necesară.",
+    "closesNote": "Nevoia o închide {{name}}. Intențiile s-ar putea să nu acopere toată suma.",
     "noGoal": "Suma nu e indicată",
     "saveGoal": "Salvează suma",
     "yourAmount": "Suma ta",
@@ -389,7 +389,7 @@
     "declineTitle": "Îți retragi participarea?",
     "stay": "Rămâi",
     "cycleUntil": "Ciclu nou până la {{date}}.",
-    "cycleElse": "Cei {{amount}} ai tăi rămân declarați. Confirmă, ca autorul să vadă că participi și la ciclul acesta.",
+    "cycleElse": "Intenția ta de {{amount}} rămâne valabilă. Confirmă, ca autorul să vadă că participi în acest ciclu.",
     "confirmAmount": "Confirmă {{amount}}",
     "otherAmount": "Altă sumă",
     "participantsCount": "Participanți: {{count}}",
@@ -406,14 +406,14 @@
     "qrSheetTitle": "QR-ul nevoii",
     "qrLead": "Același link public ca la Distribuie.",
     "qrPrint": "Descarcă pentru tipar",
-    "publicWarning": "Pagina nevoii e publică: numele, suma și participarea declarată sunt vizibile pentru toți. Cine intră de pe link devine prima ta strângere de mână.",
+    "publicWarning": "Pagina nevoii e publică: numele, suma și totalul intențiilor sunt vizibile pentru toți. Cine intră prin link devine prima ta strângere de mână.",
     "closeTitle": "Închizi nevoia?",
     "closeBody": "Declarat {{current}} din {{goal}}.",
     "payTitle": "Marchezi că ai primit bani de la {{name}}?",
     "payYes": "Marchează",
     "payUndoTitle": "Scoți marcajul de primire pentru {{name}}?",
-    "removeFromCircle": "Scoate din cerc",
-    "removeTitle": "Scoți pe {{name}} din cerc?",
+    "removeFromCircle": "Scoate din rețea",
+    "removeTitle": "Scoți pe {{name}} din rețea?",
     "removeBody": "Legătura dispare. Participarea la nevoia aceasta rămâne.",
     "removeYes": "Scoate",
     "suspended": "Nevoie în pauză",
@@ -430,7 +430,7 @@
       "RULES_VIOLATION": "Încălcare a regulilor",
       "AUTHOR_REQUEST": "La rugămintea autorului"
     },
-    "goalReached": "Suma necesară este declarată",
+    "goalReached": "Intențiile au atins suma necesară",
     "pastCrumb": "Activitate",
     "chatLabel": "Chatul participanților",
     "openTitle": "Deschise",
@@ -498,7 +498,7 @@
     "notifyCyclesHint": "O reamintire cu 3 zile înainte de un ciclu și din nou în ziua în care începe.",
     "largeType": "Text mai mare",
     "graphAnimation": "Animația grafului",
-    "graphAnimationHint": "Rotirea grafului și deplasarea impulsurilor pe ecranul Cercul",
+    "graphAnimationHint": "Rotirea grafului și mișcarea impulsurilor în fila „Rețea”",
     "graphAnimationReduced": "Dezactivată în setările dispozitivului",
     "more": "Mai mult",
     "about": "Despre aplicație",
@@ -563,7 +563,7 @@
     "hideContacts": "Ascunde contactele",
     "hideContactsHint": "Când este activat, contactele tale le văd doar conexiunile directe și cei care primesc notificare dacă anunți o nevoie",
     "connectTelegram": "Conectează Telegram",
-    "connectTelegramHint": "Intră prin Telegram în același cont — nu se va crea un al doilea cont.",
+    "connectTelegramHint": "Intră prin Telegram în același cont. Nu se va crea un al doilea cont.",
     "telegramConnected": "Telegram este conectat la contul tău",
     "telegramLinkConflict": "Acest Telegram are deja un cont separat cu date, așa că nu a fost conectat. Scrie la suport și le unim.",
     "telegramLinkInvalid": "Linkul a expirat. Apasă din nou „Conectează Telegram” în setările aplicației.",
@@ -577,7 +577,7 @@
     "notifyNewCollectionsHint": "Spune-mi când cineva despre care pot primi notificări anunță o nevoie",
     "notifyMyEventsHint": "Cererile de conexiune și anunțurile de participare la nevoia mea vin mereu. Participările vin într-un singur mesaj.",
     "telegramLinkMerged": "Telegram este conectat. Ești în contul tău existent, iar al doilea cont, gol, a fost șters. Pe celelalte dispozitive conectează-te la fel.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "Push e oprit, așa că deocamdată mesajele vin și în Telegram."
   },
   "faq": {
     "title": "Întrebări frecvente",
@@ -681,11 +681,11 @@
     "website": "Site web"
   },
   "invite": {
-    "calls": "{{name}} te invită",
+    "calls": "{{name}} te invită să confirmi că vă cunoașteți personal.",
     "say": "Conectează-te pentru a-i cere lui {{name}} să confirme că vă cunoașteți.",
-    "known": "Ne cunoaștem",
+    "known": "Confirmă",
     "notNow": "Nu acum",
-    "toCircle": "În cerc",
+    "toCircle": "În rețea",
     "connected": "Tu și {{name}} vă cunoașteți.",
     "failed": "Nu am putut trimite cererea. Încearcă din nou.",
     "deadTitle": "Linkul acesta nu mai funcționează",
@@ -709,8 +709,8 @@
       "usedText": "O invitație de unică folosință este pentru o singură persoană. Cere un link nou sau arată codul tău QR când vă vedeți.",
       "notFoundTitle": "Linkul nu a fost găsit",
       "notFoundText": "Verifică dacă linkul a fost copiat complet sau cere unul nou.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Acest link nu mai funcționează",
+      "retiredText": "Linkurile permanente sunt dezactivate. Cere un link nou: funcționează pentru o singură persoană."
     },
     "install": {
       "title": "Cerere trimisă",
@@ -724,8 +724,8 @@
       "qrText": "Îndreaptă camera telefonului spre cod: se deschide magazinul de aplicații."
     },
     "howItWorks": "Cum funcționează Social Organizer",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Acordul a fost trimis.",
+    "consentSentText": "{{name}} va confirma în curând cunoștința."
   },
   "landing": {
     "site": {
@@ -858,7 +858,7 @@
       },
       "app": {
         "title": "Aplicația în sine",
-        "circle": "Cercul tău: oamenii pe care îi cunoști și oamenii pe care îi cunosc ei. Nevoia Ioanei ajunge la tine prin Mihai.",
+        "circle": "Rețeaua ta: cunoscuții tăi și cunoscuții lor. Nevoia Ioanei ajunge la tine prin Mihai.",
         "circleSubtitle": "Nevoie · prin Mihai",
         "need": "Nevoia Ioanei: îți anunți partea, iar participanții se înțeleg în propriul lor chat.",
         "add": "Totul începe aici: trimite linkul tău sau arată QR-ul tău oamenilor pe care îi cunoști personal."
@@ -881,14 +881,14 @@
         "full": "De aici, creșterea rețelei este limitată de dimensiunea comunităților reale",
         "restart": "Ia-o de la capăt",
         "hint": "Atinge modelul ca să începi de la altcineva",
-        "note": "Acesta este un model simplificat. Cercurile de cunoștințe se suprapun, așa că fiecare strângere de mână aduce mai puțini oameni noi.",
+        "note": "Modelul e simplificat. În viață oamenii au mulți cunoscuți comuni, așa că fiecare strângere de mână adaugă mai puțini oameni noi.",
         "axisX": "strângeri de mână",
         "axisY": "oameni"
       },
       "next": {
         "label": "Mai departe",
         "title": "Participarea de la {{min}} e doar începutul",
-        "text": "Când participi acum, te gândești și la tine: data viitoare, rețeaua va răspunde nevoii tale. În timp, vrem ca oamenii să găsească prin rețeaua de cunoștințe un meșter recomandat, parteneri pentru un proiect comun sau persoane cu idei similare pentru propria inițiativă. Și să se înțeleagă direct, ca și acum.",
+        "text": "Acum, în rețea, suma necesară se împarte la mulți: fiecare își spune partea. Cu timpul, vrem ca prin rețeaua de cunoștințe oamenii să găsească un meșter recomandat, parteneri pentru un proiect comun, oameni cu aceleași idei pentru inițiativa lor. Și să se înțeleagă, ca și acum, direct.",
         "now": "Acum",
         "later": "Mai târziu",
         "need": "Nevoie",
@@ -976,11 +976,11 @@
         "a treia strângere de mână"
       ],
       "says": [
-        "<b>Șase oameni pe care îi cunoști.</b> Acesta e cercul: oameni cu care ai confirmat că vă cunoașteți.",
-        "Fiecare dintre cei șase are ai săi șase. <b>36 de persoane</b> pe care nu le cunoști, dar le cunoaște cineva de-al tău.",
-        "Încă un pas și sunt <b>216 persoane</b>. Mesajul ajunge și la ele, prin cei care te cunosc."
+        "<b>Șase cunoscuți de-ai tăi.</b> Aceasta e prima strângere de mână: oamenii cu care ai confirmat cunoștința.",
+        "Fiecare dintre cei șase are proprii lui șase. <b>36 de oameni</b> pe care nu-i cunoști, dar îi cunoaște cineva de-al tău.",
+        "Încă un pas și sunt deja <b>216 oameni</b>. Mesajul ajunge și la ei, prin cei care te cunosc."
       ],
-      "sumNote": "dacă fiecare ar declara {{share}}. Exemplu simplificat: în viață cercurile se suprapun, iar nimeni nu e obligat să participe"
+      "sumNote": "dacă fiecare ar spune {{share}}. Un exemplu simplificat: în viață oamenii au mulți cunoscuți comuni și nimeni nu e obligat să participe"
     },
     "chain": {
       "title": "Un drum prin cunoscuți",
@@ -1008,7 +1008,7 @@
       "net": {
         "you": "Tu",
         "chatTitle": "Chatul participanților",
-        "aria": "Cercul tău"
+        "aria": "Schema rețelei"
       },
       "orbit": {
         "you": "Tu",
@@ -1110,7 +1110,7 @@
   },
   "groups": {
     "meta": {
-      "title": "Pentru grupuri — Social Organizer",
+      "title": "Social Organizer pentru grupuri",
       "description": "Cum intrați în Social Organizer cu tot grupul: de ce un grup pornește mai repede decât o persoană singură, primii pași și texte pentru chatul grupului."
     },
     "hero": {
@@ -1119,7 +1119,7 @@
     },
     "why": {
       "title": "De ce să începeți ca grup",
-      "lead": "Ca să anunți o nevoie, ai nevoie de <b>{{direct}} persoane în cercul tău</b> care au confirmat că te cunosc și de <b>{{network}} persoane în rețea</b>, până la a 6-a strângere de mână. Cercul tău se numără în rețea, tu nu.",
+      "lead": "Ca să anunți o nevoie, ai nevoie de <b>{{direct}} oameni în prima strângere de mână</b>, adică cei care au confirmat că te cunosc, și de <b>{{network}} oameni în rețea</b> până la a 6-a strângere de mână. Prima strângere de mână intră în acest număr, iar tu nu.",
       "aloneLabel": "Pe cont propriu",
       "alone": "Ambele contoare pornesc de la zero și aștepți să se alăture persoanele pe care le cunoști.",
       "groupLabel": "{{n}} împreună",
@@ -1135,13 +1135,13 @@
       "title": "Cum începeți",
       "s1": "Instalează aplicația și autentifică-te. Deschide „{{add}}” și trimite linkul tău în chatul grupului cu „{{share}}”.",
       "s2": "Cine îți deschide linkul și atinge „{{known}}” ajunge la tine. Confirmă oamenii pe care îi cunoști personal.",
-      "s3": "Întâlniți-vă o dată. O persoană deschide „{{myQr}}” în aplicație, iar alta atinge „{{scan}}”. Codul live confirmă pe loc că vă cunoașteți. Într-o seară puteți confirma {{direct}} cunoștințe de persoană.",
+      "s3": "Vedeți-vă o dată. Unul deschide în aplicație „{{myQr}}”, celălalt apasă „{{scan}}”, iar proprietarul codului confirmă cunoștința chiar pe ecran. Așa, într-o seară, fiecare poate confirma câte {{direct}} cunoștințe.",
       "s4": "Setează în „{{stake}}” suma pe care ai putea s-o dai de obicei când cuiva din rețea îi e greu. Apoi invită persoane pe care le cunoști din afara grupului."
     },
     "texts": {
       "title": "Texte pentru chatul grupului",
       "lead": "Copiază un text în chatul grupului și schimbă ce vrei.",
-      "linkNote": "Linkul tău personal e în aplicație, pe ecranul „{{add}}”. Lipește-l în locul lui {{placeholder}}.",
+      "linkNote": "Linkurile de invitație sunt de unică folosință: pentru fiecare persoană ia unul nou de pe ecranul „{{add}}” și pune-l în locul lui {{placeholder}}.",
       "linkMine": "Linkul tău e deja în texte.",
       "placeholder": "[linkul tău]",
       "copy": "Copiază textul",
@@ -1154,7 +1154,7 @@
       "confirmLabel": "Confirmați că vă cunoașteți",
       "invite": "Acum sunt în Social Organizer. Acolo, oameni care se cunosc personal construiesc o rețea. Dacă cineva din grup anunță o nevoie din cauza unui necaz serios, cum ar fi pierderea locului de muncă sau o operație urgentă, află întâi persoanele care cunosc direct persoana care a făcut anunțul, apoi cunoscuții lor. Prin aplicație nu trec bani. Intră prin linkul meu și confirm că ne cunoaștem: {{link}}",
       "explain": "Social Organizer adună oameni care se cunosc personal. Când cineva din grup anunță o nevoie, participarea e o alegere personală, de la {{min}}. Banii, dacă e cazul, merg direct de la om la om. {{link}}",
-      "confirm": "Pentru persoanele care s-au alăturat deja: ca să anunțăm o nevoie, avem nevoie de 5 cunoștințe confirmate și 10 persoane în rețea pentru fiecare cont. Puneți aici linkul vostru („{{add}}” → „{{share}}”). Deschideți linkurile persoanelor pe care le cunoașteți personal și atingeți „{{known}}”. Confirmați că vă cunoașteți cu persoanele care vin prin linkul vostru. La următoarea întâlnire merge mai repede: „{{myQr}}” și „{{scan}}”."
+      "confirm": "Tuturor celor care sunt deja în rețea: ca să anunțăm o nevoie, fiecare dintre noi are nevoie de 5 cunoștințe confirmate și 10 oameni în rețea. Linkurile din aplicație sunt de unică folosință („{{add}}” → „{{share}}”): trimite fiecărei persoane pe care o cunoști personal un link separat. Deschideți linkurile primite și apăsați „{{known}}”. Confirmați cunoștința cu cei care au venit prin linkul vostru. La următoarea întâlnire o facem mai repede: „{{myQr}}” și „{{scan}}”."
     },
     "honest": {
       "title": "Spune-le direct celor din grup",
@@ -1217,7 +1217,7 @@
     "shots": {
       "title": "Capturi de ecran",
       "lead": "Ecrane ale aplicației în engleză. Oamenii și sumele sunt un exemplu.",
-      "circle": "Cercul tău: rețeaua oamenilor pe care îi cunoști",
+      "circle": "Rețeaua ta: cunoscuții și cunoscuții cunoscuților",
       "need": "O nevoie, așa cum o vede cine participă",
       "ask": "Anunțarea unei nevoi",
       "banner": "Banner pentru magazin"
@@ -1345,7 +1345,7 @@
     "closedBody": "Autorul a închis nevoia.",
     "open": "Deschide",
     "view": "Vezi",
-    "blocked": "Suma necesară este declarată",
+    "blocked": "Intențiile au atins suma necesară",
     "blockedBody": "Cum se predau banii, stabilesc direct participanții, în chat. Social Organizer nu participă la asta.",
     "pendingNew": "Cerere nouă de conexiune",
     "pendingNewBody": "{{name}} vrea să se conecteze",
@@ -1362,7 +1362,7 @@
     "period": "Perioada",
     "pendingAcceptBtn": "Acceptă",
     "pendingRejectBtn": "Respinge",
-    "pendingRejectedNext": "Invită pe cineva pe care îl cunoști personal — deschide aplicația.",
+    "pendingRejectedNext": "Deschide aplicația și invită o persoană pe care o cunoști personal.",
     "pendingDoneAccepted": "Gata: vă cunoașteți",
     "pendingDoneRejected": "Cererea a fost respinsă",
     "pendingErrLimitSelf": "Ai deja 150 de cunoscuți",
@@ -1370,31 +1370,31 @@
     "pendingErrGone": "Această persoană și-a șters contul",
     "pendingErrResolved": "La această cerere s-a răspuns deja",
     "pendingErrNotYours": "Această cerere nu este pentru acest cont Telegram",
-    "responsesTitle": "Participare nouă la nevoia ta",
-    "responsesBody": "Mesaje noi despre participare: {{count}}. Deschide nevoia ca să le vezi.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "Intenții noi în nevoia ta",
+    "responsesBody": "Intenții noi: {{count}}. Deschide nevoia ca să le vezi.",
+    "pendingInvited": "Invitație acceptată: <b>{{name}}</b>. Confirmă cunoștința.",
+    "pendingErrExpired": "Termenul de răspuns a expirat: cererea a fost valabilă 24 de ore"
   },
   "cluster": {
     "members": "Membri",
-    "budget": "Declarat"
+    "budget": "Intenții"
   },
   "validation": {
     "invalidContact": "Format invalid"
   },
   "sos": {
-    "headline": "{{name}} are nevoie de ajutor",
+    "headline": "{{name}} anunță o nevoie",
     "ofGoal": "din {{amount}}",
     "reported": "{{amount}} declarat",
     "needed": "{{amount}} necesar",
     "peopleLine": "Participanți: {{count}} · banii se predau direct, nu prin serviciu",
-    "joinCircle": "{{name}} va apărea în cercul tău. Așa confirmi că vă cunoașteți personal.",
+    "joinCircle": "{{name}} va apărea în rețeaua ta. Așa confirmi că vă cunoașteți personal.",
     "joinCircleBody": "Alăturându-te, confirmi că cunoști persoana aceasta personal.",
     "joinNext": "Urmează conectarea: Apple, Google, Telegram sau e-mail.",
     "openTelegram": "Deschide în Telegram",
     "closedLine": "Nevoia aceasta e închisă.",
     "suspendedLine": "Nevoia aceasta e în pauză.",
-    "fullLine": "Suma necesară este declarată.",
+    "fullLine": "Intențiile au atins suma necesară.",
     "takePart": "Participă",
     "nextTitle": "Dacă alegi să participi",
     "next1": "Spui cu ce sumă ai vrea să participi. Poți începe cu {{amount}}.",
@@ -1410,7 +1410,7 @@
     "search": "Caută după nume...",
     "noResults": "Niciun rezultat",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Oameni după săptămâna înregistrării, ultimele 8 săptămâni. „Au deschis o invitație”: vizitatorii paginilor de invitație din aceeași săptămână.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1439,8 +1439,8 @@
   "ask": {
     "title": "Nevoie",
     "amountLabel": "Cât e nevoie",
-    "amountHint": "Participarea declarată a rețelei tale este de aproximativ {{amount}}",
-    "amountWarn": "Participarea declarată a rețelei tale este acum de aproximativ {{amount}}, așa că participarea anunțată poate să nu ajungă",
+    "amountHint": "Intențiile rețelei tale: {{amount}}",
+    "amountWarn": "Intențiile rețelei tale: {{amount}}. Participarea s-ar putea să nu acopere toată suma.",
     "minAmount": "Minimum 10 $",
     "whole": "Doar dolari întregi",
     "typeLabel": "Cât de des",
@@ -1483,7 +1483,7 @@
     "appOther": "Altul",
     "preview": "Cum arată",
     "previewHide": "Ascunde exemplul",
-    "previewCaption": "Așa arată o nevoie în cerc",
+    "previewCaption": "Așa arată nevoia în rețea",
     "allLink": "Activitate · {{count}}",
     "allLinkPlain": "Activitate"
   },
@@ -1492,7 +1492,7 @@
     "titleEmpty": "Poți anunța o nevoie când apar oameni în jurul tău",
     "titleOpen": "Poți anunța o nevoie",
     "lead": "Oamenii află despre o nevoie prin strângeri de mână, mai întâi cei mai apropiați. Doi pași pentru a anunța prima ta nevoie.",
-    "circle": "Cercul tău",
+    "circle": "Cunoștințe personale",
     "network": "Rețea",
     "of": "{{count}} din {{goal}}",
     "circleNote": "Oameni pe care îi cunoști personal. Un link, sau QR când vă întâlniți.",
@@ -1511,7 +1511,7 @@
     "progress": "Cadrele intro",
     "frame": "Cadrul {{n}} din {{total}}",
     "s1": {
-      "title": "Ești în centrul cercului tău",
+      "title": "Ești în centrul rețelei tale",
       "text": "În jurul tău sunt <b>oameni pe care îi cunoști personal</b>. Prin ei vezi oamenii pe care îi cunosc: a doua și a treia ta strângere de mână."
     },
     "s2": {
@@ -1526,7 +1526,7 @@
       "you": "Tu",
       "amount": "300 $",
       "chatTitle": "Chatul participanților",
-      "aria": "Schema cercului"
+      "aria": "Schema rețelei"
     },
     "seed": {
       "failed": "Nu s-a putut salva. Verifică conexiunea și încearcă din nou.",
@@ -1534,7 +1534,7 @@
       "go": "Salvează și continuă",
       "name": "Numele meu",
       "namePlaceholder": "Nume și prenume",
-      "nameHint": "Așa te vor vedea oamenii din cercul tău.",
+      "nameHint": "Așa te vor vedea oamenii din rețeaua ta.",
       "nameMin": "Introdu numele",
       "nameTitle": "Numele tău"
     },
@@ -1543,7 +1543,7 @@
   "add": {
     "inPerson": "Față în față",
     "share": "Distribuie",
-    "shareText": "{{name}} te invită în cercul său.",
+    "shareText": "{{name}} te invită să confirmi că vă cunoașteți personal.",
     "shareError": "Nu s-a putut distribui. Încearcă din nou.",
     "myQr": "QR-ul meu",
     "scan": "Scanează",
@@ -1551,9 +1551,9 @@
     "confirmCue": "confirmă că vă cunoașteți",
     "whenToday": "Astăzi",
     "whenYesterday": "Ieri",
-    "inCircleSince": "În cerc din {{date}}",
-    "inCircleToday": "În cerc de azi",
-    "inCircleYesterday": "În cerc de ieri",
+    "inCircleSince": "În rețea din {{date}}",
+    "inCircleToday": "În rețea de azi",
+    "inCircleYesterday": "În rețea de ieri",
     "empty": "Nimeni nu a venit încă prin linkul tău. Trimite-l cuiva pe care îl cunoști personal.",
     "loadError": "Nu s-a putut încărca lista.",
     "qrTimeLeft": "Timp rămas: {{time}}",
@@ -1584,7 +1584,7 @@
     "reading": "Se citește codul…",
     "resultHandshake": "Acum, prima ta strângere de mână",
     "resultJoined": "Acum vă cunoașteți",
-    "resultAlready": "Sunteți deja în același cerc",
+    "resultAlready": "Cunoștința voastră e deja confirmată",
     "resultConfirmed": "Cunoștința e confirmată de ambele părți",
     "nicknameHint": "Așa vei vedea pe {{name}} pe graf și în liste. Doar tu vezi asta.",
     "know": "Ne cunoaștem",
@@ -1604,13 +1604,13 @@
       "mutual": "Cunoscuți comuni: {{count}}"
     },
     "readyLine": "Au {{min}} conexiuni proprii: {{count}} din {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Link de invitație",
+    "oneTimeNote": "Fiecare link funcționează pentru o singură persoană. Trimite-l cuiva pe care îl cunoști personal.",
+    "rulesConfirm": "Persoana trimite acordul, iar tu confirmi cunoștința. Fără răspuns, cererea dispare după 24 de ore.",
+    "qrHintConfirm": "Codul durează un minut și se reîmprospătează singur. Cine îl scanează îți trimite o cerere: confirm-o aici.",
+    "aimHintConfirm": "Cunoștința o confirmă proprietarul codului.",
+    "resultSent": "Acordul a fost trimis. {{name}} va confirma în curând cunoștința.",
+    "confirmBodyQr": "{{name}} ți-a scanat codul QR. Confirmă că vă cunoașteți."
   },
   "account": {
     "firstName": "Prenume",
@@ -1661,7 +1661,7 @@
     "accountName": "În cont: {{name}}",
     "ringN": "A {{n}}-a strângere de mână",
     "via": "prin {{name}}",
-    "nickname": "Nume în cerc",
+    "nickname": "Numele în rețea",
     "nicknameHint": "Doar tu vezi asta",
     "contactsHidden": "Contactele sunt ascunse",
     "noContacts": "Niciun contact",
@@ -1672,7 +1672,7 @@
     "shared": "Participare comună",
     "noShared": "Încă nu există participare comună",
     "moreContacts": "încă {{count}}",
-    "notInCircle": "Persoana aceasta nu e în cercul tău",
+    "notInCircle": "Această persoană nu e în rețeaua ta",
     "deleted": "Cont șters",
     "contacts": "Contacte",
     "helpedYou": "Participare la nevoia ta",
@@ -1690,13 +1690,13 @@
     "factsNote": "Pentru Nevoile închise. Marcajul este pus de autorul Nevoii; Social Organizer nu îl verifică.",
     "prevPerson": "Persoana anterioară",
     "nextPerson": "Persoana următoare",
-    "badgeCircle": "în cercul său",
+    "badgeCircle": "în rețea",
     "badgeIntention": "intenție",
     "intentionIs": "Intenție: {{amount}}",
     "noSharedBody": "Când unul dintre voi participă la o nevoie a celuilalt, participarea apare aici.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Nu mă notifica despre nevoile acestei persoane",
+    "muteHint": "Cunoștința rămâne. Notificările despre nevoile acestei persoane nu mai vin, le poți porni din nou tot aici.",
+    "requestDeclinedFinal": "Această persoană nu a confirmat cunoștința, așa că nu se poate trimite o cerere nouă."
   },
   "help": {
     "faq": "Întrebări și răspunsuri",
@@ -1710,7 +1710,7 @@
   "moderation": {
     "complain": "Raportează",
     "complainTitle": "Raportează acest mesaj despre o nevoie",
-    "complainBody": "Raportul îl vede cercul apropiat al autorului. Autorul nu vede raportările individuale, iar numele rămân ascunse.",
+    "complainBody": "Raportarea o văd oamenii din prima strângere de mână a autorului. Autorul nu vede raportările individuale, iar numele nu le arătăm.",
     "comment": "Comentariu",
     "commentHint": "Opțional, până la 280 de caractere.",
     "submit": "Trimite raportul",
@@ -1727,16 +1727,16 @@
     "reasonsHeading": "Motive",
     "openCollection": "Deschide nevoia",
     "vote": {
-      "PROBLEM": "Da, e o problemă — pune-o pe pauză",
+      "PROBLEM": "Da, e o problemă: suspendă",
       "OK": "E în regulă, e o greșeală",
       "UNKNOWN": "Nu știu"
     },
     "voted": "Răspuns salvat",
-    "heldTitle": "Nevoie pusă pe pauză de decizia cercului",
+    "heldTitle": "Nevoie suspendată prin decizia cunoscuților autorului",
     "heldOwner": "Au decis oameni apropiați din cercul tău.",
-    "adminOpen": "Întrebări deschise ale cercului",
+    "adminOpen": "Întrebări deschise ale rețelei",
     "adminEmpty": "Nicio întrebare deschisă",
-    "adminEscalation": "Mai puțin de 3 persoane în cerc — decide un admin",
+    "adminEscalation": "Pot vota mai puțin de trei oameni din prima strângere de mână a autorului, așa că decide un administrator.",
     "adminMeta": "{{complaints}} raportări · au răspuns {{votes}} din {{audience}}",
     "uphold": "Pauză",
     "dismiss": "Retrage raportările",
@@ -1746,7 +1746,7 @@
       "ALREADY": "Ai raportat deja nevoia aceasta",
       "BANNED": "După două raportări retrase, altele noi nu sunt disponibile 30 de zile",
       "UNAVAILABLE": "Nevoia aceasta nu poate fi raportată",
-      "REVIEW_OPEN": "Cercul analizează deja nevoia aceasta",
+      "REVIEW_OPEN": "Raportările despre această nevoie sunt deja în analiză",
       "ESCALATED": "Nevoia aceasta a fost deja transmisă unui administrator",
       "COOLDOWN": "Nevoia aceasta a fost analizată de curând. Raportări noi, după 30 de zile",
       "TOO_SOON": "Participantul poate raporta la o oră după ce a anunțat participarea",
@@ -1758,7 +1758,7 @@
   },
   "nativePush": {
     "promptTitle": "Activezi notificările?",
-    "promptBody": "Afli imediat despre cereri și nevoi din rețeaua ta. Fără notificări totul rămâne în jurnalul de evenimente, iar le poți activa mai târziu din setări.",
+    "promptBody": "Așa afli imediat de cereri și nevoi din rețeaua ta. Fără notificări le găsești în fluxul din fila „Rețea”, iar notificările le poți porni mai târziu din setări.",
     "enable": "Activează notificările",
     "requesting": "Se cere…",
     "notNow": "Nu acum"
@@ -1770,8 +1770,8 @@
     "connections": "Conexiuni directe",
     "needsCreated": "Nevoi create",
     "needsOpen": "Deschise acum",
-    "needsWithHelp": "Nevoi cu participare",
-    "tookPartIn": "A participat la nevoi",
+    "needsWithHelp": "Nevoi cu intenții",
+    "tookPartIn": "Intenții în nevoile altora",
     "historyLabel": "Istoric participare",
     "given": "A dat · {{n}}",
     "received": "A primit · {{n}}",
@@ -1817,7 +1817,7 @@
   },
   "getApp": {
     "title": "Instalează aplicația",
-    "text": "Notificările ajung mai sigur, iar Cercul tău e la o atingere de ecranul principal.",
+    "text": "Notificările ajung mai sigur, iar rețeaua se deschide cu o atingere de pe ecranul principal.",
     "dismiss": "Ascunde",
     "row": "Aplicația pentru telefon",
     "sheetTitle": "Aplicația pentru telefon",
@@ -1891,13 +1891,13 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_few": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_few": "În rețeaua noastră comună sunt {{count}} oameni: prietenii mei și prietenii lor. Rețeaua crește când tu îi adaugi pe ai tăi, iar ei pe ai lor.",
+      "body_one": "În rețeaua noastră comună e {{count}} om: prietenii mei și prietenii lor. Rețeaua crește când tu îi adaugi pe ai tăi, iar ei pe ai lor.",
+      "body_other": "În rețeaua noastră comună sunt {{count}} de oameni: prietenii mei și prietenii lor. Rețeaua crește când tu îi adaugi pe ai tăi, iar ei pe ai lor."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Invitație acceptată",
+      "body": "{{name}} îți acceptă invitația. Confirmă cunoștința."
     }
   }
 }

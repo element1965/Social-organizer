@@ -103,7 +103,7 @@
     "expiredText": "Sua sessão expirou. Depois de entrar, levamos você de volta para onde estava.",
     "expiredTextLast": "Sua sessão expirou. Na última vez, você entrou com <b>{{method}}</b>; depois de entrar, levamos você de volta para onde estava.",
     "deletedTitle": "Conta excluída",
-    "deletedText": "O perfil, as conexões e as necessidades abertas foram excluídos. As pessoas do seu círculo vão ver «Usuário excluído».",
+    "deletedText": "Seu perfil, suas conexões e suas necessidades abertas foram excluídos. As pessoas da sua rede verão «Usuário excluído».",
     "deletedHome": "Ir para a página inicial",
     "deletedNew": "Criar uma conta nova",
     "waitTitle": "Entrando com {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Abrir o convite"
   },
   "nav": {
-    "circle": "Círculo",
+    "circle": "Rede",
     "ask": "Necessidade",
     "add": "Adicionar",
     "profile": "Perfil",
@@ -149,7 +149,7 @@
     "zoomOut": "Afastar",
     "fit": "Ajustar a rede",
     "stats": {
-      "canHelp": "Participação declarada da rede",
+      "canHelp": "Intenções da rede",
       "peopleLabel": "Pessoas na sua rede",
       "explain": "A soma das intenções das pessoas da sua rede até o 6.º aperto de mão. A mensagem sobre uma necessidade sai em ondas, das mais próximas até o 6.º aperto de mão. É uma referência, não uma promessa: cada pessoa decide por si se vai participar.",
       "weekDelta": "+{{amount}} esta semana",
@@ -159,10 +159,10 @@
       "peopleShort_many": "{{count}} de pessoas",
       "peopleShort_one": "{{count}} pessoa",
       "peopleShort_other": "{{count}} pessoas",
-      "empty": "Sua rede começa com uma pessoa que você conhece",
-      "summary_many": "Your network: {{people}} members, intentions {{amount}}",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Comece a construir sua rede convidando conhecidos e amigos. A rede cresce quando cada um faz o mesmo.",
+      "summary_many": "Sua rede: {{people}} de participantes, intenções {{amount}}",
+      "summary_one": "Sua rede: {{people}} participante, intenções {{amount}}",
+      "summary_other": "Sua rede: {{people}} participantes, intenções {{amount}}"
     },
     "rings": {
       "short1": "1.º",
@@ -204,7 +204,7 @@
       "participating": "Sua participação · {{amount}}",
       "milestoneFirst": "1.º aperto de mão",
       "milestoneWith": "Com {{name}}",
-      "milestoneGrow": "Seu círculo está crescendo",
+      "milestoneGrow": "Sua rede está crescendo",
       "quietTitle": "Tudo tranquilo",
       "quietBody": "Necessidades, pessoas novas e ciclos aparecem aqui.",
       "dismiss": "Ocultar: {{name}}",
@@ -212,7 +212,7 @@
       "newCount_one": "{{count}} novo",
       "newCount_other": "{{count}} novos",
       "milestoneUnlocked": "Você já pode informar uma necessidade",
-      "milestoneUnlockedSub": "Seu círculo e sua rede cresceram o bastante",
+      "milestoneUnlockedSub": "Você já tem conhecidos pessoais e pessoas na rede suficientes",
       "milestoneFirstNeed": "Primeira necessidade",
       "milestoneFirstNeedSub": "A mensagem segue pelos apertos de mão",
       "milestoneFirstPart": "Primeira participação",
@@ -228,10 +228,10 @@
         "more": "Mais {{count}}",
         "less": "Mostrar menos"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Consentimento enviado. {{name}} vai confirmar em breve que vocês se conhecem."
     },
     "start": {
-      "lead": "Seu círculo começa com você.",
+      "lead": "Sua rede começa com você.",
       "body": "A mensagem sobre uma necessidade percorre os apertos de mão confirmados: sem ninguém por perto, o sinal não tem para onde ir.",
       "step2": "Primeira pessoa",
       "step2Sub": "Envie seu link ou mostre o QR",
@@ -248,28 +248,28 @@
       "connected": "Agora vocês são o 1.º aperto de mão um do outro",
       "errGone": "Esta conta foi excluída.",
       "errResolved": "Este pedido já foi tratado.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Este pedido expirou: ficou aberto por 24 horas."
     },
     "milestone": {
       "firstTitle": "1.º aperto de mão",
       "firstBody": "Agora a mensagem sobre a sua necessidade pode chegar à primeira pessoa e, por ela, seguir adiante.",
       "ok": "Ótimo",
-      "unlockedBody": "Agora há pessoas suficientes no seu círculo e na sua rede. Quando precisar, abra a aba “{{tab}}”: a mensagem seguirá pelos apertos de mão.",
+      "unlockedBody": "Você já tem conhecidos pessoais e pessoas na rede suficientes. Quando precisar, abra a aba «{{tab}}» para enviar uma mensagem pelos apertos de mão.",
       "firstNeedBody": "A mensagem sobre a sua necessidade segue pelos apertos de mão, dos mais próximos aos mais distantes. Quem decidir participar aparecerá na página da necessidade e no chat dos participantes.",
       "firstPartBody": "Você informou sua participação. O que fazer a seguir e como, você combina diretamente com o autor, no chat dos participantes.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Conexão confirmada.",
+      "seeNetwork": "Ver a rede",
+      "inviteTitle": "A rede cresce por meio das pessoas que você conhece pessoalmente.",
+      "inviteBody": "Envie um convite para quem importa para você.",
+      "confirmedBody_many": "Agora você tem sua própria rede, e você está no centro dela. Ela já tem {{count}} de pessoas.",
+      "confirmedBody_one": "Agora você tem sua própria rede, e você está no centro dela. Ela já tem {{count}} pessoa.",
+      "confirmedBody_other": "Agora você tem sua própria rede, e você está no centro dela. Ela já tem {{count}} pessoas.",
+      "confirmedBodyNoCount": "Agora você tem sua própria rede, e você está no centro dela."
     },
     "feedExpand": "Expandir o feed",
     "feedCollapse": "Recolher o feed",
     "join": {
-      "title": "{{name}} está no seu círculo",
+      "title": "{{name}} está na sua rede",
       "loading": "Carregando a rede…",
       "ready": "Grafo atualizado",
       "added": "Sua rede cresceu: +{{count}}"
@@ -277,29 +277,29 @@
     "waiting": {
       "text": "Quando {{name}} confirmar que vocês se conhecem, aparecerão aqui as pessoas que {{name}} conhece e os conhecidos delas.",
       "remindText": "Oi, {{name}}! Agora estou no Social Organizer. Pode confirmar que a gente se conhece?",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Consentimento enviado. {{name}} vai confirmar em breve que vocês se conhecem."
     },
-    "invite": "Invite",
+    "invite": "Convidar",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_many": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "O potencial da sua rede",
+      "potentialExplain": "O ponto mostra quantas pessoas você tem agora no primeiro aperto de mão. Mova o controle: se todos na rede conhecerem a mesma quantidade de pessoas, este é o número de pessoas até o 3.º aperto de mão. É uma simulação, não uma previsão.",
+      "sliderLabel": "Pessoas no primeiro aperto de mão",
+      "valueText": "{{value}} no primeiro aperto de mão",
+      "yours": "você: {{value}}",
+      "simulation": "simulação",
+      "networkBar": "Sua rede: {{people}} de {{goal}}",
+      "quietPercent": "{{percent}}% das pessoas que você conhece ainda não convidaram ninguém. Por isso sua rede não está crescendo.",
+      "quietCount_many": "{{count}} de {{total}} pessoas que você conhece ainda não convidaram ninguém. Por isso sua rede não está crescendo.",
+      "quietCount_one": "{{count}} de {{total}} pessoas que você conhece ainda não convidou ninguém. Por isso sua rede não está crescendo.",
+      "quietCount_other": "{{count}} de {{total}} pessoas que você conhece ainda não convidaram ninguém. Por isso sua rede não está crescendo.",
+      "remind": "Lembrar essas pessoas",
+      "remindAgain": "Você pode lembrar de novo em {{date}}",
+      "remindSent": "Lembrete enviado",
+      "remindDone": "Essas pessoas já foram lembradas nos últimos 7 dias",
+      "empty": "Sua rede por enquanto: só você. Ela cresce quando você adiciona os seus, e eles os deles.",
+      "firstTitle": "Sua rede: {{people}}",
+      "modelSecond": "primeiro × 50 = {{value}}",
+      "networkExplain": "Todas as pessoas da sua rede até o 6.º aperto de mão: quem você conhece, quem essas pessoas conhecem e assim por diante."
     }
   },
   "people": {
@@ -311,9 +311,9 @@
     "recent": "Recentes",
     "all": "Todos · {{count}}",
     "confirm": "Confirme que se conhecem",
-    "inCircle": "{{count}} no círculo dessa pessoa",
-    "noneYet": "Por enquanto, só você no círculo dessa pessoa",
-    "brought": "Mais {{count}} no círculo dessa pessoa",
+    "inCircle": "{{count}} na rede dessa pessoa",
+    "noneYet": "Por enquanto, só você na rede dessa pessoa",
+    "brought": "Mais {{count}} na rede dessa pessoa",
     "via": "via {{path}}",
     "empty": "Ninguém ainda",
     "notFound": "Ninguém encontrado",
@@ -321,16 +321,16 @@
     "sortRecent": "Recentes",
     "sortName": "Nome",
     "sortIntention": "Intenção",
-    "sortBrought": "Tamanho do círculo",
+    "sortBrought": "Novas para você",
     "foundElsewhere": "Ninguém com esse nome neste aperto de mão. Encontrados em outros:",
     "alsoElsewhere": "Também em outros apertos de mão",
-    "ringHint1": "Pessoas que você conhece pessoalmente.",
-    "ringHint2": "Os conhecidos delas: uma pessoa entre vocês.",
-    "ringHint3": "Um passo além: duas pessoas entre vocês.",
+    "ringHint1": "vocês se conhecem pessoalmente",
+    "ringHint2": "conhecidos pessoais dos seus conhecidos",
+    "ringHint3": "os conhecidos pessoais deles",
     "empty1": "As pessoas que você conhece pessoalmente aparecem aqui quando o conhecimento for confirmado.",
-    "empty2": "Pessoas aparecem aqui conforme os círculos dos seus conhecidos crescem.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "As pessoas aparecem aqui conforme as redes dos seus conhecidos crescem.",
+    "newForYou": "Novas para você: {{count}}",
+    "noneNew": "Ninguém novo para você ainda"
   },
   "offline": {
     "banner": "Sem conexão. Mostrando a cópia guardada neste dispositivo, {{time}}.",
@@ -369,7 +369,7 @@
     "opened": "aberta {{when}}",
     "closedOn": "encerrada {{date}}",
     "cycleOrdinal": "ciclo {{count}}",
-    "closesNote": "{{name}} encerra a necessidade. A participação declarada pode não chegar ao valor necessário.",
+    "closesNote": "Quem encerra a necessidade é {{name}}. As intenções podem não cobrir o valor todo.",
     "noGoal": "Valor não indicado",
     "saveGoal": "Salvar valor",
     "yourAmount": "Seu valor",
@@ -389,7 +389,7 @@
     "declineTitle": "Retirar a participação?",
     "stay": "Ficar",
     "cycleUntil": "Novo ciclo até {{date}}.",
-    "cycleElse": "Seus {{amount}} continuam declarados. Confirme para o autor saber que você participa deste ciclo.",
+    "cycleElse": "Sua intenção de {{amount}} continua valendo. Confirme para que o autor saiba que você participa deste ciclo.",
     "confirmAmount": "Confirmar {{amount}}",
     "otherAmount": "Outro valor",
     "participantsCount": "Participantes: {{count}}",
@@ -406,14 +406,14 @@
     "qrSheetTitle": "QR da necessidade",
     "qrLead": "O mesmo link público de Compartilhar.",
     "qrPrint": "Baixar para impressão",
-    "publicWarning": "A página da necessidade é pública: o nome, o valor e a participação declarada ficam visíveis para todos. Quem entrar pelo link vira seu 1.º aperto de mão.",
+    "publicWarning": "A página da necessidade é pública: o nome, o valor e o total de intenções ficam visíveis para todos. Quem entrar pelo link vira seu 1.º aperto de mão.",
     "closeTitle": "Encerrar a necessidade?",
     "closeBody": "Declarado {{current}} de {{goal}}.",
     "payTitle": "Marcar que você recebeu dinheiro de {{name}}?",
     "payYes": "Marcar",
     "payUndoTitle": "Remover a marca de recebimento de {{name}}?",
-    "removeFromCircle": "Remover do círculo",
-    "removeTitle": "Remover {{name}} do seu círculo?",
+    "removeFromCircle": "Remover da rede",
+    "removeTitle": "Remover {{name}} da sua rede?",
     "removeBody": "A conexão some. A participação desta pessoa nesta necessidade fica.",
     "removeYes": "Remover",
     "suspended": "Necessidade em pausa",
@@ -430,7 +430,7 @@
       "RULES_VIOLATION": "Violação das regras",
       "AUTHOR_REQUEST": "A pedido do autor"
     },
-    "goalReached": "O valor necessário foi declarado",
+    "goalReached": "As intenções atingiram o valor necessário",
     "pastCrumb": "Atividade",
     "chatLabel": "Chat dos participantes",
     "openTitle": "Abertas",
@@ -498,7 +498,7 @@
     "notifyCyclesHint": "Um lembrete 3 dias antes de um ciclo e de novo no dia em que ele começa.",
     "largeType": "Texto maior",
     "graphAnimation": "Animação do grafo",
-    "graphAnimationHint": "Rotação do grafo e movimento dos pulsos na tela Círculo",
+    "graphAnimationHint": "Rotação e pulsos em movimento na aba «Rede»",
     "graphAnimationReduced": "Desativada nas configurações do dispositivo",
     "more": "Mais",
     "about": "Sobre",
@@ -563,7 +563,7 @@
     "hideContacts": "Ocultar contatos",
     "hideContactsHint": "Quando ativado, apenas suas conexões diretas e as pessoas que receberem um aviso caso você informe uma necessidade podem ver seus contatos",
     "connectTelegram": "Conectar Telegram",
-    "connectTelegramHint": "Entre pelo Telegram nesta mesma conta — não será criada uma segunda conta.",
+    "connectTelegramHint": "Entre pelo Telegram na mesma conta. Nenhuma segunda conta será criada.",
     "telegramConnected": "O Telegram está conectado à sua conta",
     "telegramLinkConflict": "Este Telegram já tem uma conta separada com dados, por isso não foi conectado. Escreva ao suporte e vamos uni-las.",
     "telegramLinkInvalid": "O link expirou. Toque em «Conectar Telegram» nas configurações do app novamente.",
@@ -577,7 +577,7 @@
     "notifyNewCollectionsHint": "Avisar quando alguém de quem posso receber avisos informar uma necessidade",
     "notifyMyEventsHint": "Solicitações de conexão e avisos de participação na minha necessidade sempre chegam. A participação chega em uma só mensagem.",
     "telegramLinkMerged": "O Telegram está conectado. Você está na sua conta de sempre, e a segunda conta, vazia, foi removida. Nos outros dispositivos, entre do mesmo jeito.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "O push está desativado, então as mensagens também chegam pelo Telegram por enquanto."
   },
   "faq": {
     "title": "Perguntas frequentes",
@@ -681,11 +681,11 @@
     "website": "Site"
   },
   "invite": {
-    "calls": "{{name}} convida você",
+    "calls": "{{name}} convida você a confirmar que vocês se conhecem pessoalmente.",
     "say": "Entre para pedir a {{name}} que confirme que vocês se conhecem.",
-    "known": "Conhecemo-nos",
+    "known": "Confirmar",
     "notNow": "Agora não",
-    "toCircle": "Ir ao círculo",
+    "toCircle": "Para a rede",
     "connected": "Você e {{name}} se conhecem.",
     "failed": "Não foi possível enviar o pedido. Tente de novo.",
     "deadTitle": "Este link não funciona mais",
@@ -709,8 +709,8 @@
       "usedText": "Um convite de uso único vale para uma pessoa. Peça um novo link ou mostre seu QR quando se encontrarem.",
       "notFoundTitle": "Link não encontrado",
       "notFoundText": "Verifique se o link foi copiado por inteiro ou peça um novo.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Este link não funciona mais",
+      "retiredText": "Os links permanentes foram desativados. Peça um link novo: ele funciona para uma pessoa."
     },
     "install": {
       "title": "Pedido enviado",
@@ -724,8 +724,8 @@
       "qrText": "Aponte a câmera do celular para o código: a loja de apps vai abrir."
     },
     "howItWorks": "Como funciona o Social Organizer",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Consentimento enviado.",
+    "consentSentText": "{{name}} vai confirmar em breve que vocês se conhecem."
   },
   "landing": {
     "site": {
@@ -858,7 +858,7 @@
       },
       "app": {
         "title": "O aplicativo em si",
-        "circle": "Seu Círculo: as pessoas que você conhece e as que elas conhecem. A Necessidade de Beatriz chega até você por meio de João.",
+        "circle": "Sua rede: as pessoas que você conhece e as pessoas que elas conhecem. A necessidade de Beatriz chega até você por meio de João.",
         "circleSubtitle": "Necessidade · via João",
         "need": "A Necessidade de Beatriz: você informa a sua parte, e os participantes combinam tudo no próprio chat.",
         "add": "Tudo começa aqui: envie seu link ou mostre seu QR para quem você conhece pessoalmente."
@@ -881,14 +881,14 @@
         "full": "A partir daqui, o tamanho das comunidades reais limita o crescimento da rede",
         "restart": "Recomeçar",
         "hint": "Toque no modelo para começar por outra pessoa",
-        "note": "É um modelo simplificado. Os círculos de conhecidos têm pessoas em comum, por isso cada novo aperto de mão acrescenta menos gente à rede.",
+        "note": "Este é um modelo simplificado. Na vida real as pessoas têm muitos conhecidos em comum, então cada aperto de mão acrescenta menos pessoas novas.",
         "axisX": "apertos de mão",
         "axisY": "pessoas"
       },
       "next": {
         "label": "Próximos passos",
         "title": "A participação a partir de {{min}} é só o começo",
-        "text": "Ao participar agora, você também cuida de si: da próxima vez, a rede vai responder à sua necessidade. Com o tempo, queremos que as pessoas encontrem, por meio da sua rede de conhecidos, um profissional por recomendação, parceiros para um projeto em comum ou pessoas com interesses parecidos para uma iniciativa própria. E que combinem tudo diretamente, como já fazem hoje.",
+        "text": "Hoje, na rede, as pessoas dividem o valor necessário entre muitas: cada uma informa a sua parte. Com o tempo, queremos que as pessoas usem a rede de conhecidos para encontrar um profissional recomendado, parceiros para um projeto em comum, pessoas com as mesmas ideias para a sua iniciativa, e que combinem tudo diretamente entre si, como fazem hoje.",
         "now": "Agora",
         "later": "Depois",
         "need": "Necessidade",
@@ -976,11 +976,11 @@
         "3.º aperto de mão"
       ],
       "says": [
-        "<b>Seis pessoas que você conhece.</b> Este é o círculo: pessoas com quem você confirmou que se conhece.",
-        "Cada um dos seis tem os seus seis. <b>36 pessoas</b> que você não conhece, mas alguém do seu círculo conhece.",
-        "Mais um passo e são <b>216 pessoas</b>. A mensagem chega até elas também, por quem conhece você."
+        "<b>Seis pessoas que você conhece.</b> Este é o seu 1.º aperto de mão: pessoas com quem você confirmou que se conhecem.",
+        "Cada uma das seis tem as suas seis. <b>36 pessoas</b> que você não conhece, mas alguém dos seus conhece.",
+        "Mais um passo, e já são <b>216 pessoas</b>. A mensagem chega a elas também, por meio de quem conhece você."
       ],
-      "sumNote": "se cada um indicasse {{share}}. Um exemplo simplificado: na vida os círculos se cruzam, e ninguém é obrigado a participar"
+      "sumNote": "se cada um informasse {{share}}. Um exemplo simplificado: na vida real as pessoas têm muitos conhecidos em comum, e ninguém é obrigado a participar"
     },
     "chain": {
       "title": "Um caminho de conhecidos",
@@ -1008,7 +1008,7 @@
       "net": {
         "you": "Você",
         "chatTitle": "Chat dos participantes",
-        "aria": "Seu círculo"
+        "aria": "Diagrama da rede"
       },
       "orbit": {
         "you": "Você",
@@ -1110,7 +1110,7 @@
   },
   "groups": {
     "meta": {
-      "title": "Para grupos — Social Organizer",
+      "title": "Social Organizer para grupos",
       "description": "Como entrar no Social Organizer com o grupo todo: por que um grupo começa mais rápido que uma pessoa sozinha, os primeiros passos e textos para o chat do grupo."
     },
     "hero": {
@@ -1119,7 +1119,7 @@
     },
     "why": {
       "title": "Por que começar em grupo",
-      "lead": "Para informar uma necessidade, você precisa de <b>{{direct}} pessoas no seu círculo</b> que confirmaram que conhecem você e de <b>{{network}} pessoas na sua rede</b>, até o 6.º aperto de mão. Seu círculo conta na rede; você não.",
+      "lead": "Para informar uma necessidade, você precisa de <b>{{direct}} pessoas no seu 1.º aperto de mão</b> que confirmaram que conhecem você, e de <b>{{network}} pessoas na sua rede</b>, contadas até o 6.º aperto de mão. O 1.º aperto de mão entra nessa conta; você não.",
       "aloneLabel": "Por conta própria",
       "alone": "Os dois contadores começam do zero, e você espera as pessoas que conhece entrarem.",
       "groupLabel": "Com {{n}} pessoas",
@@ -1135,13 +1135,13 @@
       "title": "Como começar",
       "s1": "Instale o app e entre. Abra “{{add}}” e envie seu link para o chat do grupo com “{{share}}”.",
       "s2": "Quem abrir seu link e tocar em “{{known}}” chega até você. Confirme quem você conhece pessoalmente.",
-      "s3": "Encontrem-se uma vez. No app, uma pessoa abre “{{myQr}}” e outra toca em “{{scan}}”. Um código ao vivo confirma na hora que vocês se conhecem. Em uma noite, dá para confirmar {{direct}} contatos por pessoa.",
+      "s3": "Encontrem-se uma vez. No aplicativo, um abre «{{myQr}}» e o outro toca em «{{scan}}»; o dono do código confirma que vocês se conhecem ali mesmo na tela. Assim, numa noite, cada um pode confirmar {{direct}} pessoas.",
       "s4": "Em “{{stake}}”, informe o valor que normalmente poderia dar se alguém da rede passasse por um aperto. Depois, convide pessoas que você conhece fora do grupo."
     },
     "texts": {
       "title": "Textos para o chat do grupo",
       "lead": "Copie um texto para o chat do grupo e mude o que quiser.",
-      "linkNote": "Seu link pessoal está no app, na tela “{{add}}”. Cole-o no lugar de {{placeholder}}.",
+      "linkNote": "Os links de convite são de uso único: para cada pessoa, pegue um novo na tela «{{add}}» e cole no lugar de {{placeholder}}.",
       "linkMine": "Seu link já está nos textos.",
       "placeholder": "[seu link]",
       "copy": "Copiar texto",
@@ -1154,7 +1154,7 @@
       "confirmLabel": "Confirmar que vocês se conhecem",
       "invite": "Entrei no Social Organizer. Lá, pessoas que se conhecem pessoalmente constroem uma rede. Se alguém do grupo informar uma necessidade por um aperto sério, como perder o emprego ou precisar de uma cirurgia urgente, as pessoas que conhecem quem informou a necessidade ficam sabendo primeiro, e depois os contatos delas. Nenhum dinheiro passa pelo app. Entre pelo meu link, e eu confirmo que a gente se conhece: {{link}}",
       "explain": "O Social Organizer reúne pessoas que se conhecem pessoalmente. Quando alguém do grupo informa uma necessidade, participar é uma escolha pessoal, a partir de {{min}}. O dinheiro, se houver, passa direto entre as pessoas. {{link}}",
-      "confirm": "Para quem já entrou: para informar uma necessidade, é preciso ter 5 contatos confirmados e 10 pessoas na rede por conta. Postem aqui o próprio link (“{{add}}” → “{{share}}”). Abram os links de quem vocês conhecem pessoalmente e toquem em “{{known}}”. Confirmem que conhecem as pessoas que chegarem pelo seu link. No próximo encontro vai ser mais rápido: “{{myQr}}” e “{{scan}}”."
+      "confirm": "Para todos que já entraram: para informar uma necessidade, cada um de nós precisa de 5 relações confirmadas e 10 pessoas na rede. Os links no aplicativo são de uso único («{{add}}» → «{{share}}»): envie a cada pessoa que você conhece um link só para ela. Abra os links que receber e toque em «{{known}}». Quando alguém chegar pelo seu link, confirme. No próximo encontro fazemos isso mais rápido: «{{myQr}}» e «{{scan}}»."
     },
     "honest": {
       "title": "Diga ao grupo com franqueza",
@@ -1217,7 +1217,7 @@
     "shots": {
       "title": "Capturas de tela",
       "lead": "Telas do aplicativo em inglês. As pessoas e os valores são um exemplo.",
-      "circle": "Seu círculo: a rede de pessoas que você conhece",
+      "circle": "Sua rede: pessoas que você conhece e as pessoas que elas conhecem",
       "need": "Uma necessidade, vista por quem participa",
       "ask": "Informar uma necessidade",
       "banner": "Banner para a loja"
@@ -1345,7 +1345,7 @@
     "closedBody": "O autor encerrou a necessidade.",
     "open": "Abrir",
     "view": "Ver",
-    "blocked": "O valor necessário foi declarado",
+    "blocked": "As intenções atingiram o valor necessário",
     "blockedBody": "Como entregar o dinheiro, os participantes combinam diretamente no chat. O Social Organizer não participa disso.",
     "pendingNew": "Nova solicitação de conexão",
     "pendingNewBody": "{{name}} quer se conectar",
@@ -1362,7 +1362,7 @@
     "period": "Período",
     "pendingAcceptBtn": "Aceitar",
     "pendingRejectBtn": "Recusar",
-    "pendingRejectedNext": "Convide alguém que você conhece pessoalmente. Abra o app.",
+    "pendingRejectedNext": "Abra o aplicativo e convide alguém que você conhece pessoalmente.",
     "pendingDoneAccepted": "Pronto: vocês se conhecem",
     "pendingDoneRejected": "Pedido recusado",
     "pendingErrLimitSelf": "Você já tem 150 conhecidos",
@@ -1370,31 +1370,31 @@
     "pendingErrGone": "Esta pessoa excluiu a conta",
     "pendingErrResolved": "Este pedido já foi respondido",
     "pendingErrNotYours": "Este pedido não é para esta conta do Telegram",
-    "responsesTitle": "Nova participação na sua necessidade",
-    "responsesBody": "Novas mensagens de participação: {{count}}. Abra a necessidade para ver.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "Novas intenções na sua necessidade",
+    "responsesBody": "Novas intenções: {{count}}. Abra a necessidade para ver.",
+    "pendingInvited": "Convite aceito: <b>{{name}}</b>. Confirme que vocês se conhecem.",
+    "pendingErrExpired": "Este pedido expirou: ficou aberto por 24 horas"
   },
   "cluster": {
     "members": "Membros",
-    "budget": "Declarado"
+    "budget": "Intenções"
   },
   "validation": {
     "invalidContact": "Formato inválido"
   },
   "sos": {
-    "headline": "{{name}} precisa de assistência",
+    "headline": "{{name}} informa uma necessidade",
     "ofGoal": "de {{amount}}",
     "reported": "{{amount}} declarado",
     "needed": "{{amount}} necessário",
     "peopleLine": "Participantes: {{count}} · o dinheiro é entregue diretamente, não pelo serviço",
-    "joinCircle": "{{name}} vai aparecer no seu círculo. Assim confirma que se conhecem pessoalmente.",
+    "joinCircle": "{{name}} vai aparecer na sua rede. Assim você confirma que vocês se conhecem pessoalmente.",
     "joinCircleBody": "Ao entrar, você confirma que conhece esta pessoa pessoalmente.",
     "joinNext": "Depois é a entrada: Apple, Google, Telegram ou e-mail.",
     "openTelegram": "Abrir no Telegram",
     "closedLine": "Esta necessidade está encerrada.",
     "suspendedLine": "Esta necessidade está em pausa.",
-    "fullLine": "O valor necessário foi declarado.",
+    "fullLine": "As intenções atingiram o valor necessário.",
     "takePart": "Participar",
     "nextTitle": "Se você decidir participar",
     "next1": "Você indica com quanto quer participar. Pode começar com {{amount}}.",
@@ -1410,7 +1410,7 @@
     "search": "Buscar por nome...",
     "noResults": "Nenhum resultado",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Pessoas pela semana de cadastro, últimas 8 semanas. «Abriram um convite»: visitantes das páginas de convite na mesma semana.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1439,8 +1439,8 @@
   "ask": {
     "title": "Necessidade",
     "amountLabel": "Quanto é preciso",
-    "amountHint": "A participação declarada da sua rede é de cerca de {{amount}}",
-    "amountWarn": "A participação declarada da sua rede é agora de cerca de {{amount}}, por isso a participação informada pode ser insuficiente",
+    "amountHint": "Intenções da sua rede: {{amount}}",
+    "amountWarn": "Intenções da sua rede: {{amount}}. A participação pode não cobrir o valor todo.",
     "minAmount": "Mínimo 10 $",
     "whole": "Apenas dólares inteiros",
     "typeLabel": "Com que frequência",
@@ -1483,7 +1483,7 @@
     "appOther": "Outro",
     "preview": "Como fica",
     "previewHide": "Ocultar o exemplo",
-    "previewCaption": "Assim a necessidade aparece no círculo",
+    "previewCaption": "É assim que uma necessidade aparece na rede",
     "allLink": "Atividade · {{count}}",
     "allLinkPlain": "Atividade"
   },
@@ -1492,7 +1492,7 @@
     "titleEmpty": "Você poderá informar uma necessidade quando houver pessoas ao seu redor",
     "titleOpen": "Você pode informar uma necessidade",
     "lead": "As pessoas ficam sabendo de uma necessidade por meio de apertos de mão, começando pelas mais próximas. Dois passos para informar sua primeira necessidade.",
-    "circle": "Seu círculo",
+    "circle": "Pessoas que você conhece pessoalmente",
     "network": "Rede",
     "of": "{{count}} de {{goal}}",
     "circleNote": "Pessoas que você conhece pessoalmente. Um link, ou o QR quando se encontrarem.",
@@ -1511,7 +1511,7 @@
     "progress": "Quadros da introdução",
     "frame": "Quadro {{n}} de {{total}}",
     "s1": {
-      "title": "Você está no centro do seu círculo",
+      "title": "Você está no centro da sua rede",
       "text": "Ao seu redor estão <b>pessoas que você conhece pessoalmente</b>. Por elas, você vê quem elas conhecem: seu 2.º e 3.º aperto de mão."
     },
     "s2": {
@@ -1526,7 +1526,7 @@
       "you": "Você",
       "amount": "300 $",
       "chatTitle": "Chat dos participantes",
-      "aria": "Diagrama do círculo"
+      "aria": "Diagrama da rede"
     },
     "seed": {
       "failed": "Não foi possível salvar. Verifique a conexão e tente de novo.",
@@ -1534,7 +1534,7 @@
       "go": "Salvar e continuar",
       "name": "Meu nome",
       "namePlaceholder": "Nome e sobrenome",
-      "nameHint": "É assim que as pessoas do seu círculo vão ver você.",
+      "nameHint": "É assim que as pessoas da sua rede vão ver você.",
       "nameMin": "Digite seu nome",
       "nameTitle": "Seu nome"
     },
@@ -1543,7 +1543,7 @@
   "add": {
     "inPerson": "Presencialmente",
     "share": "Compartilhar",
-    "shareText": "{{name}} está convidando você para o círculo.",
+    "shareText": "{{name}} convida você a confirmar que vocês se conhecem pessoalmente.",
     "shareError": "Não foi possível compartilhar. Tente de novo.",
     "myQr": "Meu QR",
     "scan": "Escanear",
@@ -1551,9 +1551,9 @@
     "confirmCue": "confirme que se conhecem",
     "whenToday": "Hoje",
     "whenYesterday": "Ontem",
-    "inCircleSince": "No círculo desde {{date}}",
-    "inCircleToday": "No círculo desde hoje",
-    "inCircleYesterday": "No círculo desde ontem",
+    "inCircleSince": "Na rede desde {{date}}",
+    "inCircleToday": "Na rede desde hoje",
+    "inCircleYesterday": "Na rede desde ontem",
     "empty": "Ninguém veio pelo seu link ainda. Envie para alguém que você conhece pessoalmente.",
     "loadError": "Não foi possível carregar a lista.",
     "qrTimeLeft": "Tempo restante: {{time}}",
@@ -1584,7 +1584,7 @@
     "reading": "Lendo o código…",
     "resultHandshake": "Agora seu 1.º aperto de mão",
     "resultJoined": "Agora vocês se conhecem",
-    "resultAlready": "Vocês já estão no mesmo círculo",
+    "resultAlready": "Vocês já confirmaram que se conhecem",
     "resultConfirmed": "Conhecimento confirmado dos dois lados",
     "nicknameHint": "É assim que você vai ver {{name}} no grafo e nas listas. Só você vê.",
     "know": "Conhecemo-nos",
@@ -1604,13 +1604,13 @@
       "mutual": "Conhecidos em comum: {{count}}"
     },
     "readyLine": "Têm {{min}} conexões próprias: {{count}} de {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Link de convite",
+    "oneTimeNote": "Cada link funciona para uma pessoa. Envie para alguém que você conhece pessoalmente.",
+    "rulesConfirm": "A pessoa envia o consentimento e você confirma que vocês se conhecem. Sem resposta, o pedido some depois de 24 horas.",
+    "qrHintConfirm": "O código vale por um minuto e se renova sozinho. Quem ler o código envia um pedido a você: confirme aqui mesmo.",
+    "aimHintConfirm": "O dono do código confirma que vocês se conhecem.",
+    "resultSent": "Consentimento enviado. {{name}} vai confirmar em breve que vocês se conhecem.",
+    "confirmBodyQr": "{{name}} leu seu código QR. Confirme que vocês se conhecem."
   },
   "account": {
     "firstName": "Nome",
@@ -1661,7 +1661,7 @@
     "accountName": "Na conta: {{name}}",
     "ringN": "{{n}}.º aperto de mão",
     "via": "via {{name}}",
-    "nickname": "Nome no círculo",
+    "nickname": "Nome na rede",
     "nicknameHint": "Só você vê isto",
     "contactsHidden": "Os contatos estão ocultos",
     "noContacts": "Sem contatos",
@@ -1672,7 +1672,7 @@
     "shared": "Participação conjunta",
     "noShared": "Ainda não há participação conjunta",
     "moreContacts": "mais {{count}}",
-    "notInCircle": "Esta pessoa não está no seu círculo",
+    "notInCircle": "Esta pessoa está fora da sua rede",
     "deleted": "Conta excluída",
     "contacts": "Contatos",
     "helpedYou": "Participação na sua necessidade",
@@ -1690,13 +1690,13 @@
     "factsNote": "Para Necessidades encerradas. A marca é definida pelo autor da Necessidade; o Social Organizer não a verifica.",
     "prevPerson": "Pessoa anterior",
     "nextPerson": "Próxima pessoa",
-    "badgeCircle": "no círculo",
+    "badgeCircle": "na rede",
     "badgeIntention": "intenção",
     "intentionIs": "Intenção: {{amount}}",
     "noSharedBody": "Quando uma das duas pessoas participa de uma necessidade da outra, isso aparece aqui.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Não me notificar sobre as necessidades desta pessoa",
+    "muteHint": "Vocês continuam se conhecendo. As notificações sobre as necessidades desta pessoa param; você pode ativá-las de novo aqui.",
+    "requestDeclinedFinal": "Esta pessoa não confirmou que vocês se conhecem, então não é possível enviar um novo pedido."
   },
   "help": {
     "faq": "Perguntas frequentes",
@@ -1710,7 +1710,7 @@
   "moderation": {
     "complain": "Denunciar",
     "complainTitle": "Denunciar a mensagem sobre esta necessidade",
-    "complainBody": "O círculo próximo de quem criou vê a denúncia. Quem criou não vê denúncias individuais, e os nomes ficam ocultos.",
+    "complainBody": "As pessoas do 1.º aperto de mão do autor veem a denúncia. O autor não vê denúncias individuais, e não mostramos nomes.",
     "comment": "Comentário",
     "commentHint": "Opcional, até 280 caracteres.",
     "submit": "Enviar denúncia",
@@ -1727,16 +1727,16 @@
     "reasonsHeading": "Motivos",
     "openCollection": "Abrir necessidade",
     "vote": {
-      "PROBLEM": "Sim, há um problema — pausar",
+      "PROBLEM": "Sim, há um problema: pausar",
       "OK": "Está tudo bem, isto é um engano",
       "UNKNOWN": "Não sei"
     },
     "voted": "Resposta salva",
-    "heldTitle": "Necessidade em pausa por decisão do círculo",
+    "heldTitle": "Necessidade pausada pelos conhecidos do autor",
     "heldOwner": "Pessoas próximas de você decidiram isso.",
-    "adminOpen": "Perguntas abertas do círculo",
+    "adminOpen": "Questões abertas da rede",
     "adminEmpty": "Nenhuma pergunta aberta",
-    "adminEscalation": "Menos de 3 pessoas no círculo — um admin decide",
+    "adminEscalation": "Menos de três pessoas do 1.º aperto de mão do autor podem votar, então um administrador decide.",
     "adminMeta": "{{complaints}} denúncias · {{votes}} de {{audience}} responderam",
     "uphold": "Pausar",
     "dismiss": "Descartar denúncias",
@@ -1746,7 +1746,7 @@
       "ALREADY": "Você já denunciou esta necessidade",
       "BANNED": "Depois de duas denúncias descartadas, novas ficam indisponíveis por 30 dias",
       "UNAVAILABLE": "Esta necessidade não pode ser denunciada",
-      "REVIEW_OPEN": "O círculo já está analisando esta necessidade",
+      "REVIEW_OPEN": "As denúncias sobre esta necessidade já estão em análise",
       "ESCALATED": "Esta necessidade já foi encaminhada a um administrador",
       "COOLDOWN": "Esta necessidade acabou de ser analisada. Novas denúncias só depois de 30 dias",
       "TOO_SOON": "O participante pode denunciar uma hora depois de informar a participação",
@@ -1758,7 +1758,7 @@
   },
   "nativePush": {
     "promptTitle": "Ativar notificações?",
-    "promptBody": "Você saberá na hora de pedidos e necessidades na sua rede. Sem notificações, tudo continua no registro de eventos, e você pode ativá-las depois nas configurações.",
+    "promptBody": "Você fica sabendo na hora dos pedidos e das necessidades na sua rede. Também pode encontrá-los no feed da aba «Rede» e ativar as notificações depois nas configurações.",
     "enable": "Ativar notificações",
     "requesting": "Solicitando…",
     "notNow": "Agora não"
@@ -1770,8 +1770,8 @@
     "connections": "Conexões diretas",
     "needsCreated": "Necessidades criadas",
     "needsOpen": "Abertas agora",
-    "needsWithHelp": "Necessidades com participação",
-    "tookPartIn": "Participou de necessidades",
+    "needsWithHelp": "Necessidades com intenções",
+    "tookPartIn": "Intenções nas necessidades de outros",
     "historyLabel": "Histórico de participação",
     "given": "Deu · {{n}}",
     "received": "Recebeu · {{n}}",
@@ -1817,7 +1817,7 @@
   },
   "getApp": {
     "title": "Instale o app",
-    "text": "As notificações chegam com mais confiança e o seu Círculo fica a um toque na tela inicial.",
+    "text": "As notificações chegam sem falhas, e sua rede fica a um toque na tela inicial.",
     "dismiss": "Ocultar",
     "row": "App para o celular",
     "sheetTitle": "App para o celular",
@@ -1891,13 +1891,13 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_many": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_many": "Nossa rede em comum tem {{count}} de pessoas: meus amigos e os amigos deles. A rede cresce quando você adiciona os seus, e eles os deles.",
+      "body_one": "Nossa rede em comum tem {{count}} pessoa: meus amigos e os amigos deles. A rede cresce quando você adiciona os seus, e eles os deles.",
+      "body_other": "Nossa rede em comum tem {{count}} pessoas: meus amigos e os amigos deles. A rede cresce quando você adiciona os seus, e eles os deles."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Convite aceito",
+      "body": "{{name}} aceitou seu convite. Confirme que vocês se conhecem."
     }
   }
 }

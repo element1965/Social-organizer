@@ -103,7 +103,7 @@
     "expiredText": "Økten din er utløpt. Etter innlogging tar vi deg tilbake dit du var.",
     "expiredTextLast": "Økten din er utløpt. Sist logget du inn med <b>{{method}}</b>. Etter innlogging tar vi deg tilbake dit du var.",
     "deletedTitle": "Kontoen er slettet",
-    "deletedText": "Profilen din, forbindelsene og åpne behov er slettet. Personer i kretsen din vil se «Slettet bruker».",
+    "deletedText": "Profilen, forbindelsene og de åpne behovene dine er slettet. Folk i nettverket ditt vil se «Slettet bruker».",
     "deletedHome": "Til forsiden",
     "deletedNew": "Opprett en ny konto",
     "waitTitle": "Logger inn med {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Åpne invitasjonen"
   },
   "nav": {
-    "circle": "Krets",
+    "circle": "Nettverk",
     "ask": "Behov",
     "add": "Legg til",
     "profile": "Profil",
@@ -149,7 +149,7 @@
     "zoomOut": "Zoom ut",
     "fit": "Tilpass nettverket",
     "stats": {
-      "canHelp": "Nettverkets oppgitte deltakelse",
+      "canHelp": "Nettverkets intensjoner",
       "peopleLabel": "Personer i nettverket ditt",
       "explain": "Summen av intensjonene til folk i nettverket ditt fram til 6. håndtrykk. Meldingen om et behov går i bølger, nærmeste først, opp til 6. håndtrykk. Dette er et rettesnor, ikke et løfte: alle bestemmer selv om de vil delta.",
       "weekDelta": "+{{amount}} denne uken",
@@ -157,9 +157,9 @@
       "people_other": "{{count}} personer i nettverket ditt",
       "peopleShort_one": "{{count}} person",
       "peopleShort_other": "{{count}} personer",
-      "empty": "Nettverket ditt begynner med én person du kjenner",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Begynn å bygge nettverket ditt ved å invitere bekjente og venner. Nettverket vokser når alle gjør det samme.",
+      "summary_one": "Nettverket ditt: {{people}} medlem, intensjoner {{amount}}",
+      "summary_other": "Nettverket ditt: {{people}} medlemmer, intensjoner {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -201,14 +201,14 @@
       "participating": "Din deltakelse · {{amount}}",
       "milestoneFirst": "Første håndtrykk",
       "milestoneWith": "Med {{name}}",
-      "milestoneGrow": "Kretsen din vokser",
+      "milestoneGrow": "Nettverket ditt vokser",
       "quietTitle": "Alt er stille",
       "quietBody": "Behov, nye personer og sykluser dukker opp her.",
       "dismiss": "Skjul: {{name}}",
       "newCount_one": "{{count}} ny",
       "newCount_other": "{{count}} nye",
       "milestoneUnlocked": "Du kan melde om et behov",
-      "milestoneUnlockedSub": "Kretsen og nettverket ditt har vokst nok",
+      "milestoneUnlockedSub": "Du har nok personlige bekjente og folk i nettverket",
       "milestoneFirstNeed": "Første behov",
       "milestoneFirstNeedSub": "Meldingen går via håndtrykk",
       "milestoneFirstPart": "Første deltakelse",
@@ -224,10 +224,10 @@
         "more": "Vis {{count}} til",
         "less": "Vis mindre"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Samtykket er sendt. {{name}} bekrefter bekjentskapet snart."
     },
     "start": {
-      "lead": "Kretsen din begynner med deg.",
+      "lead": "Nettverket ditt begynner med deg.",
       "body": "Et behov går langs bekreftede håndtrykk: når ingen er i nærheten, har signalet ingen steder å gå.",
       "step2": "Første person",
       "step2Sub": "Send lenken din eller vis QR-koden",
@@ -244,27 +244,27 @@
       "connected": "Dere er nå hverandres 1. håndtrykk",
       "errGone": "Denne kontoen er slettet.",
       "errResolved": "Denne forespørselen er allerede behandlet.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Forespørselen har utløpt: den var åpen i 24 timer."
     },
     "milestone": {
       "firstTitle": "Første håndtrykk",
       "firstBody": "Nå kan meldingen om behovet ditt nå frem til den første personen, og gå videre gjennom vedkommende.",
       "ok": "Flott",
-      "unlockedBody": "Det er nå nok folk i kretsen og nettverket ditt. Når du trenger det, åpner du fanen «{{tab}}»: meldingen går via håndtrykk.",
+      "unlockedBody": "Du har nå nok personlige bekjente og nok folk i nettverket. Når du trenger det, åpner du fanen «{{tab}}» for å sende en melding gjennom håndtrykk.",
       "firstNeedBody": "Meldingen om behovet ditt går via håndtrykk, de nærmeste først. De som bestemmer seg for å delta, dukker opp på behovssiden og i deltakernes chat.",
       "firstPartBody": "Du har meldt om deltakelse. Hva som skal gjøres videre og hvordan, avtaler du direkte med den som meldte behovet, i deltakernes chat.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Forbindelsen er bekreftet.",
+      "seeNetwork": "Se nettverket",
+      "inviteTitle": "Nettverket vokser gjennom folk du kjenner personlig.",
+      "inviteBody": "Send en invitasjon til dem du bryr deg om.",
+      "confirmedBody_one": "Nå har du ditt eget nettverk, og du står i midten av det. Det har allerede {{count}} person.",
+      "confirmedBody_other": "Nå har du ditt eget nettverk, og du står i midten av det. Det har allerede {{count}} personer.",
+      "confirmedBodyNoCount": "Nå har du ditt eget nettverk, og du står i midten av det."
     },
     "feedExpand": "Utvid feeden",
     "feedCollapse": "Skjul feeden",
     "join": {
-      "title": "{{name}} er i kretsen din",
+      "title": "{{name}} er i nettverket ditt",
       "loading": "Laster inn nettverket…",
       "ready": "Grafen er oppdatert",
       "added": "Nettverket ditt vokste: +{{count}}"
@@ -272,28 +272,28 @@
     "waiting": {
       "text": "Når {{name}} bekrefter at dere kjenner hverandre, dukker menneskene {{name}} kjenner opp her, sammen med deres bekjente.",
       "remindText": "Hei {{name}}! Nå er jeg på Social Organizer. Kan du bekrefte at vi kjenner hverandre?",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Samtykket er sendt. {{name}} bekrefter bekjentskapet snart."
     },
-    "invite": "Invite",
+    "invite": "Inviter",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "Nettverkets potensial",
+      "potentialExplain": "Prikken viser hvor mange personer du har i første håndtrykk nå. Flytt glidebryteren: hvis alle i nettverket kjenner like mange, er dette hvor mange personer det blir opp til 3. håndtrykk. Dette er en simulering, ikke en prognose.",
+      "sliderLabel": "Personer i første håndtrykk",
+      "valueText": "{{value}} i første håndtrykk",
+      "yours": "du: {{value}}",
+      "simulation": "simulering",
+      "networkBar": "Nettverket ditt: {{people}} av {{goal}}",
+      "quietPercent": "{{percent}} % av dem du kjenner, har ikke invitert noen ennå. Derfor vokser ikke nettverket ditt.",
+      "quietCount_one": "{{count}} av {{total}} personer du kjenner, har ikke invitert noen ennå. Derfor vokser ikke nettverket ditt.",
+      "quietCount_other": "{{count}} av {{total}} personer du kjenner, har ikke invitert noen ennå. Derfor vokser ikke nettverket ditt.",
+      "remind": "Minn dem på det",
+      "remindAgain": "Du kan minne dem på det igjen {{date}}",
+      "remindSent": "Påminnelse sendt",
+      "remindDone": "De har allerede fått en påminnelse de siste 7 dagene",
+      "empty": "Nettverket ditt så langt: bare deg. Det vokser når du legger til dine folk, og de legger til sine.",
+      "firstTitle": "Nettverket ditt: {{people}}",
+      "modelSecond": "første × 50 = {{value}}",
+      "networkExplain": "Alle i nettverket ditt opp til 6. håndtrykk: folk du kjenner, folk de kjenner, og videre."
     }
   },
   "people": {
@@ -305,9 +305,9 @@
     "recent": "Nylig",
     "all": "Alle · {{count}}",
     "confirm": "Bekreft at dere kjenner hverandre",
-    "inCircle": "{{count}} i kretsen sin",
-    "noneYet": "Bare du i kretsen deres så langt",
-    "brought": "{{count}} til i kretsen deres",
+    "inCircle": "{{count}} i nettverket til denne personen",
+    "noneYet": "Foreløpig bare du i nettverket til denne personen",
+    "brought": "{{count}} til i nettverket til denne personen",
     "via": "via {{path}}",
     "empty": "Ingen ennå",
     "notFound": "Ingen funnet",
@@ -315,16 +315,16 @@
     "sortRecent": "Nyeste",
     "sortName": "Navn",
     "sortIntention": "Intensjon",
-    "sortBrought": "Kretsens størrelse",
+    "sortBrought": "Nye for deg",
     "foundElsewhere": "Ingen med det navnet i dette håndtrykket. Funnet i andre:",
     "alsoElsewhere": "Også i andre håndtrykk",
-    "ringHint1": "Folk du kjenner personlig.",
-    "ringHint2": "Dem de kjenner: én person mellom dere.",
-    "ringHint3": "Ett steg lenger: to personer mellom dere.",
+    "ringHint1": "dere kjenner hverandre personlig",
+    "ringHint2": "personlige bekjente av dine bekjente",
+    "ringHint3": "deres personlige bekjente",
     "empty1": "Folk du kjenner personlig, vises her når bekjentskapet er bekreftet.",
-    "empty2": "Folk vises her når kretsene til dem du kjenner vokser.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "Folk dukker opp her etter hvert som nettverkene til dine bekjente vokser.",
+    "newForYou": "Nye for deg: {{count}}",
+    "noneNew": "Ingen nye for deg ennå"
   },
   "offline": {
     "banner": "Ingen tilkobling. Viser kopien som er lagret på denne enheten, {{time}}.",
@@ -363,7 +363,7 @@
     "opened": "åpnet {{when}}",
     "closedOn": "lukket {{date}}",
     "cycleOrdinal": "syklus {{count}}",
-    "closesNote": "{{name}} lukker behovet. Oppgitt deltakelse når kanskje ikke beløpet som trengs.",
+    "closesNote": "{{name}} avslutter behovet. Intensjonene dekker kanskje ikke hele beløpet.",
     "noGoal": "Beløp ikke oppgitt",
     "saveGoal": "Lagre beløpet",
     "yourAmount": "Beløpet ditt",
@@ -383,7 +383,7 @@
     "declineTitle": "Trekke tilbake deltakelsen?",
     "stay": "Bli",
     "cycleUntil": "Ny syklus til {{date}}.",
-    "cycleElse": "Dine {{amount}} blir stående som oppgitt. Bekreft, så forfatteren ser at du deltar i denne syklusen.",
+    "cycleElse": "Intensjonen din på {{amount}} står fast. Bekreft, så forfatteren ser at du deltar i denne runden.",
     "confirmAmount": "Bekreft {{amount}}",
     "otherAmount": "Annet beløp",
     "participantsCount": "Deltakere: {{count}}",
@@ -400,14 +400,14 @@
     "qrSheetTitle": "QR for behovet",
     "qrLead": "Samme offentlige lenke som i Del.",
     "qrPrint": "Last ned for utskrift",
-    "publicWarning": "Siden for behovet er offentlig: navn, beløp og oppgitt deltakelse er synlige for alle. Alle som blir med via lenken, blir ditt 1. håndtrykk.",
+    "publicWarning": "Siden for behovet er offentlig: navnet, beløpet og summen av intensjoner er synlige for alle. Den som logger inn via lenken, blir ditt 1. håndtrykk.",
     "closeTitle": "Lukke behovet?",
     "closeBody": "Oppgitt {{current}} av {{goal}}.",
     "payTitle": "Merke at du har mottatt penger fra {{name}}?",
     "payYes": "Merk",
     "payUndoTitle": "Fjerne merket om mottak fra {{name}}?",
-    "removeFromCircle": "Fjern fra kretsen",
-    "removeTitle": "Fjerne {{name}} fra kretsen din?",
+    "removeFromCircle": "Fjern fra nettverket",
+    "removeTitle": "Fjerne {{name}} fra nettverket ditt?",
     "removeBody": "Forbindelsen forsvinner. Deltakelsen i dette behovet blir stående.",
     "removeYes": "Fjern",
     "suspended": "Behovet er satt på pause",
@@ -424,7 +424,7 @@
       "RULES_VIOLATION": "Brudd på reglene",
       "AUTHOR_REQUEST": "På forespørsel fra forfatteren"
     },
-    "goalReached": "Beløpet som trengs er oppgitt",
+    "goalReached": "Intensjonene har nådd beløpet som trengs",
     "pastCrumb": "Aktivitet",
     "chatLabel": "Deltakernes chat",
     "openTitle": "Åpne",
@@ -492,7 +492,7 @@
     "notifyCyclesHint": "En påminnelse 3 dager før en syklus, og igjen den dagen den starter.",
     "largeType": "Større tekst",
     "graphAnimation": "Grafanimasjon",
-    "graphAnimationHint": "Grafen roterer og pulsene beveger seg på Krets-skjermen",
+    "graphAnimationHint": "Rotasjon og bevegelige pulser i fanen «Nettverk»",
     "graphAnimationReduced": "Slått av i enhetsinnstillingene",
     "more": "Mer",
     "about": "Om",
@@ -557,7 +557,7 @@
     "hideContacts": "Skjul kontakter",
     "hideContactsHint": "Når aktivert, kan bare dine direkte forbindelser og de som får varsel når du melder om et behov, se kontaktene dine",
     "connectTelegram": "Koble til Telegram",
-    "connectTelegramHint": "Logg inn via Telegram på samme konto — det opprettes ingen ny konto.",
+    "connectTelegramHint": "Logg inn via Telegram på den samme kontoen. Det blir ikke opprettet noen ny konto.",
     "telegramConnected": "Telegram er koblet til kontoen din",
     "telegramLinkConflict": "Denne Telegram har allerede en egen konto med data, så den ble ikke koblet til. Skriv til support, så slår vi dem sammen.",
     "telegramLinkInvalid": "Lenken har utløpt. Trykk «Koble til Telegram» i appinnstillingene igjen.",
@@ -571,7 +571,7 @@
     "notifyNewCollectionsHint": "Si fra når noen jeg kan få varsel om, melder om et behov",
     "notifyMyEventsHint": "Tilkoblingsforespørsler og meldinger om deltakelse i behovet mitt kommer alltid. Deltakelse kommer i én melding.",
     "telegramLinkMerged": "Telegram er koblet til. Du er logget inn på den eksisterende kontoen din, og den tomme ekstrakontoen er fjernet. Logg inn på samme måte på de andre enhetene dine.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "Push er slått av, så meldinger kommer foreløpig også i Telegram."
   },
   "faq": {
     "title": "Ofte stilte spørsmål",
@@ -675,11 +675,11 @@
     "website": "Nettsted"
   },
   "invite": {
-    "calls": "{{name}} inviterer deg",
+    "calls": "{{name}} inviterer deg til å bekrefte at dere kjenner hverandre personlig.",
     "say": "Logg inn for å be {{name}} bekrefte at dere kjenner hverandre.",
-    "known": "Vi kjenner hverandre",
+    "known": "Bekreft",
     "notNow": "Ikke nå",
-    "toCircle": "Til kretsen",
+    "toCircle": "Til nettverket",
     "connected": "Du og {{name}} kjenner hverandre.",
     "failed": "Kunne ikke sende forespørselen. Prøv igjen.",
     "deadTitle": "Denne lenken virker ikke lenger",
@@ -702,8 +702,8 @@
       "usedText": "En engangsinvitasjon gjelder for én person. Be om en ny lenke eller vis QR-koden din når dere møtes.",
       "notFoundTitle": "Fant ikke lenken",
       "notFoundText": "Sjekk at hele lenken ble kopiert, eller be om en ny.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Denne lenken virker ikke lenger",
+      "retiredText": "Faste lenker er slått av. Be om en ny lenke: den virker for én person."
     },
     "install": {
       "title": "Forespørsel sendt",
@@ -717,8 +717,8 @@
       "qrText": "Rett telefonkameraet mot koden – appbutikken åpnes."
     },
     "howItWorks": "Slik fungerer Social Organizer",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Samtykket er sendt.",
+    "consentSentText": "{{name}} bekrefter bekjentskapet snart."
   },
   "landing": {
     "site": {
@@ -849,7 +849,7 @@
       },
       "app": {
         "title": "Selve appen",
-        "circle": "Kretsen din: folk du kjenner, og folk de kjenner. Ingrids Behov når deg gjennom Lars.",
+        "circle": "Nettverket ditt: folk du kjenner og folk de kjenner. Ingrids behov når deg gjennom Lars.",
         "circleSubtitle": "Behov · via Lars",
         "need": "Ingrids Behov: du melder din andel, og deltakerne avtaler resten i sin egen chat.",
         "add": "Det begynner her: send lenken din eller vis QR-en din til folk du kjenner personlig."
@@ -869,14 +869,14 @@
         "full": "Videre vekst begrenses av størrelsen på faktiske fellesskap",
         "restart": "Start på nytt",
         "hint": "Trykk på modellen for å starte fra en annen",
-        "note": "Dette er en forenklet modell. Bekjentskapskretsene overlapper, så for hvert håndtrykk kommer det færre nye personer til.",
+        "note": "Dette er en forenklet modell. I virkeligheten har folk mange felles bekjente, så hvert håndtrykk legger til færre nye personer.",
         "axisX": "håndtrykk",
         "axisY": "personer"
       },
       "next": {
         "label": "Fremover",
         "title": "Deltakelse fra {{min}} er bare begynnelsen",
-        "text": "Når du deltar nå, tenker du også på deg selv: Neste gang er det ditt behov nettverket svarer på. Etter hvert vil vi at folk skal kunne finne en håndverker på anbefaling, partnere til et felles prosjekt og likesinnede til et eget initiativ gjennom nettverket. Og gjøre avtaler direkte, slik de gjør nå.",
+        "text": "Nå deler folk i nettverket beløpet som trengs på mange: hver oppgir sin egen andel. Etter hvert vil vi at folk skal bruke nettverket av bekjente til å finne en anbefalt håndverker, partnere til et felles prosjekt og likesinnede til sitt eget initiativ, og avtale direkte med hverandre, slik de gjør nå.",
         "now": "Nå",
         "later": "Senere",
         "need": "Behov",
@@ -963,11 +963,11 @@
         "3. håndtrykk"
       ],
       "says": [
-        "<b>Seks personer du kjenner.</b> Dette er kretsen: personer du har bekreftet at du kjenner.",
+        "<b>Seks personer du kjenner.</b> Dette er ditt 1. håndtrykk: folk du har bekreftet at du kjenner.",
         "Hver av de seks har sine egne seks. <b>36 personer</b> du ikke kjenner, men som noen av dine kjenner.",
-        "Ett steg til, og det er <b>216 personer</b>. Meldingen når dem også, gjennom dem som kjenner deg."
+        "Ett steg til gir <b>216 personer</b>. Meldingen når dem også, gjennom dem som kjenner deg."
       ],
-      "sumNote": "hvis alle oppgav {{share}}. Et forenklet eksempel: i virkeligheten overlapper kretsene, og ingen må delta"
+      "sumNote": "hvis alle oppga {{share}}. Et forenklet eksempel: i virkeligheten har folk mange felles bekjente, og ingen må delta"
     },
     "chain": {
       "title": "En vei gjennom personer du kjenner",
@@ -995,7 +995,7 @@
       "net": {
         "you": "Du",
         "chatTitle": "Deltakernes chat",
-        "aria": "Kretsen din"
+        "aria": "Nettverksdiagram"
       },
       "orbit": {
         "you": "Du",
@@ -1097,7 +1097,7 @@
   },
   "groups": {
     "meta": {
-      "title": "For grupper — Social Organizer",
+      "title": "Social Organizer for grupper",
       "description": "Slik blir gruppen deres med i Social Organizer sammen: hvorfor en gruppe kommer raskere i gang enn én person, de første stegene og tekster til gruppechatten."
     },
     "hero": {
@@ -1106,7 +1106,7 @@
     },
     "why": {
       "title": "Hvorfor starte som gruppe",
-      "lead": "For å melde om et behov trenger du <b>{{direct}} personer i kretsen din</b> som har bekreftet at de kjenner deg, og <b>{{network}} personer i nettverket</b> til og med 6. håndtrykk. Kretsen din teller med i nettverket, du selv gjør ikke.",
+      "lead": "For å melde om et behov trenger du <b>{{direct}} personer i ditt 1. håndtrykk</b> som har bekreftet at de kjenner deg, og <b>{{network}} personer i nettverket ditt</b>, regnet opp til 6. håndtrykk. Ditt 1. håndtrykk teller med i nettverket; du selv gjør det ikke.",
       "aloneLabel": "Alene",
       "alone": "Begge tellerne starter på null, og du venter på at hver bekjent blir med.",
       "groupLabel": "{{n}} sammen",
@@ -1122,13 +1122,13 @@
       "title": "Slik kommer dere i gang",
       "s1": "Installer appen og logg inn. Åpne «{{add}}» og send lenken din til gruppechatten med «{{share}}».",
       "s2": "Den som åpner lenken din og trykker «{{known}}», kommer til deg. Bekreft dem du kjenner personlig.",
-      "s3": "Møtes én gang. I appen åpner den ene «{{myQr}}», og den andre trykker «{{scan}}». En live-kode bekrefter bekjentskapet med en gang, så på én kveld kan hver av dere bekrefte {{direct}} andre.",
+      "s3": "Møtes én gang. I appen åpner den ene «{{myQr}}» og den andre trykker på «{{scan}}»; eieren av koden bekrefter bekjentskapet rett på skjermen. Slik kan hver av dere bekrefte {{direct}} andre på én kveld.",
       "s4": "Hver av dere stiller inn «{{stake}}»: beløpet du vanligvis er klar til å gi når noen i nettverket er i knipe. Inviter så bekjente utenfor gruppen."
     },
     "texts": {
       "title": "Tekster til gruppechatten",
       "lead": "Kopier en tekst til gruppechatten og endre det du vil.",
-      "linkNote": "Den personlige lenken din ligger i appen, på skjermen «{{add}}». Lim den inn i stedet for {{placeholder}}.",
+      "linkNote": "Invitasjonslenker er engangslenker: hent en ny på skjermen «{{add}}» for hver person, og lim den inn i stedet for {{placeholder}}.",
       "linkMine": "Lenken din står allerede i tekstene.",
       "placeholder": "[lenken din]",
       "copy": "Kopier tekst",
@@ -1141,7 +1141,7 @@
       "confirmLabel": "Bekreft hverandre",
       "invite": "Jeg er med i Social Organizer nå. Der bygger folk som kjenner hverandre personlig, et nettverk. Hvis en av oss melder om et behov etter å ha mistet jobben eller fordi en akutt operasjon trengs, får de som kjenner personen beskjed først, deretter deres bekjente. Ingen penger går gjennom appen. Bli med via lenken min, så bekrefter jeg at vi kjenner hverandre: {{link}}",
       "explain": "Social Organizer samler folk som kjenner hverandre personlig. Når en av oss melder om et behov, bestemmer hver enkelt om de vil delta, fra {{min}}, og penger går, hvis det blir aktuelt, direkte mellom folk. {{link}}",
-      "confirm": "Til alle som har blitt med: for å melde om et behov trenger hver av oss 5 bekreftede bekjente og 10 personer i nettverket. Del lenken din her («{{add}}» → «{{share}}»). Åpne lenkene til folk dere kjenner personlig, og trykk «{{known}}». Kommer noen via lenken din, bekreft dem. På neste møte går det raskere: «{{myQr}}» og «{{scan}}»."
+      "confirm": "Til alle som er med: for å melde om et behov trenger hver av oss 5 bekreftede bekjentskaper og 10 personer i nettverket. Lenker i appen er engangslenker («{{add}}» → «{{share}}»): send hver person du kjenner en egen lenke. Åpne lenkene du får, og trykk på «{{known}}». Når noen kommer via lenken din, bekrefter du dem. Neste gang vi møtes, går det raskere: «{{myQr}}» og «{{scan}}»."
     },
     "honest": {
       "title": "Si det rett ut til gruppen",
@@ -1204,7 +1204,7 @@
     "shots": {
       "title": "Skjermbilder",
       "lead": "Skjermer fra appen på engelsk. Personene og beløpene er et eksempel.",
-      "circle": "Kretsen din: nettverket av folk du kjenner",
+      "circle": "Nettverket ditt: folk du kjenner og folk de kjenner",
       "need": "Et behov, slik en deltaker ser det",
       "ask": "Melde om et behov",
       "banner": "Banner for butikken"
@@ -1332,7 +1332,7 @@
     "closedBody": "Forfatteren har lukket behovet.",
     "open": "Åpne",
     "view": "Se",
-    "blocked": "Beløpet som trengs er oppgitt",
+    "blocked": "Intensjonene har nådd beløpet som trengs",
     "blockedBody": "Hvordan penger overleveres, avtaler deltakerne direkte i chatten. Social Organizer deltar ikke i det.",
     "pendingNew": "Ny tilkoblingsforespørsel",
     "pendingNewBody": "{{name}} vil koble seg til",
@@ -1349,7 +1349,7 @@
     "period": "Periode",
     "pendingAcceptBtn": "Godta",
     "pendingRejectBtn": "Avslå",
-    "pendingRejectedNext": "Inviter noen du kjenner personlig. Åpne appen.",
+    "pendingRejectedNext": "Åpne appen og inviter noen du kjenner personlig.",
     "pendingDoneAccepted": "Ferdig: dere kjenner hverandre",
     "pendingDoneRejected": "Forespørselen er avslått",
     "pendingErrLimitSelf": "Du har allerede 150 bekjente",
@@ -1357,31 +1357,31 @@
     "pendingErrGone": "Denne personen har slettet kontoen",
     "pendingErrResolved": "Forespørselen er allerede besvart",
     "pendingErrNotYours": "Forespørselen er ikke til denne Telegram-kontoen",
-    "responsesTitle": "Ny deltakelse i behovet ditt",
-    "responsesBody": "Nye meldinger om deltakelse: {{count}}. Åpne behovet for å se dem.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "Nye intensjoner i behovet ditt",
+    "responsesBody": "Nye intensjoner: {{count}}. Åpne behovet for å se dem.",
+    "pendingInvited": "Invitasjonen er godtatt: <b>{{name}}</b>. Bekreft at dere kjenner hverandre.",
+    "pendingErrExpired": "Forespørselen har utløpt: den var åpen i 24 timer"
   },
   "cluster": {
     "members": "Medlemmer",
-    "budget": "Deklarert"
+    "budget": "Intensjoner"
   },
   "validation": {
     "invalidContact": "Ugyldig format"
   },
   "sos": {
-    "headline": "{{name}} trenger bistand",
+    "headline": "{{name}} melder om et behov",
     "ofGoal": "av {{amount}}",
     "reported": "{{amount}} oppgitt",
     "needed": "{{amount}} trengs",
     "peopleLine": "Deltakere: {{count}} · penger overleveres direkte, ikke via tjenesten",
-    "joinCircle": "{{name}} vises i kretsen din. Slik bekrefter du at dere kjenner hverandre personlig.",
+    "joinCircle": "{{name}} dukker opp i nettverket ditt. Slik bekrefter du at dere kjenner hverandre personlig.",
     "joinCircleBody": "Ved å bli med bekrefter du at du kjenner denne personen personlig.",
     "joinNext": "Neste er innlogging: Apple, Google, Telegram eller e-post.",
     "openTelegram": "Åpne i Telegram",
     "closedLine": "Behovet er lukket.",
     "suspendedLine": "Behovet er satt på pause.",
-    "fullLine": "Beløpet som trengs er oppgitt.",
+    "fullLine": "Intensjonene har nådd beløpet som trengs.",
     "takePart": "Delta",
     "nextTitle": "Hvis du deltar",
     "next1": "Du oppgir beløpet du ønsker å delta med. Du kan begynne med {{amount}}.",
@@ -1397,7 +1397,7 @@
     "search": "Søk etter navn...",
     "noResults": "Ingen treff",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Personer etter registreringsuke, siste 8 uker. «Åpnet en invitasjon» teller besøkende på invitasjonssider samme uke.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1426,8 +1426,8 @@
   "ask": {
     "title": "Behov",
     "amountLabel": "Hvor mye som trengs",
-    "amountHint": "Nettverkets oppgitte deltakelse er omtrent {{amount}}",
-    "amountWarn": "Nettverkets oppgitte deltakelse er akkurat nå omtrent {{amount}}, så oppgitt deltakelse strekker kanskje ikke til",
+    "amountHint": "Nettverkets intensjoner: {{amount}}",
+    "amountWarn": "Nettverkets intensjoner: {{amount}}. Deltakelsen dekker kanskje ikke hele beløpet.",
     "minAmount": "Minst 10 $",
     "whole": "Bare hele dollar",
     "typeLabel": "Hvor ofte",
@@ -1468,7 +1468,7 @@
     "appOther": "Annet",
     "preview": "Slik ser det ut",
     "previewHide": "Skjul eksempelet",
-    "previewCaption": "Slik ser et behov ut i kretsen",
+    "previewCaption": "Slik ser et behov ut i nettverket",
     "allLink": "Aktivitet · {{count}}",
     "allLinkPlain": "Aktivitet"
   },
@@ -1477,7 +1477,7 @@
     "titleEmpty": "Du kan melde om et behov når det er personer rundt deg",
     "titleOpen": "Du kan melde om et behov",
     "lead": "Folk får vite om et behov gjennom håndtrykk, de nærmeste først. To steg for å melde ditt første behov.",
-    "circle": "Kretsen din",
+    "circle": "Folk du kjenner personlig",
     "network": "Nettverk",
     "of": "{{count}} av {{goal}}",
     "circleNote": "Personer du kjenner personlig. En lenke, eller QR-koden når dere møtes.",
@@ -1495,7 +1495,7 @@
     "progress": "Introbilder",
     "frame": "Bilde {{n}} av {{total}}",
     "s1": {
-      "title": "Du er i sentrum av kretsen din",
+      "title": "Du står i midten av nettverket ditt",
       "text": "Rundt deg er <b>personer du kjenner personlig</b>. Gjennom dem ser du personene de kjenner: ditt 2. og 3. håndtrykk."
     },
     "s2": {
@@ -1510,7 +1510,7 @@
       "you": "Du",
       "amount": "300 $",
       "chatTitle": "Deltakernes chat",
-      "aria": "Kretsdiagram"
+      "aria": "Nettverksdiagram"
     },
     "seed": {
       "failed": "Kunne ikke lagre. Sjekk tilkoblingen og prøv igjen.",
@@ -1518,7 +1518,7 @@
       "go": "Lagre og fortsett",
       "name": "Navnet mitt",
       "namePlaceholder": "Fornavn og etternavn",
-      "nameHint": "Slik ser folk i kretsen din deg.",
+      "nameHint": "Slik ser folk i nettverket ditt deg.",
       "nameMin": "Skriv inn navnet ditt",
       "nameTitle": "Navnet ditt"
     },
@@ -1527,7 +1527,7 @@
   "add": {
     "inPerson": "Ansikt til ansikt",
     "share": "Del",
-    "shareText": "{{name}} inviterer deg til kretsen sin.",
+    "shareText": "{{name}} inviterer deg til å bekrefte at dere kjenner hverandre personlig.",
     "shareError": "Kunne ikke dele. Prøv igjen.",
     "myQr": "Min QR",
     "scan": "Skann",
@@ -1535,9 +1535,9 @@
     "confirmCue": "bekreft at dere kjenner hverandre",
     "whenToday": "I dag",
     "whenYesterday": "I går",
-    "inCircleSince": "I kretsen siden {{date}}",
-    "inCircleToday": "I kretsen siden i dag",
-    "inCircleYesterday": "I kretsen siden i går",
+    "inCircleSince": "I nettverket siden {{date}}",
+    "inCircleToday": "I nettverket siden i dag",
+    "inCircleYesterday": "I nettverket siden i går",
     "empty": "Ingen har kommet via lenken din ennå. Send den til noen du kjenner personlig.",
     "loadError": "Kunne ikke laste listen.",
     "qrTimeLeft": "Tid igjen: {{time}}",
@@ -1568,7 +1568,7 @@
     "reading": "Leser koden…",
     "resultHandshake": "Nå ditt 1. håndtrykk",
     "resultJoined": "Dere kjenner hverandre nå",
-    "resultAlready": "Dere er allerede i samme krets",
+    "resultAlready": "Dere har allerede bekreftet at dere kjenner hverandre",
     "resultConfirmed": "Bekjentskapet er bekreftet fra begge sider",
     "nicknameHint": "Slik vil du se {{name}} i grafen og i lister. Bare du kan se det.",
     "know": "Vi kjenner hverandre",
@@ -1587,13 +1587,13 @@
       "mutual": "Felles bekjente: {{count}}"
     },
     "readyLine": "Har {{min}} egne forbindelser: {{count}} av {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Invitasjonslenke",
+    "oneTimeNote": "Hver lenke virker for én person. Send den til noen du kjenner personlig.",
+    "rulesConfirm": "Personen sender samtykket sitt, så bekrefter du bekjentskapet. Uten svar forsvinner forespørselen etter 24 timer.",
+    "qrHintConfirm": "Koden varer i ett minutt og fornyer seg selv. Den som skanner den, sender deg en forespørsel: bekreft den her.",
+    "aimHintConfirm": "Eieren av koden bekrefter bekjentskapet.",
+    "resultSent": "Samtykket er sendt. {{name}} bekrefter bekjentskapet snart.",
+    "confirmBodyQr": "{{name}} skannet QR-koden din. Bekreft at dere kjenner hverandre."
   },
   "account": {
     "firstName": "Fornavn",
@@ -1640,7 +1640,7 @@
     "accountName": "I kontoen: {{name}}",
     "ringN": "Håndtrykk {{n}}",
     "via": "via {{name}}",
-    "nickname": "Navn i kretsen",
+    "nickname": "Navn i nettverket",
     "nicknameHint": "Bare du ser dette",
     "contactsHidden": "Kontaktene er skjult",
     "noContacts": "Ingen kontakter",
@@ -1651,7 +1651,7 @@
     "shared": "Felles deltakelse",
     "noShared": "Ingen felles deltakelse ennå",
     "moreContacts": "{{count}} til",
-    "notInCircle": "Denne personen er ikke i kretsen din",
+    "notInCircle": "Denne personen er utenfor nettverket ditt",
     "deleted": "Slettet konto",
     "contacts": "Kontakter",
     "helpedYou": "Deltakelse i behovet ditt",
@@ -1669,13 +1669,13 @@
     "factsNote": "For lukkede Behov. Merket settes av forfatteren av et Behov; Social Organizer kontrollerer det ikke.",
     "prevPerson": "Forrige person",
     "nextPerson": "Neste person",
-    "badgeCircle": "i kretsen",
+    "badgeCircle": "i nettverket",
     "badgeIntention": "intensjon",
     "intentionIs": "Intensjon: {{amount}}",
     "noSharedBody": "Når én av dere deltar i den andres behov, vises det her.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Ikke varsle meg om behovene til denne personen",
+    "muteHint": "Bekjentskapet består. Varsler om behovene til denne personen stopper; du kan slå dem på igjen her.",
+    "requestDeclinedFinal": "Denne personen bekreftet ikke bekjentskapet, så du kan ikke sende en ny forespørsel."
   },
   "help": {
     "faq": "Spørsmål og svar",
@@ -1689,7 +1689,7 @@
   "moderation": {
     "complain": "Klag",
     "complainTitle": "Klag på denne meldingen om behov",
-    "complainBody": "Forfatterens nære krets ser rapporten. Forfatteren ser ikke enkeltrapporter, og navn forblir skjult.",
+    "complainBody": "Folk i forfatterens 1. håndtrykk ser klagen. Forfatteren ser ikke enkeltklager, og vi viser ikke navn.",
     "comment": "Kommentar",
     "commentHint": "Valgfritt, opptil 280 tegn.",
     "submit": "Send rapport",
@@ -1706,16 +1706,16 @@
     "reasonsHeading": "Årsaker",
     "openCollection": "Åpne behovet",
     "vote": {
-      "PROBLEM": "Ja, det er et problem — sett den på pause",
+      "PROBLEM": "Ja, det er et problem: sett på pause",
       "OK": "Det er i orden, dette er en feil",
       "UNKNOWN": "Jeg vet ikke"
     },
     "voted": "Svaret er lagret",
-    "heldTitle": "Behovet er satt på pause etter kretsens beslutning",
+    "heldTitle": "Behovet er satt på pause av forfatterens bekjente",
     "heldOwner": "Personer nær deg bestemte dette.",
-    "adminOpen": "Åpne spørsmål i kretsen",
+    "adminOpen": "Åpne spørsmål i nettverket",
     "adminEmpty": "Ingen åpne spørsmål",
-    "adminEscalation": "Færre enn 3 personer i kretsen — en administrator avgjør",
+    "adminEscalation": "Færre enn tre personer i forfatterens 1. håndtrykk kan stemme, så en administrator avgjør.",
     "adminMeta": "{{complaints}} rapporter · {{votes}} av {{audience}} svarte",
     "uphold": "Sett på pause",
     "dismiss": "Forkast rapporter",
@@ -1725,7 +1725,7 @@
       "ALREADY": "Du har allerede klaget på dette behovet",
       "BANNED": "Etter to forkastede rapporter er nye utilgjengelige i 30 dager",
       "UNAVAILABLE": "Du kan ikke klage på dette behovet",
-      "REVIEW_OPEN": "Kretsen vurderer allerede dette behovet",
+      "REVIEW_OPEN": "Klager på dette behovet er allerede til vurdering",
       "ESCALATED": "En administrator ser allerede på dette behovet",
       "COOLDOWN": "Dette behovet ble nylig vurdert. Nye klager kan sendes om 30 dager",
       "TOO_SOON": "Deltakere kan klage en time etter at de har meldt om deltakelse",
@@ -1737,7 +1737,7 @@
   },
   "nativePush": {
     "promptTitle": "Slå på varsler?",
-    "promptBody": "Du får straks vite om forespørsler og behov i nettverket ditt. Uten varsler ligger alt i hendelsesloggen, og du kan slå dem på senere i innstillingene.",
+    "promptBody": "Du får vite om forespørsler og behov i nettverket ditt med en gang. Du finner dem også i feeden i fanen «Nettverk», og du kan slå på varsler senere i Innstillinger.",
     "enable": "Slå på varsler",
     "requesting": "Ber om tilgang…",
     "notNow": "Ikke nå"
@@ -1749,8 +1749,8 @@
     "connections": "Direkte forbindelser",
     "needsCreated": "Opprettede behov",
     "needsOpen": "Åpne nå",
-    "needsWithHelp": "Behov med deltakelse",
-    "tookPartIn": "Deltok i behov",
+    "needsWithHelp": "Behov med intensjoner",
+    "tookPartIn": "Intensjoner i andres behov",
     "historyLabel": "Deltakelseshistorikk",
     "given": "Ga · {{n}}",
     "received": "Mottok · {{n}}",
@@ -1796,7 +1796,7 @@
   },
   "getApp": {
     "title": "Last ned appen",
-    "text": "Varsler kommer sikrere fram, og Sirkelen din er ett trykk unna på hjemskjermen.",
+    "text": "Varsler kommer sikrere fram, og nettverket ditt er ett trykk unna på startskjermen.",
     "dismiss": "Skjul",
     "row": "App for telefonen",
     "sheetTitle": "App for telefonen",
@@ -1870,12 +1870,12 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_one": "Det felles nettverket vårt har {{count}} person: vennene mine og vennene deres. Nettverket vokser når du legger til dine folk, og de legger til sine.",
+      "body_other": "Det felles nettverket vårt har {{count}} personer: vennene mine og vennene deres. Nettverket vokser når du legger til dine folk, og de legger til sine."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Invitasjonen er godtatt",
+      "body": "{{name}} har godtatt invitasjonen din. Bekreft at dere kjenner hverandre."
     }
   }
 }

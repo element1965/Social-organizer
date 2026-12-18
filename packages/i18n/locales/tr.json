@@ -103,7 +103,7 @@
     "expiredText": "Oturumunuz sona erdi. Girişten sonra kaldığınız yere döneceksiniz.",
     "expiredTextLast": "Oturumunuz sona erdi. Son girişinizi <b>{{method}}</b> ile yaptınız; girişten sonra kaldığınız yere döneceksiniz.",
     "deletedTitle": "Hesap silindi",
-    "deletedText": "Profiliniz, bağlantılarınız ve açık ihtiyaçlarınız silindi. Çevrenizdeki kişiler «Silinmiş kullanıcı» görecek.",
+    "deletedText": "Profiliniz, bağlantılarınız ve açık ihtiyaçlarınız silindi. Ağınızdaki kişiler «Silinmiş kullanıcı» görecek.",
     "deletedHome": "Ana sayfaya",
     "deletedNew": "Yeni hesap oluştur",
     "waitTitle": "{{provider}} ile giriş yapılıyor…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Daveti aç"
   },
   "nav": {
-    "circle": "Çevre",
+    "circle": "Ağ",
     "ask": "İhtiyaç",
     "add": "Ekle",
     "profile": "Profil",
@@ -149,7 +149,7 @@
     "zoomOut": "Uzaklaştır",
     "fit": "Ağı sığdır",
     "stats": {
-      "canHelp": "Ağın beyan ettiği katılım",
+      "canHelp": "Ağın niyetleri",
       "peopleLabel": "Ağınızdaki kişiler",
       "explain": "Ağınızdaki kişilerin 6. tokalaşmaya kadar olan niyetlerinin toplamı. İhtiyaç bildirimi dalgalar hâlinde, en yakınlardan başlayarak 6. tokalaşmaya kadar gider. Bu bir gösterge, söz değildir: katılıp katılmamaya herkes kendisi karar verir.",
       "weekDelta": "Bu hafta +{{amount}}",
@@ -157,9 +157,9 @@
       "people_other": "Ağınızda {{count}} kişi",
       "peopleShort_one": "{{count}} kişi",
       "peopleShort_other": "{{count}} kişi",
-      "empty": "Ağınız tanıdığınız bir kişiyle başlar",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Tanıdıklarınızı ve arkadaşlarınızı davet ederek ağınızı kurmaya başlayın. Herkes aynısını yaptıkça ağ büyür.",
+      "summary_one": "Ağınız: {{people}} üye, niyetler {{amount}}",
+      "summary_other": "Ağınız: {{people}} üye, niyetler {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -201,14 +201,14 @@
       "participating": "Katılımınız · {{amount}}",
       "milestoneFirst": "İlk tokalaşma",
       "milestoneWith": "{{name}} ile",
-      "milestoneGrow": "Çevreniz büyüyor",
+      "milestoneGrow": "Ağınız büyüyor",
       "quietTitle": "Şimdilik sessiz",
       "quietBody": "İhtiyaçlar, yeni kişiler ve döngüler burada görünecek.",
       "dismiss": "Gizle: {{name}}",
       "newCount_one": "{{count}} yeni",
       "newCount_other": "{{count}} yeni",
       "milestoneUnlocked": "İhtiyaç bildirebilirsiniz",
-      "milestoneUnlockedSub": "Çevreniz ve ağınız yeterince büyüdü",
+      "milestoneUnlockedSub": "Yeterince şahsi tanıdığınız ve ağınızda yeterince kişi var",
       "milestoneFirstNeed": "İlk ihtiyaç",
       "milestoneFirstNeedSub": "Bildirim tokalaşmalarla ilerliyor",
       "milestoneFirstPart": "İlk katılım",
@@ -224,10 +224,10 @@
         "more": "{{count}} tane daha",
         "less": "Daha az göster"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Kabulünüz gönderildi. {{name}} tanışıklığı yakında onaylayacak."
     },
     "start": {
-      "lead": "Çevreniz sizinle başlar.",
+      "lead": "Ağınız sizinle başlar.",
       "body": "İhtiyaç bildirimi onaylanmış tokalaşmalar boyunca ilerler: yakınınızda kimse yokken sinyalin gidecek yeri yoktur.",
       "step2": "İlk kişi",
       "step2Sub": "Bağlantınızı gönderin veya QR gösterin",
@@ -244,27 +244,27 @@
       "connected": "Artık birbirinizle 1. tokalaşmadasınız",
       "errGone": "Bu hesap silinmiş.",
       "errResolved": "Bu istek zaten işlendi.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Bu isteğin süresi doldu: 24 saat geçerliydi."
     },
     "milestone": {
       "firstTitle": "İlk tokalaşma",
       "firstBody": "İhtiyaç bildiriminiz artık ilk kişiye ulaşabilir ve onun üzerinden daha ileri gidebilir.",
       "ok": "Harika",
-      "unlockedBody": "Çevrenizde ve ağınızda artık yeterince insan var. Gerektiğinde “{{tab}}” sekmesini açın: bildirim tokalaşmalarla ilerler.",
+      "unlockedBody": "Artık yeterince şahsi tanıdığınız ve ağınızda yeterince kişi var. Gerektiğinde «{{tab}}» sekmesini açın: mesaj tokalaşmalar üzerinden iletilir.",
       "firstNeedBody": "İhtiyaç bildiriminiz tokalaşmalarla, en yakından uzağa doğru ilerler. Katılmaya karar eden kişi ihtiyaç sayfasında ve katılımcı sohbetinde görünür.",
       "firstPartBody": "Katılımınızı bildirdiniz. Bundan sonra ne yapılacağını ve nasıl yapılacağını, katılımcı sohbetinde ihtiyacı bildiren kişiyle doğrudan kararlaştırırsınız.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Bağlantı onaylandı.",
+      "seeNetwork": "Ağı görün",
+      "inviteTitle": "Ağ, şahsen tanıdığınız kişiler sayesinde büyür.",
+      "inviteBody": "Değer verdiğiniz kişilere davet gönderin.",
+      "confirmedBody_one": "Artık kendi ağınız var ve siz onun merkezindesiniz. Ağınızda şimdiden {{count}} kişi var.",
+      "confirmedBody_other": "Artık kendi ağınız var ve siz onun merkezindesiniz. Ağınızda şimdiden {{count}} kişi var.",
+      "confirmedBodyNoCount": "Artık kendi ağınız var ve siz onun merkezindesiniz."
     },
     "feedExpand": "Akışı genişlet",
     "feedCollapse": "Akışı daralt",
     "join": {
-      "title": "{{name}} artık çevrenizde",
+      "title": "{{name}} ağınızda",
       "loading": "Ağ yükleniyor…",
       "ready": "Grafik güncellendi",
       "added": "Ağınız büyüdü: +{{count}}"
@@ -272,28 +272,28 @@
     "waiting": {
       "text": "{{name}} tanıştığınızı onayladığında, {{name}} adlı kişinin tanıdıkları ve onların tanıdıkları burada görünür.",
       "remindText": "Merhaba {{name}}! Artık Social Organizer'dayım. Lütfen birbirimizi tanıdığımızı onayla.",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Kabulünüz gönderildi. {{name}} tanışıklığı yakında onaylayacak."
     },
-    "invite": "Invite",
+    "invite": "Davet et",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "Ağınızın potansiyeli",
+      "potentialExplain": "Nokta, şu anda birinci tokalaşmada kaç kişiniz olduğunu gösterir. Kaydırıcıyı hareket ettirin: ağdaki herkes bu kadar kişi tanıyorsa, 3. tokalaşmaya kadar bu kadar kişi olur. Bu bir simülasyon, tahmin değil.",
+      "sliderLabel": "Birinci tokalaşmadaki kişiler",
+      "valueText": "Birinci tokalaşmada {{value}}",
+      "yours": "sizde {{value}}",
+      "simulation": "simülasyon",
+      "networkBar": "Ağınız: {{people}} / {{goal}}",
+      "quietPercent": "Tanıdıklarınızın %{{percent}} kadarı henüz kimseyi davet etmedi. Bu yüzden ağınız büyümüyor.",
+      "quietCount_one": "Tanıdığınız {{total}} kişiden {{count}} kişi henüz kimseyi davet etmedi. Bu yüzden ağınız büyümüyor.",
+      "quietCount_other": "Tanıdığınız {{total}} kişiden {{count}} kişi henüz kimseyi davet etmedi. Bu yüzden ağınız büyümüyor.",
+      "remind": "Onlara hatırlat",
+      "remindAgain": "{{date}} tarihinde tekrar hatırlatabilirsiniz",
+      "remindSent": "Hatırlatma gönderildi",
+      "remindDone": "Son 7 gün içinde onlara zaten hatırlatıldı",
+      "empty": "Ağınız şimdilik: sadece siz. Siz kendi tanıdıklarınızı, onlar da kendi tanıdıklarını ekledikçe büyür.",
+      "firstTitle": "Ağınız: {{people}}",
+      "modelSecond": "birinci × 50 = {{value}}",
+      "networkExplain": "6. tokalaşmaya kadar ağınızdaki herkes: tanıdıklarınız, onların tanıdıkları ve ötesi."
     }
   },
   "people": {
@@ -305,9 +305,9 @@
     "recent": "Yakın zamanda",
     "all": "Tümü · {{count}}",
     "confirm": "Birbirinizi tanıdığınızı onaylayın",
-    "inCircle": "Çevresinde {{count}} kişi",
-    "noneYet": "Çevresinde şimdilik yalnızca siz varsınız",
-    "brought": "Çevresinde {{count}} kişi daha",
+    "inCircle": "Bu kişinin ağında {{count}}",
+    "noneYet": "Bu kişinin ağında şimdilik yalnızca siz varsınız",
+    "brought": "Bu kişinin ağında {{count}} kişi daha",
     "via": "{{path}} üzerinden",
     "empty": "Henüz kimse yok",
     "notFound": "Kimse bulunamadı",
@@ -315,16 +315,16 @@
     "sortRecent": "En yeni",
     "sortName": "Ad",
     "sortIntention": "Niyet",
-    "sortBrought": "Çevre büyüklüğü",
+    "sortBrought": "Sizin için yeni",
     "foundElsewhere": "Bu tokalaşmada bu isimde kimse yok. Diğerlerinde bulundu:",
     "alsoElsewhere": "Diğer tokalaşmalarda da",
-    "ringHint1": "Şahsen tanıdığınız kişiler.",
-    "ringHint2": "Onların tanıdıkları: aranızda bir kişi var.",
-    "ringHint3": "Bir adım öte: aranızda iki kişi var.",
+    "ringHint1": "şahsen tanışıyorsunuz",
+    "ringHint2": "tanıdıklarınızın şahsi tanıdıkları",
+    "ringHint3": "onların şahsi tanıdıkları",
     "empty1": "Şahsen tanıdığınız kişiler, tanışıklık onaylanınca burada görünür.",
-    "empty2": "Tanıdıklarınızın çevresi büyüdükçe burada kişiler görünür.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "Tanıdıklarınızın ağları büyüdükçe kişiler burada görünür.",
+    "newForYou": "Sizin için yeni: {{count}}",
+    "noneNew": "Henüz sizin için yeni kimse yok"
   },
   "offline": {
     "banner": "Bağlantı yok. Bu cihazda kayıtlı kopya gösteriliyor, {{time}}.",
@@ -363,7 +363,7 @@
     "opened": "{{when}} açıldı",
     "closedOn": "{{date}} kapandı",
     "cycleOrdinal": "{{count}}. döngü",
-    "closesNote": "İhtiyacı {{name}} kapatır. Belirtilen katılım gereken tutara ulaşmayabilir.",
+    "closesNote": "İhtiyacı {{name}} kapatır. Niyetler tutarın tamamını karşılamayabilir.",
     "noGoal": "Tutar belirtilmedi",
     "saveGoal": "Tutarı kaydet",
     "yourAmount": "Tutarınız",
@@ -383,7 +383,7 @@
     "declineTitle": "Katılımınız geri çekilsin mi?",
     "stay": "Kal",
     "cycleUntil": "Yeni döngü {{date}} tarihine kadar.",
-    "cycleElse": "{{amount}} tutarınız belirtilmiş olarak kalır. Yazarın bu döngüde katıldığınızı görmesi için onaylayın.",
+    "cycleElse": "{{amount}} tutarındaki niyetiniz geçerli. Bu döngüye katıldığınızı yazarın görmesi için onaylayın.",
     "confirmAmount": "{{amount}} onayla",
     "otherAmount": "Başka tutar",
     "participantsCount": "Katılımcılar: {{count}}",
@@ -400,14 +400,14 @@
     "qrSheetTitle": "İhtiyaç QR'ı",
     "qrLead": "«Paylaş» ile aynı herkese açık bağlantı.",
     "qrPrint": "Baskı için indir",
-    "publicWarning": "İhtiyaç sayfası herkese açıktır: ad, tutar ve belirtilen katılım herkes tarafından görülür. Bağlantıdan katılan herkes 1. tokalaşmanız olur.",
+    "publicWarning": "İhtiyaç sayfası herkese açıktır: ad, tutar ve niyetlerin toplamı herkese görünür. Bağlantıyla giriş yapan kişi sizin 1. tokalaşmanız olur.",
     "closeTitle": "İhtiyaç kapatılsın mı?",
     "closeBody": "{{goal}} içinden {{current}} belirtildi.",
     "payTitle": "{{name}} kişisinden para aldığınız işaretlensin mi?",
     "payYes": "İşaretle",
     "payUndoTitle": "{{name}} kişisinden alındı işareti kaldırılsın mı?",
-    "removeFromCircle": "Çevreden çıkar",
-    "removeTitle": "{{name}} çevrenizden çıkarılsın mı?",
+    "removeFromCircle": "Ağdan çıkar",
+    "removeTitle": "{{name}} ağınızdan çıkarılsın mı?",
     "removeBody": "Bağlantı kalkar. Bu ihtiyaca katılımları kalır.",
     "removeYes": "Çıkar",
     "suspended": "İhtiyaç duraklatıldı",
@@ -424,7 +424,7 @@
       "RULES_VIOLATION": "Kural ihlali",
       "AUTHOR_REQUEST": "Yazarın isteği üzerine"
     },
-    "goalReached": "Gereken tutar belirtildi",
+    "goalReached": "Niyetler gereken tutara ulaştı",
     "pastCrumb": "Etkinlik",
     "chatLabel": "Katılımcı sohbeti",
     "openTitle": "Açık",
@@ -492,7 +492,7 @@
     "notifyCyclesHint": "Döngüden 3 gün önce ve başladığı gün bir hatırlatma.",
     "largeType": "Daha büyük yazı",
     "graphAnimation": "Grafik animasyonu",
-    "graphAnimationHint": "Çevre ekranında grafik döner ve atımlar hareket eder",
+    "graphAnimationHint": "«Ağ» sekmesinde dönme ve hareket eden darbeler",
     "graphAnimationReduced": "Cihaz ayarlarınızda kapalı",
     "more": "Daha fazla",
     "about": "Hakkında",
@@ -557,7 +557,7 @@
     "hideContacts": "Kişileri gizle",
     "hideContactsHint": "Etkinleştirildiğinde, kişilerinizi yalnızca doğrudan bağlantılarınız ve siz ihtiyaç bildirdiğinizde bildirim alacak kişiler görebilir",
     "connectTelegram": "Telegram'ı bağla",
-    "connectTelegramHint": "Telegram ile aynı hesaba girin — ikinci bir hesap oluşturulmaz.",
+    "connectTelegramHint": "Telegram üzerinden aynı hesaba giriş yapın. İkinci bir hesap oluşturulmaz.",
     "telegramConnected": "Telegram hesabınıza bağlandı",
     "telegramLinkConflict": "Bu Telegram'ın zaten verileri olan ayrı bir hesabı var, bu yüzden bağlanmadı. Desteğe yazın, birleştirelim.",
     "telegramLinkInvalid": "Bağlantının süresi doldu. Uygulama ayarlarında «Telegram'ı bağla»ya tekrar dokunun.",
@@ -571,7 +571,7 @@
     "notifyNewCollectionsHint": "Hakkında bildirim alabileceğim biri ihtiyaç bildirdiğinde haber verin",
     "notifyMyEventsHint": "Tanışma istekleri ve ihtiyacınıza gelen katılım bildirimleri her zaman gelir. Katılım bildirimleri tek iletide gelir.",
     "telegramLinkMerged": "Telegram bağlandı. Mevcut hesabınızdasınız, boş olan ikinci hesap silindi. Diğer cihazlarınızda da aynı şekilde giriş yapın.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "Push kapalı, bu yüzden mesajlar şimdilik Telegram'a da gelir."
   },
   "faq": {
     "title": "Sık sorulan sorular",
@@ -675,11 +675,11 @@
     "website": "Web sitesi"
   },
   "invite": {
-    "calls": "{{name}} sizi davet ediyor",
+    "calls": "{{name}} sizi şahsen tanıştığınızı onaylamaya davet ediyor.",
     "say": "Oturum açıp bir istek gönderin. {{name}}, birbirinizi tanıdığınızı doğrulayabilir.",
-    "known": "Birbirimizi tanıyoruz",
+    "known": "Onayla",
     "notNow": "Şimdi değil",
-    "toCircle": "Çevreye",
+    "toCircle": "Ağa",
     "connected": "Siz ve {{name}} birbirinizi tanıyorsunuz.",
     "failed": "İstek gönderilemedi. Lütfen yeniden deneyin.",
     "deadTitle": "Bu bağlantı artık çalışmıyor",
@@ -702,8 +702,8 @@
       "usedText": "Tek kullanımlık davet bir kişi içindir. Yeni bir bağlantı iste ya da buluştuğunuzda QR kodunu göster.",
       "notFoundTitle": "Bağlantı bulunamadı",
       "notFoundText": "Bağlantının tamamının kopyalandığını kontrol et ya da yenisini iste.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Bu bağlantı artık çalışmıyor",
+      "retiredText": "Kalıcı bağlantılar kapatıldı. Yeni bir bağlantı isteyin: tek bir kişi için çalışır."
     },
     "install": {
       "title": "İstek gönderildi",
@@ -717,8 +717,8 @@
       "qrText": "Telefon kamerasını koda tut: uygulama mağazası açılır."
     },
     "howItWorks": "Social Organizer nasıl çalışır",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Kabulünüz gönderildi.",
+    "consentSentText": "{{name}} tanışıklığı yakında onaylayacak."
   },
   "landing": {
     "site": {
@@ -849,7 +849,7 @@
       },
       "app": {
         "title": "Uygulamanın kendisi",
-        "circle": "Çevreniz: tanıdığınız kişiler ve onların tanıdıkları. Ayşe’nin İhtiyacı size Murat üzerinden ulaşıyor.",
+        "circle": "Ağınız: tanıdıklarınız ve onların tanıdıkları. Ayşe'nin ihtiyacı size Murat aracılığıyla ulaşıyor.",
         "circleSubtitle": "İhtiyaç · Murat üzerinden",
         "need": "Ayşe’nin İhtiyacı: payınızı bildiriyorsunuz, katılımcılar da kendi sohbetlerinde anlaşıyor.",
         "add": "Her şey burada başlıyor: bağlantınızı gönderin ya da QR’ınızı yüz yüze tanıdığınız kişilere gösterin."
@@ -869,14 +869,14 @@
         "full": "Bu noktadan sonra ağın büyümesini gerçek toplulukların büyüklüğü sınırlar",
         "restart": "Baştan başla",
         "hint": "Başka birinden başlamak için modele dokunun",
-        "note": "Bu basitleştirilmiş bir model. Tanıdık çevreleri örtüştüğü için sonraki her el sıkışmasında ağa daha az yeni kişi katılır.",
+        "note": "Bu basitleştirilmiş bir model. Gerçek hayatta insanların birçok ortak tanıdığı vardır, bu yüzden her tokalaşma daha az yeni kişi ekler.",
         "axisX": "el sıkışması",
         "axisY": "kişi"
       },
       "next": {
         "label": "Sonrası",
         "title": "{{min}} tutarından başlayan katılım yalnızca başlangıç",
-        "text": "Şimdi katılarak kendini de düşünmüş olursun: bir dahaki sefere ağ senin ihtiyacına karşılık verir. Zamanla insanların tanıdık ağı üzerinden tavsiye edilen bir usta, ortak bir projeye ekip arkadaşı ya da kendi girişimleri için benzer düşünen kişiler bulmalarını istiyoruz. Kendi aralarında da bugünkü gibi doğrudan anlaşabilirler.",
+        "text": "Şu anda ağdaki insanlar gereken tutarı birçok kişi arasında paylaşıyor: herkes kendi payını söylüyor. Zamanla insanların tanıdık ağı üzerinden tavsiyeyle bir usta, ortak bir proje için ortaklar, kendi girişimleri için benzer düşünen insanlar bulmasını ve şimdi olduğu gibi doğrudan anlaşmasını istiyoruz.",
         "now": "Şimdi",
         "later": "Sonra",
         "need": "İhtiyaç",
@@ -963,11 +963,11 @@
         "3. tokalaşma"
       ],
       "says": [
-        "<b>Tanıdığınız altı kişi.</b> Çevre budur: tanıştığınızı onayladığınız kişiler.",
-        "Altısının da kendi altısı vardır. <b>36 kişi</b>; siz tanımazsınız ama sizden biri tanır.",
-        "Bir adım daha ve <b>216 kişi</b> olur. Bildirim, sizi tanıyanlar üzerinden onlara da ulaşır."
+        "<b>Tanıdığınız altı kişi.</b> Bu sizin 1. tokalaşmanız: tanışıklığı onayladığınız kişiler.",
+        "Altısının her birinin kendi altı kişisi var. <b>36 kişi</b>: siz onları tanımıyorsunuz ama sizinkilerden biri tanıyor.",
+        "Bir adım daha, ve artık <b>216 kişi</b>. Mesaj sizi tanıyanlar aracılığıyla onlara da ulaşır."
       ],
-      "sumNote": "herkes {{share}} belirtseydi. Basitleştirilmiş bir örnek: gerçek hayatta çevreler kesişir ve kimse katılmak zorunda değildir"
+      "sumNote": "herkes {{share}} söyleseydi. Basitleştirilmiş bir örnek: gerçek hayatta insanların birçok ortak tanıdığı vardır ve kimse katılmak zorunda değildir"
     },
     "chain": {
       "title": "Tanıdıklar üzerinden bir yol",
@@ -995,7 +995,7 @@
       "net": {
         "you": "Siz",
         "chatTitle": "Katılımcı sohbeti",
-        "aria": "Çevreniz"
+        "aria": "Ağ şeması"
       },
       "orbit": {
         "you": "Siz",
@@ -1097,7 +1097,7 @@
   },
   "groups": {
     "meta": {
-      "title": "Gruplar için — Social Organizer",
+      "title": "Gruplar için Social Organizer",
       "description": "Social Organizer'a grubunuzla birlikte nasıl katılırsınız: bir grubun neden tek bir kişiden daha hızlı başladığı, ilk adımlar ve grup sohbetiniz için metinler."
     },
     "hero": {
@@ -1106,7 +1106,7 @@
     },
     "why": {
       "title": "Neden grup olarak başlamalı",
-      "lead": "İhtiyaç bildirmek için çevrenizde sizi tanıdığını onaylamış <b>{{direct}} kişi</b> ve ağınızda 6. tokalaşmaya kadar <b>{{network}} kişi</b> gerekir. Çevreniz ağa dahildir, siz değilsiniz.",
+      "lead": "Bir ihtiyaç bildirmek için <b>1. tokalaşmanızda {{direct}} kişi</b>, yani sizi tanıdığını onaylamış kişiler, ve 6. tokalaşmaya kadar sayılan <b>ağınızda {{network}} kişi</b> gerekir. 1. tokalaşmanız bu sayıya dahildir, siz dahil değilsiniz.",
       "aloneLabel": "Tek başınıza",
       "alone": "İki sayaç da sıfırdan başlar ve her tanıdığınızın katılmasını beklersiniz.",
       "groupLabel": "{{n}} kişiyseniz",
@@ -1122,13 +1122,13 @@
       "title": "Nasıl başlanır",
       "s1": "Uygulamayı yükleyip giriş yapın. “{{add}}” bölümünü açın ve bağlantınızı “{{share}}” ile grup sohbetine gönderin.",
       "s2": "Bağlantınızı açıp “{{known}}” düğmesine dokunan herkes size gelir. Yüz yüze tanıdığınız kişileri onaylayın.",
-      "s3": "Bir kez buluşun. Uygulamada biri “{{myQr}}” ekranını açar, diğeri “{{scan}}” düğmesine dokunur. Canlı kod tanışıklığı hemen onaylar, böylece bir akşamda her biriniz {{direct}} kişiyi onaylayabilir.",
+      "s3": "Bir kez buluşun. Biriniz uygulamada «{{myQr}}» ekranını açar, diğeri «{{scan}}» düğmesine dokunur ve kodun sahibi tanışıklığı hemen o ekranda onaylar. Böylece bir akşamda her biriniz {{direct}} tanışıklık onaylayabilir.",
       "s4": "Her biriniz “{{stake}}” tutarını belirler: ağdan biri zor durumda kaldığında genelde vermeye hazır olduğunuz tutar. Sonra grubun dışındaki tanıdıklarınızı davet edin."
     },
     "texts": {
       "title": "Grup sohbetiniz için metinler",
       "lead": "Bir metni grup sohbetine kopyalayın ve istediğinizi değiştirin.",
-      "linkNote": "Kişisel bağlantınız uygulamada, “{{add}}” ekranındadır. {{placeholder}} yerine yapıştırın.",
+      "linkNote": "Davet bağlantıları tek kullanımlıktır: her kişi için «{{add}}» ekranından yeni bir bağlantı alın ve {{placeholder}} yerine yapıştırın.",
       "linkMine": "Bağlantınız metinlerde zaten var.",
       "placeholder": "[bağlantınız]",
       "copy": "Metni kopyala",
@@ -1141,7 +1141,7 @@
       "confirmLabel": "Birbirinizi onaylayın",
       "invite": "Social Organizer'a katıldım. Orada birbirini yüz yüze tanıyan insanlar bir ağ kuruyor. Birimiz işini kaybettiği veya acil ameliyat gerektiği için bir ihtiyaç bildirirse önce o kişiyi tanıyanlar, sonra onların tanıdıkları haber alır. Uygulamadan para geçmez. Bağlantımla katıl, birbirimizi tanıdığımızı onaylayayım: {{link}}",
       "explain": "Social Organizer birbirini yüz yüze tanıyan insanları bir araya getirir. Birimiz ihtiyaç bildirdiğinde herkes katılıp katılmayacağına kendisi karar verir, en az {{min}} ile; para da söz konusu olursa doğrudan kişiler arasında el değiştirir. {{link}}",
-      "confirm": "Katılan herkese: ihtiyaç bildirebilmek için her birimizin onaylı 5 tanıdığı ve ağda 10 kişisi olmalı. Kendi bağlantınızı buraya atın (“{{add}}” → “{{share}}”). Yüz yüze tanıdığınız kişilerin bağlantılarını açın ve “{{known}}” düğmesine dokunun. Biri sizin bağlantınızla gelirse onaylayın. Bir sonraki buluşmada daha hızlı olur: “{{myQr}}” ve “{{scan}}”."
+      "confirm": "Ağa katılan herkese: bir ihtiyaç bildirmek için her birimizin 5 onaylı tanışıklığı ve ağda 10 kişisi olmalı. Uygulamadaki bağlantılar tek kullanımlık («{{add}}» → «{{share}}»): şahsen tanıdığınız her kişiye ayrı bir bağlantı gönderin. Size gelen bağlantıları açın ve «{{known}}» düğmesine dokunun. Biri sizin bağlantınızla gelirse onu onaylayın. Bir sonraki buluşmada bunu daha hızlı yaparız: «{{myQr}}» ve «{{scan}}»."
     },
     "honest": {
       "title": "Grubunuza açıkça söyleyin",
@@ -1204,7 +1204,7 @@
     "shots": {
       "title": "Ekran görüntüleri",
       "lead": "Uygulamanın İngilizce ekranları. Kişiler ve tutarlar örnektir.",
-      "circle": "Çevreniz: tanıdığınız insanlardan oluşan ağ",
+      "circle": "Ağınız: tanıdıklarınız ve onların tanıdıkları",
       "need": "Katılan birinin gözünden bir ihtiyaç",
       "ask": "İhtiyaç bildirmek",
       "banner": "Mağaza afişi"
@@ -1332,7 +1332,7 @@
     "closedBody": "Yazar ihtiyacı kapattı.",
     "open": "Aç",
     "view": "Görüntüle",
-    "blocked": "Gereken tutar belirtildi",
+    "blocked": "Niyetler gereken tutara ulaştı",
     "blockedBody": "Paranın nasıl iletileceğini katılımcılar sohbette doğrudan kendi aralarında kararlaştırır. Social Organizer buna katılmaz.",
     "pendingNew": "Yeni bağlantı isteği",
     "pendingNewBody": "{{name}} bağlanmak istiyor",
@@ -1349,7 +1349,7 @@
     "period": "Dönem",
     "pendingAcceptBtn": "Kabul et",
     "pendingRejectBtn": "Reddet",
-    "pendingRejectedNext": "Kişisel olarak tanıdığınız birini davet edin — uygulamayı açın.",
+    "pendingRejectedNext": "Uygulamayı açın ve şahsen tanıdığınız birini davet edin.",
     "pendingDoneAccepted": "Tamam: birbirinizi tanıyorsunuz",
     "pendingDoneRejected": "İstek reddedildi",
     "pendingErrLimitSelf": "Zaten 150 tanıdığınız var",
@@ -1357,31 +1357,31 @@
     "pendingErrGone": "Bu kişi hesabını sildi",
     "pendingErrResolved": "Bu isteğe zaten yanıt verildi",
     "pendingErrNotYours": "Bu istek bu Telegram hesabı için değil",
-    "responsesTitle": "İhtiyacınıza yeni katılım",
-    "responsesBody": "Yeni katılım bildirimleri: {{count}}. Görmek için ihtiyacı açın.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "İhtiyacınızda yeni niyetler",
+    "responsesBody": "Yeni niyetler: {{count}}. Görmek için ihtiyacı açın.",
+    "pendingInvited": "Davet kabul edildi: <b>{{name}}</b>. Tanıştığınızı onaylayın.",
+    "pendingErrExpired": "Bu isteğin süresi doldu: 24 saat geçerliydi"
   },
   "cluster": {
     "members": "Üyeler",
-    "budget": "Beyan edilen"
+    "budget": "Niyetler"
   },
   "validation": {
     "invalidContact": "Geçersiz format"
   },
   "sos": {
-    "headline": "{{name}} desteğe ihtiyaç duyuyor",
+    "headline": "{{name}} bir ihtiyaç bildiriyor",
     "ofGoal": "{{amount}} içinden",
     "reported": "{{amount}} belirtildi",
     "needed": "{{amount}} gerekli",
     "peopleLine": "Katılımcılar: {{count}} · para doğrudan devredilir, hizmet üzerinden değil",
-    "joinCircle": "{{name}} çevrenizde görünecek. Böylece birbirinizi şahsen tanıdığınızı onaylarsınız.",
+    "joinCircle": "{{name}} ağınızda görünecek. Böylece şahsen tanıştığınızı onaylamış olursunuz.",
     "joinCircleBody": "Katılarak bu kişiyi kişisel olarak tanıdığınızı onaylarsınız.",
     "joinNext": "Sırada giriş var: Apple, Google, Telegram veya e-posta.",
     "openTelegram": "Telegram'da aç",
     "closedLine": "İhtiyaç kapandı.",
     "suspendedLine": "İhtiyaç duraklatıldı.",
-    "fullLine": "Gereken tutar belirtildi.",
+    "fullLine": "Niyetler gereken tutara ulaştı.",
     "takePart": "Katıl",
     "nextTitle": "Katılmaya karar verirseniz",
     "next1": "Hangi tutarla katılmak istediğinizi söylersiniz. {{amount}} ile başlayabilirsiniz.",
@@ -1397,7 +1397,7 @@
     "search": "Ada göre ara...",
     "noResults": "Sonuç yok",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Kayıt haftasına göre kişiler, son 8 hafta. «Daveti açtı»: aynı haftada davet sayfalarına gelen ziyaretçiler.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1426,8 +1426,8 @@
   "ask": {
     "title": "İhtiyaç",
     "amountLabel": "Ne kadar gerekli",
-    "amountHint": "Ağınızın beyan ettiği katılım yaklaşık {{amount}}",
-    "amountWarn": "Ağınızın beyan ettiği katılım şu anda yaklaşık {{amount}}: bildirilen katılım yetmeyebilir",
+    "amountHint": "Ağınızın niyetleri: {{amount}}",
+    "amountWarn": "Ağınızın niyetleri: {{amount}}. Katılım tutarın tamamını karşılamayabilir.",
     "minAmount": "En az 10 $",
     "whole": "Yalnızca tam dolar",
     "typeLabel": "Ne sıklıkla",
@@ -1468,7 +1468,7 @@
     "appOther": "Diğer",
     "preview": "Nasıl görünür",
     "previewHide": "Örneği gizle",
-    "previewCaption": "İhtiyaç çevrede böyle görünür",
+    "previewCaption": "İhtiyaç ağda böyle görünür",
     "allLink": "Etkinlik · {{count}}",
     "allLinkPlain": "Etkinlik"
   },
@@ -1477,7 +1477,7 @@
     "titleEmpty": "İhtiyaç, çevrenizde kişiler olunca bildirilebilir",
     "titleOpen": "İhtiyaç bildirebilirsiniz",
     "lead": "İnsanlar bir İhtiyacı el sıkışmaları üzerinden, en yakındakilerden başlayarak öğrenir. İlk İhtiyacınızı bildirmek için iki adım.",
-    "circle": "Çevreniz",
+    "circle": "Şahsen tanıdığınız kişiler",
     "network": "Ağ",
     "of": "{{count}} / {{goal}}",
     "circleNote": "Kişisel olarak tanıdığınız kişiler. Bir bağlantı ya da karşılaştığınızda QR.",
@@ -1495,7 +1495,7 @@
     "progress": "Giriş kareleri",
     "frame": "Kare {{n}} / {{total}}",
     "s1": {
-      "title": "Çevrenizin merkezinde siz varsınız",
+      "title": "Ağınızın merkezindesiniz",
       "text": "Çevrenizde <b>kişisel olarak tanıdığınız kişiler</b> var. Onlar aracılığıyla tanıdıklarını görürsünüz: 2. ve 3. tokalaşma."
     },
     "s2": {
@@ -1510,7 +1510,7 @@
       "you": "Siz",
       "amount": "300 $",
       "chatTitle": "Katılımcı sohbeti",
-      "aria": "Çevre şeması"
+      "aria": "Ağ şeması"
     },
     "seed": {
       "failed": "Kaydedilemedi. Bağlantınızı kontrol edip yeniden deneyin.",
@@ -1518,7 +1518,7 @@
       "go": "Kaydet ve devam et",
       "name": "Adım",
       "namePlaceholder": "Ad ve soyad",
-      "nameHint": "Çevrenizdeki kişiler sizi böyle görecek.",
+      "nameHint": "Ağınızdaki kişiler sizi böyle görecek.",
       "nameMin": "Adınızı girin",
       "nameTitle": "Adınız"
     },
@@ -1527,7 +1527,7 @@
   "add": {
     "inPerson": "Yüz yüze",
     "share": "Paylaş",
-    "shareText": "{{name}} sizi çevresine davet ediyor.",
+    "shareText": "{{name}} sizi şahsen tanıştığınızı onaylamaya davet ediyor.",
     "shareError": "Paylaşılamadı. Yeniden deneyin.",
     "myQr": "QR'ım",
     "scan": "Tara",
@@ -1535,9 +1535,9 @@
     "confirmCue": "birbirinizi tanıdığınızı onaylayın",
     "whenToday": "Bugün",
     "whenYesterday": "Dün",
-    "inCircleSince": "Çevrede {{date}} tarihinden beri",
-    "inCircleToday": "Çevrede bugünden beri",
-    "inCircleYesterday": "Çevrede dünden beri",
+    "inCircleSince": "{{date}} tarihinden beri ağda",
+    "inCircleToday": "Bugünden beri ağda",
+    "inCircleYesterday": "Dünden beri ağda",
     "empty": "Bağlantınızla henüz kimse gelmedi. Şahsen tanıdığınız birine gönderin.",
     "loadError": "Liste yüklenemedi.",
     "qrTimeLeft": "Kalan süre: {{time}}",
@@ -1568,7 +1568,7 @@
     "reading": "Kod okunuyor…",
     "resultHandshake": "Artık 1. tokalaşmanız",
     "resultJoined": "Artık birbirinizi tanıyorsunuz",
-    "resultAlready": "Zaten aynı çevredesiniz",
+    "resultAlready": "Tanışıklığınız zaten onaylandı",
     "resultConfirmed": "Tanıdıklık iki tarafta da onaylandı",
     "nicknameHint": "{{name}} grafikte ve listelerde böyle görünecek. Yalnızca siz görürsünüz.",
     "know": "Birbirimizi tanıyoruz",
@@ -1587,13 +1587,13 @@
       "mutual": "Ortak tanıdık: {{count}}"
     },
     "readyLine": "Kendi {{min}} bağlantısı olanlar: {{total}} kişiden {{count}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Davet bağlantısı",
+    "oneTimeNote": "Her bağlantı tek bir kişi için çalışır. Şahsen tanıdığınız birine gönderin.",
+    "rulesConfirm": "Kişi kabulünü gönderir, siz de tanışıklığı onaylarsınız. Yanıtlanmayan istek 24 saat sonra kaybolur.",
+    "qrHintConfirm": "Kod bir dakika geçerlidir ve kendiliğinden yenilenir. Kodu okutan kişi size bir istek gönderir: onu burada onaylayın.",
+    "aimHintConfirm": "Tanışıklığı kodun sahibi onaylar.",
+    "resultSent": "Kabulünüz gönderildi. {{name}} tanışıklığı yakında onaylayacak.",
+    "confirmBodyQr": "{{name}} QR kodunuzu okuttu. Tanıştığınızı onaylayın."
   },
   "account": {
     "firstName": "Ad",
@@ -1640,7 +1640,7 @@
     "accountName": "Hesapta: {{name}}",
     "ringN": "{{n}}. tokalaşma",
     "via": "{{name}} üzerinden",
-    "nickname": "Çevredeki ad",
+    "nickname": "Ağdaki ad",
     "nicknameHint": "Bunu yalnızca siz görürsünüz",
     "contactsHidden": "İletişim gizli",
     "noContacts": "İletişim yok",
@@ -1651,7 +1651,7 @@
     "shared": "Ortak katılım",
     "noShared": "Henüz ortak katılım yok",
     "moreContacts": "{{count}} tane daha",
-    "notInCircle": "Bu kişi çevrenizde değil",
+    "notInCircle": "Bu kişi ağınızda değil",
     "deleted": "Silinmiş hesap",
     "contacts": "İletişim",
     "helpedYou": "İhtiyacınıza katılım",
@@ -1669,13 +1669,13 @@
     "factsNote": "Kapanan ihtiyaçlar için. İşareti ihtiyacın yazarı koyar, Social Organizer bunu doğrulamaz.",
     "prevPerson": "Önceki kişi",
     "nextPerson": "Sonraki kişi",
-    "badgeCircle": "çevresinde",
+    "badgeCircle": "ağda",
     "badgeIntention": "niyet",
     "intentionIs": "Niyet: {{amount}}",
     "noSharedBody": "Biriniz diğerinin ihtiyacına katıldığında, katılım burada görünür.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Bu kişinin ihtiyaçlarıyla ilgili bana bildirim gönderme",
+    "muteHint": "Tanışıklık devam eder. Bu kişinin ihtiyaçlarıyla ilgili bildirimler durur, onları yine buradan açabilirsiniz.",
+    "requestDeclinedFinal": "Bu kişi tanışıklığı onaylamadı, bu yüzden yeni istek gönderilemez."
   },
   "help": {
     "faq": "Sorular ve yanıtlar",
@@ -1689,7 +1689,7 @@
   "moderation": {
     "complain": "Şikâyet et",
     "complainTitle": "Bu ihtiyaç bildirimi hakkında şikâyet et",
-    "complainBody": "Bildirimi yazarın yakın çevresi görür. Yazar tek tek bildirimleri görmez; adlar gizli kalır.",
+    "complainBody": "Şikâyeti yazarın 1. tokalaşmasındaki kişiler görür. Yazar tek tek şikâyetleri görmez, isimleri de göstermiyoruz.",
     "comment": "Yorum",
     "commentHint": "İsteğe bağlı, en fazla 280 karakter.",
     "submit": "Bildirimi gönder",
@@ -1706,16 +1706,16 @@
     "reasonsHeading": "Gerekçeler",
     "openCollection": "İhtiyacı aç",
     "vote": {
-      "PROBLEM": "Evet, bir sorun var — duraklatın",
+      "PROBLEM": "Evet, bir sorun var: durdur",
       "OK": "Sorun yok, bu bir hata",
       "UNKNOWN": "Bilmiyorum"
     },
     "voted": "Yanıt kaydedildi",
-    "heldTitle": "İhtiyaç çevre kararıyla duraklatıldı",
+    "heldTitle": "İhtiyaç, yazarın tanıdıklarının kararıyla durduruldu",
     "heldOwner": "Bunu size yakın kişiler kararlaştırdı.",
-    "adminOpen": "Açık çevre soruları",
+    "adminOpen": "Ağın açık soruları",
     "adminEmpty": "Açık soru yok",
-    "adminEscalation": "Çevrede 3 kişiden az — yönetici karar verir",
+    "adminEscalation": "Yazarın 1. tokalaşmasından oy verebilecek kişi sayısı üçten az, bu yüzden kararı bir yönetici verir.",
     "adminMeta": "{{complaints}} bildirim · {{audience}} kişiden {{votes}} yanıt verdi",
     "uphold": "Duraklat",
     "dismiss": "Bildirimleri düşür",
@@ -1725,7 +1725,7 @@
       "ALREADY": "Bu ihtiyaç hakkında zaten şikâyet ettiniz",
       "BANNED": "Düşürülen iki bildirimin ardından yenileri 30 gün kapalı",
       "UNAVAILABLE": "Bu ihtiyaç hakkında şikâyet edilemez",
-      "REVIEW_OPEN": "Çevre bu ihtiyacı zaten inceliyor",
+      "REVIEW_OPEN": "Bu ihtiyaçla ilgili şikâyetler zaten inceleniyor",
       "ESCALATED": "Bu ihtiyaç zaten yöneticiye iletildi",
       "COOLDOWN": "Bu ihtiyaç hakkında yakın zamanda karar verildi. Yeni şikâyetler 30 gün sonra",
       "TOO_SOON": "Katılımcı, katılım bildirdikten bir saat sonra şikâyet edebilir",
@@ -1737,7 +1737,7 @@
   },
   "nativePush": {
     "promptTitle": "Bildirimler açılsın mı?",
-    "promptBody": "Ağınızdaki istekleri ve ihtiyaçları hemen öğrenirsiniz. Bildirimler olmadan da her şey olay günlüğünde görünür; bunları daha sonra ayarlardan açabilirsiniz.",
+    "promptBody": "Ağınızdaki istekleri ve ihtiyaçları hemen öğrenirsiniz. Bunları «Ağ» sekmesindeki akışta da bulabilir, bildirimleri daha sonra Ayarlar'dan açabilirsiniz.",
     "enable": "Bildirimleri açın",
     "requesting": "İsteniyor…",
     "notNow": "Şimdi değil"
@@ -1749,8 +1749,8 @@
     "connections": "Doğrudan bağlantılar",
     "needsCreated": "Oluşturulan ihtiyaçlar",
     "needsOpen": "Şu an açık",
-    "needsWithHelp": "Katılım alan ihtiyaçlar",
-    "tookPartIn": "Katıldığı ihtiyaçlar",
+    "needsWithHelp": "Niyet alan ihtiyaçlar",
+    "tookPartIn": "Başkalarının ihtiyaçlarındaki niyetler",
     "historyLabel": "Katılım geçmişi",
     "given": "Verdi · {{n}}",
     "received": "Aldı · {{n}}",
@@ -1796,7 +1796,7 @@
   },
   "getApp": {
     "title": "Uygulamayı yükleyin",
-    "text": "Bildirimler daha güvenilir ulaşır ve Çemberiniz ana ekrandan tek dokunuşla açılır.",
+    "text": "Bildirimler daha sorunsuz ulaşır ve ağınız ana ekrandan tek dokunuşla açılır.",
     "dismiss": "Gizle",
     "row": "Telefon uygulaması",
     "sheetTitle": "Telefon uygulaması",
@@ -1870,12 +1870,12 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_one": "Ortak ağımızda {{count}} kişi var: benim arkadaşlarım ve onların arkadaşları. Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür.",
+      "body_other": "Ortak ağımızda {{count}} kişi var: benim arkadaşlarım ve onların arkadaşları. Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Davet kabul edildi",
+      "body": "{{name}} davetinizi kabul etti. Tanıştığınızı onaylayın."
     }
   }
 }
