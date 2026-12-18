@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { router, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { sendPendingNotification } from '../services/notification.service.js';
-import { cooldownUntil, countLiveConnections, isExpiredPending, livePendingWhere, openConnectionRequest, respondToConnectionRequest } from '../services/connection-request.service.js';
+import { cooldownUntil, countLiveConnections, expiredCooldownUntil, isExpiredPending, livePendingWhere, openConnectionRequest, respondToConnectionRequest } from '../services/connection-request.service.js';
 import { syncMilestones } from '../services/milestone.service.js';
 
 export { REQUEST_COOLDOWN_MS } from '../services/connection-request.service.js';
@@ -198,11 +198,18 @@ export const pendingRouter = router({
         },
         orderBy: { createdAt: 'desc' },
       });
-      if (!pending || isExpiredPending(pending)) return { status: 'none' as const, retryAt: null, mine: false };
+      if (!pending) return { status: 'none' as const, retryAt: null, mine: false };
+      if (isExpiredPending(pending)) {
+        // My request expired unanswered: a new one from here waits out EXPIRED_REQUEST_COOLDOWN_DAYS
+        const until = pending.fromUserId === ctx.userId ? expiredCooldownUntil(pending) : 0;
+        return until > Date.now()
+          ? { status: 'expired' as const, retryAt: new Date(until).toISOString(), mine: true }
+          : { status: 'none' as const, retryAt: null, mine: false };
+      }
       // After the current user withdrew a request: when a new one can be sent (null once the cooldown is over)
       const until = pending.status === 'CANCELLED' && pending.fromUserId === ctx.userId ? cooldownUntil(pending.resolvedAt) : 0;
       return {
-        status: pending.status.toLowerCase() as 'pending' | 'accepted' | 'rejected' | 'cancelled',
+        status: pending.status.toLowerCase() as 'pending' | 'accepted' | 'rejected' | 'cancelled' | 'expired',
         retryAt: until > Date.now() ? new Date(until).toISOString() : null,
         /** The row is the current user's own request (so 'rejected' means the other person declined it) */
         mine: pending.fromUserId === ctx.userId,

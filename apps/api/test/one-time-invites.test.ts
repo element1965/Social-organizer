@@ -3,7 +3,7 @@ import { MAX_CONNECTIONS } from '@so/shared';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { appRouter } from '../src/routers/index.js';
 import {
-  assertConnectionSlots, expirePendingRequests, PENDING_REQUEST_TTL_MS, respondToConnectionRequest,
+  assertConnectionSlots, EXPIRED_REQUEST_COOLDOWN_MS, expirePendingRequests, PENDING_REQUEST_TTL_MS, respondToConnectionRequest,
 } from '../src/services/connection-request.service.js';
 import { pickChannel } from '../src/services/delivery.service.js';
 import { sendPendingNotification } from '../src/services/notification.service.js';
@@ -112,12 +112,20 @@ describe('one-time personal invite links', () => {
     expect(await caller(other).invite.accept({ token, viaLink: true })).toMatchObject({ pending: true });
   });
 
-  it('treats a spent token replayed after its request expired as used', async () => {
-    const [inviter, guest] = await people('replay', ['inviter', 'guest']);
+  it('tells the person who used a token that it expired once their request expired', async () => {
+    const [inviter, guest, other] = await people('replay', ['inviter', 'guest', 'other']);
     const { token } = await caller(inviter).invite.generate();
     await caller(guest).invite.accept({ token, viaLink: true });
+    expect(await caller(guest).invite.getByToken({ token })).toMatchObject({ requestExpired: false });
     await db.pendingConnection.updateMany({ where: { fromUserId: guest }, data: { createdAt: new Date(Date.now() - hours(25)) } });
-    await expect(caller(guest).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'Invite already used' });
+    await expect(caller(guest).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'INVITE_REQUEST_EXPIRED' });
+    expect(await caller(guest).invite.getByToken({ token })).toMatchObject({ requestExpired: true });
+    // Still "used" for anyone else
+    await expect(caller(other).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'Invite already used' });
+    expect(await caller(other).invite.getByToken({ token })).toMatchObject({ usedById: 'someone-else', requestExpired: false });
+    // Also once the worker has deleted the row
+    await db.pendingConnection.deleteMany({ where: { fromUserId: guest } });
+    await expect(caller(guest).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'INVITE_REQUEST_EXPIRED' });
   });
 
   it('keeps old reusable links behind LEGACY_SLUG_INVITES', async () => {
@@ -183,7 +191,7 @@ describe('meeting QR and Need links open requests', () => {
 });
 
 describe('unconfirmed requests expire after 24 hours', () => {
-  it('are hidden at once, refused when answered, deleted by the worker, and do not block a new request', async () => {
+  it('are hidden at once, refused when answered, and deleted by the worker after the cooldown', async () => {
     const [to, from, fresh] = await people('expire', ['to', 'from', 'fresh']);
     const old = await db.pendingConnection.create({
       data: { fromUserId: from, toUserId: to, createdAt: new Date(Date.now() - PENDING_REQUEST_TTL_MS - 60_000) },
@@ -193,22 +201,25 @@ describe('unconfirmed requests expire after 24 hours', () => {
     expect((await caller(to).pending.incoming()).map((r) => r.id)).toEqual([live.id]);
     expect(await caller(to).pending.incomingCount()).toEqual({ count: 1 });
     expect(await caller(from).pending.myPending()).toEqual([]);
-    expect(await caller(from).pending.directStatus({ targetUserId: to })).toMatchObject({ status: 'none' });
+    // The sender sees the 7-day wait of an expired request (H2), not a waiting one
+    expect(await caller(from).pending.directStatus({ targetUserId: to })).toMatchObject({ status: 'expired', mine: true });
+    expect(await caller(to).pending.directStatus({ targetUserId: from })).toMatchObject({ status: 'none' });
 
     await expect(respondToConnectionRequest(db, old.id, to, 'accept')).rejects.toMatchObject({ message: 'REQUEST_EXPIRED' });
-    expect(await db.pendingConnection.findUnique({ where: { id: old.id } })).toBeNull();
+    // The expired row stays as the sender's cooldown trace
+    expect(await db.pendingConnection.findUnique({ where: { id: old.id } })).not.toBeNull();
 
-    const older = await db.pendingConnection.create({
-      data: { fromUserId: from, toUserId: to, createdAt: new Date(Date.now() - hours(30)) },
+    // The worker keeps it through the cooldown, then deletes it; a live request is never touched
+    await expirePendingRequests(db);
+    expect(await db.pendingConnection.findUnique({ where: { id: old.id } })).not.toBeNull();
+    await db.pendingConnection.update({
+      where: { id: old.id }, data: { createdAt: new Date(Date.now() - PENDING_REQUEST_TTL_MS - EXPIRED_REQUEST_COOLDOWN_MS - 60_000) },
     });
     expect(await expirePendingRequests(db)).toBeGreaterThanOrEqual(1);
-    expect(await db.pendingConnection.findUnique({ where: { id: older.id } })).toBeNull();
+    expect(await db.pendingConnection.findUnique({ where: { id: old.id } })).toBeNull();
     expect(await db.pendingConnection.findUnique({ where: { id: live.id } })).not.toBeNull();
 
-    // An expired row the worker has not reached yet makes room for a new request
-    await db.pendingConnection.create({
-      data: { fromUserId: from, toUserId: to, createdAt: new Date(Date.now() - hours(25)) },
-    });
+    // Once the trace is gone, a direct request opens as usual
     await expect(caller(from).pending.sendDirectRequest({ targetUserId: to })).resolves.toMatchObject({ success: true });
     expect((await caller(to).pending.incoming()).map((r) => r.fromUserId).sort()).toEqual([fresh, from].sort());
   });

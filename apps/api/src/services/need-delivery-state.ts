@@ -204,7 +204,8 @@ export async function runNeedDelivery(
 
 export type RequestTarget =
   | { channel: 'APP'; destinationOwned: boolean; lang: string }
-  | { channel: 'TELEGRAM'; telegramId: string };
+  /** keepOnBlocked: Telegram is not the person's own stored choice (a fallback), so a blocked bot must not remove them */
+  | { channel: 'TELEGRAM'; telegramId: string; keepOnBlocked: boolean };
 
 type RequestAuthorization = {
   attempt: Attempt;
@@ -231,7 +232,7 @@ async function authorizeRequests(
     pushPlatform: destination?.kind === 'native' ? destination.platform : null,
     kind: notice.type === 'new' ? 'NEW_COLLECTION' : 'RE_NOTIFY',
   }));
-  const rows = await db.$queryRaw<Array<{ id: string; channel: Channel; telegramId: string | null; destinationOwned: boolean; language: string | null }>>`
+  const rows = await db.$queryRaw<Array<{ id: string; channel: Channel; telegramId: string | null; destinationOwned: boolean; language: string | null; notifyChannel: string | null }>>`
     WITH requests AS MATERIALIZED (
       SELECT * FROM jsonb_to_recordset(${JSON.stringify(inputs)}::jsonb)
         AS r(
@@ -301,11 +302,13 @@ async function authorizeRequests(
         ELSE 'APP'
       END AS channel FROM eligible
     )
-    SELECT id, channel, "telegramId", "destinationOwned", language FROM routed
+    SELECT id, channel, "telegramId", "destinationOwned", language, "notifyChannel"::text AS "notifyChannel" FROM routed
     WHERE (channel = 'APP' AND "hasPush") OR channel = 'TELEGRAM'
   `;
-  return new Map(rows.map(({ id, channel, telegramId, destinationOwned, language }) => [
-    id, channel === 'APP' ? { channel, destinationOwned, lang: language || 'en' } : { channel, telegramId: telegramId! },
+  return new Map(rows.map(({ id, channel, telegramId, destinationOwned, language, notifyChannel }) => [
+    id, channel === 'APP'
+      ? { channel, destinationOwned, lang: language || 'en' }
+      : { channel, telegramId: telegramId!, keepOnBlocked: notifyChannel !== 'TELEGRAM' },
   ]));
 }
 

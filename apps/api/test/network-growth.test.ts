@@ -131,6 +131,25 @@ describe('Remind them', () => {
     expect(await db.notificationDelivery.count({ where: { userId: { in: [id('q1'), id('q2')] }, eventKey: REMIND_RECIPIENT_KEY } })).toBe(2);
   });
 
+  it('skips people who muted the sender, without using up their 7 days', async () => {
+    const id = await seed('muted', ['me', 'muter', 'quiet'], [['me', 'muter'], ['me', 'quiet']]);
+    await db.ignoreEntry.create({ data: { fromUserId: id('muter'), toUserId: id('me') } });
+    // The opposite direction (I muted them) does not stop my reminder
+    await db.ignoreEntry.create({ data: { fromUserId: id('me'), toUserId: id('quiet') } });
+    expect(await caller(id('me')).growth.firstHandshake()).toMatchObject({ quiet: 2, remindable: 1 });
+    const result = await caller(id('me')).growth.remind();
+    expect(result).toMatchObject({ status: 'sent', sent: 1 });
+    const rows = await db.notificationDelivery.findMany({ where: { eventKey: REMIND_RECIPIENT_KEY, userId: { startsWith: 'muted-' } } });
+    expect(rows.map((r) => r.userId)).toEqual([id('quiet')]);
+  });
+
+  it('a press where everyone quiet muted the sender reaches nobody and keeps the week', async () => {
+    const id = await seed('allmuted', ['me', 'muter'], [['me', 'muter']]);
+    await db.ignoreEntry.create({ data: { fromUserId: id('muter'), toUserId: id('me') } });
+    expect(await caller(id('me')).growth.remind()).toEqual({ status: 'nobody' });
+    expect(await db.notificationDelivery.count({ where: { userId: id('me'), eventKey: REMIND_SENDER_KEY } })).toBe(0);
+  });
+
   it('does nothing without quiet people', async () => {
     const id = await seed('busy', ['me', 'a', 'x'], [['me', 'a'], ['a', 'x']]);
     expect((await caller(id('me')).growth.remind()).status).toBe('nobody');

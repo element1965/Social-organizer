@@ -2,6 +2,7 @@ import { claimLinkingCode, LinkCodeRateLimitError } from './link-code.service.js
 import { restoreMutedAccount } from './account-restore.service.js';
 import { invalidateGraph } from './graph-cache.service.js';
 import type { PrismaClient } from '@so/db';
+import { livePendingWhere } from './connection-request.service.js';
 
 export type TelegramLinkResult = 'linked' | 'merged' | 'already' | 'conflict' | 'invalid';
 
@@ -47,7 +48,7 @@ export async function mergeEmptyAccountInto(db: PrismaClient, emptyId: string, k
 
     await tx.platformAccount.updateMany({ where: { userId: emptyId }, data: { userId: keepId } });
 
-    const pending = await tx.pendingConnection.findMany({ where: { fromUserId: emptyId, status: 'PENDING' } });
+    const pending = await tx.pendingConnection.findMany({ where: livePendingWhere({ fromUserId: emptyId }) });
     for (const p of pending) {
       if (p.toUserId === keepId) continue;
       const already = await tx.connection.count({
@@ -152,7 +153,7 @@ export async function linkTelegramByCode(
 
     // Keep invite requests the duplicate already sent (e.g. it accepted an invite)
     const pending = await db.pendingConnection.findMany({
-      where: { fromUserId: duplicateId, status: 'PENDING' },
+      where: livePendingWhere({ fromUserId: duplicateId }),
     });
     for (const p of pending) {
       if (p.toUserId === target.id) continue;

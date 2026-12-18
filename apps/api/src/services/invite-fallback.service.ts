@@ -87,14 +87,16 @@ export async function applyBotStartInvite(
       });
       if (claimed.count === 0) return null;
     }
-    return openConnectionRequest(tx, userId, inviterId, 'bot');
+    // The inviter's own one-time link is their new invitation; an old reusable link is a direct path
+    return openConnectionRequest(tx, userId, inviterId, 'bot', { ownerInvited: !!inviteId });
   }).catch(() => null);
   if (!created) return;
 
   console.log('[invite-fallback] pending connection created from botStart:', userId, '->', inviterId);
 
   const applicant = await db.user.findUnique({ where: { id: userId }, select: { name: true } });
-  sendPendingNotification(db, inviterId, 'invited', applicant?.name || '', undefined, created.id).catch((err) => {
+  // An old reusable link was not sent to this person now: the ordinary request notice
+  sendPendingNotification(db, inviterId, inviteId ? 'invited' : 'new', applicant?.name || '', undefined, created.id).catch((err) => {
     console.error('[invite-fallback] pending notification failed:', err);
   });
 }
