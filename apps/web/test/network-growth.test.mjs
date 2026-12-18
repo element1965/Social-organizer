@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { clampScale, modelRings, networkShare, quietLine, scaleShare } from '../src/components/circle/growth.ts';
+import { clampScale, localDigits, modelRings, networkShare, quietLine, scaleShare } from '../src/components/circle/growth.ts';
 
 test('models the network to the 3rd handshake as k, k², k³', () => {
   assert.deepEqual(modelRings(50), [50, 2_500, 125_000]);
@@ -33,4 +33,16 @@ test('names a count under 10 people, a percent from 10, nothing when nobody is q
   assert.deepEqual(quietLine(1, 300), { kind: 'percent', percent: 1 });
   assert.deepEqual(quietLine(299, 300), { kind: 'percent', percent: 99 });
   assert.deepEqual(quietLine(12, 12), { kind: 'percent', percent: 100 });
+});
+
+test('writes digits in labels with the card\'s number format, keeping formatted figures intact', () => {
+  const en = new Intl.NumberFormat('en');
+  const ru = new Intl.NumberFormat('ru');
+  assert.equal(localDigits(`first × 50 = ${en.format(1_050)}`, en), 'first × 50 = 1,050');
+  assert.equal(localDigits(`первое × 50 = ${ru.format(1_050)}`, ru), `первое × 50 = ${ru.format(1_050)}`);
+  assert.equal(localDigits('2nd', en), '2nd');
+  const latin = new Intl.NumberFormat('ar', { numberingSystem: 'latn' });
+  assert.equal(localDigits('١', latin), '1');
+  const arab = new Intl.NumberFormat('ar', { numberingSystem: 'arab' });
+  assert.equal(localDigits('2', arab), '٢');
 });

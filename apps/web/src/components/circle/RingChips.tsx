@@ -5,7 +5,7 @@ import { cn } from '../../lib/utils';
 import { Chip } from '../ui2/Chip';
 import type { Ring } from './circle-store';
 import { IconAim } from './icons';
-import { CHECKPOINT } from './growth';
+import { CHECKPOINT, localDigits } from './growth';
 
 const DOT: Record<Ring, string> = { 1: 'text-node-1', 2: 'text-node-2', 3: 'text-node-3' };
 
@@ -44,7 +44,7 @@ export function RingChips({ counts, farLabel, hiddenRings, onSelf, ref, classNam
       <div className="flex items-center gap-2">
         {rings.map((ring) => {
           const hidden = hiddenRings.includes(ring);
-          const label = t(`circle.rings.chip${ring}`);
+          const label = localDigits(t(`circle.rings.chip${ring}`), nf);
           return (
             <Link
               key={ring}
@@ -53,7 +53,7 @@ export function RingChips({ counts, farLabel, hiddenRings, onSelf, ref, classNam
               className="so-focus relative inline-flex h-[34px] min-w-[46px] items-center justify-center gap-1 whitespace-nowrap rounded-md border border-node-1/15 bg-scene-2/[0.86] px-2.5 text-micro font-bold text-node-2 backdrop-blur-md before:absolute before:-inset-y-1.5 before:inset-x-0"
             >
               <i className={cn('h-2 w-2 shrink-0 rounded-full', DOT[ring], hidden ? 'border border-current' : 'bg-current')} aria-hidden />
-              <b className="shrink-0 text-caption font-extrabold tabular-nums tracking-tight text-node-1">{counts[ring]}</b>
+              <b className="shrink-0 text-caption font-extrabold tabular-nums tracking-tight text-node-1">{nf.format(counts[ring])}</b>
               <span className="min-w-0 truncate">{label}</span>
             </Link>
           );
@@ -75,9 +75,9 @@ export function RingChips({ counts, farLabel, hiddenRings, onSelf, ref, classNam
       {/* A reference beside the real 2nd handshake: what it would be if everyone knew 50 people (a simulation) */}
       {counts[1] > 0 ? (
         <p className="mt-1 truncate px-1 text-micro font-semibold text-node-2">
-          {t('circle.rings.chip2')} <b className="font-extrabold tabular-nums text-node-1">{nf.format(counts[2])}</b>
+          {localDigits(t('circle.rings.chip2'), nf)} <b className="font-extrabold tabular-nums text-node-1">{nf.format(counts[2])}</b>
           {' · '}
-          {t('circle.growth.modelSecond', { value: nf.format(counts[1] * CHECKPOINT) })}
+          {localDigits(t('circle.growth.modelSecond', { value: nf.format(counts[1] * CHECKPOINT) }), nf)}
           {' · '}
           <span className="text-care-scene">{t('circle.growth.simulation')}</span>
         </p>
