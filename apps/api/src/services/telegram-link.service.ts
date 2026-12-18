@@ -2,7 +2,7 @@ import { claimLinkingCode, LinkCodeRateLimitError } from './link-code.service.js
 import { restoreMutedAccount } from './account-restore.service.js';
 import { invalidateGraph } from './graph-cache.service.js';
 import type { PrismaClient } from '@so/db';
-import { livePendingWhere } from './connection-request.service.js';
+import { livePendingWhere, pendingCutoff } from './connection-request.service.js';
 
 export type TelegramLinkResult = 'linked' | 'merged' | 'already' | 'conflict' | 'invalid';
 
@@ -55,9 +55,12 @@ export async function mergeEmptyAccountInto(db: PrismaClient, emptyId: string, k
         where: { OR: [{ userAId: keepId, userBId: p.toUserId }, { userAId: p.toUserId, userBId: keepId }] },
       });
       if (already > 0) continue;
+      // An expired trace of the kept account to the same person must not swallow this live request
+      await tx.pendingConnection.deleteMany({ where: { fromUserId: keepId, toUserId: p.toUserId, status: 'PENDING', createdAt: { lte: pendingCutoff() } } });
       await tx.pendingConnection.upsert({
         where: { fromUserId_toUserId: { fromUserId: keepId, toUserId: p.toUserId } },
-        create: { fromUserId: keepId, toUserId: p.toUserId, source: p.source },
+        // The request keeps its own age (24 h expiry) and Need
+        create: { fromUserId: keepId, toUserId: p.toUserId, source: p.source, viaCollectionId: p.viaCollectionId, createdAt: p.createdAt },
         update: {},
       });
     }
@@ -157,9 +160,12 @@ export async function linkTelegramByCode(
     });
     for (const p of pending) {
       if (p.toUserId === target.id) continue;
+      // An expired trace of the target account to the same person must not swallow this live request
+      await db.pendingConnection.deleteMany({ where: { fromUserId: target.id, toUserId: p.toUserId, status: 'PENDING', createdAt: { lte: pendingCutoff() } } });
       await db.pendingConnection.upsert({
         where: { fromUserId_toUserId: { fromUserId: target.id, toUserId: p.toUserId } },
-        create: { fromUserId: target.id, toUserId: p.toUserId, source: p.source },
+        // The request keeps its own age (24 h expiry) and Need
+        create: { fromUserId: target.id, toUserId: p.toUserId, source: p.source, viaCollectionId: p.viaCollectionId, createdAt: p.createdAt },
         update: {},
       }).catch(() => {});
     }

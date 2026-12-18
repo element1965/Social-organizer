@@ -249,6 +249,8 @@ describe('rate limits on the invite write paths', () => {
     for (let i = 0; i < INVITE_GENERATE_PER_HOUR; i++) await caller(me).invite.generate();
     await expect(caller(me).invite.generate()).rejects.toMatchObject({ code: 'TOO_MANY_REQUESTS', message: 'INVITE_RATE_LIMITED' });
     expect(await db.inviteLink.count({ where: { inviterId: me } })).toBe(INVITE_GENERATE_PER_HOUR);
+    // An open meeting QR rotates every minute: an hour of it is not stopped by the link limit
+    for (let i = 0; i < 61; i++) await caller(me).invite.generate({ ttl: 60 });
   });
 
   it('invite.accept and invite.acceptSos', async () => {

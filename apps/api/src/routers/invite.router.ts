@@ -16,6 +16,8 @@ const INVITE_EXPIRED_MESSAGE = 'INVITE_EXPIRED: This invite has expired';
 
 /** Per-user limits per hour on the invite write paths (in-memory, like the other routers' limits). */
 export const INVITE_GENERATE_PER_HOUR = 30;
+/** Meeting QR tokens (with ttl) rotate every minute while the QR screen is open: their own, larger bucket */
+export const INVITE_QR_PER_HOUR = 240;
 export const INVITE_ACCEPT_PER_HOUR = 20;
 export const INVITE_ACCEPT_SOS_PER_HOUR = 20;
 const INVITE_RATE_LIMITED = 'INVITE_RATE_LIMITED';
@@ -65,7 +67,8 @@ export const inviteRouter = router({
   generate: protectedProcedure
     .input(z.object({ ttl: z.number().int().min(10).max(24 * 60 * 60).optional() }).optional())
     .mutation(async ({ ctx, input }) => {
-      limitPerHour('invite-generate:' + ctx.userId, INVITE_GENERATE_PER_HOUR);
+      if (input?.ttl) limitPerHour('invite-generate-qr:' + ctx.userId, INVITE_QR_PER_HOUR);
+      else limitPerHour('invite-generate:' + ctx.userId, INVITE_GENERATE_PER_HOUR);
       const token = randomBytes(16).toString('hex');
       const expiresAt = input?.ttl ? new Date(Date.now() + input.ttl * 1000) : null;
       const invite = await ctx.db.inviteLink.create({
