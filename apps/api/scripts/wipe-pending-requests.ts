@@ -1,11 +1,16 @@
-// Rollout of one-time invites (2026-12-17): unconfirmed connection requests made under the old rules are dropped.
+// Rollout of one-time invites (2026-12-17): unconfirmed connection requests made under the old rules.
 // Run from apps/api:
-//   pnpm exec tsx --env-file=.env scripts/wipe-pending-requests.ts          dry run: counts only
-//   pnpm exec tsx --env-file=.env scripts/wipe-pending-requests.ts --apply  deletes every PENDING request
-// Answered rows (ACCEPTED, REJECTED, CANCELLED) and connections are never touched.
+//   pnpm exec tsx --env-file=.env scripts/wipe-pending-requests.ts                dry run: counts only
+//   pnpm exec tsx --env-file=.env scripts/wipe-pending-requests.ts --apply        deletes PENDING requests older
+//                                                                                 than 24 h (already hidden)
+//   pnpm exec tsx --env-file=.env scripts/wipe-pending-requests.ts --apply --all  also deletes fresh ones
+// Expired rows are also the senders' 7-day cooldown traces (EXPIRED_REQUEST_COOLDOWN_DAYS): deleting them lets
+// those senders ask again at once. Answered rows (ACCEPTED, REJECTED, CANCELLED) and connections are never touched.
 import { getDb } from '@so/db';
+import { countPendingByAge, wipePendingRequests } from '../src/services/pending-wipe.service.js';
 
 const apply = process.argv.includes('--apply');
+const all = process.argv.includes('--all');
 const db = getDb();
 
 try {
@@ -17,7 +22,10 @@ try {
     }
   })();
   console.log(`Database host: ${host}`);
-  console.log(apply ? 'Mode: APPLY (PENDING rows will be deleted)' : 'Mode: dry run (add --apply to delete)');
+  const scope = all ? 'all' : 'expired';
+  console.log(apply
+    ? `Mode: APPLY (${all ? 'every PENDING request, fresh ones too' : 'PENDING requests older than 24 h'} will be deleted)`
+    : 'Mode: dry run (add --apply to delete expired requests, --apply --all to delete fresh ones too)');
 
   const groups = await db.pendingConnection.groupBy({
     by: ['source', 'status'],
@@ -28,14 +36,15 @@ try {
   for (const group of groups) {
     console.log(`  ${(group.status).padEnd(10)} ${(group.source ?? '(none)').padEnd(10)} ${group._count._all}`);
   }
-  const pending = groups.filter((group) => group.status === 'PENDING').reduce((sum, group) => sum + group._count._all, 0);
-  console.log(`\nPENDING in total: ${pending}`);
+  const { expired, fresh } = await countPendingByAge(db);
+  console.log(`\nPENDING older than 24 h (hidden, deleted by --apply): ${expired}`);
+  console.log(`PENDING younger than 24 h (still waiting, deleted only with --all): ${fresh}`);
 
   if (!apply) {
     console.log('Nothing deleted.');
   } else {
-    const res = await db.pendingConnection.deleteMany({ where: { status: 'PENDING' } });
-    console.log(`Deleted ${res.count} PENDING requests.`);
+    const count = await wipePendingRequests(db, scope);
+    console.log(`Deleted ${count} PENDING requests.`);
   }
 } finally {
   await db.$disconnect();

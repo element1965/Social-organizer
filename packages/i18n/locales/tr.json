@@ -468,7 +468,10 @@
     "created": {
       "title": "İhtiyacınız gönderildi",
       "body": "Ağınızdaki kişiler bunu tokalaşmalar üzerinden, en yakından başlayarak öğrenir, tutarın her doları için en fazla bir kişi. Bağlantıyı tanıdıklarınıza gönderin: uygulama olmadan da açılır."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefon",
@@ -703,7 +706,9 @@
       "notFoundTitle": "Bağlantı bulunamadı",
       "notFoundText": "Bağlantının tamamının kopyalandığını kontrol et ya da yenisini iste.",
       "retiredTitle": "Bu bağlantı artık çalışmıyor",
-      "retiredText": "Kalıcı bağlantılar kapatıldı. Yeni bir bağlantı isteyin: tek bir kişi için çalışır."
+      "retiredText": "Kalıcı bağlantılar kapatıldı. Yeni bir bağlantı isteyin: tek bir kişi için çalışır.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "İstek gönderildi",
@@ -1675,7 +1680,9 @@
     "noSharedBody": "Biriniz diğerinin ihtiyacına katıldığında, katılım burada görünür.",
     "mute": "Bu kişinin ihtiyaçlarıyla ilgili bana bildirim gönderme",
     "muteHint": "Tanışıklık devam eder. Bu kişinin ihtiyaçlarıyla ilgili bildirimler durur, onları yine buradan açabilirsiniz.",
-    "requestDeclinedFinal": "Bu kişi tanışıklığı onaylamadı, bu yüzden yeni istek gönderilemez."
+    "requestDeclinedFinal": "Bu kişi tanışıklığı onaylamadı, bu yüzden yeni istek gönderilemez.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Sorular ve yanıtlar",

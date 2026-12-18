@@ -474,7 +474,10 @@
     "created": {
       "title": "Sua necessidade foi enviada",
       "body": "As pessoas da sua rede ficam sabendo pelos apertos de mão, primeiro as mais próximas, até uma pessoa por dólar do valor. Envie o link para seus conhecidos: dá para abrir sem o app."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefone",
@@ -710,7 +713,9 @@
       "notFoundTitle": "Link não encontrado",
       "notFoundText": "Verifique se o link foi copiado por inteiro ou peça um novo.",
       "retiredTitle": "Este link não funciona mais",
-      "retiredText": "Os links permanentes foram desativados. Peça um link novo: ele funciona para uma pessoa."
+      "retiredText": "Os links permanentes foram desativados. Peça um link novo: ele funciona para uma pessoa.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Pedido enviado",
@@ -1696,7 +1701,9 @@
     "noSharedBody": "Quando uma das duas pessoas participa de uma necessidade da outra, isso aparece aqui.",
     "mute": "Não me notificar sobre as necessidades desta pessoa",
     "muteHint": "Vocês continuam se conhecendo. As notificações sobre as necessidades desta pessoa param; você pode ativá-las de novo aqui.",
-    "requestDeclinedFinal": "Esta pessoa não confirmou que vocês se conhecem, então não é possível enviar um novo pedido."
+    "requestDeclinedFinal": "Esta pessoa não confirmou que vocês se conhecem, então não é possível enviar um novo pedido.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Perguntas frequentes",

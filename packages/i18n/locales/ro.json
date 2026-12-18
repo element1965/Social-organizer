@@ -474,7 +474,10 @@
     "created": {
       "title": "Nevoia ta a fost trimisă",
       "body": "Oamenii din rețeaua ta află de ea prin strângeri de mână, întâi cei mai apropiați, cel mult o persoană pentru fiecare dolar din sumă. Trimite linkul cunoscuților: se deschide și fără aplicație."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefon",
@@ -710,7 +713,9 @@
       "notFoundTitle": "Linkul nu a fost găsit",
       "notFoundText": "Verifică dacă linkul a fost copiat complet sau cere unul nou.",
       "retiredTitle": "Acest link nu mai funcționează",
-      "retiredText": "Linkurile permanente sunt dezactivate. Cere un link nou: funcționează pentru o singură persoană."
+      "retiredText": "Linkurile permanente sunt dezactivate. Cere un link nou: funcționează pentru o singură persoană.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Cerere trimisă",
@@ -1696,7 +1701,9 @@
     "noSharedBody": "Când unul dintre voi participă la o nevoie a celuilalt, participarea apare aici.",
     "mute": "Nu mă notifica despre nevoile acestei persoane",
     "muteHint": "Cunoștința rămâne. Notificările despre nevoile acestei persoane nu mai vin, le poți porni din nou tot aici.",
-    "requestDeclinedFinal": "Această persoană nu a confirmat cunoștința, așa că nu se poate trimite o cerere nouă."
+    "requestDeclinedFinal": "Această persoană nu a confirmat cunoștința, așa că nu se poate trimite o cerere nouă.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Întrebări și răspunsuri",

@@ -1160,6 +1160,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
 
     if (param?.startsWith('sos_')) {
       const collectionId = param.slice('sos_'.length);
+      // The page shows the Need; a request to the author goes only when the visitor presses its button
       const webAppUrl = `${WEB_APP_URL}/collection/${collectionId}?sos=true`;
 
       console.log(`[TG Bot] /start sos from chat ${chatId}, collectionId: ${collectionId}`);
@@ -1206,8 +1207,8 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
 
       const greeting = name ? `${name}, ` : '';
       const SOS_MSG: Record<string, (g: string, c: string, a: string) => string> = {
-        en: (g, c, a) => `🆘 ${g}<b>${c}</b> reports a Need to the network${a}.\n\nTap the button to see it. <b>${c}</b> will confirm that you know each other.`,
-        ru: (g, c, a) => `🆘 ${g}<b>${c}</b> сообщает сети о потребности${a}.\n\nНажмите кнопку, чтобы её открыть. <b>${c}</b> подтвердит, что вы знакомы.`,
+        en: (g, c, a) => `🆘 ${g}<b>${c}</b> reports a Need to the network${a}.\n\nTap the button to see it. If you know each other in person, you can send a request there, and <b>${c}</b> confirms the acquaintance.`,
+        ru: (g, c, a) => `🆘 ${g}<b>${c}</b> сообщает сети о потребности${a}.\n\nНажмите кнопку, чтобы её открыть. Если вы знакомы лично, там можно отправить заявку, и <b>${c}</b> подтвердит знакомство.`,
       };
       const msgFn = SOS_MSG[lang] ?? SOS_MSG.en!;
       const msgText = msgFn(greeting, creatorName, amountStr);
@@ -1328,7 +1329,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
  * `kind`: 'wave' for messages about a Need (sent first), 'bulk' for mailings to everyone.
  */
 export async function sendTgMessages(
-  messages: Array<{ telegramId: string; text: string; replyMarkup?: TgReplyMarkup }>,
+  messages: Array<{ telegramId: string; text: string; replyMarkup?: TgReplyMarkup; keepOnBlocked?: boolean }>,
   kind: 'wave' | 'bulk' = 'wave',
 ): Promise<void> {
   if (messages.length === 0) return;
@@ -1339,7 +1340,7 @@ export async function sendTgMessages(
     let failed = 0;
     for (const msg of messages) {
       try {
-        const ok = await sendTelegramMessage(msg.telegramId, msg.text, msg.replyMarkup);
+        const ok = await sendTelegramMessage(msg.telegramId, msg.text, msg.replyMarkup, { keepOnBlocked: msg.keepOnBlocked });
         if (ok) sent++; else failed++;
       } catch { failed++; }
     }
@@ -1356,7 +1357,7 @@ export async function sendTgMessages(
     let sent = 0;
     for (const msg of messages) {
       try {
-        const ok = await sendTelegramMessage(msg.telegramId, msg.text, msg.replyMarkup);
+        const ok = await sendTelegramMessage(msg.telegramId, msg.text, msg.replyMarkup, { keepOnBlocked: msg.keepOnBlocked });
         if (ok) sent++;
         if (sent % 25 === 0) await new Promise((r) => setTimeout(r, 1100));
       } catch { /* continue */ }

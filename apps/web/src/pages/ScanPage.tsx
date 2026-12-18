@@ -30,6 +30,8 @@ function errorText(error: unknown): string {
 
 function failureKey(error: unknown): string {
   const message = errorText(error);
+  // My own spent link again, after my request through it expired unanswered (checked before INVITE_EXPIRED)
+  if (message.includes('INVITE_REQUEST_EXPIRED')) return 'invite.dead.expiredText';
   if (message.includes('INVITE_EXPIRED')) return 'add.expired';
   if (/already used/i.test(message)) return 'add.used';
   if (/own invite|connect to yourself/i.test(message)) return 'add.ownCode';
@@ -40,6 +42,7 @@ function failureKey(error: unknown): string {
   // A meeting QR is a request now: the same refusals as a link (declined before, a fresh withdrawal)
   if (message.includes('Request declined')) return 'person.requestDeclinedFinal';
   if (message.includes('REQUEST_COOLDOWN')) return 'person.requestCooldownSoon';
+  if (message.includes('REQUEST_EXPIRED_COOLDOWN')) return 'person.requestExpiredCooldownSoon';
   if (message.includes('INVITE_RETIRED')) return 'add.notFound';
   return 'add.scanError';
 }

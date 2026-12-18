@@ -80,7 +80,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const userId = useAuth((state) => state.userId);
   const resolve = useNicknames();
   const utils = trpc.useUtils();
-  const startedSos = useRef<string | null>(null);
   const { pathname, search, hash, state, key } = useLocation();
   const origin = state as (
     | { needOrigin: 'ask' | 'history' | 'circle' }
@@ -175,8 +174,9 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   });
   const block = trpc.collection.block.useMutation({ ...local, onSuccess: refresh });
   const unblock = trpc.collection.unblock.useMutation({ ...local, onSuccess: refresh });
-  // Started by the page itself after a public-link visit: a request to the author, who confirms the acquaintance.
-  // Nothing connects here, so the network stays as it is; a failure shows on the page with its own Retry.
+  // A visitor who came by a Need link (the bot, the public page, a scanned code) asks the author to confirm the
+  // acquaintance only by pressing the button: nothing is sent on load. Nothing connects here either, so the
+  // network stays as it is; a failure shows on the page with its own Retry.
   const acceptSos = trpc.invite.acceptSos.useMutation({
     ...local,
     onSuccess: () => {
@@ -185,15 +185,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   });
   // A newcomer (first run still pending) is told what happens after their first Participation here, once
   const firstRun = isFirstRunPending(userId);
-
-  useEffect(() => {
-    const data = collection.data;
-    if (!isSos || !data || !userId || data.creatorId === userId) return;
-    const key = `${userId}:${data.id}`;
-    if (startedSos.current === key) return;
-    startedSos.current = key;
-    acceptSos.mutate({ collectionId: data.id });
-  }, [isSos, collection.data, userId, acceptSos]);
 
   const [joinAmount, setJoinAmount] = useState('');
   const [seeded, setSeeded] = useState(false);
@@ -285,6 +276,9 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const canOpenChat = !owner && !!myObl && !needsConfirm && !closed && !held && !editing && isHttpsUrl(chatLink);
   const firstParticipation = createObligation.data;
   const firstHandshake = acceptSos.variables?.collectionId === data.id && acceptSos.data?.firstConnection === true;
+  const sosAnswered = acceptSos.variables?.collectionId === data.id && acceptSos.isSuccess;
+  const askSosAcquaintance = isSos && !!userId && !owner && !sosAnswered && data.status === 'ACTIVE'
+    && connections.isSuccess && !direct.has(data.creatorId);
   const waitsForMe = data.waitingForMe && requestExpiry[0] != null && requestExpiry[0] > Date.now();
   const showAdmin = admin.data?.isAdmin === true && !closed && (data.status === 'ACTIVE' || held);
   const language = i18n.language;
@@ -518,15 +512,33 @@ function CollectionScreen({ id }: { id: string | undefined }) {
         note={showCloseNote ? t('collection.closesNote', { name: firstName(creatorName) }) : null}
       />
 
-      {/* The automatic step after a public-link join failed: say so, with its own way to try again */}
+      {/* Came by a Need link and not yet acquainted with the author: the request goes only on this press */}
+      {askSosAcquaintance ? (
+        <div className="mt-3 rounded-xl bg-surface-2 px-4 py-3">
+          <p className="text-body-s font-semibold text-ink">{t('collection.sosAsk', { name: firstName(creatorName) })}</p>
+          <Button
+            variant="secondary"
+            className="mt-3 w-full"
+            loading={acceptSos.isPending}
+            disabled={offline}
+            onClick={() => acceptSos.mutate({ collectionId: data.id })}
+          >
+            {t('collection.sosAskButton')}
+          </Button>
+        </div>
+      ) : null}
       <ActionError
         error={acceptSos.error}
         onRetry={() => acceptSos.mutate({ collectionId: data.id })}
         retrying={acceptSos.isPending}
       />
-      {acceptSos.variables?.collectionId === data.id && acceptSos.data?.pending ? (
+      {sosAnswered && acceptSos.data?.pending ? (
         <p role="status" className="mt-3 rounded-xl bg-surface-2 px-4 py-3 text-body-s font-semibold text-ink">
           {t('invite.consentSent')} {t('invite.consentSentText', { name: firstName(creatorName) })}
+        </p>
+      ) : sosAnswered && acceptSos.data?.state === 'unavailable' ? (
+        <p role="status" className="mt-3 rounded-xl bg-surface-2 px-4 py-3 text-body-s font-semibold text-ink-muted">
+          {t('collection.sosAskUnavailable')}
         </p>
       ) : null}
 

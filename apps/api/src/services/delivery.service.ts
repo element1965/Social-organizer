@@ -53,6 +53,8 @@ interface Target {
   lang: string;
   newCollections: boolean;
   hasPush: boolean;
+  /** The person picked Telegram themselves. Only then may a blocked bot remove them (removeBlockedUser). */
+  choseTelegram: boolean;
 }
 
 /**
@@ -111,10 +113,19 @@ async function loadTargets(db: PrismaClient, userIds: string[]): Promise<Map<str
       lang: u.language || 'en',
       newCollections: u.notifyNewCollections,
       hasPush,
+      choseTelegram: u.notifyChannel === 'TELEGRAM',
       channel: pickChannel({ notifyChannel: u.notifyChannel as Channel | null, hasPush, telegramId }),
     });
   }
   return map;
+}
+
+/**
+ * A blocked bot removes the person (removeBlockedUser) only when they picked Telegram themselves and the event
+ * is one of their own. Fallback sends (app picked without push, no choice yet) and network reminders only fail.
+ */
+export function keepOnBlockedFor(target: Pick<Target, 'choseTelegram'>, event: Pick<OutgoingEvent, 'kind' | 'allChannels'>): boolean {
+  return !target.choseTelegram || !!event.allChannels || event.kind === 'network';
 }
 
 /** Claims the event for the person; false if it was already delivered (unique key). */
@@ -143,11 +154,12 @@ export function deliverNeedRequestBatch(db: PrismaClient, messages: NeedRequestM
   return runNeedRequestBatch(db, messages.map((msg) => ({
     delivery: msg.delivery,
     send: async (target, refresh) => {
-      const sendTelegram = async (telegramId: string) => ({
+      // keepOnBlocked comes from the routed target: only a person who picked Telegram may be removed on a block
+      const sendTelegram = async ({ telegramId, keepOnBlocked }: { telegramId: string; keepOnBlocked: boolean }) => ({
         channel: 'TELEGRAM' as const,
-        outcome: await sendTelegramMessageOutcome({ ...msg, telegramId }, undefined, { durable: true }),
+        outcome: await sendTelegramMessageOutcome({ ...msg, telegramId }, undefined, { durable: true, keepOnBlocked }),
       });
-      if (target.channel === 'TELEGRAM') return sendTelegram(target.telegramId);
+      if (target.channel === 'TELEGRAM') return sendTelegram(target);
 
       let authorizedPush = false;
       const { userId, notice } = msg.delivery;
@@ -162,7 +174,7 @@ export function deliverNeedRequestBatch(db: PrismaClient, messages: NeedRequestM
       let outcome = await sendPush(target.lang);
       // Settings may have changed again while the push service loaded device endpoints.
       const current = authorizedPush ? undefined : await refresh();
-      if (current?.channel === 'TELEGRAM') return sendTelegram(current.telegramId);
+      if (current?.channel === 'TELEGRAM') return sendTelegram(current);
       if (current?.channel === 'APP') {
         // A reachable app target can have a replacement device that the first lookup missed.
         outcome = await sendPush(current.lang);
@@ -254,7 +266,8 @@ export async function deliverMany(
         outcomes.set(userId, 'duplicate');
         continue;
       }
-      if (tgCopy && target.telegramId) tgMessages.push({ telegramId: target.telegramId, ...tgCopy });
+      // Sent whatever the person picked, so a blocked bot must never remove them
+      if (tgCopy && target.telegramId) tgMessages.push({ telegramId: target.telegramId, ...tgCopy, keepOnBlocked: true });
       if (target.hasPush) {
         const payload = event.push(target.lang);
         const k = JSON.stringify(payload);
@@ -275,7 +288,7 @@ export async function deliverMany(
 
     const delivery = needNotice ? { userId, eventKey: event.key, notice: needNotice } : undefined;
     if (tgMessage && target.telegramId) {
-      tgMessages.push({ telegramId: target.telegramId, ...tgMessage, delivery });
+      tgMessages.push({ telegramId: target.telegramId, ...tgMessage, delivery, keepOnBlocked: keepOnBlockedFor(target, event) });
     } else if (delivery) {
       const result = await runNeedDelivery(db, delivery, 'APP', async (beforeHandoff) =>
         (await sendPushNotification(db, [userId], event.push(target.lang), beforeHandoff)).get(userId) ?? 'retired');
@@ -314,7 +327,7 @@ export async function deliverMany(
   for (const [i, msg] of tgMessages.entries()) {
     const delivery = msg.delivery!;
     outcomes.set(delivery.userId, await runNeedDelivery(
-      db, delivery, 'TELEGRAM', (beforeHandoff) => sendTelegramMessageOutcome(msg, beforeHandoff),
+      db, delivery, 'TELEGRAM', (beforeHandoff) => sendTelegramMessageOutcome(msg, beforeHandoff, { keepOnBlocked: !!msg.keepOnBlocked }),
     ));
     if ((i + 1) % 25 === 0) await new Promise((r) => setTimeout(r, 1050));
   }

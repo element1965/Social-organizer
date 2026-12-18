@@ -35,10 +35,26 @@ export const REQUEST_ERRORS = {
   limitSelf: 'CONNECTION_LIMIT_SELF',
   limitOther: 'CONNECTION_LIMIT_OTHER',
   expired: 'REQUEST_EXPIRED',
+  /** The sender's earlier request expired unanswered; a direct path waits EXPIRED_REQUEST_COOLDOWN_DAYS */
+  expiredCooldown: 'REQUEST_EXPIRED_COOLDOWN',
 } as const;
 
 /** An unconfirmed request is deleted after this long (worker), and every read ignores it before that. */
 export const PENDING_REQUEST_TTL_MS = PENDING_REQUEST_TTL_HOURS * 60 * 60 * 1000;
+
+/**
+ * After a request expires unanswered, its sender cannot ask the same person again through a direct path
+ * (person page, suggestions, an old reusable link, a Need link) for this long. A fresh one-time link or meeting
+ * QR from the other person still works: that is their own new invitation. The expired row stays (hidden from
+ * every read by livePendingWhere) as the trace, and the worker deletes it once this cooldown is over.
+ */
+export const EXPIRED_REQUEST_COOLDOWN_DAYS = 7;
+export const EXPIRED_REQUEST_COOLDOWN_MS = EXPIRED_REQUEST_COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
+
+/** When the sender of an expired request may ask the same person again through a direct path. */
+export function expiredCooldownUntil(row: { createdAt: Date }): number {
+  return row.createdAt.getTime() + PENDING_REQUEST_TTL_MS + EXPIRED_REQUEST_COOLDOWN_MS;
+}
 
 /** Requests created before this moment have expired. */
 export function pendingCutoff(now = Date.now()): Date {
@@ -55,11 +71,14 @@ export function isExpiredPending(row: { status: string; createdAt: Date }, now =
 }
 
 /**
- * Deletes unconfirmed requests older than PENDING_REQUEST_TTL_MS, so they leave feeds and badges and never
- * block a new request. Run by the pending-expire worker; safe to call any time.
+ * Deletes unconfirmed requests whose expiry cooldown is over (older than PENDING_REQUEST_TTL_MS plus
+ * EXPIRED_REQUEST_COOLDOWN_MS). Expired requests leave feeds and badges at once through livePendingWhere; until
+ * this deletes them they only hold the cooldown. Run by the pending-expire worker; safe to call any time.
  */
 export async function expirePendingRequests(db: PrismaClient, now = Date.now()): Promise<number> {
-  const res = await db.pendingConnection.deleteMany({ where: { status: 'PENDING', createdAt: { lte: pendingCutoff(now) } } });
+  const res = await db.pendingConnection.deleteMany({
+    where: { status: 'PENDING', createdAt: { lte: pendingCutoff(now - EXPIRED_REQUEST_COOLDOWN_MS) } },
+  });
   return res.count;
 }
 
@@ -213,8 +232,7 @@ export async function respondToConnectionRequest(
   if (!pending) throw new TRPCError({ code: 'NOT_FOUND', message: REQUEST_ERRORS.notFound });
   if (pending.toUserId !== actorId) throw new TRPCError({ code: 'FORBIDDEN', message: REQUEST_ERRORS.forbidden });
   if (isExpiredPending(pending)) {
-    // Past 24 hours: gone, as if the worker had already deleted it
-    await db.pendingConnection.deleteMany({ where: { id: pending.id, status: 'PENDING' } });
+    // Past 24 hours: answered as gone. The row stays as the sender's cooldown trace (expirePendingRequests).
     throw new TRPCError({ code: 'NOT_FOUND', message: REQUEST_ERRORS.expired });
   }
 
@@ -281,6 +299,8 @@ export function cooldownUntil(resolvedAt: Date | null): number {
  *
  * - An earlier request the person declined: not asked again (SO-45, one notice per request). CONFLICT.
  * - An earlier request withdrawn less than a day ago: TOO_MANY_REQUESTS, against send/withdraw loops.
+ * - An earlier request that expired unanswered: TOO_MANY_REQUESTS for EXPIRED_REQUEST_COOLDOWN_DAYS, unless
+ *   `ownerInvited` (the other person's one-time link or meeting QR).
  * - Any other earlier row (withdrawn long ago, accepted and the connection removed since) makes room for a
  *   new row, so the request gets a new id and with it its own notification and a fresh place in the feed.
  *
@@ -291,13 +311,23 @@ export async function openConnectionRequest(
   fromUserId: string,
   toUserId: string,
   source: ConnectionSource,
-  options?: { viaCollectionId?: string },
+  options?: {
+    viaCollectionId?: string;
+    /**
+     * The request answers the other person's own one-time link or meeting QR (their new invitation), so an
+     * earlier expired request from this sender does not hold it back.
+     */
+    ownerInvited?: boolean;
+  },
 ): Promise<{ id: string } | null> {
   const previous = await db.pendingConnection.findUnique({
     where: { fromUserId_toUserId: { fromUserId, toUserId } },
   });
-  // An expired request the worker has not deleted yet makes room for a new one, like an old row
   if (previous?.status === 'PENDING' && !isExpiredPending(previous)) return null;
+  // The sender's earlier request expired unanswered: no new one by a direct path until the cooldown is over
+  if (previous?.status === 'PENDING' && !options?.ownerInvited && expiredCooldownUntil(previous) > Date.now()) {
+    throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: REQUEST_ERRORS.expiredCooldown });
+  }
   if (previous?.status === 'REJECTED') {
     throw new TRPCError({ code: 'CONFLICT', message: 'Request declined' });
   }

@@ -492,7 +492,10 @@
     "created": {
       "title": "تم إرسال احتياجك",
       "body": "يعلم به أشخاص شبكتك عبر المصافحات، الأقرب أولًا, وبحد أقصى شخص واحد لكل دولار من المبلغ. أرسل الرابط إلى معارفك: يمكن فتحه دون التطبيق."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "الهاتف",
@@ -731,7 +734,9 @@
       "notFoundTitle": "الرابط غير موجود",
       "notFoundText": "تأكد من نسخ الرابط كاملًا، أو اطلب رابطًا جديدًا.",
       "retiredTitle": "هذا الرابط لم يعد يعمل",
-      "retiredText": "الروابط الدائمة متوقفة. اطلب رابطًا جديدًا: يصلح لشخص واحد."
+      "retiredText": "الروابط الدائمة متوقفة. اطلب رابطًا جديدًا: يصلح لشخص واحد.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "تم إرسال الطلب",
@@ -1759,7 +1764,9 @@
     "noSharedBody": "عندما يشارك أيٌّ منكما في احتياج الآخر، يظهر ذلك هنا.",
     "mute": "لا تُرسل إليّ إشعارات عن احتياجات هذا الشخص",
     "muteHint": "تبقى المعرفة قائمة. ستتوقف إشعارات احتياجات هذا الشخص، ويمكنك إعادة تفعيلها من هنا.",
-    "requestDeclinedFinal": "لم يؤكّد هذا الشخص المعرفة، لذلك لا يمكن إرسال طلب جديد."
+    "requestDeclinedFinal": "لم يؤكّد هذا الشخص المعرفة، لذلك لا يمكن إرسال طلب جديد.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "أسئلة وأجوبة",

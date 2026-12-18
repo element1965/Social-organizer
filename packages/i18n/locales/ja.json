@@ -462,7 +462,10 @@
     "created": {
       "title": "ニーズを送りました",
       "body": "ネットワークの人たちには、握手に沿って近い人から順に、金額1ドルにつき最大1人に知らせが届きます。知り合いにリンクを送りましょう。アプリがなくても開けます。"
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "電話番号",
@@ -696,7 +699,9 @@
       "notFoundTitle": "リンクが見つかりません",
       "notFoundText": "リンクが最後までコピーされているか確認するか、新しいリンクを頼んでください。",
       "retiredTitle": "このリンクはもう使えません",
-      "retiredText": "固定リンクは使えなくなりました。新しいリンクを頼んでください。新しいリンクは1人だけ使えます。"
+      "retiredText": "固定リンクは使えなくなりました。新しいリンクを頼んでください。新しいリンクは1人だけ使えます。",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "リクエストを送りました",
@@ -1654,7 +1659,9 @@
     "noSharedBody": "どちらかが相手のニーズに参加すると、ここに表示されます。",
     "mute": "この人のニーズを通知しない",
     "muteHint": "知り合いの関係はそのままです。この人のニーズの通知は届かなくなります。ここからまたオンにできます。",
-    "requestDeclinedFinal": "この人は知り合いであることを確認しなかったため、新しいリクエストは送れません。"
+    "requestDeclinedFinal": "この人は知り合いであることを確認しなかったため、新しいリクエストは送れません。",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "よくある質問",

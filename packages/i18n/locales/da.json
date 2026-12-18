@@ -468,7 +468,10 @@
     "created": {
       "title": "Dit behov er sendt",
       "body": "Folk i dit netværk hører om det via håndtryk, de nærmeste først, op til én person for hver dollar af beløbet. Send linket til folk, du kender: de kan åbne det uden appen."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefon",
@@ -703,7 +706,9 @@
       "notFoundTitle": "Linket blev ikke fundet",
       "notFoundText": "Tjek, at hele linket er kopieret, eller bed om et nyt.",
       "retiredTitle": "Dette link virker ikke længere",
-      "retiredText": "Permanente links er slået fra. Bed om et nyt link: det virker for én person."
+      "retiredText": "Permanente links er slået fra. Bed om et nyt link: det virker for én person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Anmodning sendt",
@@ -1675,7 +1680,9 @@
     "noSharedBody": "Når en af jer deltager i den andens behov, vises det her.",
     "mute": "Giv mig ikke besked om denne persons behov",
     "muteHint": "I er stadig bekendte. Notifikationer om denne persons behov stopper; du kan slå dem til igen her.",
-    "requestDeclinedFinal": "Denne person har ikke bekræftet bekendtskabet, så du kan ikke sende en ny anmodning."
+    "requestDeclinedFinal": "Denne person har ikke bekræftet bekendtskabet, så du kan ikke sende en ny anmodning.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Spørgsmål og svar",

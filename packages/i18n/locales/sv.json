@@ -468,7 +468,10 @@
     "created": {
       "title": "Ditt behov är skickat",
       "body": "Personer i ditt nätverk får veta om det via handslag, de närmaste först, högst en person per dollar av beloppet. Skicka länken till dem du känner: den går att öppna utan appen."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefon",
@@ -703,7 +706,9 @@
       "notFoundTitle": "Länken hittades inte",
       "notFoundText": "Kontrollera att hela länken kopierades, eller be om en ny.",
       "retiredTitle": "Den här länken fungerar inte längre",
-      "retiredText": "Permanenta länkar är avstängda. Be om en ny länk: den fungerar för en person."
+      "retiredText": "Permanenta länkar är avstängda. Be om en ny länk: den fungerar för en person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Förfrågan skickad",
@@ -1675,7 +1680,9 @@
     "noSharedBody": "När en av er deltar i den andras behov visas det här.",
     "mute": "Avisera mig inte om den här personens behov",
     "muteHint": "Bekantskapen finns kvar. Aviseringar om den här personens behov upphör; du kan slå på dem igen här.",
-    "requestDeclinedFinal": "Den här personen bekräftade inte bekantskapen, så du kan inte skicka en ny förfrågan."
+    "requestDeclinedFinal": "Den här personen bekräftade inte bekantskapen, så du kan inte skicka en ny förfrågan.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Frågor och svar",

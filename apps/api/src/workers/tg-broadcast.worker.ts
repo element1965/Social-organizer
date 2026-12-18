@@ -9,6 +9,8 @@ export interface TgBroadcastMessage {
   text: string;
   replyMarkup?: TgReplyMarkup;
   delivery?: NeedDelivery;
+  /** Telegram is not the person's own stored choice: a blocked bot only fails the send, it never removes them */
+  keepOnBlocked?: boolean;
 }
 
 export function isNeedRequestMessage(msg: TgBroadcastMessage): msg is NeedRequestMessage {
@@ -35,9 +37,10 @@ export async function processTgBroadcast(job: Job<{ messages: TgBroadcastMessage
     const [requestResults, otherResults] = await Promise.all([
       requests.length ? deliverNeedRequestBatch(getDb(), requests) : [],
       Promise.allSettled(others.map(async (msg) => {
-        if (!msg.delivery) return await sendTelegramMessage(msg.telegramId, msg.text, msg.replyMarkup) ? 'sent' : 'retry';
+        const keepOnBlocked = !!msg.keepOnBlocked;
+        if (!msg.delivery) return await sendTelegramMessage(msg.telegramId, msg.text, msg.replyMarkup, { keepOnBlocked }) ? 'sent' : 'retry';
         return runNeedDelivery(
-          getDb(), msg.delivery, 'TELEGRAM', (beforeHandoff) => sendTelegramMessageOutcome(msg, beforeHandoff),
+          getDb(), msg.delivery, 'TELEGRAM', (beforeHandoff) => sendTelegramMessageOutcome(msg, beforeHandoff, { keepOnBlocked }),
         );
       })),
     ]);

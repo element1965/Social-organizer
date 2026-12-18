@@ -5,16 +5,45 @@ import { randomBytes } from 'crypto';
 import { router, publicProcedure, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { sendPendingNotification } from '../services/notification.service.js';
-import { respondToConnectionRequest, lockConnectionPair, openConnectionRequest, assertConnectionSlots, countLiveConnections, livePendingWhere } from '../services/connection-request.service.js';
+import { respondToConnectionRequest, lockConnectionPair, openConnectionRequest, assertConnectionSlots, countLiveConnections, isExpiredPending, livePendingWhere } from '../services/connection-request.service.js';
 import { sendTelegramMessage, type TgReplyMarkup } from '../services/telegram-bot.service.js';
 import { translateWithCache } from '../services/translate.service.js';
 import { INVITE_SRC_PARAMS, linkSource, type ConnectionSource } from '@so/shared';
-import { hit, MINUTE } from '../services/rate-limit.service.js';
+import { hit, HOUR, MINUTE } from '../services/rate-limit.service.js';
 import { transactionWithRetry } from '../lib/tx-retry.js';
 
 const INVITE_EXPIRED_MESSAGE = 'INVITE_EXPIRED: This invite has expired';
+
+/** Per-user limits per hour on the invite write paths (in-memory, like the other routers' limits). */
+export const INVITE_GENERATE_PER_HOUR = 30;
+/** Meeting QR tokens (with ttl) rotate every minute while the QR screen is open: their own, larger bucket */
+export const INVITE_QR_PER_HOUR = 240;
+export const INVITE_ACCEPT_PER_HOUR = 20;
+export const INVITE_ACCEPT_SOS_PER_HOUR = 20;
+const INVITE_RATE_LIMITED = 'INVITE_RATE_LIMITED';
+
+function limitPerHour(key: string, max: number): void {
+  if (!hit(key, max, HOUR)) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: INVITE_RATE_LIMITED });
+}
 /** An old reusable personal link after LEGACY_SLUG_INVITES was switched off */
 const LEGACY_INVITE_RETIRED = 'INVITE_RETIRED';
+/** The person's own one-time link again, after their request through it expired unanswered: ask for a new one */
+const INVITE_REQUEST_EXPIRED = 'INVITE_REQUEST_EXPIRED';
+
+/**
+ * The person who used a one-time link opens it again: is their request still waiting, did it expire unanswered
+ * (still a PENDING row past the TTL, or already deleted by the worker), or was it answered or withdrawn.
+ * Called only when the two are not connected.
+ */
+async function ownReplayState(db: PrismaClient, userId: string, inviterId: string): Promise<'waiting' | 'expired' | 'spent'> {
+  const mine = await db.pendingConnection.findUnique({
+    where: { fromUserId_toUserId: { fromUserId: userId, toUserId: inviterId } },
+    select: { status: true, createdAt: true },
+  });
+  if (!mine) return 'expired';
+  if (mine.status !== 'PENDING') return 'spent';
+  return isExpiredPending(mine) ? 'expired' : 'waiting';
+}
 
 /** Marks a one-time token as used by this person (a repeat by the same person keeps the first time). */
 async function claimInvite(db: PrismaClient, id: string, userId: string, usedAt: Date | null): Promise<void> {
@@ -22,6 +51,11 @@ async function claimInvite(db: PrismaClient, id: string, userId: string, usedAt:
     where: { id, OR: [{ usedById: null }, { usedById: userId }] },
     data: { usedById: userId, usedAt: usedAt ?? new Date() },
   });
+}
+
+async function isConnected(db: PrismaClient, a: string, b: string): Promise<boolean> {
+  const [userAId, userBId] = [a, b].sort() as [string, string];
+  return !!(await db.connection.findUnique({ where: { userAId_userBId: { userAId, userBId } }, select: { userAId: true } }));
 }
 
 export const inviteRouter = router({
@@ -33,6 +67,8 @@ export const inviteRouter = router({
   generate: protectedProcedure
     .input(z.object({ ttl: z.number().int().min(10).max(24 * 60 * 60).optional() }).optional())
     .mutation(async ({ ctx, input }) => {
+      if (input?.ttl) limitPerHour('invite-generate-qr:' + ctx.userId, INVITE_QR_PER_HOUR);
+      else limitPerHour('invite-generate:' + ctx.userId, INVITE_GENERATE_PER_HOUR);
       const token = randomBytes(16).toString('hex');
       const expiresAt = input?.ttl ? new Date(Date.now() + input.ttl * 1000) : null;
       const invite = await ctx.db.inviteLink.create({
@@ -108,6 +144,7 @@ export const inviteRouter = router({
       src: z.enum(INVITE_SRC_PARAMS).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
+      limitPerHour('invite-accept:' + ctx.userId, INVITE_ACCEPT_PER_HOUR);
       const invite = await ctx.db.inviteLink.findUnique({ where: { token: input.token } });
 
       let inviterId: string;
@@ -155,14 +192,12 @@ export const inviteRouter = router({
         return { success: true, alreadyConnected: true, connectedWith: inviterId };
       }
 
-      // My own token again (another device, after sign-in): my request still waits, or the token is spent
+      // My own token again (another device, after sign-in): my request still waits, it expired unanswered
+      // (the link is dead for me: ask for a new one), or the token is spent
       if (invite?.usedById === ctx.userId) {
-        const mine = await ctx.db.pendingConnection.findFirst({
-          where: livePendingWhere({ fromUserId: ctx.userId, toUserId: inviterId }),
-          select: { id: true },
-        });
-        if (mine) return { success: true, pending: true, connectedWith: inviterId };
-        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invite already used' });
+        const replay = await ownReplayState(ctx.db, ctx.userId, inviterId);
+        if (replay === 'waiting') return { success: true, pending: true, connectedWith: inviterId };
+        throw new TRPCError({ code: 'BAD_REQUEST', message: replay === 'expired' ? INVITE_REQUEST_EXPIRED : 'Invite already used' });
       }
 
       // The inviter already asked me (a request from their side): pressing "We know each other" confirms it
@@ -194,7 +229,8 @@ export const inviteRouter = router({
           select: { id: true },
         });
         if (crossed) return { reverseId: crossed.id };
-        return { created: await openConnectionRequest(tx, ctx.userId, inviterId, source) };
+        // The owner's own one-time link or QR is their new invitation: an earlier expired request does not block it
+        return { created: await openConnectionRequest(tx, ctx.userId, inviterId, source, { ownerInvited: !!invite }) };
       });
       if (opened.reverseId) {
         await respondToConnectionRequest(ctx.db, opened.reverseId, ctx.userId, 'accept');
@@ -208,7 +244,8 @@ export const inviteRouter = router({
         where: { id: ctx.userId },
         select: { name: true, onboardingCompleted: true, language: true, platformAccounts: { where: { platform: 'TELEGRAM' }, select: { platformId: true } } },
       });
-      sendPendingNotification(ctx.db, inviterId, 'invited', applicant?.name || '', undefined, created.id).catch(() => {});
+      // An old reusable link was not sent to this person now: the ordinary request notice, not "invitation accepted"
+      sendPendingNotification(ctx.db, inviterId, invite ? 'invited' : 'new', applicant?.name || '', undefined, created.id).catch(() => {});
 
       // Immediate CTA: if user hasn't completed onboarding, send TG message (fire-and-forget)
       if (applicant && !applicant.onboardingCompleted) {
@@ -240,7 +277,8 @@ export const inviteRouter = router({
             const markup: TgReplyMarkup = {
               inline_keyboard: [[{ text: `📱 ${btnText}`, web_app: { url: WEB_APP_URL } }]],
             };
-            await sendTelegramMessage(tgAccount.platformId, text, markup);
+            // Not a channel the person picked: a blocked bot must not remove them
+            await sendTelegramMessage(tgAccount.platformId, text, markup, { keepOnBlocked: true });
           })().catch(() => {});
         }
       }
@@ -257,6 +295,7 @@ export const inviteRouter = router({
   acceptSos: protectedProcedure
     .input(z.object({ collectionId: z.string() }))
     .mutation(async ({ ctx, input }) => {
+      limitPerHour('invite-accept-sos:' + ctx.userId, INVITE_ACCEPT_SOS_PER_HOUR);
       const collection = await ctx.db.collection.findUnique({
         where: { id: input.collectionId },
         select: { id: true, creatorId: true, status: true, creator: { select: { deletedAt: true } } },
@@ -353,6 +392,10 @@ export const inviteRouter = router({
           token: invite.token,
           inviterId: invite.inviterId,
           usedById: invite.usedById ? (invite.usedById === ctx.userId ? invite.usedById : 'someone-else') : null,
+          // The current user used it and their request expired unanswered: the link is dead for them too
+          requestExpired: !!ctx.userId && invite.usedById === ctx.userId
+            && !(await isConnected(ctx.db, ctx.userId, invite.inviterId))
+            && (await ownReplayState(ctx.db, ctx.userId, invite.inviterId)) === 'expired',
           usedAt: invite.usedAt,
           createdAt: invite.createdAt,
           expired,
@@ -381,6 +424,7 @@ export const inviteRouter = router({
           token: input.token,
           inviterId: user.id,
           usedById: null,
+          requestExpired: false,
           usedAt: null,
           createdAt: new Date(),
           inPersonUntil: null,

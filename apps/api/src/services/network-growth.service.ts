@@ -94,16 +94,28 @@ export interface GrowthSummary {
   availableAt: string | null;
 }
 
+/** Of these people, those who muted the sender (IgnoreEntry from them to the sender): no reminder from the sender reaches them. */
+async function mutedSender(db: PrismaClient, ids: string[], senderId: string): Promise<Set<string>> {
+  if (ids.length === 0) return new Set();
+  const rows = await db.ignoreEntry.findMany({
+    where: { fromUserId: { in: ids }, toUserId: senderId },
+    select: { fromUserId: true },
+  });
+  return new Set(rows.map((r) => r.fromUserId));
+}
+
 export async function growthSummary(db: PrismaClient, viewerId: string, now = new Date()): Promise<GrowthSummary> {
   const counts = await firstHandshakeGrowth(db, viewerId);
   const people = [...counts.entries()].map(([userId, newForYou]) => ({ userId, newForYou }));
   const quietIds = people.filter((p) => p.newForYou === 0).map((p) => p.userId);
-  const [reminded, availableAt] = await Promise.all([recentlyReminded(db, quietIds, now), remindAvailableAt(db, viewerId, now)]);
+  const [reminded, availableAt, muted] = await Promise.all([
+    recentlyReminded(db, quietIds, now), remindAvailableAt(db, viewerId, now), mutedSender(db, quietIds, viewerId),
+  ]);
   return {
     people,
     total: people.length,
     quiet: quietIds.length,
-    remindable: quietIds.filter((id) => !reminded.has(id)).length,
+    remindable: quietIds.filter((id) => !reminded.has(id) && !muted.has(id)).length,
     availableAt: availableAt?.toISOString() ?? null,
   };
 }
@@ -130,7 +142,7 @@ export type RemindResult =
 
 /**
  * "Remind them": the server finds the quiet people again (the client sends no ids), skips those reminded in
- * the last 7 days, claims the sender's week, and hands one message per person to their channel.
+ * the last 7 days and those who muted the sender, claims the sender's week, and hands one message per person to their channel.
  * A press that would reach nobody does not use up the sender's week.
  */
 export async function remindQuietPeople(db: PrismaClient, senderId: string, now = new Date()): Promise<RemindResult> {
@@ -139,8 +151,9 @@ export async function remindQuietPeople(db: PrismaClient, senderId: string, now 
 
   const counts = await firstHandshakeGrowth(db, senderId);
   const quiet = [...counts.entries()].filter(([, n]) => n === 0).map(([id]) => id);
-  const reminded = await recentlyReminded(db, quiet, now);
-  const targets = quiet.filter((id) => !reminded.has(id));
+  const [reminded, muted] = await Promise.all([recentlyReminded(db, quiet, now), mutedSender(db, quiet, senderId)]);
+  // A person who muted the sender gets no reminder from them, and it does not use up their 7 days
+  const targets = quiet.filter((id) => !reminded.has(id) && !muted.has(id));
   if (targets.length === 0) return { status: 'nobody' };
 
   const windowStart = new Date(now.getTime() - REMIND_WINDOW_MS);

@@ -462,7 +462,10 @@
     "created": {
       "title": "Kebutuhan Anda sudah dikirim",
       "body": "Orang di jaringan Anda mengetahuinya lewat jabat tangan, yang terdekat lebih dulu, maksimal satu orang per dolar dari jumlahnya. Kirim tautannya ke kenalan Anda: tautan bisa dibuka tanpa aplikasi."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telepon",
@@ -696,7 +699,9 @@
       "notFoundTitle": "Tautan tidak ditemukan",
       "notFoundText": "Pastikan tautan disalin lengkap, atau minta tautan baru.",
       "retiredTitle": "Tautan ini sudah tidak berlaku",
-      "retiredText": "Tautan permanen sudah dinonaktifkan. Mintalah tautan baru: tautan itu berlaku untuk satu orang."
+      "retiredText": "Tautan permanen sudah dinonaktifkan. Mintalah tautan baru: tautan itu berlaku untuk satu orang.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Permintaan terkirim",
@@ -1654,7 +1659,9 @@
     "noSharedBody": "Jika salah satu dari Anda berpartisipasi dalam kebutuhan yang lain, partisipasi itu muncul di sini.",
     "mute": "Jangan beri tahu saya tentang kebutuhan orang ini",
     "muteHint": "Perkenalan tetap ada. Notifikasi tentang kebutuhan orang ini berhenti; Anda bisa menyalakannya lagi di sini.",
-    "requestDeclinedFinal": "Orang ini tidak mengonfirmasi perkenalan, jadi permintaan baru tidak bisa dikirim."
+    "requestDeclinedFinal": "Orang ini tidak mengonfirmasi perkenalan, jadi permintaan baru tidak bisa dikirim.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Pertanyaan dan jawaban",

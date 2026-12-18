@@ -1,5 +1,6 @@
 import type { Job } from 'bullmq';
 import { getDb } from '@so/db';
+import { livePendingWhere } from '../services/connection-request.service.js';
 import {
   checkChatExists,
   removeBlockedUser,
@@ -9,8 +10,11 @@ import {
 } from '../services/telegram-bot.service.js';
 
 /**
- * Every hour: find all PENDING connections, check if any involved user
- * has blocked the bot via TG getChat API, and hard-delete blocked users.
+ * Every hour: find all live PENDING connections, check if any involved user
+ * has blocked the bot via TG getChat API, and remove blocked users (removeBlockedUser).
+ * Only people for whom Telegram is the channel are checked: they picked it, or picked nothing and have no
+ * app push. Someone who uses the app (picked it, or has push) is never removed for a blocked bot, since
+ * QR scans and Need links now open requests to people who may never have chosen Telegram.
  */
 /** Above this many removals in one run something is wrong (rate limit, outage) — stop. */
 const MAX_REMOVALS_PER_RUN = 3;
@@ -22,7 +26,7 @@ export async function processCleanupBlockedPending(_job: Job): Promise<void> {
   try {
     // Load all PENDING connections
     const pending = await db.pendingConnection.findMany({
-      where: { status: 'PENDING' },
+      where: livePendingWhere(),
       select: { fromUserId: true, toUserId: true },
     });
 
@@ -38,11 +42,17 @@ export async function processCleanupBlockedPending(_job: Job): Promise<void> {
       userIds.add(p.toUserId);
     }
 
-    // Load TG platformIds for these users
+    // Load TG platformIds for these users, only where Telegram is the person's channel
     const accounts = await db.platformAccount.findMany({
       where: {
         platform: 'TELEGRAM',
         userId: { in: [...userIds] },
+        user: {
+          OR: [
+            { notifyChannel: 'TELEGRAM' },
+            { notifyChannel: null, pushSubscriptions: { none: {} }, nativePushTokens: { none: {} } },
+          ],
+        },
       },
       select: { userId: true, platformId: true },
     });

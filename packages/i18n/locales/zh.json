@@ -462,7 +462,10 @@
     "created": {
       "title": "你的需求已发出",
       "body": "消息沿着握手传给你网络中的人，由近及远，每 1 美元最多通知一人。把链接发给熟人：不装应用也能打开。"
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "电话",
@@ -696,7 +699,9 @@
       "notFoundTitle": "未找到链接",
       "notFoundText": "请检查链接是否完整复制，或索取新链接。",
       "retiredTitle": "这个链接已失效",
-      "retiredText": "长期链接已停用。请索取一个新链接：它只对一个人有效。"
+      "retiredText": "长期链接已停用。请索取一个新链接：它只对一个人有效。",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "请求已发送",
@@ -1654,7 +1659,9 @@
     "noSharedBody": "当你们中的一人参与对方的需求时，这里会显示这次参与。",
     "mute": "不再通知我此人的需求",
     "muteHint": "相识关系保留。此人需求的通知会停止，你可以在这里重新开启。",
-    "requestDeclinedFinal": "此人没有确认相识，所以不能再发送新申请。"
+    "requestDeclinedFinal": "此人没有确认相识，所以不能再发送新申请。",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "常见问题",

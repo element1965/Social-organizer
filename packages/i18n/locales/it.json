@@ -474,7 +474,10 @@
     "created": {
       "title": "Il tuo bisogno è partito",
       "body": "Le persone della tua rete lo vengono a sapere attraverso le strette di mano, prima le più vicine, fino a una persona per ogni dollaro dell’importo. Manda il link ai tuoi conoscenti: si apre anche senza l'app."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefono",
@@ -710,7 +713,9 @@
       "notFoundTitle": "Link non trovato",
       "notFoundText": "Controlla che il link sia stato copiato per intero oppure chiedine uno nuovo.",
       "retiredTitle": "Questo link non funziona più",
-      "retiredText": "I link permanenti sono disattivati. Chiedi un nuovo link: vale per una sola persona."
+      "retiredText": "I link permanenti sono disattivati. Chiedi un nuovo link: vale per una sola persona.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Richiesta inviata",
@@ -1696,7 +1701,9 @@
     "noSharedBody": "Quando una persona partecipa a un bisogno dell’altra, la partecipazione appare qui.",
     "mute": "Non avvisarmi dei bisogni di questa persona",
     "muteHint": "La conoscenza resta. Le notifiche sui bisogni di questa persona non arriveranno più; puoi riattivarle qui.",
-    "requestDeclinedFinal": "Questa persona non ha confermato la conoscenza, quindi non puoi inviare una nuova richiesta."
+    "requestDeclinedFinal": "Questa persona non ha confermato la conoscenza, quindi non puoi inviare una nuova richiesta.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Domande e risposte",

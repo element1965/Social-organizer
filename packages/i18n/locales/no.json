@@ -468,7 +468,10 @@
     "created": {
       "title": "Behovet ditt er sendt",
       "body": "Folk i nettverket ditt får høre om det via håndtrykk, de nærmeste først, opptil én person per dollar av beløpet. Send lenken til folk du kjenner: den kan åpnes uten appen."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefon",
@@ -703,7 +706,9 @@
       "notFoundTitle": "Fant ikke lenken",
       "notFoundText": "Sjekk at hele lenken ble kopiert, eller be om en ny.",
       "retiredTitle": "Denne lenken virker ikke lenger",
-      "retiredText": "Faste lenker er slått av. Be om en ny lenke: den virker for én person."
+      "retiredText": "Faste lenker er slått av. Be om en ny lenke: den virker for én person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Forespørsel sendt",
@@ -1675,7 +1680,9 @@
     "noSharedBody": "Når én av dere deltar i den andres behov, vises det her.",
     "mute": "Ikke varsle meg om behovene til denne personen",
     "muteHint": "Bekjentskapet består. Varsler om behovene til denne personen stopper; du kan slå dem på igjen her.",
-    "requestDeclinedFinal": "Denne personen bekreftet ikke bekjentskapet, så du kan ikke sende en ny forespørsel."
+    "requestDeclinedFinal": "Denne personen bekreftet ikke bekjentskapet, så du kan ikke sende en ny forespørsel.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Spørsmål og svar",

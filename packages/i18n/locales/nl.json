@@ -468,7 +468,10 @@
     "created": {
       "title": "Je behoefte is verstuurd",
       "body": "Mensen in je netwerk horen ervan via handdrukken, de dichtstbijzijnden eerst, maximaal één persoon per dollar van het bedrag. Stuur de link naar mensen die je kent: hij opent ook zonder de app."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefoon",
@@ -703,7 +706,9 @@
       "notFoundTitle": "Link niet gevonden",
       "notFoundText": "Controleer of de hele link is gekopieerd, of vraag om een nieuwe.",
       "retiredTitle": "Deze link werkt niet meer",
-      "retiredText": "Vaste links zijn uitgeschakeld. Vraag om een nieuwe link: die werkt voor één persoon."
+      "retiredText": "Vaste links zijn uitgeschakeld. Vraag om een nieuwe link: die werkt voor één persoon.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Verzoek verzonden",
@@ -1675,7 +1680,9 @@
     "noSharedBody": "Als een van jullie deelneemt aan een behoefte van de ander, verschijnt dat hier.",
     "mute": "Geen meldingen over de behoeften van deze persoon",
     "muteHint": "De kennismaking blijft. Meldingen over de behoeften van deze persoon stoppen; je kunt ze hier weer aanzetten.",
-    "requestDeclinedFinal": "Deze persoon heeft de kennismaking niet bevestigd, dus een nieuw verzoek sturen kan niet."
+    "requestDeclinedFinal": "Deze persoon heeft de kennismaking niet bevestigd, dus een nieuw verzoek sturen kan niet.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Vragen en antwoorden",

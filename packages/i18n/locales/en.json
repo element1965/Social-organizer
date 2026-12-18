@@ -379,6 +379,9 @@
     "moneyNote": "The amount is your voluntary intention. How and when to hand over money is agreed directly between participants in the chat. Social Organizer does not accept, transfer or hold funds.",
     "beforeParticipation": "The details are in the participants’ chat, which opens once you take part. You can change or withdraw your Participation while the Need is open. Any money is handed over outside the app.",
     "askAcquaintance": "Ask <name>{{name}}</name> about it",
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it.",
     "decline": "Withdraw Participation",
     "declineTitle": "Withdraw your Participation?",
     "stay": "Stay",
@@ -704,7 +707,9 @@
       "notFoundTitle": "Link not found",
       "notFoundText": "Check that the whole link was copied, or ask for a new one.",
       "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Request sent",
@@ -1120,8 +1125,8 @@
     },
     "steps": {
       "title": "How to start",
-      "s1": "Install the app and sign in. Open “{{add}}” and send your link to the group chat with “{{share}}”.",
-      "s2": "Each person who opens your link and taps “{{known}}” comes to you. Confirm the people you know in person.",
+      "s1": "Install the app and sign in. Open “{{add}}” and use “{{share}}” to send each person you know from the group a link of their own, in a private message. A link works once: posted in the group chat, it lets in only one person.",
+      "s2": "Whoever opens their link and taps “{{known}}” sends you a request. Confirm the people you know in person within 24 hours.",
       "s3": "Meet once. In the app, one of you opens “{{myQr}}” and the other taps “{{scan}}”; the code’s owner confirms the acquaintance right on that screen. So in one evening each of you can confirm {{direct}} others.",
       "s4": "Each of you sets “{{stake}}”: the amount you are usually ready to give when someone in the network is in trouble. Then invite the people you know outside the group."
     },
@@ -1375,7 +1380,7 @@
     "reported": "{{amount}} reported",
     "needed": "{{amount}} needed",
     "peopleLine": "Participants: {{count}} · money is handed over directly, not through the service",
-    "joinCircle": "{{name}} will appear in your network. This confirms you know each other in person.",
+    "joinCircle": "Know each other in person? After you sign in, send a request. Once {{name}} confirms it, you are each other's first handshake.",
     "joinCircleBody": "By joining, you confirm that you know this person personally.",
     "joinNext": "Next is sign-in: Apple, Google, Telegram, or email.",
     "openTelegram": "Open in Telegram",
@@ -1663,6 +1668,8 @@
     "withdrawRequest": "Withdraw",
     "requestCooldown": "Request withdrawn. You can send a new one after {{when}}.",
     "requestCooldownSoon": "Request withdrawn. You can send a new one a day after withdrawing.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person.",
     "factsTitle": "Participation",
     "factsReported": "Participation reported",
     "factsMarked": "Marked as received by authors",

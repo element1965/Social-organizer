@@ -14,6 +14,7 @@ import { translateWithCache } from '../services/translate.service.js';
 import { sendWebPush } from '../services/web-push.service.js';
 import { isRetiredChainMessage } from '../services/mvp-scope.js';
 import { getGraph } from '../services/graph-cache.service.js';
+import { livePendingWhere } from '../services/connection-request.service.js';
 
 
 /**
@@ -74,7 +75,7 @@ export async function processAutoChain(_job: Job): Promise<void> {
   // Who has a confirmed connection is known to the graph in memory: the table is not read again
   const graph = await getGraph(db);
   const pendingConns = await db.pendingConnection.findMany({
-    where: { status: 'PENDING' },
+    where: livePendingWhere(),
     select: { fromUserId: true, toUserId: true },
   });
   const invitedUserIds = new Set<string>();

@@ -243,6 +243,8 @@ function PersonScreen() {
   const retryIso = direct.data?.retryAt ?? (cancelRequest.isSuccess ? cancelRequest.data.retryAt : null);
   const retryAt = retryIso && new Date(retryIso).getTime() > Date.now() ? new Date(retryIso) : null;
   const coolingDown = !requestSent && (!!retryAt || errorCode(sendRequest.error) === 'TOO_MANY_REQUESTS');
+  // My earlier request expired unanswered: a longer wait, and a new link from this person works sooner
+  const expiredWait = direct.data?.status === 'expired' || sendRequest.error?.message === 'REQUEST_EXPIRED_COOLDOWN';
   const retryText = retryAt
     ? new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(retryAt)
     : '';
@@ -356,7 +358,9 @@ function PersonScreen() {
             </div>
           ) : coolingDown ? (
             <p className="rounded-lg bg-surface px-4 py-3 text-body-s font-semibold text-ink-muted shadow-card">
-              {retryText ? t('person.requestCooldown', { when: retryText }) : t('person.requestCooldownSoon')}
+              {expiredWait
+                ? (retryText ? t('person.requestExpiredCooldown', { when: retryText }) : t('person.requestExpiredCooldownSoon'))
+                : (retryText ? t('person.requestCooldown', { when: retryText }) : t('person.requestCooldownSoon'))}
             </p>
           ) : (
             <>

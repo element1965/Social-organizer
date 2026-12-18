@@ -47,8 +47,11 @@ const firstName = (name: string) => name.trim().split(/\s+/)[0] || name;
 /** Errors that mean the link itself is dead. */
 type TrpcLikeError = { message?: string; data?: { code?: string } | null } | null | undefined;
 /** Why a link is dead: each case has its own screen (SO-24 п.5). */
-type DeadReason = 'deleted' | 'used' | 'notFound' | 'retired';
-function deadReason(err: TrpcLikeError, usedByOther = false): DeadReason {
+type DeadReason = 'deleted' | 'used' | 'notFound' | 'retired' | 'expired';
+/** The person's own one-time link again, after their request through it expired unanswered */
+const REQUEST_EXPIRED = 'INVITE_REQUEST_EXPIRED';
+function deadReason(err: TrpcLikeError, usedByOther = false, requestExpired = false): DeadReason {
+  if (requestExpired || err?.message === REQUEST_EXPIRED) return 'expired';
   if (usedByOther || err?.message === 'Invite already used') return 'used';
   if (err?.message === 'INVITER_DELETED') return 'deleted';
   // An old reusable link after LEGACY_SLUG_INVITES was switched off
@@ -76,7 +79,7 @@ function inTelegram(): boolean {
 /** Not found, inviter deleted, expired (all NOT_FOUND on the API) or already used by someone else. */
 function isDeadError(err: TrpcLikeError): boolean {
   if (!err) return false;
-  return err.data?.code === 'NOT_FOUND' || err.message === 'Invite already used';
+  return err.data?.code === 'NOT_FOUND' || err.message === 'Invite already used' || err.message === REQUEST_EXPIRED;
 }
 
 /**
@@ -204,7 +207,9 @@ export function InvitePage() {
   const usedByOther = !!invite.data?.usedById && (isRealUser
     ? !!me.data && invite.data.usedById !== me.data.id
     : invite.data.usedById === 'someone-else');
-  const dead = !token || isDeadError(invite.error) || usedByOther;
+  // I used this link and my request expired unanswered: dead for me too ("ask for a new one")
+  const requestExpired = isRealUser && !!invite.data && 'requestExpired' in invite.data && invite.data.requestExpired === true;
+  const dead = !token || isDeadError(invite.error) || usedByOther || requestExpired;
   // A network/server hiccup is not a dead link: offer a retry and keep the pending token
   const transient = !!invite.error && !dead;
 
@@ -213,7 +218,7 @@ export function InvitePage() {
     if (dead && readPending() === token) setPending(null);
   }, [dead, token]);
 
-  if (dead) return <DeadLink signedIn={isRealUser && !sessionDead} reason={deadReason(invite.error, usedByOther)} />;
+  if (dead) return <DeadLink signedIn={isRealUser && !sessionDead} reason={deadReason(invite.error, usedByOther, requestExpired)} />;
   if (transient) return <RetryScreen onRetry={() => void invite.refetch()} busy={invite.isFetching} />;
   if (invite.isLoading || (inviteLoaded && languageReadyFor !== token) || (isRealUser && me.isLoading)) return <Loading />;
   if (!invite.data) return <DeadLink signedIn={isRealUser} reason="notFound" />;
@@ -442,7 +447,9 @@ function AcceptView({
           ? t('person.requestDeclinedFinal')
           : accept.error.message === 'REQUEST_COOLDOWN'
             ? t('person.requestCooldownSoon')
-            : t('invite.failed')
+            : accept.error.message === 'REQUEST_EXPIRED_COOLDOWN'
+              ? t('person.requestExpiredCooldownSoon')
+              : t('invite.failed')
     : '';
 
   const name = firstName(inviterName);
