@@ -468,7 +468,10 @@
     "created": {
       "title": "आपकी ज़रूरत भेज दी गई",
       "body": "ख़बर हाथ मिलाने के रास्ते आपके नेटवर्क में सबसे नज़दीकी लोगों से शुरू होकर, राशि के हर डॉलर पर अधिकतम एक व्यक्ति तक पहुँचेगी। लिंक अपने परिचितों को भेजें: इसे ऐप के बिना भी खोला जा सकता है।"
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "फ़ोन",
@@ -703,7 +706,9 @@
       "notFoundTitle": "लिंक नहीं मिला",
       "notFoundText": "जाँचें कि पूरा लिंक कॉपी हुआ है, या नया लिंक माँगें।",
       "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "अनुरोध भेजा गया",
@@ -1675,7 +1680,9 @@
     "noSharedBody": "जब आप में से कोई एक दूसरे की ज़रूरत में भाग लेता है, तो वह भागीदारी यहाँ दिखती है।",
     "mute": "Don't notify me about this person's Needs",
     "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "सवाल और जवाब",

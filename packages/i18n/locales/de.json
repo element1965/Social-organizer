@@ -468,7 +468,10 @@
     "created": {
       "title": "Ihr Bedarf ist unterwegs",
       "body": "Menschen in Ihrem Netzwerk erfahren davon über Handschläge, die Nächsten zuerst, höchstens eine Person pro Dollar des Betrags. Senden Sie den Link an Bekannte: Er lässt sich auch ohne App öffnen."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "Telefon",
@@ -703,7 +706,9 @@
       "notFoundTitle": "Link nicht gefunden",
       "notFoundText": "Prüfe, ob der Link vollständig kopiert wurde, oder bitte um einen neuen.",
       "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "Anfrage gesendet",
@@ -1675,7 +1680,9 @@
     "noSharedBody": "Wenn sich eine Person am Bedarf der anderen beteiligt, erscheint das hier.",
     "mute": "Don't notify me about this person's Needs",
     "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "Fragen und Antworten",

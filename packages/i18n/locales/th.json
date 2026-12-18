@@ -462,7 +462,10 @@
     "created": {
       "title": "ส่งความต้องการของคุณแล้ว",
       "body": "คนในเครือข่ายของคุณจะรู้ผ่านการจับมือ เริ่มจากคนที่ใกล้ที่สุด สูงสุดหนึ่งคนต่อหนึ่งดอลลาร์ของยอดที่ระบุ ส่งลิงก์ให้คนที่คุณรู้จัก: เปิดได้แม้ไม่มีแอป"
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "โทรศัพท์",
@@ -696,7 +699,9 @@
       "notFoundTitle": "ไม่พบลิงก์",
       "notFoundText": "ตรวจสอบว่าคัดลอกลิงก์ครบถ้วน หรือขอลิงก์ใหม่",
       "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "ส่งคำขอแล้ว",
@@ -1654,7 +1659,9 @@
     "noSharedBody": "เมื่อคุณคนใดคนหนึ่งมีส่วนร่วมในความต้องการของอีกคน การมีส่วนร่วมนั้นจะแสดงที่นี่",
     "mute": "Don't notify me about this person's Needs",
     "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "คำถามและคำตอบ",

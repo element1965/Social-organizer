@@ -462,7 +462,10 @@
     "created": {
       "title": "필요를 보냈어요",
       "body": "네트워크에서 악수를 따라 가까운 사람부터 금액 1달러당 최대 한 명에게 소식이 전해져요. 지인에게 링크를 보내세요. 앱 없이도 열 수 있어요."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "전화번호",
@@ -696,7 +699,9 @@
       "notFoundTitle": "링크를 찾을 수 없습니다",
       "notFoundText": "링크가 전부 복사되었는지 확인하거나 새 링크를 요청하세요.",
       "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "요청을 보냈습니다",
@@ -1654,7 +1659,9 @@
     "noSharedBody": "두 사람 중 한 사람이 상대방의 필요에 참여하면 여기에 표시돼요.",
     "mute": "Don't notify me about this person's Needs",
     "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "자주 묻는 질문",

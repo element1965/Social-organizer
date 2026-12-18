@@ -474,7 +474,10 @@
     "created": {
       "title": "הצורך שלכם נשלח",
       "body": "האנשים ברשת שלכם ישמעו עליו דרך לחיצות יד, הקרובים קודם, עד אדם אחד לכל דולר מהסכום. שלחו את הקישור למכרים: אפשר לפתוח אותו גם בלי האפליקציה."
-    }
+    },
+    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
+    "sosAskButton": "Send a request",
+    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
   },
   "profile": {
     "phone": "טלפון",
@@ -710,7 +713,9 @@
       "notFoundTitle": "הקישור לא נמצא",
       "notFoundText": "בדקו שהקישור הועתק במלואו, או בקשו קישור חדש.",
       "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person.",
+      "expiredTitle": "This link has expired",
+      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
     },
     "install": {
       "title": "הבקשה נשלחה",
@@ -1696,7 +1701,9 @@
     "noSharedBody": "כשאחד מכם משתתף בצורך של האחר, ההשתתפות תופיע כאן.",
     "mute": "Don't notify me about this person's Needs",
     "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent.",
+    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
+    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
   },
   "help": {
     "faq": "שאלות ותשובות",
