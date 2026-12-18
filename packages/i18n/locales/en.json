@@ -403,7 +403,7 @@
     "qrSheetTitle": "Need QR",
     "qrLead": "The same public link as Share.",
     "qrPrint": "Download for print",
-    "publicWarning": "The Need page is public: the name, the amount and the total of intentions are visible to everyone. Whoever signs in through the link becomes your 1st handshake.",
+    "publicWarning": "The Need page is public: the name, the amount and the total of intentions are visible to everyone. Whoever opens the link can send you a connection request.",
     "closeTitle": "Close the Need?",
     "closeBody": "{{current}} of {{goal}} reported.",
     "payTitle": "Mark that you received money from {{name}}?",
