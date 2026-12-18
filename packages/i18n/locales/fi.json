@@ -103,7 +103,7 @@
     "expiredText": "Istuntosi on vanhentunut. Kirjautumisen jälkeen viemme sinut takaisin siihen, mihin jäit.",
     "expiredTextLast": "Istuntosi on vanhentunut. Viimeksi kirjauduit tavalla <b>{{method}}</b>. Kirjautumisen jälkeen viemme sinut takaisin siihen, mihin jäit.",
     "deletedTitle": "Tili poistettu",
-    "deletedText": "Profiilisi, yhteytesi ja avoimet tarpeet on poistettu. Piirisi ihmiset näkevät ”Poistettu käyttäjä”.",
+    "deletedText": "Profiili, yhteydet ja avoimet tarpeet on poistettu. Verkostosi ihmiset näkevät ”Poistettu käyttäjä”.",
     "deletedHome": "Etusivulle",
     "deletedNew": "Luo uusi tili",
     "waitTitle": "Kirjaudutaan palvelulla {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Avaa kutsu"
   },
   "nav": {
-    "circle": "Piiri",
+    "circle": "Verkosto",
     "ask": "Tarve",
     "add": "Lisää",
     "profile": "Profiili",
@@ -149,7 +149,7 @@
     "zoomOut": "Loitonna",
     "fit": "Sovita verkosto",
     "stats": {
-      "canHelp": "Verkoston ilmoitettu osallistuminen",
+      "canHelp": "Verkoston aikomukset",
       "peopleLabel": "Ihmisiä verkostossasi",
       "explain": "Verkostosi ihmisten aikomusten summa 6. kädenpuristukseen asti. Viesti tarpeesta kulkee aaltoina, lähimmistä alkaen, 6. kädenpuristukseen asti. Tämä on suuntaa antava luku, ei lupaus: jokainen päättää itse, osallistuuko.",
       "weekDelta": "+{{amount}} tällä viikolla",
@@ -157,9 +157,9 @@
       "people_other": "{{count}} henkilöä verkostossasi",
       "peopleShort_one": "{{count}} henkilö",
       "peopleShort_other": "{{count}} henkilöä",
-      "empty": "Verkostosi alkaa yhdestä tutusta ihmisestä",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Aloita verkostosi rakentaminen kutsumalla tuttavia ja ystäviä. Verkosto kasvaa, kun jokainen tekee samoin.",
+      "summary_one": "Verkostosi: {{people}} jäsen, aikomukset {{amount}}",
+      "summary_other": "Verkostosi: {{people}} jäsentä, aikomukset {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -201,14 +201,14 @@
       "participating": "Osallistumisesi · {{amount}}",
       "milestoneFirst": "Ensimmäinen kädenpuristus",
       "milestoneWith": "{{name}} kanssa",
-      "milestoneGrow": "Piirisi kasvaa",
+      "milestoneGrow": "Verkostosi kasvaa",
       "quietTitle": "Hiljaista",
       "quietBody": "Tarpeet, uudet ihmiset ja jaksot näkyvät täällä.",
       "dismiss": "Piilota: {{name}}",
       "newCount_one": "{{count}} uusi",
       "newCount_other": "{{count}} uutta",
       "milestoneUnlocked": "Voit ilmoittaa tarpeesta",
-      "milestoneUnlockedSub": "Piirisi ja verkostosi ovat kasvaneet riittävästi",
+      "milestoneUnlockedSub": "Sinulla on tarpeeksi suoria tuttavia ja ihmisiä verkostossa",
       "milestoneFirstNeed": "Ensimmäinen tarve",
       "milestoneFirstNeedSub": "Viesti kulkee kädenpuristuksia pitkin",
       "milestoneFirstPart": "Ensimmäinen osallistuminen",
@@ -224,10 +224,10 @@
         "more": "Näytä {{count}} lisää",
         "less": "Näytä vähemmän"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Suostumus lähetetty. {{name}} vahvistaa tuttavuuden pian."
     },
     "start": {
-      "lead": "Piirisi alkaa sinusta.",
+      "lead": "Verkostosi alkaa sinusta.",
       "body": "Viesti tarpeesta kulkee vahvistettuja kädenpuristuksia pitkin: kun lähellä ei ole ketään, signaalilla ei ole minne mennä.",
       "step2": "Ensimmäinen henkilö",
       "step2Sub": "Lähetä linkkisi tai näytä QR",
@@ -244,27 +244,27 @@
       "connected": "Olette nyt toistenne 1. kädenpuristus",
       "errGone": "Tämä tili on poistettu.",
       "errResolved": "Tämä pyyntö on jo käsitelty.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Pyyntö on vanhentunut: se oli voimassa 24 tuntia."
     },
     "milestone": {
       "firstTitle": "Ensimmäinen kädenpuristus",
       "firstBody": "Viesti tarpeestasi voi nyt tavoittaa ensimmäisen henkilön ja kulkea hänen kauttaan eteenpäin.",
       "ok": "Hienoa",
-      "unlockedBody": "Piirissäsi ja verkostossasi on nyt riittävästi ihmisiä. Kun tarve tulee, avaa välilehti ”{{tab}}”: viesti kulkee kädenpuristuksia pitkin.",
+      "unlockedBody": "Sinulla on nyt tarpeeksi suoria tuttavia ja tarpeeksi ihmisiä verkostossasi. Kun tarvitset, avaa välilehti ”{{tab}}”: viesti kulkee kädenpuristuksia pitkin.",
       "firstNeedBody": "Viesti tarpeestasi kulkee kädenpuristuksia pitkin, lähimmistä kauempiin. Kuka tahansa osallistumisen päättävä näkyy tarpeen sivulla ja osallistujien keskustelussa.",
       "firstPartBody": "Olet ilmoittanut osallistumisesta. Mitä tehdä seuraavaksi ja miten, sovit suoraan tarpeen ilmoittajan kanssa osallistujien keskustelussa.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Yhteys vahvistettu.",
+      "seeNetwork": "Katso verkostoa",
+      "inviteTitle": "Verkosto kasvaa ihmisten kautta, jotka tunnet henkilökohtaisesti.",
+      "inviteBody": "Lähetä kutsu niille, joista välität.",
+      "confirmedBody_one": "Nyt sinulla on oma verkosto, ja olet sen keskellä. Siinä on jo {{count}} ihminen.",
+      "confirmedBody_other": "Nyt sinulla on oma verkosto, ja olet sen keskellä. Siinä on jo {{count}} ihmistä.",
+      "confirmedBodyNoCount": "Nyt sinulla on oma verkosto, ja olet sen keskellä."
     },
     "feedExpand": "Laajenna syöte",
     "feedCollapse": "Pienennä syöte",
     "join": {
-      "title": "{{name}} on piirissäsi",
+      "title": "{{name}} on verkostossasi",
       "loading": "Ladataan verkostoa…",
       "ready": "Graafi päivitetty",
       "added": "Verkostosi kasvoi: +{{count}}"
@@ -272,28 +272,28 @@
     "waiting": {
       "text": "Kun {{name}} vahvistaa, että tunnette toisenne, tänne ilmestyvät ihmiset, jotka {{name}} tuntee, ja heidän tuttunsa.",
       "remindText": "Hei {{name}}! Olen nyt Social Organizerissa. Vahvistatko, että tunnemme toisemme?",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Suostumus lähetetty. {{name}} vahvistaa tuttavuuden pian."
     },
-    "invite": "Invite",
+    "invite": "Kutsu",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "Verkostosi potentiaali",
+      "potentialExplain": "Piste näyttää, montako ihmistä sinulla on nyt ensimmäisessä kädenpuristuksessa. Liikuta liukusäädintä: jos jokainen verkostossa tuntee yhtä monta ihmistä, näin monta ihmistä on 3. kädenpuristukseen asti. Tämä on simulaatio, ei ennuste.",
+      "sliderLabel": "Ihmisiä ensimmäisessä kädenpuristuksessa",
+      "valueText": "{{value}} ensimmäisessä kädenpuristuksessa",
+      "yours": "sinulla {{value}}",
+      "simulation": "simulaatio",
+      "networkBar": "Verkostosi: {{people}} / {{goal}}",
+      "quietPercent": "{{percent}} % tuttavistasi ei ole vielä kutsunut ketään. Siksi verkostosi ei kasva.",
+      "quietCount_one": "{{count}}/{{total}} tuttavistasi ei ole vielä kutsunut ketään. Siksi verkostosi ei kasva.",
+      "quietCount_other": "{{count}}/{{total}} tuttavistasi ei ole vielä kutsunut ketään. Siksi verkostosi ei kasva.",
+      "remind": "Muistuta heitä",
+      "remindAgain": "Voit muistuttaa uudelleen {{date}}",
+      "remindSent": "Muistutus lähetetty",
+      "remindDone": "Heitä on jo muistutettu viimeisten 7 päivän aikana",
+      "empty": "Verkostossasi on toistaiseksi vain sinä. Se kasvaa, kun lisäät omasi ja he lisäävät omansa.",
+      "firstTitle": "Verkostosi: {{people}}",
+      "modelSecond": "ensimmäinen × 50 = {{value}}",
+      "networkExplain": "Kaikki verkostosi ihmiset 6. kädenpuristukseen asti: tuttavasi, heidän tuttavansa ja niin edelleen."
     }
   },
   "people": {
@@ -305,9 +305,9 @@
     "recent": "Viimeisimmät",
     "all": "Kaikki · {{count}}",
     "confirm": "Vahvista, että tunnette toisenne",
-    "inCircle": "{{count}} hänen piirissään",
-    "noneYet": "Piirissä toistaiseksi vain sinä",
-    "brought": "Piirissä vielä {{count}}",
+    "inCircle": "{{count}} tämän ihmisen verkostossa",
+    "noneYet": "Hänen verkostossaan on toistaiseksi vain sinä",
+    "brought": "Hänen verkostossaan vielä {{count}}",
     "via": "{{path}} kautta",
     "empty": "Ei vielä ketään",
     "notFound": "Ketään ei löytynyt",
@@ -315,16 +315,16 @@
     "sortRecent": "Uusimmat",
     "sortName": "Nimi",
     "sortIntention": "Aikomus",
-    "sortBrought": "Piirin koko",
+    "sortBrought": "Uudet sinulle",
     "foundElsewhere": "Tässä kädenpuristuksessa ei ole ketään tällä nimellä. Löytyi muista:",
     "alsoElsewhere": "Myös muissa kädenpuristuksissa",
-    "ringHint1": "Ihmiset, jotka tunnet henkilökohtaisesti.",
-    "ringHint2": "Heidän tuttunsa: välissänne yksi ihminen.",
-    "ringHint3": "Askel kauempana: välissänne kaksi ihmistä.",
+    "ringHint1": "tunnette henkilökohtaisesti",
+    "ringHint2": "tuttaviesi henkilökohtaiset tuttavat",
+    "ringHint3": "heidän henkilökohtaiset tuttavansa",
     "empty1": "Henkilökohtaisesti tuntemasi ihmiset näkyvät täällä, kun tuttavuus on vahvistettu.",
-    "empty2": "Ihmisiä näkyy täällä, kun tuttujesi piirit kasvavat.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "Tänne ilmestyy ihmisiä, kun tuttaviesi verkostot kasvavat.",
+    "newForYou": "Uusia sinulle: {{count}}",
+    "noneNew": "Ei vielä ketään uutta sinulle"
   },
   "offline": {
     "banner": "Ei yhteyttä. Näytetään tälle laitteelle tallennettu kopio, {{time}}.",
@@ -363,7 +363,7 @@
     "opened": "avattu {{when}}",
     "closedOn": "suljettu {{date}}",
     "cycleOrdinal": "jakso {{count}}",
-    "closesNote": "{{name}} sulkee tarpeen. Ilmoitettu osallistuminen ei välttämättä yllä tarvittavaan summaan.",
+    "closesNote": "Tarpeen sulkee {{name}}. Aikomukset eivät ehkä riitä koko summaan.",
     "noGoal": "Summaa ei ole ilmoitettu",
     "saveGoal": "Tallenna summa",
     "yourAmount": "Summasi",
@@ -383,7 +383,7 @@
     "declineTitle": "Perutaanko osallistuminen?",
     "stay": "Jää",
     "cycleUntil": "Uusi jakso {{date}} asti.",
-    "cycleElse": "Sinun {{amount}} pysyy ilmoitettuna. Vahvista, jotta tekijä näkee, että osallistut tähän jaksoon.",
+    "cycleElse": "Aikomuksesi {{amount}} pysyy voimassa. Vahvista, niin tekijä näkee, että osallistut tähän kierrokseen.",
     "confirmAmount": "Vahvista {{amount}}",
     "otherAmount": "Muu summa",
     "participantsCount": "Osallistujia: {{count}}",
@@ -400,14 +400,14 @@
     "qrSheetTitle": "Tarpeen QR",
     "qrLead": "Sama julkinen linkki kuin Jaa-kohdassa.",
     "qrPrint": "Lataa tulostettavaksi",
-    "publicWarning": "Tarpeen sivu on julkinen: nimi, summa ja ilmoitettu osallistuminen näkyvät kaikille. Linkistä liittyvästä tulee 1. kädenpuristuksesi.",
+    "publicWarning": "Tarpeen sivu on julkinen: nimi, summa ja aikomusten yhteismäärä näkyvät kaikille. Linkin kautta kirjautuva tulee 1. kädenpuristukseesi.",
     "closeTitle": "Suljetaanko tarve?",
     "closeBody": "Ilmoitettu {{current}} / {{goal}}.",
     "payTitle": "Merkitäänkö, että sait rahaa henkilöltä {{name}}?",
     "payYes": "Merkitse",
     "payUndoTitle": "Poistetaanko saantimerkintä henkilöltä {{name}}?",
-    "removeFromCircle": "Poista piiristä",
-    "removeTitle": "Poistetaanko {{name}} piiristäsi?",
+    "removeFromCircle": "Poista verkostosta",
+    "removeTitle": "Poistetaanko {{name}} verkostostasi?",
     "removeBody": "Yhteys katoaa. Osallistuminen tähän tarpeeseen säilyy.",
     "removeYes": "Poista",
     "suspended": "Tarve keskeytetty",
@@ -424,7 +424,7 @@
       "RULES_VIOLATION": "Sääntöjen rikkominen",
       "AUTHOR_REQUEST": "Tekijän pyynnöstä"
     },
-    "goalReached": "Tarvittava summa on ilmoitettu",
+    "goalReached": "Aikomukset ovat saavuttaneet tarvittavan summan",
     "pastCrumb": "Toiminta",
     "chatLabel": "Osallistujien keskustelu",
     "openTitle": "Avoimet",
@@ -492,7 +492,7 @@
     "notifyCyclesHint": "Muistutus 3 päivää ennen jaksoa ja uudelleen sinä päivänä, kun se alkaa.",
     "largeType": "Suurempi teksti",
     "graphAnimation": "Graafin animaatio",
-    "graphAnimationHint": "Graafin pyöriminen ja liikkuvat pulssit Piiri-näkymässä",
+    "graphAnimationHint": "Graafin pyöriminen ja liikkuvat pulssit Verkosto-välilehdellä",
     "graphAnimationReduced": "Pois käytöstä laitteen asetuksissa",
     "more": "Lisää",
     "about": "Tietoja",
@@ -557,7 +557,7 @@
     "hideContacts": "Piilota yhteystiedot",
     "hideContactsHint": "Kun käytössä, vain suorat yhteytesi ja ne, jotka saavat ilmoituksen, kun ilmoitat tarpeesta, näkevät yhteystietosi",
     "connectTelegram": "Yhdistä Telegram",
-    "connectTelegramHint": "Kirjaudu Telegramin kautta samalle tilille — toista tiliä ei luoda.",
+    "connectTelegramHint": "Kirjaudu Telegramin kautta samalle tilille. Toista tiliä ei luoda.",
     "telegramConnected": "Telegram on yhdistetty tiliisi",
     "telegramLinkConflict": "Tällä Telegramilla on jo oma tili tietoineen, joten sitä ei yhdistetty. Kirjoita tukeen, niin yhdistämme ne.",
     "telegramLinkInvalid": "Linkki on vanhentunut. Paina sovelluksen asetuksissa uudelleen ”Yhdistä Telegram”.",
@@ -571,7 +571,7 @@
     "notifyNewCollectionsHint": "Kerro, kun joku, josta minulle voi tulla ilmoitus, ilmoittaa tarpeesta",
     "notifyMyEventsHint": "Tuttavuuspyynnöt ja osallistumisilmoitukset tarpeeseeni tulevat aina. Osallistumiset tulevat yhdessä viestissä.",
     "telegramLinkMerged": "Telegram on yhdistetty. Olet aiemmalla tililläsi, ja tyhjä toinen tili poistettiin. Kirjaudu samalla tavalla muilla laitteillasi.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "Push-ilmoitukset ovat pois päältä, joten viestit tulevat toistaiseksi myös Telegramiin."
   },
   "faq": {
     "title": "Usein kysytyt kysymykset",
@@ -675,11 +675,11 @@
     "website": "Verkkosivusto"
   },
   "invite": {
-    "calls": "{{name}} kutsuu sinut",
+    "calls": "{{name}} kutsuu sinut vahvistamaan, että tunnette toisenne henkilökohtaisesti.",
     "say": "Kirjaudu sisään ja pyydä henkilöä {{name}} vahvistamaan, että tunnette toisenne.",
-    "known": "Tunnemme toisemme",
+    "known": "Vahvista",
     "notNow": "Ei nyt",
-    "toCircle": "Piiriin",
+    "toCircle": "Verkostoon",
     "connected": "Sinä ja {{name}} tunnette toisenne.",
     "failed": "Pyyntöä ei voitu lähettää. Yritä uudelleen.",
     "deadTitle": "Tämä linkki ei enää toimi",
@@ -702,8 +702,8 @@
       "usedText": "Kertakutsu toimii yhdelle henkilölle. Pyydä uusi linkki tai näytä QR-koodisi tavatessanne.",
       "notFoundTitle": "Linkkiä ei löytynyt",
       "notFoundText": "Tarkista, että koko linkki kopioitiin, tai pyydä uusi.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Tämä linkki ei enää toimi",
+      "retiredText": "Pysyvät linkit on poistettu käytöstä. Pyydä uusi linkki: se toimii yhdelle ihmiselle."
     },
     "install": {
       "title": "Pyyntö lähetetty",
@@ -717,8 +717,8 @@
       "qrText": "Osoita puhelimen kameralla koodia – sovelluskauppa avautuu."
     },
     "howItWorks": "Miten Social Organizer toimii",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Suostumus lähetetty.",
+    "consentSentText": "{{name}} vahvistaa tuttavuuden pian."
   },
   "landing": {
     "site": {
@@ -849,7 +849,7 @@
       },
       "app": {
         "title": "Itse sovellus",
-        "circle": "Piirisi: ihmiset, jotka tunnet, ja ihmiset, jotka he tuntevat. Lauran Tarve tulee sinulle Mikon kautta.",
+        "circle": "Verkostosi: tuttavasi ja heidän tuttavansa. Lauran tarve tavoittaa sinut Mikon kautta.",
         "circleSubtitle": "Tarve · Mikon kautta",
         "need": "Lauran Tarve: ilmoitat oman osuutesi, ja osallistujat sopivat asioista omassa keskustelussaan.",
         "add": "Kaikki alkaa tästä: lähetä linkkisi tai näytä QR-koodisi ihmisille, jotka tunnet henkilökohtaisesti."
@@ -869,14 +869,14 @@
         "full": "Tästä eteenpäin verkoston kasvua rajoittaa todellisten yhteisöjen koko",
         "restart": "Aloita alusta",
         "hint": "Napauta mallia, niin verkosto alkaa toisesta ihmisestä",
-        "note": "Tämä on yksinkertaistettu malli. Tuttavapiirit limittyvät, joten jokainen uusi kädenpuristus tuo verkostoon vähemmän uusia ihmisiä.",
+        "note": "Malli on yksinkertaistettu. Oikeassa elämässä ihmisillä on paljon yhteisiä tuttavia, joten jokainen kädenpuristus tuo vähemmän uusia ihmisiä.",
         "axisX": "kädenpuristukset",
         "axisY": "ihmiset"
       },
       "next": {
         "label": "Seuraavaksi",
         "title": "Osallistuminen alkaen {{min}} on vasta alku",
-        "text": "Osallistumalla nyt pidät huolta myös itsestäsi: ensi kerralla verkosto vastaa sinun tarpeeseesi. Ajan mittaan haluamme, että tuttavaverkoston kautta voi löytää suositellun ammattilaisen, kumppaneita yhteiseen projektiin tai samanhenkisiä ihmisiä omaan hankkeeseen. Asioista sovitaan suoraan, kuten nykyäänkin.",
+        "text": "Nyt verkostossa tarvittava summa jaetaan monen kesken: jokainen ilmoittaa oman osuutensa. Ajan myötä haluamme, että tuttavien verkoston kautta löytyy myös suositeltu ammattilainen, kumppaneita yhteiseen projektiin ja samanhenkisiä omaan aloitteeseen. Ja että ihmiset sopivat asioista suoraan, kuten nytkin.",
         "now": "Nyt",
         "later": "Myöhemmin",
         "need": "Tarve",
@@ -963,11 +963,11 @@
         "3. kädenpuristus"
       ],
       "says": [
-        "<b>Kuusi ihmistä, jotka tunnet.</b> Tämä on piiri: ihmiset, joiden kanssa olet vahvistanut tuttavuuden.",
-        "Jokaisella kuudesta on omat kuutensa. <b>36 ihmistä</b>, joita et tunne, mutta joku omistasi tuntee.",
-        "Vielä yksi askel tuo <b>216 ihmistä</b>. Viesti tavoittaa heidätkin niiden kautta, jotka tuntevat sinut."
+        "<b>Kuusi tuttavaasi.</b> Tämä on 1. kädenpuristuksesi: ihmiset, joiden kanssa olet vahvistanut tuttavuuden.",
+        "Jokaisella kuudesta on omat kuutensa. <b>36 ihmistä</b>, joita et tunne, mutta joku tuttavistasi tuntee.",
+        "Vielä yksi askel, ja heitä on jo <b>216</b>. Viesti tavoittaa heidätkin niiden kautta, jotka tuntevat sinut."
       ],
-      "sumNote": "jos jokainen nimeäisi {{share}}. Yksinkertaistettu esimerkki: oikeassa elämässä piirit limittyvät, eikä kenenkään ole pakko osallistua"
+      "sumNote": "jos jokainen ilmoittaisi {{share}}. Yksinkertaistettu esimerkki: oikeassa elämässä ihmisillä on paljon yhteisiä tuttavia, eikä kenenkään ole pakko osallistua"
     },
     "chain": {
       "title": "Polku tuttavien kautta",
@@ -995,7 +995,7 @@
       "net": {
         "you": "Sinä",
         "chatTitle": "Osallistujien keskustelu",
-        "aria": "Piirisi"
+        "aria": "Verkoston kaavio"
       },
       "orbit": {
         "you": "Sinä",
@@ -1097,7 +1097,7 @@
   },
   "groups": {
     "meta": {
-      "title": "Ryhmille — Social Organizer",
+      "title": "Social Organizer ryhmille",
       "description": "Näin ryhmänne liittyy Social Organizeriin yhdessä: miksi ryhmä pääsee alkuun nopeammin kuin yksi ihminen, ensimmäiset askeleet ja tekstit ryhmächattiin."
     },
     "hero": {
@@ -1106,7 +1106,7 @@
     },
     "why": {
       "title": "Miksi aloittaa ryhmänä",
-      "lead": "Jotta voit ilmoittaa tarpeesta, tarvitset <b>{{direct}} ihmistä piiriisi</b>, jotka ovat vahvistaneet tuntevansa sinut, ja <b>{{network}} ihmistä verkostoosi</b> 6. kädenpuristukseen asti. Piirisi lasketaan verkostoon, sinua itseäsi ei.",
+      "lead": "Jotta voit ilmoittaa tarpeesta, tarvitset <b>{{direct}} ihmistä 1. kädenpuristukseesi</b>, jotka ovat vahvistaneet tuntevansa sinut, ja <b>{{network}} ihmistä verkostoosi</b> 6. kädenpuristukseen asti. 1. kädenpuristus lasketaan mukaan, sinua itseäsi ei.",
       "aloneLabel": "Yksin",
       "alone": "Molemmat laskurit alkavat nollasta, ja odotat, että jokainen tuttava liittyy.",
       "groupLabel": "{{n}} yhdessä",
@@ -1122,13 +1122,13 @@
       "title": "Näin pääsette alkuun",
       "s1": "Asenna sovellus ja kirjaudu. Avaa ”{{add}}” ja lähetä linkkisi ryhmächattiin painikkeella ”{{share}}”.",
       "s2": "Jokainen, joka avaa linkkisi ja napauttaa ”{{known}}”, tulee luoksesi. Vahvista ne, jotka tunnet henkilökohtaisesti.",
-      "s3": "Tavatkaa kerran. Sovelluksessa toinen avaa ”{{myQr}}” ja toinen napauttaa ”{{scan}}”. Elävä koodi vahvistaa tuttavuuden heti, joten yhden illan aikana jokainen voi vahvistaa {{direct}} muuta.",
+      "s3": "Tavatkaa kerran. Toinen avaa sovelluksessa kohdan ”{{myQr}}”, toinen napauttaa ”{{scan}}”, ja koodin näyttäjä vahvistaa tuttavuuden suoraan samalla näytöllä. Näin jokainen voi vahvistaa yhden illan aikana {{direct}} tuttavuutta.",
       "s4": "Jokainen asettaa kohdan ”{{stake}}”: summan, jonka on yleensä valmis antamaan, kun joku verkostossa on pulassa. Kutsukaa sitten tuttavia ryhmän ulkopuolelta."
     },
     "texts": {
       "title": "Tekstit ryhmächattiin",
       "lead": "Kopioi teksti ryhmächattiin ja muuta mitä haluat.",
-      "linkNote": "Henkilökohtainen linkkisi on sovelluksessa, näkymässä ”{{add}}”. Liitä se kohdan {{placeholder}} tilalle.",
+      "linkNote": "Kutsulinkit ovat kertakäyttöisiä: ota jokaiselle ihmiselle uusi linkki näytöltä ”{{add}}” ja liitä se kohdan {{placeholder}} tilalle.",
       "linkMine": "Oma linkkisi on jo teksteissä.",
       "placeholder": "[linkkisi]",
       "copy": "Kopioi teksti",
@@ -1141,7 +1141,7 @@
       "confirmLabel": "Vahvistakaa toisenne",
       "invite": "Olen nyt mukana Social Organizerissa. Siellä ihmiset, jotka tuntevat toisensa henkilökohtaisesti, rakentavat verkoston. Jos joku meistä ilmoittaa tarpeesta esimerkiksi työpaikan menetyksen tai kiireellisen leikkauksen vuoksi, siitä kuulevat ensin hänet tuntevat ihmiset, sitten heidän tuttavansa. Sovelluksen kautta ei kulje rahaa. Liity linkkini kautta, niin vahvistan, että tunnemme toisemme: {{link}}",
       "explain": "Social Organizer kokoaa yhteen ihmiset, jotka tuntevat toisensa henkilökohtaisesti. Kun joku meistä ilmoittaa tarpeesta, jokainen päättää itse, osallistuuko, alkaen {{min}}, ja raha, jos sitä liikkuu, kulkee suoraan ihmisten välillä. {{link}}",
-      "confirm": "Kaikille, jotka ovat liittyneet: jotta voimme ilmoittaa tarpeesta, jokainen meistä tarvitsee 5 vahvistettua tuttavaa ja 10 ihmistä verkostoon. Jakakaa tänne oma linkkinne (”{{add}}” → ”{{share}}”). Avatkaa niiden linkit, jotka tunnette henkilökohtaisesti, ja napauttakaa ”{{known}}”. Kun joku tulee linkkinne kautta, vahvistakaa hänet. Seuraavassa tapaamisessa se käy nopeammin: ”{{myQr}}” ja ”{{scan}}”."
+      "confirm": "Kaikille, jotka ovat jo verkostossa: jotta voimme ilmoittaa tarpeesta, jokainen meistä tarvitsee 5 vahvistettua tuttavuutta ja 10 ihmistä verkostoon. Sovelluksen linkit ovat kertakäyttöisiä (”{{add}}” → ”{{share}}”): lähettäkää jokaiselle henkilökohtaisesti tuntemallenne oma linkki. Avatkaa teille lähetetyt linkit ja napauttakaa ”{{known}}”. Kun joku tulee linkkinne kautta, vahvistakaa hänet. Seuraavalla kerralla teemme tämän nopeammin: ”{{myQr}}” ja ”{{scan}}”."
     },
     "honest": {
       "title": "Kerro ryhmälle suoraan",
@@ -1204,7 +1204,7 @@
     "shots": {
       "title": "Kuvakaappaukset",
       "lead": "Sovelluksen näkymät englanniksi. Ihmiset ja summat ovat esimerkkejä.",
-      "circle": "Piirisi: tuntemiesi ihmisten verkosto",
+      "circle": "Verkostosi: tuttavat ja tuttavien tuttavat",
       "need": "Tarve osallistujan näkökulmasta",
       "ask": "Tarpeesta ilmoittaminen",
       "banner": "Kaupan banneri"
@@ -1332,7 +1332,7 @@
     "closedBody": "Tekijä sulki tarpeen.",
     "open": "Avaa",
     "view": "Näytä",
-    "blocked": "Tarvittava summa on ilmoitettu",
+    "blocked": "Aikomukset ovat saavuttaneet tarvittavan summan",
     "blockedBody": "Siitä, miten raha luovutetaan, osallistujat sopivat suoraan keskenään keskustelussa. Social Organizer ei ole siinä mukana.",
     "pendingNew": "Uusi yhteyspyyntö",
     "pendingNewBody": "{{name}} haluaa muodostaa yhteyden",
@@ -1349,7 +1349,7 @@
     "period": "Jakso",
     "pendingAcceptBtn": "Hyväksy",
     "pendingRejectBtn": "Hylkää",
-    "pendingRejectedNext": "Kutsu joku, jonka tunnet henkilökohtaisesti. Avaa sovellus.",
+    "pendingRejectedNext": "Avaa sovellus ja kutsu joku, jonka tunnet henkilökohtaisesti.",
     "pendingDoneAccepted": "Valmis: tunnette toisenne",
     "pendingDoneRejected": "Pyyntö hylätty",
     "pendingErrLimitSelf": "Sinulla on jo 150 tuttavaa",
@@ -1357,31 +1357,31 @@
     "pendingErrGone": "Tämä henkilö on poistanut tilinsä",
     "pendingErrResolved": "Tähän pyyntöön on jo vastattu",
     "pendingErrNotYours": "Tämä pyyntö ei ole tälle Telegram-tilille",
-    "responsesTitle": "Uutta osallistumista tarpeeseesi",
-    "responsesBody": "Uusia osallistumisilmoituksia: {{count}}. Avaa tarve nähdäksesi ne.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "Uusia aikomuksia tarpeessasi",
+    "responsesBody": "Uusia aikomuksia: {{count}}. Avaa tarve nähdäksesi ne.",
+    "pendingInvited": "Kutsu hyväksytty: <b>{{name}}</b>. Vahvista, että tunnette toisenne.",
+    "pendingErrExpired": "Vastausaika on umpeutunut: pyyntö oli voimassa 24 tuntia"
   },
   "cluster": {
     "members": "Jäsenet",
-    "budget": "Ilmoitettu"
+    "budget": "Aikomukset"
   },
   "validation": {
     "invalidContact": "Virheellinen muoto"
   },
   "sos": {
-    "headline": "{{name}} tarvitsee apua",
+    "headline": "{{name}} ilmoittaa tarpeesta",
     "ofGoal": "/ {{amount}}",
     "reported": "{{amount}} ilmoitettu",
     "needed": "{{amount}} tarvitaan",
     "peopleLine": "Osallistujia: {{count}} · raha luovutetaan suoraan, ei palvelun kautta",
-    "joinCircle": "{{name}} ilmestyy piiriisi. Näin vahvistat, että tunnette toisenne henkilökohtaisesti.",
+    "joinCircle": "{{name}} ilmestyy verkostoosi. Näin vahvistat, että tunnette toisenne henkilökohtaisesti.",
     "joinCircleBody": "Liittymällä vahvistat, että tunnet tämän henkilön henkilökohtaisesti.",
     "joinNext": "Seuraavaksi kirjautuminen: Apple, Google, Telegram tai sähköposti.",
     "openTelegram": "Avaa Telegramissa",
     "closedLine": "Tämä tarve on suljettu.",
     "suspendedLine": "Tämä tarve on keskeytetty.",
-    "fullLine": "Tarvittava summa on ilmoitettu.",
+    "fullLine": "Aikomukset ovat saavuttaneet tarvittavan summan.",
     "takePart": "Osallistu",
     "nextTitle": "Jos osallistut",
     "next1": "Kerro, millä summalla olet valmis osallistumaan. Voit aloittaa summasta {{amount}}.",
@@ -1397,7 +1397,7 @@
     "search": "Hae nimellä...",
     "noResults": "Ei tuloksia",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Ihmiset rekisteröitymisviikon mukaan, viimeiset 8 viikkoa. ”Avasi kutsun”: kutsusivujen vierailijat samalla viikolla.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1426,8 +1426,8 @@
   "ask": {
     "title": "Tarve",
     "amountLabel": "Paljonko tarvitaan",
-    "amountHint": "Verkostosi ilmoitettu osallistuminen on noin {{amount}}",
-    "amountWarn": "Verkostosi ilmoitettu osallistuminen on juuri nyt noin {{amount}}, joten nimetty osallistuminen ei ehkä riitä",
+    "amountHint": "Verkostosi aikomukset: {{amount}}",
+    "amountWarn": "Verkostosi aikomukset: {{amount}}. Ilmoitettu osallistuminen ei ehkä riitä koko summaan.",
     "minAmount": "Vähintään 10 $",
     "whole": "Vain kokonaiset dollarit",
     "typeLabel": "Kuinka usein",
@@ -1468,7 +1468,7 @@
     "appOther": "Muu",
     "preview": "Miltä se näyttää",
     "previewHide": "Piilota esimerkki",
-    "previewCaption": "Tältä tarve näyttää piirissä",
+    "previewCaption": "Tältä tarve näyttää verkostossa",
     "allLink": "Toiminta · {{count}}",
     "allLinkPlain": "Toiminta"
   },
@@ -1477,7 +1477,7 @@
     "titleEmpty": "Tarpeesta voi ilmoittaa, kun ympärilläsi on ihmisiä",
     "titleOpen": "Voit ilmoittaa tarpeesta",
     "lead": "Ihmiset saavat tiedon tarpeesta kädenpuristusten kautta, lähimmät ensin. Ensimmäisen tarpeesi ilmoittamiseen on kaksi askelta.",
-    "circle": "Piirisi",
+    "circle": "Henkilökohtaiset tuttavat",
     "network": "Verkosto",
     "of": "{{count}} / {{goal}}",
     "circleNote": "Ihmiset, jotka tunnet henkilökohtaisesti. Linkki tai QR, kun tapaatte.",
@@ -1495,7 +1495,7 @@
     "progress": "Esittelyn ruudut",
     "frame": "Ruutu {{n}} / {{total}}",
     "s1": {
-      "title": "Olet piirisi keskellä",
+      "title": "Olet verkostosi keskellä",
       "text": "Ympärilläsi on <b>ihmisiä, jotka tunnet henkilökohtaisesti</b>. Heidän kauttaan näet ihmiset, jotka he tuntevat: 2. ja 3. kädenpuristuksen."
     },
     "s2": {
@@ -1510,7 +1510,7 @@
       "you": "Sinä",
       "amount": "300 $",
       "chatTitle": "Osallistujien keskustelu",
-      "aria": "Piirin kaavio"
+      "aria": "Verkoston kaavio"
     },
     "seed": {
       "failed": "Tallennus ei onnistunut. Tarkista yhteys ja yritä uudelleen.",
@@ -1518,7 +1518,7 @@
       "go": "Tallenna ja jatka",
       "name": "Nimeni",
       "namePlaceholder": "Etunimi ja sukunimi",
-      "nameHint": "Näin piirisi ihmiset näkevät sinut.",
+      "nameHint": "Näin verkostosi ihmiset näkevät sinut.",
       "nameMin": "Kirjoita nimesi",
       "nameTitle": "Nimesi"
     },
@@ -1527,7 +1527,7 @@
   "add": {
     "inPerson": "Kasvotusten",
     "share": "Jaa",
-    "shareText": "{{name}} kutsuu sinut piiriinsä.",
+    "shareText": "{{name}} kutsuu sinut vahvistamaan, että tunnette toisenne henkilökohtaisesti.",
     "shareError": "Jakaminen ei onnistunut. Yritä uudelleen.",
     "myQr": "Oma QR",
     "scan": "Skannaa",
@@ -1535,9 +1535,9 @@
     "confirmCue": "vahvista, että tunnette toisenne",
     "whenToday": "Tänään",
     "whenYesterday": "Eilen",
-    "inCircleSince": "Piirissä {{date}} alkaen",
-    "inCircleToday": "Piirissä tästä päivästä alkaen",
-    "inCircleYesterday": "Piirissä eilisestä alkaen",
+    "inCircleSince": "Verkostossa {{date}} alkaen",
+    "inCircleToday": "Verkostossa tästä päivästä alkaen",
+    "inCircleYesterday": "Verkostossa eilisestä alkaen",
     "empty": "Kukaan ei ole vielä tullut linkilläsi. Lähetä se jollekulle, jonka tunnet henkilökohtaisesti.",
     "loadError": "Listaa ei voitu ladata.",
     "qrTimeLeft": "Aikaa jäljellä: {{time}}",
@@ -1568,7 +1568,7 @@
     "reading": "Luetaan koodia…",
     "resultHandshake": "Nyt 1. kädenpuristuksesi",
     "resultJoined": "Tunnette nyt toisenne",
-    "resultAlready": "Olette jo samassa piirissä",
+    "resultAlready": "Tuttavuutenne on jo vahvistettu",
     "resultConfirmed": "Tuttavuus vahvistettu molemmin puolin",
     "nicknameHint": "Näin näet henkilön {{name}} graafissa ja listoissa. Vain sinä näet sen.",
     "know": "Tunnemme toisemme",
@@ -1587,13 +1587,13 @@
       "mutual": "Yhteisiä tuttavia: {{count}}"
     },
     "readyLine": "Omia yhteyksiä {{min}}: {{count}} / {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Kutsulinkki",
+    "oneTimeNote": "Jokainen linkki toimii yhdelle ihmiselle. Lähetä se jollekulle, jonka tunnet henkilökohtaisesti.",
+    "rulesConfirm": "Toinen lähettää suostumuksensa, ja sinä vahvistat tuttavuuden. Ilman vastausta pyyntö katoaa 24 tunnin kuluttua.",
+    "qrHintConfirm": "Koodi on voimassa minuutin ja päivittyy itsestään. Koodin lukija lähettää sinulle pyynnön: vahvista se tässä.",
+    "aimHintConfirm": "Koodin näyttäjä vahvistaa tuttavuuden.",
+    "resultSent": "Suostumus lähetetty. {{name}} vahvistaa tuttavuuden pian.",
+    "confirmBodyQr": "{{name}} luki QR-koodisi. Vahvista, että tunnette toisenne."
   },
   "account": {
     "firstName": "Etunimi",
@@ -1640,7 +1640,7 @@
     "accountName": "Tilillä: {{name}}",
     "ringN": "{{n}}. kädenpuristus",
     "via": "{{name}} kautta",
-    "nickname": "Nimi piirissä",
+    "nickname": "Nimi verkostossa",
     "nicknameHint": "Vain sinä näet tämän",
     "contactsHidden": "Yhteystiedot on piilotettu",
     "noContacts": "Ei yhteystietoja",
@@ -1651,7 +1651,7 @@
     "shared": "Yhteinen osallistuminen",
     "noShared": "Ei vielä yhteistä osallistumista",
     "moreContacts": "vielä {{count}}",
-    "notInCircle": "Tämä henkilö ei ole piirissäsi",
+    "notInCircle": "Tämä ihminen ei ole verkostossasi",
     "deleted": "Poistettu tili",
     "contacts": "Yhteystiedot",
     "helpedYou": "Osallistuminen tarpeeseesi",
@@ -1669,13 +1669,13 @@
     "factsNote": "Suljettujen tarpeiden osalta. Merkinnän tekee tarpeen tekijä; Social Organizer ei tarkista sitä.",
     "prevPerson": "Edellinen henkilö",
     "nextPerson": "Seuraava henkilö",
-    "badgeCircle": "piirissä",
+    "badgeCircle": "hänen verkostossaan",
     "badgeIntention": "aikomus",
     "intentionIs": "Aikomus: {{amount}}",
     "noSharedBody": "Kun jompikumpi osallistuu toisen tarpeeseen, se näkyy täällä.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Älä ilmoita minulle tämän ihmisen tarpeista",
+    "muteHint": "Tuttavuus säilyy. Ilmoitukset tämän ihmisen tarpeista loppuvat; voit ottaa ne takaisin käyttöön täällä.",
+    "requestDeclinedFinal": "Tämä ihminen ei vahvistanut tuttavuutta, joten uutta pyyntöä ei voi lähettää."
   },
   "help": {
     "faq": "Kysymykset ja vastaukset",
@@ -1689,7 +1689,7 @@
   "moderation": {
     "complain": "Valita",
     "complainTitle": "Valita tästä tarpeesta",
-    "complainBody": "Tekijän lähipiiri näkee ilmoituksen. Tekijä ei näe yksittäisiä ilmoituksia, ja nimet pysyvät piilossa.",
+    "complainBody": "Tekijän 1. kädenpuristuksen ihmiset näkevät ilmoituksen. Tekijä ei näe yksittäisiä ilmoituksia, emmekä näytä nimiä.",
     "comment": "Kommentti",
     "commentHint": "Valinnainen, enintään 280 merkkiä.",
     "submit": "Lähetä ilmoitus",
@@ -1706,16 +1706,16 @@
     "reasonsHeading": "Syyt",
     "openCollection": "Avaa tarve",
     "vote": {
-      "PROBLEM": "Kyllä, ongelma on — keskeytä se",
+      "PROBLEM": "Kyllä, ongelma on: keskeytä",
       "OK": "Kaikki on kunnossa, tämä on erehdys",
       "UNKNOWN": "En tiedä"
     },
     "voted": "Vastaus tallennettu",
-    "heldTitle": "Tarve keskeytetty piirin päätöksellä",
+    "heldTitle": "Tekijän tuttavat ovat keskeyttäneet tarpeen",
     "heldOwner": "Näin päättivät lähelläsi olevat ihmiset.",
-    "adminOpen": "Avoimet piirin kysymykset",
+    "adminOpen": "Verkoston avoimet kysymykset",
     "adminEmpty": "Ei avoimia kysymyksiä",
-    "adminEscalation": "Piirissä on alle 3 ihmistä — ylläpitäjä päättää",
+    "adminEscalation": "Tekijän 1. kädenpuristuksessa äänioikeutettuja on alle kolme, joten ylläpitäjä päättää.",
     "adminMeta": "{{complaints}} ilmoitusta · {{votes}} / {{audience}} vastasi",
     "uphold": "Keskeytä",
     "dismiss": "Hylkää ilmoitukset",
@@ -1725,7 +1725,7 @@
       "ALREADY": "Olet jo valittanut tästä tarpeesta",
       "BANNED": "Kahden hylätyn ilmoituksen jälkeen uudet ovat poissa käytöstä 30 päivää",
       "UNAVAILABLE": "Tästä tarpeesta ei voi valittaa",
-      "REVIEW_OPEN": "Piiri käsittelee jo tätä tarvetta",
+      "REVIEW_OPEN": "Tätä tarvetta koskevia ilmoituksia käsitellään jo",
       "ESCALATED": "Ylläpitäjä katsoo jo tätä tarvetta",
       "COOLDOWN": "Tämä tarve tarkistettiin juuri. Uudet valitukset odottavat 30 päivää",
       "TOO_SOON": "Osallistuja voi valittaa tunnin kuluttua osallistumisesta ilmoittamisesta",
@@ -1737,7 +1737,7 @@
   },
   "nativePush": {
     "promptTitle": "Otetaanko ilmoitukset käyttöön?",
-    "promptBody": "Kuulet heti pyynnöistä ja tarpeista verkostossasi. Ilman ilmoituksia kaikki näkyy tapahtumalokissa, ja voit ottaa ne käyttöön myöhemmin asetuksista.",
+    "promptBody": "Saat heti tiedon pyynnöistä ja tarpeista verkostossasi. Ne näkyvät myös syötteessä Verkosto-välilehdellä, ja ilmoitukset voi ottaa käyttöön myöhemmin asetuksista.",
     "enable": "Ota ilmoitukset käyttöön",
     "requesting": "Pyydetään…",
     "notNow": "Ei nyt"
@@ -1749,8 +1749,8 @@
     "connections": "Suorat yhteydet",
     "needsCreated": "Luodut tarpeet",
     "needsOpen": "Avoinna nyt",
-    "needsWithHelp": "Tarpeet, joihin osallistuttu",
-    "tookPartIn": "Osallistunut tarpeisiin",
+    "needsWithHelp": "Tarpeet, joihin on aikomuksia",
+    "tookPartIn": "Aikomukset muiden tarpeisiin",
     "historyLabel": "Osallistumishistoria",
     "given": "Antoi · {{n}}",
     "received": "Sai · {{n}}",
@@ -1796,7 +1796,7 @@
   },
   "getApp": {
     "title": "Asenna sovellus",
-    "text": "Ilmoitukset tulevat luotettavammin perille, ja Piirisi on yhden napautuksen päässä aloitusnäytöltä.",
+    "text": "Ilmoitukset tulevat luotettavammin, ja verkostosi aukeaa yhdellä napautuksella aloitusnäytöltä.",
     "dismiss": "Piilota",
     "row": "Puhelinsovellus",
     "sheetTitle": "Puhelinsovellus",
@@ -1870,12 +1870,12 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_one": "Yhteisessä verkostossamme on {{count}} ihminen: ystäväni ja heidän ystävänsä. Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa.",
+      "body_other": "Yhteisessä verkostossamme on {{count}} ihmistä: ystäväni ja heidän ystävänsä. Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Kutsu hyväksytty",
+      "body": "{{name}} hyväksyi kutsusi. Vahvista, että tunnette toisenne."
     }
   }
 }

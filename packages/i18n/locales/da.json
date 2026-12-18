@@ -103,7 +103,7 @@
     "expiredText": "Din session er udløbet. Når du er logget ind, fører vi dig tilbage til der, hvor du var.",
     "expiredTextLast": "Din session er udløbet. Sidste gang loggede du ind med <b>{{method}}</b>. Når du er logget ind, fører vi dig tilbage til der, hvor du var.",
     "deletedTitle": "Konto slettet",
-    "deletedText": "Din profil, dine forbindelser og dine åbne behov er slettet. Personer i din kreds vil se »Slettet bruger«.",
+    "deletedText": "Din profil, dine forbindelser og åbne behov er slettet. Folk i dit netværk ser »Slettet bruger«.",
     "deletedHome": "Til forsiden",
     "deletedNew": "Opret en ny konto",
     "waitTitle": "Logger ind med {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Åbn invitationen"
   },
   "nav": {
-    "circle": "Kreds",
+    "circle": "Netværk",
     "ask": "Behov",
     "add": "Tilføj",
     "profile": "Profil",
@@ -149,7 +149,7 @@
     "zoomOut": "Zoom ud",
     "fit": "Tilpas netværket",
     "stats": {
-      "canHelp": "Netværkets erklærede deltagelse",
+      "canHelp": "Netværkets hensigter",
       "peopleLabel": "Personer i dit netværk",
       "explain": "Summen af hensigterne hos folk i dit netværk op til 6. håndtryk. En besked om et behov går ud i bølger, nærmeste først, op til 6. håndtryk. Det er et pejlemærke, ikke et løfte: alle bestemmer selv, om de vil deltage.",
       "weekDelta": "+{{amount}} denne uge",
@@ -157,9 +157,9 @@
       "people_other": "{{count}} personer i dit netværk",
       "peopleShort_one": "{{count}} person",
       "peopleShort_other": "{{count}} personer",
-      "empty": "Dit netværk begynder med én person, du kender",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Begynd at bygge dit netværk ved at invitere bekendte og venner. Netværket vokser, når alle gør det samme.",
+      "summary_one": "Dit netværk: {{people}} medlem, hensigter {{amount}}",
+      "summary_other": "Dit netværk: {{people}} medlemmer, hensigter {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -201,14 +201,14 @@
       "participating": "Din deltagelse · {{amount}}",
       "milestoneFirst": "Første håndtryk",
       "milestoneWith": "Med {{name}}",
-      "milestoneGrow": "Din kreds vokser",
+      "milestoneGrow": "Dit netværk vokser",
       "quietTitle": "Helt stille",
       "quietBody": "Behov, nye personer og cyklusser vises her.",
       "dismiss": "Skjul: {{name}}",
       "newCount_one": "{{count}} ny",
       "newCount_other": "{{count}} nye",
       "milestoneUnlocked": "Du kan melde et behov",
-      "milestoneUnlockedSub": "Din kreds og dit netværk er vokset nok",
+      "milestoneUnlockedSub": "Du har nok direkte bekendte og personer i netværket",
       "milestoneFirstNeed": "Første behov",
       "milestoneFirstNeedSub": "Beskeden går via håndtryk",
       "milestoneFirstPart": "Første deltagelse",
@@ -224,10 +224,10 @@
         "more": "Vis {{count}} flere",
         "less": "Vis mindre"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Samtykke sendt. {{name}} bekræfter snart bekendtskabet."
     },
     "start": {
-      "lead": "Din kreds begynder med dig.",
+      "lead": "Dit netværk begynder med dig.",
       "body": "En besked om et behov går via bekræftede håndtryk: når der ikke er nogen i nærheden, har signalet ingen steder at gå hen.",
       "step2": "Første person",
       "step2Sub": "Send dit link, eller vis QR-koden",
@@ -244,27 +244,27 @@
       "connected": "I er nu hinandens 1. håndtryk",
       "errGone": "Denne konto er slettet.",
       "errResolved": "Denne anmodning er allerede behandlet.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Anmodningen er udløbet: den gjaldt i 24 timer."
     },
     "milestone": {
       "firstTitle": "Første håndtryk",
       "firstBody": "Din besked om et behov kan nu nå den første person og gå videre gennem vedkommende.",
       "ok": "Godt",
-      "unlockedBody": "I din kreds og dit netværk er der nu nok mennesker. Når du får brug for det, så åbn fanen “{{tab}}”: beskeden går via håndtryk.",
+      "unlockedBody": "Du har nu nok direkte bekendte og nok personer i dit netværk. Når du får brug for det, så åbn fanen »{{tab}}«: beskeden går videre gennem håndtrykkene.",
       "firstNeedBody": "Beskeden om dit behov går via håndtryk, fra de nærmeste til de fjernere. Den, der vælger at deltage, dukker op på behovets side og i deltagernes chat.",
       "firstPartBody": "Du har meldt din deltagelse. Hvad og hvordan der skal ske herefter, aftaler du direkte med den, der har meldt behovet, i deltagernes chat.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Forbindelse bekræftet.",
+      "seeNetwork": "Se netværket",
+      "inviteTitle": "Netværket vokser gennem folk, du kender personligt.",
+      "inviteBody": "Send en invitation til dem, du holder af.",
+      "confirmedBody_one": "Nu har du dit eget netværk, og du står i midten af det. Der er allerede {{count}} person i det.",
+      "confirmedBody_other": "Nu har du dit eget netværk, og du står i midten af det. Der er allerede {{count}} personer i det.",
+      "confirmedBodyNoCount": "Nu har du dit eget netværk, og du står i midten af det."
     },
     "feedExpand": "Fold feedet ud",
     "feedCollapse": "Fold feedet sammen",
     "join": {
-      "title": "{{name}} er i din kreds",
+      "title": "{{name}} er i dit netværk",
       "loading": "Indlæser netværket…",
       "ready": "Grafen er opdateret",
       "added": "Dit netværk voksede: +{{count}}"
@@ -272,28 +272,28 @@
     "waiting": {
       "text": "Når {{name}} bekræfter, at I kender hinanden, dukker de mennesker, {{name}} kender, op her sammen med deres bekendte.",
       "remindText": "Hej {{name}}! Jeg er nu på Social Organizer. Vil du bekræfte, at vi kender hinanden?",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Samtykke sendt. {{name}} bekræfter snart bekendtskabet."
     },
-    "invite": "Invite",
+    "invite": "Inviter",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "Dit netværks potentiale",
+      "potentialExplain": "Prikken viser, hvor mange personer du har i første håndtryk nu. Flyt skyderen: hvis alle i netværket kender lige så mange, er det så mange personer, der er op til 3. håndtryk. Det er en simulering, ikke en prognose.",
+      "sliderLabel": "Personer i første håndtryk",
+      "valueText": "{{value}} i første håndtryk",
+      "yours": "dig: {{value}}",
+      "simulation": "simulering",
+      "networkBar": "Dit netværk: {{people}} af {{goal}}",
+      "quietPercent": "{{percent}} % af dine bekendte har ikke inviteret nogen endnu. Derfor vokser dit netværk ikke.",
+      "quietCount_one": "{{count}} af dine {{total}} bekendte har ikke inviteret nogen endnu. Derfor vokser dit netværk ikke.",
+      "quietCount_other": "{{count}} af dine {{total}} bekendte har ikke inviteret nogen endnu. Derfor vokser dit netværk ikke.",
+      "remind": "Mind dem om det",
+      "remindAgain": "Du kan minde dem igen den {{date}}",
+      "remindSent": "Påmindelse sendt",
+      "remindDone": "De er allerede blevet mindet om det inden for de seneste 7 dage",
+      "empty": "Dit netværk indtil nu: kun dig. Det vokser, når du tilføjer dine folk, og de tilføjer deres.",
+      "firstTitle": "Dit netværk: {{people}}",
+      "modelSecond": "første × 50 = {{value}}",
+      "networkExplain": "Alle i dit netværk op til 6. håndtryk: dem, du kender, dem, de kender, og videre."
     }
   },
   "people": {
@@ -305,9 +305,9 @@
     "recent": "Seneste",
     "all": "Alle · {{count}}",
     "confirm": "Bekræft, at I kender hinanden",
-    "inCircle": "{{count}} i deres kreds",
-    "noneYet": "Kun dig i deres kreds indtil videre",
-    "brought": "{{count}} mere i deres kreds",
+    "inCircle": "{{count}} i denne persons netværk",
+    "noneYet": "Indtil videre er kun du i deres netværk",
+    "brought": "{{count}} mere i deres netværk",
     "via": "via {{path}}",
     "empty": "Ingen endnu",
     "notFound": "Ingen fundet",
@@ -315,16 +315,16 @@
     "sortRecent": "Nyeste",
     "sortName": "Navn",
     "sortIntention": "Hensigt",
-    "sortBrought": "Kredsens størrelse",
+    "sortBrought": "Nye for dig",
     "foundElsewhere": "Ingen med det navn i dette håndtryk. Fundet i andre:",
     "alsoElsewhere": "Også i andre håndtryk",
-    "ringHint1": "Folk, du kender personligt.",
-    "ringHint2": "Dem, de kender: én person imellem jer.",
-    "ringHint3": "Et skridt længere: to personer imellem jer.",
+    "ringHint1": "I kender hinanden personligt",
+    "ringHint2": "dine bekendtes personlige bekendte",
+    "ringHint3": "deres personlige bekendte",
     "empty1": "Folk, du kender personligt, vises her, når jeres bekendtskab er bekræftet.",
-    "empty2": "Folk vises her, når dine bekendtes kredse vokser.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "Folk dukker op her, efterhånden som dine bekendtes netværk vokser.",
+    "newForYou": "Nye for dig: {{count}}",
+    "noneNew": "Ingen nye for dig endnu"
   },
   "offline": {
     "banner": "Ingen forbindelse. Viser kopien gemt på denne enhed, {{time}}.",
@@ -363,7 +363,7 @@
     "opened": "åbnet {{when}}",
     "closedOn": "lukket {{date}}",
     "cycleOrdinal": "cyklus {{count}}",
-    "closesNote": "{{name}} lukker behovet. Den angivne deltagelse når måske ikke det nødvendige beløb.",
+    "closesNote": "{{name}} lukker behovet. Hensigterne dækker måske ikke hele beløbet.",
     "noGoal": "Intet beløb endnu",
     "saveGoal": "Gem beløb",
     "yourAmount": "Dit beløb",
@@ -383,7 +383,7 @@
     "declineTitle": "Trække din deltagelse tilbage?",
     "stay": "Bliv",
     "cycleUntil": "Ny cyklus indtil {{date}}.",
-    "cycleElse": "Dine {{amount}} forbliver angivet. Bekræft, så opretteren ved, at du deltager i denne cyklus.",
+    "cycleElse": "Din hensigt på {{amount}} gælder stadig. Bekræft, så forfatteren kan se, at du er med i denne runde.",
     "confirmAmount": "Bekræft {{amount}}",
     "otherAmount": "Andet beløb",
     "participantsCount": "Deltagere: {{count}}",
@@ -400,14 +400,14 @@
     "qrSheetTitle": "QR til behovet",
     "qrLead": "Samme offentlige link som under Del.",
     "qrPrint": "Download til print",
-    "publicWarning": "Siden med behovet er offentlig: navn, beløb og angivet deltagelse er synlige for alle. Alle, der kommer med via linket, bliver dit 1. håndtryk.",
+    "publicWarning": "Behovets side er offentlig: navnet, beløbet og summen af hensigter kan ses af alle. Den, der logger ind via linket, bliver dit 1. håndtryk.",
     "closeTitle": "Lukke behovet?",
     "closeBody": "{{current}} af {{goal}} angivet.",
     "payTitle": "Markér, at du har modtaget penge fra {{name}}?",
     "payYes": "Markér",
     "payUndoTitle": "Fjerne markeringen om modtagelse fra {{name}}?",
-    "removeFromCircle": "Fjern fra kredsen",
-    "removeTitle": "Fjern {{name}} fra din kreds?",
+    "removeFromCircle": "Fjern fra netværket",
+    "removeTitle": "Fjern {{name}} fra dit netværk?",
     "removeBody": "Forbindelsen forsvinder. Deres deltagelse i dette behov bliver.",
     "removeYes": "Fjern",
     "suspended": "Behov sat på pause",
@@ -424,7 +424,7 @@
       "RULES_VIOLATION": "Brud på reglerne",
       "AUTHOR_REQUEST": "På opretterens anmodning"
     },
-    "goalReached": "Det nødvendige beløb er angivet",
+    "goalReached": "Hensigterne har nået det nødvendige beløb",
     "pastCrumb": "Aktivitet",
     "chatLabel": "Deltagernes chat",
     "openTitle": "Åbne",
@@ -492,7 +492,7 @@
     "notifyCyclesHint": "En påmindelse 3 dage før en cyklus og igen den dag, den starter.",
     "largeType": "Større tekst",
     "graphAnimation": "Grafanimation",
-    "graphAnimationHint": "Grafen roterer, og pulser bevæger sig på skærmen Kreds",
+    "graphAnimationHint": "Rotation af grafen og bevægelige impulser på fanen Netværk",
     "graphAnimationReduced": "Slået fra i enhedens indstillinger",
     "more": "Mere",
     "about": "Om",
@@ -557,7 +557,7 @@
     "hideContacts": "Skjul kontakter",
     "hideContactsHint": "Når aktiveret, kan kun dine direkte forbindelser og dem, der får besked, når du melder et behov, se dine kontakter",
     "connectTelegram": "Forbind Telegram",
-    "connectTelegramHint": "Log ind via Telegram på den samme konto — der oprettes ikke en ny konto.",
+    "connectTelegramHint": "Log ind via Telegram på den samme konto. Der oprettes ikke en ekstra konto.",
     "telegramConnected": "Telegram er forbundet til din konto",
     "telegramLinkConflict": "Denne Telegram har allerede en separat konto med data, så den blev ikke forbundet. Skriv til support, så samler vi dem.",
     "telegramLinkInvalid": "Linket er udløbet. Tryk på »Forbind Telegram« i appens indstillinger igen.",
@@ -571,7 +571,7 @@
     "notifyNewCollectionsHint": "Giv mig besked, når en person, jeg kan få besked om, melder et behov",
     "notifyMyEventsHint": "Forbindelsesanmodninger og meldinger om deltagelse i mit behov kommer altid. Deltagelse kommer i én besked.",
     "telegramLinkMerged": "Telegram er forbundet. Du er logget ind på din eksisterende konto, og den tomme ekstra konto er fjernet. Log ind på samme måde på dine andre enheder.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "Push er slået fra, så beskeder kommer indtil videre også på Telegram."
   },
   "faq": {
     "title": "Ofte stillede spørgsmål",
@@ -675,11 +675,11 @@
     "website": "Hjemmeside"
   },
   "invite": {
-    "calls": "{{name}} inviterer dig",
+    "calls": "{{name}} inviterer dig til at bekræfte, at I kender hinanden personligt.",
     "say": "Log ind for at bede {{name}} om at bekræfte, at I kender hinanden.",
-    "known": "Vi kender hinanden",
+    "known": "Bekræft",
     "notNow": "Ikke nu",
-    "toCircle": "Til kredsen",
+    "toCircle": "Til netværket",
     "connected": "Du og {{name}} kender hinanden.",
     "failed": "Kunne ikke sende anmodningen. Prøv igen.",
     "deadTitle": "Dette link virker ikke længere",
@@ -702,8 +702,8 @@
       "usedText": "En engangsinvitation gælder for én person. Bed om et nyt link, eller vis din QR-kode, når I mødes.",
       "notFoundTitle": "Linket blev ikke fundet",
       "notFoundText": "Tjek, at hele linket er kopieret, eller bed om et nyt.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Dette link virker ikke længere",
+      "retiredText": "Permanente links er slået fra. Bed om et nyt link: det virker for én person."
     },
     "install": {
       "title": "Anmodning sendt",
@@ -717,8 +717,8 @@
       "qrText": "Ret telefonens kamera mod koden – appbutikken åbner."
     },
     "howItWorks": "Sådan virker Social Organizer",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Samtykke sendt.",
+    "consentSentText": "{{name}} bekræfter snart bekendtskabet."
   },
   "landing": {
     "site": {
@@ -849,7 +849,7 @@
       },
       "app": {
         "title": "Selve appen",
-        "circle": "Din Kreds: de mennesker, du kender, og dem, de kender. Annes Behov når frem til dig gennem Jens.",
+        "circle": "Dit netværk: dem, du kender, og dem, de kender. Annes behov når frem til dig gennem Jens.",
         "circleSubtitle": "Behov · via Jens",
         "need": "Annes Behov: du melder din andel, og deltagerne aftaler resten i deres egen chat.",
         "add": "Det begynder her: send dit link, eller vis din QR til folk, du kender personligt."
@@ -869,14 +869,14 @@
         "full": "Herfra sætter virkelige fællesskabers størrelse grænsen for netværket",
         "restart": "Start forfra",
         "hint": "Tryk på modellen for at starte fra en anden",
-        "note": "Det er en forenklet model. Bekendtskabskredse overlapper, så der kommer færre nye mennesker til for hvert håndtryk.",
+        "note": "Modellen er forenklet. I virkeligheden har folk mange fælles bekendte, så hvert håndtryk lægger færre nye mennesker til.",
         "axisX": "håndtryk",
         "axisY": "mennesker"
       },
       "next": {
         "label": "Fremover",
         "title": "Deltagelse fra {{min}} er kun begyndelsen",
-        "text": "Når du deltager nu, tænker du også på dig selv: Næste gang er det dit behov, netværket reagerer på. På sigt vil vi gerne gøre det muligt at finde en håndværker på anbefaling, partnere til et fælles projekt og ligesindede til sit eget initiativ gennem netværket. Og at aftale det direkte, som i dag.",
+        "text": "I dag deler folk i netværket det nødvendige beløb mellem mange: hver nævner sin egen del. Med tiden vil vi gerne have, at folk gennem netværket af bekendte også kan finde en anbefalet håndværker, partnere til et fælles projekt og ligesindede til deres eget initiativ. Og aftale tingene direkte, som nu.",
         "now": "Nu",
         "later": "Senere",
         "need": "Behov",
@@ -963,11 +963,11 @@
         "3. håndtryk"
       ],
       "says": [
-        "<b>Seks personer, du kender.</b> Det er kredsen: personer, du har bekræftet, at du kender.",
-        "Hver af de seks har sine egne seks. <b>36 personer</b>, du ikke kender, men en af dine gør.",
-        "Et skridt mere giver <b>216 personer</b>. Beskeden når også dem, gennem dem, der kender dig."
+        "<b>Seks personer, du kender.</b> Det er dit 1. håndtryk: folk, som du har bekræftet, at du kender.",
+        "Hver af de seks har deres egne seks. <b>36 personer</b>, som du ikke kender, men som en af dine kender.",
+        "Ét skridt mere, og det er <b>216 personer</b>. Beskeden når også dem, gennem dem, der kender dig."
       ],
-      "sumNote": "hvis alle angav {{share}}. Et forenklet eksempel: i virkeligheden overlapper kredse, og ingen behøver at deltage"
+      "sumNote": "hvis alle nævnte {{share}}. Et forenklet eksempel: i virkeligheden har folk mange fælles bekendte, og ingen er forpligtet til at deltage"
     },
     "chain": {
       "title": "En vej gennem personer, du kender",
@@ -995,7 +995,7 @@
       "net": {
         "you": "Dig",
         "chatTitle": "Deltagernes chat",
-        "aria": "Din kreds"
+        "aria": "Diagram over netværket"
       },
       "orbit": {
         "you": "Dig",
@@ -1097,7 +1097,7 @@
   },
   "groups": {
     "meta": {
-      "title": "Til grupper — Social Organizer",
+      "title": "Social Organizer for grupper",
       "description": "Sådan kommer jeres gruppe med i Social Organizer sammen: hvorfor en gruppe kommer hurtigere i gang end én person, de første skridt og tekster til jeres gruppechat."
     },
     "hero": {
@@ -1106,7 +1106,7 @@
     },
     "why": {
       "title": "Hvorfor starte som gruppe",
-      "lead": "For at melde et behov skal du have <b>{{direct}} personer i din kreds</b>, som har bekræftet, at de kender dig, og <b>{{network}} personer i dit netværk</b> op til 6. håndtryk. Din kreds tæller med i netværket, du selv gør ikke.",
+      "lead": "For at melde et behov skal du have <b>{{direct}} personer i dit 1. håndtryk</b>, som har bekræftet, at de kender dig, og <b>{{network}} personer i dit netværk</b>, talt op til 6. håndtryk. Dit 1. håndtryk tæller med i netværket, du selv gør ikke.",
       "aloneLabel": "Alene",
       "alone": "Begge tællere starter på nul, og du venter på, at hver bekendt kommer med.",
       "groupLabel": "{{n}} sammen",
@@ -1122,13 +1122,13 @@
       "title": "Sådan starter I",
       "s1": "Installer appen og log ind. Åbn “{{add}}”, og send dit link til gruppechatten med “{{share}}”.",
       "s2": "Hver person, der åbner dit link og trykker “{{known}}”, kommer til dig. Bekræft dem, du kender personligt.",
-      "s3": "Mødes én gang. I appen åbner den ene “{{myQr}}”, og den anden trykker “{{scan}}”. En live-kode bekræfter bekendtskabet med det samme, så på én aften kan hver af jer bekræfte {{direct}} andre.",
+      "s3": "Mødes én gang. I appen åbner den ene »{{myQr}}«, og den anden trykker på »{{scan}}«; den, der viser koden, bekræfter bekendtskabet direkte på skærmen. Så kan hver af jer på en aften bekræfte {{direct}} bekendtskaber.",
       "s4": "Hver af jer indstiller “{{stake}}”: det beløb, du normalt er klar til at give, når nogen i netværket er i knibe. Inviter derefter bekendte uden for gruppen."
     },
     "texts": {
       "title": "Tekster til jeres gruppechat",
       "lead": "Kopier en tekst til gruppechatten, og ret hvad du vil.",
-      "linkNote": "Dit personlige link ligger i appen på skærmen “{{add}}”. Indsæt det i stedet for {{placeholder}}.",
+      "linkNote": "Invitationslinks kan kun bruges én gang: hent et nyt link på skærmen »{{add}}« til hver person, og sæt det ind i stedet for {{placeholder}}.",
       "linkMine": "Dit eget link står allerede i teksterne.",
       "placeholder": "[dit link]",
       "copy": "Kopiér tekst",
@@ -1141,7 +1141,7 @@
       "confirmLabel": "Bekræft hinanden",
       "invite": "Jeg er kommet med i Social Organizer. Der bygger folk, der kender hinanden personligt, et netværk. Hvis en af os melder et behov efter fx at have mistet jobbet eller fået brug for en akut operation, får dem, der kender personen, besked først, derefter deres bekendte. Der går ingen penge gennem appen. Kom med via mit link, så bekræfter jeg, at vi kender hinanden: {{link}}",
       "explain": "Social Organizer samler folk, der kender hinanden personligt. Når en af os melder et behov, beslutter hver især, om de vil deltage, fra {{min}}, og penge går, hvis det bliver aktuelt, direkte mellem mennesker. {{link}}",
-      "confirm": "Til alle, der er kommet med: for at melde et behov skal hver af os have 5 bekræftede bekendte og 10 personer i netværket. Del jeres eget link her (“{{add}}” → “{{share}}”). Åbn linkene fra dem, I kender personligt, og tryk “{{known}}”. Når nogen kommer via jeres link, så bekræft dem. Til næste møde går det hurtigere: “{{myQr}}” og “{{scan}}”."
+      "confirm": "Til alle, der allerede er med i netværket: for at melde et behov skal hver af os have 5 bekræftede bekendtskaber og 10 personer i netværket. Links i appen kan kun bruges én gang (»{{add}}« → »{{share}}«): send hver person, I kender personligt, sit eget link. Åbn de links, I har fået, og tryk på »{{known}}«. Når nogen kommer via jeres link, så bekræft dem. Næste gang vi mødes, kan vi gøre det hurtigere: »{{myQr}}« og »{{scan}}«."
     },
     "honest": {
       "title": "Sig det ligeud til gruppen",
@@ -1204,7 +1204,7 @@
     "shots": {
       "title": "Skærmbilleder",
       "lead": "Skærme fra appen på engelsk. Personerne og beløbene er et eksempel.",
-      "circle": "Din kreds: netværket af mennesker, du kender",
+      "circle": "Dit netværk: dem, du kender, og dem, de kender",
       "need": "Et behov, som en deltager ser det",
       "ask": "Meld et behov",
       "banner": "Banner til butikken"
@@ -1332,7 +1332,7 @@
     "closedBody": "Opretteren har lukket behovet.",
     "open": "Åbn",
     "view": "Se",
-    "blocked": "Det nødvendige beløb er angivet",
+    "blocked": "Hensigterne har nået det nødvendige beløb",
     "blockedBody": "Hvordan pengene gives videre, aftales direkte mellem deltagerne i chatten. Social Organizer tager ikke del i det.",
     "pendingNew": "Ny forbindelsesanmodning",
     "pendingNewBody": "{{name}} vil forbindes",
@@ -1349,7 +1349,7 @@
     "period": "Periode",
     "pendingAcceptBtn": "Acceptér",
     "pendingRejectBtn": "Afvis",
-    "pendingRejectedNext": "Inviter en, du kender personligt. Åbn appen.",
+    "pendingRejectedNext": "Åbn appen, og inviter en, du kender personligt.",
     "pendingDoneAccepted": "Færdig: I kender hinanden",
     "pendingDoneRejected": "Anmodningen er afvist",
     "pendingErrLimitSelf": "Du har allerede 150 bekendte",
@@ -1357,31 +1357,31 @@
     "pendingErrGone": "Denne person har slettet kontoen",
     "pendingErrResolved": "Anmodningen er allerede besvaret",
     "pendingErrNotYours": "Anmodningen er ikke til denne Telegram-konto",
-    "responsesTitle": "Ny deltagelse i dit behov",
-    "responsesBody": "Nye beskeder om deltagelse: {{count}}. Åbn behovet for at se dem.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "Nye hensigter i dit behov",
+    "responsesBody": "Nye hensigter: {{count}}. Åbn behovet for at se dem.",
+    "pendingInvited": "Invitation accepteret: <b>{{name}}</b>. Bekræft, at I kender hinanden.",
+    "pendingErrExpired": "Svarfristen er udløbet: anmodningen gjaldt i 24 timer"
   },
   "cluster": {
     "members": "Medlemmer",
-    "budget": "Deklareret"
+    "budget": "Hensigter"
   },
   "validation": {
     "invalidContact": "Ugyldigt format"
   },
   "sos": {
-    "headline": "{{name}} har brug for hjælp",
+    "headline": "{{name}} melder et behov",
     "ofGoal": "af {{amount}}",
     "reported": "{{amount}} angivet",
     "needed": "{{amount}} nødvendigt",
     "peopleLine": "Deltagere: {{count}} · penge gives direkte videre, ikke gennem tjenesten",
-    "joinCircle": "{{name}} bliver en del af din kreds. Sådan bekræfter du, at I kender hinanden personligt.",
+    "joinCircle": "{{name}} kommer med i dit netværk. Sådan bekræfter du, at I kender hinanden personligt.",
     "joinCircleBody": "Ved at deltage bekræfter du, at du kender denne person personligt.",
     "joinNext": "Næste er login: Apple, Google, Telegram eller e-mail.",
     "openTelegram": "Åbn i Telegram",
     "closedLine": "Dette behov er lukket.",
     "suspendedLine": "Dette behov er sat på pause.",
-    "fullLine": "Det nødvendige beløb er angivet.",
+    "fullLine": "Hensigterne har nået det nødvendige beløb.",
     "takePart": "Deltag",
     "nextTitle": "Hvis du deltager",
     "next1": "Du angiver det beløb, du vil deltage med. Du kan starte med {{amount}}.",
@@ -1397,7 +1397,7 @@
     "search": "Søg efter navn...",
     "noResults": "Ingen resultater",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Personer efter tilmeldingsuge, de seneste 8 uger. »Åbnede en invitation«: besøgende på invitationssider i samme uge.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1426,8 +1426,8 @@
   "ask": {
     "title": "Behov",
     "amountLabel": "Hvor meget der er brug for",
-    "amountHint": "Dit netværks erklærede deltagelse er ca. {{amount}}",
-    "amountWarn": "Dit netværks erklærede deltagelse er lige nu ca. {{amount}}, så den angivne deltagelse rækker måske ikke",
+    "amountHint": "Dit netværks hensigter: {{amount}}",
+    "amountWarn": "Dit netværks hensigter: {{amount}}. Den meldte deltagelse dækker måske ikke hele beløbet.",
     "minAmount": "Mindst 10 $",
     "whole": "Kun hele dollar",
     "typeLabel": "Hvor ofte",
@@ -1468,7 +1468,7 @@
     "appOther": "Anden",
     "preview": "Sådan ser det ud",
     "previewHide": "Skjul eksemplet",
-    "previewCaption": "Sådan ser et behov ud i kredsen",
+    "previewCaption": "Sådan ser et behov ud i netværket",
     "allLink": "Aktivitet · {{count}}",
     "allLinkPlain": "Aktivitet"
   },
@@ -1477,7 +1477,7 @@
     "titleEmpty": "Du kan melde et behov, når der er personer omkring dig",
     "titleOpen": "Du kan melde et behov",
     "lead": "Folk hører om et behov gennem håndtryk, de nærmeste først. To trin til at melde dit første behov.",
-    "circle": "Din kreds",
+    "circle": "Personlige bekendte",
     "network": "Netværk",
     "of": "{{count}} af {{goal}}",
     "circleNote": "Personer, du kender personligt. Et link eller QR-koden, når I mødes.",
@@ -1495,7 +1495,7 @@
     "progress": "Introframes",
     "frame": "Ramme {{n}} af {{total}}",
     "s1": {
-      "title": "Du er i centrum af din kreds",
+      "title": "Du står i midten af dit netværk",
       "text": "Omkring dig er <b>personer, du kender personligt</b>. Gennem dem ser du de personer, de kender: dit 2. og 3. håndtryk."
     },
     "s2": {
@@ -1510,7 +1510,7 @@
       "you": "Dig",
       "amount": "300 $",
       "chatTitle": "Deltagernes chat",
-      "aria": "Diagram over kredsen"
+      "aria": "Diagram over netværket"
     },
     "seed": {
       "failed": "Kunne ikke gemme. Tjek forbindelsen, og prøv igen.",
@@ -1518,7 +1518,7 @@
       "go": "Gem og fortsæt",
       "name": "Mit navn",
       "namePlaceholder": "Fornavn og efternavn",
-      "nameHint": "Sådan ser folk i din kreds dig.",
+      "nameHint": "Sådan ser folk i dit netværk dig.",
       "nameMin": "Indtast dit navn",
       "nameTitle": "Dit navn"
     },
@@ -1527,7 +1527,7 @@
   "add": {
     "inPerson": "Ansigt til ansigt",
     "share": "Del",
-    "shareText": "{{name}} inviterer dig til sin kreds.",
+    "shareText": "{{name}} inviterer dig til at bekræfte, at I kender hinanden personligt.",
     "shareError": "Kunne ikke dele. Prøv igen.",
     "myQr": "Min QR",
     "scan": "Scan",
@@ -1535,9 +1535,9 @@
     "confirmCue": "bekræft, at I kender hinanden",
     "whenToday": "I dag",
     "whenYesterday": "I går",
-    "inCircleSince": "I kredsen siden {{date}}",
-    "inCircleToday": "I kredsen siden i dag",
-    "inCircleYesterday": "I kredsen siden i går",
+    "inCircleSince": "I netværket siden {{date}}",
+    "inCircleToday": "I netværket siden i dag",
+    "inCircleYesterday": "I netværket siden i går",
     "empty": "Ingen er kommet via dit link endnu. Send det til en, du kender personligt.",
     "loadError": "Kunne ikke indlæse listen.",
     "qrTimeLeft": "Tid tilbage: {{time}}",
@@ -1568,7 +1568,7 @@
     "reading": "Læser koden…",
     "resultHandshake": "Nu dit 1. håndtryk",
     "resultJoined": "I kender hinanden nu",
-    "resultAlready": "I er allerede i samme kreds",
+    "resultAlready": "Jeres bekendtskab er allerede bekræftet",
     "resultConfirmed": "Bekendtskabet er bekræftet fra begge sider",
     "nicknameHint": "Sådan ser du {{name}} på grafen og i lister. Kun du kan se det.",
     "know": "Vi kender hinanden",
@@ -1587,13 +1587,13 @@
       "mutual": "Fælles bekendte: {{count}}"
     },
     "readyLine": "Har {{min}} egne forbindelser: {{count}} af {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Invitationslink",
+    "oneTimeNote": "Hvert link virker for én person. Send det til en, du kender personligt.",
+    "rulesConfirm": "Personen sender sit samtykke, og så bekræfter du bekendtskabet. Uden svar forsvinder anmodningen efter 24 timer.",
+    "qrHintConfirm": "Koden lever et minut og fornyer sig selv. Den, der scanner den, sender dig en anmodning: bekræft den her.",
+    "aimHintConfirm": "Den, der viser koden, bekræfter bekendtskabet.",
+    "resultSent": "Samtykke sendt. {{name}} bekræfter snart bekendtskabet.",
+    "confirmBodyQr": "{{name}} har scannet din QR-kode. Bekræft, at I kender hinanden."
   },
   "account": {
     "firstName": "Fornavn",
@@ -1640,7 +1640,7 @@
     "accountName": "På kontoen: {{name}}",
     "ringN": "{{n}}. håndtryk",
     "via": "via {{name}}",
-    "nickname": "Navn i kredsen",
+    "nickname": "Navn i netværket",
     "nicknameHint": "Kun du ser dette",
     "contactsHidden": "Kontakter er skjulte",
     "noContacts": "Ingen kontakter",
@@ -1651,7 +1651,7 @@
     "shared": "Fælles deltagelse",
     "noShared": "Ingen fælles deltagelse endnu",
     "moreContacts": "{{count}} mere",
-    "notInCircle": "Denne person er ikke i din kreds",
+    "notInCircle": "Denne person er ikke i dit netværk",
     "deleted": "Slettet konto",
     "contacts": "Kontakter",
     "helpedYou": "Deltagelse i dit behov",
@@ -1669,13 +1669,13 @@
     "factsNote": "For lukkede behov. Markeringen sættes af behovets forfatter; Social Organizer kontrollerer den ikke.",
     "prevPerson": "Forrige person",
     "nextPerson": "Næste person",
-    "badgeCircle": "i deres kreds",
+    "badgeCircle": "i deres netværk",
     "badgeIntention": "hensigt",
     "intentionIs": "Hensigt: {{amount}}",
     "noSharedBody": "Når en af jer deltager i den andens behov, vises det her.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Giv mig ikke besked om denne persons behov",
+    "muteHint": "I er stadig bekendte. Notifikationer om denne persons behov stopper; du kan slå dem til igen her.",
+    "requestDeclinedFinal": "Denne person har ikke bekræftet bekendtskabet, så du kan ikke sende en ny anmodning."
   },
   "help": {
     "faq": "Spørgsmål og svar",
@@ -1689,7 +1689,7 @@
   "moderation": {
     "complain": "Klag",
     "complainTitle": "Klag over denne besked om et behov",
-    "complainBody": "Opretterens nære kreds ser anmeldelsen. Opretteren ser ikke de enkelte anmeldelser, og navne forbliver skjulte.",
+    "complainBody": "Folk i forfatterens 1. håndtryk ser klagen. Forfatteren ser ikke de enkelte klager, og vi viser ikke navne.",
     "comment": "Kommentar",
     "commentHint": "Valgfrit, op til 280 tegn.",
     "submit": "Send anmeldelse",
@@ -1706,16 +1706,16 @@
     "reasonsHeading": "Årsager",
     "openCollection": "Åbn behov",
     "vote": {
-      "PROBLEM": "Ja, der er et problem — sæt den på pause",
+      "PROBLEM": "Ja, der er et problem: sæt på pause",
       "OK": "Det er fint, det er en fejl",
       "UNKNOWN": "Jeg ved det ikke"
     },
     "voted": "Svar gemt",
-    "heldTitle": "Behov sat på pause af kredsen",
+    "heldTitle": "Behovet er sat på pause af forfatterens bekendte",
     "heldOwner": "Personer tæt på dig besluttede det.",
-    "adminOpen": "Åbne spørgsmål i kredsen",
+    "adminOpen": "Åbne spørgsmål i netværket",
     "adminEmpty": "Ingen åbne spørgsmål",
-    "adminEscalation": "Færre end 3 personer i kredsen — en administrator beslutter",
+    "adminEscalation": "Færre end tre personer i forfatterens 1. håndtryk kan stemme, så en administrator beslutter.",
     "adminMeta": "{{complaints}} anmeldelser · {{votes}} af {{audience}} svarede",
     "uphold": "Sæt på pause",
     "dismiss": "Frafald anmeldelser",
@@ -1725,7 +1725,7 @@
       "ALREADY": "Du har allerede klaget over dette behov",
       "BANNED": "Efter to frafaldne anmeldelser er nye utilgængelige i 30 dage",
       "UNAVAILABLE": "Du kan ikke klage over dette behov",
-      "REVIEW_OPEN": "Kredsen gennemgår allerede dette behov",
+      "REVIEW_OPEN": "Klager over dette behov er allerede under behandling",
       "ESCALATED": "En administrator kigger allerede på dette behov",
       "COOLDOWN": "Dette behov er lige blevet gennemgået. Nye klager venter 30 dage",
       "TOO_SOON": "Deltagere kan klage en time efter, de har meldt deltagelse",
@@ -1737,7 +1737,7 @@
   },
   "nativePush": {
     "promptTitle": "Slå notifikationer til?",
-    "promptBody": "Du hører straks om anmodninger og behov i dit netværk. Uden notifikationer står alt i hændelsesloggen, og du kan slå dem til senere i indstillinger.",
+    "promptBody": "Så hører du med det samme om anmodninger og behov i dit netværk. Du kan også finde dem i feedet på fanen Netværk og slå notifikationer til senere i Indstillinger.",
     "enable": "Slå notifikationer til",
     "requesting": "Anmoder…",
     "notNow": "Ikke nu"
@@ -1749,8 +1749,8 @@
     "connections": "Direkte forbindelser",
     "needsCreated": "Oprettede behov",
     "needsOpen": "Åbne nu",
-    "needsWithHelp": "Behov med deltagelse",
-    "tookPartIn": "Deltog i behov",
+    "needsWithHelp": "Behov med hensigter",
+    "tookPartIn": "Hensigter i andres behov",
     "historyLabel": "Deltagelseshistorik",
     "given": "Gav · {{n}}",
     "received": "Modtog · {{n}}",
@@ -1796,7 +1796,7 @@
   },
   "getApp": {
     "title": "Hent appen",
-    "text": "Notifikationer kommer mere pålideligt frem, og din Cirkel er ét tryk væk på hjemmeskærmen.",
+    "text": "Notifikationer kommer mere pålideligt frem, og dit netværk er ét tryk væk på hjemmeskærmen.",
     "dismiss": "Skjul",
     "row": "App til telefonen",
     "sheetTitle": "App til telefonen",
@@ -1849,11 +1849,11 @@
       "body": "En ny cyklus på 28 dage er startet for et behov, du deltager i."
     },
     "skillMatchOffered": {
-      "title": "Match",
+      "title": "Et match",
       "body": "En person i dit netværk tilbyder det, du har brug for. Åbn appen for at se det."
     },
     "skillMatchWanted": {
-      "title": "Match",
+      "title": "Et match",
       "body": "En person i dit netværk søger det, du kan tilbyde. Åbn appen for at se det."
     },
     "reviewOpened": {
@@ -1870,12 +1870,12 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_one": "Vores fælles netværk har {{count}} person: mine venner og deres venner. Netværket vokser, når du tilføjer dine folk, og de tilføjer deres.",
+      "body_other": "Vores fælles netværk har {{count}} personer: mine venner og deres venner. Netværket vokser, når du tilføjer dine folk, og de tilføjer deres."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Invitation accepteret",
+      "body": "{{name}} har taget imod din invitation. Bekræft, at I kender hinanden."
     }
   }
 }

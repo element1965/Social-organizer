@@ -103,7 +103,7 @@
     "expiredText": "انتهت جلستك. بعد الدخول نعيدك إلى حيث كنت.",
     "expiredTextLast": "انتهت جلستك. في المرة السابقة سجّلت الدخول عبر <b>{{method}}</b>، وبعد الدخول نعيدك إلى حيث كنت.",
     "deletedTitle": "حُذف الحساب",
-    "deletedText": "حُذف ملفك وارتباطاتك واحتياجاتك المفتوحة. سيرى الأشخاص في دائرتك «مستخدم محذوف».",
+    "deletedText": "حُذف ملفك الشخصي وصلاتك واحتياجاتك المفتوحة. سيرى الأشخاص في شبكتك «مستخدم محذوف».",
     "deletedHome": "إلى الصفحة الرئيسية",
     "deletedNew": "إنشاء حساب جديد",
     "waitTitle": "جارٍ الدخول عبر {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "فتح الدعوة"
   },
   "nav": {
-    "circle": "الدائرة",
+    "circle": "الشبكة",
     "ask": "احتياج",
     "add": "إضافة",
     "profile": "الملف الشخصي",
@@ -149,7 +149,7 @@
     "zoomOut": "تصغير",
     "fit": "ملاءمة الشبكة",
     "stats": {
-      "canHelp": "المشاركة المعلنة للشبكة",
+      "canHelp": "نوايا الشبكة",
       "peopleLabel": "الأشخاص في شبكتك",
       "explain": "مجموع نوايا الأشخاص في شبكتك حتى المصافحة السادسة. يُرسل الإعلان عن الاحتياج على موجات، من الأقرب حتى المصافحة السادسة. هذا رقم للاسترشاد وليس وعدًا: كل شخص يقرر بنفسه هل يشارك.",
       "weekDelta": "+{{amount}} هذا الأسبوع",
@@ -165,13 +165,13 @@
       "peopleShort_two": "{{count}} شخصان",
       "peopleShort_zero": "{{count}} أشخاص",
       "peopleShort_other": "{{count}} شخص",
-      "empty": "تبدأ شبكتك بشخص واحد تعرفه",
-      "summary_few": "Your network: {{people}} members, intentions {{amount}}",
-      "summary_many": "Your network: {{people}} members, intentions {{amount}}",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_two": "Your network: {{people}} members, intentions {{amount}}",
-      "summary_zero": "Your network: {{people}} members, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "ابدأ ببناء شبكتك بدعوة معارفك وأصدقائك. تكبر الشبكة عندما يفعل كل شخص الشيء نفسه.",
+      "summary_few": "شبكتك: {{people}} أعضاء، النوايا {{amount}}",
+      "summary_many": "شبكتك: {{people}} عضوًا، النوايا {{amount}}",
+      "summary_one": "شبكتك: {{people}} عضو، النوايا {{amount}}",
+      "summary_two": "شبكتك: {{people}} عضوان، النوايا {{amount}}",
+      "summary_zero": "شبكتك: {{people}} أعضاء، النوايا {{amount}}",
+      "summary_other": "شبكتك: {{people}} عضو، النوايا {{amount}}"
     },
     "rings": {
       "short1": "المصافحة الأولى",
@@ -213,7 +213,7 @@
       "participating": "مشاركتك · {{amount}}",
       "milestoneFirst": "المصافحة الأولى",
       "milestoneWith": "مع {{name}}",
-      "milestoneGrow": "دائرتك تكبر",
+      "milestoneGrow": "شبكتك تكبر",
       "quietTitle": "كل شيء هادئ",
       "quietBody": "ستظهر هنا الاحتياجات والأشخاص الجدد والدورات.",
       "dismiss": "إخفاء: {{name}}",
@@ -224,7 +224,7 @@
       "newCount_zero": "{{count}} جدد",
       "newCount_other": "{{count}} جديد",
       "milestoneUnlocked": "يمكنك الإعلان عن احتياج",
-      "milestoneUnlockedSub": "دائرتك وشبكتك كبرتا بما يكفي",
+      "milestoneUnlockedSub": "لديك ما يكفي من المعارف المباشرين والأشخاص في الشبكة",
       "milestoneFirstNeed": "أول احتياج",
       "milestoneFirstNeedSub": "يسير الإعلان عبر المصافحات",
       "milestoneFirstPart": "أول مشاركة",
@@ -240,10 +240,10 @@
         "more": "عرض المزيد ({{count}})",
         "less": "عرض أقل"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "أُرسلت الموافقة. سيؤكّد {{name}} المعرفة قريبًا."
     },
     "start": {
-      "lead": "دائرتك تبدأ بك.",
+      "lead": "شبكتك تبدأ بك.",
       "body": "يسير الإعلان عن الاحتياج عبر مصافحات مؤكدة: ما دام لا أحد بالقرب، فلا مكان تصل إليه الإشارة.",
       "step2": "الشخص الأول",
       "step2Sub": "أرسل رابطك أو أظهر QR",
@@ -260,31 +260,31 @@
       "connected": "أنتما الآن المصافحة الأولى لبعضكما",
       "errGone": "حُذف هذا الحساب.",
       "errResolved": "تمت معالجة هذا الطلب بالفعل.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "انتهت صلاحية الطلب: كان صالحًا 24 ساعة."
     },
     "milestone": {
       "firstTitle": "المصافحة الأولى",
       "firstBody": "يمكن الآن أن يصل إعلانك عن احتياجك إلى الشخص الأول، وعبره إلى ما هو أبعد.",
       "ok": "رائع",
-      "unlockedBody": "في دائرتك وشبكتك الآن عدد كافٍ من الأشخاص. عندما تحتاج إلى ذلك، افتح تبويب «{{tab}}»: سيسير الإعلان عبر المصافحات.",
+      "unlockedBody": "لديك الآن ما يكفي من المعارف المباشرين والأشخاص في شبكتك. عندما تحتاج، افتح تبويب «{{tab}}»: ستنتقل الرسالة عبر المصافحات.",
       "firstNeedBody": "يسير الإعلان عن احتياجك عبر المصافحات، من الأقرب إلى الأبعد. من يقرر المشاركة سيظهر في صفحة الاحتياج وفي دردشة المشاركين.",
       "firstPartBody": "لقد أعلنت عن مشاركتك. ما الذي ستفعله بعد ذلك وكيف، تتفق عليه مباشرة مع صاحب الاحتياج في دردشة المشاركين.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_two": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_zero": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "تم تأكيد الصلة.",
+      "seeNetwork": "عرض الشبكة",
+      "inviteTitle": "تكبر الشبكة عبر من تعرفهم شخصيًا.",
+      "inviteBody": "أرسل دعوة إلى من يهمّك أمرهم.",
+      "confirmedBody_few": "الآن لديك شبكتك الخاصة، وأنت في مركزها. فيها الآن {{count}} أشخاص.",
+      "confirmedBody_many": "الآن لديك شبكتك الخاصة، وأنت في مركزها. فيها الآن {{count}} شخصًا.",
+      "confirmedBody_one": "الآن لديك شبكتك الخاصة، وأنت في مركزها. فيها الآن {{count}} شخص.",
+      "confirmedBody_two": "الآن لديك شبكتك الخاصة، وأنت في مركزها. فيها الآن {{count}} شخصان.",
+      "confirmedBody_zero": "الآن لديك شبكتك الخاصة، وأنت في مركزها. فيها الآن {{count}} أشخاص.",
+      "confirmedBody_other": "الآن لديك شبكتك الخاصة، وأنت في مركزها. فيها الآن {{count}} شخص.",
+      "confirmedBodyNoCount": "الآن لديك شبكتك الخاصة، وأنت في مركزها."
     },
     "feedExpand": "توسيع الموجز",
     "feedCollapse": "طي الموجز",
     "join": {
-      "title": "{{name}} في دائرتك",
+      "title": "{{name}} في شبكتك",
       "loading": "جارٍ تحميل الشبكة…",
       "ready": "تم تحديث الشبكة",
       "added": "كبرت شبكتك: +{{count}}"
@@ -292,32 +292,32 @@
     "waiting": {
       "text": "عندما يؤكد {{name}} أنكما تعرفان بعضكما، سيظهر هنا الأشخاص الذين يعرفهم {{name}} ومعارف هؤلاء الأشخاص.",
       "remindText": "مرحبًا {{name}}! صرت في Social Organizer. يرجى تأكيد أننا نعرف بعضنا.",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "أُرسلت الموافقة. سيؤكّد {{name}} المعرفة قريبًا."
     },
-    "invite": "Invite",
+    "invite": "دعوة",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_few": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_many": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_two": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_zero": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "إمكانات شبكتك",
+      "potentialExplain": "تُظهر النقطة عدد الأشخاص في مصافحتك الأولى الآن. حرّك المؤشر: إذا كان لكل شخص في الشبكة العدد نفسه من المعارف، فهذا عدد الأشخاص حتى المصافحة الثالثة. هذه محاكاة، وليست توقعًا.",
+      "sliderLabel": "الأشخاص في المصافحة الأولى",
+      "valueText": "{{value}} في المصافحة الأولى",
+      "yours": "لديك {{value}}",
+      "simulation": "محاكاة",
+      "networkBar": "شبكتك: {{people}} من {{goal}}",
+      "quietPercent": "{{percent}}% من معارفك لم يدعوا أحدًا بعد. لهذا لا تكبر شبكتك.",
+      "quietCount_few": "{{count}} من أصل {{total}} من معارفك لم يدعوا أحدًا بعد. لهذا لا تكبر شبكتك.",
+      "quietCount_many": "{{count}} من أصل {{total}} من معارفك لم يدعوا أحدًا بعد. لهذا لا تكبر شبكتك.",
+      "quietCount_one": "{{count}} من أصل {{total}} من معارفك لم يدعُ أحدًا بعد. لهذا لا تكبر شبكتك.",
+      "quietCount_two": "{{count}} من أصل {{total}} من معارفك لم يدعوا أحدًا بعد. لهذا لا تكبر شبكتك.",
+      "quietCount_zero": "{{count}} من أصل {{total}} من معارفك لم يدعوا أحدًا بعد. لهذا لا تكبر شبكتك.",
+      "quietCount_other": "{{count}} من أصل {{total}} من معارفك لم يدعوا أحدًا بعد. لهذا لا تكبر شبكتك.",
+      "remind": "ذكّرهم",
+      "remindAgain": "يمكنك تذكيرهم مجددًا في {{date}}",
+      "remindSent": "أُرسل التذكير",
+      "remindDone": "سبق تذكيرهم خلال آخر 7 أيام",
+      "empty": "شبكتك حتى الآن: أنت فقط. تكبر عندما تضيف معارفك، ويضيفون هم معارفهم.",
+      "firstTitle": "شبكتك: {{people}}",
+      "modelSecond": "الأولى × 50 = {{value}}",
+      "networkExplain": "كل الأشخاص في شبكتك حتى المصافحة السادسة: معارفك، ومعارفهم، وما بعد ذلك."
     }
   },
   "people": {
@@ -329,9 +329,9 @@
     "recent": "حديثًا",
     "all": "الكل · {{count}}",
     "confirm": "أكّد أننا نعرف بعضنا",
-    "inCircle": "{{count}} في دائرتهم",
-    "noneYet": "لا أحد غيرك في الدائرة بعد",
-    "brought": "{{count}} آخرون في الدائرة",
+    "inCircle": "{{count}} في شبكة هذا الشخص",
+    "noneYet": "لا أحد في شبكة هذا الشخص سواك حتى الآن",
+    "brought": "{{count}} أيضًا في شبكة هذا الشخص",
     "via": "عبر {{path}}",
     "empty": "لا أحد بعد",
     "notFound": "لم يُعثر على أحد",
@@ -339,16 +339,16 @@
     "sortRecent": "الأحدث",
     "sortName": "الاسم",
     "sortIntention": "النيّة",
-    "sortBrought": "حجم الدائرة",
+    "sortBrought": "الجدد بالنسبة إليك",
     "foundElsewhere": "لا أحد بهذا الاسم في هذه المصافحة. وُجدوا في مصافحات أخرى:",
     "alsoElsewhere": "أيضًا في مصافحات أخرى",
-    "ringHint1": "أشخاص تعرفهم شخصيًا.",
-    "ringHint2": "معارفهم: بينك وبينهم شخص واحد.",
-    "ringHint3": "أبعد بخطوة: بينك وبينهم شخصان.",
+    "ringHint1": "تعرفان بعضكما شخصيًا",
+    "ringHint2": "المعارف الشخصيون لمعارفك",
+    "ringHint3": "معارفهم الشخصيون",
     "empty1": "سيظهر هنا الأشخاص الذين تعرفهم شخصيًا عند تأكيد التعارف.",
-    "empty2": "سيظهر هنا أشخاص كلما كبرت دوائر معارفك.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "سيظهر الأشخاص هنا عندما تكبر شبكات معارفك.",
+    "newForYou": "جدد بالنسبة إليك: {{count}}",
+    "noneNew": "لا أحد جديد بالنسبة إليك بعد"
   },
   "offline": {
     "banner": "لا يوجد اتصال. يتم عرض النسخة المحفوظة على هذا الجهاز، {{time}}.",
@@ -387,7 +387,7 @@
     "opened": "فُتح {{when}}",
     "closedOn": "أُغلق {{date}}",
     "cycleOrdinal": "الدورة {{count}}",
-    "closesNote": "إغلاق الاحتياج من جانب {{name}}. قد لا تبلغ المشاركة المُعلَنة المبلغ المطلوب.",
+    "closesNote": "يُغلق {{name}} الاحتياج. قد لا تكفي النوايا لتغطية المبلغ كله.",
     "noGoal": "لم يُحدَّد مبلغ",
     "saveGoal": "حفظ المبلغ",
     "yourAmount": "مبلغك",
@@ -407,7 +407,7 @@
     "declineTitle": "سحب مشاركتك؟",
     "stay": "البقاء",
     "cycleUntil": "دورة جديدة حتى {{date}}.",
-    "cycleElse": "يبقى مبلغك {{amount}} مُعلَنًا. أكّد ليعلم صاحب الاحتياج أنك تشارك في هذه الدورة.",
+    "cycleElse": "نيّتك بمبلغ {{amount}} ما زالت قائمة. أكّدها ليعرف صاحب الاحتياج أنك تشارك في هذه الدورة.",
     "confirmAmount": "تأكيد {{amount}}",
     "otherAmount": "مبلغ آخر",
     "participantsCount": "المشاركون: {{count}}",
@@ -424,14 +424,14 @@
     "qrSheetTitle": "رمز QR للاحتياج",
     "qrLead": "الرابط العام نفسه كما في المشاركة.",
     "qrPrint": "تنزيل للطباعة",
-    "publicWarning": "صفحة الاحتياج عامة: الاسم والمبلغ والمشاركة المُعلَنة ظاهرة للجميع. من ينضم عبر الرابط يصبح مصافحتك الأولى.",
+    "publicWarning": "صفحة الاحتياج عامة: الاسم والمبلغ ومجموع النوايا ظاهرة للجميع. من يسجّل الدخول عبر الرابط يصبح ضمن مصافحتك الأولى.",
     "closeTitle": "إغلاق الاحتياج؟",
     "closeBody": "المُعلَن {{current}} من {{goal}}.",
     "payTitle": "تأكيد أنك استلمت المال من {{name}}؟",
     "payYes": "تأكيد",
     "payUndoTitle": "إزالة علامة الاستلام من {{name}}؟",
-    "removeFromCircle": "إزالة من الدائرة",
-    "removeTitle": "إزالة {{name}} من دائرتك؟",
+    "removeFromCircle": "إزالة من الشبكة",
+    "removeTitle": "إزالة {{name}} من شبكتك؟",
     "removeBody": "يختفي الارتباط. تبقى مشاركته في هذا الاحتياج.",
     "removeYes": "إزالة",
     "suspended": "الاحتياج متوقف مؤقتًا",
@@ -448,7 +448,7 @@
       "RULES_VIOLATION": "مخالفة القواعد",
       "AUTHOR_REQUEST": "بطلب من صاحب الاحتياج"
     },
-    "goalReached": "المبلغ المطلوب مُعلَن",
+    "goalReached": "بلغت النوايا المبلغ المطلوب",
     "pastCrumb": "النشاط",
     "chatLabel": "دردشة المشاركين",
     "openTitle": "المفتوحة",
@@ -516,7 +516,7 @@
     "notifyCyclesHint": "تذكير قبل 3 أيام من الدورة، ومرة أخرى في يوم بدئها.",
     "largeType": "نص أكبر",
     "graphAnimation": "حركة الرسم",
-    "graphAnimationHint": "دوران الرسم وتحرك النبضات على شاشة الدائرة",
+    "graphAnimationHint": "دوران المخطط وحركة النبضات في تبويب «الشبكة»",
     "graphAnimationReduced": "معطّلة في إعدادات جهازك",
     "more": "المزيد",
     "about": "حول التطبيق",
@@ -581,7 +581,7 @@
     "hideContacts": "إخفاء جهات الاتصال",
     "hideContactsHint": "عند التفعيل، يمكن فقط لجهات اتصالك المباشرة ومن سيتلقون إشعارًا عندما تعلن عن احتياج رؤية جهات اتصالك",
     "connectTelegram": "ربط Telegram",
-    "connectTelegramHint": "سجّل الدخول عبر Telegram إلى الحساب نفسه — لن يُنشأ حساب ثانٍ.",
+    "connectTelegramHint": "سجّل الدخول عبر Telegram إلى الحساب نفسه. لن يُنشأ حساب ثانٍ.",
     "telegramConnected": "تم ربط Telegram بحسابك",
     "telegramLinkConflict": "لدى Telegram هذا حساب منفصل يحتوي على بيانات، لذلك لم يتم ربطه. راسل الدعم وسنقوم بدمجهما.",
     "telegramLinkInvalid": "انتهت صلاحية الرابط. اضغط «ربط Telegram» في إعدادات التطبيق مرة أخرى.",
@@ -595,7 +595,7 @@
     "notifyNewCollectionsHint": "أخبرني عندما يعلن عن احتياج شخص يمكن أن تصلني عنه إشعارات",
     "notifyMyEventsHint": "طلبات التعارف والإعلانات عن المشاركة في احتياجي تصل دائمًا. تصل المشاركات في رسالة واحدة.",
     "telegramLinkMerged": "تم ربط Telegram. أنت في حسابك السابق، وحُذف الحساب الثاني الفارغ. سجّل الدخول بالطريقة نفسها على أجهزتك الأخرى.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "إشعارات Push متوقفة، لذلك تصل الرسائل حاليًا إلى Telegram أيضًا."
   },
   "faq": {
     "title": "الأسئلة الشائعة",
@@ -699,11 +699,11 @@
     "website": "الموقع الإلكتروني"
   },
   "invite": {
-    "calls": "دعوة من {{name}}",
+    "calls": "يدعوك {{name}} إلى تأكيد معرفتكما الشخصية.",
     "say": "سجّل الدخول لتطلب من {{name}} تأكيد أنكما تعرفان بعضكما.",
-    "known": "نحن نعرف بعضنا",
+    "known": "تأكيد",
     "notNow": "ليس الآن",
-    "toCircle": "إلى الدائرة",
+    "toCircle": "إلى الشبكة",
     "connected": "أنت و{{name}} تعرفان بعضكما.",
     "failed": "تعذّر إرسال الطلب. حاول مرة أخرى.",
     "deadTitle": "لم يعد هذا الرابط يعمل",
@@ -730,8 +730,8 @@
       "usedText": "الدعوة لمرة واحدة صالحة لشخص واحد. اطلب رابطًا جديدًا أو اعرض رمز QR الخاص بك عند اللقاء.",
       "notFoundTitle": "الرابط غير موجود",
       "notFoundText": "تأكد من نسخ الرابط كاملًا، أو اطلب رابطًا جديدًا.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "هذا الرابط لم يعد يعمل",
+      "retiredText": "الروابط الدائمة متوقفة. اطلب رابطًا جديدًا: يصلح لشخص واحد."
     },
     "install": {
       "title": "تم إرسال الطلب",
@@ -745,8 +745,8 @@
       "qrText": "وجّه كاميرا الهاتف نحو الرمز — سيفتح متجر التطبيقات."
     },
     "howItWorks": "كيف يعمل Social Organizer",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "أُرسلت الموافقة.",
+    "consentSentText": "سيؤكّد {{name}} المعرفة قريبًا."
   },
   "landing": {
     "site": {
@@ -885,7 +885,7 @@
       },
       "app": {
         "title": "التطبيق نفسه",
-        "circle": "دائرتك تشمل المعارف المباشرة وغير المباشرة. احتياج ليلى يصل إليك عن طريق أحمد.",
+        "circle": "شبكتك: معارفك ومعارفهم. يصلك احتياج ليلى عبر أحمد.",
         "circleSubtitle": "احتياج · عبر أحمد",
         "need": "احتياج ليلى: الإبلاغ عن حصتك، ثم التنسيق في دردشة خاصة بالمشاركة.",
         "add": "كل شيء يبدأ بمشاركة رابطك أو عرض رمز QR الخاص بك على أشخاص من معارفك المباشرة."
@@ -917,14 +917,14 @@
         "full": "بعد هذه النقطة يحدّ حجم المجتمعات الفعلية من نمو الشبكة",
         "restart": "ابدأ من جديد",
         "hint": "اضغط على النموذج لتبدأ من شخص آخر",
-        "note": "هذا نموذج مبسّط. تتداخل دوائر المعارف، لذا ينضم عدد أقل من الأشخاص الجدد مع كل مصافحة إضافية.",
+        "note": "النموذج مبسّط. في الحياة الواقعية لدى الناس معارف مشتركون كثيرون، لذلك تضيف كل مصافحة عددًا أقل من الأشخاص الجدد.",
         "axisX": "المصافحات",
         "axisY": "الأشخاص"
       },
       "next": {
         "label": "القادم",
         "title": "المشاركة بدءًا من {{min}} ليست سوى البداية",
-        "text": "بمشاركتك الآن، تراعي مصلحتك أيضًا: في المرة القادمة ستستجيب الشبكة لاحتياجك أنت. ومع الوقت نريد أن تتيح شبكة المعارف للجميع العثور على حرفي بتوصية، أو شركاء لمشروع مشترك، أو أشخاص يشاركونهم أفكار مبادرتهم. وأن يتفقوا مباشرةً في ما بينهم كما يفعلون الآن.",
+        "text": "اليوم يقسم الناس في الشبكة المبلغ المطلوب على كثيرين: كل واحد يحدد حصته. ومع الوقت نريد أن يجد الناس عبر شبكة المعارف حِرفيًا موصى به، وشركاء لمشروع مشترك، وأشخاصًا يشاركونهم الفكرة لمبادرتهم. وأن يتفقوا مباشرة، كما يفعلون الآن.",
         "now": "الآن",
         "later": "لاحقًا",
         "need": "احتياج",
@@ -1015,11 +1015,11 @@
         "المصافحة الثالثة"
       ],
       "says": [
-        "<b>ستة أشخاص تعرفهم.</b> هذه هي الدائرة: أشخاص أكّدت أنك تعرفهم.",
-        "لكل واحد من الستة ستة أشخاص. <b>36 شخصًا</b> لا تعرفهم، لكن أحد أشخاصك يعرفهم.",
-        "خطوة أخرى تصل بك إلى <b>216 شخصًا</b>. تصل الرسالة إليهم أيضًا، عبر من يعرفونك."
+        "<b>ستة من معارفك.</b> هذه مصافحتك الأولى: أشخاص أكّدت معرفتك بهم.",
+        "لكل واحد من الستة ستة آخرون. <b>36 شخصًا</b> لا تعرفهم، لكن يعرفهم أحد معارفك.",
+        "خطوة أخرى، ويصبحون <b>216 شخصًا</b>. تصلهم الرسالة أيضًا، عبر من يعرفونك."
       ],
-      "sumNote": "لو ذكر كل شخص {{share}}. مثال مبسّط: في الحياة تتقاطع الدوائر، ولا أحد ملزم بالمشاركة"
+      "sumNote": "لو حدّد كل شخص {{share}}. مثال مبسّط: في الحياة الواقعية لدى الناس معارف مشتركون كثيرون، ولا أحد مُلزم بالمشاركة"
     },
     "chain": {
       "title": "طريق عبر المعارف",
@@ -1047,7 +1047,7 @@
       "net": {
         "you": "أنت",
         "chatTitle": "دردشة المشاركين",
-        "aria": "دائرتك"
+        "aria": "مخطط الشبكة"
       },
       "orbit": {
         "you": "أنت",
@@ -1149,7 +1149,7 @@
   },
   "groups": {
     "meta": {
-      "title": "للمجموعات — Social Organizer",
+      "title": "Social Organizer للمجموعات",
       "description": "كيف تنضم مجموعتك إلى Social Organizer معًا: لماذا تبدأ المجموعة أسرع من شخص واحد، والخطوات الأولى، ونصوص جاهزة لمحادثة المجموعة."
     },
     "hero": {
@@ -1158,7 +1158,7 @@
     },
     "why": {
       "title": "لماذا تبدأون كمجموعة",
-      "lead": "للإبلاغ عن احتياج، يلزم تأكيد المعرفة الشخصية من <b>{{direct}} أشخاص في دائرتكم</b>، ووجود <b>{{network}} أشخاص في شبكتكم</b> حتى المصافحة السادسة. تُحسب دائرتكم ضمن الشبكة، ولا يُحسب الحساب نفسه.",
+      "lead": "للإعلان عن احتياج، تحتاجون إلى <b>{{direct}} أشخاص في مصافحتكم الأولى</b> أكّدوا أنهم يعرفونكم، وإلى <b>{{network}} شخص في شبكتكم</b> حتى المصافحة السادسة. المصافحة الأولى تدخل في هذا العدد، أما أنتم فلا.",
       "aloneLabel": "من دون المجموعة",
       "alone": "يبدأ العدّادان من الصفر، ولا يرتفعان إلا بانضمام أشخاص تعرفونهم.",
       "groupLabel": "{{n}} منكم",
@@ -1174,13 +1174,13 @@
       "title": "كيف تبدأون",
       "s1": "ثبّتوا التطبيق وسجّلوا الدخول. افتحوا «{{add}}» وأرسلوا روابطكم إلى محادثة المجموعة عبر «{{share}}».",
       "s2": "يظهر لديكم طلب من أي شخص يفتح رابطكم ويضغط «{{known}}». أكّدوا معرفة الأشخاص الذين تعرفونهم شخصيًا.",
-      "s3": "اجتمعوا مرة واحدة. في التطبيق، يفتح شخص «{{myQr}}» ويضغط شخص آخر «{{scan}}». يؤكد الرمز الحي التعارف فورًا، فيمكنكم تأكيد المعرفة بـ{{direct}} أشخاص لكل حساب في أمسية واحدة.",
+      "s3": "اجتمعوا مرة واحدة. يفتح أحدكم «{{myQr}}» في التطبيق، ويضغط الآخر «{{scan}}»، ويؤكّد صاحب الرمز المعرفة على الشاشة نفسها. هكذا يستطيع كل واحد في أمسية واحدة تأكيد {{direct}} معارف.",
       "s4": "حدّدوا في «{{stake}}» المبلغ الذي يمكنكم تقديمه عادةً حين يقع شخص في الشبكة في ضيق. ثم ادعوا معارفكم من خارج المجموعة."
     },
     "texts": {
       "title": "نصوص لمحادثة المجموعة",
       "lead": "انسخوا نصًا إلى محادثة المجموعة وغيّروا فيه ما تشاؤون.",
-      "linkNote": "تجدون رابطكم الشخصي في التطبيق، في شاشة «{{add}}». ألصقوه مكان {{placeholder}}.",
+      "linkNote": "روابط الدعوة تُستخدم مرة واحدة: خذوا لكل شخص رابطًا جديدًا من شاشة «{{add}}» وألصقوه مكان {{placeholder}}.",
       "linkMine": "رابطكم موجود في النصوص بالفعل.",
       "placeholder": "[رابطكم]",
       "copy": "نسخ النص",
@@ -1193,7 +1193,7 @@
       "confirmLabel": "تأكيد المعرفة المتبادلة",
       "invite": "انضممت إلى Social Organizer. هناك يبني أناس يعرف بعضهم بعضًا شخصيًا شبكة. إذا واجه أحدنا ضيقًا حقيقيًا، مثل فقدان العمل أو الحاجة إلى جراحة عاجلة، وأبلغ عن احتياج، يبدأ الإشعار بمن يعرفون الشخص الذي أبلغ، ثم بمعارفهم. لا تمر أي أموال عبر التطبيق. انضموا عبر رابطي وسأؤكد أننا نعرف بعضنا: {{link}}",
       "explain": "يجمع Social Organizer أناسًا يعرف بعضهم بعضًا شخصيًا. عند الإبلاغ عن احتياج، تكون المشاركة اختيارية وفردية، بدءًا من {{min}}، والمال، إن وُجد، ينتقل مباشرة بين الناس. {{link}}",
-      "confirm": "إلى كل من انضم: للإبلاغ عن احتياج، يلزم لكل حساب 5 معارف مع تأكيد التعارف و10 أشخاص في الشبكة. ضعوا روابطكم هنا («{{add}}» ← «{{share}}»). افتحوا روابط من تعرفونهم شخصيًا واضغطوا «{{known}}». أكّدوا معرفة من يأتون عبر روابطكم. في لقائنا القادم سيكون الأمر أسرع: «{{myQr}}» و«{{scan}}»."
+      "confirm": "إلى كل من انضم إلى الشبكة: لكي نعلن عن احتياج، يحتاج كل واحد منا إلى 5 معارف مؤكَّدين و10 أشخاص في الشبكة. الروابط في التطبيق تُستخدم مرة واحدة («{{add}}» ← «{{share}}»): أرسلوا لكل شخص تعرفونه شخصيًا رابطًا خاصًا به. افتحوا الروابط التي وصلتكم واضغطوا «{{known}}». أكّدوا المعرفة مع من جاء عبر روابطكم. في لقائنا القادم سنفعل ذلك أسرع: «{{myQr}}» و«{{scan}}»."
     },
     "honest": {
       "title": "قولوا لمجموعتكم بصراحة",
@@ -1256,7 +1256,7 @@
     "shots": {
       "title": "لقطات الشاشة",
       "lead": "شاشات التطبيق باللغة الإنجليزية. الأشخاص والمبالغ فيها مجرد مثال.",
-      "circle": "دائرتك: شبكة من تعرفهم",
+      "circle": "شبكتك: معارفك ومعارف معارفك",
       "need": "احتياج كما يراه أحد المشاركين",
       "ask": "الإعلان عن احتياج",
       "banner": "لافتة المتجر"
@@ -1384,7 +1384,7 @@
     "closedBody": "أغلق صاحبه الاحتياج.",
     "open": "فتح",
     "view": "عرض",
-    "blocked": "المبلغ المطلوب مُعلَن",
+    "blocked": "بلغت النوايا المبلغ المطلوب",
     "blockedBody": "يتفق المشاركون مباشرة في الدردشة على كيفية تسليم المال. Social Organizer لا يشارك في ذلك.",
     "pendingNew": "طلب اتصال جديد",
     "pendingNewBody": "{{name}} يريد الاتصال",
@@ -1401,7 +1401,7 @@
     "period": "الفترة",
     "pendingAcceptBtn": "قبول",
     "pendingRejectBtn": "رفض",
-    "pendingRejectedNext": "ادعُ شخصاً تعرفه شخصياً، وافتح التطبيق.",
+    "pendingRejectedNext": "افتح التطبيق وادعُ شخصًا تعرفه شخصيًا.",
     "pendingDoneAccepted": "تم: نحن نعرف بعضنا",
     "pendingDoneRejected": "تم رفض الطلب",
     "pendingErrLimitSelf": "لديك بالفعل 150 معرفة",
@@ -1409,31 +1409,31 @@
     "pendingErrGone": "حذف هذا الشخص حسابه",
     "pendingErrResolved": "تم الرد على هذا الطلب مسبقاً",
     "pendingErrNotYours": "هذا الطلب ليس لحساب Telegram هذا",
-    "responsesTitle": "مشاركة جديدة في احتياجك",
-    "responsesBody": "رسائل مشاركة جديدة: {{count}}. افتح الاحتياج لتراها.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "نوايا جديدة في احتياجك",
+    "responsesBody": "نوايا جديدة: {{count}}. افتح الاحتياج لتراها.",
+    "pendingInvited": "قُبلت الدعوة: <b>{{name}}</b>. أكّد أنكما تعرفان بعضكما.",
+    "pendingErrExpired": "انتهت مهلة الرد: كان الطلب صالحًا 24 ساعة"
   },
   "cluster": {
     "members": "أعضاء",
-    "budget": "مُعلَن"
+    "budget": "النوايا"
   },
   "validation": {
     "invalidContact": "تنسيق غير صالح"
   },
   "sos": {
-    "headline": "{{name}}: طلب تعاون",
+    "headline": "إعلان احتياج من {{name}}",
     "ofGoal": "من {{amount}}",
     "reported": "{{amount}} مُعلَن",
     "needed": "{{amount}} مطلوب",
     "peopleLine": "المشاركون: {{count}} · يُسلَّم المال مباشرة، لا عبر الخدمة",
-    "joinCircle": "سينضم {{name}} إلى دائرة معارفك. بذلك تؤكد أنكما تعرفان بعضكما شخصيًا.",
+    "joinCircle": "سيظهر {{name}} في شبكتك. هكذا تؤكّد أنكما تعرفان بعضكما شخصيًا.",
     "joinCircleBody": "بانضمامك، تؤكّد أنك تعرف هذا الشخص شخصيًا.",
     "joinNext": "بعد ذلك الدخول: Apple أو Google أو Telegram أو البريد الإلكتروني.",
     "openTelegram": "الفتح في Telegram",
     "closedLine": "هذا الاحتياج مغلق.",
     "suspendedLine": "هذا الاحتياج متوقف مؤقتًا.",
-    "fullLine": "المبلغ المطلوب مُعلَن.",
+    "fullLine": "بلغت النوايا المبلغ المطلوب.",
     "takePart": "المشاركة",
     "nextTitle": "إذا قررت المشاركة",
     "next1": "تذكر المبلغ الذي يمكنك المشاركة به. يمكنك البدء بـ{{amount}}.",
@@ -1449,7 +1449,7 @@
     "search": "البحث بالاسم...",
     "noResults": "لا نتائج",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "الأشخاص حسب أسبوع التسجيل، آخر 8 أسابيع. «فتحوا دعوة»: زوار صفحات الدعوة في الأسبوع نفسه.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1478,8 +1478,8 @@
   "ask": {
     "title": "احتياج",
     "amountLabel": "كم المبلغ المطلوب",
-    "amountHint": "المشاركة المعلنة لشبكتك نحو {{amount}}",
-    "amountWarn": "المشاركة المعلنة لشبكتك الآن نحو {{amount}}، لذا قد لا تكفي المشاركة المُبلَّغ عنها",
+    "amountHint": "نوايا شبكتك: {{amount}}",
+    "amountWarn": "نوايا شبكتك: {{amount}}. قد لا تكفي المشاركة المُعلنة لتغطية المبلغ كله.",
     "minAmount": "الحد الأدنى 10 $",
     "whole": "دولارات صحيحة فقط",
     "typeLabel": "كم مرة",
@@ -1528,7 +1528,7 @@
     "appOther": "أخرى",
     "preview": "كيف يبدو",
     "previewHide": "إخفاء المثال",
-    "previewCaption": "هكذا يبدو الاحتياج في الدائرة",
+    "previewCaption": "هكذا يبدو الاحتياج في الشبكة",
     "allLink": "النشاط · {{count}}",
     "allLinkPlain": "النشاط"
   },
@@ -1537,7 +1537,7 @@
     "titleEmpty": "يمكنك الإعلان عن احتياج عندما يكون أشخاص حولك",
     "titleOpen": "يمكنك الإعلان عن احتياج",
     "lead": "يعرف الناس بالاحتياج عبر المصافحات، بدءًا بالأقرب. خطوتان للإبلاغ عن أول احتياج لك.",
-    "circle": "دائرتك",
+    "circle": "معارف شخصيون",
     "network": "الشبكة",
     "of": "{{count}} من {{goal}}",
     "circleNote": "أشخاص تعرفهم شخصيًا. رابط، أو QR عند اللقاء.",
@@ -1559,7 +1559,7 @@
     "progress": "لقطات المقدمة",
     "frame": "لقطة {{n}} من {{total}}",
     "s1": {
-      "title": "أنت في مركز دائرتك",
+      "title": "أنت في مركز شبكتك",
       "text": "حولك <b>أشخاص تعرفهم شخصيًا</b>. عبرهم ترى من يعرفون: هذه المصافحة الثانية والثالثة."
     },
     "s2": {
@@ -1574,7 +1574,7 @@
       "you": "أنت",
       "amount": "300 $",
       "chatTitle": "دردشة المشاركين",
-      "aria": "مخطط الدائرة"
+      "aria": "مخطط الشبكة"
     },
     "seed": {
       "failed": "تعذّر الحفظ. تحقق من الاتصال وحاول مرة أخرى.",
@@ -1582,7 +1582,7 @@
       "go": "حفظ ومتابعة",
       "name": "اسمي",
       "namePlaceholder": "الاسم واللقب",
-      "nameHint": "هكذا سيراك الأشخاص في دائرتك.",
+      "nameHint": "هكذا سيراك الأشخاص في شبكتك.",
       "nameMin": "أدخل اسمك",
       "nameTitle": "اسمك"
     },
@@ -1591,7 +1591,7 @@
   "add": {
     "inPerson": "وجهًا لوجه",
     "share": "مشاركة",
-    "shareText": "{{name}} يدعوك إلى دائرته.",
+    "shareText": "يدعوك {{name}} إلى تأكيد معرفتكما الشخصية.",
     "shareError": "تعذّرت المشاركة. حاول مرة أخرى.",
     "myQr": "QR الخاص بي",
     "scan": "مسح",
@@ -1599,9 +1599,9 @@
     "confirmCue": "أكّد أننا نعرف بعضنا",
     "whenToday": "اليوم",
     "whenYesterday": "أمس",
-    "inCircleSince": "في الدائرة منذ {{date}}",
-    "inCircleToday": "في الدائرة منذ اليوم",
-    "inCircleYesterday": "في الدائرة منذ أمس",
+    "inCircleSince": "في الشبكة منذ {{date}}",
+    "inCircleToday": "في الشبكة منذ اليوم",
+    "inCircleYesterday": "في الشبكة منذ الأمس",
     "empty": "لم يأتِ أحد عبر رابطك بعد. أرسله إلى شخص تعرفه شخصيًا.",
     "loadError": "تعذّر تحميل القائمة.",
     "qrTimeLeft": "الوقت المتبقي: {{time}}",
@@ -1632,7 +1632,7 @@
     "reading": "جارٍ قراءة الرمز…",
     "resultHandshake": "الآن مصافحتك الأولى",
     "resultJoined": "أنتما تعرفان بعضكما الآن",
-    "resultAlready": "أنتما بالفعل في الدائرة نفسها",
+    "resultAlready": "معرفتكما مؤكّدة بالفعل",
     "resultConfirmed": "تأكّدت المعرفة من الطرفين",
     "nicknameHint": "هكذا سترى {{name}} على الرسم وفي القوائم. أنت وحدك تراه.",
     "know": "نحن نعرف بعضنا",
@@ -1655,13 +1655,13 @@
       "mutual": "معارف مشتركون: {{count}}"
     },
     "readyLine": "لديهم {{min}} روابط خاصة بهم: {{count}} من {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "رابط دعوة",
+    "oneTimeNote": "كل رابط يصلح لشخص واحد. أرسله إلى شخص تعرفه شخصيًا.",
+    "rulesConfirm": "يرسل الشخص موافقته، ثم تؤكّد أنت المعرفة. إذا بقي الطلب بلا رد، يختفي بعد 24 ساعة.",
+    "qrHintConfirm": "يبقى الرمز صالحًا دقيقة واحدة ويتجدد تلقائيًا. من يقرؤه يرسل إليك طلبًا: أكّده هنا.",
+    "aimHintConfirm": "يؤكّد صاحب الرمز أنكما تعرفان بعضكما.",
+    "resultSent": "أُرسلت الموافقة. سيؤكّد {{name}} المعرفة قريبًا.",
+    "confirmBodyQr": "تمت قراءة رمز QR الخاص بك: {{name}}. أكّد أنكما تعرفان بعضكما."
   },
   "account": {
     "firstName": "الاسم",
@@ -1724,7 +1724,7 @@
     "accountName": "في الحساب: {{name}}",
     "ringN": "المصافحة {{n}}",
     "via": "عبر {{name}}",
-    "nickname": "الاسم في الدائرة",
+    "nickname": "الاسم في الشبكة",
     "nicknameHint": "أنت وحدك ترى هذا",
     "contactsHidden": "جهات الاتصال مخفية",
     "noContacts": "لا جهات اتصال",
@@ -1735,7 +1735,7 @@
     "shared": "مشاركة مشتركة",
     "noShared": "لا مشاركة مشتركة بعد",
     "moreContacts": "{{count}} أخرى",
-    "notInCircle": "هذا الشخص ليس في دائرتك",
+    "notInCircle": "هذا الشخص ليس في شبكتك",
     "deleted": "حساب محذوف",
     "contacts": "جهات الاتصال",
     "helpedYou": "المشاركة في احتياجك",
@@ -1753,13 +1753,13 @@
     "factsNote": "للاحتياجات المغلقة. العلامة يضعها صاحب الاحتياج، ولا يتحقق منها Social Organizer.",
     "prevPerson": "الشخص السابق",
     "nextPerson": "الشخص التالي",
-    "badgeCircle": "في الدائرة",
+    "badgeCircle": "في الشبكة",
     "badgeIntention": "النيّة",
     "intentionIs": "النيّة: {{amount}}",
     "noSharedBody": "عندما يشارك أيٌّ منكما في احتياج الآخر، يظهر ذلك هنا.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "لا تُرسل إليّ إشعارات عن احتياجات هذا الشخص",
+    "muteHint": "تبقى المعرفة قائمة. ستتوقف إشعارات احتياجات هذا الشخص، ويمكنك إعادة تفعيلها من هنا.",
+    "requestDeclinedFinal": "لم يؤكّد هذا الشخص المعرفة، لذلك لا يمكن إرسال طلب جديد."
   },
   "help": {
     "faq": "أسئلة وأجوبة",
@@ -1773,7 +1773,7 @@
   "moderation": {
     "complain": "إبلاغ",
     "complainTitle": "الإبلاغ عن هذا الإعلان عن احتياج",
-    "complainBody": "ترى الدائرة القريبة لصاحب الاحتياج البلاغ. لا يرى صاحب الاحتياج البلاغات منفردة، وتبقى الأسماء مخفية.",
+    "complainBody": "يرى البلاغ الأشخاص في المصافحة الأولى لصاحب الاحتياج. لا يرى صاحب الاحتياج البلاغات الفردية، ولا نعرض الأسماء.",
     "comment": "تعليق",
     "commentHint": "اختياري، حتى 280 حرفًا.",
     "submit": "إرسال البلاغ",
@@ -1790,16 +1790,16 @@
     "reasonsHeading": "الأسباب",
     "openCollection": "فتح الاحتياج",
     "vote": {
-      "PROBLEM": "نعم، هناك مشكلة — أوقفه",
+      "PROBLEM": "نعم، هناك مشكلة: تعليقه",
       "OK": "كل شيء على ما يرام، هذا خطأ",
       "UNKNOWN": "لا أعرف"
     },
     "voted": "حُفظ الجواب",
-    "heldTitle": "أوقفت الدائرة الاحتياج مؤقتًا بقرارها",
+    "heldTitle": "عُلّق الاحتياج بقرار من معارف صاحبه",
     "heldOwner": "قرّر ذلك أشخاص من دائرتك القريبة.",
-    "adminOpen": "أسئلة الدائرة المفتوحة",
+    "adminOpen": "مسائل مفتوحة في الشبكة",
     "adminEmpty": "لا أسئلة مفتوحة",
-    "adminEscalation": "أقل من 3 أشخاص في الدائرة — يقرّر مشرف",
+    "adminEscalation": "عدد من يمكنهم التصويت في المصافحة الأولى لصاحب الاحتياج أقل من ثلاثة، لذلك يقرر المشرف.",
     "adminMeta": "{{complaints}} من البلاغات · أجاب {{votes}} من {{audience}}",
     "uphold": "إيقاف",
     "dismiss": "إسقاط البلاغات",
@@ -1809,7 +1809,7 @@
       "ALREADY": "أبلغت عن هذا الاحتياج بالفعل",
       "BANNED": "بعد بلاغين أُسقطا، لا تتاح بلاغات جديدة لمدة 30 يومًا",
       "UNAVAILABLE": "لا يمكن الإبلاغ عن هذا الاحتياج",
-      "REVIEW_OPEN": "الدائرة تراجع هذا الاحتياج بالفعل",
+      "REVIEW_OPEN": "البلاغات عن هذا الاحتياج قيد المراجعة بالفعل",
       "ESCALATED": "أُحيل هذا الاحتياج بالفعل إلى المشرف",
       "COOLDOWN": "صدر قرار بشأن هذا الاحتياج مؤخرًا. البلاغات الجديدة بعد 30 يومًا",
       "TOO_SOON": "يمكن للمشارك الإبلاغ بعد ساعة من إعلانه عن المشاركة",
@@ -1821,7 +1821,7 @@
   },
   "nativePush": {
     "promptTitle": "تفعيل الإشعارات؟",
-    "promptBody": "ستعرف فورًا بالطلبات والاحتياجات في شبكتك. بدون إشعارات يبقى كل شيء في سجل الأحداث، ويمكنك تفعيلها لاحقًا من الإعدادات.",
+    "promptBody": "هكذا ستعرف فورًا بالطلبات والاحتياجات في شبكتك. يمكنك أيضًا رؤيتها في الموجز في تبويب «الشبكة»، وتفعيل الإشعارات لاحقًا من الإعدادات.",
     "enable": "تفعيل الإشعارات",
     "requesting": "جارٍ الطلب…",
     "notNow": "ليس الآن"
@@ -1833,8 +1833,8 @@
     "connections": "اتصالات مباشرة",
     "needsCreated": "احتياجات منشأة",
     "needsOpen": "مفتوحة الآن",
-    "needsWithHelp": "احتياجات بها مشاركة",
-    "tookPartIn": "شارك في احتياجات",
+    "needsWithHelp": "احتياجات حصلت على نوايا",
+    "tookPartIn": "نوايا في احتياجات الآخرين",
     "historyLabel": "سجل المشاركة",
     "given": "قدّم · {{n}}",
     "received": "تلقّى · {{n}}",
@@ -1880,7 +1880,7 @@
   },
   "getApp": {
     "title": "ثبّت التطبيق",
-    "text": "تصل الإشعارات بشكل أكثر موثوقية، ودائرتك على بُعد لمسة من الشاشة الرئيسية.",
+    "text": "تصل الإشعارات بشكل أكثر موثوقية، وتُفتح شبكتك بلمسة واحدة من الشاشة الرئيسية.",
     "dismiss": "إخفاء",
     "row": "تطبيق الهاتف",
     "sheetTitle": "تطبيق الهاتف",
@@ -1954,16 +1954,16 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_few": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_many": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_two": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_zero": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_few": "في شبكتنا المشتركة {{count}} أشخاص: أصدقائي وأصدقاؤهم. تكبر الشبكة عندما تضيف معارفك، ويضيفون هم معارفهم.",
+      "body_many": "في شبكتنا المشتركة {{count}} شخصًا: أصدقائي وأصدقاؤهم. تكبر الشبكة عندما تضيف معارفك، ويضيفون هم معارفهم.",
+      "body_one": "في شبكتنا المشتركة {{count}} شخص: أصدقائي وأصدقاؤهم. تكبر الشبكة عندما تضيف معارفك، ويضيفون هم معارفهم.",
+      "body_two": "في شبكتنا المشتركة {{count}} شخصان: أصدقائي وأصدقاؤهم. تكبر الشبكة عندما تضيف معارفك، ويضيفون هم معارفهم.",
+      "body_zero": "في شبكتنا المشتركة {{count}} أشخاص: أصدقائي وأصدقاؤهم. تكبر الشبكة عندما تضيف معارفك، ويضيفون هم معارفهم.",
+      "body_other": "في شبكتنا المشتركة {{count}} شخص: أصدقائي وأصدقاؤهم. تكبر الشبكة عندما تضيف معارفك، ويضيفون هم معارفهم."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "قُبلت الدعوة",
+      "body": "قَبِل {{name}} دعوتك. أكّد أنكما تعرفان بعضكما."
     }
   }
 }

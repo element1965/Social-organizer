@@ -103,7 +103,7 @@
     "expiredText": "Platnost relace vypršela. Po přihlášení vás vrátíme tam, kde jste byli.",
     "expiredTextLast": "Platnost relace vypršela. Minule jste se přihlásili přes <b>{{method}}</b>; po přihlášení vás vrátíme tam, kde jste byli.",
     "deletedTitle": "Účet je smazaný",
-    "deletedText": "Profil, spojení a otevřené potřeby jsou smazané. Lidé ve vašem kruhu uvidí „Smazaný uživatel“.",
+    "deletedText": "Profil, spojení a otevřené potřeby jsou smazány. Lidé z vaší sítě uvidí „Smazaný uživatel“.",
     "deletedHome": "Na úvodní stránku",
     "deletedNew": "Vytvořit nový účet",
     "waitTitle": "Přihlašování přes {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Otevřít pozvánku"
   },
   "nav": {
-    "circle": "Kruh",
+    "circle": "Síť",
     "ask": "Potřeba",
     "add": "Přidat",
     "profile": "Profil",
@@ -149,7 +149,7 @@
     "zoomOut": "Oddálit",
     "fit": "Vejít síť",
     "stats": {
-      "canHelp": "Deklarovaná účast sítě",
+      "canHelp": "Záměry sítě",
       "peopleLabel": "Lidé ve vaší síti",
       "explain": "Součet záměrů lidí ve vaší síti až do 6. podání ruky. Oznámení o potřebě putuje ve vlnách, od nejbližších až po 6. podání ruky. Je to orientační údaj, ne příslib: každý se sám rozhoduje, zda se zapojí.",
       "weekDelta": "+{{amount}} tento týden",
@@ -161,11 +161,11 @@
       "peopleShort_many": "{{count}} člověka",
       "peopleShort_one": "{{count}} člověk",
       "peopleShort_other": "{{count}} lidí",
-      "empty": "Vaše síť začíná jedním známým člověkem",
-      "summary_few": "Your network: {{people}} members, intentions {{amount}}",
-      "summary_many": "Your network: {{people}} members, intentions {{amount}}",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Začněte budovat svou síť: pozvěte známé a přátele. Síť roste, když každý udělá totéž.",
+      "summary_few": "Vaše síť: {{people}} členové, záměry {{amount}}",
+      "summary_many": "Vaše síť: {{people}} člena, záměry {{amount}}",
+      "summary_one": "Vaše síť: {{people}} člen, záměry {{amount}}",
+      "summary_other": "Vaše síť: {{people}} členů, záměry {{amount}}"
     },
     "rings": {
       "short1": "1.",
@@ -207,7 +207,7 @@
       "participating": "Vaše účast · {{amount}}",
       "milestoneFirst": "První podání ruky",
       "milestoneWith": "S člověkem {{name}}",
-      "milestoneGrow": "Váš kruh roste",
+      "milestoneGrow": "Vaše síť roste",
       "quietTitle": "Zatím klid",
       "quietBody": "Potřeby, noví lidé a cykly se objeví tady.",
       "dismiss": "Skrýt: {{name}}",
@@ -216,7 +216,7 @@
       "newCount_one": "{{count}} nové",
       "newCount_other": "{{count}} nových",
       "milestoneUnlocked": "Můžete oznámit potřebu",
-      "milestoneUnlockedSub": "Váš kruh a síť dostatečně vyrostly",
+      "milestoneUnlockedSub": "Osobních známých i lidí v síti už máte dost",
       "milestoneFirstNeed": "První potřeba",
       "milestoneFirstNeedSub": "Oznámení putuje po podáních ruky",
       "milestoneFirstPart": "První účast",
@@ -232,10 +232,10 @@
         "more": "Další {{count}}",
         "less": "Zobrazit méně"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Souhlas odeslán. Známost brzy potvrdí {{name}}."
     },
     "start": {
-      "lead": "Váš kruh začíná u vás.",
+      "lead": "Vaše síť začíná u vás.",
       "body": "Oznámení o potřebě putuje po potvrzených podáních ruky: dokud nikdo není nablízku, signál nemá kam jít.",
       "step2": "První člověk",
       "step2Sub": "Pošlete odkaz, nebo ukažte QR",
@@ -252,29 +252,29 @@
       "connected": "Teď jste si navzájem 1. podání ruky",
       "errGone": "Tento účet byl smazán.",
       "errResolved": "Tahle žádost už je vyřízená.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Platnost žádosti vypršela: platila 24 hodin."
     },
     "milestone": {
       "firstTitle": "První podání ruky",
       "firstBody": "Oznámení o vaší potřebě teď může dojít k prvnímu člověku a přes něj dál.",
       "ok": "Skvělé",
-      "unlockedBody": "Ve vašem kruhu a síti je teď dost lidí. Až bude potřeba, otevřete záložku „{{tab}}“: oznámení půjde po podáních ruky.",
+      "unlockedBody": "Osobních známých i lidí v síti už máte dost. Až to budete potřebovat, otevřete kartu „{{tab}}“: zpráva půjde po podáních ruky.",
       "firstNeedBody": "Oznámení o vaší potřebě putuje po podáních ruky, od nejbližších k vzdálenějším. Kdo se rozhodne zúčastnit, objeví se na stránce potřeby a v chatu účastníků.",
       "firstPartBody": "Oznámili jste účast. Co a jak udělat dál, domluvíte přímo s autorem potřeby v chatu účastníků.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_few": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_many": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Spojení potvrzeno.",
+      "seeNetwork": "Zobrazit síť",
+      "inviteTitle": "Síť roste přes lidi, které znáte osobně.",
+      "inviteBody": "Pošlete pozvánku těm, kdo vám nejsou lhostejní.",
+      "confirmedBody_few": "Teď máte vlastní síť a jste v jejím středu. Jsou v ní už {{count}} lidé.",
+      "confirmedBody_many": "Teď máte vlastní síť a jste v jejím středu. Je v ní už {{count}} člověka.",
+      "confirmedBody_one": "Teď máte vlastní síť a jste v jejím středu. Je v ní už {{count}} člověk.",
+      "confirmedBody_other": "Teď máte vlastní síť a jste v jejím středu. Je v ní už {{count}} lidí.",
+      "confirmedBodyNoCount": "Teď máte vlastní síť a jste v jejím středu."
     },
     "feedExpand": "Rozbalit přehled",
     "feedCollapse": "Sbalit přehled",
     "join": {
-      "title": "{{name}} je ve vašem kruhu",
+      "title": "{{name}} je ve vaší síti",
       "loading": "Načítáme síť známostí…",
       "ready": "Graf aktualizován",
       "added": "Síť vyrostla: +{{count}}"
@@ -282,30 +282,30 @@
     "waiting": {
       "text": "Až {{name}} potvrdí, že se znáte, objeví se tu lidé, které zná {{name}}, a jejich známí.",
       "remindText": "Ahoj, {{name}}! Už jsem v Social Organizer. Potvrď prosím, že se známe.",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Souhlas odeslán. Známost brzy potvrdí {{name}}."
     },
-    "invite": "Invite",
+    "invite": "Pozvat",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_few": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_many": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "Potenciál vaší sítě",
+      "potentialExplain": "Tečka ukazuje, kolik lidí máte teď v prvním podání ruky. Posuňte jezdec: kdyby každý v síti znal stejně lidí, tolik by jich bylo až do 3. podání ruky. Je to simulace, ne předpověď.",
+      "sliderLabel": "Lidé v prvním podání ruky",
+      "valueText": "{{value}} v prvním podání ruky",
+      "yours": "vy: {{value}}",
+      "simulation": "simulace",
+      "networkBar": "Vaše síť: {{people}} z {{goal}}",
+      "quietPercent": "{{percent}} % vašich známých ještě nikoho nepozvalo. Proto vaše síť neroste.",
+      "quietCount_few": "{{count}} z {{total}} vašich známých ještě nikoho nepozvali. Proto vaše síť neroste.",
+      "quietCount_many": "{{count}} z {{total}} vašich známých ještě nikoho nepozvalo. Proto vaše síť neroste.",
+      "quietCount_one": "{{count}} z {{total}} vašich známých ještě nikoho nepozval. Proto vaše síť neroste.",
+      "quietCount_other": "{{count}} z {{total}} vašich známých ještě nikoho nepozvalo. Proto vaše síť neroste.",
+      "remind": "Připomenout jim",
+      "remindAgain": "Znovu připomenout můžete {{date}}",
+      "remindSent": "Připomínka odeslána",
+      "remindDone": "Za posledních 7 dní už jim to někdo připomněl",
+      "empty": "Vaše síť zatím: jen vy. Roste, když přidáváte své lidi a oni zase své.",
+      "firstTitle": "Vaše síť: {{people}}",
+      "modelSecond": "první × 50 = {{value}}",
+      "networkExplain": "Všichni lidé ve vaší síti až do 6. podání ruky: vaši známí, jejich známí a dál."
     }
   },
   "people": {
@@ -317,9 +317,9 @@
     "recent": "Nedávno",
     "all": "Všichni · {{count}}",
     "confirm": "Potvrďte, že se znáte",
-    "inCircle": "{{count}} v jejich kruhu",
-    "noneYet": "V kruhu zatím jen vy",
-    "brought": "V kruhu ještě {{count}}",
+    "inCircle": "{{count}} v síti tohoto člověka",
+    "noneYet": "V síti tohoto člověka jste zatím jen vy",
+    "brought": "V síti ještě {{count}}",
     "via": "přes {{path}}",
     "empty": "Zatím nikdo",
     "notFound": "Nikdo nenalezen",
@@ -327,16 +327,16 @@
     "sortRecent": "Nejnovější",
     "sortName": "Jméno",
     "sortIntention": "Záměr",
-    "sortBrought": "Velikost kruhu",
+    "sortBrought": "Noví pro vás",
     "foundElsewhere": "V tomto podání ruky nikdo s tímto jménem není. Nalezeni v jiných:",
     "alsoElsewhere": "Také v jiných podáních ruky",
-    "ringHint1": "Lidé, které znáte osobně.",
-    "ringHint2": "Jejich známí: mezi vámi je jeden člověk.",
-    "ringHint3": "O krok dál: mezi vámi jsou dva lidé.",
+    "ringHint1": "znáte se osobně",
+    "ringHint2": "osobní známí vašich známých",
+    "ringHint3": "jejich osobní známí",
     "empty1": "Lidé, které znáte osobně, se tu objeví po potvrzení známosti.",
-    "empty2": "Lidé se tu objeví, až se kruhy vašich známých rozrostou.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "Lidé se tu objeví, až porostou sítě vašich známých.",
+    "newForYou": "Nových pro vás: {{count}}",
+    "noneNew": "Zatím nikdo nový pro vás"
   },
   "offline": {
     "banner": "Bez připojení. Zobrazuje se kopie uložená v tomto zařízení, {{time}}.",
@@ -375,7 +375,7 @@
     "opened": "otevřena {{when}}",
     "closedOn": "uzavřena {{date}}",
     "cycleOrdinal": "cyklus {{count}}",
-    "closesNote": "Potřebu uzavírá {{name}}. Uvedená účast nemusí dosáhnout potřebné částky.",
+    "closesNote": "Potřebu uzavírá {{name}}. Záměry nemusí pokrýt celou částku.",
     "noGoal": "Částka není uvedena",
     "saveGoal": "Uložit částku",
     "yourAmount": "Vaše částka",
@@ -395,7 +395,7 @@
     "declineTitle": "Odvolat účast?",
     "stay": "Zůstat",
     "cycleUntil": "Nový cyklus do {{date}}.",
-    "cycleElse": "Vašich {{amount}} zůstává uvedeno. Potvrďte, ať autor ví, že se v tomto cyklu zapojujete.",
+    "cycleElse": "Váš záměr {{amount}} platí dál. Potvrďte ho, ať autor ví, že se účastníte tohoto cyklu.",
     "confirmAmount": "Potvrdit {{amount}}",
     "otherAmount": "Jiná částka",
     "participantsCount": "Účastníci: {{count}}",
@@ -412,14 +412,14 @@
     "qrSheetTitle": "QR potřeby",
     "qrLead": "Stejný veřejný odkaz jako u Sdílet.",
     "qrPrint": "Stáhnout pro tisk",
-    "publicWarning": "Stránka potřeby je veřejná: jméno, částka i uvedená účast jsou vidět všem. Kdo se připojí z odkazu, stane se vaším 1. podáním ruky.",
+    "publicWarning": "Stránka potřeby je veřejná: jméno, částku a součet záměrů vidí všichni. Kdo se přihlásí přes odkaz, stane se vaším 1. podáním ruky.",
     "closeTitle": "Uzavřít potřebu?",
     "closeBody": "Uvedeno {{current}} z {{goal}}.",
     "payTitle": "Označit, že jste od {{name}} přijali peníze?",
     "payYes": "Označit",
     "payUndoTitle": "Zrušit značku přijetí od {{name}}?",
-    "removeFromCircle": "Odebrat z kruhu",
-    "removeTitle": "Odebrat {{name}} z vašeho kruhu?",
+    "removeFromCircle": "Odebrat ze sítě",
+    "removeTitle": "Odebrat ze sítě: {{name}}?",
     "removeBody": "Spojení zmizí. Účast v této potřebě zůstane.",
     "removeYes": "Odebrat",
     "suspended": "Potřeba pozastavena",
@@ -436,7 +436,7 @@
       "RULES_VIOLATION": "Porušení pravidel",
       "AUTHOR_REQUEST": "Na žádost autora"
     },
-    "goalReached": "Potřebná částka je uvedena",
+    "goalReached": "Záměry dosáhly potřebné částky",
     "pastCrumb": "Aktivita",
     "chatLabel": "Chat účastníků",
     "openTitle": "Otevřené",
@@ -504,7 +504,7 @@
     "notifyCyclesHint": "Připomínka 3 dny před cyklem a znovu v den, kdy začíná.",
     "largeType": "Větší text",
     "graphAnimation": "Animace grafu",
-    "graphAnimationHint": "Otáčení grafu a pohyb pulzů na obrazovce Kruh",
+    "graphAnimationHint": "Otáčení grafu a pohyb impulzů na kartě Síť",
     "graphAnimationReduced": "Vypnuto v nastavení zařízení",
     "more": "Další",
     "about": "O aplikaci",
@@ -569,7 +569,7 @@
     "hideContacts": "Skrýt kontakty",
     "hideContactsHint": "Po zapnutí vaše kontakty uvidí jen přímá spojení a lidé, kterým přijde oznámení, když oznámíte potřebu",
     "connectTelegram": "Propojit Telegram",
-    "connectTelegramHint": "Přihlašujte se přes Telegram do stejného účtu — druhý účet se nevytvoří.",
+    "connectTelegramHint": "Přihlašujte se přes Telegram do stejného účtu. Druhý účet nevznikne.",
     "telegramConnected": "Telegram je propojen s vaším účtem",
     "telegramLinkConflict": "Tento Telegram už má samostatný účet s daty, proto nebyl propojen. Napište podpoře — sloučíme je.",
     "telegramLinkInvalid": "Odkaz vypršel. V nastavení aplikace znovu klepněte na „Propojit Telegram“.",
@@ -583,7 +583,7 @@
     "notifyNewCollectionsHint": "Dát vědět, když potřebu oznámí někdo, o kom mi mohou chodit oznámení",
     "notifyMyEventsHint": "Žádosti o připojení a oznámení o účasti v mé potřebě chodí vždy. Účast přijde jedním oznámením.",
     "telegramLinkMerged": "Telegram je propojen. Jste ve svém dosavadním účtu, prázdný druhý účet byl odstraněn. Na dalších zařízeních se přihlaste stejným způsobem.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "Push je vypnutý, proto zprávy zatím chodí i do Telegramu."
   },
   "faq": {
     "title": "Otázky a odpovědi",
@@ -687,11 +687,11 @@
     "website": "Webové stránky"
   },
   "invite": {
-    "calls": "{{name}} vás zve",
+    "calls": "{{name}} vás zve k potvrzení osobní známosti.",
     "say": "Přihlaste se a požádejte o potvrzení, že se s {{name}} znáte.",
-    "known": "Známe se",
+    "known": "Potvrdit",
     "notNow": "Teď ne",
-    "toCircle": "Do kruhu",
+    "toCircle": "Do sítě",
     "connected": "Vy a {{name}} se znáte.",
     "failed": "Žádost se nepodařilo odeslat. Zkuste to znovu.",
     "deadTitle": "Tento odkaz už nefunguje",
@@ -716,8 +716,8 @@
       "usedText": "Jednorázová pozvánka funguje pro jednoho člověka. Požádejte o nový odkaz nebo ukažte svůj QR při setkání.",
       "notFoundTitle": "Odkaz nenalezen",
       "notFoundText": "Zkontrolujte, že je odkaz zkopírovaný celý, nebo požádejte o nový.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Tento odkaz už nefunguje",
+      "retiredText": "Trvalé odkazy jsou vypnuté. Požádejte o nový odkaz: funguje pro jednoho člověka."
     },
     "install": {
       "title": "Žádost odeslána",
@@ -731,8 +731,8 @@
       "qrText": "Namiřte fotoaparát telefonu na kód — otevře se obchod s aplikacemi."
     },
     "howItWorks": "Jak funguje Social Organizer",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Souhlas odeslán.",
+    "consentSentText": "Známost brzy potvrdí {{name}}."
   },
   "landing": {
     "site": {
@@ -867,7 +867,7 @@
       },
       "app": {
         "title": "Samotná aplikace",
-        "circle": "Váš Kruh: lidé, které znáte, a lidé, které znají oni. Potřeba Jany se k vám dostane přes Tomáše.",
+        "circle": "Vaše síť: vaši známí a jejich známí. Potřeba Jany se k vám dostane přes Tomáše.",
         "circleSubtitle": "Potřeba · přes Tomáše",
         "need": "Potřeba Jany: oznámíte svůj podíl a účastníci se domluví ve vlastním chatu.",
         "add": "Začíná to tady: pošlete svůj odkaz nebo ukažte svůj QR lidem, které osobně znáte."
@@ -893,14 +893,14 @@
         "full": "Další růst sítě omezuje velikost skutečných komunit",
         "restart": "Začít znovu",
         "hint": "Klepnutím na model začnete od někoho jiného",
-        "note": "Jde o zjednodušený model. Okruhy známých se překrývají, takže každé další podání ruky přidá méně nových lidí.",
+        "note": "Model je zjednodušený. V životě mají lidé hodně společných známých, takže s každým podáním ruky přibývá méně nových lidí.",
         "axisX": "podání ruky",
         "axisY": "lidé"
       },
       "next": {
         "label": "Dál",
         "title": "Účast od {{min}} je jen začátek",
-        "text": "Když se zapojíte teď, myslíte i na sebe: příště se síť ozve, až budete mít potřebu vy. Časem chceme, aby lidé přes síť známých našli řemeslníka na doporučení, partnery pro společný projekt nebo lidi se stejným zájmem pro vlastní iniciativu. A domluvili se přímo, jako dnes.",
+        "text": "Dnes se v síti potřebná částka dělí mezi mnoho lidí: každý uvede svůj díl. Časem chceme, aby si lidé přes síť známých našli i řemeslníka na doporučení, partnery pro společný projekt nebo podobně smýšlející lidi pro svou iniciativu. A domluvili se, stejně jako dnes, přímo.",
         "now": "Teď",
         "later": "Později",
         "need": "Potřeba",
@@ -989,11 +989,11 @@
         "3. podání ruky"
       ],
       "says": [
-        "<b>Šest lidí, které znáte.</b> To je kruh: lidé, u kterých jste potvrdili, že se znáte.",
+        "<b>Šest vašich známých.</b> To je 1. podání ruky: lidé, se kterými jste potvrdili známost.",
         "Každý z těch šesti má svých šest. <b>36 lidí</b>, které neznáte, ale zná je někdo z vašich.",
-        "Ještě jeden krok a je to <b>216 lidí</b>. Oznámení dojde i k nim, přes ty, kdo znají vás."
+        "Ještě jeden krok a je to už <b>216 lidí</b>. Zpráva dojde i k nim, přes ty, kdo znají vás."
       ],
-      "sumNote": "kdyby každý uvedl {{share}}. Zjednodušený příklad: v životě se kruhy prolínají a nikdo se nemusí zapojit"
+      "sumNote": "kdyby každý uvedl {{share}}. Zjednodušený příklad: v životě mají lidé hodně společných známých a nikdo se účastnit nemusí"
     },
     "chain": {
       "title": "Cesta přes známé",
@@ -1021,7 +1021,7 @@
       "net": {
         "you": "Vy",
         "chatTitle": "Chat účastníků",
-        "aria": "Váš kruh"
+        "aria": "Schéma sítě"
       },
       "orbit": {
         "you": "Vy",
@@ -1123,7 +1123,7 @@
   },
   "groups": {
     "meta": {
-      "title": "Pro skupiny — Social Organizer",
+      "title": "Social Organizer pro skupiny",
       "description": "Jak se přidat do Social Organizer s celou skupinou: proč je rychlejší začít společně než zvlášť, první kroky a hotové texty do vašeho chatu."
     },
     "hero": {
@@ -1132,7 +1132,7 @@
     },
     "why": {
       "title": "Proč začít jako skupina",
-      "lead": "K oznámení potřeby je zapotřebí <b>{{direct}} lidí ve vašem kruhu</b>, kteří potvrdili známost, a <b>{{network}} lidí v síti</b> do 6. podání ruky. Do sítě se počítá váš kruh. Vlastní účet se do ní nezahrnuje.",
+      "lead": "K oznámení potřeby potřebujete <b>{{direct}} lidí v 1. podání ruky</b>, tedy těch, kdo s vámi potvrdili známost, a <b>{{network}} lidí v síti</b> až do 6. podání ruky. 1. podání ruky se do tohoto počtu započítává, vy sami ne.",
       "aloneLabel": "Bez skupiny",
       "alone": "Oba počty začínají na nule a čekáte, až se přidají lidé, které znáte.",
       "groupLabel": "Když je vás {{n}}",
@@ -1148,13 +1148,13 @@
       "title": "Jak začít",
       "s1": "Nainstalujte si aplikaci a přihlaste se. Otevřete „{{add}}“ a pošlete svůj odkaz do chatu skupiny tlačítkem „{{share}}“.",
       "s2": "Kdo otevře váš odkaz a klepne na „{{known}}“, přijde k vám. Potvrďte ty, které znáte osobně.",
-      "s3": "Sejděte se. Ukažte v aplikaci kód z obrazovky „{{myQr}}“, aby ho druhá osoba mohla načíst přes „{{scan}}“. Živý kód potvrdí známost hned, takže za jeden večer můžete potvrdit {{direct}} známostí na osobu.",
+      "s3": "Sejděte se jednou. Jeden v aplikaci otevře „{{myQr}}“, druhý klepne na „{{scan}}“ a ten, kdo kód ukazuje, potvrdí známost přímo na obrazovce. Tak může každý za jeden večer potvrdit {{direct}} známostí.",
       "s4": "V položce „{{stake}}“ nastavte částku, kterou obvykle můžete dát, když je někomu v síti těžko. Pak pozvěte známé mimo skupinu."
     },
     "texts": {
       "title": "Texty do chatu skupiny",
       "lead": "Zkopírujte text do chatu skupiny a změňte, co chcete.",
-      "linkNote": "Váš osobní odkaz najdete v aplikaci na obrazovce „{{add}}“. Vložte ho místo {{placeholder}}.",
+      "linkNote": "Odkazy s pozvánkou jsou jednorázové: pro každého člověka si vezměte nový na obrazovce „{{add}}“ a vložte ho místo {{placeholder}}.",
       "linkMine": "Váš odkaz už v textech je.",
       "placeholder": "[váš odkaz]",
       "copy": "Kopírovat text",
@@ -1167,7 +1167,7 @@
       "confirmLabel": "Potvrďte se navzájem",
       "invite": "Jsem teď v Social Organizer. Lidé, kteří se znají osobně, tam staví síť. Když někdo z nás oznámí potřebu kvůli vážným potížím, třeba ztrátě práce nebo urgentní operaci, dozvědí se o ní nejdřív lidé, kteří danou osobu znají, pak jejich známí. Přes aplikaci nejdou žádné peníze. Přidej se přes můj odkaz a já potvrdím, že se známe: {{link}}",
       "explain": "Social Organizer spojuje lidi, kteří se znají osobně. Když někdo z nás oznámí potřebu, účast je osobní rozhodnutí a zapojit se dá od {{min}}. Peníze, pokud vůbec, jdou přímo mezi lidmi. {{link}}",
-      "confirm": "Pro všechny v síti: k oznámení potřeby je zapotřebí 5 potvrzených známostí a 10 lidí v síti na osobu. Pošlete sem svůj odkaz („{{add}}“ → „{{share}}“). Otevírejte odkazy lidí, které znáte osobně, a klepněte na „{{known}}“. Potvrďte známost s lidmi, kteří přijdou přes váš odkaz. Na příští schůzce to půjde rychleji: „{{myQr}}“ a „{{scan}}“."
+      "confirm": "Všem, kdo už jsou v síti: abychom mohli oznámit potřebu, potřebuje každý z nás 5 potvrzených známostí a 10 lidí v síti. Odkazy v aplikaci jsou jednorázové („{{add}}“ → „{{share}}“): každému, koho znáte osobně, pošlete jeho vlastní odkaz. Otevírejte odkazy, které přišly vám, a klepejte na „{{known}}“. Potvrzujte známost s těmi, kdo přišli přes váš odkaz. Na příštím setkání to zvládneme rychleji: „{{myQr}}“ a „{{scan}}“."
     },
     "honest": {
       "title": "Řekněte skupině na rovinu",
@@ -1230,7 +1230,7 @@
     "shots": {
       "title": "Snímky obrazovky",
       "lead": "Obrazovky aplikace v angličtině. Lidé a částky jsou jen příklad.",
-      "circle": "Váš kruh: síť lidí, které znáte",
+      "circle": "Vaše síť: známí a známí známých",
       "need": "Potřeba, jak ji vidí zapojený člověk",
       "ask": "Oznámení potřeby",
       "banner": "Banner do obchodu"
@@ -1358,7 +1358,7 @@
     "closedBody": "Autor potřebu uzavřel.",
     "open": "Otevřít",
     "view": "Zobrazit",
-    "blocked": "Potřebná částka je uvedena",
+    "blocked": "Záměry dosáhly potřebné částky",
     "blockedBody": "Jak peníze předat, domlouvají účastníci přímo v chatu. Social Organizer se na tom nepodílí.",
     "pendingNew": "Nová žádost o připojení",
     "pendingNewBody": "{{name}} se chce připojit",
@@ -1375,7 +1375,7 @@
     "period": "Období",
     "pendingAcceptBtn": "Přijmout",
     "pendingRejectBtn": "Odmítnout",
-    "pendingRejectedNext": "Pozvěte někoho, koho znáte osobně — otevřete aplikaci.",
+    "pendingRejectedNext": "Otevřete aplikaci a pozvěte někoho, koho znáte osobně.",
     "pendingDoneAccepted": "Hotovo: znáte se",
     "pendingDoneRejected": "Žádost odmítnuta",
     "pendingErrLimitSelf": "Už máte 150 známých",
@@ -1383,31 +1383,31 @@
     "pendingErrGone": "Tento člověk smazal účet",
     "pendingErrResolved": "Na tuto žádost už bylo odpovězeno",
     "pendingErrNotYours": "Tato žádost není pro tento účet Telegram",
-    "responsesTitle": "Nová účast ve vaší potřebě",
-    "responsesBody": "Nových oznámení o účasti: {{count}}. Otevřete potřebu a podívejte se.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "Nové záměry ve vaší potřebě",
+    "responsesBody": "Nových záměrů: {{count}}. Otevřete potřebu a podívejte se.",
+    "pendingInvited": "Pozvání přijato: <b>{{name}}</b>. Potvrďte, že se znáte.",
+    "pendingErrExpired": "Čas na odpověď vypršel: žádost platila 24 hodin"
   },
   "cluster": {
     "members": "Členové",
-    "budget": "Deklarováno"
+    "budget": "Záměry"
   },
   "validation": {
     "invalidContact": "Neplatný formát"
   },
   "sos": {
-    "headline": "{{name}} potřebuje pomoc",
+    "headline": "{{name}} oznamuje potřebu",
     "ofGoal": "z {{amount}}",
     "reported": "Uvedeno {{amount}}",
     "needed": "Potřeba {{amount}}",
     "peopleLine": "Účastníci: {{count}} · peníze se předávají přímo, ne přes službu",
-    "joinCircle": "{{name}} se objeví ve vašem okruhu. Tím potvrdíte, že se znáte osobně.",
+    "joinCircle": "{{name}} se objeví ve vaší síti. Tím potvrdíte, že se znáte osobně.",
     "joinCircleBody": "Připojením potvrzujete, že tohoto člověka znáte osobně.",
     "joinNext": "Dál je přihlášení: Apple, Google, Telegram nebo e-mail.",
     "openTelegram": "Otevřít v Telegramu",
     "closedLine": "Tato potřeba je uzavřená.",
     "suspendedLine": "Tato potřeba je pozastavená.",
-    "fullLine": "Potřebná částka je uvedena.",
+    "fullLine": "Záměry dosáhly potřebné částky.",
     "takePart": "Zúčastnit se",
     "nextTitle": "Když se rozhodnete zúčastnit",
     "next1": "Uvedete částku, se kterou se chcete zapojit. Začít můžete od {{amount}}.",
@@ -1423,7 +1423,7 @@
     "search": "Hledat podle jména...",
     "noResults": "Žádné výsledky",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Lidé podle týdne registrace, posledních 8 týdnů. „Otevřeli pozvánku“: návštěvníci stránek s pozvánkou ve stejném týdnu.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1452,8 +1452,8 @@
   "ask": {
     "title": "Potřeba",
     "amountLabel": "Kolik je potřeba",
-    "amountHint": "Deklarovaná účast vaší sítě je zhruba {{amount}}",
-    "amountWarn": "Deklarovaná účast vaší sítě je teď zhruba {{amount}}, takže uvedená účast nemusí stačit",
+    "amountHint": "Záměry vaší sítě: {{amount}}",
+    "amountWarn": "Záměry vaší sítě: {{amount}}. Oznámená účast nemusí pokrýt celou částku.",
     "minAmount": "Nejméně 10 $",
     "whole": "Jen celá čísla",
     "typeLabel": "Jak často",
@@ -1498,7 +1498,7 @@
     "appOther": "Jiný",
     "preview": "Jak to vypadá",
     "previewHide": "Skrýt ukázku",
-    "previewCaption": "Takhle potřeba vypadá v kruhu",
+    "previewCaption": "Takhle vypadá potřeba v síti",
     "allLink": "Aktivita · {{count}}",
     "allLinkPlain": "Aktivita"
   },
@@ -1507,7 +1507,7 @@
     "titleEmpty": "Potřebu můžete oznámit, až budou kolem vás lidé",
     "titleOpen": "Můžete oznámit potřebu",
     "lead": "Lidé se o Potřebě dozvídají přes podání ruky, nejdřív ti nejbližší. K oznámení první Potřeby stačí dva kroky.",
-    "circle": "Váš kruh",
+    "circle": "Osobní známí",
     "network": "Síť",
     "of": "{{count}} z {{goal}}",
     "circleNote": "Lidé, které znáte osobně. Odkaz, nebo QR při setkání.",
@@ -1527,7 +1527,7 @@
     "progress": "Snímky úvodu",
     "frame": "Snímek {{n}} z {{total}}",
     "s1": {
-      "title": "Jste ve středu svého kruhu",
+      "title": "Jste ve středu své sítě",
       "text": "Kolem vás jsou <b>lidé, které znáte osobně</b>. Přes ně vidíte lidi, které znají oni: 2. a 3. podání ruky."
     },
     "s2": {
@@ -1542,7 +1542,7 @@
       "you": "Vy",
       "amount": "300 $",
       "chatTitle": "Chat účastníků",
-      "aria": "Schéma kruhu"
+      "aria": "Schéma sítě"
     },
     "seed": {
       "failed": "Nepodařilo se uložit. Zkontrolujte připojení a zkuste to znovu.",
@@ -1550,7 +1550,7 @@
       "go": "Uložit a pokračovat",
       "name": "Moje jméno",
       "namePlaceholder": "Jméno a příjmení",
-      "nameHint": "Takto vás uvidí lidé ve vašem okruhu.",
+      "nameHint": "Takhle vás uvidí lidé z vaší sítě.",
       "nameMin": "Zadejte jméno",
       "nameTitle": "Vaše jméno"
     },
@@ -1559,7 +1559,7 @@
   "add": {
     "inPerson": "Osobně",
     "share": "Sdílet",
-    "shareText": "{{name}} vás zve do svého kruhu.",
+    "shareText": "{{name}} vás zve k potvrzení osobní známosti.",
     "shareError": "Nepodařilo se sdílet. Zkuste to znovu.",
     "myQr": "Můj QR",
     "scan": "Skenovat",
@@ -1567,9 +1567,9 @@
     "confirmCue": "potvrďte, že se znáte",
     "whenToday": "Dnes",
     "whenYesterday": "Včera",
-    "inCircleSince": "V kruhu od {{date}}",
-    "inCircleToday": "V kruhu od dneška",
-    "inCircleYesterday": "V kruhu od včerejška",
+    "inCircleSince": "V síti od {{date}}",
+    "inCircleToday": "V síti od dneška",
+    "inCircleYesterday": "V síti od včerejška",
     "empty": "Přes váš odkaz zatím nikdo nepřišel. Pošlete ho někomu, koho znáte osobně.",
     "loadError": "Seznam se nepodařilo načíst.",
     "qrTimeLeft": "Zbývající čas: {{time}}",
@@ -1600,7 +1600,7 @@
     "reading": "Čteme kód…",
     "resultHandshake": "Teď vaše 1. podání ruky",
     "resultJoined": "Teď se znáte",
-    "resultAlready": "Už jste ve stejném kruhu",
+    "resultAlready": "Vaše známost už je potvrzená",
     "resultConfirmed": "Známost je potvrzená z obou stran",
     "nicknameHint": "Tak budete {{name}} vidět v grafu a v seznamech. Vidíte to jen vy.",
     "know": "Známe se",
@@ -1621,13 +1621,13 @@
       "mutual": "Společní známí: {{count}}"
     },
     "readyLine": "Mají {{min}} vlastních spojení: {{count}} z {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Odkaz s pozvánkou",
+    "oneTimeNote": "Každý odkaz funguje pro jednoho člověka. Pošlete ho někomu, koho znáte osobně.",
+    "rulesConfirm": "Druhý člověk pošle souhlas a vy potvrdíte známost. Bez odpovědi žádost po 24 hodinách zmizí.",
+    "qrHintConfirm": "Kód platí minutu a sám se obnovuje. Kdo ho načte, pošle vám žádost: potvrďte ji tady.",
+    "aimHintConfirm": "Známost potvrdí ten, kdo kód ukazuje.",
+    "resultSent": "Souhlas odeslán. Známost brzy potvrdí {{name}}.",
+    "confirmBodyQr": "Váš QR kód načetl(a) {{name}}. Potvrďte, že se znáte."
   },
   "account": {
     "firstName": "Jméno",
@@ -1682,7 +1682,7 @@
     "accountName": "V účtu: {{name}}",
     "ringN": "{{n}}. podání ruky",
     "via": "přes {{name}}",
-    "nickname": "Jméno v kruhu",
+    "nickname": "Jméno v síti",
     "nicknameHint": "Vidíte to jen vy",
     "contactsHidden": "Kontakty jsou skryté",
     "noContacts": "Žádné kontakty",
@@ -1693,7 +1693,7 @@
     "shared": "Společná účast",
     "noShared": "Zatím žádná společná účast",
     "moreContacts": "ještě {{count}}",
-    "notInCircle": "Tento člověk není ve vašem kruhu",
+    "notInCircle": "Tento člověk není ve vaší síti",
     "deleted": "Smazaný účet",
     "contacts": "Kontakty",
     "helpedYou": "Účast ve vaší potřebě",
@@ -1711,13 +1711,13 @@
     "factsNote": "U uzavřených potřeb. Značku nastavuje autor potřeby, Social Organizer ji neověřuje.",
     "prevPerson": "Předchozí osoba",
     "nextPerson": "Další osoba",
-    "badgeCircle": "v kruhu",
+    "badgeCircle": "v síti",
     "badgeIntention": "záměr",
     "intentionIs": "Záměr: {{amount}}",
     "noSharedBody": "Když se jeden z vás zapojí do potřeby druhého, objeví se to tady.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Nedostávat oznámení o potřebách tohoto člověka",
+    "muteHint": "Známost zůstává. Oznámení o potřebách tohoto člověka přestanou chodit, zapnout je můžete tady.",
+    "requestDeclinedFinal": "Tento člověk známost nepotvrdil, proto novou žádost poslat nelze."
   },
   "help": {
     "faq": "Otázky a odpovědi",
@@ -1731,7 +1731,7 @@
   "moderation": {
     "complain": "Nahlásit",
     "complainTitle": "Nahlásit oznámení o potřebě",
-    "complainBody": "Hlášení uvidí blízký kruh autora. Autor jednotlivá hlášení nevidí a jména zůstávají skrytá.",
+    "complainBody": "Stížnost uvidí lidé z 1. podání ruky autora. Autor jednotlivé stížnosti nevidí a jména nezobrazujeme.",
     "comment": "Komentář",
     "commentHint": "Volitelné, nejvýš 280 znaků.",
     "submit": "Odeslat hlášení",
@@ -1748,16 +1748,16 @@
     "reasonsHeading": "Důvody",
     "openCollection": "Otevřít potřebu",
     "vote": {
-      "PROBLEM": "Ano, je tu problém — pozastavit",
+      "PROBLEM": "Ano, je tu problém: pozastavit",
       "OK": "Je to v pořádku, tohle je omyl",
       "UNKNOWN": "Nevím"
     },
     "voted": "Odpověď uložena",
-    "heldTitle": "Potřebu pozastavil kruh",
+    "heldTitle": "Potřeba pozastavena rozhodnutím známých autora",
     "heldOwner": "Rozhodli tak lidé z vašeho blízkého kruhu.",
-    "adminOpen": "Otevřené otázky kruhu",
+    "adminOpen": "Otevřené otázky sítě",
     "adminEmpty": "Žádné otevřené otázky",
-    "adminEscalation": "V kruhu jsou méně než 3 lidé — rozhodne správce",
+    "adminEscalation": "Hlasovat mohou méně než tři lidé z 1. podání ruky autora, proto rozhodne administrátor.",
     "adminMeta": "{{complaints}} hlášení · odpovědělo {{votes}} z {{audience}}",
     "uphold": "Pozastavit",
     "dismiss": "Stáhnout hlášení",
@@ -1767,7 +1767,7 @@
       "ALREADY": "Tuto potřebu už jste nahlásili",
       "BANNED": "Po dvou stažených hlášeních jsou nová 30 dní nedostupná",
       "UNAVAILABLE": "Tuto potřebu nahlásit nejde",
-      "REVIEW_OPEN": "K potřebě už běží otázka pro kruh",
+      "REVIEW_OPEN": "Stížnosti na tuto potřebu se už posuzují",
       "ESCALATED": "Tuto potřebu už řeší správce",
       "COOLDOWN": "Tato potřeba se právě řešila. Nová hlášení až za 30 dní",
       "TOO_SOON": "Účastník může nahlásit hodinu poté, co oznámí účast",
@@ -1779,7 +1779,7 @@
   },
   "nativePush": {
     "promptTitle": "Zapnout oznámení?",
-    "promptBody": "Hned se dozvíte o žádostech a potřebách ve své síti. Bez oznámení je vše v deníku událostí a zapnout je můžete později v nastavení.",
+    "promptBody": "Hned se dozvíte o žádostech a potřebách ve své síti. Bez oznámení je všechno vidět v kanálu na kartě Síť a oznámení můžete zapnout později v nastavení.",
     "enable": "Zapnout oznámení",
     "requesting": "Žádáme…",
     "notNow": "Teď ne"
@@ -1791,8 +1791,8 @@
     "connections": "Přímá spojení",
     "needsCreated": "Vytvořené potřeby",
     "needsOpen": "Nyní otevřené",
-    "needsWithHelp": "Potřeby s účastí",
-    "tookPartIn": "Účast na potřebách",
+    "needsWithHelp": "Potřeby se záměry",
+    "tookPartIn": "Záměry v potřebách ostatních",
     "historyLabel": "Historie účasti",
     "given": "Účast · {{n}}",
     "received": "Přijato · {{n}}",
@@ -1838,7 +1838,7 @@
   },
   "getApp": {
     "title": "Nainstalujte si aplikaci",
-    "text": "Oznámení dorazí spolehlivěji a váš Kruh je na jedno klepnutí z domovské obrazovky.",
+    "text": "Oznámení chodí spolehlivěji a vaše síť se otevře jedním klepnutím z domovské obrazovky.",
     "dismiss": "Skrýt",
     "row": "Aplikace do telefonu",
     "sheetTitle": "Aplikace do telefonu",
@@ -1912,14 +1912,14 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_few": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_many": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_few": "V naší společné síti jsou {{count}} lidé: moji přátelé a jejich přátelé. Síť roste, když přidáš své lidi a oni zase své.",
+      "body_many": "V naší společné síti je {{count}} člověka: moji přátelé a jejich přátelé. Síť roste, když přidáš své lidi a oni zase své.",
+      "body_one": "V naší společné síti je {{count}} člověk: moji přátelé a jejich přátelé. Síť roste, když přidáš své lidi a oni zase své.",
+      "body_other": "V naší společné síti je {{count}} lidí: moji přátelé a jejich přátelé. Síť roste, když přidáš své lidi a oni zase své."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Pozvání přijato",
+      "body": "{{name}} přijímá vaše pozvání. Potvrďte, že se znáte."
     }
   }
 }

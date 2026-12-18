@@ -103,7 +103,7 @@
     "expiredText": "セッションの期限が切れました。ログインすると、先ほどまでいた場所に戻します。",
     "expiredTextLast": "セッションの期限が切れました。前回は<b>{{method}}</b>でログインしています。ログインすると、先ほどまでいた場所に戻します。",
     "deletedTitle": "アカウントを削除しました",
-    "deletedText": "プロフィール、つながり、開いているニーズは削除されました。あなたのサークルの人には「削除されたユーザー」と表示されます。",
+    "deletedText": "プロフィール、つながり、公開中のニーズを削除しました。ネットワークの人たちには「削除されたユーザー」と表示されます。",
     "deletedHome": "ホームへ",
     "deletedNew": "新しいアカウントを作成",
     "waitTitle": "{{provider}}でログインしています…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "招待を開く"
   },
   "nav": {
-    "circle": "サークル",
+    "circle": "ネットワーク",
     "ask": "ニーズ",
     "add": "追加",
     "profile": "プロフィール",
@@ -149,14 +149,14 @@
     "zoomOut": "縮小",
     "fit": "ネットワークを収める",
     "stats": {
-      "canHelp": "ネットワークの表明された参加",
+      "canHelp": "ネットワークの意向",
       "peopleLabel": "あなたのネットワークの人数",
       "explain": "あなたのネットワーク（6次の握手まで）にいる人たちの意向の合計です。ニーズの知らせは、近い人から順に波のように、6次の握手まで届きます。これは目安であり、約束ではありません。参加するかどうかは、それぞれが自分で決めます。",
       "weekDelta": "今週 +{{amount}}",
       "people_other": "あなたのネットワークに{{count}}人",
       "peopleShort_other": "{{count}}人",
-      "empty": "ネットワークは、知り合い一人から始まります",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "知り合いや友人を招待して、ネットワークを作り始めましょう。みんなが同じことをすると、ネットワークは広がります。",
+      "summary_other": "あなたのネットワーク：{{people}}人、意向 {{amount}}"
     },
     "rings": {
       "short1": "1次",
@@ -198,13 +198,13 @@
       "participating": "あなたの参加 · {{amount}}",
       "milestoneFirst": "最初の握手",
       "milestoneWith": "{{name}}とともに",
-      "milestoneGrow": "あなたのサークルが広がっています",
+      "milestoneGrow": "あなたのネットワークが広がっています",
       "quietTitle": "今は静かです",
       "quietBody": "ニーズ、新しい人、周期がここに表示されます。",
       "dismiss": "隠す：{{name}}",
       "newCount_other": "新着 {{count}}",
       "milestoneUnlocked": "ニーズを知らせられます",
-      "milestoneUnlockedSub": "あなたのサークルとネットワークが十分に広がりました",
+      "milestoneUnlockedSub": "直接の知り合いとネットワークの人数が十分になりました",
       "milestoneFirstNeed": "最初のニーズ",
       "milestoneFirstNeedSub": "知らせが握手に沿って進んでいます",
       "milestoneFirstPart": "最初の参加",
@@ -220,10 +220,10 @@
         "more": "さらに{{count}}人",
         "less": "折りたたむ"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "同意を送りました。{{name}}さんがまもなく知り合いであることを確認します。"
     },
     "start": {
-      "lead": "あなたのサークルは、あなたから始まります。",
+      "lead": "あなたのネットワークは、あなたから始まります。",
       "body": "ニーズの知らせは、確認された握手に沿って進みます。近くに誰もいないと、知らせの行き先がありません。",
       "step2": "最初の人",
       "step2Sub": "リンクを送るか、QRを見せてください",
@@ -240,26 +240,26 @@
       "connected": "お互いに、1次の握手になりました",
       "errGone": "このアカウントは削除されました。",
       "errResolved": "この申請は、すでに処理されています。",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "リクエストの有効期限が切れました。有効期間は24時間でした。"
     },
     "milestone": {
       "firstTitle": "最初の握手",
       "firstBody": "あなたのニーズの知らせは、最初の人に届き、その人を通ってさらに先へ進めます。",
       "ok": "よかったです",
-      "unlockedBody": "あなたのサークルとネットワークに、十分な人数がそろいました。必要になったら「{{tab}}」タブを開いてください。知らせは握手に沿って進みます。",
+      "unlockedBody": "直接の知り合いとネットワークの人数が十分になりました。必要なときは「{{tab}}」タブを開いてください。メッセージは握手をたどって届きます。",
       "firstNeedBody": "あなたのニーズの知らせは、握手に沿って、近い人から遠い人へ進みます。参加すると決めた人は、ニーズのページと参加者のチャットに表示されます。",
       "firstPartBody": "参加を知らせました。このあと何をどうするかは、ニーズを知らせた人と参加者のチャットで直接決めます。",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "つながりが確認されました。",
+      "seeNetwork": "ネットワークを見る",
+      "inviteTitle": "ネットワークは、あなたが直接知っている人を通じて広がります。",
+      "inviteBody": "大切に思う人たちに招待を送りましょう。",
+      "confirmedBody_other": "これで、あなたを中心とした自分のネットワークができました。すでに{{count}}人がいます。",
+      "confirmedBodyNoCount": "これで、あなたを中心とした自分のネットワークができました。"
     },
     "feedExpand": "フィードを広げる",
     "feedCollapse": "フィードをたたむ",
     "join": {
-      "title": "{{name}}さんがあなたの輪に加わりました",
+      "title": "{{name}}さんがあなたのネットワークにいます",
       "loading": "ネットワークを読み込み中…",
       "ready": "グラフを更新しました",
       "added": "ネットワークが広がりました: +{{count}}"
@@ -267,27 +267,27 @@
     "waiting": {
       "text": "{{name}}さんが知り合いだと確認すると、{{name}}さんの知り合いと、その知り合いがここに表示されます。",
       "remindText": "{{name}}さん、こんにちは！Social Organizer に入りました。知り合いだと確認してもらえますか？",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "同意を送りました。{{name}}さんがまもなく知り合いであることを確認します。"
     },
-    "invite": "Invite",
+    "invite": "招待する",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "あなたのネットワークの可能性",
+      "potentialExplain": "点は、今あなたの1次の握手に何人いるかを示します。スライダーを動かしてみてください。ネットワークの全員が同じ人数を知っているとしたら、3次の握手までにこれだけの人がいます。これはシミュレーションで、予測ではありません。",
+      "sliderLabel": "1次の握手の人数",
+      "valueText": "1次の握手に{{value}}",
+      "yours": "あなた：{{value}}",
+      "simulation": "シミュレーション",
+      "networkBar": "あなたのネットワーク：{{goal}}人中{{people}}人",
+      "quietPercent": "あなたの知り合いの{{percent}}%が、まだ誰も招待していません。そのため、あなたのネットワークは広がっていません。",
+      "quietCount_other": "あなたの知り合い{{total}}人のうち{{count}}人が、まだ誰も招待していません。そのため、あなたのネットワークは広がっていません。",
+      "remind": "リマインドする",
+      "remindAgain": "{{date}}に再度リマインドできます",
+      "remindSent": "リマインドを送りました",
+      "remindDone": "この7日以内にすでにリマインドされています",
+      "empty": "今のあなたのネットワークは、あなただけです。あなたが自分の知り合いを加え、その人たちがまた自分の知り合いを加えると、ネットワークは広がります。",
+      "firstTitle": "あなたのネットワーク：{{people}}",
+      "modelSecond": "1次 × 50 = {{value}}",
+      "networkExplain": "6次の握手までのネットワーク全員です。あなたの知り合い、その知り合い、さらにその先まで。"
     }
   },
   "people": {
@@ -299,9 +299,9 @@
     "recent": "最近",
     "all": "すべて · {{count}}",
     "confirm": "知り合いであることを確認してください",
-    "inCircle": "その人のサークルに{{count}}人",
-    "noneYet": "サークルにはまだあなただけ",
-    "brought": "サークルにほかに{{count}}人",
+    "inCircle": "この人のネットワークに{{count}}人",
+    "noneYet": "その人のネットワークには、今のところあなただけです",
+    "brought": "その人のネットワークにさらに{{count}}人",
     "via": "{{path}}経由",
     "empty": "まだ誰もいません",
     "notFound": "見つかりませんでした",
@@ -309,16 +309,16 @@
     "sortRecent": "新しい順",
     "sortName": "名前",
     "sortIntention": "意向",
-    "sortBrought": "サークルの大きさ",
+    "sortBrought": "あなたにとって新しい人",
     "foundElsewhere": "この握手には該当する名前の人がいません。他の握手で見つかりました:",
     "alsoElsewhere": "他の握手にも",
-    "ringHint1": "あなたが直接知っている人たち。",
-    "ringHint2": "その人たちの知り合い。間に1人います。",
-    "ringHint3": "さらに一歩先。間に2人います。",
+    "ringHint1": "直接の知り合い",
+    "ringHint2": "あなたの知り合いの、直接の知り合い",
+    "ringHint3": "その人たちの直接の知り合い",
     "empty1": "知り合いであることが確認されると、直接知っている人がここに表示されます。",
-    "empty2": "知り合いのサークルが広がると、ここに人が表示されます。",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "あなたの知り合いのネットワークが広がると、ここに人が表示されます。",
+    "newForYou": "あなたにとって新しい人：{{count}}",
+    "noneNew": "あなたにとって新しい人はまだいません"
   },
   "offline": {
     "banner": "接続されていません。この端末に保存したコピーを表示しています（{{time}}）。",
@@ -357,7 +357,7 @@
     "opened": "{{when}}に開始",
     "closedOn": "{{date}}に終了",
     "cycleOrdinal": "{{count}}回目の周期",
-    "closesNote": "{{name}}がニーズを閉じます。表明された参加は、必要額に届かないことがあります。",
+    "closesNote": "このニーズは{{name}}さんが締め切ります。意向だけでは金額全体に届かないこともあります。",
     "noGoal": "金額はまだありません",
     "saveGoal": "金額を保存",
     "yourAmount": "あなたの金額",
@@ -377,7 +377,7 @@
     "declineTitle": "参加を取り下げますか？",
     "stay": "残る",
     "cycleUntil": "{{date}}までの新しい周期です。",
-    "cycleElse": "あなたの{{amount}}は表明されたままです。この周期にも参加していることが作成者に分かるよう、確認してください。",
+    "cycleElse": "{{amount}}のあなたの意向はそのまま有効です。この回にも参加していることを作成者に伝えるため、確認してください。",
     "confirmAmount": "{{amount}}を確認",
     "otherAmount": "別の金額",
     "participantsCount": "参加者：{{count}}",
@@ -394,14 +394,14 @@
     "qrSheetTitle": "ニーズのQR",
     "qrLead": "共有と同じ公開リンクです。",
     "qrPrint": "印刷用にダウンロード",
-    "publicWarning": "ニーズのページは公開です。名前、金額、表明された参加は誰にでも見えます。リンクから入った人は、あなたの1次の握手になります。",
+    "publicWarning": "ニーズのページは公開されています。名前、金額、意向の合計は誰でも見られます。このリンクからログインした人は、あなたの1次の握手になります。",
     "closeTitle": "ニーズを閉じますか？",
     "closeBody": "{{goal}}のうち{{current}}が表明されました。",
     "payTitle": "{{name}}からお金を受け取ったと記録しますか？",
     "payYes": "記録する",
     "payUndoTitle": "{{name}}からの受け取りの記録を外しますか？",
-    "removeFromCircle": "サークルから外す",
-    "removeTitle": "{{name}}をあなたのサークルから外しますか？",
+    "removeFromCircle": "ネットワークから外す",
+    "removeTitle": "{{name}}さんをネットワークから外しますか？",
     "removeBody": "つながりは消えます。このニーズへの参加は残ります。",
     "removeYes": "外す",
     "suspended": "ニーズは一時停止中です",
@@ -418,7 +418,7 @@
       "RULES_VIOLATION": "ルール違反",
       "AUTHOR_REQUEST": "作者のお願いに応じて"
     },
-    "goalReached": "必要な金額が表明されました",
+    "goalReached": "意向が必要な金額に達しました",
     "pastCrumb": "活動",
     "chatLabel": "参加者のチャット",
     "openTitle": "開いているもの",
@@ -486,7 +486,7 @@
     "notifyCyclesHint": "周期の3日前と、始まる当日にもう一度知らせます。",
     "largeType": "大きい文字",
     "graphAnimation": "グラフのアニメーション",
-    "graphAnimationHint": "サークル画面でグラフが回転し、パルスが移動します",
+    "graphAnimationHint": "「ネットワーク」タブでのグラフの回転とパルスの動き",
     "graphAnimationReduced": "端末の設定でオフになっています",
     "more": "その他",
     "about": "このアプリについて",
@@ -551,7 +551,7 @@
     "hideContacts": "連絡先を非表示",
     "hideContactsHint": "有効にすると、直接のつながりと、あなたがニーズを知らせたときに通知を受け取る人だけが連絡先を見られます",
     "connectTelegram": "Telegramを連携",
-    "connectTelegramHint": "Telegramから同じアカウントにログインできます。2つ目のアカウントは作成されません。",
+    "connectTelegramHint": "Telegramで同じアカウントにログインします。2つ目のアカウントは作られません。",
     "telegramConnected": "Telegramがアカウントに連携されました",
     "telegramLinkConflict": "このTelegramにはデータのある別のアカウントがあるため、連携されませんでした。サポートにご連絡いただければ統合します。",
     "telegramLinkInvalid": "リンクの有効期限が切れました。アプリの設定で「Telegramを連携」をもう一度押してください。",
@@ -565,7 +565,7 @@
     "notifyNewCollectionsHint": "通知を受けられる人がニーズを知らせたら教える",
     "notifyMyEventsHint": "知り合いの申請と、自分のニーズへの参加は必ず届きます。参加は一つのメッセージにまとまります。",
     "telegramLinkMerged": "Telegramを連携しました。以前からのアカウントにログインしています。空だった2つ目のアカウントは削除されました。ほかの端末でも同じ方法でログインしてください。",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "プッシュ通知がオフのため、今のところメッセージはTelegramにも届きます。"
   },
   "faq": {
     "title": "よくある質問",
@@ -669,11 +669,11 @@
     "website": "ウェブサイト"
   },
   "invite": {
-    "calls": "{{name}}さんからの招待",
+    "calls": "{{name}}さんが、直接の知り合いであることの確認をお願いしています。",
     "say": "ログインして、知り合いであることを確認するよう{{name}}さんにリクエストを送りましょう。",
-    "known": "私たちは知り合いです",
+    "known": "確認する",
     "notNow": "今はしない",
-    "toCircle": "サークルへ",
+    "toCircle": "ネットワークへ",
     "connected": "あなたと{{name}}は知り合いです。",
     "failed": "申請を送れませんでした。もう一度お試しください。",
     "deadTitle": "このリンクはもう使えません",
@@ -695,8 +695,8 @@
       "usedText": "1回限りの招待は1人だけが使えます。新しいリンクを頼むか、会ったときにQRを見せてください。",
       "notFoundTitle": "リンクが見つかりません",
       "notFoundText": "リンクが最後までコピーされているか確認するか、新しいリンクを頼んでください。",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "このリンクはもう使えません",
+      "retiredText": "固定リンクは使えなくなりました。新しいリンクを頼んでください。新しいリンクは1人だけ使えます。"
     },
     "install": {
       "title": "リクエストを送りました",
@@ -710,8 +710,8 @@
       "qrText": "スマホのカメラをコードに向けると、アプリストアが開きます。"
     },
     "howItWorks": "Social Organizerのしくみ",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "同意を送りました。",
+    "consentSentText": "{{name}}さんがまもなく知り合いであることを確認します。"
   },
   "landing": {
     "site": {
@@ -840,7 +840,7 @@
       },
       "app": {
         "title": "アプリそのもの",
-        "circle": "サークル：あなたの知り合いと、その知り合い。美咲さんのニーズは、健太さんを通じてあなたに届きます。",
+        "circle": "あなたのネットワーク：あなたの知り合いと、その知り合い。美咲さんのニーズは、健太さんを通じてあなたに届きます。",
         "circleSubtitle": "ニーズ · 健太さん経由",
         "need": "美咲さんのニーズ：自分の分を伝えると、参加者は自分たちのチャットで話をまとめます。",
         "add": "ここから始まります。リンクを送るか、直接知っている人にQRを見せてください。"
@@ -857,14 +857,14 @@
         "full": "ここから先の広がりは、実際のコミュニティの規模に左右されます",
         "restart": "最初からやり直す",
         "hint": "モデルをタップすると、別の人から始められます",
-        "note": "これは単純化したモデルです。知り合いの輪には重なりがあるため、握手をたどるたびに、新しくつながる人の割合は下がります。",
+        "note": "これは単純化したモデルです。実際には共通の知り合いが多いため、握手が一つ増えるごとに加わる新しい人は少なくなります。",
         "axisX": "握手の回数",
         "axisY": "人"
       },
       "next": {
         "label": "この先",
         "title": "{{min}}からの参加は、ほんの始まりです",
-        "text": "今参加しておくことは、自分のためにもなります。次はあなたのニーズにネットワークが応えます。将来は、知り合いのつながりを通じて、紹介で職人を見つけたり、共同プロジェクトの仲間や、自分の活動に共感する人と出会えたりするようにしたいと考えています。話し合いは、今と同じように当事者同士で直接行います。",
+        "text": "今は、ネットワークの人たちが必要な金額を大勢で分け合い、それぞれが自分の分を示しています。いずれは、知り合いのネットワークを通じて、紹介で職人を見つけたり、共同プロジェクトのパートナーや自分の取り組みの仲間を見つけたりできるようにしたいと考えています。そして今と同じように、当事者同士で直接話し合って決めます。",
         "now": "今",
         "later": "これから",
         "need": "ニーズ",
@@ -950,11 +950,11 @@
         "3次の握手"
       ],
       "says": [
-        "<b>知っている人が6人。</b>これがサークルです。知り合いだと確認した人たちです。",
-        "6人それぞれに、自分の6人がいます。<b>36人</b>は、あなたは知りませんが、あなたの知り合いの誰かは知っています。",
-        "もう一歩進むと<b>216人</b>になります。知らせは、あなたを知っている人を通って、その人たちにも届きます。"
+        "<b>あなたの知り合い6人。</b>これが1次の握手です。知り合いであることを確認し合った人たちです。",
+        "6人それぞれに、その人の6人がいます。<b>36人</b>は、あなたは知らなくても、あなたの知り合いの誰かが知っている人たちです。",
+        "もう一歩進むと<b>216人</b>になります。あなたを知る人たちを通じて、メッセージはその人たちにも届きます。"
       ],
-      "sumNote": "全員が{{share}}を示した場合。単純化した例です。実際にはサークルは重なり合い、誰も参加する義務はありません"
+      "sumNote": "全員が{{share}}を示した場合。単純化した例です。実際には共通の知り合いが多く、参加は誰にも義務ではありません"
     },
     "chain": {
       "title": "知り合いを通る経路",
@@ -982,7 +982,7 @@
       "net": {
         "you": "あなた",
         "chatTitle": "参加者のチャット",
-        "aria": "あなたのサークル"
+        "aria": "ネットワークの図"
       },
       "orbit": {
         "you": "あなた",
@@ -1084,7 +1084,7 @@
   },
   "groups": {
     "meta": {
-      "title": "グループの方へ — Social Organizer",
+      "title": "グループ向けのSocial Organizer",
       "description": "グループでそろってSocial Organizerに参加する方法。ひとりより早く始められる理由、最初の手順、グループチャットに貼れる文面。"
     },
     "hero": {
@@ -1093,7 +1093,7 @@
     },
     "why": {
       "title": "グループで始める理由",
-      "lead": "ニーズを知らせるには、知り合いだと確認してくれた<b>サークルの{{direct}}人</b>と、6次の握手までの<b>ネットワークの{{network}}人</b>が必要です。サークルの人はネットワークに数えられますが、あなた自身は数えません。",
+      "lead": "ニーズを知らせるには、あなたと知り合いだと確認した<b>1次の握手の{{direct}}人</b>と、6次の握手までの<b>ネットワークの{{network}}人</b>が必要です。1次の握手はこの人数に含まれますが、あなた自身は含まれません。",
       "aloneLabel": "ひとりの場合",
       "alone": "どちらのカウンターもゼロから始まり、知り合いがひとりずつ参加するのを待つことになります。",
       "groupLabel": "{{n}}人の場合",
@@ -1109,13 +1109,13 @@
       "title": "始め方",
       "s1": "アプリを入れてサインインします。「{{add}}」を開き、「{{share}}」で自分のリンクをグループチャットに送ります。",
       "s2": "リンクを開いて「{{known}}」を押した人が、あなたのところに届きます。直接知っている人を確認しましょう。",
-      "s3": "一度集まりましょう。アプリで一人が「{{myQr}}」を開き、もう一人が「{{scan}}」を押します。ライブコードならその場で知り合いが確認されるので、ひと晩でそれぞれ{{direct}}人と確認し合えます。",
+      "s3": "一度集まりましょう。アプリで一人が「{{myQr}}」を開き、もう一人が「{{scan}}」をタップすると、コードを見せた人がその画面で知り合いであることを確認します。こうすれば一晩で、一人ひとりが{{direct}}人と確認し合えます。",
       "s4": "それぞれ「{{stake}}」を設定します。ネットワークの誰かが困ったときに、ふだん出せる金額です。それからグループ外の知り合いを招待しましょう。"
     },
     "texts": {
       "title": "グループチャット用の文面",
       "lead": "文面をグループチャットにコピーして、自由に書き換えてください。",
-      "linkNote": "あなた専用のリンクはアプリの「{{add}}」画面にあります。{{placeholder}}の部分に貼り付けてください。",
+      "linkNote": "招待リンクは1回限りです。一人ごとに「{{add}}」画面で新しいリンクを取得し、{{placeholder}}の代わりに貼り付けてください。",
       "linkMine": "あなたのリンクはすでに文面に入っています。",
       "placeholder": "[あなたのリンク]",
       "copy": "文面をコピー",
@@ -1128,7 +1128,7 @@
       "confirmLabel": "お互いに確認",
       "invite": "Social Organizerに参加しました。直接知り合いの人どうしがネットワークをつくるアプリです。失業や急な手術などでグループの誰かがニーズを知らせると、まずその人の知り合いに、次にその知り合いに伝わります。アプリをお金が通ることはありません。私のリンクから参加してください。知り合いだと確認します: {{link}}",
       "explain": "Social Organizerは、直接知り合いの人どうしをつなぎます。誰かがニーズを知らせたら、参加するかどうかは各自が決めます。{{min}}からで、お金のやり取りがあれば人から人へ直接です。{{link}}",
-      "confirm": "参加したみなさんへ: ニーズを知らせるには、それぞれ確認済みの知り合いが5人、ネットワークに10人必要です。ここに自分のリンクを貼ってください（「{{add}}」→「{{share}}」）。直接知っている人のリンクを開いて「{{known}}」を押しましょう。自分のリンクから来た人は確認してください。次に集まるときは「{{myQr}}」と「{{scan}}」でもっと早くできます。"
+      "confirm": "ネットワークに参加済みのみなさんへ：ニーズを知らせるには、一人ひとりに確認済みの知り合いが5人、ネットワークに10人必要です。アプリのリンクは1回限りです（「{{add}}」→「{{share}}」）。直接知っている人それぞれに、その人専用のリンクを送ってください。届いたリンクを開いて「{{known}}」をタップしてください。あなたのリンクから来た人は、確認してください。次に集まるときは、もっと早くできます：「{{myQr}}」と「{{scan}}」。"
     },
     "honest": {
       "title": "グループに率直に伝えること",
@@ -1191,7 +1191,7 @@
     "shots": {
       "title": "スクリーンショット",
       "lead": "英語版アプリの画面です。登場する人と金額は例です。",
-      "circle": "あなたのサークル：知り合いのネットワーク",
+      "circle": "あなたのネットワーク：知り合いと、知り合いの知り合い",
       "need": "参加している人から見たニーズ",
       "ask": "ニーズを知らせる画面",
       "banner": "ストア用バナー"
@@ -1319,7 +1319,7 @@
     "closedBody": "作成者がニーズを閉じました。",
     "open": "開く",
     "view": "表示",
-    "blocked": "必要な金額が表明されました",
+    "blocked": "意向が必要な金額に達しました",
     "blockedBody": "お金をどう渡すかは、参加者がチャットで直接決めます。Social Organizer はそれに関与しません。",
     "pendingNew": "新しい接続リクエスト",
     "pendingNewBody": "{{name}}が接続を希望",
@@ -1336,7 +1336,7 @@
     "period": "期間",
     "pendingAcceptBtn": "承認",
     "pendingRejectBtn": "辞退",
-    "pendingRejectedNext": "直接知っている人を招待しましょう。アプリを開いてください。",
+    "pendingRejectedNext": "アプリを開いて、直接知っている人を招待してください。",
     "pendingDoneAccepted": "完了：お知り合いになりました",
     "pendingDoneRejected": "リクエストを辞退しました",
     "pendingErrLimitSelf": "知り合いがすでに150人います",
@@ -1344,31 +1344,31 @@
     "pendingErrGone": "この人はアカウントを削除しました",
     "pendingErrResolved": "このリクエストにはすでに返答されています",
     "pendingErrNotYours": "このリクエストはこのTelegramアカウント宛てではありません",
-    "responsesTitle": "あなたのニーズへの新しい参加",
-    "responsesBody": "新しい参加のメッセージ: {{count}}。ニーズを開いて確認してください。",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "あなたのニーズに新しい意向があります",
+    "responsesBody": "新しい意向：{{count}}件。ニーズを開いて確認してください。",
+    "pendingInvited": "招待が受け入れられました：<b>{{name}}</b>さん。知り合いであることを確認してください。",
+    "pendingErrExpired": "回答期限が過ぎました。リクエストの有効期間は24時間でした"
   },
   "cluster": {
     "members": "メンバー",
-    "budget": "申告済み"
+    "budget": "意向"
   },
   "validation": {
     "invalidContact": "無効な形式"
   },
   "sos": {
-    "headline": "{{name}}さんが助けを求めています",
+    "headline": "{{name}}さんがニーズを知らせています",
     "ofGoal": "{{amount}}のうち",
     "reported": "{{amount}}を表明",
     "needed": "{{amount}}が必要",
     "peopleLine": "参加者：{{count}} · お金はサービスを通さず、直接手渡します",
-    "joinCircle": "{{name}}さんがあなたの知り合いの輪に加わります。これで、実際に会ったことがある知り合いだと確認できます。",
+    "joinCircle": "{{name}}さんがあなたのネットワークに加わります。これで、直接の知り合いであることを確認したことになります。",
     "joinCircleBody": "参加すると、この人を個人的に知っていることを確認したことになります。",
     "joinNext": "次はログインです。Apple、Google、Telegram、またはメールです。",
     "openTelegram": "Telegram で開く",
     "closedLine": "このニーズは終了しています。",
     "suspendedLine": "このニーズは一時停止中です。",
-    "fullLine": "必要な金額が表明されました。",
+    "fullLine": "意向が必要な金額に達しました。",
     "takePart": "参加する",
     "nextTitle": "参加するなら",
     "next1": "いくらなら参加できるか、金額を伝えます。{{amount}}から始められます。",
@@ -1384,7 +1384,7 @@
     "search": "名前で検索...",
     "noResults": "結果はありません",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "登録週ごとの人数、直近8週間。「招待を開いた」：同じ週に招待ページを訪れたゲスト。",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1413,8 +1413,8 @@
   "ask": {
     "title": "ニーズ",
     "amountLabel": "必要な額",
-    "amountHint": "あなたのネットワークの表明された参加は、およそ{{amount}}です",
-    "amountWarn": "あなたのネットワークの表明された参加は今およそ{{amount}}です。報告された参加では足りないことがあります",
+    "amountHint": "あなたのネットワークの意向：{{amount}}",
+    "amountWarn": "あなたのネットワークの意向：{{amount}}。知らされた参加では金額全体に届かないこともあります。",
     "minAmount": "最低 10 $",
     "whole": "ドルは整数のみです",
     "typeLabel": "どのくらいの頻度か",
@@ -1453,7 +1453,7 @@
     "appOther": "その他",
     "preview": "見え方",
     "previewHide": "例を隠す",
-    "previewCaption": "サークルでは、ニーズはこのように見えます",
+    "previewCaption": "ネットワークでは、ニーズはこのように表示されます",
     "allLink": "活動 · {{count}}",
     "allLinkPlain": "活動"
   },
@@ -1462,7 +1462,7 @@
     "titleEmpty": "周りに人がいると、ニーズを知らせられます",
     "titleOpen": "ニーズを知らせられます",
     "lead": "人々は握手のつながりを通じて、近い順にニーズを知ります。最初のニーズを知らせるまで、あと2ステップです。",
-    "circle": "あなたのサークル",
+    "circle": "直接の知り合い",
     "network": "ネットワーク",
     "of": "{{goal}}のうち{{count}}",
     "circleNote": "個人的に知っている人です。リンクか、会ったときのQRを使います。",
@@ -1479,7 +1479,7 @@
     "progress": "イントロの画面",
     "frame": "{{total}}画面中{{n}}画面目",
     "s1": {
-      "title": "あなたは自分のサークルの中心です",
+      "title": "あなたは自分のネットワークの中心にいます",
       "text": "周りにいるのは、<b>個人的に知っている人</b>です。その人を通して、その人が知っている人、つまり2次と3次の握手が見えます。"
     },
     "s2": {
@@ -1494,7 +1494,7 @@
       "you": "あなた",
       "amount": "300 $",
       "chatTitle": "参加者のチャット",
-      "aria": "サークルの図"
+      "aria": "ネットワークの図"
     },
     "seed": {
       "failed": "保存できませんでした。接続を確認して、もう一度お試しください。",
@@ -1502,7 +1502,7 @@
       "go": "保存して続ける",
       "name": "私の名前",
       "namePlaceholder": "姓名",
-      "nameHint": "あなたのサークルの人には、この名前で表示されます。",
+      "nameHint": "ネットワークの人たちには、このように表示されます。",
       "nameMin": "名前を入力してください",
       "nameTitle": "あなたの名前"
     },
@@ -1511,7 +1511,7 @@
   "add": {
     "inPerson": "直接会ったとき",
     "share": "共有",
-    "shareText": "{{name}}が、あなたを自分のサークルに誘っています。",
+    "shareText": "{{name}}さんが、直接の知り合いであることの確認をお願いしています。",
     "shareError": "共有できませんでした。もう一度お試しください。",
     "myQr": "自分のQR",
     "scan": "読み取る",
@@ -1519,9 +1519,9 @@
     "confirmCue": "「私たちは知り合いです」と確認してください",
     "whenToday": "今日",
     "whenYesterday": "昨日",
-    "inCircleSince": "{{date}}からサークルにいます",
-    "inCircleToday": "今日からサークルにいます",
-    "inCircleYesterday": "昨日からサークルにいます",
+    "inCircleSince": "{{date}}からネットワークに参加",
+    "inCircleToday": "今日からネットワークに参加",
+    "inCircleYesterday": "昨日からネットワークに参加",
     "empty": "あなたのリンクから来た人は、まだいません。直接知っている人に送りましょう。",
     "loadError": "一覧を読み込めませんでした。",
     "qrTimeLeft": "残り時間：{{time}}",
@@ -1552,7 +1552,7 @@
     "reading": "コードを読み取っています…",
     "resultHandshake": "今、あなたの1次の握手です",
     "resultJoined": "今、私たちは知り合いです",
-    "resultAlready": "すでに同じサークルにいます",
+    "resultAlready": "知り合いであることはすでに確認済みです",
     "resultConfirmed": "知り合いは、双方で確認されました",
     "nicknameHint": "グラフと一覧では、{{name}}をこのように見ます。見えるのはあなただけです。",
     "know": "私たちは知り合いです",
@@ -1570,13 +1570,13 @@
       "mutual": "共通の知り合い：{{count}}"
     },
     "readyLine": "自分のつながりが {{min}} 件ある人：{{total}} 人中 {{count}} 人",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "招待リンク",
+    "oneTimeNote": "リンクは1つにつき1人だけ使えます。直接知っている人に送ってください。",
+    "rulesConfirm": "相手が同意を送り、あなたが知り合いであることを確認します。返事がない場合、リクエストは24時間後に消えます。",
+    "qrHintConfirm": "コードの有効時間は1分で、自動で更新されます。読み取った人からリクエストが届くので、ここで確認してください。",
+    "aimHintConfirm": "知り合いであることは、コードを見せた人が確認します。",
+    "resultSent": "同意を送りました。{{name}}さんがまもなく知り合いであることを確認します。",
+    "confirmBodyQr": "{{name}}さんがあなたのQRコードを読み取りました。知り合いであることを確認してください。"
   },
   "account": {
     "firstName": "名",
@@ -1619,7 +1619,7 @@
     "accountName": "アカウントでは：{{name}}",
     "ringN": "{{n}}次の握手",
     "via": "{{name}}経由",
-    "nickname": "サークルでの名前",
+    "nickname": "ネットワークでの名前",
     "nicknameHint": "見えるのはあなただけです",
     "contactsHidden": "連絡先は非表示です",
     "noContacts": "連絡先はありません",
@@ -1630,7 +1630,7 @@
     "shared": "一緒の参加",
     "noShared": "一緒の参加は、まだありません",
     "moreContacts": "ほか{{count}}件",
-    "notInCircle": "この人は、あなたのサークルにいません",
+    "notInCircle": "この人はあなたのネットワークにいません",
     "deleted": "削除されたアカウント",
     "contacts": "連絡先",
     "helpedYou": "あなたのニーズへの参加",
@@ -1648,13 +1648,13 @@
     "factsNote": "終了したニーズが対象です。記録はニーズの作成者が付けるもので、Social Organizer は確認しません。",
     "prevPerson": "前の人",
     "nextPerson": "次の人",
-    "badgeCircle": "サークル",
+    "badgeCircle": "その人のネットワーク内",
     "badgeIntention": "意向",
     "intentionIs": "意向: {{amount}}",
     "noSharedBody": "どちらかが相手のニーズに参加すると、ここに表示されます。",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "この人のニーズを通知しない",
+    "muteHint": "知り合いの関係はそのままです。この人のニーズの通知は届かなくなります。ここからまたオンにできます。",
+    "requestDeclinedFinal": "この人は知り合いであることを確認しなかったため、新しいリクエストは送れません。"
   },
   "help": {
     "faq": "よくある質問",
@@ -1668,7 +1668,7 @@
   "moderation": {
     "complain": "報告する",
     "complainTitle": "このニーズを報告する",
-    "complainBody": "報告を見るのは、作者に近いサークルです。作者には個別の報告は見えず、名前は伏せられます。",
+    "complainBody": "この報告は、作成者の1次の握手の人たちに表示されます。作成者には個別の報告は見えず、名前も表示しません。",
     "comment": "コメント",
     "commentHint": "任意です。280文字までです。",
     "submit": "報告を送る",
@@ -1685,16 +1685,16 @@
     "reasonsHeading": "理由",
     "openCollection": "ニーズを開く",
     "vote": {
-      "PROBLEM": "はい、問題があります。一時停止してください",
+      "PROBLEM": "はい、問題があります：一時停止する",
       "OK": "問題ありません。これは誤りです",
       "UNKNOWN": "わかりません"
     },
     "voted": "回答を保存しました",
-    "heldTitle": "サークルの判断でニーズが一時停止されました",
+    "heldTitle": "作成者の知り合いの判断により、ニーズは一時停止されています",
     "heldOwner": "あなたに近い人たちが、こう決めました。",
-    "adminOpen": "開いているサークルの質問",
+    "adminOpen": "ネットワークの未解決の問題",
     "adminEmpty": "開いている質問はありません",
-    "adminEscalation": "サークルが3人未満です。管理者が決めます",
+    "adminEscalation": "作成者の1次の握手で投票できる人が3人未満のため、管理者が判断します。",
     "adminMeta": "報告 {{complaints}}件 · {{audience}}人中{{votes}}人が回答",
     "uphold": "一時停止",
     "dismiss": "報告を取り下げる",
@@ -1704,7 +1704,7 @@
       "ALREADY": "このニーズは、すでに報告しています",
       "BANNED": "取り下げられた報告が2件あると、30日間は新しい報告ができません",
       "UNAVAILABLE": "このニーズは報告できません",
-      "REVIEW_OPEN": "サークルは、すでにこのニーズを確認しています",
+      "REVIEW_OPEN": "このニーズへの報告は、すでに確認中です",
       "ESCALATED": "管理者は、すでにこのニーズを見ています",
       "COOLDOWN": "このニーズは確認されたばかりです。新しい報告は30日待ちます",
       "TOO_SOON": "参加者は、参加を知らせてから1時間後に報告できます",
@@ -1716,7 +1716,7 @@
   },
   "nativePush": {
     "promptTitle": "通知をオンにしますか?",
-    "promptBody": "ネットワーク内のリクエストやニーズをすぐに知ることができます。通知がなくてもすべてイベント履歴で確認でき、あとから設定でオンにできます。",
+    "promptBody": "ネットワーク内のリクエストやニーズをすぐに知ることができます。通知がなくても「ネットワーク」タブのフィードで確認でき、通知はあとから設定でオンにできます。",
     "enable": "通知をオンにする",
     "requesting": "許可を求めています…",
     "notNow": "今はしない"
@@ -1728,8 +1728,8 @@
     "connections": "直接のつながり",
     "needsCreated": "作成したニーズ",
     "needsOpen": "現在オープン",
-    "needsWithHelp": "参加があったニーズ",
-    "tookPartIn": "参加したニーズ",
+    "needsWithHelp": "意向が集まったニーズ",
+    "tookPartIn": "他の人のニーズへの意向",
     "historyLabel": "参加履歴",
     "given": "提供 · {{n}}",
     "received": "受け取り · {{n}}",
@@ -1775,7 +1775,7 @@
   },
   "getApp": {
     "title": "アプリを入手",
-    "text": "通知がより確実に届き、ホーム画面からワンタップでサークルを開けます。",
+    "text": "通知がより確実に届き、ホーム画面からワンタップでネットワークを開けます。",
     "dismiss": "非表示",
     "row": "スマホ用アプリ",
     "sheetTitle": "スマホ用アプリ",
@@ -1849,11 +1849,11 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_other": "私たちの共通のネットワークには{{count}}人いるよ。私の友だちと、その友だち。自分の知り合いを加えて、その人たちもまた自分の知り合いを加えると、ネットワークは広がるんだ。"
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "招待が受け入れられました",
+      "body": "{{name}}さんが招待を受けました。知り合いであることを確認してください。"
     }
   }
 }
