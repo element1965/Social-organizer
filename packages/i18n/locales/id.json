@@ -103,7 +103,7 @@
     "expiredText": "Sesi Anda telah berakhir. Setelah masuk, kami mengembalikan Anda ke tempat sebelumnya.",
     "expiredTextLast": "Sesi Anda telah berakhir. Terakhir kali Anda masuk dengan <b>{{method}}</b>; setelah masuk, kami mengembalikan Anda ke tempat sebelumnya.",
     "deletedTitle": "Akun dihapus",
-    "deletedText": "Profil, koneksi, dan kebutuhan terbuka Anda dihapus. Orang di lingkaran Anda akan melihat “Pengguna dihapus”.",
+    "deletedText": "Profil, hubungan, dan kebutuhan terbuka Anda sudah dihapus. Orang-orang di jaringan Anda akan melihat “Pengguna dihapus”.",
     "deletedHome": "Ke beranda",
     "deletedNew": "Buat akun baru",
     "waitTitle": "Masuk dengan {{provider}}…",
@@ -119,7 +119,7 @@
     "inviteCodeOpen": "Buka undangan"
   },
   "nav": {
-    "circle": "Lingkaran",
+    "circle": "Jaringan",
     "ask": "Kebutuhan",
     "add": "Tambah",
     "profile": "Profil",
@@ -149,14 +149,14 @@
     "zoomOut": "Perkecil",
     "fit": "Paskan jaringan",
     "stats": {
-      "canHelp": "Partisipasi jaringan yang dinyatakan",
+      "canHelp": "Niat jaringan",
       "peopleLabel": "Orang di jaringan Anda",
       "explain": "Jumlah niat orang-orang di jaringan Anda hingga jabat tangan ke-6. Pesan tentang kebutuhan berjalan bergelombang, dari yang terdekat, hingga jabat tangan ke-6. Ini hanya acuan, bukan janji: setiap orang memutuskan sendiri apakah ikut serta.",
       "weekDelta": "+{{amount}} minggu ini",
       "people_other": "{{count}} orang di jaringan Anda",
       "peopleShort_other": "{{count}} orang",
-      "empty": "Jaringan Anda dimulai dari satu orang yang Anda kenal",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Mulailah membangun jaringan Anda dengan mengundang kenalan dan teman. Jaringan tumbuh saat setiap orang melakukan hal yang sama.",
+      "summary_other": "Jaringan Anda: {{people}} anggota, niat {{amount}}"
     },
     "rings": {
       "short1": "jabat tangan ke-1",
@@ -198,13 +198,13 @@
       "participating": "Partisipasi Anda · {{amount}}",
       "milestoneFirst": "Jabat tangan ke-1",
       "milestoneWith": "Dengan {{name}}",
-      "milestoneGrow": "Lingkaran Anda bertambah",
+      "milestoneGrow": "Jaringan Anda tumbuh",
       "quietTitle": "Semua tenang",
       "quietBody": "Kebutuhan, orang baru, dan siklus akan muncul di sini.",
       "dismiss": "Sembunyikan: {{name}}",
       "newCount_other": "{{count}} baru",
       "milestoneUnlocked": "Anda bisa menyampaikan kebutuhan",
-      "milestoneUnlockedSub": "Lingkaran dan jaringan Anda sudah cukup besar",
+      "milestoneUnlockedSub": "Kenalan langsung dan orang di jaringan Anda sudah cukup",
       "milestoneFirstNeed": "Kebutuhan pertama",
       "milestoneFirstNeedSub": "Pesan berjalan lewat jabat tangan",
       "milestoneFirstPart": "Partisipasi pertama",
@@ -220,10 +220,10 @@
         "more": "{{count}} lainnya",
         "less": "Ciutkan"
       },
-      "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "consentSent": "Persetujuan terkirim. {{name}} akan segera mengonfirmasi perkenalan."
     },
     "start": {
-      "lead": "Lingkaran Anda dimulai dari Anda.",
+      "lead": "Jaringan Anda dimulai dari Anda.",
       "body": "Pesan tentang kebutuhan berjalan lewat jabat tangan yang dikonfirmasi: jika belum ada orang di dekat Anda, sinyal tidak punya tujuan.",
       "step2": "Orang pertama",
       "step2Sub": "Kirim tautan Anda atau tunjukkan QR",
@@ -240,26 +240,26 @@
       "connected": "Anda sekarang menjadi jabat tangan ke-1 satu sama lain",
       "errGone": "Akun ini telah dihapus.",
       "errResolved": "Permintaan ini sudah ditangani.",
-      "errExpired": "This request has expired: it was open for 24 hours."
+      "errExpired": "Permintaan sudah kedaluwarsa: berlaku 24 jam."
     },
     "milestone": {
       "firstTitle": "Jabat tangan ke-1",
       "firstBody": "Kini pesan tentang kebutuhan Anda bisa sampai ke orang pertama, dan melalui mereka berjalan lebih jauh.",
       "ok": "Bagus",
-      "unlockedBody": "Di lingkaran dan jaringan Anda kini sudah ada cukup orang. Saat dibutuhkan, buka tab “{{tab}}”: pesan akan berjalan lewat jabat tangan.",
+      "unlockedBody": "Kini kenalan langsung dan orang di jaringan Anda sudah cukup. Saat diperlukan, buka tab “{{tab}}”: pesan akan berjalan lewat jabat tangan.",
       "firstNeedBody": "Pesan tentang kebutuhan Anda berjalan lewat jabat tangan, dari yang terdekat ke yang lebih jauh. Siapa pun yang memutuskan ikut serta akan muncul di halaman kebutuhan dan di chat peserta.",
       "firstPartBody": "Anda telah menyampaikan partisipasi. Apa dan bagaimana langkah selanjutnya, Anda sepakati langsung dengan penyampai kebutuhan, di chat peserta.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Hubungan dikonfirmasi.",
+      "seeNetwork": "Lihat jaringan",
+      "inviteTitle": "Jaringan tumbuh lewat orang-orang yang Anda kenal secara pribadi.",
+      "inviteBody": "Kirim undangan kepada orang-orang yang Anda pedulikan.",
+      "confirmedBody_other": "Kini Anda punya jaringan sendiri, dan Anda ada di pusatnya. Di dalamnya sudah ada {{count}} orang.",
+      "confirmedBodyNoCount": "Kini Anda punya jaringan sendiri, dan Anda ada di pusatnya."
     },
     "feedExpand": "Luaskan umpan",
     "feedCollapse": "Ciutkan umpan",
     "join": {
-      "title": "{{name}} ada di lingkaran Anda",
+      "title": "{{name}} ada di jaringan Anda",
       "loading": "Memuat jaringan…",
       "ready": "Grafik diperbarui",
       "added": "Jaringan Anda bertambah: +{{count}}"
@@ -267,27 +267,27 @@
     "waiting": {
       "text": "Setelah {{name}} mengonfirmasi bahwa kalian saling kenal, orang-orang yang dikenal {{name}} dan kenalan mereka akan muncul di sini.",
       "remindText": "Halo {{name}}! Aku sekarang sudah di Social Organizer. Tolong konfirmasi bahwa kita saling kenal, ya.",
-      "titleSent": "Consent sent. {{name}} will confirm the acquaintance soon."
+      "titleSent": "Persetujuan terkirim. {{name}} akan segera mengonfirmasi perkenalan."
     },
-    "invite": "Invite",
+    "invite": "Undang",
     "growth": {
-      "potentialTitle": "Your network's potential",
-      "potentialExplain": "The dot is how many people you have in the first handshake now. Move the slider: if everyone in the network knows as many people, this is how many people there are up to the 3rd handshake. This is a simulation, not a forecast.",
-      "sliderLabel": "People in the first handshake",
-      "valueText": "{{value}} in the first handshake",
-      "yours": "you: {{value}}",
-      "simulation": "simulation",
-      "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
-      "remind": "Remind them",
-      "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
-      "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
-      "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
+      "potentialTitle": "Potensi jaringan Anda",
+      "potentialExplain": "Titik menunjukkan berapa orang yang kini ada di jabat tangan pertama Anda. Geser penggeser: jika setiap orang di jaringan mengenal orang sebanyak itu, sebanyak inilah orang hingga jabat tangan ke-3. Ini simulasi, bukan prakiraan.",
+      "sliderLabel": "Orang di jabat tangan pertama",
+      "valueText": "{{value}} di jabat tangan pertama",
+      "yours": "Anda: {{value}}",
+      "simulation": "simulasi",
+      "networkBar": "Jaringan Anda: {{people}} dari {{goal}}",
+      "quietPercent": "{{percent}}% kenalan Anda belum mengundang siapa pun. Karena itu jaringan Anda tidak tumbuh.",
+      "quietCount_other": "{{count}} dari {{total}} kenalan Anda belum mengundang siapa pun. Karena itu jaringan Anda tidak tumbuh.",
+      "remind": "Ingatkan mereka",
+      "remindAgain": "Anda bisa mengingatkan lagi pada {{date}}",
+      "remindSent": "Pengingat terkirim",
+      "remindDone": "Mereka sudah diingatkan dalam 7 hari terakhir",
+      "empty": "Jaringan Anda sejauh ini: hanya Anda. Jaringan tumbuh saat Anda menambahkan orang-orang Anda, dan mereka menambahkan orang-orang mereka.",
+      "firstTitle": "Jaringan Anda: {{people}}",
+      "modelSecond": "ke-1 × 50 = {{value}}",
+      "networkExplain": "Semua orang di jaringan Anda hingga jabat tangan ke-6: kenalan Anda, kenalan mereka, dan seterusnya."
     }
   },
   "people": {
@@ -299,9 +299,9 @@
     "recent": "Baru-baru ini",
     "all": "Semua · {{count}}",
     "confirm": "Konfirmasi bahwa Anda saling mengenal",
-    "inCircle": "{{count}} di lingkaran mereka",
-    "noneYet": "Sejauh ini hanya Anda di lingkarannya",
-    "brought": "{{count}} lagi di lingkarannya",
+    "inCircle": "{{count}} di jaringan orang ini",
+    "noneYet": "Untuk saat ini di jaringannya hanya ada Anda",
+    "brought": "{{count}} lagi di jaringannya",
     "via": "lewat {{path}}",
     "empty": "Belum ada siapa pun",
     "notFound": "Tidak ada yang ditemukan",
@@ -309,16 +309,16 @@
     "sortRecent": "Terbaru",
     "sortName": "Nama",
     "sortIntention": "Niat",
-    "sortBrought": "Ukuran lingkaran",
+    "sortBrought": "Baru bagi Anda",
     "foundElsewhere": "Tidak ada yang bernama itu di jabat tangan ini. Ditemukan di yang lain:",
     "alsoElsewhere": "Juga di jabat tangan lain",
-    "ringHint1": "Orang yang Anda kenal secara pribadi.",
-    "ringHint2": "Kenalan mereka: satu orang di antara kalian.",
-    "ringHint3": "Selangkah lebih jauh: dua orang di antara kalian.",
+    "ringHint1": "Anda saling kenal secara pribadi",
+    "ringHint2": "kenalan pribadi dari kenalan Anda",
+    "ringHint3": "kenalan pribadi mereka",
     "empty1": "Orang yang Anda kenal secara pribadi muncul di sini setelah perkenalan dikonfirmasi.",
-    "empty2": "Orang akan muncul di sini saat lingkaran kenalan Anda bertambah.",
-    "newForYou": "New for you: {{count}}",
-    "noneNew": "Nobody new for you yet"
+    "empty2": "Orang-orang akan muncul di sini saat jaringan kenalan Anda tumbuh.",
+    "newForYou": "Baru bagi Anda: {{count}}",
+    "noneNew": "Belum ada yang baru bagi Anda"
   },
   "offline": {
     "banner": "Tidak ada koneksi. Menampilkan salinan yang tersimpan di perangkat ini, {{time}}.",
@@ -357,7 +357,7 @@
     "opened": "dibuka {{when}}",
     "closedOn": "ditutup {{date}}",
     "cycleOrdinal": "siklus {{count}}",
-    "closesNote": "{{name}} menutup kebutuhan. Partisipasi yang dinyatakan mungkin tidak mencapai jumlah yang dibutuhkan.",
+    "closesNote": "{{name}} menutup kebutuhan ini. Niat yang ada mungkin tidak mencukupi seluruh jumlah.",
     "noGoal": "Jumlah belum disebutkan",
     "saveGoal": "Simpan jumlah",
     "yourAmount": "Jumlah Anda",
@@ -377,7 +377,7 @@
     "declineTitle": "Tarik partisipasi?",
     "stay": "Tetap",
     "cycleUntil": "Siklus baru hingga {{date}}.",
-    "cycleElse": "{{amount}} Anda tetap dinyatakan. Konfirmasi agar penulis tahu Anda ikut serta dalam siklus ini.",
+    "cycleElse": "Niat Anda sebesar {{amount}} tetap berlaku. Konfirmasikan agar penulis tahu bahwa Anda ikut dalam siklus ini.",
     "confirmAmount": "Konfirmasi {{amount}}",
     "otherAmount": "Jumlah lain",
     "participantsCount": "Peserta: {{count}}",
@@ -394,14 +394,14 @@
     "qrSheetTitle": "QR kebutuhan",
     "qrLead": "Tautan publik yang sama seperti Bagikan.",
     "qrPrint": "Unduh untuk cetak",
-    "publicWarning": "Halaman kebutuhan bersifat publik: nama, jumlah, dan partisipasi yang dinyatakan terlihat oleh semua orang. Siapa pun yang masuk lewat tautan menjadi jabat tangan ke-1 Anda.",
+    "publicWarning": "Halaman kebutuhan bersifat publik: nama, jumlah, dan total niat terlihat oleh semua orang. Siapa pun yang masuk lewat tautan ini menjadi jabat tangan ke-1 Anda.",
     "closeTitle": "Tutup kebutuhan?",
     "closeBody": "{{current}} dari {{goal}} dinyatakan.",
     "payTitle": "Tandai bahwa Anda menerima uang dari {{name}}?",
     "payYes": "Tandai",
     "payUndoTitle": "Hapus tanda penerimaan dari {{name}}?",
-    "removeFromCircle": "Hapus dari lingkaran",
-    "removeTitle": "Hapus {{name}} dari lingkaran Anda?",
+    "removeFromCircle": "Hapus dari jaringan",
+    "removeTitle": "Hapus {{name}} dari jaringan Anda?",
     "removeBody": "Koneksi hilang. Partisipasi mereka pada kebutuhan ini tetap ada.",
     "removeYes": "Hapus",
     "suspended": "Kebutuhan dijeda",
@@ -418,7 +418,7 @@
       "RULES_VIOLATION": "Pelanggaran aturan",
       "AUTHOR_REQUEST": "Atas permintaan penulis"
     },
-    "goalReached": "Jumlah yang dibutuhkan sudah dinyatakan",
+    "goalReached": "Niat sudah mencapai jumlah yang dibutuhkan",
     "pastCrumb": "Aktivitas",
     "chatLabel": "Chat peserta",
     "openTitle": "Terbuka",
@@ -486,7 +486,7 @@
     "notifyCyclesHint": "Pengingat 3 hari sebelum siklus, dan lagi pada hari siklus dimulai.",
     "largeType": "Teks lebih besar",
     "graphAnimation": "Animasi graf",
-    "graphAnimationHint": "Graf berputar dan denyut bergerak di layar Lingkaran",
+    "graphAnimationHint": "Putaran graf dan denyut yang bergerak di tab Jaringan",
     "graphAnimationReduced": "Dinonaktifkan di pengaturan perangkat Anda",
     "more": "Lainnya",
     "about": "Tentang",
@@ -551,7 +551,7 @@
     "hideContacts": "Sembunyikan kontak",
     "hideContactsHint": "Jika diaktifkan, kontak Anda hanya terlihat oleh koneksi langsung dan orang yang menerima notifikasi saat Anda menyampaikan kebutuhan",
     "connectTelegram": "Hubungkan Telegram",
-    "connectTelegramHint": "Masuk lewat Telegram ke akun yang sama — tidak akan dibuat akun kedua.",
+    "connectTelegramHint": "Masuk lewat Telegram ke akun yang sama. Akun kedua tidak akan dibuat.",
     "telegramConnected": "Telegram terhubung ke akun Anda",
     "telegramLinkConflict": "Telegram ini sudah punya akun terpisah berisi data, jadi tidak dihubungkan. Tulis ke dukungan, kami akan menggabungkannya.",
     "telegramLinkInvalid": "Tautan kedaluwarsa. Tekan «Hubungkan Telegram» di pengaturan aplikasi lagi.",
@@ -565,7 +565,7 @@
     "notifyNewCollectionsHint": "Beri tahu saya saat seseorang yang boleh saya terima notifikasinya menyampaikan kebutuhan",
     "notifyMyEventsHint": "Permintaan perkenalan dan pesan partisipasi pada kebutuhan saya selalu datang. Partisipasi datang dalam satu pesan.",
     "telegramLinkMerged": "Telegram terhubung. Anda berada di akun lama Anda; akun kedua yang kosong sudah dihapus. Di perangkat lain, masuk dengan cara yang sama.",
-    "notifyAppFallback": "Push is off, so messages also come to Telegram for now."
+    "notifyAppFallback": "Push mati, jadi untuk sementara pesan juga dikirim ke Telegram."
   },
   "faq": {
     "title": "FAQ",
@@ -669,11 +669,11 @@
     "website": "Situs web"
   },
   "invite": {
-    "calls": "{{name}} mengundang Anda",
+    "calls": "{{name}} mengundang Anda untuk mengonfirmasi perkenalan pribadi.",
     "say": "Masuk untuk meminta {{name}} mengonfirmasi bahwa kalian saling kenal.",
-    "known": "Kami saling mengenal",
+    "known": "Konfirmasi",
     "notNow": "Tidak sekarang",
-    "toCircle": "Ke lingkaran",
+    "toCircle": "Ke jaringan",
     "connected": "Anda dan {{name}} saling mengenal.",
     "failed": "Tidak dapat mengirim permintaan. Silakan coba lagi.",
     "deadTitle": "Tautan ini tidak lagi berfungsi",
@@ -695,8 +695,8 @@
       "usedText": "Undangan sekali pakai hanya untuk satu orang. Minta tautan baru atau tunjukkan QR Anda saat bertemu.",
       "notFoundTitle": "Tautan tidak ditemukan",
       "notFoundText": "Pastikan tautan disalin lengkap, atau minta tautan baru.",
-      "retiredTitle": "This link no longer works",
-      "retiredText": "Permanent links are switched off. Ask for a new link: it works for one person."
+      "retiredTitle": "Tautan ini sudah tidak berlaku",
+      "retiredText": "Tautan permanen sudah dinonaktifkan. Mintalah tautan baru: tautan itu berlaku untuk satu orang."
     },
     "install": {
       "title": "Permintaan terkirim",
@@ -710,8 +710,8 @@
       "qrText": "Arahkan kamera ponsel ke kode — toko aplikasi akan terbuka."
     },
     "howItWorks": "Cara kerja Social Organizer",
-    "consentSent": "Consent sent.",
-    "consentSentText": "{{name}} will confirm the acquaintance soon."
+    "consentSent": "Persetujuan terkirim.",
+    "consentSentText": "{{name}} akan segera mengonfirmasi perkenalan."
   },
   "landing": {
     "site": {
@@ -840,7 +840,7 @@
       },
       "app": {
         "title": "Aplikasinya sendiri",
-        "circle": "Lingkaran Anda: orang yang Anda kenal dan orang yang mereka kenal. Kebutuhan Siti sampai kepada Anda melalui Agus.",
+        "circle": "Jaringan Anda: orang-orang yang Anda kenal dan orang-orang yang mereka kenal. Kebutuhan Siti sampai kepada Anda lewat Agus.",
         "circleSubtitle": "Kebutuhan · lewat Agus",
         "need": "Kebutuhan Siti: Anda melaporkan bagian Anda, lalu para peserta bersepakat di chat mereka sendiri.",
         "add": "Semuanya dimulai di sini: kirim tautan Anda atau tunjukkan QR Anda kepada orang yang Anda kenal secara langsung."
@@ -857,14 +857,14 @@
         "full": "Setelah titik ini, ukuran komunitas nyata membatasi pertumbuhan jaringan",
         "restart": "Mulai lagi",
         "hint": "Ketuk modelnya untuk mulai dari orang lain",
-        "note": "Ini model yang disederhanakan. Lingkaran kenalan saling bertumpang tindih, jadi setiap jabat tangan berikutnya menjangkau lebih sedikit orang baru.",
+        "note": "Model ini disederhanakan. Dalam kehidupan nyata orang punya banyak kenalan bersama, jadi setiap jabat tangan menambah lebih sedikit orang baru.",
         "axisX": "jabat tangan",
         "axisY": "orang"
       },
       "next": {
         "label": "Berikutnya",
         "title": "Partisipasi mulai dari {{min}} hanyalah awal",
-        "text": "Dengan berpartisipasi sekarang, Anda juga memikirkan diri sendiri: lain kali jaringan akan menanggapi kebutuhan Anda. Ke depannya, kami ingin orang bisa menemukan tukang lewat rekomendasi, rekan untuk proyek bersama, atau orang sepemikiran untuk inisiatif mereka melalui jaringan kenalan. Mereka bisa membuat kesepakatan langsung seperti sekarang.",
+        "text": "Saat ini orang-orang di jaringan membagi jumlah yang dibutuhkan di antara banyak orang: setiap orang menyebut bagiannya sendiri. Seiring waktu, kami ingin orang-orang juga bisa menemukan tukang yang direkomendasikan, mitra untuk proyek bersama, dan orang yang sepemikiran untuk inisiatif mereka lewat jaringan kenalan. Lalu bersepakat langsung, seperti sekarang.",
         "now": "Sekarang",
         "later": "Nanti",
         "need": "Kebutuhan",
@@ -950,11 +950,11 @@
         "Jabat tangan ke-3"
       ],
       "says": [
-        "<b>Enam orang yang Anda kenal.</b> Inilah lingkaran: orang yang telah Anda konfirmasi Anda kenal.",
-        "Masing-masing dari enam itu punya enam orang sendiri. <b>36 orang</b> yang tidak Anda kenal, tetapi dikenal oleh salah satu orang Anda.",
-        "Satu langkah lagi menjadi <b>216 orang</b>. Pesan sampai kepada mereka juga, melalui orang yang mengenal Anda."
+        "<b>Enam orang yang Anda kenal.</b> Ini jabat tangan ke-1 Anda: orang-orang yang perkenalannya sudah Anda konfirmasi.",
+        "Masing-masing dari enam orang itu punya enam orangnya sendiri. <b>36 orang</b> yang tidak Anda kenal, tetapi dikenal oleh salah satu kenalan Anda.",
+        "Satu langkah lagi, dan jumlahnya menjadi <b>216 orang</b>. Pesan juga sampai kepada mereka, lewat orang-orang yang mengenal Anda."
       ],
-      "sumNote": "jika setiap orang menyebut {{share}}. Contoh yang disederhanakan: dalam kehidupan nyata lingkaran saling bersinggungan, dan tidak ada yang wajib ikut serta"
+      "sumNote": "jika setiap orang menyebut {{share}}. Contoh yang disederhanakan: dalam kehidupan nyata orang punya banyak kenalan bersama, dan tidak ada yang wajib ikut serta"
     },
     "chain": {
       "title": "Jalur lewat orang yang Anda kenal",
@@ -982,7 +982,7 @@
       "net": {
         "you": "Anda",
         "chatTitle": "Chat peserta",
-        "aria": "Lingkaran Anda"
+        "aria": "Diagram jaringan"
       },
       "orbit": {
         "you": "Anda",
@@ -1084,7 +1084,7 @@
   },
   "groups": {
     "meta": {
-      "title": "Untuk kelompok — Social Organizer",
+      "title": "Social Organizer untuk grup",
       "description": "Cara bergabung ke Social Organizer bersama seluruh kelompok: kenapa kelompok lebih cepat mulai daripada satu orang, langkah pertama, dan teks untuk obrolan grup Anda."
     },
     "hero": {
@@ -1093,7 +1093,7 @@
     },
     "why": {
       "title": "Kenapa mulai sebagai kelompok",
-      "lead": "Untuk menyampaikan kebutuhan, Anda perlu <b>{{direct}} orang di lingkaran Anda</b> yang sudah mengonfirmasi bahwa mereka mengenal Anda, dan <b>{{network}} orang di jaringan Anda</b> sampai jabat tangan ke-6. Lingkaran Anda dihitung dalam jaringan, Anda sendiri tidak.",
+      "lead": "Untuk menyampaikan kebutuhan, Anda perlu <b>{{direct}} orang di jabat tangan ke-1</b> yang sudah mengonfirmasi bahwa mereka mengenal Anda, dan <b>{{network}} orang di jaringan Anda</b>, dihitung hingga jabat tangan ke-6. Jabat tangan ke-1 ikut dihitung, Anda sendiri tidak.",
       "aloneLabel": "Sendirian",
       "alone": "Kedua hitungan mulai dari nol, dan Anda menunggu setiap kenalan bergabung.",
       "groupLabel": "Bersama {{n}} orang",
@@ -1109,13 +1109,13 @@
       "title": "Cara memulai",
       "s1": "Pasang aplikasinya dan masuk. Buka “{{add}}” dan kirim tautan Anda ke obrolan grup dengan “{{share}}”.",
       "s2": "Setiap orang yang membuka tautan Anda dan mengetuk “{{known}}” akan datang kepada Anda. Konfirmasi orang yang Anda kenal secara langsung.",
-      "s3": "Bertemulah sekali. Di aplikasi, satu orang membuka “{{myQr}}” dan yang lain mengetuk “{{scan}}”. Kode langsung mengonfirmasi perkenalan seketika, jadi dalam satu malam setiap orang bisa mengonfirmasi {{direct}} orang lain.",
+      "s3": "Bertemulah sekali. Di aplikasi, satu orang membuka “{{myQr}}”, yang lain mengetuk “{{scan}}”, dan pemilik kode mengonfirmasi perkenalan langsung di layar itu. Dengan begitu, dalam satu malam setiap orang bisa mengonfirmasi {{direct}} perkenalan.",
       "s4": "Setiap orang mengatur “{{stake}}”: jumlah yang biasanya siap diberikan saat seseorang di jaringan sedang kesulitan. Lalu undang kenalan di luar kelompok."
     },
     "texts": {
       "title": "Teks untuk obrolan grup",
       "lead": "Salin teks ke obrolan grup dan ubah sesuka Anda.",
-      "linkNote": "Tautan pribadi Anda ada di aplikasi, di layar “{{add}}”. Tempelkan sebagai pengganti {{placeholder}}.",
+      "linkNote": "Tautan undangan hanya berlaku sekali: untuk setiap orang, ambil tautan baru di layar “{{add}}” dan tempelkan sebagai ganti {{placeholder}}.",
       "linkMine": "Tautan Anda sudah ada di teks.",
       "placeholder": "[tautan Anda]",
       "copy": "Salin teks",
@@ -1128,7 +1128,7 @@
       "confirmLabel": "Saling konfirmasi",
       "invite": "Saya sudah bergabung di Social Organizer. Di sana, orang-orang yang saling kenal secara langsung membangun jaringan. Kalau seseorang di kelompok kita menyampaikan kebutuhan karena kesulitan serius, seperti kehilangan pekerjaan atau perlu operasi mendesak, kenalan orang itu mendapat kabar lebih dulu, lalu kenalan mereka. Tidak ada uang yang lewat aplikasi. Bergabunglah lewat tautan saya, nanti saya konfirmasi bahwa kita saling kenal: {{link}}",
       "explain": "Social Organizer mempertemukan orang-orang yang saling kenal secara langsung. Saat salah satu dari kita menyampaikan kebutuhan, setiap orang memutuskan sendiri apakah ikut, mulai {{min}}, dan uang, jika ada, berpindah langsung antarorang. {{link}}",
-      "confirm": "Untuk semua yang sudah bergabung: agar bisa menyampaikan kebutuhan, setiap orang perlu 5 kenalan yang terkonfirmasi dan 10 orang di jaringan. Kirim tautan Anda sendiri di sini (“{{add}}” → “{{share}}”). Buka tautan orang yang Anda kenal secara langsung dan ketuk “{{known}}”. Kalau ada yang datang lewat tautan Anda, konfirmasi dia. Di pertemuan berikutnya bisa lebih cepat: “{{myQr}}” dan “{{scan}}”."
+      "confirm": "Untuk semua yang sudah ada di jaringan: agar bisa menyampaikan kebutuhan, masing-masing dari kita perlu 5 perkenalan yang dikonfirmasi dan 10 orang di jaringan. Tautan di aplikasi hanya berlaku sekali (“{{add}}” → “{{share}}”): kirim tautan tersendiri kepada setiap orang yang kalian kenal secara pribadi. Buka tautan yang dikirim kepada kalian dan ketuk “{{known}}”. Saat ada yang datang lewat tautan kalian, konfirmasikan dia. Di pertemuan berikutnya kita bisa lebih cepat: “{{myQr}}” dan “{{scan}}”."
     },
     "honest": {
       "title": "Katakan terus terang kepada kelompok",
@@ -1191,7 +1191,7 @@
     "shots": {
       "title": "Tangkapan layar",
       "lead": "Layar aplikasi dalam bahasa Inggris. Orang dan jumlah di dalamnya hanya contoh.",
-      "circle": "Lingkaran Anda: jaringan orang yang Anda kenal",
+      "circle": "Jaringan Anda: kenalan dan kenalan dari kenalan",
       "need": "Kebutuhan, dilihat oleh orang yang berpartisipasi",
       "ask": "Menyampaikan kebutuhan",
       "banner": "Banner toko aplikasi"
@@ -1319,7 +1319,7 @@
     "closedBody": "Penulis menutup kebutuhan ini.",
     "open": "Buka",
     "view": "Lihat",
-    "blocked": "Jumlah yang dibutuhkan sudah dinyatakan",
+    "blocked": "Niat sudah mencapai jumlah yang dibutuhkan",
     "blockedBody": "Cara menyerahkan uang disepakati langsung oleh para peserta di chat. Social Organizer tidak terlibat di dalamnya.",
     "pendingNew": "Permintaan koneksi baru",
     "pendingNewBody": "{{name}} ingin terhubung",
@@ -1336,7 +1336,7 @@
     "period": "Periode",
     "pendingAcceptBtn": "Terima",
     "pendingRejectBtn": "Tolak",
-    "pendingRejectedNext": "Undang orang yang Anda kenal secara pribadi — buka aplikasi.",
+    "pendingRejectedNext": "Buka aplikasi dan undang orang yang Anda kenal secara pribadi.",
     "pendingDoneAccepted": "Selesai: kami saling mengenal",
     "pendingDoneRejected": "Permintaan ditolak",
     "pendingErrLimitSelf": "Anda sudah punya 150 kenalan",
@@ -1344,31 +1344,31 @@
     "pendingErrGone": "Orang ini menghapus akunnya",
     "pendingErrResolved": "Permintaan ini sudah dijawab",
     "pendingErrNotYours": "Permintaan ini bukan untuk akun Telegram ini",
-    "responsesTitle": "Partisipasi baru pada kebutuhan Anda",
-    "responsesBody": "Pesan partisipasi baru: {{count}}. Buka kebutuhan untuk melihatnya.",
-    "pendingInvited": "Invitation accepted: <b>{{name}}</b>. Confirm that you know each other.",
-    "pendingErrExpired": "This request has expired: it was open for 24 hours"
+    "responsesTitle": "Niat baru pada kebutuhan Anda",
+    "responsesBody": "Niat baru: {{count}}. Buka kebutuhan untuk melihatnya.",
+    "pendingInvited": "Undangan diterima: <b>{{name}}</b>. Konfirmasikan bahwa Anda saling kenal.",
+    "pendingErrExpired": "Waktu untuk menjawab sudah habis: permintaan berlaku 24 jam"
   },
   "cluster": {
     "members": "Anggota",
-    "budget": "Dideklarasikan"
+    "budget": "Niat"
   },
   "validation": {
     "invalidContact": "Format tidak valid"
   },
   "sos": {
-    "headline": "{{name}} membutuhkan bantuan",
+    "headline": "{{name}} menyampaikan kebutuhan",
     "ofGoal": "dari {{amount}}",
     "reported": "{{amount}} dinyatakan",
     "needed": "{{amount}} dibutuhkan",
     "peopleLine": "Peserta: {{count}} · uang diserahkan langsung, bukan lewat layanan",
-    "joinCircle": "{{name}} akan muncul di lingkaran Anda. Dengan begitu, Anda mengonfirmasi bahwa Anda saling mengenal secara langsung.",
+    "joinCircle": "{{name}} akan muncul di jaringan Anda. Dengan ini Anda mengonfirmasi bahwa Anda saling kenal secara pribadi.",
     "joinCircleBody": "Dengan bergabung, Anda mengonfirmasi bahwa Anda mengenal orang ini secara pribadi.",
     "joinNext": "Berikutnya masuk: Apple, Google, Telegram, atau email.",
     "openTelegram": "Buka di Telegram",
     "closedLine": "Kebutuhan ini ditutup.",
     "suspendedLine": "Kebutuhan ini dijeda.",
-    "fullLine": "Jumlah yang dibutuhkan sudah dinyatakan.",
+    "fullLine": "Niat sudah mencapai jumlah yang dibutuhkan.",
     "takePart": "Ikut serta",
     "nextTitle": "Jika Anda ikut serta",
     "next1": "Sebutkan jumlah yang bersedia Anda nyatakan untuk berpartisipasi. Anda bisa mulai dari {{amount}}.",
@@ -1384,7 +1384,7 @@
     "search": "Cari nama...",
     "noResults": "Tidak ada hasil",
     "funnel": {
-      "note": "People by the week they signed up, last 8 weeks. \"Opened an invite\" counts guests of invite pages in the same week.",
+      "note": "Orang menurut minggu pendaftaran, 8 minggu terakhir. “Membuka undangan”: pengunjung halaman undangan pada minggu yang sama.",
       "week": "Week of",
       "opened": "Opened an invite",
       "signedUp": "Signed up",
@@ -1413,8 +1413,8 @@
   "ask": {
     "title": "Kebutuhan",
     "amountLabel": "Berapa yang dibutuhkan",
-    "amountHint": "Partisipasi jaringan Anda yang dinyatakan sekitar {{amount}}",
-    "amountWarn": "Partisipasi jaringan Anda yang dinyatakan saat ini sekitar {{amount}}, sehingga partisipasi yang dilaporkan mungkin kurang",
+    "amountHint": "Niat jaringan Anda: {{amount}}",
+    "amountWarn": "Niat jaringan Anda: {{amount}}. Partisipasi yang disampaikan mungkin tidak mencukupi seluruh jumlah.",
     "minAmount": "Minimum 10 $",
     "whole": "Hanya dolar bulat",
     "typeLabel": "Seberapa sering",
@@ -1453,7 +1453,7 @@
     "appOther": "Lainnya",
     "preview": "Tampilannya",
     "previewHide": "Sembunyikan contoh",
-    "previewCaption": "Begini tampilan kebutuhan di lingkaran",
+    "previewCaption": "Beginilah kebutuhan terlihat di jaringan",
     "allLink": "Aktivitas · {{count}}",
     "allLinkPlain": "Aktivitas"
   },
@@ -1462,7 +1462,7 @@
     "titleEmpty": "Kebutuhan bisa disampaikan setelah ada orang di sekitar Anda",
     "titleOpen": "Anda bisa menyampaikan kebutuhan",
     "lead": "Orang mengetahui suatu Kebutuhan melalui jabat tangan, dimulai dari yang terdekat. Dua langkah untuk melaporkan Kebutuhan pertama Anda.",
-    "circle": "Lingkaran Anda",
+    "circle": "Kenalan pribadi",
     "network": "Jaringan",
     "of": "{{count}} dari {{goal}}",
     "circleNote": "Orang yang Anda kenal secara pribadi. Tautan, atau QR saat bertemu.",
@@ -1479,7 +1479,7 @@
     "progress": "Bingkai intro",
     "frame": "Bingkai {{n}} dari {{total}}",
     "s1": {
-      "title": "Anda di pusat lingkaran Anda",
+      "title": "Anda ada di pusat jaringan Anda",
       "text": "Di sekitar Anda ada <b>orang yang Anda kenal secara pribadi</b>. Melalui mereka Anda melihat orang yang mereka kenal: jabat tangan ke-2 dan ke-3."
     },
     "s2": {
@@ -1494,7 +1494,7 @@
       "you": "Anda",
       "amount": "300 $",
       "chatTitle": "Chat peserta",
-      "aria": "Diagram lingkaran"
+      "aria": "Diagram jaringan"
     },
     "seed": {
       "failed": "Tidak dapat menyimpan. Periksa koneksi dan coba lagi.",
@@ -1502,7 +1502,7 @@
       "go": "Simpan dan lanjutkan",
       "name": "Nama saya",
       "namePlaceholder": "Nama depan dan belakang",
-      "nameHint": "Begitulah orang-orang di lingkaran Anda akan melihat Anda.",
+      "nameHint": "Begini orang-orang di jaringan Anda akan melihat Anda.",
       "nameMin": "Masukkan nama Anda",
       "nameTitle": "Nama Anda"
     },
@@ -1511,7 +1511,7 @@
   "add": {
     "inPerson": "Saat bertemu",
     "share": "Bagikan",
-    "shareText": "{{name}} mengundang Anda ke lingkarannya.",
+    "shareText": "{{name}} mengundang Anda untuk mengonfirmasi perkenalan pribadi.",
     "shareError": "Tidak dapat membagikan. Coba lagi.",
     "myQr": "QR saya",
     "scan": "Pindai",
@@ -1519,9 +1519,9 @@
     "confirmCue": "konfirmasi bahwa Anda saling mengenal",
     "whenToday": "Hari ini",
     "whenYesterday": "Kemarin",
-    "inCircleSince": "Di lingkaran sejak {{date}}",
-    "inCircleToday": "Di lingkaran sejak hari ini",
-    "inCircleYesterday": "Di lingkaran sejak kemarin",
+    "inCircleSince": "Di jaringan sejak {{date}}",
+    "inCircleToday": "Di jaringan sejak hari ini",
+    "inCircleYesterday": "Di jaringan sejak kemarin",
     "empty": "Belum ada yang datang lewat tautan Anda. Kirimkan ke orang yang Anda kenal secara pribadi.",
     "loadError": "Tidak dapat memuat daftar.",
     "qrTimeLeft": "Waktu tersisa: {{time}}",
@@ -1552,7 +1552,7 @@
     "reading": "Membaca kode…",
     "resultHandshake": "Sekarang jabat tangan ke-1 Anda",
     "resultJoined": "Anda saling mengenal sekarang",
-    "resultAlready": "Anda sudah berada di lingkaran yang sama",
+    "resultAlready": "Perkenalan Anda sudah dikonfirmasi",
     "resultConfirmed": "Kenalan dikonfirmasi kedua belah pihak",
     "nicknameHint": "Begini Anda akan melihat {{name}} di graf dan daftar. Hanya Anda yang bisa melihatnya.",
     "know": "Kami saling mengenal",
@@ -1570,13 +1570,13 @@
       "mutual": "Kenalan bersama: {{count}}"
     },
     "readyLine": "Punya {{min}} koneksi sendiri: {{count}} dari {{total}}",
-    "oneTimeLabel": "Invite link",
-    "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
-    "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",
-    "qrHintConfirm": "The code lives for a minute and refreshes itself. Whoever reads it sends you a request: confirm it right here.",
-    "aimHintConfirm": "The code's owner confirms the acquaintance.",
-    "resultSent": "Consent sent. {{name}} will confirm the acquaintance soon.",
-    "confirmBodyQr": "{{name}} read your QR code. Confirm that you know each other."
+    "oneTimeLabel": "Tautan undangan",
+    "oneTimeNote": "Setiap tautan berlaku untuk satu orang. Kirimkan kepada orang yang Anda kenal secara pribadi.",
+    "rulesConfirm": "Orang itu mengirim persetujuannya, lalu Anda mengonfirmasi perkenalan. Tanpa jawaban, permintaan hilang setelah 24 jam.",
+    "qrHintConfirm": "Kode berlaku satu menit dan diperbarui sendiri. Siapa pun yang memindainya akan mengirimi Anda permintaan: konfirmasikan di sini.",
+    "aimHintConfirm": "Pemilik kode yang akan mengonfirmasi perkenalan.",
+    "resultSent": "Persetujuan terkirim. {{name}} akan segera mengonfirmasi perkenalan.",
+    "confirmBodyQr": "{{name}} memindai kode QR Anda. Konfirmasikan bahwa Anda saling kenal."
   },
   "account": {
     "firstName": "Nama depan",
@@ -1619,7 +1619,7 @@
     "accountName": "Di akun: {{name}}",
     "ringN": "Jabat tangan ke-{{n}}",
     "via": "lewat {{name}}",
-    "nickname": "Nama di lingkaran",
+    "nickname": "Nama di jaringan",
     "nicknameHint": "Hanya Anda yang melihat ini",
     "contactsHidden": "Kontak disembunyikan",
     "noContacts": "Tidak ada kontak",
@@ -1630,7 +1630,7 @@
     "shared": "Partisipasi bersama",
     "noShared": "Belum ada partisipasi bersama",
     "moreContacts": "{{count}} lagi",
-    "notInCircle": "Orang ini tidak ada di lingkaran Anda",
+    "notInCircle": "Orang ini tidak ada di jaringan Anda",
     "deleted": "Akun dihapus",
     "contacts": "Kontak",
     "helpedYou": "Partisipasi pada kebutuhan Anda",
@@ -1648,13 +1648,13 @@
     "factsNote": "Untuk Kebutuhan yang sudah ditutup. Tanda ini diberikan oleh penulis Kebutuhan; Social Organizer tidak memeriksanya.",
     "prevPerson": "Orang sebelumnya",
     "nextPerson": "Orang berikutnya",
-    "badgeCircle": "di lingkarannya",
+    "badgeCircle": "di jaringannya",
     "badgeIntention": "niat",
     "intentionIs": "Niat: {{amount}}",
     "noSharedBody": "Jika salah satu dari Anda berpartisipasi dalam kebutuhan yang lain, partisipasi itu muncul di sini.",
-    "mute": "Don't notify me about this person's Needs",
-    "muteHint": "You stay acquainted. Notifications about this person's Needs stop; you can turn them back on here.",
-    "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
+    "mute": "Jangan beri tahu saya tentang kebutuhan orang ini",
+    "muteHint": "Perkenalan tetap ada. Notifikasi tentang kebutuhan orang ini berhenti; Anda bisa menyalakannya lagi di sini.",
+    "requestDeclinedFinal": "Orang ini tidak mengonfirmasi perkenalan, jadi permintaan baru tidak bisa dikirim."
   },
   "help": {
     "faq": "Pertanyaan dan jawaban",
@@ -1668,7 +1668,7 @@
   "moderation": {
     "complain": "Laporkan",
     "complainTitle": "Laporkan pesan kebutuhan ini",
-    "complainBody": "Lingkaran dekat penulis melihat laporan. Penulis tidak melihat laporan satu per satu, dan nama tetap tersembunyi.",
+    "complainBody": "Orang-orang di jabat tangan ke-1 penulis akan melihat laporan ini. Penulis tidak melihat laporan satu per satu, dan kami tidak menampilkan nama.",
     "comment": "Komentar",
     "commentHint": "Opsional, hingga 280 karakter.",
     "submit": "Kirim laporan",
@@ -1685,16 +1685,16 @@
     "reasonsHeading": "Alasan",
     "openCollection": "Buka kebutuhan",
     "vote": {
-      "PROBLEM": "Ya, ada masalah — jeda",
+      "PROBLEM": "Ya, ada masalah: jeda",
       "OK": "Tidak apa-apa, ini kesalahan",
       "UNKNOWN": "Saya tidak tahu"
     },
     "voted": "Jawaban tersimpan",
-    "heldTitle": "Kebutuhan dijeda oleh keputusan lingkaran",
+    "heldTitle": "Kebutuhan dijeda atas keputusan kenalan penulisnya",
     "heldOwner": "Orang dekat Anda yang memutuskan ini.",
-    "adminOpen": "Pertanyaan lingkaran yang terbuka",
+    "adminOpen": "Pertanyaan terbuka di jaringan",
     "adminEmpty": "Tidak ada pertanyaan terbuka",
-    "adminEscalation": "Kurang dari 3 orang di lingkaran — admin yang memutuskan",
+    "adminEscalation": "Orang di jabat tangan ke-1 penulis yang bisa memberi suara kurang dari tiga, jadi admin yang memutuskan.",
     "adminMeta": "{{complaints}} laporan · {{votes}} dari {{audience}} menjawab",
     "uphold": "Jeda",
     "dismiss": "Cabut laporan",
@@ -1704,7 +1704,7 @@
       "ALREADY": "Anda sudah melaporkan kebutuhan ini",
       "BANNED": "Setelah dua laporan dicabut, laporan baru tidak tersedia selama 30 hari",
       "UNAVAILABLE": "Kebutuhan ini tidak bisa dilaporkan",
-      "REVIEW_OPEN": "Lingkaran sudah meninjau kebutuhan ini",
+      "REVIEW_OPEN": "Laporan tentang kebutuhan ini sudah sedang ditinjau",
       "ESCALATED": "Admin sudah meninjau kebutuhan ini",
       "COOLDOWN": "Kebutuhan ini baru saja ditinjau. Laporan baru menunggu 30 hari",
       "TOO_SOON": "Peserta bisa melapor satu jam setelah menyampaikan partisipasi",
@@ -1716,7 +1716,7 @@
   },
   "nativePush": {
     "promptTitle": "Aktifkan notifikasi?",
-    "promptBody": "Anda akan langsung tahu tentang permintaan dan kebutuhan di jaringan Anda. Tanpa notifikasi semuanya tetap ada di log peristiwa, dan Anda bisa mengaktifkannya nanti di Pengaturan.",
+    "promptBody": "Dengan begitu Anda langsung tahu tentang permintaan dan kebutuhan di jaringan Anda. Anda juga bisa melihatnya di feed pada tab Jaringan dan menyalakan notifikasi nanti di Pengaturan.",
     "enable": "Aktifkan notifikasi",
     "requesting": "Meminta…",
     "notNow": "Nanti saja"
@@ -1728,8 +1728,8 @@
     "connections": "Koneksi langsung",
     "needsCreated": "Kebutuhan dibuat",
     "needsOpen": "Terbuka sekarang",
-    "needsWithHelp": "Kebutuhan dengan partisipasi",
-    "tookPartIn": "Ikut dalam kebutuhan",
+    "needsWithHelp": "Kebutuhan yang mendapat niat",
+    "tookPartIn": "Niat pada kebutuhan orang lain",
     "historyLabel": "Riwayat partisipasi",
     "given": "Memberi · {{n}}",
     "received": "Menerima · {{n}}",
@@ -1775,7 +1775,7 @@
   },
   "getApp": {
     "title": "Pasang aplikasinya",
-    "text": "Notifikasi datang lebih andal, dan Lingkaran Anda hanya sekali ketuk dari layar utama.",
+    "text": "Notifikasi datang lebih andal, dan jaringan Anda terbuka dengan satu ketukan dari layar utama.",
     "dismiss": "Sembunyikan",
     "row": "Aplikasi untuk ponsel",
     "sheetTitle": "Aplikasi untuk ponsel",
@@ -1849,11 +1849,11 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_other": "Di jaringan bersama kita ada {{count}} orang: teman-temanku dan teman-teman mereka. Jaringan tumbuh saat kamu menambahkan orang-orangmu, dan mereka menambahkan orang-orang mereka."
     },
     "connectionInvited": {
-      "title": "Invitation accepted",
-      "body": "{{name}} accepted your invitation. Confirm that you know each other."
+      "title": "Undangan diterima",
+      "body": "{{name}} menerima undangan Anda. Konfirmasikan bahwa Anda saling kenal."
     }
   }
 }
