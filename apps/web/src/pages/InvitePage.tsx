@@ -240,6 +240,7 @@ export function InvitePage() {
       meId={me.data.id}
       firstRun={firstRun || !me.data.onboardingCompleted}
       cameThroughInvite={cameThroughInvite}
+      ownState={invite.data.ownState ?? null}
       src={src}
       hero={(showInstruction, pending) => (
         <InviteHero {...heroProps} signedIn showInstruction={showInstruction} pending={pending} />
@@ -335,6 +336,7 @@ function AcceptView({
   meId,
   firstRun,
   cameThroughInvite,
+  ownState,
   src,
   hero,
 }: {
@@ -346,6 +348,8 @@ function AcceptView({
   /** A new account: auto-accept, then the intro (never the result screen). */
   firstRun: boolean;
   cameThroughInvite: boolean;
+  /** I used this link before: my request still waits, or the inviter already confirmed it */
+  ownState: 'waiting' | 'connected' | null;
   /** Which way the link travelled, sent with the request (funnel only) */
   src?: InviteSrcParam;
   hero: (showInstruction: boolean, pending: boolean) => React.ReactNode;
@@ -363,6 +367,8 @@ function AcceptView({
     onSuccess: (data) => {
       setPending(null);
       clearInviteSrc();
+      // Coming back to this link later shows where the request stands, not the confirm button again
+      void utils.invite.getByToken.invalidate({ token });
       const r = data as { alreadyConnected?: boolean; pending?: boolean } | undefined;
       // A handshake made at once (an in-person code, an earlier request): the network figure and lists change now
       if (!r?.pending) void refreshNetwork(utils);
@@ -393,11 +399,15 @@ function AcceptView({
   }, [own, cameThroughInvite, firstRun, accept, token, src]);
 
   // While the request waits, poll so the screen turns into "You know each other" when the inviter confirms
-  const result = accept.data as { alreadyConnected?: boolean; pending?: boolean } | undefined;
-  const waiting = accept.isSuccess && !!result?.pending;
+  // Reopening a link I already used shows where my request stands, without asking to confirm again
+  const replay = !firstRun && accept.isIdle ? ownState : null;
+  const result = (accept.data as { alreadyConnected?: boolean; pending?: boolean } | undefined)
+    ?? (replay ? { pending: replay === 'waiting', alreadyConnected: replay === 'connected' } : undefined);
+  const done = accept.isSuccess || !!replay;
+  const waiting = done && !!result?.pending;
   const intro = trpc.pending.introStatus.useQuery(undefined, { enabled: waiting && !firstRun, refetchInterval: 5000 });
   const confirmedNow = waiting && intro.data?.state === 'connected' && intro.data.person?.id === inviterId;
-  const connected = accept.isSuccess && (!!result?.alreadyConnected || confirmedNow || !result?.pending);
+  const connected = done && (!!result?.alreadyConnected || confirmedNow || !result?.pending);
   // The inviter confirmed while this screen waited: the handshake exists now
   useEffect(() => {
     if (confirmedNow) void refreshNetwork(utils);
@@ -454,7 +464,7 @@ function AcceptView({
 
   const name = firstName(inviterName);
   let foot: React.ReactNode;
-  if (accept.isSuccess && !firstRun) {
+  if (done && !firstRun) {
     foot = (
       <>
         {connected ? (
@@ -506,7 +516,7 @@ function AcceptView({
 
   return (
     <OnboardingFrame top={<BrandLine />} corner={<LanguageCorner />} centre foot={foot}>
-      {hero(!accept.isSuccess, !connected)}
+      {hero(!done, !connected)}
     </OnboardingFrame>
   );
 }

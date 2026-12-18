@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../ui2/Button';
 import { Sheet } from '../ui2/Sheet';
 import { IconInfo } from './icons';
-import { CHECKPOINT, SCALE_MAX, SCALE_MIN, clampScale, modelRings, scaleShare } from './growth';
+import { CHECKPOINT, SCALE_MAX, SCALE_MIN, clampScale, localDigits, modelRings, scaleShare } from './growth';
 
 /** The native thumb is 28px wide (styles/typography.css .so-range): marks sit where its centre can go. */
 const THUMB = 28;
@@ -93,8 +93,9 @@ export function NetworkPotential({ real }: { real: number }) {
       </div>
       <dl className="mt-1 grid grid-cols-3 gap-2">
         {([1, 2, 3] as const).map((ring) => (
-          <div key={ring} className="min-w-0 rounded-md bg-surface-2 px-2 py-1.5">
-            <dt className="truncate text-micro font-semibold text-ink-muted"><span aria-hidden>{t(`circle.rings.short${ring}`)}</span><span className="sr-only">{t(`circle.rings.full${ring}`)}</span></dt>
+          // Long ring names (Arabic, Thai, Vietnamese…) wrap; the figure stays on the tile's bottom line
+          <div key={ring} className="flex min-w-0 flex-col justify-between rounded-md bg-surface-2 px-2 py-1.5">
+            <dt className="break-words text-micro font-semibold text-ink-muted"><span aria-hidden>{localDigits(t(`circle.rings.short${ring}`), nf)}</span><span className="sr-only">{t(`circle.rings.full${ring}`)}</span></dt>
             <dd className="truncate text-body font-extrabold tabular-nums tracking-tight text-ink">
               <bdi>{nf.format(rings[ring - 1] ?? 0)}</bdi>
             </dd>

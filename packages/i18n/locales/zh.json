@@ -394,7 +394,7 @@
     "qrSheetTitle": "需求二维码",
     "qrLead": "和“分享”里的公开链接相同。",
     "qrPrint": "下载用于打印",
-    "publicWarning": "需求页面是公开的：名字、金额和意向总额所有人都能看到。通过链接登录的人会成为你的第1次握手。",
+    "publicWarning": "需求页面是公开的：名字、金额和意向总额所有人都能看到。打开链接的人可以向你发送连接申请。",
     "closeTitle": "关闭这个需求？",
     "closeBody": "需要 {{goal}}，已表明 {{current}}。",
     "payTitle": "标记已收到 {{name}} 的钱？",

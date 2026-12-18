@@ -400,7 +400,7 @@
     "qrSheetTitle": "Behovets QR",
     "qrLead": "Samma offentliga länk som i Dela.",
     "qrPrint": "Ladda ner för utskrift",
-    "publicWarning": "Behovets sida är offentlig: namnet, beloppet och summan av avsikter syns för alla. Den som loggar in via länken blir ditt 1:a handslag.",
+    "publicWarning": "Behovets sida är offentlig: namnet, beloppet och summan av avsikter syns för alla. Den som öppnar länken kan skicka en anslutningsförfrågan till dig.",
     "closeTitle": "Stänga behovet?",
     "closeBody": "{{current}} av {{goal}} angivet.",
     "payTitle": "Markera att du har tagit emot pengar från {{name}}?",

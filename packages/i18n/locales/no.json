@@ -400,7 +400,7 @@
     "qrSheetTitle": "QR for behovet",
     "qrLead": "Samme offentlige lenke som i Del.",
     "qrPrint": "Last ned for utskrift",
-    "publicWarning": "Siden for behovet er offentlig: navnet, beløpet og summen av intensjoner er synlige for alle. Den som logger inn via lenken, blir ditt 1. håndtrykk.",
+    "publicWarning": "Siden for behovet er offentlig: navnet, beløpet og summen av intensjoner er synlige for alle. Den som åpner lenken, kan sende deg en tilkoblingsforespørsel.",
     "closeTitle": "Lukke behovet?",
     "closeBody": "Oppgitt {{current}} av {{goal}}.",
     "payTitle": "Merke at du har mottatt penger fra {{name}}?",

@@ -128,6 +128,18 @@ describe('one-time personal invite links', () => {
     await expect(caller(guest).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'INVITE_REQUEST_EXPIRED' });
   });
 
+  it('tells the person who used a token where their request stands', async () => {
+    const [inviter, guest, other] = await people('own-state', ['inviter', 'guest', 'other']);
+    const { token } = await caller(inviter).invite.generate();
+    expect(await caller(guest).invite.getByToken({ token })).toMatchObject({ ownState: null });
+    await caller(guest).invite.accept({ token, viaLink: true });
+    expect(await caller(guest).invite.getByToken({ token })).toMatchObject({ ownState: 'waiting', requestExpired: false });
+    expect(await caller(other).invite.getByToken({ token })).toMatchObject({ ownState: null });
+    const [request] = await caller(inviter).pending.incoming();
+    await caller(inviter).pending.accept({ pendingId: request!.id });
+    expect(await caller(guest).invite.getByToken({ token })).toMatchObject({ ownState: 'connected', requestExpired: false });
+  });
+
   it('keeps old reusable links behind LEGACY_SLUG_INVITES', async () => {
     const [inviter, guest] = await people('legacy', ['inviter', 'guest']);
     await db.user.update({ where: { id: inviter }, data: { referralSlug: 'legacy-anna' } });

@@ -467,6 +467,7 @@ function PersonScreen() {
             <Row
               title={t('person.mute', { name: display })}
               variant="toggle"
+              wrap
               checked={muted.data?.muted ?? false}
               disabled={!muted.isSuccess}
               onCheckedChange={setMuted}

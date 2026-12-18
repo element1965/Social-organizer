@@ -400,7 +400,7 @@
     "qrSheetTitle": "QR van de behoefte",
     "qrLead": "Dezelfde openbare link als bij Delen.",
     "qrPrint": "Downloaden om te printen",
-    "publicWarning": "De pagina van de behoefte is openbaar: de naam, het bedrag en het totaal van de intenties zijn voor iedereen zichtbaar. Wie via de link inlogt, wordt je 1e handdruk.",
+    "publicWarning": "De pagina van de behoefte is openbaar: de naam, het bedrag en het totaal van de intenties zijn voor iedereen zichtbaar. Wie de link opent, kan je een verbindingsverzoek sturen.",
     "closeTitle": "De behoefte sluiten?",
     "closeBody": "{{current}} van {{goal}} genoemd.",
     "payTitle": "Markeren dat je geld van {{name}} hebt ontvangen?",

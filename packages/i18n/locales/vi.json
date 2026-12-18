@@ -394,7 +394,7 @@
     "qrSheetTitle": "QR của nhu cầu",
     "qrLead": "Cùng liên kết công khai như khi chia sẻ.",
     "qrPrint": "Tải để in",
-    "publicWarning": "Trang nhu cầu là công khai: tên, số tiền và tổng dự định đều hiển thị với mọi người. Ai đăng nhập qua liên kết sẽ trở thành cái bắt tay thứ 1 của bạn.",
+    "publicWarning": "Trang nhu cầu là công khai: tên, số tiền và tổng dự định đều hiển thị với mọi người. Ai mở liên kết đều có thể gửi cho bạn yêu cầu kết nối.",
     "closeTitle": "Đóng nhu cầu?",
     "closeBody": "Đã nêu {{current}} trên {{goal}}.",
     "payTitle": "Đánh dấu rằng bạn đã nhận tiền từ {{name}}?",

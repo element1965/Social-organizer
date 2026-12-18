@@ -386,6 +386,10 @@ export const inviteRouter = router({
         // An expired live QR still shows who invited: signing up takes longer than the code lives, and
         // accepting it from this page sends an ordinary request (accept with viaLink)
         const expired = !!invite.expiresAt && !invite.usedById && invite.expiresAt.getTime() <= Date.now();
+        // The current user used this link: where their request stands now, so a reopened link shows it at once
+        const own = ctx.userId && invite.usedById === ctx.userId
+          ? ((await isConnected(ctx.db, ctx.userId, invite.inviterId)) ? ('connected' as const) : await ownReplayState(ctx.db, ctx.userId, invite.inviterId))
+          : null;
         // Only what the page needs: another person's id is never sent, only that someone else used it
         return {
           id: invite.id,
@@ -393,9 +397,9 @@ export const inviteRouter = router({
           inviterId: invite.inviterId,
           usedById: invite.usedById ? (invite.usedById === ctx.userId ? invite.usedById : 'someone-else') : null,
           // The current user used it and their request expired unanswered: the link is dead for them too
-          requestExpired: !!ctx.userId && invite.usedById === ctx.userId
-            && !(await isConnected(ctx.db, ctx.userId, invite.inviterId))
-            && (await ownReplayState(ctx.db, ctx.userId, invite.inviterId)) === 'expired',
+          requestExpired: own === 'expired',
+          // My request through this link still waits, or the inviter confirmed it (null: not mine, or spent)
+          ownState: own === 'connected' || own === 'waiting' ? own : null,
           usedAt: invite.usedAt,
           createdAt: invite.createdAt,
           expired,
@@ -425,6 +429,7 @@ export const inviteRouter = router({
           inviterId: user.id,
           usedById: null,
           requestExpired: false,
+          ownState: null,
           usedAt: null,
           createdAt: new Date(),
           inPersonUntil: null,

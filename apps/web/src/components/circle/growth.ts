@@ -46,3 +46,13 @@ export function quietLine(quiet: number, total: number): { kind: 'none' } | { ki
   const raw = Math.round((quiet / total) * 100);
   return { kind: 'percent', percent: quiet < total ? Math.min(99, Math.max(1, raw)) : 100 };
 }
+
+/**
+ * Digits inside a translated label ("1st", Arabic "١") written with the same number format as the figures
+ * beside it, so one card never mixes digit systems (Arabic "١ 39").
+ */
+export function localDigits(label: string, nf: Intl.NumberFormat): string {
+  // Digit by digit, so an already formatted figure ("1,050") keeps its zeros and separators
+  const digits = Array.from({ length: 10 }, (_, d) => nf.format(d));
+  return label.replace(/[0-9\u0660-\u0669\u06F0-\u06F9]/g, (d) => digits[d.charCodeAt(0) & 0xf] ?? d);
+}

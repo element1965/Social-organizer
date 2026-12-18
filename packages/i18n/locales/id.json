@@ -394,7 +394,7 @@
     "qrSheetTitle": "QR kebutuhan",
     "qrLead": "Tautan publik yang sama seperti Bagikan.",
     "qrPrint": "Unduh untuk cetak",
-    "publicWarning": "Halaman kebutuhan bersifat publik: nama, jumlah, dan total niat terlihat oleh semua orang. Siapa pun yang masuk lewat tautan ini menjadi jabat tangan ke-1 Anda.",
+    "publicWarning": "Halaman kebutuhan bersifat publik: nama, jumlah, dan total niat terlihat oleh semua orang. Siapa pun yang membuka tautan ini bisa mengirimi Anda permintaan koneksi.",
     "closeTitle": "Tutup kebutuhan?",
     "closeBody": "{{current}} dari {{goal}} dinyatakan.",
     "payTitle": "Tandai bahwa Anda menerima uang dari {{name}}?",
