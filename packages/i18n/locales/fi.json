@@ -400,7 +400,7 @@
     "qrSheetTitle": "Tarpeen QR",
     "qrLead": "Sama julkinen linkki kuin Jaa-kohdassa.",
     "qrPrint": "Lataa tulostettavaksi",
-    "publicWarning": "Tarpeen sivu on julkinen: nimi, summa ja aikomusten yhteismäärä näkyvät kaikille. Linkin kautta kirjautuva tulee 1. kädenpuristukseesi.",
+    "publicWarning": "Tarpeen sivu on julkinen: nimi, summa ja aikomusten yhteismäärä näkyvät kaikille. Linkin avaaja voi lähettää sinulle yhteyspyynnön.",
     "closeTitle": "Suljetaanko tarve?",
     "closeBody": "Ilmoitettu {{current}} / {{goal}}.",
     "payTitle": "Merkitäänkö, että sait rahaa henkilöltä {{name}}?",

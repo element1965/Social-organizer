@@ -406,7 +406,7 @@
     "qrSheetTitle": "QR-ul nevoii",
     "qrLead": "Același link public ca la Distribuie.",
     "qrPrint": "Descarcă pentru tipar",
-    "publicWarning": "Pagina nevoii e publică: numele, suma și totalul intențiilor sunt vizibile pentru toți. Cine intră prin link devine prima ta strângere de mână.",
+    "publicWarning": "Pagina nevoii e publică: numele, suma și totalul intențiilor sunt vizibile pentru toți. Cine deschide linkul îți poate trimite o cerere de conexiune.",
     "closeTitle": "Închizi nevoia?",
     "closeBody": "Declarat {{current}} din {{goal}}.",
     "payTitle": "Marchezi că ai primit bani de la {{name}}?",

@@ -412,7 +412,7 @@
     "qrSheetTitle": "Kod QR potrzeby",
     "qrLead": "Ten sam publiczny link co w Udostępnij.",
     "qrPrint": "Pobierz do druku",
-    "publicWarning": "Strona potrzeby jest publiczna: imię, kwota i suma zamiarów są widoczne dla wszystkich. Kto zaloguje się przez link, stanie się Twoim 1. uściskiem dłoni.",
+    "publicWarning": "Strona potrzeby jest publiczna: imię, kwota i suma zamiarów są widoczne dla wszystkich. Kto otworzy link, może wysłać Ci zgłoszenie znajomości.",
     "closeTitle": "Zamknąć potrzebę?",
     "closeBody": "Zgłoszono {{current}} z {{goal}}.",
     "payTitle": "Zaznaczyć, że otrzymałeś pieniądze od {{name}}?",

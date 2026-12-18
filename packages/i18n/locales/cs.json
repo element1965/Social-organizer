@@ -412,7 +412,7 @@
     "qrSheetTitle": "QR potřeby",
     "qrLead": "Stejný veřejný odkaz jako u Sdílet.",
     "qrPrint": "Stáhnout pro tisk",
-    "publicWarning": "Stránka potřeby je veřejná: jméno, částku a součet záměrů vidí všichni. Kdo se přihlásí přes odkaz, stane se vaším 1. podáním ruky.",
+    "publicWarning": "Stránka potřeby je veřejná: jméno, částku a součet záměrů vidí všichni. Kdo otevře odkaz, může vám poslat žádost o připojení.",
     "closeTitle": "Uzavřít potřebu?",
     "closeBody": "Uvedeno {{current}} z {{goal}}.",
     "payTitle": "Označit, že jste od {{name}} přijali peníze?",

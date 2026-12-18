@@ -400,7 +400,7 @@
     "qrSheetTitle": "İhtiyaç QR'ı",
     "qrLead": "«Paylaş» ile aynı herkese açık bağlantı.",
     "qrPrint": "Baskı için indir",
-    "publicWarning": "İhtiyaç sayfası herkese açıktır: ad, tutar ve niyetlerin toplamı herkese görünür. Bağlantıyla giriş yapan kişi sizin 1. tokalaşmanız olur.",
+    "publicWarning": "İhtiyaç sayfası herkese açıktır: ad, tutar ve niyetlerin toplamı herkese görünür. Bağlantıyı açan kişi size bağlantı isteği gönderebilir.",
     "closeTitle": "İhtiyaç kapatılsın mı?",
     "closeBody": "{{goal}} içinden {{current}} belirtildi.",
     "payTitle": "{{name}} kişisinden para aldığınız işaretlensin mi?",

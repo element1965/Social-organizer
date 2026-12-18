@@ -400,7 +400,7 @@
     "qrSheetTitle": "QR des Bedarfs",
     "qrLead": "Dieselbe öffentliche Adresse wie beim Teilen.",
     "qrPrint": "Für den Druck herunterladen",
-    "publicWarning": "Die Seite des Bedarfs ist öffentlich: Name, Betrag und Summe der Absichten sind für alle sichtbar. Wer sich über den Link anmeldet, wird Ihr 1. Handschlag.",
+    "publicWarning": "Die Seite des Bedarfs ist öffentlich: Name, Betrag und Summe der Absichten sind für alle sichtbar. Wer den Link öffnet, kann Ihnen eine Verbindungsanfrage senden.",
     "closeTitle": "Bedarf schließen?",
     "closeBody": "{{current}} von {{goal}} angegeben.",
     "payTitle": "Markieren, dass Sie Geld von {{name}} erhalten haben?",

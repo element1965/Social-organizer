@@ -406,7 +406,7 @@
     "qrSheetTitle": "QR de la necesidad",
     "qrLead": "El mismo enlace público que en Compartir.",
     "qrPrint": "Descargar para imprimir",
-    "publicWarning": "La página de la necesidad es pública: el nombre, la cantidad y el total de intenciones están a la vista de todos. Quien entre por el enlace pasará a ser su 1.er apretón de manos.",
+    "publicWarning": "La página de la necesidad es pública: el nombre, la cantidad y el total de intenciones están a la vista de todos. Quien abra el enlace podrá enviarle una solicitud de conexión.",
     "closeTitle": "¿Cerrar la necesidad?",
     "closeBody": "Declarado {{current}} de {{goal}}.",
     "payTitle": "¿Marcar que ha recibido dinero de {{name}}?",
