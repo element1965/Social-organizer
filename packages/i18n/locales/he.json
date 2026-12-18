@@ -475,9 +475,9 @@
       "title": "הצורך שלכם נשלח",
       "body": "האנשים ברשת שלכם ישמעו עליו דרך לחיצות יד, הקרובים קודם, עד אדם אחד לכל דולר מהסכום. שלחו את הקישור למכרים: אפשר לפתוח אותו גם בלי האפליקציה."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "מכירים את היוצר אישית? שלחו בקשה, ואישור ההיכרות יגיע מ-{{name}}.",
+    "sosAskButton": "לשלוח בקשה",
+    "sosAskUnavailable": "אי אפשר לשלוח בקשה כרגע. אפשר להשתתף בצורך גם בלעדיה."
   },
   "profile": {
     "phone": "טלפון",
@@ -714,8 +714,8 @@
       "notFoundText": "בדקו שהקישור הועתק במלואו, או בקשו קישור חדש.",
       "retiredTitle": "הקישור הזה כבר לא עובד",
       "retiredText": "קישורים קבועים הושבתו. בקשו קישור חדש: הוא עובד לאדם אחד.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "תוקף הקישור הזה פג",
+      "expiredText": "הבקשה דרכו לא אושרה תוך 24 שעות. בקשו קישור חדש."
     },
     "install": {
       "title": "הבקשה נשלחה",
@@ -1138,8 +1138,8 @@
     },
     "steps": {
       "title": "איך מתחילים",
-      "s1": "התקינו את האפליקציה והתחברו. פתחו את “{{add}}” ושלחו את הקישור שלכם לצ'אט הקבוצה עם “{{share}}”.",
-      "s2": "פתיחת הקישור ולחיצה על “{{known}}” שולחות אליכם בקשת היכרות. אשרו היכרות רק עם אנשים שאתם מכירים אישית.",
+      "s1": "התקינו את האפליקציה והתחברו. פתחו את “{{add}}” ושלחו עם “{{share}}” לכל מי שאתם מכירים בקבוצה קישור משלו, בהודעה פרטית. קישור עובד פעם אחת: אם יפורסם בצ'אט הקבוצה, רק אדם אחד ייכנס דרכו.",
+      "s2": "מי שפותח את הקישור שלו ולוחץ על “{{known}}” שולח לכם בקשה. אשרו תוך 24 שעות את מי שאתם מכירים אישית.",
       "s3": "היפגשו פעם אחת. אחד פותח באפליקציה את “{{myQr}}”, השני מקיש “{{scan}}”, ומי שהקוד שלו מאשר את ההיכרות ישר על המסך. כך בערב אחד כל אחד יכול לאשר {{direct}} היכרויות.",
       "s4": "הגדירו ב־“{{stake}}” את הסכום שבדרך כלל תוכלו לתת כשיש מצוקה ברשת. אחר כך הזמינו אנשים שאתם מכירים מחוץ לקבוצה."
     },
@@ -1393,7 +1393,7 @@
     "reported": "{{amount}} דווח",
     "needed": "{{amount}} נדרש",
     "peopleLine": "משתתפים: {{count}} · כסף מועבר ישירות, לא דרך השירות",
-    "joinCircle": "הרשת שלכם תכלול את {{name}}. כך תאשרו שאתם מכירים אישית.",
+    "joinCircle": "מכירים אישית? אחרי הכניסה שלחו בקשה. כשהבקשה תאושר על ידי {{name}}, תהיו לחיצת היד ה-1 זה של זה.",
     "joinCircleBody": "בהצטרפות אתם מאשרים שאתם מכירים את האדם הזה אישית.",
     "joinNext": "אחר כך התחברות: Apple, Google, Telegram או דוא״ל.",
     "openTelegram": "פתיחה ב-Telegram",
@@ -1702,8 +1702,8 @@
     "mute": "לא לקבל התראות על הצרכים של האדם הזה",
     "muteHint": "ההיכרות נשארת. ההתראות על הצרכים של האדם הזה יפסיקו להגיע, ואפשר להפעיל אותן שוב כאן.",
     "requestDeclinedFinal": "האדם הזה לא אישר את ההיכרות, ולכן אי אפשר לשלוח בקשה חדשה.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "הבקשה לא אושרה תוך 24 שעות. אפשר לשלוח חדשה אחרי {{when}}, או קודם דרך קישור חדש מהאדם הזה.",
+    "requestExpiredCooldownSoon": "הבקשה לא אושרה תוך 24 שעות. אפשר לשלוח חדשה מאוחר יותר, או דרך קישור חדש מהאדם הזה."
   },
   "help": {
     "faq": "שאלות ותשובות",

@@ -475,9 +475,9 @@
       "title": "Votre besoin est envoyé",
       "body": "Les personnes de votre réseau l’apprennent par les poignées de main, les plus proches d’abord, dans la limite d’une personne par dollar du montant. Envoyez le lien à vos connaissances : il s’ouvre aussi sans l’app."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "Vous connaissez l’auteur en personne ? Envoyez une demande, et {{name}} confirmera que vous vous connaissez.",
+    "sosAskButton": "Envoyer une demande",
+    "sosAskUnavailable": "Impossible d’envoyer une demande pour le moment. Vous pouvez participer au besoin sans elle."
   },
   "profile": {
     "phone": "Téléphone",
@@ -714,8 +714,8 @@
       "notFoundText": "Vérifiez que le lien a été copié en entier, ou demandez-en un nouveau.",
       "retiredTitle": "Ce lien ne fonctionne plus",
       "retiredText": "Les liens permanents sont désactivés. Demandez un nouveau lien : il fonctionne pour une seule personne.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "Ce lien a expiré",
+      "expiredText": "La demande envoyée avec ce lien n’a pas été confirmée sous 24 heures. Demandez un nouveau lien."
     },
     "install": {
       "title": "Demande envoyée",
@@ -1138,8 +1138,8 @@
     },
     "steps": {
       "title": "Comment commencer",
-      "s1": "Installez l’application et connectez-vous. Ouvrez « {{add}} » et envoyez votre lien dans la discussion du groupe avec « {{share}} ».",
-      "s2": "Chaque personne qui ouvre votre lien et touche « {{known}} » arrive chez vous. Confirmez celles que vous connaissez en personne.",
+      "s1": "Installez l’application et connectez-vous. Ouvrez « {{add}} » et, avec « {{share}} », envoyez à chaque personne du groupe que vous connaissez son propre lien, en message privé. Un lien ne sert qu’une fois : publié dans la discussion du groupe, il ne fait entrer qu’une seule personne.",
+      "s2": "Chaque personne qui ouvre son lien et touche « {{known}} » vous envoie une demande. Confirmez sous 24 heures celles que vous connaissez en personne.",
       "s3": "Retrouvez-vous une fois. Dans l’application, l’un ouvre « {{myQr}} », l’autre appuie sur « {{scan}} », et la personne qui montre le code confirme la connaissance directement sur cet écran. Ainsi, en une soirée, chacun peut confirmer {{direct}} connaissances.",
       "s4": "Indiquez dans « {{stake}} » le montant que vous pourriez donner en général quand quelqu’un du réseau est en difficulté. Ensuite, invitez les personnes que vous connaissez hors du groupe."
     },
@@ -1393,7 +1393,7 @@
     "reported": "{{amount}} déclaré",
     "needed": "{{amount}} nécessaire",
     "peopleLine": "Participants : {{count}} · l’argent se remet directement, sans passer par le service",
-    "joinCircle": "{{name}} apparaîtra dans votre réseau. Vous confirmez ainsi que vous vous connaissez en personne.",
+    "joinCircle": "Vous vous connaissez en personne ? Après vous être connecté, envoyez une demande. Dès que {{name}} la confirme, vous êtes la 1re poignée de main l’un de l’autre.",
     "joinCircleBody": "En rejoignant, vous confirmez que vous connaissez cette personne personnellement.",
     "joinNext": "Ensuite, la connexion : Apple, Google, Telegram ou e-mail.",
     "openTelegram": "Ouvrir dans Telegram",
@@ -1702,8 +1702,8 @@
     "mute": "Ne pas me notifier des besoins de cette personne",
     "muteHint": "Vous restez en lien. Les notifications sur les besoins de cette personne s’arrêtent ; vous pouvez les réactiver ici.",
     "requestDeclinedFinal": "Cette personne n’a pas confirmé que vous vous connaissez, vous ne pouvez donc pas envoyer de nouvelle demande.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "La demande n’a pas été confirmée sous 24 heures. Vous pourrez en envoyer une nouvelle après {{when}}, ou plus tôt avec un nouveau lien de cette personne.",
+    "requestExpiredCooldownSoon": "La demande n’a pas été confirmée sous 24 heures. Vous pourrez en envoyer une nouvelle plus tard, ou avec un nouveau lien de cette personne."
   },
   "help": {
     "faq": "Questions et réponses",

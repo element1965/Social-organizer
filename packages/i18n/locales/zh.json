@@ -463,9 +463,9 @@
       "title": "你的需求已发出",
       "body": "消息沿着握手传给你网络中的人，由近及远，每 1 美元最多通知一人。把链接发给熟人：不装应用也能打开。"
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "当面认识发起人吗？发送申请，{{name}} 就会确认相识。",
+    "sosAskButton": "发送申请",
+    "sosAskUnavailable": "现在无法发送申请。不发申请也可以参与这项需求。"
   },
   "profile": {
     "phone": "电话",
@@ -700,8 +700,8 @@
       "notFoundText": "请检查链接是否完整复制，或索取新链接。",
       "retiredTitle": "这个链接已失效",
       "retiredText": "长期链接已停用。请索取一个新链接：它只对一个人有效。",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "这个链接已过期",
+      "expiredText": "通过这个链接发出的申请没有在 24 小时内得到确认。请索取新链接。"
     },
     "install": {
       "title": "请求已发送",
@@ -1112,8 +1112,8 @@
     },
     "steps": {
       "title": "怎么开始",
-      "s1": "安装应用并登录。打开“{{add}}”，用“{{share}}”把你的链接发到群聊里。",
-      "s2": "打开你的链接并点“{{known}}”的人会来到你这里。确认那些你当面认识的人。",
+      "s1": "安装应用并登录。打开“{{add}}”，用“{{share}}”私信给群里每个你认识的人各发一个专属链接。链接只能用一次：发到群聊里，也只能有一个人用它加入。",
+      "s2": "打开自己的链接并点“{{known}}”的人，会向你发送申请。请在 24 小时内确认那些你当面认识的人。",
       "s3": "见一次面。一个人在应用里打开“{{myQr}}”，另一个人点“{{scan}}”，二维码的主人就在那个屏幕上确认相识。这样一个晚上，每个人都能确认 {{direct}} 个人。",
       "s4": "每人设定“{{stake}}”：当网络里有人遇到困难时，你通常愿意拿出的金额。然后邀请群体之外的熟人。"
     },
@@ -1367,7 +1367,7 @@
     "reported": "已表明 {{amount}}",
     "needed": "需要 {{amount}}",
     "peopleLine": "参与者：{{count}} · 钱款由参与者直接交付，不经过本服务",
-    "joinCircle": "{{name}} 会出现在你的网络中。这样就确认了你们亲自相识。",
+    "joinCircle": "你们当面认识吗？登录后发送申请。{{name}} 确认后，你们就互为第1次握手。",
     "joinCircleBody": "加入即表示你确认亲自认识这个人。",
     "joinNext": "下一步是登录：Apple、Google、Telegram 或邮箱。",
     "openTelegram": "在 Telegram 中打开",
@@ -1660,8 +1660,8 @@
     "mute": "不再通知我此人的需求",
     "muteHint": "相识关系保留。此人需求的通知会停止，你可以在这里重新开启。",
     "requestDeclinedFinal": "此人没有确认相识，所以不能再发送新申请。",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "申请没有在 24 小时内得到确认。{{when}} 之后可以重新发送，或者通过此人的新链接提前发送。",
+    "requestExpiredCooldownSoon": "申请没有在 24 小时内得到确认。可以稍后重新发送，或者通过此人的新链接发送。"
   },
   "help": {
     "faq": "常见问题",

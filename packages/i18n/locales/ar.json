@@ -493,9 +493,9 @@
       "title": "تم إرسال احتياجك",
       "body": "يعلم به أشخاص شبكتك عبر المصافحات، الأقرب أولًا, وبحد أقصى شخص واحد لكل دولار من المبلغ. أرسل الرابط إلى معارفك: يمكن فتحه دون التطبيق."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "هل تعرف صاحب الاحتياج شخصيًا؟ أرسل طلبًا، وسيؤكّد {{name}} المعرفة.",
+    "sosAskButton": "أرسل طلبًا",
+    "sosAskUnavailable": "لا يمكن إرسال طلب الآن. يمكنك المشاركة في الاحتياج من دونه."
   },
   "profile": {
     "phone": "الهاتف",
@@ -735,8 +735,8 @@
       "notFoundText": "تأكد من نسخ الرابط كاملًا، أو اطلب رابطًا جديدًا.",
       "retiredTitle": "هذا الرابط لم يعد يعمل",
       "retiredText": "الروابط الدائمة متوقفة. اطلب رابطًا جديدًا: يصلح لشخص واحد.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "انتهت صلاحية هذا الرابط",
+      "expiredText": "لم يُؤكَّد الطلب المُرسَل عبره خلال 24 ساعة. اطلب رابطًا جديدًا."
     },
     "install": {
       "title": "تم إرسال الطلب",
@@ -1177,8 +1177,8 @@
     },
     "steps": {
       "title": "كيف تبدأون",
-      "s1": "ثبّتوا التطبيق وسجّلوا الدخول. افتحوا «{{add}}» وأرسلوا روابطكم إلى محادثة المجموعة عبر «{{share}}».",
-      "s2": "يظهر لديكم طلب من أي شخص يفتح رابطكم ويضغط «{{known}}». أكّدوا معرفة الأشخاص الذين تعرفونهم شخصيًا.",
+      "s1": "ثبّتوا التطبيق وسجّلوا الدخول. افتحوا «{{add}}» وأرسلوا عبر «{{share}}» إلى كل شخص تعرفونه في المجموعة رابطًا خاصًا به، في رسالة خاصة. الرابط يعمل مرة واحدة: إذا نُشر في محادثة المجموعة، فلن يدخل به إلا شخص واحد.",
+      "s2": "من يفتح رابطه ويضغط «{{known}}» يرسل إليكم طلبًا. أكّدوا معرفة الأشخاص الذين تعرفونهم شخصيًا خلال 24 ساعة.",
       "s3": "اجتمعوا مرة واحدة. يفتح أحدكم «{{myQr}}» في التطبيق، ويضغط الآخر «{{scan}}»، ويؤكّد صاحب الرمز المعرفة على الشاشة نفسها. هكذا يستطيع كل واحد في أمسية واحدة تأكيد {{direct}} معارف.",
       "s4": "حدّدوا في «{{stake}}» المبلغ الذي يمكنكم تقديمه عادةً حين يقع شخص في الشبكة في ضيق. ثم ادعوا معارفكم من خارج المجموعة."
     },
@@ -1432,7 +1432,7 @@
     "reported": "{{amount}} مُعلَن",
     "needed": "{{amount}} مطلوب",
     "peopleLine": "المشاركون: {{count}} · يُسلَّم المال مباشرة، لا عبر الخدمة",
-    "joinCircle": "سيظهر {{name}} في شبكتك. هكذا تؤكّد أنكما تعرفان بعضكما شخصيًا.",
+    "joinCircle": "هل تعرفان بعضكما شخصيًا؟ بعد تسجيل الدخول، أرسل طلبًا. عندما يؤكّده {{name}}، تصبحان المصافحة الأولى لبعضكما.",
     "joinCircleBody": "بانضمامك، تؤكّد أنك تعرف هذا الشخص شخصيًا.",
     "joinNext": "بعد ذلك الدخول: Apple أو Google أو Telegram أو البريد الإلكتروني.",
     "openTelegram": "الفتح في Telegram",
@@ -1765,8 +1765,8 @@
     "mute": "لا تُرسل إليّ إشعارات عن احتياجات هذا الشخص",
     "muteHint": "تبقى المعرفة قائمة. ستتوقف إشعارات احتياجات هذا الشخص، ويمكنك إعادة تفعيلها من هنا.",
     "requestDeclinedFinal": "لم يؤكّد هذا الشخص المعرفة، لذلك لا يمكن إرسال طلب جديد.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "لم يُؤكَّد الطلب خلال 24 ساعة. يمكنك إرسال طلب جديد بعد {{when}}، أو قبل ذلك عبر رابط جديد من هذا الشخص.",
+    "requestExpiredCooldownSoon": "لم يُؤكَّد الطلب خلال 24 ساعة. يمكنك إرسال طلب جديد لاحقًا، أو عبر رابط جديد من هذا الشخص."
   },
   "help": {
     "faq": "أسئلة وأجوبة",

@@ -469,9 +469,9 @@
       "title": "Tarpeesi on lähetetty",
       "body": "Verkostosi ihmiset kuulevat siitä kädenpuristuksia pitkin, lähimmät ensin, enintään yksi ihminen jokaista summan dollaria kohti. Lähetä linkki tutuillesi: sen voi avata ilman sovellusta."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "Tunnetko tekijän henkilökohtaisesti? Lähetä pyyntö, niin {{name}} vahvistaa tuttavuuden.",
+    "sosAskButton": "Lähetä pyyntö",
+    "sosAskUnavailable": "Pyyntöä ei voi lähettää juuri nyt. Voit osallistua tarpeeseen ilman sitäkin."
   },
   "profile": {
     "phone": "Puhelin",
@@ -707,8 +707,8 @@
       "notFoundText": "Tarkista, että koko linkki kopioitiin, tai pyydä uusi.",
       "retiredTitle": "Tämä linkki ei enää toimi",
       "retiredText": "Pysyvät linkit on poistettu käytöstä. Pyydä uusi linkki: se toimii yhdelle ihmiselle.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "Tämän linkin voimassaolo on päättynyt",
+      "expiredText": "Sen kautta lähetettyä pyyntöä ei vahvistettu 24 tunnin kuluessa. Pyydä uusi linkki."
     },
     "install": {
       "title": "Pyyntö lähetetty",
@@ -1125,8 +1125,8 @@
     },
     "steps": {
       "title": "Näin pääsette alkuun",
-      "s1": "Asenna sovellus ja kirjaudu. Avaa ”{{add}}” ja lähetä linkkisi ryhmächattiin painikkeella ”{{share}}”.",
-      "s2": "Jokainen, joka avaa linkkisi ja napauttaa ”{{known}}”, tulee luoksesi. Vahvista ne, jotka tunnet henkilökohtaisesti.",
+      "s1": "Asenna sovellus ja kirjaudu. Avaa ”{{add}}” ja lähetä painikkeella ”{{share}}” jokaiselle ryhmästä tuntemallesi ihmiselle oma linkki yksityisviestinä. Linkki toimii kerran: ryhmächattiin jaettuna sillä pääsee sisään vain yksi ihminen.",
+      "s2": "Kun joku avaa linkkinsä ja napauttaa ”{{known}}”, hän lähettää sinulle pyynnön. Vahvista henkilökohtaisesti tuntemasi ihmiset 24 tunnin kuluessa.",
       "s3": "Tavatkaa kerran. Toinen avaa sovelluksessa kohdan ”{{myQr}}”, toinen napauttaa ”{{scan}}”, ja koodin näyttäjä vahvistaa tuttavuuden suoraan samalla näytöllä. Näin jokainen voi vahvistaa yhden illan aikana {{direct}} tuttavuutta.",
       "s4": "Jokainen asettaa kohdan ”{{stake}}”: summan, jonka on yleensä valmis antamaan, kun joku verkostossa on pulassa. Kutsukaa sitten tuttavia ryhmän ulkopuolelta."
     },
@@ -1380,7 +1380,7 @@
     "reported": "{{amount}} ilmoitettu",
     "needed": "{{amount}} tarvitaan",
     "peopleLine": "Osallistujia: {{count}} · raha luovutetaan suoraan, ei palvelun kautta",
-    "joinCircle": "{{name}} ilmestyy verkostoosi. Näin vahvistat, että tunnette toisenne henkilökohtaisesti.",
+    "joinCircle": "Tunnetteko toisenne henkilökohtaisesti? Lähetä pyyntö kirjauduttuasi. Kun {{name}} vahvistaa sen, olette toistenne 1. kädenpuristus.",
     "joinCircleBody": "Liittymällä vahvistat, että tunnet tämän henkilön henkilökohtaisesti.",
     "joinNext": "Seuraavaksi kirjautuminen: Apple, Google, Telegram tai sähköposti.",
     "openTelegram": "Avaa Telegramissa",
@@ -1681,8 +1681,8 @@
     "mute": "Älä ilmoita minulle tämän ihmisen tarpeista",
     "muteHint": "Tuttavuus säilyy. Ilmoitukset tämän ihmisen tarpeista loppuvat; voit ottaa ne takaisin käyttöön täällä.",
     "requestDeclinedFinal": "Tämä ihminen ei vahvistanut tuttavuutta, joten uutta pyyntöä ei voi lähettää.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "Pyyntöä ei vahvistettu 24 tunnin kuluessa. Uuden voi lähettää {{when}} jälkeen tai aiemmin tämän ihmisen uudella linkillä.",
+    "requestExpiredCooldownSoon": "Pyyntöä ei vahvistettu 24 tunnin kuluessa. Uuden voi lähettää myöhemmin tai tämän ihmisen uudella linkillä."
   },
   "help": {
     "faq": "Kysymykset ja vastaukset",

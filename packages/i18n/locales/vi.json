@@ -463,9 +463,9 @@
       "title": "Đã gửi nhu cầu của bạn",
       "body": "Mọi người trong mạng lưới của bạn biết qua các cái bắt tay, người gần nhất trước, tối đa một người cho mỗi đô la trong số tiền đã nêu. Hãy gửi liên kết cho người quen: mở được cả khi không có ứng dụng."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "Bạn quen người tạo ngoài đời? Hãy gửi yêu cầu, và {{name}} sẽ xác nhận việc quen nhau.",
+    "sosAskButton": "Gửi yêu cầu",
+    "sosAskUnavailable": "Hiện chưa thể gửi yêu cầu. Bạn vẫn có thể tham gia nhu cầu này mà không cần yêu cầu."
   },
   "profile": {
     "phone": "Điện thoại",
@@ -700,8 +700,8 @@
       "notFoundText": "Kiểm tra xem liên kết đã được sao chép đầy đủ chưa, hoặc xin liên kết mới.",
       "retiredTitle": "Liên kết này không còn hoạt động",
       "retiredText": "Liên kết cố định đã bị tắt. Hãy xin một liên kết mới: liên kết đó chỉ dùng được cho một người.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "Liên kết này đã hết hạn",
+      "expiredText": "Yêu cầu gửi qua liên kết này không được xác nhận trong 24 giờ. Hãy xin liên kết mới."
     },
     "install": {
       "title": "Đã gửi yêu cầu",
@@ -1112,8 +1112,8 @@
     },
     "steps": {
       "title": "Bắt đầu thế nào",
-      "s1": "Cài ứng dụng và đăng nhập. Mở “{{add}}” và gửi đường link của bạn vào nhóm chat bằng “{{share}}”.",
-      "s2": "Ai mở link của bạn và chạm “{{known}}” sẽ đến với bạn. Hãy xác nhận những người bạn quen ngoài đời.",
+      "s1": "Cài ứng dụng và đăng nhập. Mở “{{add}}” và dùng “{{share}}” để gửi cho từng người bạn quen trong nhóm một đường link riêng, qua tin nhắn riêng. Mỗi link chỉ dùng được một lần: nếu đăng vào nhóm chat, chỉ một người vào được.",
+      "s2": "Ai mở link của mình và chạm “{{known}}” sẽ gửi cho bạn một yêu cầu. Hãy xác nhận những người bạn quen ngoài đời trong vòng 24 giờ.",
       "s3": "Gặp nhau một lần. Trong ứng dụng, một người mở «{{myQr}}», người kia nhấn «{{scan}}»; chủ của mã xác nhận việc quen nhau ngay trên màn hình đó. Như vậy chỉ trong một buổi tối, mỗi người có thể xác nhận {{direct}} người khác.",
       "s4": "Mỗi người đặt “{{stake}}”: số tiền bạn thường sẵn sàng đưa khi ai đó trong mạng lưới gặp khó khăn. Sau đó mời người quen bên ngoài nhóm."
     },
@@ -1367,7 +1367,7 @@
     "reported": "Đã nêu {{amount}}",
     "needed": "Cần {{amount}}",
     "peopleLine": "Người tham gia: {{count}} · tiền được chuyển trực tiếp, không qua dịch vụ",
-    "joinCircle": "{{name}} sẽ xuất hiện trong mạng lưới của bạn. Như vậy bạn xác nhận rằng hai bạn quen biết trực tiếp.",
+    "joinCircle": "Hai bạn quen nhau ngoài đời? Sau khi đăng nhập, hãy gửi yêu cầu. Khi {{name}} xác nhận, hai bạn sẽ là cái bắt tay thứ 1 của nhau.",
     "joinCircleBody": "Khi tham gia, bạn xác nhận rằng mình quen người này trực tiếp.",
     "joinNext": "Tiếp theo là đăng nhập: Apple, Google, Telegram hoặc email.",
     "openTelegram": "Mở trong Telegram",
@@ -1660,8 +1660,8 @@
     "mute": "Không thông báo cho tôi về nhu cầu của người này",
     "muteHint": "Hai bạn vẫn là người quen. Thông báo về nhu cầu của người này sẽ dừng; bạn có thể bật lại ngay tại đây.",
     "requestDeclinedFinal": "Người này không xác nhận quen nhau, nên không thể gửi yêu cầu mới.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "Yêu cầu không được xác nhận trong 24 giờ. Bạn có thể gửi yêu cầu mới sau {{when}}, hoặc sớm hơn qua liên kết mới từ người này.",
+    "requestExpiredCooldownSoon": "Yêu cầu không được xác nhận trong 24 giờ. Bạn có thể gửi yêu cầu mới sau, hoặc qua liên kết mới từ người này."
   },
   "help": {
     "faq": "Câu hỏi thường gặp",

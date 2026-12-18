@@ -463,9 +463,9 @@
       "title": "Kebutuhan Anda sudah dikirim",
       "body": "Orang di jaringan Anda mengetahuinya lewat jabat tangan, yang terdekat lebih dulu, maksimal satu orang per dolar dari jumlahnya. Kirim tautannya ke kenalan Anda: tautan bisa dibuka tanpa aplikasi."
     },
-    "sosAsk": "Know the author in person? Send a request, and {{name}} confirms the acquaintance.",
-    "sosAskButton": "Send a request",
-    "sosAskUnavailable": "A request can't be sent right now. You can take part in the Need without it."
+    "sosAsk": "Kenal penulisnya secara langsung? Kirim permintaan, dan {{name}} akan mengonfirmasi perkenalan.",
+    "sosAskButton": "Kirim permintaan",
+    "sosAskUnavailable": "Permintaan tidak bisa dikirim sekarang. Anda tetap bisa ikut serta dalam kebutuhan ini tanpanya."
   },
   "profile": {
     "phone": "Telepon",
@@ -700,8 +700,8 @@
       "notFoundText": "Pastikan tautan disalin lengkap, atau minta tautan baru.",
       "retiredTitle": "Tautan ini sudah tidak berlaku",
       "retiredText": "Tautan permanen sudah dinonaktifkan. Mintalah tautan baru: tautan itu berlaku untuk satu orang.",
-      "expiredTitle": "This link has expired",
-      "expiredText": "The request from it was not confirmed within 24 hours. Ask for a new link."
+      "expiredTitle": "Tautan ini sudah kedaluwarsa",
+      "expiredText": "Permintaan dari tautan ini tidak dikonfirmasi dalam 24 jam. Mintalah tautan baru."
     },
     "install": {
       "title": "Permintaan terkirim",
@@ -1112,8 +1112,8 @@
     },
     "steps": {
       "title": "Cara memulai",
-      "s1": "Pasang aplikasinya dan masuk. Buka “{{add}}” dan kirim tautan Anda ke obrolan grup dengan “{{share}}”.",
-      "s2": "Setiap orang yang membuka tautan Anda dan mengetuk “{{known}}” akan datang kepada Anda. Konfirmasi orang yang Anda kenal secara langsung.",
+      "s1": "Pasang aplikasinya dan masuk. Buka “{{add}}” dan dengan “{{share}}” kirim tautan tersendiri ke setiap orang yang Anda kenal di grup, lewat pesan pribadi. Tautan hanya berlaku sekali: jika dibagikan di obrolan grup, hanya satu orang yang bisa masuk.",
+      "s2": "Siapa pun yang membuka tautannya dan mengetuk “{{known}}” akan mengirimi Anda permintaan. Konfirmasi orang yang Anda kenal secara langsung dalam 24 jam.",
       "s3": "Bertemulah sekali. Di aplikasi, satu orang membuka “{{myQr}}”, yang lain mengetuk “{{scan}}”, dan pemilik kode mengonfirmasi perkenalan langsung di layar itu. Dengan begitu, dalam satu malam setiap orang bisa mengonfirmasi {{direct}} perkenalan.",
       "s4": "Setiap orang mengatur “{{stake}}”: jumlah yang biasanya siap diberikan saat seseorang di jaringan sedang kesulitan. Lalu undang kenalan di luar kelompok."
     },
@@ -1367,7 +1367,7 @@
     "reported": "{{amount}} dinyatakan",
     "needed": "{{amount}} dibutuhkan",
     "peopleLine": "Peserta: {{count}} · uang diserahkan langsung, bukan lewat layanan",
-    "joinCircle": "{{name}} akan muncul di jaringan Anda. Dengan ini Anda mengonfirmasi bahwa Anda saling kenal secara pribadi.",
+    "joinCircle": "Saling kenal secara langsung? Setelah masuk, kirim permintaan. Begitu {{name}} mengonfirmasinya, Anda menjadi jabat tangan ke-1 satu sama lain.",
     "joinCircleBody": "Dengan bergabung, Anda mengonfirmasi bahwa Anda mengenal orang ini secara pribadi.",
     "joinNext": "Berikutnya masuk: Apple, Google, Telegram, atau email.",
     "openTelegram": "Buka di Telegram",
@@ -1660,8 +1660,8 @@
     "mute": "Jangan beri tahu saya tentang kebutuhan orang ini",
     "muteHint": "Perkenalan tetap ada. Notifikasi tentang kebutuhan orang ini berhenti; Anda bisa menyalakannya lagi di sini.",
     "requestDeclinedFinal": "Orang ini tidak mengonfirmasi perkenalan, jadi permintaan baru tidak bisa dikirim.",
-    "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
-    "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person."
+    "requestExpiredCooldown": "Permintaan tidak dikonfirmasi dalam 24 jam. Anda bisa mengirim yang baru setelah {{when}}, atau lebih cepat lewat tautan baru dari orang ini.",
+    "requestExpiredCooldownSoon": "Permintaan tidak dikonfirmasi dalam 24 jam. Anda bisa mengirim yang baru nanti, atau lewat tautan baru dari orang ini."
   },
   "help": {
     "faq": "Pertanyaan dan jawaban",
