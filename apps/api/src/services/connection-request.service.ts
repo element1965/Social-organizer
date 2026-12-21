@@ -297,7 +297,9 @@ export function cooldownUntil(resolvedAt: Date | null): number {
  * personal link, the bot's lost-link fallback). The caller has already checked that the two are not
  * connected and that no request between them is waiting.
  *
- * - An earlier request the person declined: not asked again (SO-45, one notice per request). CONFLICT.
+ * - An earlier request the person declined: not asked again by a direct path (SO-45, one notice per request),
+ *   CONFLICT, unless `ownerInvited`: the person who declined has since sent their own one-time link or meeting
+ *   QR. They still confirm the new request.
  * - An earlier request withdrawn less than a day ago: TOO_MANY_REQUESTS, against send/withdraw loops.
  * - An earlier request that expired unanswered: TOO_MANY_REQUESTS for EXPIRED_REQUEST_COOLDOWN_DAYS, unless
  *   `ownerInvited` (the other person's one-time link or meeting QR).
@@ -315,7 +317,8 @@ export async function openConnectionRequest(
     viaCollectionId?: string;
     /**
      * The request answers the other person's own one-time link or meeting QR (their new invitation), so an
-     * earlier expired request from this sender does not hold it back.
+     * earlier expired or declined request from this sender does not hold it back. Never for a public Need link
+     * or an old reusable link: those are direct paths.
      */
     ownerInvited?: boolean;
   },
@@ -328,7 +331,8 @@ export async function openConnectionRequest(
   if (previous?.status === 'PENDING' && !options?.ownerInvited && expiredCooldownUntil(previous) > Date.now()) {
     throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: REQUEST_ERRORS.expiredCooldown });
   }
-  if (previous?.status === 'REJECTED') {
+  // Declined: only the other person's own new invitation opens a new request (they confirm it as usual)
+  if (previous?.status === 'REJECTED' && !options?.ownerInvited) {
     throw new TRPCError({ code: 'CONFLICT', message: 'Request declined' });
   }
   if (previous?.status === 'CANCELLED' && cooldownUntil(previous.resolvedAt) > Date.now()) {

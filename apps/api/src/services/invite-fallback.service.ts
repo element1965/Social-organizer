@@ -9,12 +9,13 @@ import { legacySlugInvites } from '../deployment.js';
  * Mirrors invite.accept resolution: single-use InviteLink → userId → referralSlug.
  */
 async function resolveInviterId(
-  db: PrismaClient, token: string, userId: string,
+  db: PrismaClient, token: string,
 ): Promise<{ inviterId: string; inviteId?: string } | null> {
   const invite = await db.inviteLink.findUnique({ where: { token }, select: { id: true, inviterId: true, usedById: true } });
   if (invite) {
-    // A one-time token someone else used is spent
-    if (invite.usedById && invite.usedById !== userId) return null;
+    // A used one-time token is spent, also for the person who used it: their request through it was already
+    // made (invite.accept answers such a replay itself), and a declined sender must not reopen it with /start
+    if (invite.usedById) return null;
     return { inviterId: invite.inviterId, inviteId: invite.id };
   }
   if (!legacySlugInvites()) return null;
@@ -49,7 +50,7 @@ export async function applyBotStartInvite(
   const token = botStart?.inviteToken;
   if (!token) return;
 
-  const resolved = await resolveInviterId(db, token, userId);
+  const resolved = await resolveInviterId(db, token);
   // Consume the token so it is not re-applied on every login
   await db.botStart.update({ where: { chatId }, data: { inviteToken: null } }).catch(() => {});
   if (!resolved || resolved.inviterId === userId) return;
@@ -87,7 +88,8 @@ export async function applyBotStartInvite(
       });
       if (claimed.count === 0) return null;
     }
-    // The inviter's own one-time link is their new invitation; an old reusable link is a direct path
+    // The inviter's own unused one-time link is their new invitation (an earlier expired or declined request does
+    // not block it); an old reusable link is a direct path
     return openConnectionRequest(tx, userId, inviterId, 'bot', { ownerInvited: !!inviteId });
   }).catch(() => null);
   if (!created) return;

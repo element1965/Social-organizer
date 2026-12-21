@@ -6,6 +6,7 @@ import {
   assertConnectionSlots, EXPIRED_REQUEST_COOLDOWN_MS, expirePendingRequests, PENDING_REQUEST_TTL_MS, respondToConnectionRequest,
 } from '../src/services/connection-request.service.js';
 import { pickChannel } from '../src/services/delivery.service.js';
+import { applyBotStartInvite } from '../src/services/invite-fallback.service.js';
 import { sendPendingNotification } from '../src/services/notification.service.js';
 import { createTestDatabase } from './test-database.js';
 
@@ -102,12 +103,13 @@ describe('one-time personal invite links', () => {
   });
 
   it('stays unused when the request cannot be sent', async () => {
-    const [inviter, declined, other] = await people('unused', ['inviter', 'declined', 'other']);
+    const [inviter, withdrew, other] = await people('unused', ['inviter', 'withdrew', 'other']);
+    // A request withdrawn a moment ago still cools down, also on the owner's own new link
     await db.pendingConnection.create({
-      data: { fromUserId: declined, toUserId: inviter, status: 'REJECTED', resolvedAt: new Date() },
+      data: { fromUserId: withdrew, toUserId: inviter, status: 'CANCELLED', resolvedAt: new Date() },
     });
     const { token, id } = await caller(inviter).invite.generate();
-    await expect(caller(declined).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ code: 'CONFLICT' });
+    await expect(caller(withdrew).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'REQUEST_COOLDOWN' });
     expect(await db.inviteLink.findUniqueOrThrow({ where: { id } })).toMatchObject({ usedById: null });
     expect(await caller(other).invite.accept({ token, viaLink: true })).toMatchObject({ pending: true });
   });
@@ -199,6 +201,103 @@ describe('meeting QR and Need links open requests', () => {
       data: { fromUserId: declined, toUserId: author, status: 'REJECTED', resolvedAt: new Date() },
     });
     expect(await caller(declined).invite.acceptSos({ collectionId: need.id })).toMatchObject({ state: 'unavailable' });
+  });
+});
+
+describe('a declined person can be invited again only by their own new invitation', () => {
+  /** `sender` asks `decliner` directly and is declined; returns the declined row's id. */
+  async function declined(sender: string, decliner: string): Promise<string> {
+    await caller(sender).pending.sendDirectRequest({ targetUserId: decliner });
+    const [request] = await caller(decliner).pending.incoming();
+    await caller(decliner).pending.reject({ pendingId: request!.id });
+    return request!.id;
+  }
+  const pair = (a: string, b: string) => {
+    const [userAId, userBId] = [a, b].sort() as [string, string];
+    return { userAId_userBId: { userAId, userBId } };
+  };
+
+  it('keeps the direct path, the Need link and an old reusable link closed', async () => {
+    const [sender, decliner] = await people('decl-direct', ['sender', 'decliner']);
+    const oldId = await declined(sender, decliner);
+
+    await expect(caller(sender).pending.sendDirectRequest({ targetUserId: decliner }))
+      .rejects.toMatchObject({ code: 'CONFLICT', message: 'Request declined' });
+    const need = await db.collection.create({
+      data: { creatorId: decliner, type: 'EMERGENCY', amount: 20, chatLink: 'https://example.test/chat' },
+    });
+    expect(await caller(sender).invite.acceptSos({ collectionId: need.id })).toMatchObject({ state: 'unavailable' });
+    await db.user.update({ where: { id: decliner }, data: { referralSlug: 'decl-direct-anna' } });
+    await expect(caller(sender).invite.accept({ token: 'decl-direct-anna', viaLink: true }))
+      .rejects.toMatchObject({ code: 'CONFLICT', message: 'Request declined' });
+
+    expect(await db.pendingConnection.findMany({ where: { fromUserId: sender }, select: { id: true, status: true } }))
+      .toEqual([{ id: oldId, status: 'REJECTED' }]);
+  });
+
+  it("opens a new request through the decliner's fresh one-time link, which they still confirm", async () => {
+    const [sender, decliner] = await people('decl-link', ['sender', 'decliner']);
+    const oldId = await declined(sender, decliner);
+    const { token, id } = await caller(decliner).invite.generate();
+
+    expect(await caller(sender).invite.accept({ token, viaLink: true })).toMatchObject({ pending: true, connectedWith: decliner });
+    const request = await db.pendingConnection.findUniqueOrThrow({
+      where: { fromUserId_toUserId: { fromUserId: sender, toUserId: decliner } },
+    });
+    expect(request).toMatchObject({ status: 'PENDING', source: 'link' });
+    expect(request.id).not.toBe(oldId);
+    expect(await db.inviteLink.findUniqueOrThrow({ where: { id } })).toMatchObject({ usedById: sender });
+    // Nothing connects until the decliner confirms
+    expect(await db.connection.findUnique({ where: pair(sender, decliner) })).toBeNull();
+    expect((await caller(decliner).pending.incoming()).map((r) => r.id)).toEqual([request.id]);
+
+    await caller(decliner).pending.accept({ pendingId: request.id });
+    expect(await db.connection.findUnique({ where: pair(sender, decliner) })).toMatchObject({ source: 'link' });
+  });
+
+  it('works with a meeting QR too; a second decline closes that token again', async () => {
+    const [sender, decliner] = await people('decl-qr', ['sender', 'decliner']);
+    await declined(sender, decliner);
+    const { token } = await caller(decliner).invite.generate({ ttl: 60 });
+
+    expect(await caller(sender).invite.accept({ token })).toMatchObject({ pending: true });
+    const [request] = await caller(decliner).pending.incoming();
+    expect(request).toMatchObject({ fromUserId: sender, source: 'qr' });
+    await caller(decliner).pending.reject({ pendingId: request!.id });
+
+    // The used token is spent: neither the page nor the bot's /start reopens it
+    await expect(caller(sender).invite.accept({ token })).rejects.toMatchObject({ message: 'Invite already used' });
+    await db.botStart.create({ data: { chatId: 'chat-decl-qr', inviteToken: token } });
+    await applyBotStartInvite(db, sender, 'chat-decl-qr');
+    await expect(caller(sender).pending.sendDirectRequest({ targetUserId: decliner })).rejects.toMatchObject({ code: 'CONFLICT' });
+    expect(await db.pendingConnection.findMany({ where: { fromUserId: sender }, select: { status: true } }))
+      .toEqual([{ status: 'REJECTED' }]);
+    expect(await db.connection.findUnique({ where: pair(sender, decliner) })).toBeNull();
+  });
+
+  it('the bot fallback with the decliner\'s unused link opens the request as the page does', async () => {
+    const [sender, decliner] = await people('decl-bot', ['sender', 'decliner']);
+    await declined(sender, decliner);
+    const { token } = await caller(decliner).invite.generate();
+    await db.botStart.create({ data: { chatId: 'chat-decl-bot', inviteToken: token } });
+    await applyBotStartInvite(db, sender, 'chat-decl-bot');
+    expect(await db.pendingConnection.findUniqueOrThrow({
+      where: { fromUserId_toUserId: { fromUserId: sender, toUserId: decliner } },
+    })).toMatchObject({ status: 'PENDING', source: 'bot' });
+  });
+
+  it('still checks the 150 limit on a fresh link', async () => {
+    const [sender, decliner] = await people('decl-limit', ['sender', 'decliner']);
+    await declined(sender, decliner);
+    const peers = Array.from({ length: MAX_CONNECTIONS }, (_, i) => `decl-limit-peer-${i}`);
+    await db.user.createMany({ data: peers.map((peer) => ({ id: peer, name: peer })) });
+    await db.connection.createMany({ data: peers.map((peer) => pair(decliner, peer).userAId_userBId) });
+    const { token, id } = await caller(decliner).invite.generate();
+
+    await expect(caller(sender).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'CONNECTION_LIMIT_OTHER' });
+    expect(await db.inviteLink.findUniqueOrThrow({ where: { id } })).toMatchObject({ usedById: null });
+    expect(await db.pendingConnection.findMany({ where: { fromUserId: sender }, select: { status: true } }))
+      .toEqual([{ status: 'REJECTED' }]);
   });
 });
 

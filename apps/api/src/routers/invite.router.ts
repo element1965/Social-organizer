@@ -130,7 +130,8 @@ export const inviteRouter = router({
    * "We know each other" on an invite page, or a scanned meeting QR: a request from the current user to the
    * link's owner, who confirms it (first acquaintance needs both). Nothing connects at once.
    * - One-time token (InviteLink): claimed by the first person in the same transaction as their request, so
-   *   a failed request (declined before, cooldown, 150 limit) leaves it unused. Anyone else gets "already used".
+   *   a failed request (cooldown, 150 limit) leaves it unused. Anyone else gets "already used". Someone who
+   *   declined this user before and now sends their own link or QR invites them anew: the request goes through.
    * - Meeting QR token: the same, while it lives. Expired: only from the invite page (viaLink), as a
    *   newcomer may take longer than a minute to sign up.
    * - Old reusable personal link (slug or user id): while LEGACY_SLUG_INVITES is on, the same request.
@@ -211,8 +212,8 @@ export const inviteRouter = router({
         return { success: true, alreadyConnected: true, connectedWith: inviterId };
       }
 
-      // Same rules as a direct request: a declined person is not asked again, a recent withdrawal waits,
-      // the 150 limit is checked now (and again when the inviter confirms)
+      // Same rules as a direct request: a recent withdrawal waits, the 150 limit is checked now (and again when
+      // the inviter confirms). A declined request blocks an old reusable link, not the owner's own new token
       await assertConnectionSlots(ctx.db, ctx.userId, inviterId);
       const opened = await transactionWithRetry(ctx.db, async (tx) => {
         await lockConnectionPair(tx, ctx.userId, inviterId);
@@ -229,7 +230,8 @@ export const inviteRouter = router({
           select: { id: true },
         });
         if (crossed) return { reverseId: crossed.id };
-        // The owner's own one-time link or QR is their new invitation: an earlier expired request does not block it
+        // The owner's own one-time link or QR is their new invitation: an earlier expired or declined request does
+        // not block it (a replay of my own spent token was answered above)
         return { created: await openConnectionRequest(tx, ctx.userId, inviterId, source, { ownerInvited: !!invite }) };
       });
       if (opened.reverseId) {
@@ -291,6 +293,7 @@ export const inviteRouter = router({
    * from the visitor to the Need's author, who confirms it. Source 'need'; the Need is written on the connection
    * when the author confirms. Viewing the Need and declaring an intention do not depend on it.
    * Never throws for a request that cannot be sent (declined before, cooldown, 150 limit): the page only views.
+   * A public Need link is a direct path: someone who declined the visitor is not asked again from here.
    */
   acceptSos: protectedProcedure
     .input(z.object({ collectionId: z.string() }))
