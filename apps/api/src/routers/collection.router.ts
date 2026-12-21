@@ -6,7 +6,6 @@ import { sendCollectionNotifications } from '../services/notification.service.js
 import { dispatchPendingNeedNotices } from '../services/notice-delivery.js';
 import { enqueueNeedNotice } from '../services/need-delivery-state.js';
 import { isAdmin } from '../admin.js';
-import { invalidateGraph } from '../services/graph-cache.service.js';
 import { recordOpened } from '../services/notify-routing.service.js';
 import { waitingNeedRequests } from '../services/need-attention.js';
 import { getAskAccess, assertAskAllowed, isSpecialAsker } from '../services/ask-access.service.js';
@@ -90,34 +89,6 @@ export const collectionRouter = router({
       // A goal hold must come back if the circle (or an admin) lift was the only reason it stayed paused.
       await syncCollectionGoal(ctx.db, input.id);
       return ctx.db.collection.findUniqueOrThrow({ where: { id: input.id }, omit: { chatLink: true } });
-    }),
-
-  /**
-   * Author removes a person who joined through this collection's public link.
-   * Deletes that connection only. Does not create a reverse pending request
-   * and does not change their pledge.
-   */
-  removeJoiner: protectedProcedure
-    .input(z.object({ collectionId: z.string(), userId: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      if (input.userId === ctx.userId) {
-        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Cannot remove yourself' });
-      }
-      const collection = await ctx.db.collection.findUnique({ where: { id: input.collectionId } });
-      if (!collection) throw new TRPCError({ code: 'NOT_FOUND' });
-      if (collection.creatorId !== ctx.userId) throw new TRPCError({ code: 'FORBIDDEN' });
-
-      const [userAId, userBId] = [ctx.userId, input.userId].sort();
-      const connection = await ctx.db.connection.findUnique({
-        where: { userAId_userBId: { userAId: userAId!, userBId: userBId! } },
-      });
-      if (!connection || connection.viaCollectionId !== input.collectionId) {
-        throw new TRPCError({ code: 'BAD_REQUEST', message: 'This person did not join from this collection link' });
-      }
-      const removed = await ctx.db.connection.deleteMany({ where: { id: connection.id, viaCollectionId: input.collectionId } });
-      if (removed.count === 0) throw new TRPCError({ code: 'CONFLICT', message: 'The connection changed before it could be removed' });
-      invalidateGraph([userAId!, userBId!]);
-      return { ok: true as const };
     }),
 
   create: protectedProcedure
@@ -241,19 +212,6 @@ export const collectionRouter = router({
         for (const row of rows) acked.add(row.userId);
       }
 
-      // Recorded by invite.acceptSos. Older connections stay null and are not guessed.
-      const viaLink = new Set<string>();
-      if (owner) {
-        const links = await ctx.db.connection.findMany({
-          where: { viaCollectionId: collection.id },
-          select: { userAId: true, userBId: true },
-        });
-        for (const link of links) {
-          const other = link.userAId === collection.creatorId ? link.userBId : link.userAId;
-          viaLink.add(other);
-        }
-      }
-
       const totals = await activeObligationTotals(ctx.db, collection.id);
       const currentAmount = totals.amount;
       const ownConfirmed = acked.has(ctx.userId);
@@ -295,7 +253,6 @@ export const collectionRouter = router({
           },
           /** null outside a renewal cycle; false until the person confirms the new cycle. */
           cycleConfirmed: cycleConfirmation(collection, o, acked.has(o.userId)),
-          joinedViaLink: viaLink.has(o.userId),
         })),
       };
     }),

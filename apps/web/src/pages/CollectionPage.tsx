@@ -23,7 +23,6 @@ import { useNicknames } from '../hooks/useNicknames';
 import { MessengerButtons } from '../components/share/MessengerButtons';
 import { buildSosInviteUrl } from '../lib/inviteUrl';
 import { shareLink } from '../lib/share';
-import { refreshNetwork } from '../lib/refreshNetwork';
 import { trpc } from '../lib/trpc';
 import { useOffline } from '../lib/connectivity';
 import { useDeclineNeed, useExpiryTick } from '../hooks/useEvents';
@@ -164,14 +163,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const closeCollection = trpc.collection.close.useMutation({ ...local, onSuccess: refresh });
   const updateChat = trpc.collection.updateChatLink.useMutation({ ...local, onSuccess: refresh });
   const updateGoal = trpc.collection.updateAmount.useMutation({ ...local, onSuccess: refresh });
-  // A connection made or removed here changes the network: the figure, lists and graph are read again at once
-  const removeJoiner = trpc.collection.removeJoiner.useMutation({
-    ...local,
-    onSuccess: () => {
-      refresh();
-      void refreshNetwork(utils);
-    },
-  });
   const block = trpc.collection.block.useMutation({ ...local, onSuccess: refresh });
   const unblock = trpc.collection.unblock.useMutation({ ...local, onSuccess: refresh });
   // A visitor who came by a Need link (the bot, the public page, a scanned code) asks the author to confirm the
@@ -204,7 +195,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const [chatError, setChatError] = useState('');
   const [goalAmount, setGoalAmount] = useState('');
   const [goalError, setGoalError] = useState('');
-  const [removeTarget, setRemoveTarget] = useState<ParticipantRow | null>(null);
   const [adminOpen, setAdminOpen] = useState(false);
   const [reason, setReason] = useState<BlockReason | null>(null);
   const openAssistant = () => navigate('/me/help/assistant');
@@ -221,12 +211,10 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   // A sheet opens clean: an earlier failure in it is not shown again
   const resetDecline = decline.reset;
   const resetClose = closeCollection.reset;
-  const resetRemove = removeJoiner.reset;
   const resetBlock = block.reset;
   const resetUnblock = unblock.reset;
   useEffect(() => { if (declineOpen) resetDecline(); }, [declineOpen, resetDecline]);
   useEffect(() => { if (closeOpen) resetClose(); }, [closeOpen, resetClose]);
-  useEffect(() => { if (removeTarget) resetRemove(); }, [removeTarget, resetRemove]);
   useEffect(() => {
     if (!adminOpen) return;
     resetBlock();
@@ -351,7 +339,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
       paid: row.confirmedAt != null,
       subtitle: line,
       mine,
-      joinedViaLink: owner && row.joinedViaLink && row.userId !== userId,
     };
   });
 
@@ -768,7 +755,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
           cycleNumber={data.cycleNumber}
           people={people}
           onPerson={(userIdToOpen) => navigate(`/person/${userIdToOpen}`)}
-          onRemove={setRemoveTarget}
           onSaved={refresh}
           onCloseCollection={() => setCloseOpen(true)}
           emptyAction={held ? undefined : (
@@ -835,34 +821,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
         )}
       >
         <ActionError error={closeCollection.error} className="mt-0" />
-      </Sheet>
-
-      <Sheet
-        open={removeTarget != null}
-        onClose={() => setRemoveTarget(null)}
-        title={removeTarget ? t('collection.removeTitle', { name: removeTarget.name }) : ''}
-        description={t('collection.removeBody')}
-        footer={sheetPair(
-          desktop,
-          <Button
-            variant="danger"
-            className="w-full"
-            loading={removeJoiner.isPending}
-            onClick={() => {
-              if (!removeTarget) return;
-              removeJoiner.mutate(
-                { collectionId: data.id, userId: removeTarget.userId },
-                { onSuccess: () => setRemoveTarget(null) },
-              );
-            }}
-          >
-            {t('collection.removeYes')}
-          </Button>,
-          <Button variant="secondary" className="w-full" onClick={() => setRemoveTarget(null)}>{t('collection.stay')}</Button>,
-          true,
-        )}
-      >
-        <ActionError error={removeJoiner.error} className="mt-0" />
       </Sheet>
 
       <Sheet

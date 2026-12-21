@@ -16,7 +16,6 @@ export type ParticipantRow = {
   paid: boolean;
   subtitle?: string;
   mine: boolean;
-  joinedViaLink: boolean;
 };
 
 type ParticipantListProps = {
@@ -24,14 +23,13 @@ type ParticipantListProps = {
   showPaid: boolean;
   onPerson?: (userId: string) => void;
   onPaid?: (row: ParticipantRow) => void;
-  onRemove?: (row: ParticipantRow) => void;
   /** Opens the "Mark transfers" sheet. Shown while two or more transfers are not marked. */
   onMarkMany?: () => void;
   /** The one next step while nobody has reported Participation (the author: share the Need) */
   emptyAction?: ReactNode;
 };
 
-export function ParticipantList({ people, showPaid, onPerson, onPaid, onRemove, onMarkMany, emptyAction }: ParticipantListProps) {
+export function ParticipantList({ people, showPaid, onPerson, onPaid, onMarkMany, emptyAction }: ParticipantListProps) {
   const { t } = useTranslation();
 
   // For the author: unmarked first. The order is taken when a row is first seen, so a row does not
@@ -87,11 +85,6 @@ export function ParticipantList({ people, showPaid, onPerson, onPaid, onRemove, 
                   <span className="block truncate text-body font-body text-ink">{person.name}</span>
                   {person.subtitle && <span className="mt-0.5 block truncate text-label font-semibold text-ink-muted">{person.subtitle}</span>}
                 </button>
-                {person.joinedViaLink && onRemove ? (
-                  <button type="button" className="so-focus mt-1 text-micro font-bold text-sos" onClick={() => onRemove(person)}>
-                    {t('collection.removeFromCircle')}
-                  </button>
-                ) : null}
               </span>
               {person.amount != null ? (
                 <bdi dir="ltr" className={cn('shrink-0 text-body font-extrabold tabular-nums', person.mine ? 'text-care' : 'text-ink')}>

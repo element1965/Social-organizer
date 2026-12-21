@@ -358,6 +358,8 @@ describe('mute instead of removal', () => {
     const [me, them] = await people('mute', ['me', 'them']);
     await connect(me, them);
     expect(Object.keys(appRouter._def.procedures)).not.toContain('connection.revoke');
+    // Nor for a Need author about someone who came by the Need link: a confirmed connection stays
+    expect(Object.keys(appRouter._def.procedures)).not.toContain('collection.removeJoiner');
     const settings = caller(me).settings;
     await settings.addIgnore({ userId: them });
     await settings.addIgnore({ userId: them });
