@@ -5,7 +5,7 @@ import { randomBytes } from 'crypto';
 import { router, publicProcedure, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { sendPendingNotification } from '../services/notification.service.js';
-import { respondToConnectionRequest, lockConnectionPair, openConnectionRequest, assertConnectionSlots, countLiveConnections, isExpiredPending, livePendingWhere } from '../services/connection-request.service.js';
+import { respondToConnectionRequest, lockConnectionPair, openConnectionRequest, assertConnectionSlots, countLiveConnections, isExpiredPending, livePendingWhere, liveInvitationAt } from '../services/connection-request.service.js';
 import { sendTelegramMessage, type TgReplyMarkup } from '../services/telegram-bot.service.js';
 import { translateWithCache } from '../services/translate.service.js';
 import { INVITE_SRC_PARAMS, linkSource, type ConnectionSource } from '@so/shared';
@@ -131,7 +131,7 @@ export const inviteRouter = router({
    * link's owner, who confirms it (first acquaintance needs both). Nothing connects at once.
    * - One-time token (InviteLink): claimed by the first person in the same transaction as their request, so
    *   a failed request (cooldown, 150 limit) leaves it unused. Anyone else gets "already used". Someone who
-   *   declined this user before and now sends their own link or QR invites them anew: the request goes through.
+   *   declined this user before and has since made a new link or a live QR invites them anew: the request goes through.
    * - Meeting QR token: the same, while it lives. Expired: only from the invite page (viaLink), as a
    *   newcomer may take longer than a minute to sign up.
    * - Old reusable personal link (slug or user id): while LEGACY_SLUG_INVITES is on, the same request.
@@ -213,7 +213,7 @@ export const inviteRouter = router({
       }
 
       // Same rules as a direct request: a recent withdrawal waits, the 150 limit is checked now (and again when
-      // the inviter confirms). A declined request blocks an old reusable link, not the owner's own new token
+      // the inviter confirms). A declined request blocks an old reusable link, not the owner's own token made after the decline
       await assertConnectionSlots(ctx.db, ctx.userId, inviterId);
       const opened = await transactionWithRetry(ctx.db, async (tx) => {
         await lockConnectionPair(tx, ctx.userId, inviterId);
@@ -230,9 +230,9 @@ export const inviteRouter = router({
           select: { id: true },
         });
         if (crossed) return { reverseId: crossed.id };
-        // The owner's own one-time link or QR is their new invitation: an earlier expired or declined request does
+        // The owner's own one-time link or live QR is their new invitation: an earlier expired or declined request does
         // not block it (a replay of my own spent token was answered above)
-        return { created: await openConnectionRequest(tx, ctx.userId, inviterId, source, { ownerInvited: !!invite }) };
+        return { created: await openConnectionRequest(tx, ctx.userId, inviterId, source, { ownerInvitedAt: liveInvitationAt(invite) }) };
       });
       if (opened.reverseId) {
         await respondToConnectionRequest(ctx.db, opened.reverseId, ctx.userId, 'accept');

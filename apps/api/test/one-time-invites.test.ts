@@ -275,6 +275,36 @@ describe('a declined person can be invited again only by their own new invitatio
     expect(await db.connection.findUnique({ where: pair(sender, decliner) })).toBeNull();
   });
 
+  it('does not count a link the decliner made before declining, on the page or in the bot', async () => {
+    const [sender, decliner] = await people('decl-stale', ['sender', 'decliner']);
+    const stale = await caller(decliner).invite.generate();
+    const staleBot = await caller(decliner).invite.generate();
+    await declined(sender, decliner);
+
+    await expect(caller(sender).invite.accept({ token: stale.token, viaLink: true }))
+      .rejects.toMatchObject({ code: 'CONFLICT', message: 'Request declined' });
+    expect(await db.inviteLink.findUniqueOrThrow({ where: { id: stale.id } })).toMatchObject({ usedById: null });
+    await db.botStart.create({ data: { chatId: 'chat-decl-stale', inviteToken: staleBot.token } });
+    await applyBotStartInvite(db, sender, 'chat-decl-stale');
+    expect(await db.pendingConnection.findMany({ where: { fromUserId: sender }, select: { status: true } }))
+      .toEqual([{ status: 'REJECTED' }]);
+  });
+
+  it('does not count an expired meeting QR, on the page or in the bot', async () => {
+    const [sender, decliner] = await people('decl-oldqr', ['sender', 'decliner']);
+    await declined(sender, decliner);
+    const page = await caller(decliner).invite.generate({ ttl: 60 });
+    const bot = await caller(decliner).invite.generate({ ttl: 60 });
+    await db.inviteLink.updateMany({ where: { id: { in: [page.id, bot.id] } }, data: { expiresAt: new Date(Date.now() - 1000) } });
+
+    await expect(caller(sender).invite.accept({ token: page.token, viaLink: true }))
+      .rejects.toMatchObject({ code: 'CONFLICT', message: 'Request declined' });
+    await db.botStart.create({ data: { chatId: 'chat-decl-oldqr', inviteToken: bot.token } });
+    await applyBotStartInvite(db, sender, 'chat-decl-oldqr');
+    expect(await db.pendingConnection.findMany({ where: { fromUserId: sender }, select: { status: true } }))
+      .toEqual([{ status: 'REJECTED' }]);
+  });
+
   it('the bot fallback with the decliner\'s unused link opens the request as the page does', async () => {
     const [sender, decliner] = await people('decl-bot', ['sender', 'decliner']);
     await declined(sender, decliner);
