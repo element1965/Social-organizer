@@ -18,6 +18,7 @@ import { Sheet } from '../components/ui2/Sheet';
 import { useShellMode } from '../components/ui2/shell-mode';
 import { BrandMark } from '../components/ui2/BrandMark';
 import { Avatar } from '../components/ui2/Avatar';
+import { Chip } from '../components/ui2/Chip';
 import { IconBack, IconBell, IconSearch } from '../components/ui2/icons';
 import { CircleGraph, type CircleGraphHandle } from '../components/circle/CircleGraph';
 import { useCircleStore, type Ring } from '../components/circle/circle-store';
@@ -27,7 +28,7 @@ import { ReviewFeedRows } from '../components/moderation/ReviewFeedRows';
 import { NetStats } from '../components/circle/NetStats';
 import { GrowStrip, PathToRequestSheet } from '../components/circle/PathToRequest';
 import { PersonCard, type CardPerson } from '../components/circle/PersonCard';
-import { RingChips } from '../components/circle/RingChips';
+import { HandshakeRows } from '../components/circle/HandshakeRows';
 import { useFarRings } from '../components/circle/far-rings';
 import { StartCard } from '../components/circle/StartCard';
 import { GrowthCard } from '../components/circle/GrowthCard';
@@ -58,6 +59,11 @@ const SCENE_BG =
 const FEED_HANDLE_HEIGHT = 44;
 const SHEET_CHROME = FEED_HANDLE_HEIGHT + 16;
 const GRAPH_CHIP_BOTTOM = 76;
+/**
+ * The handshake block is the feed's first card on the phone: the sheet is this much taller, about what the ring
+ * chips used to cover over the graph, so the first event still shows under the block without scrolling.
+ */
+const HANDSHAKE_ROOM = 72;
 const LABEL_CLEARANCE = 8;
 
 type RenderGraph = (insetTop: number, labelInsetBottom: number, exclusions?: readonly GraphLabelExclusion[]) => React.ReactNode;
@@ -637,7 +643,7 @@ function PhoneCircle({
   const [feedRef, feedContentH] = useBoxMetrics<HTMLDivElement>();
   // An empty circle has nothing to show in the graph, so the sheet grows to fit the start card and its
   // button (up to ~70% of the screen) instead of hiding the button under the tab bar.
-  const baseSheetH = Math.max(280, Math.round(height * 0.42));
+  const baseSheetH = Math.max(280, Math.round(height * 0.42)) + (empty ? 0 : HANDSHAKE_ROOM);
   let sheetH = baseSheetH;
   // A short feed fits exactly: no scrollbar (a 1px rounding gap must not show one and rewrap the text)
   const feedFits = !empty && feedContentH > 0 && feedContentH + SHEET_CHROME <= baseSheetH;
@@ -857,35 +863,46 @@ function PhoneCircle({
         {t('circle.gestureHint')}
       </p>
 
-      {/* Keep the ring caption readable over both sizes of the scene. */}
+      {/* Keeps the handshake block readable over the expanded graph. */}
       {empty ? null : (
         <div
           aria-hidden
           className={cn(
             'pointer-events-none absolute inset-x-0 z-10 circle-rings-scrim',
             ease,
-            layer === 'person' || (feedLayer && expanded) ? 'opacity-0' : 'opacity-100',
+            layer === 'graph' ? 'opacity-100' : 'opacity-0',
           )}
           style={{ bottom: sceneBottom, height: chipsBottom - sceneBottom + chipsHeight + 32 }}
         />
       )}
 
-      {/* Ring chips: links to the People list of each ring, over the feed and on the expanded graph. */}
+      {/* Over the scene: "Back to me" at its lower end corner; on the expanded graph also the handshake block,
+          which over the feed is the sheet's first card. */}
       {empty ? null : (
-        <RingChips
+        <div
           ref={chipsRef}
-          counts={counts}
-          farLabel={farLabel}
-          hiddenRings={hiddenRings}
-          onSelf={() => graphRef.current?.focusOnMe()}
           inert={layer === 'person' || (feedLayer && expanded)}
           className={cn(
-            'absolute inset-x-4 z-20',
+            'pointer-events-none absolute inset-x-4 z-20 flex flex-col items-end gap-2',
             ease,
-            (layer === 'person' || (feedLayer && expanded)) && 'pointer-events-none translate-y-16 opacity-0',
+            (layer === 'person' || (feedLayer && expanded)) && 'translate-y-16 opacity-0',
           )}
           style={{ bottom: chipsBottom }}
-        />
+        >
+          <Chip
+            variant="onscene"
+            aria-label={t('circle.toSelf')}
+            title={t('circle.toSelf')}
+            className="pointer-events-auto shrink-0 text-node-1 backdrop-blur-md max-sm:w-[34px] max-sm:min-w-0 max-sm:px-0 max-sm:before:-start-1 max-sm:before:-end-2"
+            onClick={() => graphRef.current?.focusOnMe()}
+          >
+            <IconAim className="h-4 w-4" />
+            <span className="max-sm:hidden">{t('circle.toSelf')}</span>
+          </Chip>
+          {layer === 'graph' ? (
+            <HandshakeRows tone="scene" counts={counts} farLabel={farLabel} hiddenRings={hiddenRings} className="pointer-events-auto w-full" />
+          ) : null}
+        </div>
       )}
 
       {/* Feed sheet. */}
@@ -928,7 +945,10 @@ function PhoneCircle({
           <span className="h-[5px] w-10 rounded-pill bg-line-strong" />
         </div>
         <div ref={scrollRef} className={cn('min-h-0 flex-1 overscroll-contain px-4 pb-4', feedFits ? 'overflow-y-hidden' : 'overflow-y-auto')}>
-          <div ref={feedRef} className="flow-root">{feed}</div>
+          <div ref={feedRef} className="flow-root">
+            {empty ? null : <HandshakeRows counts={counts} farLabel={farLabel} hiddenRings={hiddenRings} className="mb-4" />}
+            {feed}
+          </div>
         </div>
       </section>
 
@@ -1014,9 +1034,10 @@ type DesktopProps = {
 function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel, hiddenRings, stats, newCount, feed, person, sheets }: DesktopProps) {
   const { t, i18n } = useTranslation();
   const [sceneRef, toolbarRef, exclusions] = useLabelExclusion(!empty, i18n.dir());
-  const [chipsRef, chipsHeight] = useBoxMetrics<HTMLDivElement>(!empty);
   // Expanded: the scene takes the whole width and the feed column steps aside (the desktop "open the graph").
   const [wide, setWide] = useState(false);
+  // The handshake block sits in the column; with the column hidden it moves over the scene
+  const [chipsRef, chipsHeight] = useBoxMetrics<HTMLElement>(!empty && wide);
   const toggleWide = () => {
     setWide((value) => !value);
     // Refit once the canvas has its new size.
@@ -1056,7 +1077,16 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
           {renderGraph(chipsHeight + 16 + LABEL_CLEARANCE, 0, exclusions)}
           {empty ? null : (
             <>
-              <RingChips ref={chipsRef} counts={counts} farLabel={farLabel} hiddenRings={hiddenRings} className="absolute start-4 top-4 z-10" />
+              {wide ? (
+                <HandshakeRows
+                  ref={chipsRef}
+                  tone="scene"
+                  counts={counts}
+                  farLabel={farLabel}
+                  hiddenRings={hiddenRings}
+                  className="absolute start-4 top-4 z-10 w-80"
+                />
+              ) : null}
               <div ref={toolbarRef} className="absolute end-4 top-4 z-10 flex flex-col gap-2">
                 <button type="button" className={GRAPH_CONTROL} aria-label={t('circle.zoomIn')} onClick={() => graphRef.current?.zoomIn()}>
                   <IconPlus className="h-5 w-5" />
@@ -1088,6 +1118,7 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
           {person ?? (
             <>
               {stats}
+              {empty ? null : <HandshakeRows counts={counts} farLabel={farLabel} hiddenRings={hiddenRings} className="mt-5" />}
               <div className="mx-1 mb-2 mt-5 flex items-baseline justify-between text-label font-bold text-ink-muted">
                 <h2>{t('circle.feed.title')}</h2>
                 {newCount > 0 ? <span>{t('circle.feed.newCount', { count: newCount })}</span> : null}

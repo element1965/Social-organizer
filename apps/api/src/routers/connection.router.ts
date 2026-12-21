@@ -306,7 +306,8 @@ export const connectionRouter = router({
     }),
 
   // No "remove connection": a confirmed acquaintance stays (owner decision 2026-12-17). People mute instead
-  // (settings.addIgnore). Account deletion and a Need author's removeJoiner still delete rows.
+  // (settings.addIgnore), also a Need author about someone who came by the Need link. Only account deletion
+  // still deletes rows.
 
   growthHistory: protectedProcedure.query(async ({ ctx }) => {
     // Get user's registration date to show full history from day 1

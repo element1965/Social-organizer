@@ -186,9 +186,9 @@ export function NeedScreen({ cast, shortfall, mine }: { cast: Cast; shortfall: n
   const { t, i18n } = useTranslation();
   const opened = useMemo(() => new Date(Date.now() - DEMO_OPENED_AGO_MS), []);
   const people: ParticipantRow[] = [
-    { id: 'you', userId: 'you', name: t('common.you'), photoUrl: null, amount: mine, paid: false, subtitle: t('collection.youLower'), mine: true, joinedViaLink: false },
-    { id: 'tom', userId: 'tom', name: cast.tom, photoUrl: null, amount: DEMO_TOM_AMOUNT, paid: false, subtitle: t('collection.firstHandshake'), mine: false, joinedViaLink: false },
-    { id: 'emma', userId: 'emma', name: cast.emma, photoUrl: null, amount: DEMO_EMMA_AMOUNT, paid: false, subtitle: t('collection.inNetwork'), mine: false, joinedViaLink: false },
+    { id: 'you', userId: 'you', name: t('common.you'), photoUrl: null, amount: mine, paid: false, subtitle: t('collection.youLower'), mine: true },
+    { id: 'tom', userId: 'tom', name: cast.tom, photoUrl: null, amount: DEMO_TOM_AMOUNT, paid: false, subtitle: t('collection.firstHandshake'), mine: false },
+    { id: 'emma', userId: 'emma', name: cast.emma, photoUrl: null, amount: DEMO_EMMA_AMOUNT, paid: false, subtitle: t('collection.inNetwork'), mine: false },
   ];
   return (
     <Screen

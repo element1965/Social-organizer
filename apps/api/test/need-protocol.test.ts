@@ -1734,26 +1734,6 @@ describe('Need participant visibility', () => {
     },
   );
 
-  it('reports that a connection changed when a joiner is already gone', async () => {
-    const [author, member] = ['remove-race-author', 'remove-race-member'];
-    await db.user.createMany({ data: [author, member].map((id) => ({ id, name: id })) });
-    const need = await db.collection.create({ data: { creatorId: author, type: 'EMERGENCY', chatLink: 'https://example.com/chat' } });
-    const connection = await db.connection.create({ data: { userAId: author, userBId: member, viaCollectionId: need.id } });
-    const find = db.connection.findUnique.bind(db.connection);
-    const snapshot = vi.spyOn(db.connection, 'findUnique').mockImplementationOnce((args) =>
-      find(args).then(async (value) => {
-        await db.connection.delete({ where: { id: connection.id } });
-        return value;
-      }) as ReturnType<typeof find>,
-    );
-    try {
-      await expect(caller(author).collection.removeJoiner({ collectionId: need.id, userId: member }))
-        .rejects.toMatchObject({ code: 'CONFLICT' });
-    } finally {
-      snapshot.mockRestore();
-    }
-  });
-
   it('creates one closure notice per person even if they received multiple waves', async () => {
     const [author, member, other] = ['close-notices-author', 'close-notices-member', 'close-notices-other'];
     await db.user.createMany({ data: [author, member, other].map((id) => ({ id, name: id })) });

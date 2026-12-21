@@ -1,6 +1,6 @@
 import type { PrismaClient } from '@so/db';
 import { sendPendingNotification } from './notification.service.js';
-import { livePendingWhere, lockConnectionPair, openConnectionRequest } from './connection-request.service.js';
+import { liveInvitationAt, livePendingWhere, lockConnectionPair, openConnectionRequest } from './connection-request.service.js';
 import { transactionWithRetry } from '../lib/tx-retry.js';
 import { legacySlugInvites } from '../deployment.js';
 
@@ -9,13 +9,14 @@ import { legacySlugInvites } from '../deployment.js';
  * Mirrors invite.accept resolution: single-use InviteLink → userId → referralSlug.
  */
 async function resolveInviterId(
-  db: PrismaClient, token: string, userId: string,
-): Promise<{ inviterId: string; inviteId?: string } | null> {
-  const invite = await db.inviteLink.findUnique({ where: { token }, select: { id: true, inviterId: true, usedById: true } });
+  db: PrismaClient, token: string,
+): Promise<{ inviterId: string; inviteId?: string; invitedAt?: Date | null } | null> {
+  const invite = await db.inviteLink.findUnique({ where: { token }, select: { id: true, inviterId: true, usedById: true, createdAt: true, expiresAt: true } });
   if (invite) {
-    // A one-time token someone else used is spent
-    if (invite.usedById && invite.usedById !== userId) return null;
-    return { inviterId: invite.inviterId, inviteId: invite.id };
+    // A used one-time token is spent, also for the person who used it: their request through it was already
+    // made (invite.accept answers such a replay itself), and a declined sender must not reopen it with /start
+    if (invite.usedById) return null;
+    return { inviterId: invite.inviterId, inviteId: invite.id, invitedAt: liveInvitationAt(invite) };
   }
   if (!legacySlugInvites()) return null;
   const byId = await db.user.findUnique({ where: { id: token }, select: { id: true } });
@@ -49,11 +50,11 @@ export async function applyBotStartInvite(
   const token = botStart?.inviteToken;
   if (!token) return;
 
-  const resolved = await resolveInviterId(db, token, userId);
+  const resolved = await resolveInviterId(db, token);
   // Consume the token so it is not re-applied on every login
   await db.botStart.update({ where: { chatId }, data: { inviteToken: null } }).catch(() => {});
   if (!resolved || resolved.inviterId === userId) return;
-  const { inviterId, inviteId } = resolved;
+  const { inviterId, inviteId, invitedAt } = resolved;
 
   const [userAId, userBId] = [userId, inviterId].sort() as [string, string];
   const connected = await db.connection.findUnique({
@@ -87,8 +88,9 @@ export async function applyBotStartInvite(
       });
       if (claimed.count === 0) return null;
     }
-    // The inviter's own one-time link is their new invitation; an old reusable link is a direct path
-    return openConnectionRequest(tx, userId, inviterId, 'bot', { ownerInvited: !!inviteId });
+    // The inviter's own unused one-time link is their new invitation (an earlier expired or declined request does
+    // not block it); an old reusable link is a direct path
+    return openConnectionRequest(tx, userId, inviterId, 'bot', { ownerInvitedAt: invitedAt ?? null });
   }).catch(() => null);
   if (!created) return;
 

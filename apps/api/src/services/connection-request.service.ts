@@ -288,6 +288,16 @@ export async function respondToConnectionRequest(
 /** How long a withdrawn request blocks a new one to the same person. */
 export const REQUEST_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
+/**
+ * When a one-time invitation counts as its owner's new invitation: its creation time, or null for none and for a
+ * meeting QR past its expiry (an old photographed code is a direct path, not a new invitation).
+ */
+export function liveInvitationAt(invite: { createdAt: Date; expiresAt: Date | null } | null | undefined): Date | null {
+  if (!invite) return null;
+  if (invite.expiresAt && invite.expiresAt.getTime() <= Date.now()) return null;
+  return invite.createdAt;
+}
+
 export function cooldownUntil(resolvedAt: Date | null): number {
   return resolvedAt ? resolvedAt.getTime() + REQUEST_COOLDOWN_MS : 0;
 }
@@ -297,10 +307,12 @@ export function cooldownUntil(resolvedAt: Date | null): number {
  * personal link, the bot's lost-link fallback). The caller has already checked that the two are not
  * connected and that no request between them is waiting.
  *
- * - An earlier request the person declined: not asked again (SO-45, one notice per request). CONFLICT.
+ * - An earlier request the person declined: not asked again by a direct path (SO-45, one notice per request),
+ *   CONFLICT, unless `ownerInvitedAt` is later than the decline: the person who declined has since made a new
+ *   one-time link or meeting QR (a link made before the decline does not count). They still confirm it.
  * - An earlier request withdrawn less than a day ago: TOO_MANY_REQUESTS, against send/withdraw loops.
  * - An earlier request that expired unanswered: TOO_MANY_REQUESTS for EXPIRED_REQUEST_COOLDOWN_DAYS, unless
- *   `ownerInvited` (the other person's one-time link or meeting QR).
+ *   `ownerInvitedAt` (the other person's live one-time link or meeting QR).
  * - Any other earlier row (withdrawn long ago, accepted and the connection removed since) makes room for a
  *   new row, so the request gets a new id and with it its own notification and a fresh place in the feed.
  *
@@ -314,10 +326,11 @@ export async function openConnectionRequest(
   options?: {
     viaCollectionId?: string;
     /**
-     * The request answers the other person's own one-time link or meeting QR (their new invitation), so an
-     * earlier expired request from this sender does not hold it back.
+     * Creation time of the other person's own one-time link or live meeting QR this request answers (their new
+     * invitation). It lifts the expired-request cooldown; it lifts a decline only when made after the decline.
+     * Null for a public Need link, an old reusable link or an expired QR: those are direct paths.
      */
-    ownerInvited?: boolean;
+    ownerInvitedAt?: Date | null;
   },
 ): Promise<{ id: string } | null> {
   const previous = await db.pendingConnection.findUnique({
@@ -325,10 +338,13 @@ export async function openConnectionRequest(
   });
   if (previous?.status === 'PENDING' && !isExpiredPending(previous)) return null;
   // The sender's earlier request expired unanswered: no new one by a direct path until the cooldown is over
-  if (previous?.status === 'PENDING' && !options?.ownerInvited && expiredCooldownUntil(previous) > Date.now()) {
+  const ownerInvitedAt = options?.ownerInvitedAt ?? null;
+  if (previous?.status === 'PENDING' && !ownerInvitedAt && expiredCooldownUntil(previous) > Date.now()) {
     throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: REQUEST_ERRORS.expiredCooldown });
   }
-  if (previous?.status === 'REJECTED') {
+  // Declined: only the other person's own new invitation opens a new request (they confirm it as usual)
+  const declinedAt = previous?.resolvedAt ?? previous?.createdAt;
+  if (previous?.status === 'REJECTED' && !(ownerInvitedAt && declinedAt && ownerInvitedAt.getTime() >= declinedAt.getTime())) {
     throw new TRPCError({ code: 'CONFLICT', message: 'Request declined' });
   }
   if (previous?.status === 'CANCELLED' && cooldownUntil(previous.resolvedAt) > Date.now()) {

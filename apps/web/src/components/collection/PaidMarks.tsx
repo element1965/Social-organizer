@@ -293,7 +293,6 @@ export function MarkableParticipantList({
   cycleNumber,
   people: rows,
   onPerson,
-  onRemove,
   onSaved,
   onCloseCollection,
   emptyAction,
@@ -302,7 +301,6 @@ export function MarkableParticipantList({
   cycleNumber: number;
   people: ParticipantRow[];
   onPerson: (userId: string) => void;
-  onRemove: (row: ParticipantRow) => void;
   onSaved: () => void;
   /** Opens the "close the collection" confirmation; offered once every transfer is marked. */
   onCloseCollection: () => void;
@@ -325,7 +323,6 @@ export function MarkableParticipantList({
         showPaid
         onPerson={onPerson}
         onPaid={marks.toggle}
-        onRemove={onRemove}
         onMarkMany={() => setSheetCycle(cycleNumber)}
         emptyAction={emptyAction}
       />
