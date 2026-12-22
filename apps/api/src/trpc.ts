@@ -1,12 +1,15 @@
 import { initTRPC, TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import type { Context } from './context.js';
+import { IS_PRODUCTION } from './deployment.js';
 import { SKILLS_FEATURE_ENABLED } from './services/mvp-scope.js';
 import { touchUser } from './services/activity.service.js';
 import { hit, MINUTE } from './services/rate-limit.service.js';
 import { issuedBeforeEmailProof } from './services/auth.service.js';
 
 const t = initTRPC.context<Context>().create({
+  // Stack traces stay out of the live server's answers
+  isDev: !IS_PRODUCTION,
   // Additive error data, so older clients keep working: ACCOUNT_EXISTS_OTHER_METHOD carries the masked e-mail
   // of the existing account ("an•••@gmail.com") for the account-linking screen. Never the full address.
   // An input that fails the procedure's schema (BAD_REQUEST caused by a ZodError) carries `invalidFields`: the

@@ -8,6 +8,11 @@ import {
   DEFAULT_WEB_APP_URL,
 } from '@so/shared';
 
+/**
+ * Whether this is the live server. Railway's own variable counts too: NODE_ENV comes from the build there and is
+ * missing on some deployments of the same code, which would bring back stack traces and the local mail outbox.
+ */
+export const IS_PRODUCTION = process.env.NODE_ENV === 'production' || process.env.RAILWAY_ENVIRONMENT_NAME === 'production';
 export const WEB_APP_URL = process.env.WEB_APP_URL || DEFAULT_WEB_APP_URL;
 function hostOf(url: string): string {
   try {

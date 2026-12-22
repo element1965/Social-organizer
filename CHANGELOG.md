@@ -21,6 +21,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- The live server no longer puts stack traces into its error answers on deployments where `NODE_ENV` is missing.
 - "Continue with Google" on a computer opens Google's account chooser on the first click. Before, the button was replaced by Google's own button, which had to be clicked again.
 - The Telegram bot no longer invites people to their own network when they open their own invite link; it says it is their link, as the app does.
 - "Learn more" in the bot's welcome and invite messages opens the landing in the reader's language, with a current link preview instead of an old English card.

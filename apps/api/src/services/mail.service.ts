@@ -1,6 +1,7 @@
 import { appendFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { IS_PRODUCTION as IS_PROD } from '../deployment.js';
 
 /**
  * Outgoing e-mail (SO-21 sign-in codes).
@@ -15,7 +16,6 @@ import { join } from 'node:path';
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const MAIL_FROM = process.env.MAIL_FROM || 'Social Organizer <no-reply@mail.orginizer.com>';
-const IS_PROD = process.env.NODE_ENV === 'production';
 const DEV_OUTBOX = process.env.DEV_MAIL_OUTBOX || join(tmpdir(), 'so-dev-mail.log');
 const LOG_TO_STDOUT = process.env.MAIL_LOG_TO_STDOUT === '1';
 
