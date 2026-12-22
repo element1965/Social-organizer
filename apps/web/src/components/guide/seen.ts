@@ -32,24 +32,29 @@ export function useGuideSeen(): { start: boolean; joined: boolean } | null {
 }
 
 /**
- * Records a route as seen: at once in memory and on this device, then on the server. A save that failed (no
- * connection) is sent again the next time the app opens, so the guide never comes back because of it.
+ * A save that failed (no connection) is sent again the next time the app opens, so the guide never comes back because
+ * of it on another device. Belongs in the gate: with the last route seen, nothing else of the guide is loaded.
  */
+export function useResendGuideSeen(): void {
+  const userId = useAuth((s) => s.userId);
+  const { mutate: send } = trpc.user.markGuideSeen.useMutation({ meta: { notifyOnError: false }, retry: 2 });
+  const me = trpc.user.me.useQuery();
+  const done = useRef<string | null>(null);
+  useEffect(() => {
+    if (!me.data || !userId || done.current === userId) return;
+    done.current = userId;
+    for (const route of ['start', 'joined'] as const) {
+      if (me.data[COLUMN[route]] === null && seenHere(userId, route)) send({ route });
+    }
+  }, [me.data, userId, send]);
+}
+
+/** Records a route as seen: at once in memory and on this device, then on the server (see useResendGuideSeen). */
 export function useMarkGuideSeen(): (route: GuideRoute) => void {
   const userId = useAuth((s) => s.userId);
   const utils = trpc.useUtils();
   const mark = trpc.user.markGuideSeen.useMutation({ meta: { notifyOnError: false }, retry: 2 });
   const send = mark.mutate;
-
-  const me = trpc.user.me.useQuery();
-  const resent = useRef(false);
-  useEffect(() => {
-    if (!me.data || resent.current) return;
-    resent.current = true;
-    for (const route of ['start', 'joined'] as const) {
-      if (me.data[COLUMN[route]] === null && seenHere(userId, route)) send({ route });
-    }
-  }, [me.data, userId, send]);
 
   return useCallback((route) => {
     try {

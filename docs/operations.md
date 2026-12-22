@@ -14,7 +14,7 @@ The API serves the site icons, web manifest and robots.txt from the built web fi
 
 The production operator applies [the landing campaign migration](../packages/db/prisma/migrations/20261119120000_landing_campaign/migration.sql) before deploying the landing changes. It adds daily counters and optional signup attribution.
 
-Apply [the guide migration](../packages/db/prisma/migrations/20261222120000_guide_seen/migration.sql) before deploying the API that has `user.markGuideSeen`: `user.me` and every other full read of a user select its two columns. Everyone who has an account at that moment counts as having seen the in-app guide. The previous API and web ignore the columns, so it is safe to apply early.
+Apply [the guide migration](../packages/db/prisma/migrations/20261222120000_guide_seen/migration.sql) before deploying the API that has `user.markGuideSeen`: `user.me` and every other full read of a user select its two columns. Everyone who has an account at that moment counts as having seen the in-app guide. The previous API and web ignore the columns. Apply it right before the deploy: people who register in between get the guide after the old intro.
 
 ### Landing campaign counters
 

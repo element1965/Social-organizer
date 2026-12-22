@@ -39,6 +39,7 @@ import { JoinCard } from '../components/circle/JoinCard';
 import { firstConnectionCount } from '../components/circle/first-connection';
 import { GetAppCard } from '../components/app/GetApp';
 import { useGuide } from '../components/guide/store';
+import { isCovered } from '../components/guide/anchors';
 import { useGuideSeen } from '../components/guide/seen';
 import { useCircleNetwork } from '../components/circle/network';
 import { IconAim, IconFit, IconMinus, IconPlus, IconShrink, IconUp } from '../components/circle/icons';
@@ -281,7 +282,7 @@ export function CirclePage() {
   useEffect(() => {
     if (layer === 'feed') return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || document.querySelector('[role="dialog"]')) return;
+      if (event.key !== 'Escape' || isCovered()) return;
       if (layer === 'person') closeCard();
       else openLayer('feed');
     };

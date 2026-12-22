@@ -15,6 +15,7 @@ const DIM_ALONE_MS = 1200;
 /** The step does not fit the screen for this long: the overlay goes (shorter gaps are a screen changing). */
 const UNFIT_MS = 180;
 const GIVE_UP_MS = 8000;
+const IDLE_MS = 150;
 const CORNER = 16;
 /** Base size of the scaled dim panels. */
 const PANEL = 100;
@@ -81,6 +82,7 @@ export function GuideOverlay(props: OverlayProps) {
     let stepKey = '';
     let clip: Clip | null = null;
     let covered = false;
+    let idle = 0;
     let unfitSince = 0;
     let missingSince = 0;
     let reported = 0;
@@ -168,6 +170,10 @@ export function GuideOverlay(props: OverlayProps) {
           bubbleAt = null;
           missingSince = 0;
           arrived = false;
+          // Nothing to draw: look again a few times a second instead of on every frame
+          cancelAnimationFrame(frame);
+          count = 0;
+          idle = window.setTimeout(() => { frame = requestAnimationFrame(tick); }, IDLE_MS);
         }
         return;
       }
@@ -275,7 +281,10 @@ export function GuideOverlay(props: OverlayProps) {
       show(true);
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(idle);
+    };
   }, []);
 
   // Each step is read out: the focus goes to its card (a new element per step)

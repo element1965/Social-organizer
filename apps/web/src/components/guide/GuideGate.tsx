@@ -1,6 +1,6 @@
 import { lazy, Suspense, useLayoutEffect, useRef } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
-import { useGuideSeen } from './seen';
+import { useGuideSeen, useResendGuideSeen } from './seen';
 import { useGuide } from './store';
 
 // Without its code (no connection) the app simply goes on without hints
@@ -16,6 +16,7 @@ const historyIndex = () => (window.history.state as { idx?: number } | null)?.id
 /** In the shell on every screen; loads the guide only for someone who has a route ahead or asked for it again. */
 export function GuideGate() {
   const seen = useGuideSeen();
+  useResendGuideSeen();
   const active = useGuide((s) => s.asked || s.run != null || s.closing);
 
   // Back (or Forward) through an entry the guide left behind goes straight past it

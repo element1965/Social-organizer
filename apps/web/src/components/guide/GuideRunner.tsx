@@ -68,7 +68,9 @@ export default function GuideRunner() {
   const closing = useGuide((s) => s.closing);
 
   const here = useMemo(() => hereFrom(location.pathname, location.search, phone), [location.pathname, location.search, phone]);
-  const wanted = here.path === '/' || run != null;
+  // A reload in the middle goes on from its screen, which need not be home
+  const resumed = useMemo(() => loadProgress(userId) != null, [userId]);
+  const wanted = here.path === '/' || run != null || resumed;
 
   /* ----- what the choice of a route depends on (the queries the Circle reads as well) ----- */
 
@@ -95,12 +97,17 @@ export default function GuideRunner() {
   // Someone waits for an answer: that comes first, and the guide steps aside until it is given
   const asking = (incoming.data ?? []).filter((item) => !run?.known.includes(item.id));
   // The new person's network is on the scene, so the first step has something to show. A replay does not wait for
-  // them: in a large network the graph may leave the oldest acquaintance out.
-  const sceneReady = route !== 'joined' || asked || (first != null && (slice.data?.nodes.some((node) => node.id === first.userId) ?? false));
+  // them: in a large network the graph may leave the oldest acquaintance out. Nor does anyone wait for a graph that
+  // failed or has settled without that person: until this route is seen, the first-connection sheet stays away too.
+  const sceneReady = route !== 'joined' || asked || slice.isError
+    || (first != null && (slice.data?.nodes.some((node) => node.id === first.userId) ?? false))
+    || (slice.isSuccess && !slice.isFetching);
+  // This route takes the place of the first-connection sheet, so it has to know whether that one is still waiting
+  const milestonesReady = route !== 'joined' || asked || milestones.isSuccess || milestones.isError;
   const startPlan = useMemo(() => (route ? planFor(route, { phone, people: true }) : []), [route, phone]);
   const saved = route && !asked ? readProgress(loadProgress(userId), route) : null;
   const begin = route ? startIndex(route, startPlan, saved, here) : null;
-  const ready = !run && !closing && !offline && route != null && begin != null && incoming.isSuccess && sceneReady
+  const ready = !run && !closing && !offline && route != null && begin != null && incoming.isSuccess && sceneReady && milestonesReady
     && (asked || incoming.data.length === 0);
 
   const go = useCallback((key: StepKey) => {
@@ -115,16 +122,21 @@ export default function GuideRunner() {
     onSuccess: () => void utils.milestone.list.invalidate(),
   });
 
+  // The first-connection sheet does not follow this route, also when its milestone is reported only while the route is on
+  const sheetWaits = run?.route === 'joined'
+    && (milestones.data?.items.some((item) => item.kind === 'FIRST_CONNECTION' && item.achievedAt && !item.seen) ?? false);
+  const markFirst = markMilestone.mutate;
+  useEffect(() => {
+    if (sheetWaits) markFirst({ kind: 'FIRST_CONNECTION' });
+  }, [sheetWaits, markFirst]);
+
   const start = () => {
     if (!route || begin == null) return;
     const key = startPlan[begin]!.key;
     useGuide.setState({ asked: false, run: { route, key, known: asked ? (incoming.data ?? []).map((item) => item.id) : [] } });
     saveProgress(userId, `${route}:${key}`);
     if (route === 'joined') {
-      // This route takes the place of the first-connection sheet, and says what the "joining" card says
-      if (milestones.data?.items.some((item) => item.kind === 'FIRST_CONNECTION' && item.achievedAt && !item.seen)) {
-        markMilestone.mutate({ kind: 'FIRST_CONNECTION' });
-      }
+      // This route says what the "joining" card says
       useJoining.getState().clear();
     }
     // An entry of its own, so Back closes the guide and leaves the person on the same screen. Not over an open graph
@@ -205,10 +217,11 @@ export default function GuideRunner() {
     else if (next !== index) go(plan[next]!.key);
   }, [location.key, navigation, run, plan, index, here, finish, go]);
 
-  // Telegram's own Back button. The open graph layer has one of its own (CirclePage), which leads here as a Back.
+  // Telegram's own Back button, on the home screen only. The open graph layer has one of its own (CirclePage), which
+  // leads here as a Back; so do the inner screens (useTelegramBackButton), and the other tabs have none.
   const leaveRef = useRef(leave);
   useLayoutEffect(() => { leaveRef.current = leave; });
-  const telegramBack = run != null && here.layer === 'feed' && isTelegramWebApp();
+  const telegramBack = run != null && here.path === '/' && here.layer === 'feed' && isTelegramWebApp();
   useEffect(() => {
     if (!telegramBack) return;
     const back = () => leaveRef.current();
