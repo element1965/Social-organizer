@@ -221,7 +221,7 @@ export function GroupsPage() {
           {arr('groups.honest.list').map((line) => (
             <li key={line}>{line}</li>
           ))}
-          <li>{t('landing.v2.join.safe', { bot: '@' + TELEGRAM_BOT_USERNAME })}</li>
+          <li>{t('landing.contact.safe', { bot: '@' + TELEGRAM_BOT_USERNAME })}</li>
         </ul>
       </Reveal>
 
@@ -240,7 +240,7 @@ export function GroupsPage() {
           </Link>
         )}
         <a className="site-btn secondary" href={TEAM_URL} target="_blank" rel="noopener noreferrer">
-          {t('landing.v2.join.cta')}
+          {t('landing.contact.cta')}
         </a>
       </Reveal>
     </SitePage>

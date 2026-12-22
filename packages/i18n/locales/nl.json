@@ -749,203 +749,18 @@
       "qrText": "Richt je camera: de juiste winkel gaat open.",
       "qrAria": "QR-code met een link naar de app"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: een netwerk van mensen die je kent",
-        "description": "Een netwerk van mensen die elkaar persoonlijk kennen. Zit iemand in de problemen, dan kunnen veel mensen meedoen."
-      },
-      "nav": {
-        "label": "Onderdelen",
-        "how": "Hoe het werkt",
-        "grow": "Hoe het groeit",
-        "join": "Meedoen",
-        "faq": "Vragen",
-        "signin": "Inloggen"
-      },
-      "motion": {
-        "pause": "Animatie pauzeren",
-        "play": "Animatie afspelen",
-        "paused": "Animatie gepauzeerd"
-      },
-      "hero": {
-        "title": "De wereld is kleiner dan je denkt.",
-        "lead": "In Social Organizer komen mensen samen die elkaar persoonlijk kennen. Zit iemand in de problemen, dan horen de eigen kennissen het eerst, daarna hun kennissen.",
-        "cta": "Bouw je netwerk",
-        "how": "Hoe het werkt",
-        "facts": "Gratis · geen commissie · <code>open source</code>"
-      },
-      "story": {
-        "sceneAria": "Een zwerm spreeuwen: elke vogel staat voor een persoon in het netwerk",
-        "railAria": "Hoofdstukken van het verhaal",
-        "b1": {
-          "label": "Spreeuwen",
-          "say": "Een spreeuw let maar op zes of zeven buren, en toch vliegt een zwerm van duizenden als één geheel."
-        },
-        "b2": {
-          "say": "Mensen zijn op dezelfde manier verbonden.",
-          "stat": "handdrukken scheidden in 2016 gemiddeld twee willekeurige Facebook-gebruikers: er zaten minder dan vier mensen tussen. <study>Het onderzoek</study>"
-        },
-        "b3": {
-          "label": "1 · Een netwerk van kennissen",
-          "say": "Je nodigt iemand uit die je persoonlijk kent, en jullie bevestigen allebei dat jullie elkaar kennen.",
-          "late": "Daarna nodigt die persoon de eigen kennissen uit."
-        },
-        "b4": {
-          "label": "2 · Een behoefte",
-          "say": "Stel: Sanne is haar baan kwijt en over een week moet de huur betaald worden. Ze komt {{shortfall}} tekort.",
-          "late": "Sanne meldt een behoefte en voegt een link naar een chat toe. Bij een behoefte van {{shortfall}} krijgen maximaal {{reach}} mensen bericht, te beginnen bij de mensen die Sanne zelf kent."
-        },
-        "b5": {
-          "label": "3 · Ieder beslist zelf",
-          "say": "Jij kent Jeroen, en Jeroen kent Sanne. Je ziet deze keten en kunt Jeroen vragen wat er is gebeurd.",
-          "late": "Of je meedoet, kies je zelf."
-        },
-        "b6": {
-          "label": "4 · Van velen een beetje",
-          "say": "Wie wil meedoen, noemt een bedrag vanaf {{min}}. Jij noemt {{mine}}.",
-          "late": "Dat is een intentie, je betaalt nu niets. Zolang de behoefte open is, kun je het bedrag wijzigen of je deelname intrekken."
-        },
-        "b7": {
-          "label": "5 · Rechtstreeks afspreken",
-          "say": "Sanne en de deelnemers bespreken alles in de chat. Lotte schrijft dat ze in de winkel waar zij werkt iemand zoeken.",
-          "late": "Gaat het om geld, dan dragen mensen het zelf over. Er loopt nooit geld via de app."
-        },
-        "b8": {
-          "label": "Jij",
-          "say": "Morgen sta jij misschien op de plek van Sanne.",
-          "late": "Dan horen jouw kennissen als eersten over je behoefte."
-        },
-        "b9": {
-          "label": "In de app",
-          "say": "Zo ziet je netwerk eruit in de app: jij in het midden, om je heen je kennissen, verder weg hun kennissen.",
-          "late": "Meldt iemand een behoefte, dan zie je de keten van bekenden die van die persoon naar jou loopt."
-        },
-        "rail": {
-          "1": "Zwerm",
-          "3": "Netwerk",
-          "4": "Behoefte",
-          "5": "Keuze",
-          "6": "Deelname",
-          "7": "Chat",
-          "8": "Jij",
-          "9": "App"
-        },
-        "tags": {
-          "you": "Jij"
-        },
-        "hud": {
-          "reached_one": "persoon heeft van de behoefte gehoord",
-          "reached_other": "mensen hebben van de behoefte gehoord",
-          "reported": "van {{shortfall}} genoemd",
-          "people_one": "deelnemer",
-          "people_other": "deelnemers"
-        },
-        "cast": {
-          "asker": "Sanne",
-          "mediator": "Jeroen",
-          "supporter": "Lotte",
-          "newcomer": "Noor",
-          "friend1": "Eva",
-          "friend2": "Daan",
-          "friend3": "Nina",
-          "friend4": "Bram"
-        }
-      },
-      "app": {
-        "title": "De app zelf",
-        "circle": "Je netwerk: de mensen die je kent en de mensen die zij kennen. De behoefte van Sanne bereikt je via Jeroen.",
-        "circleSubtitle": "Behoefte · via Jeroen",
-        "need": "De Behoefte van Sanne: je meldt jouw deel, en de deelnemers spreken af in hun eigen chat.",
-        "add": "Hier begint het: stuur je link of laat je QR zien aan mensen die je persoonlijk kent."
-      },
-      "grow": {
-        "title": "Hoe het netwerk groeit",
-        "text": "Iedereen voegt de mensen toe die ze persoonlijk kennen. Stel in hoeveel dat er gemiddeld zijn en kijk hoeveel mensen maar een paar handdrukken van je verwijderd zijn.",
-        "canvasAria": "Groeimodel van het netwerk: vanuit één persoon lopen verbindingen naar mensen die diegene kent",
-        "slider": "Iedereen voegt gemiddeld toe:",
-        "unit_one": "bekende",
-        "unit_other": "bekenden",
-        "statPeople_one": "persoon in het netwerk",
-        "statPeople_other": "mensen in het netwerk",
-        "statWaves_one": "handdruk",
-        "statWaves_other": "handdrukken",
-        "insight": "Met zo’n 30 bekenden per persoon groeit het netwerk exponentieel: na slechts drie handdrukken telt het al tienduizenden mensen. In zo’n netwerk loont deelname: als jij het moeilijk krijgt, zijn er mensen die kunnen reageren.",
-        "full": "Vanaf hier begrenst de omvang van echte gemeenschappen de groei",
-        "restart": "Opnieuw beginnen",
-        "hint": "Tik op het model om bij iemand anders te beginnen",
-        "note": "Dit is een vereenvoudigd model. In het echt hebben mensen veel gemeenschappelijke kennissen, dus elke handdruk voegt minder nieuwe mensen toe.",
-        "axisX": "handdrukken",
-        "axisY": "mensen"
-      },
-      "next": {
-        "label": "Vooruitblik",
-        "title": "Deelname vanaf {{min}} is pas het begin",
-        "text": "Nu verdelen mensen in het netwerk het benodigde bedrag over velen: ieder noemt een eigen deel. Op termijn willen we dat mensen via het netwerk van kennissen een aanbevolen vakman vinden, partners voor een gezamenlijk project, gelijkgestemden voor hun eigen initiatief, en dat ze, net als nu, rechtstreeks met elkaar afspraken maken.",
-        "now": "Nu",
-        "later": "Later",
-        "need": "Behoefte",
-        "participation": "Deelname",
-        "tradesperson": "Een aanbevolen vakman",
-        "project": "Een gezamenlijk project"
-      },
-      "join": {
-        "label": "Experiment",
-        "title": "Doe mee aan het experiment",
-        "text": "De app en de theorie zijn er al. Nu moeten ze in de praktijk worden getest, en daar zijn mensen voor nodig.",
-        "now": "mensen met connecties in het netwerk op 13 november 2026",
-        "cta": "Schrijf naar het team",
-        "share": "Delen",
-        "shared": "Link gekopieerd",
-        "safe": "Het team antwoordt alleen vanuit {{bot}} en vraagt nooit om geld, inlogcodes of kaartgegevens.",
-        "w1Title": "Bouw een netwerk in je gemeenschap",
-        "w1": "Heb je een eigen gemeenschap, probeer de app daar dan uit. We helpen je om hem uit te leggen in de woorden die ze daar gebruiken.",
-        "w2Title": "Vertel anderen over het project",
-        "w2": "Stuur deze pagina naar mensen voor wie het iets kan betekenen, of schrijf zelf over Social Organizer.",
-        "w3Title": "Help mee met het onderzoek of de code",
-        "w3": "De theorie staat in <report>het onderzoeksrapport</report>, en de code is openbaar op <code>GitHub</code>. Help de theorie te testen of werk mee aan de app.",
-        "selectLink": "Kopieer de link uit het veld hieronder.",
-        "nowLive_one": "persoon met connecties in het netwerk",
-        "nowLive_other": "mensen met connecties in het netwerk"
-      },
-      "faq": {
-        "title": "Vragen",
-        "q1": "Wie zorgt ervoor dat mensen hun woord houden?",
-        "a1": "Er zijn geen tussenpersonen. Je bepaalt zelf met wie je zaken doet en ziet hoe die persoon eerder actief was in het netwerk. Door mee te doen bouw je zelf ook een geschiedenis op.",
-        "q2": "Is dit een verzekering of een fonds?",
-        "a2": "Nee. Niemand betaalt vooraf en niemand belooft een uitkering. Er is geen gezamenlijke pot en geen penningmeester.",
-        "q3": "Is dit een inzamelingsactie?",
-        "a3": "Nee. Een behoefte bereikt alleen mensen die via kennissen met de indiener verbonden zijn, en de volgende keer ben jij misschien degene die vraagt.",
-        "q4": "Is dit een piramidespel?",
-        "a4": "Nee. Niemand betaalt om mee te doen en niemand verdient aan uitnodigingen.",
-        "q6": "Welke gegevens bewaren jullie?",
-        "data": {
-          "account": "We bewaren account- en profielgegevens zoals je naam, e-mailadres, gegevens die je account bij de inlogdienst identificeren en wat je zelf toevoegt, zoals een foto, telefoonnummer of locatie.",
-          "activity": "We bewaren je instellingen, zoals taal en thema, je uitnodigings- en verbindingsgeschiedenis, gemelde behoeften, deelname en de bedragen die je als voornemen opgeeft.",
-          "notifications": "Ook bewaren we inlogcodes, gegevens voor meldingen en je meldingsgeschiedenis, en klachten of supportberichten die je stuurt.",
-          "money": "De app verwerkt geen geld en vraagt geen kaart- of bankgegevens."
-        }
-      },
-      "start": {
-        "label": "De app",
-        "title": "Doe mee via een uitnodiging van een bekende of begin je eigen netwerk op te bouwen",
-        "text": "Bouw je netwerk liever vooraf op: op een moeilijke dag heb je er de tijd noch de energie voor.",
-        "s1": "Open een link van iemand die je kent, of log zelf in met Google, Apple, Telegram of een code per e-mail. Een wachtwoord is niet nodig.",
-        "s2": "Voeg mensen toe die je persoonlijk kent: met een link, een QR-code of door jullie telefoons naast elkaar te schudden.",
-        "qr": "Richt de camera van je telefoon hierop, dan gaat de juiste winkel open.",
-        "playTop": "Ontdek het op",
-        "play": "Google Play",
-        "iosTop": "Download in de",
-        "ios": "App Store",
-        "webTop": "Openen",
-        "web": "in de browser",
-        "tgTop": "Openen in",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · een gratis opensourceproject",
-        "credits": "Illustraties gemaakt met AI · Iconen: {{icons}}",
-        "links": "Links"
-      }
+    "motion": {
+      "play": "Animatie afspelen",
+      "pause": "Animatie pauzeren"
+    },
+    "people": {
+      "now": "mensen met connecties in het netwerk op 13 november 2026",
+      "nowLive_one": "persoon met connecties in het netwerk",
+      "nowLive_other": "mensen met connecties in het netwerk"
+    },
+    "contact": {
+      "cta": "Schrijf naar het team",
+      "safe": "Het team antwoordt alleen vanuit {{bot}} en vraagt nooit om geld, inlogcodes of kaartgegevens."
     }
   },
   "how": {
@@ -977,17 +792,17 @@
       "title": "Een pad via mensen die je kent",
       "lead": "Een behoefte bereikt zoveel mensen als het bedrag in dollars, de dichtstbijzijnde handdrukken eerst. Je ziet alleen behoeften die via mensen die je kent een pad naar jou hebben. Tik op een persoon.",
       "says": [
-        "<b>Sanne</b> meldt een behoefte. Jij kent haar niet.",
-        "<b>Jeroen</b>, je broer, kent Sanne. Daarom ontvangt hij haar bericht.",
-        "<b>Jij</b> ontvangt het bericht omdat je Jeroen kent. Of je deelneemt, bepaal je zelf."
+        "<b>Iemand die je niet kent</b> meldt een behoefte.",
+        "<b>Een bekende van jou</b> kent de afzender persoonlijk en krijgt daarom het bericht.",
+        "Via die bekende komt het bericht ook bij <b>jou</b> terecht. Je kiest zelf of je meedoet."
       ]
     },
     "join": {
       "title": "Het begint bij iemand die je kent",
       "lead": "Het netwerk groeit alleen via mensen die elkaar kennen: iemand sluit zich aan via jouw link, en jij bevestigt de kennismaking.",
       "says": [
-        "Noor opent je link en logt in. <b>Dit is nog geen verbinding:</b> je krijgt een melding met de vraag of je haar kent.",
-        "Je bevestigt: ja, we kennen elkaar. <b>Noor is nu een van je directe contacten in het netwerk.</b>"
+        "Iemand opent je link en logt in. Je krijgt een pushmelding. <b>Jullie zijn nog niet verbonden.</b>",
+        "Je bevestigt dat jullie elkaar persoonlijk kennen. <b>Nu zijn jullie één handdruk van elkaar verwijderd.</b>"
       ]
     },
     "cta": {
@@ -1012,14 +827,14 @@
       },
       "chain": {
         "askerSub": "heeft {{amount}} nodig",
-        "mediatorSub": "je broer",
+        "mediatorSub": "kent jullie beiden",
         "you": "Jij",
         "youSub": "jij beslist",
         "aria": "Pad van een bericht"
       },
       "join": {
         "newcomerSub": [
-          "kwam via de link",
+          "via je link",
           "1e handdruk"
         ],
         "you": "Jij",
@@ -1054,6 +869,11 @@
         "onTable": "delen op tafel",
         "takes": "{{name}} neemt het",
         "aria": "Hui-tafel"
+      },
+      "cast": {
+        "author": "Afzender",
+        "mediator": "Een bekende",
+        "newcomer": "Nieuwkomer"
       }
     },
     "backToInvite": "Terug naar de uitnodiging",
@@ -1883,6 +1703,99 @@
     "connectionInvited": {
       "title": "Uitnodiging geaccepteerd",
       "body": "{{name}} heeft je uitnodiging geaccepteerd. Bevestig dat jullie elkaar kennen."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | Een gemeenschap van bekenden en hun bekenden",
+      "description": "Nodig mensen uit die je persoonlijk kent. In het netwerk zie je via wie je met anderen verbonden bent. Je kiest zelf wat je samen doet en overlegt rechtstreeks."
+    },
+    "hero": {
+      "title": "Een gemeenschap van bekenden en hun bekenden",
+      "lead": "Mensen die elkaar persoonlijk kennen, spreken rechtstreeks af wat ze samen gaan doen en helpen elkaar in nood. De gemeenschap is van niemand.",
+      "ctaWeb": "Open in je browser"
+    },
+    "grow": {
+      "title": "Zo groeit je netwerk",
+      "b1": {
+        "title": "Jij",
+        "text": "Je stuurt een persoonlijke uitnodigingslink naar iemand die je kent."
+      },
+      "b2": {
+        "title": "1e handdruk",
+        "text": "Zodra jullie allebei bevestigen dat je elkaar persoonlijk kent, wordt de verbinding in het netwerk opgeslagen."
+      },
+      "b3": {
+        "title": "2e handdruk",
+        "text": "Dit zijn de bekenden van je bekenden, de mensen die ze zelf hebben uitgenodigd."
+      },
+      "b4": {
+        "title": "3e handdruk",
+        "text": "Dit zijn de bekenden van de mensen uit je tweede handdruk, nog een stap verder bij je vandaan."
+      },
+      "note": "Deze aantallen gelden als iedereen 50 mensen toevoegt die nog niemand anders heeft toegevoegd."
+    },
+    "together": {
+      "title": "Zo werkt de gemeenschap",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "Zo heet de gemeenschap van iedereen die via Social Organizer verbonden is. Persoonlijke contacten vormen de basis. Niemand is eigenaar of heeft de leiding."
+      },
+      "b2": {
+        "title": "Je overlegt rechtstreeks",
+        "text": "Je kunt elkaar nu al helpen in nood. Straks willen we het ook mogelijk maken om partners voor gezamenlijke projecten te vinden."
+      },
+      "kinds": {
+        "support": "Hulp in nood",
+        "craft": "Aanbevolen vakmensen",
+        "project": "Projectpartners",
+        "initiative": "Gelijkgestemden"
+      },
+      "now": "Nu mogelijk",
+      "next": "Gepland"
+    },
+    "need": {
+      "title": "Elkaar helpen in nood",
+      "b1": {
+        "title": "Meld een behoefte",
+        "text": "Vul in hoeveel je nodig hebt en voeg een link toe naar een chat in een berichtenapp naar keuze."
+      },
+      "b2": {
+        "title": "Bekenden horen het eerst",
+        "text": "Voor 300 $ krijgen maximaal 300 mensen bericht. Eerst de mensen uit je eerste handdruk, daarna die uit je tweede."
+      },
+      "b3": {
+        "title": "Deelname vanaf 1 $",
+        "text": "Iedereen ziet wie jullie met elkaar verbindt. Of je meedoet en voor welk bedrag, bepaal je zelf."
+      },
+      "b4": {
+        "title": "Deelnemerschat",
+        "text": "Jullie maken afspraken in de chat en de deelnemers maken het geld rechtstreeks naar je over, buiten de app om."
+      }
+    },
+    "facts": {
+      "title": "Veelgestelde vragen",
+      "q1": {
+        "q": "Wat kan ik nu al doen?",
+        "a": "Je kunt bevestigen wie je kent en zien via wie je met anderen verbonden bent. In nood kun je zelf een behoefte melden of reageren op de melding van iemand anders."
+      },
+      "q2": {
+        "q": "Kan ik al via bekenden een vakmens vinden?",
+        "a": "Nog niet. We willen dat je via het netwerk een aanbevolen vakmens kunt vinden of mensen die je initiatief willen steunen."
+      },
+      "q3": {
+        "q": "Gaat het geld via de app?",
+        "a": "Nee. Jullie maken het geld rechtstreeks naar elkaar over. Social Organizer ontvangt of bewaart geen geld. De app is gratis en de broncode is openbaar."
+      },
+      "q4": {
+        "q": "Is dit een verzekering?",
+        "a": "Nee. Je betaalt niets vooraf. Iedereen kiest zelf of die meedoet. Je kunt dus minder krijgen dan je nodig hebt of zelfs helemaal niets."
+      }
+    },
+    "start": {
+      "title": "Je aansluiten bij het netwerk",
+      "text": "Open de link van iemand die je kent. Nog geen uitnodiging? Begin dan je eigen netwerk.",
+      "qr": "Scan de code om de appwinkel op je telefoon te openen"
     }
   }
 }

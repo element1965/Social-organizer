@@ -15,8 +15,8 @@ export interface JoinFigureLabels {
 }
 
 export const JOIN_LABELS_RU: JoinFigureLabels = {
-  newcomer: 'Катя',
-  newcomerSub: ['вошла по ссылке', '1-е рукопожатие'],
+  newcomer: 'Новый человек',
+  newcomerSub: ['вход по ссылке', '1-е рукопожатие'],
   you: 'Вы',
   youSub: ['получили пуш', 'подтвердили'],
   link: ['ссылка', 'знакомы ✓'],

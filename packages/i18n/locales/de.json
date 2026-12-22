@@ -749,203 +749,18 @@
       "qrText": "Kamera draufhalten: Es öffnet sich der passende Store.",
       "qrAria": "QR-Code mit einem Link zur App"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: ein Netzwerk aus Menschen, die Sie kennen",
-        "description": "Ein Netzwerk aus Menschen, die sich persönlich kennen. Gerät jemand in Schwierigkeiten, können sich viele beteiligen."
-      },
-      "nav": {
-        "label": "Bereiche",
-        "how": "So funktioniert es",
-        "grow": "Wie es wächst",
-        "join": "Mitmachen",
-        "faq": "Fragen",
-        "signin": "Anmelden"
-      },
-      "motion": {
-        "pause": "Animation pausieren",
-        "play": "Animation abspielen",
-        "paused": "Animation pausiert"
-      },
-      "hero": {
-        "title": "Die Welt ist kleiner, als Sie denken.",
-        "lead": "In Social Organizer finden Menschen zusammen, die sich persönlich kennen. Steckt jemand in Schwierigkeiten, erfahren es zuerst die eigenen Bekannten, dann deren Bekannte.",
-        "cta": "Netzwerk aufbauen",
-        "how": "So funktioniert es",
-        "facts": "Kostenlos · ohne Gebühren · <code>Open Source</code>"
-      },
-      "story": {
-        "sceneAria": "Ein Starenschwarm: Jeder Vogel steht für einen Menschen im Netzwerk",
-        "railAria": "Kapitel der Geschichte",
-        "b1": {
-          "label": "Stare",
-          "say": "Ein Star achtet nur auf sechs oder sieben Nachbarn. Trotzdem fliegt ein Schwarm aus Tausenden Vögeln wie ein einziges Wesen."
-        },
-        "b2": {
-          "say": "Menschen sind auf dieselbe Weise verbunden.",
-          "stat": "Handschläge trennten 2016 im Schnitt zwei zufällige Facebook-Nutzer: Dazwischen standen weniger als vier Personen. <study>Zur Studie</study>"
-        },
-        "b3": {
-          "label": "1 · Ein Netzwerk aus Bekannten",
-          "say": "Sie laden jemanden ein, den Sie persönlich kennen, und Sie bestätigen beide die Bekanntschaft.",
-          "late": "Danach lädt diese Person ihre eigenen Bekannten ein."
-        },
-        "b4": {
-          "label": "2 · Ein Bedarf",
-          "say": "Zum Beispiel hat Julia ihre Arbeit verloren, und in einer Woche ist die Miete fällig. Ihr fehlen {{shortfall}}.",
-          "late": "Julia meldet einen Bedarf und fügt einen Link zu einem Chat hinzu. Ein Bedarf von {{shortfall}} erreicht bis zu {{reach}} Menschen, die Nächsten zuerst."
-        },
-        "b5": {
-          "label": "3 · Alle entscheiden selbst",
-          "say": "Sie kennen Markus, und Markus kennt Julia. Sie sehen diese Kette und können Markus fragen, was passiert ist.",
-          "late": "Sie entscheiden selbst, ob Sie sich beteiligen."
-        },
-        "b6": {
-          "label": "4 · Von vielen ein wenig",
-          "say": "Wer sich beteiligen möchte, nennt einen Betrag ab {{min}}. Sie nennen {{mine}}.",
-          "late": "Das ist eine Absicht, bezahlt wird jetzt nichts. Solange der Bedarf offen ist, können Sie den Betrag ändern oder Ihre Beteiligung zurückziehen."
-        },
-        "b7": {
-          "label": "5 · Direkte Absprache",
-          "say": "Julia und die Beteiligten besprechen alles im Chat. Steffi schreibt, dass bei ihr im Laden jemand gesucht wird.",
-          "late": "Geht es um Geld, übergeben die Menschen es selbst. Die App kommt mit dem Geld nie in Berührung."
-        },
-        "b8": {
-          "label": "Sie",
-          "say": "Morgen könnten Sie an Julias Stelle sein.",
-          "late": "Dann erfahren Ihre Bekannten als Erste von Ihrem Bedarf."
-        },
-        "b9": {
-          "label": "In der App",
-          "say": "So sieht Ihr Netzwerk in der App aus: Sie in der Mitte, um Sie herum Ihre Bekannten, weiter außen deren Bekannte.",
-          "late": "Wenn jemand Bedarf meldet, sehen Sie die Kette der Bekannten, die von dieser Person zu Ihnen führt."
-        },
-        "rail": {
-          "1": "Schwarm",
-          "3": "Netzwerk",
-          "4": "Bedarf",
-          "5": "Entscheidung",
-          "6": "Beteiligung",
-          "7": "Chat",
-          "8": "Sie",
-          "9": "App"
-        },
-        "tags": {
-          "you": "Sie"
-        },
-        "hud": {
-          "reached_one": "Person hat vom Bedarf erfahren",
-          "reached_other": "Personen haben vom Bedarf erfahren",
-          "reported": "von {{shortfall}} angegeben",
-          "people_one": "beteiligte Person",
-          "people_other": "Beteiligte"
-        },
-        "cast": {
-          "asker": "Julia",
-          "mediator": "Markus",
-          "supporter": "Steffi",
-          "newcomer": "Lena",
-          "friend1": "Anna",
-          "friend2": "Thomas",
-          "friend3": "Laura",
-          "friend4": "Daniel"
-        }
-      },
-      "app": {
-        "title": "Die App selbst",
-        "circle": "Ihr Netzwerk: Ihre Bekannten und deren Bekannte. Julias Bedarf erreicht Sie über Markus.",
-        "circleSubtitle": "Bedarf · über Markus",
-        "need": "Julias Bedarf: Sie melden Ihren Anteil, und die Beteiligten sprechen sich in ihrem eigenen Chat ab.",
-        "add": "Hier fängt es an: Schicken Sie Ihren Link oder zeigen Sie Ihren QR Menschen, die Sie persönlich kennen."
-      },
-      "grow": {
-        "title": "Wie das Netzwerk wächst",
-        "text": "Jeder fügt die Menschen hinzu, die er persönlich kennt. Stellen Sie ein, wie viele es im Schnitt sind, und sehen Sie, wie viele Menschen nur wenige Handschläge von Ihnen entfernt sind.",
-        "canvasAria": "Modell des Netzwerkwachstums: Von einer Person gehen Verbindungen zu ihren Bekannten aus",
-        "slider": "Jede Person fügt im Schnitt hinzu:",
-        "unit_one": "Bekannte",
-        "unit_other": "Bekannte",
-        "statPeople_one": "Mensch im Netzwerk",
-        "statPeople_other": "Menschen im Netzwerk",
-        "statWaves_one": "Handschlag",
-        "statWaves_other": "Handschläge",
-        "insight": "Ab etwa 30 Bekannten pro Person wächst das Netzwerk exponentiell: Schon nach drei Handschlägen umfasst es Zehntausende Menschen. In einem solchen Netzwerk lohnt sich die Beteiligung: Wenn Sie selbst in eine schwierige Lage geraten, gibt es Menschen, die reagieren können.",
-        "full": "Ab hier begrenzt die Größe realer Gemeinschaften das Wachstum",
-        "restart": "Neu starten",
-        "hint": "Tippen Sie auf das Modell, um bei einer anderen Person zu beginnen",
-        "note": "Das Modell ist vereinfacht. Im echten Leben haben Menschen viele gemeinsame Bekannte, deshalb kommen mit jedem Handschlag weniger neue Menschen hinzu.",
-        "axisX": "Handschläge",
-        "axisY": "Menschen"
-      },
-      "next": {
-        "label": "Ausblick",
-        "title": "Beteiligung ab {{min}} ist erst der Anfang",
-        "text": "Heute teilen Menschen im Netzwerk den nötigen Betrag unter vielen auf: Jede Person nennt ihren eigenen Teil. Mit der Zeit sollen Menschen über das Netzwerk von Bekannten auch eine empfohlene Handwerkerin oder einen Handwerker finden, Partner für ein gemeinsames Projekt, Gleichgesinnte für die eigene Initiative. Und sich, wie heute, direkt untereinander einigen.",
-        "now": "Jetzt",
-        "later": "Später",
-        "need": "Bedarf",
-        "participation": "Beteiligung",
-        "tradesperson": "Handwerker auf Empfehlung",
-        "project": "Ein gemeinsames Projekt"
-      },
-      "join": {
-        "label": "Experiment",
-        "title": "Machen Sie beim Experiment mit",
-        "text": "Die App und die Theorie gibt es schon. Jetzt müssen sie sich in der Praxis bewähren, und dafür braucht es Menschen.",
-        "now": "Menschen mit Verbindungen im Netzwerk, Stand 13. November 2026",
-        "cta": "Dem Team schreiben",
-        "share": "Teilen",
-        "shared": "Link kopiert",
-        "safe": "Das Team antwortet nur über {{bot}} und fragt nie nach Geld, Anmeldecodes oder Kartendaten.",
-        "w1Title": "Bauen Sie ein Netzwerk in Ihrer Gemeinschaft auf",
-        "w1": "Wenn Sie eine eigene Gemeinschaft haben, probieren Sie die App dort aus. Wir helfen Ihnen, sie mit den Worten zu erklären, die man dort benutzt.",
-        "w2Title": "Erzählen Sie anderen vom Projekt",
-        "w2": "Schicken Sie diese Seite an Menschen, denen sie etwas bedeuten könnte, oder schreiben Sie selbst über Social Organizer.",
-        "w3Title": "Helfen Sie bei Forschung oder Entwicklung",
-        "w3": "Die Theorie steht im <report>Forschungsbericht</report>, der Code liegt offen auf <code>GitHub</code>. Helfen Sie, die Theorie zu prüfen, oder arbeiten Sie an der App mit.",
-        "selectLink": "Kopieren Sie den Link aus dem Feld unten.",
-        "nowLive_one": "Person mit Verbindungen im Netzwerk",
-        "nowLive_other": "Menschen mit Verbindungen im Netzwerk"
-      },
-      "faq": {
-        "title": "Fragen",
-        "q1": "Wer sorgt dafür, dass Menschen ihr Wort halten?",
-        "a1": "Es gibt keine Vermittler. Sie entscheiden selbst, mit wem Sie zu tun haben wollen, und sehen, wie die Person bisher im Netzwerk aktiv war. Mit Ihrer Beteiligung bauen Sie Ihre eigene Historie auf.",
-        "q2": "Ist das eine Versicherung oder ein Fonds?",
-        "a2": "Nein. Niemand zahlt im Voraus, und niemand verspricht eine Auszahlung. Es gibt keine gemeinsame Kasse und niemanden, der sie verwaltet.",
-        "q3": "Ist das eine Spendensammlung?",
-        "a3": "Nein. Ein Bedarf erreicht nur Menschen, die über Bekannte mit der meldenden Person verbunden sind. Und beim nächsten Mal fragen vielleicht Sie.",
-        "q4": "Ist das ein Schneeballsystem?",
-        "a4": "Nein. Niemand zahlt für den Einstieg, und niemand verdient an Einladungen.",
-        "q6": "Welche Daten speichern Sie?",
-        "data": {
-          "account": "Wir speichern Konto- und Profildaten wie Name, E-Mail-Adresse und Kennungen des Anmeldedienstes sowie Angaben, die Sie hinzufügen, etwa Foto, Telefonnummer und Standort.",
-          "activity": "Wir speichern Ihre Einstellungen, etwa Sprache und Design, den Verlauf Ihrer Einladungen und Verbindungen, gemeldeten Bedarf, Beteiligungen und die Beträge Ihrer Absichtserklärungen.",
-          "notifications": "Hinzu kommen Anmeldecodes, Daten für Benachrichtigungen und deren Verlauf sowie eingereichte Beschwerden und Nachrichten an den Support.",
-          "money": "Die App verwaltet kein Geld und fragt keine Karten- oder Bankdaten ab."
-        }
-      },
-      "start": {
-        "label": "Die App",
-        "title": "Treten Sie auf Einladung eines Bekannten bei oder bauen Sie Ihr eigenes Netzwerk auf",
-        "text": "Bauen Sie Ihr Netzwerk am besten im Voraus auf: An einem schwierigen Tag fehlen Ihnen dafür Zeit und Kraft.",
-        "s1": "Öffnen Sie einen Link von jemandem, den Sie kennen, oder melden Sie sich selbst an: mit Google, Apple, Telegram oder einem Code per E-Mail. Ein Passwort brauchen Sie nicht.",
-        "s2": "Fügen Sie Menschen hinzu, die Sie persönlich kennen: per Link, per QR-Code oder indem Sie die Handys nebeneinander schütteln.",
-        "qr": "Halten Sie die Kamera Ihres Telefons auf den Code, dann öffnet sich der passende Store.",
-        "playTop": "Jetzt bei",
-        "play": "Google Play",
-        "iosTop": "Laden im",
-        "ios": "App Store",
-        "webTop": "Öffnen",
-        "web": "im Browser",
-        "tgTop": "Öffnen in",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · ein kostenloses Open-Source-Projekt",
-        "credits": "Illustrationen mit KI erstellt · Icons: {{icons}}",
-        "links": "Links"
-      }
+    "motion": {
+      "play": "Animation abspielen",
+      "pause": "Animation pausieren"
+    },
+    "people": {
+      "now": "Menschen mit Verbindungen im Netzwerk, Stand 13. November 2026",
+      "nowLive_one": "Person mit Verbindungen im Netzwerk",
+      "nowLive_other": "Menschen mit Verbindungen im Netzwerk"
+    },
+    "contact": {
+      "cta": "Dem Team schreiben",
+      "safe": "Das Team antwortet nur über {{bot}} und fragt nie nach Geld, Anmeldecodes oder Kartendaten."
     }
   },
   "how": {
@@ -977,17 +792,17 @@
       "title": "Ein Weg über Bekannte",
       "lead": "Ein Bedarf erreicht so viele Menschen, wie er Dollar nennt, die Nächsten nach Handschlägen zuerst. Sie sehen nur Bedarfe, zu denen ein Weg über Menschen führt, die Sie kennen. Tippen Sie auf eine Person.",
       "says": [
-        "<b>Julia</b> meldet einen Bedarf. Sie kennen sie nicht.",
-        "<b>Markus</b>, Ihr Bruder, kennt Julia. Darum erhält er ihre Meldung.",
-        "<b>Sie</b> erhalten die Meldung, weil Sie Markus kennen. Sie entscheiden, ob Sie sich beteiligen."
+        "<b>Jemand, den Sie nicht kennen,</b> meldet einen Bedarf.",
+        "<b>Jemand aus Ihrem Bekanntenkreis</b> kennt den Absender persönlich und erhält deshalb die Nachricht.",
+        "Über diese Bekanntschaft erreicht die Nachricht auch <b>Sie</b>. Sie entscheiden, ob Sie sich beteiligen."
       ]
     },
     "join": {
       "title": "Es beginnt mit einer Person, die Sie kennen",
       "lead": "Das Netzwerk wächst nur über Menschen, die sich kennen: Jemand kommt über Ihren Link, und Sie bestätigen die Bekanntschaft.",
       "says": [
-        "Lena öffnet Ihren Link und meldet sich an. <b>Das ist noch keine Verbindung:</b> Sie bekommen eine Push-Nachricht.",
-        "Sie bestätigen: Ja, wir kennen uns. <b>Lena gehört jetzt zu Ihren direkten Kontakten im Netzwerk.</b>"
+        "Jemand öffnet Ihren Link und meldet sich an. Sie erhalten eine Push-Nachricht. <b>Es besteht noch keine Verbindung.</b>",
+        "Sie bestätigen, dass Sie sich persönlich kennen. <b>Jetzt trennt Sie nur ein Handschlag.</b>"
       ]
     },
     "cta": {
@@ -1012,14 +827,14 @@
       },
       "chain": {
         "askerSub": "braucht {{amount}}",
-        "mediatorSub": "Ihr Bruder",
+        "mediatorSub": "kennt Sie beide",
         "you": "Sie",
         "youSub": "Sie entscheiden",
         "aria": "Weg einer Meldung"
       },
       "join": {
         "newcomerSub": [
-          "kam über den Link",
+          "über Ihren Link",
           "1. Handschlag"
         ],
         "you": "Sie",
@@ -1054,6 +869,11 @@
         "onTable": "Anteile auf dem Tisch",
         "takes": "{{name}} nimmt sie",
         "aria": "Hui-Tisch"
+      },
+      "cast": {
+        "author": "Absender",
+        "mediator": "Ihnen bekannt",
+        "newcomer": "Neu dabei"
       }
     },
     "backToInvite": "Zurück zur Einladung",
@@ -1883,6 +1703,99 @@
     "connectionInvited": {
       "title": "Einladung angenommen",
       "body": "{{name}} hat Ihre Einladung angenommen. Bestätigen Sie, dass Sie sich kennen."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | Ihre Bekannten und deren Bekannte als Gemeinschaft",
+      "description": "Laden Sie persönliche Bekannte ein. Im Netzwerk sehen Sie, wer Sie mit anderen verbindet. Sie entscheiden, was Sie zusammen tun, und sprechen sich direkt ab."
+    },
+    "hero": {
+      "title": "Ihre Bekannten und deren Bekannte als Gemeinschaft",
+      "lead": "Menschen, die sich persönlich kennen, besprechen gemeinsame Vorhaben direkt miteinander und helfen sich im Notfall. Die Gemeinschaft gehört niemandem.",
+      "ctaWeb": "Im Browser öffnen"
+    },
+    "grow": {
+      "title": "So wächst Ihr Netzwerk",
+      "b1": {
+        "title": "Sie",
+        "text": "Sie schicken jemandem, den Sie kennen, einen persönlichen Einladungslink."
+      },
+      "b2": {
+        "title": "1. Handschlag",
+        "text": "Sobald Sie beide bestätigen, dass Sie sich persönlich kennen, wird die Verbindung im Netzwerk gespeichert."
+      },
+      "b3": {
+        "title": "2. Handschlag",
+        "text": "Das sind die Bekannten Ihrer Bekannten, also die Menschen, die sie selbst eingeladen haben."
+      },
+      "b4": {
+        "title": "3. Handschlag",
+        "text": "Das sind die Bekannten der Menschen aus dem zweiten Handschlag, einen Schritt weiter von Ihnen entfernt."
+      },
+      "note": "Diese Zahlen ergeben sich, wenn alle jeweils 50 Personen hinzufügen, die noch niemand hinzugefügt hat."
+    },
+    "together": {
+      "title": "Die Gemeinschaft im Detail",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "So heißt die Gemeinschaft aller, die über Social Organizer verbunden sind. Sie beruht auf persönlichen Bekanntschaften. Niemand besitzt oder leitet sie."
+      },
+      "b2": {
+        "title": "Sie sprechen sich direkt ab",
+        "text": "Schon jetzt können Sie einander im Notfall helfen. Künftig sollen Sie im Netzwerk auch Partner für gemeinsame Projekte finden können."
+      },
+      "kinds": {
+        "support": "Hilfe im Notfall",
+        "craft": "Handwerk auf Empfehlung",
+        "project": "Projektpartner",
+        "initiative": "Gleichgesinnte"
+      },
+      "now": "Schon möglich",
+      "next": "Geplant"
+    },
+    "need": {
+      "title": "Gegenseitige Hilfe im Notfall",
+      "b1": {
+        "title": "Bedarf melden",
+        "text": "Geben Sie den benötigten Betrag an und fügen Sie einen Link zu einem Chat in einem Messenger Ihrer Wahl hinzu."
+      },
+      "b2": {
+        "title": "Bekannte erfahren es zuerst",
+        "text": "Bei 300 $ erreicht die Nachricht bis zu 300 Personen. Zuerst die aus dem ersten Handschlag, dann die aus dem zweiten."
+      },
+      "b3": {
+        "title": "Beteiligung ab 1 $",
+        "text": "Alle sehen, wer sie mit Ihnen verbindet, und entscheiden selbst, ob und mit welchem Betrag sie sich beteiligen."
+      },
+      "b4": {
+        "title": "Chat der Beteiligten",
+        "text": "Sie sprechen sich im Chat ab. Die Beteiligten überweisen Ihnen das Geld direkt, außerhalb der App."
+      }
+    },
+    "facts": {
+      "title": "Häufige Fragen",
+      "q1": {
+        "q": "Was kann ich jetzt schon tun?",
+        "a": "Sie können Bekanntschaften bestätigen und sehen, wer Sie mit anderen verbindet. Im Notfall können Sie selbst einen Bedarf melden oder auf die Meldung einer anderen Person reagieren."
+      },
+      "q2": {
+        "q": "Finde ich über Bekannte schon Handwerker?",
+        "a": "Noch nicht. Wir möchten, dass Sie im Netzwerk Handwerker auf Empfehlung finden oder Menschen, die Ihre Initiative unterstützen wollen."
+      },
+      "q3": {
+        "q": "Läuft das Geld über die App?",
+        "a": "Nein. Sie überweisen einander das Geld direkt. Social Organizer nimmt kein Geld an und verwahrt es auch nicht. Die App ist kostenlos und quelloffen."
+      },
+      "q4": {
+        "q": "Ist das eine Versicherung?",
+        "a": "Nein. Sie zahlen nichts im Voraus. Alle entscheiden selbst, ob sie sich beteiligen. Deshalb erhalten Sie womöglich weniger als nötig oder gar nichts."
+      }
+    },
+    "start": {
+      "title": "Dem Netzwerk beitreten",
+      "text": "Öffnen Sie den Link einer Person, die Sie kennen. Falls Sie noch keine Einladung haben, starten Sie Ihr eigenes Netzwerk.",
+      "qr": "Scannen Sie den Code, um den App-Store Ihres Smartphones zu öffnen"
     }
   }
 }

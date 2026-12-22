@@ -10,7 +10,7 @@
 //   apps/web/ios/App/fastlane/screenshots/<locale>/06_ipad_circle.png ... 10_ipad_add.png       2048 x 2732
 // and a contact sheet of everything to --sheet (default: the system temp folder). All files are opaque RGB PNG, as
 // both stores require. Nothing is uploaded: the files are for the owner to upload by hand or with fastlane.
-// First it photographs the example network with the app's graph (apps/web/dev/landing-app-graph.html) for the
+// First it photographs the example network with the app's graph (apps/web/dev/app-graph.html) for the
 // phone and the iPad Circle at the canvas's pixel density, and hands the stills to the page.
 import { spawn, execSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -203,7 +203,7 @@ async function graphStill({ width, height, dpr }) {
     // the layout settles at 1x: the simulation runs for a fixed time, and at 3x the software renderer manages too
     // few steps in it; then the settled graph is drawn again at the canvas's density
     await viewport(width, height, 1);
-    await send('Page.navigate', { url: `${origin}/dev/landing-app-graph.html?theme=light&w=${width}&h=${height}&try=${attempt}` });
+    await send('Page.navigate', { url: `${origin}/dev/app-graph.html?theme=light&w=${width}&h=${height}&try=${attempt}` });
     await sleep(10000);
     await viewport(width, height, dpr);
     await sleep(2500);

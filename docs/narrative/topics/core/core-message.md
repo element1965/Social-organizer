@@ -3,7 +3,7 @@ id: 20261118-core-message
 title: The core message
 tags: [core, packaging, vocabulary]
 created: 2026-11-18
-updated: 2026-11-19
+updated: 2026-12-22
 related: [20261118-what-so-is, 20261118-principles, 20261118-claims, 20261118-need-protocol, 20261118-latent-connectedness, 20261118-audiences, 20261118-landing-concepts, 20261118-packaging-plan, 20261118-causal-chain, 20261118-direct-cooperation]
 summary: Stage 2 of the packaging plan, accepted by the user — the headline, the one sentence, a short scene, the story in five beats, why join now, a newcomer's questions, proof points, what comes next, what SO is not, one line and one ask per audience, and a five-person test (Russian first, English as its own version).
 ---
@@ -57,6 +57,10 @@ take on a small part of the amount.
 
 ### 3. Сцена / A short scene (illustration)
 
+> **Retired on 2026-12-22.** The owner no longer wants named example people in public texts. The
+> landing and `/how` now speak of "you", "someone you know" and "the author" (`home` and `how` in the
+> locales). The scene stays here as history; don't reuse it.
+
 **RU.** Мария потеряла работу, а через неделю платить за квартиру: не хватает 300 долларов.
 Мария сообщает о потребности, и о ней узнают её знакомые, а потом их знакомые. Среди них вы: вы
 знаете Олега, а Олег знает Марию. Вы расспрашиваете Олега, что случилось, и сообщаете, что готовы
@@ -69,8 +73,7 @@ know Oleg, and Oleg knows Maria. You ask Oleg what happened and say you're ready
 evening Lena writes in the chat that the shop where she works is hiring. Two weeks later Maria
 starts a new job.
 
-Same names as on the landing and `/how` (the English landing calls them Sarah, Tom and Emma; each
-locale has its own three names). Label it as an example wherever it appears. The sum is what Maria
+Until 2026-12-22 the landing and `/how` used the same names. Label it as an example wherever it appears. The sum is what Maria
 is short of, not the whole rent, so it stays a modest amount that many people can share; on the
 landing it follows the price level of the reader's country ($100 to $600).
 

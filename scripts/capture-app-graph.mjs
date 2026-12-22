@@ -1,12 +1,12 @@
-// Photographs the example network with the app's own graph for the landing's "In the app" chapter.
+// Photographs the example network with the app's own graph for the README, the store screenshots and the home page without WebGL.
 //
 // Regenerate when the graph's look or the example changes:
 //   1. pnpm --filter @so/web dev            (the dev server; another port: --port 3110)
-//   2. node scripts/capture-landing-app-graph.mjs [http://localhost:3000]
-// It opens apps/web/dev/landing-app-graph.html in headless Edge (Chrome works too: set BROWSER), waits for the
+//   2. node scripts/capture-app-graph.mjs [http://localhost:3000]
+// It opens apps/web/dev/app-graph.html in headless Edge (Chrome works too: set BROWSER), waits for the
 // layout to settle, and writes
 //   apps/web/public/landing/app/circle-graph-light.webp and -dark.webp (2x for a ~300 px phone)
-//   apps/web/src/components/landing/app/graph-labels.json (where You, Tom, Sarah and Emma stand)
+//   apps/web/src/components/store-shots/graph-labels.json (where You, Tom, Sarah and Emma stand)
 // Both themes come from one layout and one camera, so one set of label positions fits both pictures.
 import { spawn } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -22,11 +22,11 @@ const sharp = require('sharp');
 const origin = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '');
 const BROWSER = process.env.BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PORT = 9341;
-const BOX = { width: 390, height: 465 }; // SCENE_BOX in apps/web/src/components/landing/app/scene-box.ts
+const BOX = { width: 390, height: 465 }; // SCENE_BOX in apps/web/src/components/store-shots/scene-box.ts
 const SCALE = 600 / 300; // a 390 px scene shown about 300 px wide, at 2x
 const DPR = (300 * SCALE) / BOX.width;
 const outImg = path.join(root, 'apps/web/public/landing/app');
-const outLabels = path.join(root, 'apps/web/src/components/landing/app/graph-labels.json');
+const outLabels = path.join(root, 'apps/web/src/components/store-shots/graph-labels.json');
 
 const profile = path.join(os.tmpdir(), 'so-landing-graph-profile');
 rmSync(profile, { recursive: true, force: true });
@@ -99,7 +99,7 @@ try {
       { name: 'prefers-color-scheme', value: 'light' },
     ],
   });
-  await send('Page.navigate', { url: `${origin}/dev/landing-app-graph.html?theme=light` });
+  await send('Page.navigate', { url: `${origin}/dev/app-graph.html?theme=light` });
   await sleep(12000);
   const labels = await evaluate('window.__labels && window.__labels()');
   if (!labels || Object.keys(labels).length < 4) throw new Error(`labels not found: ${JSON.stringify(labels)}`);

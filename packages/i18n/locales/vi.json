@@ -740,197 +740,17 @@
       "qrText": "Hướng camera: cửa hàng đúng sẽ mở.",
       "qrAria": "Mã QR với liên kết tới ứng dụng"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: mạng lưới người quen",
-        "description": "Mạng lưới những người quen nhau ngoài đời. Khi ai đó gặp khó khăn, nhiều người có thể tham gia."
-      },
-      "nav": {
-        "label": "Các mục",
-        "how": "Cách hoạt động",
-        "grow": "Mạng lưới lớn dần",
-        "join": "Góp sức",
-        "faq": "Câu hỏi",
-        "signin": "Đăng nhập"
-      },
-      "motion": {
-        "pause": "Tạm dừng hoạt ảnh",
-        "play": "Phát hoạt ảnh",
-        "paused": "Hoạt ảnh đang tạm dừng"
-      },
-      "hero": {
-        "title": "Thế giới nhỏ hơn bạn nghĩ.",
-        "lead": "Trên Social Organizer, bạn xây dựng mạng lưới cùng những người mình quen ngoài đời. Khi một người gặp khó khăn, người quen của họ biết trước, rồi đến người quen của những người đó.",
-        "cta": "Xây mạng lưới của bạn",
-        "how": "Xem cách hoạt động",
-        "facts": "Miễn phí · không thu phí · <code>mã nguồn mở</code>"
-      },
-      "story": {
-        "sceneAria": "Đàn chim sáo đá: mỗi con chim là một người trong mạng lưới",
-        "railAria": "Các chương của câu chuyện",
-        "b1": {
-          "label": "Sáo đá",
-          "say": "Một con sáo đá chỉ để ý sáu, bảy con bên cạnh, vậy mà cả đàn hàng nghìn con vẫn bay như một."
-        },
-        "b2": {
-          "say": "Con người cũng gắn kết với nhau như thế.",
-          "stat": "cái bắt tay: khoảng cách trung bình giữa hai người dùng Facebook bất kỳ vào năm 2016. Ở giữa họ chưa tới bốn người. <study>Nghiên cứu</study>"
-        },
-        "b3": {
-          "label": "1 · Mạng lưới người quen",
-          "say": "Bạn mời một người bạn quen ngoài đời, và cả hai xác nhận là quen nhau.",
-          "late": "Rồi người đó mời người quen của họ."
-        },
-        "b4": {
-          "label": "2 · Nhu cầu",
-          "say": "Ví dụ, Linh bị mất việc, mà một tuần nữa phải trả tiền nhà. Cô ấy còn thiếu {{shortfall}}.",
-          "late": "Linh thông báo một nhu cầu và kèm liên kết tới nhóm chat. Nhu cầu {{shortfall}} sẽ tới tối đa {{reach}} người, bắt đầu từ người gần nhất."
-        },
-        "b5": {
-          "label": "3 · Mỗi người tự quyết định",
-          "say": "Bạn quen Tuấn, còn Tuấn quen Linh. Bạn thấy được chuỗi này và có thể hỏi Tuấn chuyện gì đã xảy ra.",
-          "late": "Có tham gia hay không là do bạn chọn."
-        },
-        "b6": {
-          "label": "4 · Mỗi người một ít",
-          "say": "Ai muốn tham gia thì nêu một số tiền, từ {{min}}. Bạn nêu {{mine}}.",
-          "late": "Đó là dự định, bây giờ chưa phải trả gì. Khi nhu cầu còn mở, bạn có thể đổi số tiền hoặc rút lại."
-        },
-        "b7": {
-          "label": "5 · Mọi người thỏa thuận trực tiếp",
-          "say": "Linh và những người tham gia bàn bạc trong nhóm chat. Thảo nhắn rằng cửa hàng chỗ cô ấy làm đang cần người.",
-          "late": "Nếu có chuyện tiền bạc, mọi người tự đưa cho nhau. Ứng dụng không bao giờ đụng tới tiền."
-        },
-        "b8": {
-          "label": "Bạn",
-          "say": "Ngày mai, người ở vị trí của Linh có thể là bạn.",
-          "late": "Khi đó, người quen của bạn sẽ là những người đầu tiên biết về nhu cầu của bạn."
-        },
-        "b9": {
-          "label": "Trong ứng dụng",
-          "say": "Trong ứng dụng, mạng lưới của bạn trông như thế này: bạn ở giữa, xung quanh là người quen của bạn, xa hơn là người quen của họ.",
-          "late": "Khi ai đó báo một nhu cầu, bạn thấy chuỗi người quen nối từ người đó đến bạn."
-        },
-        "rail": {
-          "1": "Đàn chim",
-          "3": "Mạng lưới",
-          "4": "Nhu cầu",
-          "5": "Quyết định",
-          "6": "Tham gia",
-          "7": "Chat",
-          "8": "Bạn",
-          "9": "Ứng dụng"
-        },
-        "tags": {
-          "you": "Bạn"
-        },
-        "hud": {
-          "reached_other": "người đã biết về nhu cầu",
-          "reported": "trên {{shortfall}} đã được nêu",
-          "people_other": "người tham gia"
-        },
-        "cast": {
-          "asker": "Linh",
-          "mediator": "Tuấn",
-          "supporter": "Thảo",
-          "newcomer": "Ngọc",
-          "friend1": "Mai",
-          "friend2": "Minh",
-          "friend3": "Hương",
-          "friend4": "Nam"
-        }
-      },
-      "app": {
-        "title": "Chính ứng dụng",
-        "circle": "Mạng lưới của bạn: những người bạn quen và những người họ quen. Nhu cầu của Linh đến với bạn qua Tuấn.",
-        "circleSubtitle": "Nhu cầu · qua Tuấn",
-        "need": "Nhu cầu của Linh: bạn báo phần của mình, còn những người tham gia tự thỏa thuận trong nhóm chat của họ.",
-        "add": "Mọi thứ bắt đầu từ đây: gửi liên kết hoặc đưa mã QR của bạn cho những người bạn quen biết ngoài đời."
-      },
-      "grow": {
-        "title": "Mạng lưới lớn lên thế nào",
-        "text": "Mỗi người thêm những người mình quen ngoài đời. Hãy chọn số người trung bình được thêm và xem bạn có thể kết nối với bao nhiêu người chỉ qua vài cái bắt tay.",
-        "canvasAria": "Mô hình phát triển mạng lưới: các kết nối tỏa ra từ một người đến những người họ quen",
-        "slider": "Trung bình mỗi người thêm",
-        "unit_other": "người quen",
-        "statPeople_other": "người trong mạng lưới",
-        "statWaves_other": "cái bắt tay",
-        "insight": "Với khoảng 30 người quen mỗi người, mạng lưới tăng theo cấp số nhân: chỉ sau ba cái bắt tay đã kết nối được hàng chục nghìn người. Tham gia một mạng lưới như vậy mang lại lợi ích thiết thực: khi đến lượt bạn gặp khó khăn, sẽ có người hồi đáp.",
-        "full": "Từ đây, quy mô của các cộng đồng ngoài đời giới hạn đà phát triển của mạng lưới",
-        "restart": "Bắt đầu lại",
-        "hint": "Chạm vào mô hình để bắt đầu từ một người khác",
-        "note": "Đây là mô hình đơn giản hóa. Ngoài đời người ta có nhiều người quen chung, nên mỗi cái bắt tay thêm vào ít người mới hơn.",
-        "axisX": "số cái bắt tay",
-        "axisY": "người"
-      },
-      "next": {
-        "label": "Tiếp theo",
-        "title": "Tham gia từ {{min}} mới chỉ là khởi đầu",
-        "text": "Hiện nay, người trong mạng lưới chia số tiền cần cho nhiều người: mỗi người nêu phần của mình. Về lâu dài, chúng tôi muốn mọi người dùng mạng lưới người quen để tìm thợ được giới thiệu, đối tác cho dự án chung, người cùng chí hướng cho sáng kiến của mình, và thỏa thuận trực tiếp với nhau như bây giờ.",
-        "now": "Bây giờ",
-        "later": "Sau này",
-        "need": "Nhu cầu",
-        "participation": "Tham gia",
-        "tradesperson": "Thợ được giới thiệu",
-        "project": "Dự án chung"
-      },
-      "join": {
-        "label": "Thử nghiệm",
-        "title": "Hãy cùng thử nghiệm",
-        "text": "Ứng dụng và lý thuyết đã có. Giờ cần người cùng kiểm chứng chúng trong thực tế.",
-        "now": "người có kết nối trong mạng lưới tính đến ngày 13 tháng 11 năm 2026",
-        "cta": "Nhắn cho nhóm",
-        "share": "Chia sẻ",
-        "shared": "Đã chép liên kết",
-        "safe": "Nhóm chỉ trả lời qua {{bot}} và không bao giờ yêu cầu bạn gửi tiền, mã đăng nhập hay thông tin thẻ.",
-        "w1Title": "Xây mạng lưới trong cộng đồng của bạn",
-        "w1": "Nếu bạn có một cộng đồng riêng, hãy thử ứng dụng ở đó. Chúng tôi sẽ giúp bạn giải thích bằng lời lẽ mà mọi người ở đó vẫn dùng.",
-        "w2Title": "Kể về dự án",
-        "w2": "Gửi trang này cho những người có thể quan tâm, hoặc tự viết về Social Organizer.",
-        "w3Title": "Giúp nghiên cứu hoặc viết mã",
-        "w3": "Lý thuyết được trình bày trong <report>báo cáo nghiên cứu</report>, còn mã nguồn được công khai trên <code>GitHub</code>. Hãy giúp kiểm chứng lý thuyết hoặc phát triển ứng dụng.",
-        "selectLink": "Sao chép liên kết trong ô bên dưới.",
-        "nowLive_other": "người có kết nối trong mạng lưới"
-      },
-      "faq": {
-        "title": "Câu hỏi",
-        "q1": "Ai đảm bảo mọi người giữ lời?",
-        "a1": "Không có bên trung gian. Bạn tự quyết định sẽ làm việc với ai và có thể xem lịch sử hoạt động của họ trên mạng lưới. Khi tham gia, bạn cũng xây dựng lịch sử của riêng mình.",
-        "q2": "Đây có phải bảo hiểm hay quỹ không?",
-        "a2": "Không. Không ai trả tiền trước và không ai hứa chi trả. Không có két chung, cũng không có thủ quỹ.",
-        "q3": "Đây có phải một đợt quyên góp không?",
-        "a3": "Không. Nhu cầu chỉ tới những người có liên hệ với người đăng qua người quen, và lần sau người cần nhờ có thể là bạn.",
-        "q4": "Đây có phải mô hình kim tự tháp không?",
-        "a4": "Không. Không ai phải trả tiền để vào, và không ai kiếm tiền từ lời mời.",
-        "q6": "Các bạn lưu những dữ liệu nào?",
-        "data": {
-          "account": "Chúng tôi lưu thông tin tài khoản và hồ sơ, như tên, email, mã định danh của dịch vụ đăng nhập và thông tin bạn thêm như ảnh, số điện thoại hoặc vị trí.",
-          "activity": "Chúng tôi lưu các tùy chọn như ngôn ngữ và giao diện, lịch sử lời mời và kết nối, các nhu cầu đã báo, thông tin tham gia và số tiền bạn nhập để thể hiện ý định.",
-          "notifications": "Chúng tôi cũng lưu mã đăng nhập, dữ liệu gửi thông báo và lịch sử thông báo, cùng các báo cáo vi phạm hoặc tin nhắn bạn gửi cho bộ phận hỗ trợ.",
-          "money": "Ứng dụng không đụng tới tiền và không hỏi thông tin thẻ hay tài khoản ngân hàng."
-        }
-      },
-      "start": {
-        "label": "Ứng dụng",
-        "title": "Tham gia qua lời mời của người quen hoặc tự bắt đầu xây dựng mạng lưới của bạn",
-        "text": "Nên xây dựng mạng lưới từ trước: khi gặp khó khăn, bạn sẽ không còn thời gian hay sức lực để làm việc đó.",
-        "s1": "Mở liên kết từ người bạn quen, hoặc tự đăng nhập bằng Google, Apple, Telegram hay mã gửi qua email. Không cần mật khẩu.",
-        "s2": "Thêm những người bạn quen ngoài đời: bằng liên kết, mã QR hoặc lắc hai điện thoại cạnh nhau.",
-        "qr": "Hướng camera điện thoại vào đây, cửa hàng phù hợp sẽ mở ra.",
-        "playTop": "Tải nội dung trên",
-        "play": "Google Play",
-        "iosTop": "Tải về trên",
-        "ios": "App Store",
-        "webTop": "Mở",
-        "web": "trên trình duyệt",
-        "tgTop": "Mở trong",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · dự án miễn phí, mã nguồn mở",
-        "credits": "Hình minh họa do AI tạo · Biểu tượng: {{icons}}",
-        "links": "Liên kết"
-      }
+    "motion": {
+      "play": "Phát hoạt ảnh",
+      "pause": "Tạm dừng hoạt ảnh"
+    },
+    "people": {
+      "now": "người có kết nối trong mạng lưới tính đến ngày 13 tháng 11 năm 2026",
+      "nowLive_other": "người có kết nối trong mạng lưới"
+    },
+    "contact": {
+      "cta": "Nhắn cho nhóm",
+      "safe": "Nhóm chỉ trả lời qua {{bot}} và không bao giờ yêu cầu bạn gửi tiền, mã đăng nhập hay thông tin thẻ."
     }
   },
   "how": {
@@ -962,17 +782,17 @@
       "title": "Đường đi qua những người quen",
       "lead": "Một nhu cầu tới số người bằng số đô la nó nêu, người gần nhất theo số cái bắt tay trước. Bạn chỉ thấy những nhu cầu có đường tới bạn qua người bạn quen. Chạm vào một người.",
       "says": [
-        "<b>Linh</b> thông báo một nhu cầu. Bạn không quen cô ấy.",
-        "<b>Tuấn</b>, anh trai bạn, quen Linh. Vì thế anh ấy nhận được thông báo của cô.",
-        "<b>Bạn</b> nhận được thông báo vì bạn quen Tuấn. Có tham gia hay không là do bạn quyết định."
+        "<b>Một người mà bạn không quen</b> thông báo nhu cầu.",
+        "<b>Một người quen của bạn</b> nhận được tin nhắn vì quen người gửi ngoài đời.",
+        "Qua người quen chung đó, tin nhắn cũng đến được với <b>bạn</b>. Bạn tự quyết định có tham gia hay không."
       ]
     },
     "join": {
       "title": "Bắt đầu từ một người bạn quen",
       "lead": "Mạng lưới chỉ lớn lên qua những người quen nhau: ai đó vào bằng liên kết của bạn, và bạn xác nhận mối quen.",
       "says": [
-        "Ngọc mở liên kết của bạn và đăng nhập. <b>Đây chưa phải kết nối:</b> bạn nhận một thông báo đẩy.",
-        "Bạn xác nhận: đúng, chúng tôi quen nhau. <b>Giờ bạn và Ngọc đã kết nối trực tiếp với nhau trong mạng lưới.</b>"
+        "Có người mở liên kết của bạn và đăng nhập. Bạn nhận được thông báo đẩy. <b>Hai bên vẫn chưa kết nối.</b>",
+        "Bạn xác nhận hai người quen nhau ngoài đời. <b>Giờ hai người chỉ cách nhau một cái bắt tay.</b>"
       ]
     },
     "cta": {
@@ -997,14 +817,14 @@
       },
       "chain": {
         "askerSub": "cần {{amount}}",
-        "mediatorSub": "anh trai bạn",
+        "mediatorSub": "quen cả hai",
         "you": "Bạn",
         "youSub": "bạn quyết định",
         "aria": "Đường đi của thông báo"
       },
       "join": {
         "newcomerSub": [
-          "vào bằng liên kết",
+          "qua liên kết",
           "Cái bắt tay thứ 1"
         ],
         "you": "Bạn",
@@ -1039,6 +859,11 @@
         "onTable": "các phần trên bàn",
         "takes": "{{name}} nhận",
         "aria": "Bàn hui"
+      },
+      "cast": {
+        "author": "Người gửi",
+        "mediator": "Người quen",
+        "newcomer": "Người mới"
       }
     },
     "backToInvite": "Quay lại lời mời",
@@ -1859,6 +1684,99 @@
     "connectionInvited": {
       "title": "Lời mời đã được nhận",
       "body": "{{name}} đã nhận lời mời của bạn. Hãy xác nhận rằng hai bạn quen nhau."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | Cộng đồng người quen và người quen của họ",
+      "description": "Mời những người bạn quen ngoài đời. Xem ai kết nối bạn với những người khác trong mạng lưới. Các bạn tự chọn việc muốn làm cùng nhau và bàn bạc trực tiếp."
+    },
+    "hero": {
+      "title": "Cộng đồng người quen và người quen của họ",
+      "lead": "Những người quen nhau ngoài đời trực tiếp bàn bạc về việc muốn làm chung và giúp nhau lúc khẩn cấp. Cộng đồng không thuộc sở hữu của ai.",
+      "ctaWeb": "Trên trình duyệt"
+    },
+    "grow": {
+      "title": "Mạng lưới mở rộng ra sao",
+      "b1": {
+        "title": "Bạn",
+        "text": "Bạn gửi liên kết mời riêng cho một người quen."
+      },
+      "b2": {
+        "title": "Cái bắt tay thứ 1",
+        "text": "Khi cả hai xác nhận quen nhau ngoài đời, mối liên hệ này được lưu trong mạng lưới."
+      },
+      "b3": {
+        "title": "Cái bắt tay thứ 2",
+        "text": "Đó là những người do chính người quen của bạn mời, tức là người quen của họ."
+      },
+      "b4": {
+        "title": "Cái bắt tay thứ 3",
+        "text": "Đó là người quen của những người ở cái bắt tay thứ hai, cách bạn thêm một bước."
+      },
+      "note": "Các con số này giả định mỗi người thêm 50 người mà trước đó chưa ai thêm."
+    },
+    "together": {
+      "title": "Cộng đồng hoạt động ra sao",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "Đây là cộng đồng của tất cả những người kết nối với nhau qua Social Organizer. Cộng đồng dựa trên các mối quen biết ngoài đời, không có chủ sở hữu hay người đứng đầu."
+      },
+      "b2": {
+        "title": "Các bạn trực tiếp thỏa thuận",
+        "text": "Ngay bây giờ, các bạn đã có thể giúp nhau lúc khẩn cấp. Chúng tôi dự định bổ sung tính năng tìm cộng sự cho các dự án chung."
+      },
+      "kinds": {
+        "support": "Giúp nhau lúc cần",
+        "craft": "Thợ được giới thiệu",
+        "project": "Cộng sự dự án",
+        "initiative": "Cùng chí hướng"
+      },
+      "now": "Đã có",
+      "next": "Dự kiến"
+    },
+    "need": {
+      "title": "Giúp nhau trong tình huống khẩn cấp",
+      "b1": {
+        "title": "Thông báo nhu cầu",
+        "text": "Nhập số tiền bạn cần và thêm liên kết đến nhóm chat trên bất kỳ ứng dụng nhắn tin nào."
+      },
+      "b2": {
+        "title": "Người quen nhận tin trước",
+        "text": "Nếu bạn cần 300 $, tối đa 300 người sẽ nhận được tin nhắn. Trước tiên là những người cách bạn một cái bắt tay, sau đó là những người cách bạn hai cái bắt tay."
+      },
+      "b3": {
+        "title": "Tham gia từ 1 $",
+        "text": "Mỗi người đều thấy ai kết nối họ với bạn và tự quyết định có tham gia hay không, với số tiền bao nhiêu."
+      },
+      "b4": {
+        "title": "Chat người tham gia",
+        "text": "Các bạn thỏa thuận trong nhóm chat. Người tham gia chuyển tiền trực tiếp cho bạn bên ngoài ứng dụng."
+      }
+    },
+    "facts": {
+      "title": "Câu hỏi thường gặp",
+      "q1": {
+        "q": "Tôi có thể làm gì ngay bây giờ?",
+        "a": "Bạn có thể xác nhận những người mình quen và xem ai kết nối bạn với người khác. Khi khẩn cấp, bạn có thể thông báo nhu cầu của mình hoặc phản hồi nhu cầu của người khác."
+      },
+      "q2": {
+        "q": "Tôi đã có thể tìm thợ qua người quen chưa?",
+        "a": "Chưa. Chúng tôi muốn bạn có thể tìm thợ qua lời giới thiệu hoặc tìm người sẵn sàng ủng hộ sáng kiến của bạn trong mạng lưới."
+      },
+      "q3": {
+        "q": "Tiền có đi qua ứng dụng không?",
+        "a": "Không. Các bạn chuyển tiền trực tiếp cho nhau. Social Organizer không nhận hay giữ tiền. Ứng dụng miễn phí và có mã nguồn mở."
+      },
+      "q4": {
+        "q": "Đây có phải là bảo hiểm không?",
+        "a": "Không. Bạn không phải trả trước. Mỗi người tự quyết định có tham gia hay không, nên bạn có thể nhận được ít hơn số tiền cần hoặc không nhận được gì."
+      }
+    },
+    "start": {
+      "title": "Cách tham gia mạng lưới",
+      "text": "Mở liên kết do người quen gửi. Nếu chưa có ai mời, hãy tạo mạng lưới riêng.",
+      "qr": "Hướng camera vào mã để mở cửa hàng ứng dụng"
     }
   }
 }

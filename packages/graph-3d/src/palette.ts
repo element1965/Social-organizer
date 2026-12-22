@@ -25,8 +25,8 @@ export interface GraphColors {
 export const GRAPH_COLORS: GraphColors = {
   scene: '#0b1513',
   node1: '#e7eeeb',
-  node2: '#9fb0aa',
-  node3: '#5f7069',
+  node2: '#8fb3ab',
+  node3: '#5a7f77',
   care: '#5fd3c6',
   careText: '#5fd3c6',
   // care at 0.95 × 0.75: the spokes step back a little from the path links
@@ -49,9 +49,9 @@ export const GRAPH_COLORS: GraphColors = {
 export const GRAPH_COLORS_LIGHT: GraphColors = {
   scene: '#eef3f1', // --scene (light scene)
   node1: '#14211e', // --node-1 (light scene) = --ink
-  node2: '#4a5a55', // --node-2 (light scene): the same grey as the "2nd" chip
-  // 40% --ink-muted (#5c6d68) + 60% --node-3 (light scene, #8a9a95): --node-3 itself is 2.6:1 on the scene
-  node3: '#788883',
+  node2: '#3d625a', // --node-2 (light scene): the same colour as the "2nd" chip
+  // darker than --node-3 (light scene, #7b9b93), which is under 3:1 on the scene
+  node3: '#668b83',
   care: '#087f71', // --care
   careText: '#08675c', // --care-hover: --care is 4.4:1 on the scene, under 4.5:1 for text
   spoke: 'rgba(8,127,113,0.95)', // --care, as opaque as the path links (at 0.71 it fell to 2.8:1)
@@ -91,7 +91,7 @@ export const OVERLAY_DARK: OverlayColors = {
   ink: '#e7eeeb',
   muted: '#93a59f',
   line: 'rgba(231,238,235,0.14)',
-  care: '#2bb3a4',
+  care: '#35c2b0',
 };
 
 export const OVERLAY_LIGHT: OverlayColors = {

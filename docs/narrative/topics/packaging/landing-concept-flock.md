@@ -3,12 +3,15 @@ id: 20261118-landing-concept-flock
 title: Landing concept "The flock and the seed" (prototype)
 tags: [packaging, mechanics, core]
 created: 2026-11-18
-updated: 2026-11-19
+updated: 2026-12-22
 related: [20261118-core-message, 20261118-need-protocol, 20261118-claims, 20261118-vocabulary, 20261118-latent-connectedness, 20261118-autocatalytic-law, 20261118-landing-concept-lights, 20261118-landing-concepts, 20261118-packaging-plan]
 summary: The landing concept the user chose on 2026-11-18 — a starling flock (no leader, each bird watches a few neighbours, a wave passes neighbour to neighbour) as the picture of the network and frost growing from one seed as the picture of growth past a threshold, with the process itself explained plainly — as a ten-screen landing plan, the final Russian copy, two code interactives, the generated media and how to port it into apps/web.
 ---
 
 # Landing concept "The flock and the seed" (prototype)
+
+> **Replaced on 2026-12-22** by the landing with one live network (`docs/application.md`, Redesign).
+> The flock is no longer in the code.
 
 > **Note (2026-11-19):** the example story changed from a broken-down car to a job loss; this note is historical, the current scene is in [the core message](../core/core-message.md), section 3.
 

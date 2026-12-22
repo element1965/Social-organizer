@@ -1,23 +1,22 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { WEB_APP_URL } from '../../../lib/deployment';
-import { useIsDark } from '../../../hooks/useIsDark';
-import { ShellChrome } from '../../ui2/AppShell';
-import { BrandMark } from '../../ui2/BrandMark';
-import { Button } from '../../ui2/Button';
-import { Screen } from '../../ui2/Screen';
-import { shellSection, type ShellSection } from '../../ui2/shell-mode';
-import { NetStats } from '../../circle/NetStats';
-import { RingChips } from '../../circle/RingChips';
-import { EventFeed } from '../../circle/EventFeed';
-import { useFarRings } from '../../circle/far-rings';
-import { MyParticipationCard, NeedSummaryCard } from '../../collection/NeedCards';
-import { ParticipantList, type ParticipantRow } from '../../collection/ParticipantList';
-import { relativePast } from '../../collection/text';
-import { LinkCardView } from '../../add/LinkCardView';
-import { QrCodeView } from '../../add/QrCodeView';
-import { formatMoney } from '../../ui2/format';
-import type { FeedEvent } from '../../../hooks/useEvents';
+import { WEB_APP_URL } from '../../lib/deployment';
+import { useIsDark } from '../../hooks/useIsDark';
+import { ShellChrome } from '../ui2/AppShell';
+import { BrandMark } from '../ui2/BrandMark';
+import { Button } from '../ui2/Button';
+import { Screen } from '../ui2/Screen';
+import type { ShellSection } from '../ui2/shell-mode';
+import { NetStats } from '../circle/NetStats';
+import { RingChips } from '../circle/RingChips';
+import { EventFeed } from '../circle/EventFeed';
+import { useFarRings } from '../circle/far-rings';
+import { MyParticipationCard, NeedSummaryCard } from '../collection/NeedCards';
+import { ParticipantList, type ParticipantRow } from '../collection/ParticipantList';
+import { relativePast } from '../collection/text';
+import { LinkCardView } from '../add/LinkCardView';
+import { formatMoney } from '../ui2/format';
+import type { FeedEvent } from '../../hooks/useEvents';
 import {
   DEMO_CAN_HELP,
   DEMO_EMMA_AMOUNT,
@@ -32,27 +31,23 @@ import type { DemoLabel } from './demo';
 import labels from './graph-labels.json';
 
 /**
- * The landing's "In the app" chapter: three screens of the app drawn by the app's own components (the Circle with
- * its feed, a Need you take part in, Add with the link and the live QR), with the example of the story and no data
- * access. Only the Circle's 3D graph is a still picture of the real graph (scripts/capture-landing-app-graph.mjs).
- * Loaded on its own when the chapter comes near, so none of it is in the landing's first load.
- * The screens follow the app's theme (html.dark), not the page, which stays dark.
- * The store screenshots (store-shots.tsx, dev only) draw the same screens in their own frames.
+ * Three screens of the app for the store screenshots (store-shots.tsx, dev only), drawn by the app's own components
+ * (the Circle with its feed, a Need you take part in, Add with the link) with an invented example and no data
+ * access. Only the Circle's 3D graph is a still picture of the real graph (scripts/capture-app-graph.mjs).
  */
 
-export type Cast = { you: string; tom: string; sarah: string; emma: string };
+export type Cast = { you: string; tom: string; sarah: string; emma: string; via: string };
 const noop = () => {};
-const PHONE_VARS = { '--sa-top': '14px', '--sa-bottom': '0px' } as CSSProperties;
 
-/** The story's names in the page language. */
+/** The example's people. The store listings are in English and Russian only, so these texts are not in the locales. */
+const CAST = {
+  en: { tom: 'Tom', sarah: 'Sarah', emma: 'Emma', via: 'Need · through Tom' },
+  ru: { tom: 'Олег', sarah: 'Мария', emma: 'Лена', via: 'Потребность · через Олега' },
+} as const;
+
 export function useCast(): Cast {
-  const { t } = useTranslation();
-  return {
-    you: t('landing.v2.story.tags.you'),
-    tom: t('landing.v2.story.cast.mediator'),
-    sarah: t('landing.v2.story.cast.asker'),
-    emma: t('landing.v2.story.cast.supporter'),
-  };
+  const { t, i18n } = useTranslation();
+  return { you: t('common.you'), ...CAST[i18n.language.startsWith('ru') ? 'ru' : 'en'] };
 }
 
 /**
@@ -81,20 +76,9 @@ export function AppFrame({ section, height, children }: { section: ShellSection 
   );
 }
 
-/** A phone: the screen at its real size (390 x 844), scaled into the frame by CSS. */
-function Phone({ section, children }: { section: ShellSection | null; children: ReactNode }) {
-  return (
-    <div className="lvapp-phone">
-      <div className="lvapp-screen bg-canvas text-ink" style={PHONE_VARS}>
-        <AppFrame section={section} height={PHONE_SCREEN.height}>{children}</AppFrame>
-      </div>
-    </div>
-  );
-}
-
 /**
  * The Circle's scene: its size, the feed sheet's height, the still of the graph and where the named people stand
- * (fractions of the scene). By default the phone's, with the landing's pictures.
+ * (fractions of the scene). By default the phone's, with the pictures in public/landing/app.
  */
 export type CircleScene = {
   width: number;
@@ -123,7 +107,7 @@ export function CircleScreen({ cast, shortfall, scene: custom }: { cast: Cast; s
         kind: 'request',
         at: 2,
         title: cast.sarah,
-        subtitle: t('landing.v2.app.circleSubtitle'),
+        subtitle: cast.via,
         amount: formatMoney(shortfall),
         amountValue: shortfall,
         hot: true,
@@ -221,29 +205,5 @@ export function AddScreen({ cast }: { cast: Cast }) {
       <h1 className="pt-6 text-h1 font-extrabold text-ink">{t('nav.add')}</h1>
       <LinkCardView shareText={t('add.shareText', { name: cast.you })} urlFor={() => WEB_APP_URL} />
     </Screen>
-  );
-}
-
-export type AppShot = 'circle' | 'need' | 'add';
-
-/** One phone of the chapter; the page draws the figure and its caption around it. */
-export function AppPhone({ shot, shortfall, mine }: { shot: AppShot; shortfall: number; mine: number }) {
-  const cast = useCast();
-  if (shot === 'circle') {
-    return <Phone section="circle"><CircleScreen cast={cast} shortfall={shortfall} /></Phone>;
-  }
-  if (shot === 'need') {
-    return <Phone section={shellSection('/collection/example')}><NeedScreen cast={cast} shortfall={shortfall} mine={mine} /></Phone>;
-  }
-  return (
-    <>
-      <Phone section="add"><AddScreen cast={cast} /></Phone>
-      {/* The live QR (QrPage) as a card over the phone: a real code that opens the app's download page */}
-      <div className="lvapp-qr bg-surface text-ink shadow-sheet">
-        <div className="lvapp-qr-in flex flex-col items-center text-center">
-          <QrCodeView url={`${WEB_APP_URL}/get`} fraction={0.75} timeLabel="0:45" />
-        </div>
-      </div>
-    </>
   );
 }

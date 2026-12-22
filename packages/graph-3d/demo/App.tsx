@@ -238,7 +238,7 @@ export function App() {
           {impulsesOn ? 'Impulses on' : 'Impulses off'}
         </button>
         {[1, 2, 3].map((ring) => (
-          <button key={ring} style={{ ...chip, color: hidden.includes(ring) ? '#5f7069' : '#e7eeeb' }} onClick={() => toggleRing(ring)}>
+          <button key={ring} style={{ ...chip, color: hidden.includes(ring) ? '#5a7f77' : '#e7eeeb' }} onClick={() => toggleRing(ring)}>
             {hidden.includes(ring) ? `Show ${ring}` : `Hide ${ring}`}
           </button>
         ))}
@@ -249,7 +249,7 @@ export function App() {
           {showControls ? 'Canvas buttons on' : 'Canvas buttons off'}
         </button>
         <button style={chip} onClick={() => setGeneration((n) => n + 1)}>Remount</button>
-        <span style={{ color: '#9fb0aa', font: '600 13px Manrope, sans-serif' }}>{tapped}</span>
+        <span style={{ color: '#8fb3ab', font: '600 13px Manrope, sans-serif' }}>{tapped}</span>
       </div>
     </div>
   );

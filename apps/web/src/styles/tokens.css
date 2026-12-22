@@ -50,8 +50,8 @@
   --so-scene-2: 19 36 32;
   --so-scene-3: 27 51 46;
   --so-node-1: 231 238 235;
-  --so-node-2: 159 176 170;
-  --so-node-3: 95 112 105;
+  --so-node-2: 143 179 171;
+  --so-node-3: 90 127 119;
   --so-care-scene: 95 211 198;
 
   --canvas: #f3f6f4;
@@ -86,8 +86,8 @@
   --scene-2: #132420;
   --scene-3: #1b332e;
   --node-1: #e7eeeb;
-  --node-2: #9fb0aa;
-  --node-3: #5f7069;
+  --node-2: #8fb3ab;
+  --node-3: #5a7f77;
   --care-scene: #5fd3c6;
   --star: rgba(231, 238, 235, 0.9);
 
@@ -183,15 +183,15 @@ html:not(.dark) .scene-follows-theme {
   --so-scene-2: 248 251 250;
   --so-scene-3: 226 233 230;
   --so-node-1: 20 33 30;
-  --so-node-2: 74 90 85;
-  --so-node-3: 138 154 149;
+  --so-node-2: 61 98 90;
+  --so-node-3: 123 155 147;
   --so-care-scene: 7 120 106;
   --scene: #eef3f1;
   --scene-2: #f8fbfa;
   --scene-3: #e2e9e6;
   --node-1: #14211e;
-  --node-2: #4a5a55;
-  --node-3: #8a9a95;
+  --node-2: #3d625a;
+  --node-3: #7b9b93;
   --care-scene: #07786a;
   --star: rgba(20, 33, 30, 0.3);
 }
@@ -206,10 +206,10 @@ html.dark,
   --so-ink-subtle: 143 161 154;
   --so-line: 231 238 235;
 
-  --so-care: 70 165 150;
-  --so-care-hover: 95 176 163;
+  --so-care: 53 194 176;
+  --so-care-hover: 84 206 191;
   --so-care-soft: 24 47 43;
-  --so-care-text: 108 188 175;
+  --so-care-text: 95 211 198;
   --so-on-care: 4 36 31;
   --so-care-on-ink: 8 118 105;
 
@@ -233,11 +233,11 @@ html.dark,
   --line: rgba(231, 238, 235, 0.14);
   --line-soft: rgba(231, 238, 235, 0.08);
   --line-strong: rgba(231, 238, 235, 0.24);
-  --care: #46a596;
-  --teal: #46a596;
-  --care-hover: #5fb0a3;
+  --care: #35c2b0;
+  --teal: #35c2b0;
+  --care-hover: #54cebf;
   --care-soft: #182f2b;
-  --care-text: #6cbcaf;
+  --care-text: #5fd3c6;
   --teal-soft: #182f2b;
   --on-care: #04241f;
   --link: #9aa8f0;
@@ -255,64 +255,5 @@ html.dark,
   --shadow-float: 0 6px 16px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(231, 238, 235, 0.12);
   --shadow-banner: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(231, 238, 235, 0.08);
 
-  color-scheme: dark;
-}
-
-/*
- * The guest landing (components/landing): one dark scene in both app themes, so it keeps its own copies of the
- * brand colours instead of the theme-dependent ones above.
- */
-.lv {
-  --lv-scene: #0b1513;
-  --lv-scene-rgb: 11 21 19;
-  --lv-scene-2: #132420;
-  --lv-scene-2-rgb: 19 36 32;
-  --lv-night: #050c0b;
-  --lv-night-rgb: 5 12 11;
-  --lv-deep: #071210;
-  --lv-foot: #070e0d;
-  --lv-sky: #4f6470;
-  --lv-white: #ffffff;
-  --lv-white-rgb: var(--so-white-rgb);
-  --lv-black: #000000;
-  --lv-black-rgb: var(--so-black-rgb);
-  --lv-ink: #14211e;
-  --lv-muted: #5c6d68;
-  --lv-paper: #ffffff;
-  --lv-care: #087f71;
-  --lv-care-hover: #08675c;
-  --lv-care-scene: #5fd3c6;
-  --lv-care-scene-rgb: 95 211 198;
-  --lv-sos: #c5342c;
-  --lv-sos-scene: #ff6a5c;
-  --lv-sos-scene-rgb: 255 106 92;
-  --lv-warm: #f2be68;
-  --lv-warm-rgb: 242 190 104;
-  --lv-text-2: #b6c6c1;
-  --lv-text-3: #82938e;
-  --lv-foot-link: #cfdcd8;
-  --lv-foot-fine: #7d8d87;
-  /* the app's graph (graph-3d palette): its names and the wash behind the ball */
-  --lv-node: #e7eeeb;
-  --lv-node-rgb: 231 238 235;
-  --lv-wash: #1b332e;
-  /* Translucent scene washes and Canvas paints that have no opaque CSS counterpart. */
-  --lv-grow-shade-rgb: 5 10 9;
-  --lv-hero-panel-rgb: 6 13 12;
-  --lv-canvas-rgb: 243 246 244;
-  --lv-care-bright-rgb: 13 148 136;
-  --lv-node-mid-rgb: 159 176 170;
-  --lv-node-far-rgb: 95 112 105;
-  --lv-node-dust-rgb: 77 93 88;
-  --lv-starling-rgb: 13 23 21;
-  --lv-starling-near-rgb: 211 230 225;
-  --lv-starling-far-rgb: 163 194 186;
-  --lv-starling-dim-rgb: 58 74 70;
-  --lv-thread-rgb: 217 239 234;
-  /* Fog channels are linear so the gradient matches the WebGL scene. */
-  --lv-fog-day-rgb: 107.1 127.5 135.15;
-  --lv-fog-night-rgb: 17.85 35.7 33.15;
-  --lv-network-node-rgb: 207 222 217;
-  --lv-joint-rgb: 173 190 255;
   color-scheme: dark;
 }

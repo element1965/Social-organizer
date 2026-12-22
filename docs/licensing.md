@@ -15,5 +15,3 @@ Third-party material keeps its own licence. Distributed copies must include the 
 - The Apple, Google Play and Telegram logo files in `apps/web/public/landing/icons/` come from Gil Barbara's logos collection (CC0).
 - The Telegram, X, LinkedIn, TikTok and Messenger icons in `apps/web/src/components/ui/social-icons.tsx` come from Simple Icons (CC0).
 - The brand marks of Apple, Google, Telegram and of the messengers and social networks belong to their owners.
-
-The photographs in `apps/web/public/landing/*.jpg` are AI-generated.

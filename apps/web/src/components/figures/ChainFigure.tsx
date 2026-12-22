@@ -15,10 +15,10 @@ export interface ChainFigureLabels {
 }
 
 export const CHAIN_LABELS_RU: ChainFigureLabels = {
-  asker: 'Мария',
+  asker: 'Автор',
   askerSub: 'нужно 300 $',
-  mediator: 'Олег',
-  mediatorSub: 'ваш брат',
+  mediator: 'Ваш знакомый',
+  mediatorSub: 'знает вас обоих',
   you: 'Вы',
   youSub: 'решаете сами',
   amount: '300 $',
@@ -38,7 +38,7 @@ const X = [60, 200, 340] as const;
 const Y = 50;
 const R = 24;
 
-/** Vouching: Maria asks, Oleg knows her, you know Oleg. viewBox 400x110. */
+/** A path: someone asks, a person you know knows them. viewBox 400x110. */
 export function ChainFigure({ step, labels, onSelect, className }: ChainFigureProps) {
   const reduce = usePrefersReducedMotion();
   const L = { ...CHAIN_LABELS_RU, ...labels };

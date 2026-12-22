@@ -91,7 +91,7 @@
 /* on the iPad the frame is nearly as wide as the canvas: the card stays inside it */
 .ss-ipad .ss-qr { inset-inline-end: 6%; bottom: 34%; }
 
-/* the graph's names over its picture, as graph-3d draws them (the landing's .lvapp-name) */
+/* the graph's names over its picture, as graph-3d draws them  */
 .ss-screen .lvapp-name {
   position: absolute;
   transform: translate(-50%, 11px);

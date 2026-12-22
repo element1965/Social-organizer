@@ -23,7 +23,7 @@ export function useSitePhone(): boolean {
   return useMediaQuery('(max-width: 600px)');
 }
 
-/** People with connections in the network on the date in `join.now`. */
+/** People with connections in the network on the date in `landing.people.now`. */
 const NETWORK_NOW = 287;
 
 interface PeopleObservation {
@@ -60,12 +60,12 @@ export function PeopleCount() {
       <span>
         {observation ? (
           <>
-            {t('landing.v2.join.nowLive', { count: observation.count })}{' · '}
+            {t('landing.people.nowLive', { count: observation.count })}{' · '}
             <time dateTime={observation.observedAt.toISOString()}>
               {new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(observation.observedAt)}
             </time>
           </>
-        ) : t('landing.v2.join.now')}
+        ) : t('landing.people.now')}
       </span>
     </>
   );
