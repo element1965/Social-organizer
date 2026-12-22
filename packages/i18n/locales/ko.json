@@ -1404,16 +1404,16 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "모든 사람을 한 화면에, 서로 떨어진 네트워크까지",
+    "sub": "한 지도에서 보는 모든 사람과 연결 관계",
     "mine": "내 네트워크",
     "networks": "네트워크",
     "alone": "연결 없음",
-    "ties": "연결이 가장 많은 사람: {{name}}, {{value}}",
-    "inNetwork": "{{name}}의 네트워크",
-    "everything": "모두 보기",
-    "placing": "사람들을 배치하는 중: {{percent}}%",
-    "scene": "모든 네트워크의 지도. 화살표 키로 돌리고 더하기와 빼기 키로 확대하거나 축소합니다.",
-    "list": "목록과 검색"
+    "ties": "연결이 가장 많은 사람: {{name}}님({{value}}명)",
+    "inNetwork": "네트워크: {{name}}님",
+    "everything": "전체 보기",
+    "placing": "지도 그리는 중: {{percent}}%",
+    "scene": "모든 네트워크를 보여 주는 지도예요. 방향키로 회전하고 더하기와 빼기 키로 확대하거나 축소하세요.",
+    "list": "목록 및 검색"
   },
   "support": {
     "title": "지원 채팅",

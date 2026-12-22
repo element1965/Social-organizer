@@ -1404,15 +1404,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Semua orang dalam satu gambar, setiap jaringan terpisah",
+    "sub": "Semua orang dan hubungan mereka dalam satu peta",
     "mine": "Jaringan saya",
     "networks": "Jaringan",
     "alone": "Tanpa koneksi",
-    "ties": "Koneksi terbanyak: {{name}}, {{value}}",
-    "inNetwork": "Jaringan {{name}}",
+    "ties": "Koneksi terbanyak: {{name}} ({{value}})",
+    "inNetwork": "Jaringan: {{name}}",
     "everything": "Tampilkan semua",
-    "placing": "Menempatkan orang: {{percent}}%",
-    "scene": "Peta semua jaringan. Tombol panah memutarnya, plus dan minus mengubah zoom.",
+    "placing": "Menggambar peta: {{percent}}%",
+    "scene": "Peta semua jaringan. Gunakan tombol panah untuk memutar serta tombol plus dan minus untuk mengubah skala.",
     "list": "Daftar dan pencarian"
   },
   "support": {

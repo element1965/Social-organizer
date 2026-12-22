@@ -1419,15 +1419,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Alle Personen auf einem Bild, jedes einzelne Netzwerk",
+    "sub": "Alle Personen und ihre Verbindungen auf einer Karte",
     "mine": "Mein Netzwerk",
     "networks": "Netzwerke",
     "alone": "Ohne Verbindungen",
-    "ties": "Meiste Verbindungen: {{name}}, {{value}}",
+    "ties": "Die meisten Verbindungen: {{name}} ({{value}})",
     "inNetwork": "Netzwerk: {{name}}",
-    "everything": "Alles zeigen",
-    "placing": "Personen werden angeordnet: {{percent}} %",
-    "scene": "Karte aller Netzwerke. Die Pfeiltasten drehen sie, Plus und Minus ändern den Zoom.",
+    "everything": "Alles anzeigen",
+    "placing": "Karte wird gezeichnet: {{percent}}%",
+    "scene": "Karte aller Netzwerke. Mit den Pfeiltasten drehen Sie die Karte, mit Plus und Minus ändern Sie den Zoom.",
     "list": "Liste und Suche"
   },
   "support": {

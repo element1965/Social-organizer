@@ -1419,15 +1419,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Kaikki ihmiset yhdessä kuvassa, jokainen verkosto erikseen",
-    "mine": "Oma verkostoni",
+    "sub": "Kaikki ihmiset ja heidän yhteytensä samalla kartalla",
+    "mine": "Oma verkosto",
     "networks": "Verkostot",
     "alone": "Ei yhteyksiä",
-    "ties": "Eniten yhteyksiä: {{name}}, {{value}}",
+    "ties": "Eniten yhteyksiä: {{name}} ({{value}})",
     "inNetwork": "Verkosto: {{name}}",
     "everything": "Näytä kaikki",
-    "placing": "Sijoitetaan ihmisiä: {{percent}} %",
-    "scene": "Kaikkien verkostojen kartta. Nuolinäppäimet kääntävät sitä, plus ja miinus zoomaavat.",
+    "placing": "Piirretään karttaa: {{percent}}%",
+    "scene": "Kaikkien verkostojen kartta. Kierrä karttaa nuolinäppäimillä ja muuta mittakaavaa plus- ja miinusnäppäimillä.",
     "list": "Luettelo ja haku"
   },
   "support": {

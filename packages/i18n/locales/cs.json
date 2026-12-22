@@ -1449,15 +1449,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Všichni lidé na jednom obrázku, každá samostatná síť",
+    "sub": "Všichni lidé a jejich spojení na jedné mapě",
     "mine": "Moje síť",
     "networks": "Sítě",
     "alone": "Bez spojení",
-    "ties": "Nejvíce spojení: {{name}}, {{value}}",
+    "ties": "Nejvíc spojení: {{name}} ({{value}})",
     "inNetwork": "Síť: {{name}}",
     "everything": "Zobrazit vše",
-    "placing": "Rozmisťujeme lidi: {{percent}} %",
-    "scene": "Mapa všech sítí. Šipky ji otáčejí, plus a minus mění přiblížení.",
+    "placing": "Vykreslování mapy: {{percent}}%",
+    "scene": "Mapa všech sítí. Šipkami mapu otočíte, klávesami plus a minus ji přiblížíte nebo oddálíte.",
     "list": "Seznam a hledání"
   },
   "support": {

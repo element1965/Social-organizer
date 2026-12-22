@@ -1419,15 +1419,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Alla på en bild, varje enskilt nätverk för sig",
+    "sub": "Alla personer och deras kontakter på en karta",
     "mine": "Mitt nätverk",
     "networks": "Nätverk",
     "alone": "Utan kontakter",
-    "ties": "Flest kontakter: {{name}}, {{value}}",
+    "ties": "Flest kontakter: {{name}} ({{value}})",
     "inNetwork": "Nätverk: {{name}}",
     "everything": "Visa allt",
-    "placing": "Placerar personer: {{percent}} %",
-    "scene": "Karta över alla nätverk. Piltangenterna vrider den, plus och minus zoomar.",
+    "placing": "Ritar kartan: {{percent}}%",
+    "scene": "Karta över alla nätverk. Rotera kartan med piltangenterna och zooma med plus och minus.",
     "list": "Lista och sökning"
   },
   "support": {

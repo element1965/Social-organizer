@@ -1419,15 +1419,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Iedereen op één beeld, elk afzonderlijk netwerk",
+    "sub": "Iedereen en alle verbindingen op één kaart",
     "mine": "Mijn netwerk",
     "networks": "Netwerken",
-    "alone": "Zonder verbindingen",
-    "ties": "Meeste verbindingen: {{name}}, {{value}}",
-    "inNetwork": "Netwerk van {{name}}",
+    "alone": "Geen verbindingen",
+    "ties": "Meeste verbindingen: {{name}} ({{value}})",
+    "inNetwork": "Netwerk: {{name}}",
     "everything": "Alles tonen",
-    "placing": "Mensen worden geplaatst: {{percent}}%",
-    "scene": "Kaart van alle netwerken. De pijltoetsen draaien de kaart, plus en min zoomen.",
+    "placing": "Kaart tekenen: {{percent}}%",
+    "scene": "Kaart van alle netwerken. Draai met de pijltjestoetsen en zoom in en uit met plus en min.",
     "list": "Lijst en zoeken"
   },
   "support": {

@@ -1434,15 +1434,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Todas las personas en una imagen, cada red por separado",
+    "sub": "Todas las personas y sus conexiones en un mapa",
     "mine": "Mi red",
     "networks": "Redes",
     "alone": "Sin conexiones",
-    "ties": "Más conexiones: {{name}}, {{value}}",
-    "inNetwork": "Red de {{name}}",
+    "ties": "Más conexiones: {{name}} ({{value}})",
+    "inNetwork": "Red: {{name}}",
     "everything": "Mostrar todo",
-    "placing": "Colocando a las personas: {{percent}} %",
-    "scene": "Mapa de todas las redes. Las flechas lo giran, más y menos cambian el zoom.",
+    "placing": "Trazando el mapa: {{percent}}%",
+    "scene": "Mapa de todas las redes. Use las flechas para girar el mapa y las teclas más y menos para cambiar la escala.",
     "list": "Lista y búsqueda"
   },
   "support": {

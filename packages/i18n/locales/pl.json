@@ -1449,15 +1449,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Wszyscy na jednym obrazie, każda osobna sieć",
+    "sub": "Wszystkie osoby i ich połączenia na jednej mapie",
     "mine": "Moja sieć",
     "networks": "Sieci",
     "alone": "Bez połączeń",
-    "ties": "Najwięcej połączeń: {{name}}, {{value}}",
+    "ties": "Najwięcej połączeń: {{name}} ({{value}})",
     "inNetwork": "Sieć: {{name}}",
     "everything": "Pokaż wszystko",
-    "placing": "Rozmieszczamy osoby: {{percent}}%",
-    "scene": "Mapa wszystkich sieci. Strzałki ją obracają, plus i minus zmieniają powiększenie.",
+    "placing": "Rysowanie mapy: {{percent}}%",
+    "scene": "Mapa wszystkich sieci. Obracaj ją strzałkami, a klawiszami plus i minus zmieniaj skalę.",
     "list": "Lista i wyszukiwanie"
   },
   "support": {

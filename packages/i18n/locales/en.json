@@ -1419,15 +1419,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Everyone on one picture, every separate network",
+    "sub": "Everyone and their connections on one map",
     "mine": "My network",
     "networks": "Networks",
     "alone": "No connections",
-    "ties": "Most connections: {{name}}, {{value}}",
-    "inNetwork": "Network of {{name}}",
+    "ties": "Most connections: {{name}} ({{value}})",
+    "inNetwork": "Network: {{name}}",
     "everything": "Show everything",
-    "placing": "Placing people: {{percent}}%",
-    "scene": "Map of all networks. Arrow keys turn it, plus and minus zoom.",
+    "placing": "Drawing the map: {{percent}}%",
+    "scene": "Map of all networks. Use the arrow keys to rotate and the plus and minus keys to zoom.",
     "list": "List and search"
   },
   "support": {

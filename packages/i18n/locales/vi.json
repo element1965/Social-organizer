@@ -1404,15 +1404,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Mọi người trong một bức tranh, từng mạng lưới riêng biệt",
+    "sub": "Tất cả mọi người và các kết nối trên cùng một bản đồ",
     "mine": "Mạng lưới của tôi",
-    "networks": "Mạng lưới",
+    "networks": "Các mạng lưới",
     "alone": "Chưa có kết nối",
-    "ties": "Nhiều kết nối nhất: {{name}}, {{value}}",
-    "inNetwork": "Mạng lưới của {{name}}",
+    "ties": "Nhiều kết nối nhất: {{name}} ({{value}})",
+    "inNetwork": "Mạng lưới: {{name}}",
     "everything": "Hiện tất cả",
-    "placing": "Đang sắp xếp mọi người: {{percent}}%",
-    "scene": "Bản đồ tất cả mạng lưới. Phím mũi tên để xoay, phím cộng và trừ để thu phóng.",
+    "placing": "Đang vẽ bản đồ: {{percent}}%",
+    "scene": "Bản đồ tất cả các mạng lưới. Dùng phím mũi tên để xoay, phím cộng và trừ để phóng to và thu nhỏ.",
     "list": "Danh sách và tìm kiếm"
   },
   "support": {

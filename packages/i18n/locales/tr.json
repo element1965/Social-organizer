@@ -1419,15 +1419,15 @@
   },
   "adminNet": {
     "title": "GoodWill Net",
-    "sub": "Herkes tek bir resimde, her ayrı ağ",
+    "sub": "Herkes ve aralarındaki bağlantılar tek haritada",
     "mine": "Ağım",
     "networks": "Ağlar",
     "alone": "Bağlantısı yok",
-    "ties": "En çok bağlantı: {{name}}, {{value}}",
+    "ties": "En çok bağlantı: {{name}} ({{value}})",
     "inNetwork": "Ağ: {{name}}",
     "everything": "Tümünü göster",
-    "placing": "Kişiler yerleştiriliyor: %{{percent}}",
-    "scene": "Tüm ağların haritası. Ok tuşları döndürür, artı ve eksi yakınlaştırıp uzaklaştırır.",
+    "placing": "Harita çiziliyor: %{{percent}}",
+    "scene": "Tüm ağların haritası. Ok tuşlarıyla haritayı döndürün, artı ve eksi tuşlarıyla yakınlaştırıp uzaklaştırın.",
     "list": "Liste ve arama"
   },
   "support": {
