@@ -684,7 +684,7 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
     const dir: [number, number] = f.towards === 'up' ? [0, 1] : f.towards === 'right' ? [1, 0] : [-1, 0];
     const fade = f.fade.map((px) => (f.towards === 'up' ? 1 - (px / height) * 2 : ((px / width) * 2 - 1) * dir[0]));
 
-    const lid = f.lid ? f.lid.map((px) => (px / height) * 2 - 1) as [number, number] : [-3, -2];
+    const lid: [number, number] = f.lid ? f.lid.map((px) => (px / height) * 2 - 1) as [number, number] : [-3, -2];
 
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
