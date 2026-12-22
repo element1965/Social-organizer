@@ -142,7 +142,6 @@
     "openGraph": "Graph ausklappen",
     "graphFailed": "Der Graph ließ sich auf diesem Gerät nicht öffnen. Ihre Personen stehen weiter in den Listen.",
     "eventsPill": "Ereignisse",
-    "startPill": "Start",
     "gestureHint": "Ein Finger dreht, zwei zoomen",
     "searchPeople": "Personen suchen",
     "zoomIn": "Vergrößern",
@@ -283,16 +282,20 @@
       "yours": "Sie: {{value}}",
       "simulation": "Simulation",
       "networkBar": "Ihr Netzwerk: {{people}} von {{goal}}",
-      "quietPercent": "{{percent}} % Ihrer Bekannten haben noch niemanden eingeladen. Deshalb wächst Ihr Netzwerk nicht.",
-      "quietCount_one": "{{count}} von {{total}} Ihrer Bekannten hat noch niemanden eingeladen. Deshalb wächst Ihr Netzwerk nicht.",
-      "quietCount_other": "{{count}} von {{total}} Ihrer Bekannten haben noch niemanden eingeladen. Deshalb wächst Ihr Netzwerk nicht.",
+      "quietPercent": "{{percent}} % Ihrer Bekannten haben noch niemanden eingeladen.",
+      "quietWhy": "Deshalb wächst Ihr Netzwerk nicht.",
+      "quietCount_one": "{{count}} von {{total}} Ihrer Bekannten hat noch niemanden eingeladen.",
+      "quietCount_other": "{{count}} von {{total}} Ihrer Bekannten haben noch niemanden eingeladen.",
       "remind": "Erinnern",
       "remindAgain": "Erneut erinnern können Sie am {{date}}",
-      "remindSent": "Erinnerung gesendet",
-      "remindDone": "Diese Personen wurden in den letzten 7 Tagen schon erinnert",
+      "remindSent_one": "Erinnerung an {{count}} Person gesendet",
+      "remindSent_other": "Erinnerung an {{count}} Personen gesendet",
+      "remindNobody": "Gerade gibt es niemanden zu erinnern",
       "empty": "Ihr Netzwerk besteht bisher nur aus Ihnen. Es wächst, wenn Sie Ihre Leute hinzufügen und diese ihre.",
       "firstTitle": "Ihr Netzwerk: {{people}}",
-      "modelSecond": "erster × 50 = {{value}}",
+      "modelSecond": "wenn jeder 50 Personen kennt: {{value}}",
+      "modelCaption_one": "Wenn jeder {{count}} Person kennt",
+      "modelCaption_other": "Wenn jeder {{count}} Personen kennt",
       "networkExplain": "Alle Personen in Ihrem Netzwerk bis zum 6. Handschlag: Ihre Bekannten, deren Bekannte und so weiter."
     }
   },
@@ -1874,7 +1877,8 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_one": "In unserem gemeinsamen Netzwerk ist {{count}} Person: meine Freunde und deren Freunde. Das Netzwerk wächst, wenn du deine Leute hinzufügst und sie ihre.",
-      "body_other": "In unserem gemeinsamen Netzwerk sind {{count}} Personen: meine Freunde und deren Freunde. Das Netzwerk wächst, wenn du deine Leute hinzufügst und sie ihre."
+      "body_other": "In unserem gemeinsamen Netzwerk sind {{count}} Personen: meine Freunde und deren Freunde. Das Netzwerk wächst, wenn du deine Leute hinzufügst und sie ihre.",
+      "bodySmall": "Das Netzwerk wächst, wenn du deine Leute hinzufügst und sie ihre."
     },
     "connectionInvited": {
       "title": "Einladung angenommen",

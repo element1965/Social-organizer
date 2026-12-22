@@ -142,7 +142,6 @@
     "openGraph": "Grafiği genişlet",
     "graphFailed": "Grafik bu cihazda açılmadı. Kişileriniz listelerde duruyor.",
     "eventsPill": "Olaylar",
-    "startPill": "Başlangıç",
     "gestureHint": "Tek parmak döndürür, iki parmak yakınlaştırır",
     "searchPeople": "Kişilerde ara",
     "zoomIn": "Yakınlaştır",
@@ -283,16 +282,20 @@
       "yours": "sizde {{value}}",
       "simulation": "simülasyon",
       "networkBar": "Ağınız: {{people}} / {{goal}}",
-      "quietPercent": "Tanıdıklarınızın %{{percent}} kadarı henüz kimseyi davet etmedi. Bu yüzden ağınız büyümüyor.",
-      "quietCount_one": "Tanıdığınız {{total}} kişiden {{count}} kişi henüz kimseyi davet etmedi. Bu yüzden ağınız büyümüyor.",
-      "quietCount_other": "Tanıdığınız {{total}} kişiden {{count}} kişi henüz kimseyi davet etmedi. Bu yüzden ağınız büyümüyor.",
+      "quietPercent": "Tanıdıklarınızın %{{percent}} kadarı henüz kimseyi davet etmedi.",
+      "quietWhy": "Bu yüzden ağınız büyümüyor.",
+      "quietCount_one": "Tanıdığınız {{total}} kişiden {{count}} kişi henüz kimseyi davet etmedi.",
+      "quietCount_other": "Tanıdığınız {{total}} kişiden {{count}} kişi henüz kimseyi davet etmedi.",
       "remind": "Onlara hatırlat",
       "remindAgain": "{{date}} tarihinde tekrar hatırlatabilirsiniz",
-      "remindSent": "Hatırlatma gönderildi",
-      "remindDone": "Son 7 gün içinde onlara zaten hatırlatıldı",
-      "empty": "Ağınız şimdilik: sadece siz. Siz kendi tanıdıklarınızı, onlar da kendi tanıdıklarını ekledikçe büyür.",
+      "remindSent_one": "{{count}} kişiye hatırlatma gönderildi",
+      "remindSent_other": "{{count}} kişiye hatırlatma gönderildi",
+      "remindNobody": "Şu anda hatırlatılacak kimse yok",
+      "empty": "Şimdilik ağınızda yalnızca siz varsınız. Siz kendi tanıdıklarınızı, onlar da kendi tanıdıklarını ekledikçe büyür.",
       "firstTitle": "Ağınız: {{people}}",
-      "modelSecond": "birinci × 50 = {{value}}",
+      "modelSecond": "herkes 50 kişi tanısa: {{value}}",
+      "modelCaption_one": "Herkes {{count}} kişi tanısa",
+      "modelCaption_other": "Herkes {{count}} kişi tanısa",
       "networkExplain": "6. tokalaşmaya kadar ağınızdaki herkes: tanıdıklarınız, onların tanıdıkları ve ötesi."
     }
   },
@@ -1874,7 +1877,8 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_one": "Ortak ağımızda {{count}} kişi var: benim arkadaşlarım ve onların arkadaşları. Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür.",
-      "body_other": "Ortak ağımızda {{count}} kişi var: benim arkadaşlarım ve onların arkadaşları. Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür."
+      "body_other": "Ortak ağımızda {{count}} kişi var: benim arkadaşlarım ve onların arkadaşları. Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür.",
+      "bodySmall": "Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür."
     },
     "connectionInvited": {
       "title": "Davet kabul edildi",

@@ -142,7 +142,6 @@
     "openGraph": "Fäll ut grafen",
     "graphFailed": "Grafen öppnades inte på den här enheten. Dina personer finns kvar i listorna.",
     "eventsPill": "Händelser",
-    "startPill": "Start",
     "gestureHint": "Ett finger roterar, två zoomar",
     "searchPeople": "Sök personer",
     "zoomIn": "Zooma in",
@@ -283,16 +282,20 @@
       "yours": "du: {{value}}",
       "simulation": "simulering",
       "networkBar": "Ditt nätverk: {{people}} av {{goal}}",
-      "quietPercent": "{{percent}} % av de du känner har inte bjudit in någon än. Därför växer inte ditt nätverk.",
-      "quietCount_one": "{{count}} av {{total}} personer du känner har inte bjudit in någon än. Därför växer inte ditt nätverk.",
-      "quietCount_other": "{{count}} av {{total}} personer du känner har inte bjudit in någon än. Därför växer inte ditt nätverk.",
+      "quietPercent": "{{percent}} % av de du känner har inte bjudit in någon än.",
+      "quietWhy": "Därför växer inte ditt nätverk.",
+      "quietCount_one": "{{count}} av {{total}} personer du känner har inte bjudit in någon än.",
+      "quietCount_other": "{{count}} av {{total}} personer du känner har inte bjudit in någon än.",
       "remind": "Påminn dem",
       "remindAgain": "Du kan påminna dem igen {{date}}",
-      "remindSent": "Påminnelse skickad",
-      "remindDone": "De har redan påmints de senaste 7 dagarna",
-      "empty": "Ditt nätverk hittills: bara du. Det växer när du lägger till dina, och de lägger till sina.",
+      "remindSent_one": "Påminnelse skickad till {{count}} person",
+      "remindSent_other": "Påminnelse skickad till {{count}} personer",
+      "remindNobody": "Det finns ingen att påminna just nu",
+      "empty": "Än så länge är det bara du i ditt nätverk. Det växer när du lägger till dina, och de lägger till sina.",
       "firstTitle": "Ditt nätverk: {{people}}",
-      "modelSecond": "första × 50 = {{value}}",
+      "modelSecond": "om alla kände 50 personer: {{value}}",
+      "modelCaption_one": "Om alla kände {{count}} person",
+      "modelCaption_other": "Om alla kände {{count}} personer",
       "networkExplain": "Alla i ditt nätverk upp till 6:e handslaget: de du känner, de som de känner, och vidare."
     }
   },
@@ -1874,7 +1877,8 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_one": "Vårt gemensamma nätverk har {{count}} person: mina vänner och deras vänner. Nätverket växer när du lägger till dina, och de lägger till sina.",
-      "body_other": "Vårt gemensamma nätverk har {{count}} personer: mina vänner och deras vänner. Nätverket växer när du lägger till dina, och de lägger till sina."
+      "body_other": "Vårt gemensamma nätverk har {{count}} personer: mina vänner och deras vänner. Nätverket växer när du lägger till dina, och de lägger till sina.",
+      "bodySmall": "Nätverket växer när du lägger till dina, och de lägger till sina."
     },
     "connectionInvited": {
       "title": "Inbjudan accepterad",

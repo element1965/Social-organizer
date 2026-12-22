@@ -142,7 +142,6 @@
     "openGraph": "Perluas graf",
     "graphFailed": "Graf tidak terbuka di perangkat ini. Orang-orang Anda tetap ada di daftar.",
     "eventsPill": "Peristiwa",
-    "startPill": "Mulai",
     "gestureHint": "Satu jari memutar, dua memperbesar",
     "searchPeople": "Cari orang",
     "zoomIn": "Perbesar",
@@ -278,15 +277,17 @@
       "yours": "Anda: {{value}}",
       "simulation": "simulasi",
       "networkBar": "Jaringan Anda: {{people}} dari {{goal}}",
-      "quietPercent": "{{percent}}% kenalan Anda belum mengundang siapa pun. Karena itu jaringan Anda tidak tumbuh.",
-      "quietCount_other": "{{count}} dari {{total}} kenalan Anda belum mengundang siapa pun. Karena itu jaringan Anda tidak tumbuh.",
+      "quietPercent": "{{percent}}% kenalan Anda belum mengundang siapa pun.",
+      "quietWhy": "Karena itu jaringan Anda tidak tumbuh.",
+      "quietCount_other": "{{count}} dari {{total}} kenalan Anda belum mengundang siapa pun.",
       "remind": "Ingatkan mereka",
       "remindAgain": "Anda bisa mengingatkan lagi pada {{date}}",
-      "remindSent": "Pengingat terkirim",
-      "remindDone": "Mereka sudah diingatkan dalam 7 hari terakhir",
-      "empty": "Jaringan Anda sejauh ini: hanya Anda. Jaringan tumbuh saat Anda menambahkan orang-orang Anda, dan mereka menambahkan orang-orang mereka.",
+      "remindSent_other": "Pengingat terkirim ke {{count}} orang",
+      "remindNobody": "Saat ini tidak ada yang bisa diingatkan",
+      "empty": "Saat ini, di jaringan Anda baru ada Anda sendiri. Jaringan tumbuh saat Anda menambahkan orang-orang Anda, dan mereka menambahkan orang-orang mereka.",
       "firstTitle": "Jaringan Anda: {{people}}",
-      "modelSecond": "ke-1 × 50 = {{value}}",
+      "modelSecond": "jika tiap orang kenal 50 orang: {{value}}",
+      "modelCaption_other": "Jika tiap orang kenal {{count}} orang",
       "networkExplain": "Semua orang di jaringan Anda hingga jabat tangan ke-6: kenalan Anda, kenalan mereka, dan seterusnya."
     }
   },
@@ -1852,7 +1853,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "Di jaringan bersama kita ada {{count}} orang: teman-temanku dan teman-teman mereka. Jaringan tumbuh saat kamu menambahkan orang-orangmu, dan mereka menambahkan orang-orang mereka."
+      "body_other": "Di jaringan bersama kita ada {{count}} orang: teman-temanku dan teman-teman mereka. Jaringan tumbuh saat kamu menambahkan orang-orangmu, dan mereka menambahkan orang-orang mereka.",
+      "bodySmall": "Jaringan tumbuh saat kamu menambahkan orang-orangmu, dan mereka menambahkan orang-orang mereka."
     },
     "connectionInvited": {
       "title": "Undangan diterima",

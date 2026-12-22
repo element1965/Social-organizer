@@ -142,7 +142,6 @@
     "openGraph": "Fold grafen ud",
     "graphFailed": "Grafen kunne ikke åbnes på denne enhed. Dine personer er stadig i listerne.",
     "eventsPill": "Hændelser",
-    "startPill": "Start",
     "gestureHint": "Én finger roterer, to zoomer",
     "searchPeople": "Søg efter personer",
     "zoomIn": "Zoom ind",
@@ -283,16 +282,20 @@
       "yours": "dig: {{value}}",
       "simulation": "simulering",
       "networkBar": "Dit netværk: {{people}} af {{goal}}",
-      "quietPercent": "{{percent}} % af dine bekendte har ikke inviteret nogen endnu. Derfor vokser dit netværk ikke.",
-      "quietCount_one": "{{count}} af dine {{total}} bekendte har ikke inviteret nogen endnu. Derfor vokser dit netværk ikke.",
-      "quietCount_other": "{{count}} af dine {{total}} bekendte har ikke inviteret nogen endnu. Derfor vokser dit netværk ikke.",
+      "quietPercent": "{{percent}} % af dine bekendte har ikke inviteret nogen endnu.",
+      "quietWhy": "Derfor vokser dit netværk ikke.",
+      "quietCount_one": "{{count}} af dine {{total}} bekendte har ikke inviteret nogen endnu.",
+      "quietCount_other": "{{count}} af dine {{total}} bekendte har ikke inviteret nogen endnu.",
       "remind": "Mind dem om det",
       "remindAgain": "Du kan minde dem igen den {{date}}",
-      "remindSent": "Påmindelse sendt",
-      "remindDone": "De er allerede blevet mindet om det inden for de seneste 7 dage",
-      "empty": "Dit netværk indtil nu: kun dig. Det vokser, når du tilføjer dine folk, og de tilføjer deres.",
+      "remindSent_one": "Påmindelse sendt til {{count}} person",
+      "remindSent_other": "Påmindelse sendt til {{count}} personer",
+      "remindNobody": "Der er ingen at minde lige nu",
+      "empty": "Lige nu er det kun dig i dit netværk. Det vokser, når du tilføjer dine folk, og de tilføjer deres.",
       "firstTitle": "Dit netværk: {{people}}",
-      "modelSecond": "første × 50 = {{value}}",
+      "modelSecond": "hvis alle kendte 50 personer: {{value}}",
+      "modelCaption_one": "Hvis alle kendte {{count}} person",
+      "modelCaption_other": "Hvis alle kendte {{count}} personer",
       "networkExplain": "Alle i dit netværk op til 6. håndtryk: dem, du kender, dem, de kender, og videre."
     }
   },
@@ -1874,7 +1877,8 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_one": "Vores fælles netværk har {{count}} person: mine venner og deres venner. Netværket vokser, når du tilføjer dine folk, og de tilføjer deres.",
-      "body_other": "Vores fælles netværk har {{count}} personer: mine venner og deres venner. Netværket vokser, når du tilføjer dine folk, og de tilføjer deres."
+      "body_other": "Vores fælles netværk har {{count}} personer: mine venner og deres venner. Netværket vokser, når du tilføjer dine folk, og de tilføjer deres.",
+      "bodySmall": "Netværket vokser, når du tilføjer dine folk, og de tilføjer deres."
     },
     "connectionInvited": {
       "title": "Invitation accepteret",

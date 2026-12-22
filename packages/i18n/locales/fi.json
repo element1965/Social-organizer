@@ -142,7 +142,6 @@
     "openGraph": "Laajenna graafi",
     "graphFailed": "Graafi ei auennut tällä laitteella. Ihmisesi ovat yhä listoissa.",
     "eventsPill": "Tapahtumat",
-    "startPill": "Alku",
     "gestureHint": "Yksi sormi kääntää, kaksi zoomaa",
     "searchPeople": "Hae ihmisiä",
     "zoomIn": "Lähennä",
@@ -283,16 +282,20 @@
       "yours": "sinulla {{value}}",
       "simulation": "simulaatio",
       "networkBar": "Verkostosi: {{people}} / {{goal}}",
-      "quietPercent": "{{percent}} % tuttavistasi ei ole vielä kutsunut ketään. Siksi verkostosi ei kasva.",
-      "quietCount_one": "{{count}}/{{total}} tuttavistasi ei ole vielä kutsunut ketään. Siksi verkostosi ei kasva.",
-      "quietCount_other": "{{count}}/{{total}} tuttavistasi ei ole vielä kutsunut ketään. Siksi verkostosi ei kasva.",
+      "quietPercent": "{{percent}} % tuttavistasi ei ole vielä kutsunut ketään.",
+      "quietWhy": "Siksi verkostosi ei kasva.",
+      "quietCount_one": "{{count}}/{{total}} tuttavistasi ei ole vielä kutsunut ketään.",
+      "quietCount_other": "{{count}}/{{total}} tuttavistasi ei ole vielä kutsunut ketään.",
       "remind": "Muistuta heitä",
       "remindAgain": "Voit muistuttaa uudelleen {{date}}",
-      "remindSent": "Muistutus lähetetty",
-      "remindDone": "Heitä on jo muistutettu viimeisten 7 päivän aikana",
+      "remindSent_one": "Muistutus lähetetty {{count}} ihmiselle",
+      "remindSent_other": "Muistutus lähetetty {{count}} ihmiselle",
+      "remindNobody": "Nyt ei ole ketään muistutettavaa",
       "empty": "Verkostossasi on toistaiseksi vain sinä. Se kasvaa, kun lisäät omasi ja he lisäävät omansa.",
       "firstTitle": "Verkostosi: {{people}}",
-      "modelSecond": "ensimmäinen × 50 = {{value}}",
+      "modelSecond": "jos jokainen tuntisi 50 ihmistä: {{value}}",
+      "modelCaption_one": "Jos jokainen tuntisi {{count}} ihmisen",
+      "modelCaption_other": "Jos jokainen tuntisi {{count}} ihmistä",
       "networkExplain": "Kaikki verkostosi ihmiset 6. kädenpuristukseen asti: tuttavasi, heidän tuttavansa ja niin edelleen."
     }
   },
@@ -1874,7 +1877,8 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_one": "Yhteisessä verkostossamme on {{count}} ihminen: ystäväni ja heidän ystävänsä. Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa.",
-      "body_other": "Yhteisessä verkostossamme on {{count}} ihmistä: ystäväni ja heidän ystävänsä. Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa."
+      "body_other": "Yhteisessä verkostossamme on {{count}} ihmistä: ystäväni ja heidän ystävänsä. Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa.",
+      "bodySmall": "Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa."
     },
     "connectionInvited": {
       "title": "Kutsu hyväksytty",
