@@ -313,7 +313,7 @@ export function GuideOverlay(props: OverlayProps) {
       event.preventDefault();
       const index = items.indexOf(document.activeElement as HTMLElement);
       const next = event.shiftKey ? (index <= 0 ? items.length - 1 : index - 1) : index + 1;
-      items[next % items.length]!.focus();
+      items[next % items.length]!.focus({ preventScroll: true });
     };
     const onClick = (event: MouseEvent) => {
       const target = event.target;
@@ -332,7 +332,9 @@ export function GuideOverlay(props: OverlayProps) {
 
   return createPortal(
     // Above the tab bar (z-40), under the sheets (z-50): a sheet opened by the lit element is on top
-    <div ref={root} className="pointer-events-none fixed inset-0 z-[45] overflow-hidden">
+    // Clipped, not just hidden: a hidden box can still be scrolled (by a focus, a screen reader), and the light would
+    // slide off its element. Browsers without `clip` keep `hidden`.
+    <div ref={root} className="pointer-events-none fixed inset-0 z-[45] overflow-hidden overflow-clip">
       <div ref={safe} className="invisible absolute inset-x-0 bottom-[var(--sa-bottom)] top-[var(--sa-top)]" aria-hidden />
       <div ref={dim} className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-base ease-so motion-reduce:transition-none" aria-hidden>
         {[0, 1, 2, 3].map((i) => (
