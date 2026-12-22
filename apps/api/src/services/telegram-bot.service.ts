@@ -8,6 +8,7 @@ import { translateWithCache } from './translate.service.js';
 import { isRetiredChainMessage } from './mvp-scope.js';
 import { touchTelegramUser } from './activity.service.js';
 import { networkReach } from './network.service.js';
+import { pushLanguage } from './push-copy.js';
 import { invalidateGraph } from './graph-cache.service.js';
 import type { DeliveryGate, ProviderOutcome } from './provider-outcome.js';
 
@@ -937,7 +938,7 @@ async function handleConnectionRequestButton(cbq: NonNullable<TgUpdate['callback
     where: { platform: 'TELEGRAM', platformId: String(cbq.from.id) },
     select: { userId: true, user: { select: { language: true, deletedAt: true } } },
   });
-  const lang = acc?.user?.language || cbq.from.language_code?.slice(0, 2) || 'en';
+  const lang = acc?.user?.language || pushLanguage(cbq.from.language_code);
   const { tg } = await import('./notification.service.js');
   if (!acc || acc.user?.deletedAt || !pendingId) {
     await answerCallbackQuery(cbq.id, tg(lang, 'pendingErrNotYours'));
@@ -1090,7 +1091,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
     if (sent) {
       await answerCallbackQuery(cbq.id);
     } else {
-      const lang = cbq.from.language_code?.slice(0, 2) || 'en';
+      const lang = pushLanguage(cbq.from.language_code);
       const noMore: Record<string, string> = {
         en: 'No more messages for now', ru: 'Пока больше нет сообщений',
         uk: 'Поки більше немає повідомлень', es: 'No hay más mensajes por ahora',
@@ -1125,7 +1126,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
   if (text.startsWith('/start')) {
     const parts = text.split(/\s+/);
     const param = parts[1]; // e.g. "invite_abc123..."
-    const lang = msg.from?.language_code?.slice(0, 2) || 'en';
+    const lang = pushLanguage(msg.from?.language_code);
     const name = [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(' ') || '';
     const loc = BOT_STRINGS[lang] ?? BOT_STRINGS.en!;
 

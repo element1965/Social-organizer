@@ -7,6 +7,7 @@ import { readFaq } from '../services/faq.service.js';
 import { TRPCError } from '@trpc/server';
 import { hit, HOUR } from '../services/rate-limit.service.js';
 import { tgEscape } from '../services/tg-html.js';
+import { pushLanguage } from '../services/push-copy.js';
 import { WEB_APP_URL } from '../deployment.js';
 import { WEB_ROUTES } from '@so/shared';
 
@@ -119,9 +120,8 @@ async function getSystemPrompt(language: string): Promise<string> {
 
 async function buildSystemPrompt(language: string): Promise<string> {
   const db = getDb();
-  // Normalize to 2-char language code so 'ru-RU' → 'ru', 'en-US' → 'en', etc.
-  const lang2 = language.slice(0, 2).toLowerCase();
-  const faqItems = await readFaq(db, lang2);
+  // One of our languages ('ru-RU' → 'ru'), never a prefix of a longer code: 'fil' must not become 'fi'
+  const faqItems = await readFaq(db, pushLanguage(language));
 
   const faqBlock = faqItems.length > 0
     ? 'FREQUENTLY ASKED QUESTIONS:\n\n' + faqItems.map(f => `Q: ${f.question}\nA: ${f.answer}`).join('\n\n')

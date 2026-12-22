@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import type { PrismaClient } from '@so/db';
 import { DEFAULT_INTENTION_AMOUNT } from '@so/shared';
 import { sendMail } from './mail.service.js';
+import { pushLanguage } from './push-copy.js';
 import { isUniqueViolation } from './identity.service.js';
 import { restoreMutedAccount } from './account-restore.service.js';
 import { markEmailProvenFirstTime } from './email-proof.service.js';
@@ -100,7 +101,7 @@ export async function requestEmailCode(db: PrismaClient, rawEmail: string, lang 
     });
   });
 
-  const t = TEXTS[lang.slice(0, 2)] ?? TEXTS.en!;
+  const t = TEXTS[pushLanguage(lang)] ?? TEXTS.en!;
   const text = t.body(code);
   await sendMail({
     to: email,
