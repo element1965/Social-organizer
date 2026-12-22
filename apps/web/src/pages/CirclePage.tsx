@@ -20,7 +20,6 @@ import { BrandMark } from '../components/ui2/BrandMark';
 import { Avatar } from '../components/ui2/Avatar';
 import { Chip } from '../components/ui2/Chip';
 import { IconBack, IconBell, IconSearch } from '../components/ui2/icons';
-import { AllNetworksLink } from '../components/admin/networks/NetworkSwitch';
 import { CircleGraph, type CircleGraphHandle } from '../components/circle/CircleGraph';
 import { useCircleStore, type Ring } from '../components/circle/circle-store';
 import { AcquaintSheet, type AcquaintRequest } from '../components/circle/AcquaintSheet';
@@ -992,17 +991,6 @@ function PhoneCircle({
         <IconBack className="h-[18px] w-[18px]" />
         {t('nav.circle')}
       </button>
-      {/* Admins: from my network to all of them. */}
-      <div
-        className={cn(
-          'absolute end-4 top-[calc(0.5rem+var(--sa-top))] z-20 max-w-[55%]',
-          ease,
-          layer === 'graph' ? 'opacity-100' : 'pointer-events-none -translate-y-2.5 opacity-0',
-        )}
-        inert={layer !== 'graph'}
-      >
-        <AllNetworksLink active={layer === 'graph'} />
-      </div>
       <p
         className={cn(
           'pointer-events-none absolute inset-x-4 top-[calc(3.75rem+var(--sa-top))] z-10 mx-auto w-fit rounded-md bg-scene-2/80 px-3 py-1 text-center text-micro font-semibold text-node-1 backdrop-blur-md',
@@ -1278,7 +1266,6 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
                   {wide ? <IconShrink className="h-5 w-5" /> : <IconFit className="h-5 w-5" />}
                 </button>
               </div>
-              <AllNetworksLink className="absolute bottom-4 start-4 z-10 max-w-[calc(100%-2rem)]" />
             </>
           )}
         </div>

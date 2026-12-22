@@ -7,7 +7,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 ### Added
 
 - A guide on the real screens for newcomers, in all 28 languages: the screen dims, one element stays lit, and a short card explains it. One route is for an empty network, another for the first confirmed acquaintance. It takes the place of the three intro pictures; Help → "Show the tips again" replays it. **Needs the `20261222120000_guide_seen` migration before the API is deployed.**
-- Admins have a map of every network at once (`/me/networks`), connected or not: each separate network has its own place and colour, people without connections stand together, and a person or a network can be found on the map, in the list or by name.
+- Admins have a map of every network at once (`/me/networks`), connected or not: each separate network has its own place and colour, people without connections stand together, and a person or a network can be found on the map, in the list or by name. It opens from the "Admins only" section of the profile and from the statistics.
 
 ### Changed
 

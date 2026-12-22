@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { languageNames, type SupportedLanguage } from '@so/i18n/languages';
+import { WEB_ROUTES } from '@so/shared';
 import { trpc } from '../lib/trpc';
 import { useAuth } from '../hooks/useAuth';
 import { useGraphAnimation } from '../hooks/useGraphAnimation';
@@ -15,6 +16,7 @@ import { Pill } from '../components/ui2/Pill';
 import { Screen } from '../components/ui2/Screen';
 import { Segmented } from '../components/ui2/Segmented';
 import { formatMoney } from '../components/ui2/format';
+import type { NetworksOrigin } from '../components/admin/networks/NetworkSwitch';
 import { AdminReviews } from '../components/moderation/AdminReviews';
 import { NetFigureSheet } from '../components/circle/NetFigureSheet';
 import { IconInfo } from '../components/circle/icons';
@@ -334,6 +336,14 @@ export function ProfilePage() {
             ) : null}
             <Row title={t('profile.broadcast')} to="/me/broadcast" variant="link" />
             <Row title={t('profile.statistics')} to="/me/stats" variant="link" />
+            <Row
+              title={t('adminNet.title')}
+              subtitle={t('adminNet.sub')}
+              to={WEB_ROUTES.ME_NETWORKS}
+              state={{ networksFrom: 'profile' } satisfies NetworksOrigin}
+              variant="link"
+              wrap
+            />
             <Row
               title={t('support.title')}
               to="/support"

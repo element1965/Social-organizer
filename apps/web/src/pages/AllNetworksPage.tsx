@@ -58,7 +58,8 @@ function AllNetworks({ data }: { data: NetworksData }) {
   const navigate = useNavigate();
   const userId = useAuth((s) => s.userId);
   const graphRef = useRef<AllNetworksGraphHandle>(null);
-  const fromStats = (location.state as NetworksOrigin)?.networksFrom === 'stats';
+  const from = (location.state as NetworksOrigin)?.networksFrom;
+  const backLabel = from === 'stats' ? t('profile.statistics') : from === 'profile' ? t('nav.profile') : null;
 
   // The choice lives in the address: a visit to a person's page and Back finds it again
   const [params, setParams] = useSearchParams();
@@ -132,7 +133,7 @@ function AllNetworks({ data }: { data: NetworksData }) {
         panel={panel}
         scene={scene}
         controls={controls}
-        back={fromStats ? { label: t('profile.statistics'), onClick: () => navigate(-1) } : null}
+        back={backLabel ? { label: backLabel, onClick: () => navigate(-1) } : null}
       />
     );
   }
@@ -141,7 +142,7 @@ function AllNetworks({ data }: { data: NetworksData }) {
   const rtl = i18n.dir() === 'rtl';
   return (
     <div className="scene-follows-theme flex h-[calc(100dvh-var(--sa-top)-var(--sa-bottom))] flex-col">
-      <MainBar title={t('adminNet.title')} sub={t('adminNet.sub')} back={fromStats ? { label: t('profile.statistics') } : undefined} />
+      <MainBar title={t('adminNet.title')} sub={t('adminNet.sub')} back={backLabel ? { label: backLabel } : undefined} />
       <div className={cn('flex min-h-0 flex-1 gap-4 pb-4', mode === 'sidebar' ? 'px-7' : 'px-4')}>
         <div className={cn('relative min-w-0 flex-1 overflow-hidden rounded-xl', SCENE_BG)}>
           {scene({ top: 16, bottom: 68, left: rtl ? 64 : 16, right: rtl ? 16 : 64 })}
