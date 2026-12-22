@@ -32,6 +32,9 @@
   --so-care-text: 7 120 106;
   --so-on-care: 255 255 255;
   --so-care-bright: 13 148 136;
+  /* The logo tile (BrandMark): light on teal in both themes */
+  --so-brand: 8 127 113;
+  --so-on-brand: 255 255 255;
   --so-care-on-ink: 15 151 139;
 
   --so-link: 72 92 200;
@@ -211,6 +214,8 @@ html.dark,
   --so-care-soft: 24 47 43;
   --so-care-text: 95 211 198;
   --so-on-care: 4 36 31;
+  --so-brand: 13 148 136;
+  --so-on-brand: 231 238 235;
   --so-care-on-ink: 8 118 105;
 
   --so-link: 154 168 240;

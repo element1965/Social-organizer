@@ -10,7 +10,7 @@ export function BrandMark({ size = 28, className }: { size?: number; className?:
   return (
     <span
       aria-hidden
-      className={cn('grid shrink-0 place-items-center bg-care text-care-on dark:bg-care-bright dark:text-ink', className)}
+      className={cn('grid shrink-0 place-items-center bg-brand text-brand-on', className)}
       style={{ width: size, height: size, borderRadius: Math.round(size * 0.29) }}
     >
       <Logo size={Math.round(size * 0.68)} />

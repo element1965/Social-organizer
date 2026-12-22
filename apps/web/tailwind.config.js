@@ -93,6 +93,7 @@ export default {
         surface: { DEFAULT: token('surface'), 2: token('surface-2') },
         ink: { DEFAULT: token('ink'), muted: token('ink-muted'), subtle: token('ink-subtle') },
         line: { DEFAULT: line('0.14'), soft: line('0.08'), strong: line('0.24') },
+        brand: { DEFAULT: token('brand'), on: token('on-brand') },
         care: {
           DEFAULT: token('care'),
           hover: token('care-hover'),
