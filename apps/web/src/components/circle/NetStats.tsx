@@ -69,6 +69,8 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
           'so-focus block w-full',
           variant === 'card' && 'rounded-xl bg-surface p-4 shadow-card',
           variant !== 'card' && 'rounded-md',
+          // The header line is 22px of text: a 44px hit area that adds no height (audit H5)
+          variant === 'header' && 'relative before:absolute before:inset-x-0 before:-inset-y-[11px]',
           className,
         )}
       >

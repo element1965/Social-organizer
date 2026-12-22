@@ -74,12 +74,14 @@ export function RingChips({ counts, farLabel, hiddenRings, onSelf, ref, classNam
       </div>
       {/* A reference beside the real 2nd handshake: what it would be if everyone knew 50 people (a simulation) */}
       {counts[1] > 0 ? (
-        <p className="mt-1 truncate px-1 text-micro font-semibold text-node-2">
-          {localDigits(t('circle.rings.chip2'), nf)} <b className="font-extrabold tabular-nums text-node-1">{nf.format(counts[2])}</b>
-          {' · '}
-          {localDigits(t('circle.growth.modelSecond', { value: nf.format(counts[1] * CHECKPOINT) }), nf)}
-          {' · '}
-          <span className="text-care-scene">{t('circle.growth.simulation')}</span>
+        // Wraps instead of cutting the longer reference; the dot stays at the end of its line, never starts one
+        <p className="mt-1 px-1 text-micro font-semibold text-node-2">
+          <span className="whitespace-nowrap">
+            {localDigits(t('circle.rings.chip2'), nf)} <b className="font-extrabold tabular-nums text-node-1">{nf.format(counts[2])}</b>
+            {' ·'}
+          </span>{' '}
+          {localDigits(t('circle.growth.modelSecond', { value: nf.format(counts[1] * CHECKPOINT) }), nf)}{' '}
+          <span className="whitespace-nowrap font-bold text-care-scene">{t('circle.growth.simulation')}</span>
         </p>
       ) : null}
     </div>
