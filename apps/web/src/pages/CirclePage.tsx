@@ -549,11 +549,12 @@ export function CirclePage() {
     ),
     // Right under the handshakes and what waits for an answer: the network's potential and its growth
     growth: (
-      <>
+      // Its own gap to the events under it (a section heading has almost none above it)
+      <div className="mb-3">
         <GrowthCard people={peopleCount} first={figure ? counts[1] : null} />
         {/* Not for someone already allowed to ask (authors, developers, admins): the ring and the sheet say "open" */}
         {connectionsReady && direct < ASK_MIN_DIRECT && gate.data?.allowed !== true ? <GrowStrip direct={direct} onOpen={() => setPathOpen(true)} /> : null}
-      </>
+      </div>
     ),
     rest: (
       <>
