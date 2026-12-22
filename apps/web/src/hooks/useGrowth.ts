@@ -4,7 +4,7 @@ import { scopedRetry } from './accountScope';
 import { NETWORK_POLL_MS, NETWORK_STALE_MS } from '../components/circle/network';
 
 /**
- * How many new people each person of my first handshake brings me, how many bring nobody yet, and when
+ * How many new people each person of my first handshake brings me, how many have no connection besides me yet, and when
  * "Remind them" is available (growth.firstHandshake). One query for the network screen and People.
  * While it loads there is no number: 0 means "brings nobody new", so it is never shown as a placeholder.
  */

@@ -412,10 +412,10 @@ export function PeoplePage() {
           />
           {/* Beside the real 2nd handshake: what it would be if everyone knew 50 people (a simulation) */}
           {ring === 2 && first.length > 0 ? (
-            <p className="px-1 text-label font-semibold text-ink-muted">
-              {t('circle.growth.modelSecond', { value: new Intl.NumberFormat(i18n.language).format(first.length * CHECKPOINT) })}
-              {' · '}
-              <span className="text-care">{t('circle.growth.simulation')}</span>
+            // The reference opens the line here, so its first letter is a capital; the mark in its own colour, no separator
+            <p className="px-1 text-label font-semibold text-ink-muted first-letter:uppercase">
+              {t('circle.growth.modelSecond', { value: new Intl.NumberFormat(i18n.language).format(first.length * CHECKPOINT) })}{' '}
+              <span className="whitespace-nowrap font-bold text-care">{t('circle.growth.simulation')}</span>
             </p>
           ) : null}
           <Input

@@ -1,5 +1,4 @@
 import type { PrismaClient } from '@so/db';
-import { groupNumber } from '@so/shared';
 import { resources } from '@so/i18n';
 import { WEB_APP_URL } from '../deployment.js';
 import { getGraph, type Graph } from './graph-cache.service.js';
@@ -13,7 +12,11 @@ import { tgEscape } from './tg-html.js';
  * - for every person of my first handshake, how many people they bring me that I do not have yet:
  *   their live connections minus me and minus my own first handshake (overlaps between my contacts are not
  *   removed: two of my people who share a friend both count that friend);
- * - "Remind them": one person-to-person message to those of my people who bring me nobody yet.
+ * - who is quiet: a person of my live first handshake with no live confirmed connection besides me (they have
+ *   not brought anyone into the network yet). Someone who only knows people I already know is not quiet: the
+ *   card says «have not invited anyone yet», and that person has. One rule (`quietPeople`) for the card's count
+ *   and for who gets the reminder;
+ * - "Remind them": one person-to-person message to the quiet people.
  *   A sender presses it once per 7 days; one person gets such a reminder at most once per 7 days, from anyone.
  *
  * Both limits are rows in notification_deliveries with a fixed key, so the unique (userId, eventKey) pair is
@@ -56,6 +59,25 @@ export function newPeopleForViewer(graph: Graph, viewerId: string): Map<string, 
   return out;
 }
 
+/**
+ * The quiet people of my first handshake: live, and with no live connection besides me. A deleted neighbour
+ * does not count as a connection. A synchronous pass over the graph, like `newPeopleForViewer`.
+ */
+export function quietPeople(graph: Graph, viewerId: string): string[] {
+  const me = graph.find(viewerId);
+  if (me === undefined) return [];
+  const out: string[] = [];
+  graph.eachNeighbour(me, (person) => {
+    if (person === me || graph.isDeleted(person)) return;
+    let other = false;
+    graph.eachNeighbour(person, (n) => {
+      if (!other && n !== me && n !== person && !graph.isDeleted(n)) other = true;
+    });
+    if (!other) out.push(graph.ids[person]!);
+  });
+  return out;
+}
+
 export async function firstHandshakeGrowth(db: PrismaClient, viewerId: string): Promise<Map<string, number>> {
   const graph = await getGraph(db);
   return newPeopleForViewer(graph, viewerId);
@@ -86,9 +108,9 @@ export interface GrowthSummary {
   people: Array<{ userId: string; newForYou: number }>;
   /** Live people in my first handshake */
   total: number;
-  /** Of them, people who bring me nobody new yet */
+  /** Of them, people with no live connection besides me (`quietPeople`) */
   quiet: number;
-  /** Quiet people nobody reminded in the last 7 days: the ones a press would reach */
+  /** Quiet people nobody reminded in the last 7 days and who did not mute me: the ones a press would reach */
   remindable: number;
   /** When I may press again (ISO), null when I may now */
   availableAt: string | null;
@@ -105,9 +127,9 @@ async function mutedSender(db: PrismaClient, ids: string[], senderId: string): P
 }
 
 export async function growthSummary(db: PrismaClient, viewerId: string, now = new Date()): Promise<GrowthSummary> {
-  const counts = await firstHandshakeGrowth(db, viewerId);
-  const people = [...counts.entries()].map(([userId, newForYou]) => ({ userId, newForYou }));
-  const quietIds = people.filter((p) => p.newForYou === 0).map((p) => p.userId);
+  const graph = await getGraph(db);
+  const people = [...newPeopleForViewer(graph, viewerId).entries()].map(([userId, newForYou]) => ({ userId, newForYou }));
+  const quietIds = quietPeople(graph, viewerId);
   const [reminded, availableAt, muted] = await Promise.all([
     recentlyReminded(db, quietIds, now), remindAvailableAt(db, viewerId, now), mutedSender(db, quietIds, viewerId),
   ]);
@@ -120,19 +142,31 @@ export async function growthSummary(db: PrismaClient, viewerId: string, now = ne
   };
 }
 
-type ReminderCopy = { title?: string; body_zero?: string; body_one?: string; body_two?: string; body_few?: string; body_many?: string; body_other?: string };
+type ReminderCopy = {
+  title?: string; bodySmall?: string;
+  body_zero?: string; body_one?: string; body_two?: string; body_few?: string; body_many?: string; body_other?: string;
+};
 
-/** The reminder text in the recipient's language: the sender's name as the title, the body in the plural form of the count. */
+/** Below this many people in the sender's network the message leaves out the count («1 человек: мои друзья…»). */
+export const REMINDER_COUNT_FROM = 3;
+
+/**
+ * The reminder text in the recipient's language: the sender's name as the title, the body in the plural form of
+ * the count, the count written the way the app writes numbers in that language (Intl.NumberFormat). A network
+ * under 3 people gets only the second sentence (`bodySmall`); a language that has no `bodySmall` yet keeps its
+ * own counted text rather than switching to English.
+ */
 export function reminderCopy(lang: string | null | undefined, senderName: string, people: number): { title: string; body: string } {
   const language = pushLanguage(lang);
   const own = (resources[language] as unknown as { push?: { networkReminder?: ReminderCopy } }).push?.networkReminder;
   const en = (resources.en as unknown as { push: { networkReminder: ReminderCopy } }).push.networkReminder;
   const category = new Intl.PluralRules(language).select(people) as 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
   const pick = (copy: ReminderCopy | undefined, cat: string) => copy?.[`body_${cat}` as keyof ReminderCopy];
-  const body = pick(own, category) ?? pick(own, 'other')
-    ?? pick(en, new Intl.PluralRules('en').select(people)) ?? en.body_other ?? '';
+  const counted = pick(own, category) ?? pick(own, 'other');
+  const small = people < REMINDER_COUNT_FROM ? own?.bodySmall ?? (counted ? undefined : en.bodySmall) : undefined;
+  const body = small ?? counted ?? pick(en, new Intl.PluralRules('en').select(people)) ?? en.body_other ?? '';
   const title = (own?.title ?? en.title ?? '{{name}}').replace(/\{\{\s*name\s*\}\}/g, senderName);
-  return { title, body: body.replace(/\{\{\s*count\s*\}\}/g, groupNumber(people)) };
+  return { title, body: body.replace(/\{\{\s*count\s*\}\}/g, new Intl.NumberFormat(language).format(people)) };
 }
 
 export type RemindResult =
@@ -149,8 +183,7 @@ export async function remindQuietPeople(db: PrismaClient, senderId: string, now 
   const waitUntil = await remindAvailableAt(db, senderId, now);
   if (waitUntil) return { status: 'wait', availableAt: waitUntil.toISOString() };
 
-  const counts = await firstHandshakeGrowth(db, senderId);
-  const quiet = [...counts.entries()].filter(([, n]) => n === 0).map(([id]) => id);
+  const quiet = quietPeople(await getGraph(db), senderId);
   const [reminded, muted] = await Promise.all([recentlyReminded(db, quiet, now), mutedSender(db, quiet, senderId)]);
   // A person who muted the sender gets no reminder from them, and it does not use up their 7 days
   const targets = quiet.filter((id) => !reminded.has(id) && !muted.has(id));

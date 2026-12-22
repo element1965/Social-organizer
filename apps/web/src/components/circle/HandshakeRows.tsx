@@ -26,7 +26,7 @@ type HandshakeRowsProps = {
 /**
  * The three handshakes as one block of full-width rows: the name of the handshake, its real count in large
  * digits and a chevron. A tap opens that handshake's list in People, where its ring is shown or hidden on the
- * graph. The 2nd row carries the reference "first × 50 = N" in small type, marked as a simulation.
+ * graph. The 2nd row carries the reference "if everyone knew 50 people: N" in small type, marked as a simulation.
  */
 export function HandshakeRows({ counts, hiddenRings, farLabel, tone = 'sheet', ref, className, style, inert }: HandshakeRowsProps) {
   const { t, i18n } = useTranslation();
@@ -72,10 +72,9 @@ export function HandshakeRows({ counts, hiddenRings, farLabel, tone = 'sheet', r
                     <span id={benchmarkId} className={cn('mt-0.5 block break-words text-micro font-semibold', scene ? 'text-node-2' : 'text-ink-muted')}>
                       {localDigits(t('circle.growth.modelSecond', { value: nf.format(counts[1] * CHECKPOINT) }), nf)}
                       {' '}
-                      {/* The separator stays with the mark, so a wrapped line never ends on a lone dot */}
-                      <span className="whitespace-nowrap">
-                        {'· '}
-                        <span className={scene ? 'text-care-scene' : 'text-care'}>{t('circle.growth.simulation')}</span>
+                      {/* The mark in its own colour, no separator: a wrapped line never starts with a lone dot */}
+                      <span className={cn('whitespace-nowrap font-bold', scene ? 'text-care-scene' : 'text-care')}>
+                        {t('circle.growth.simulation')}
                       </span>
                     </span>
                   ) : null}
