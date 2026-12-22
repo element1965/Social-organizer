@@ -42,7 +42,19 @@ export interface NetworksData {
   neighbours: (person: number) => number[];
 }
 
+/** One result per answer: the scene keeps its layout and camera with it, so a second visit starts where the first ended */
+const read = new WeakMap<NetworksAnswer, NetworksData>();
+
 export function readNetworks(answer: NetworksAnswer): NetworksData {
+  let data = read.get(answer);
+  if (!data) {
+    data = unpack(answer);
+    read.set(answer, data);
+  }
+  return data;
+}
+
+function unpack(answer: NetworksAnswer): NetworksData {
   const { ids, names, people, alone } = answer;
   const count = ids.length;
   const degree = new Int32Array(count);
@@ -72,8 +84,12 @@ export function readNetworks(answer: NetworksAnswer): NetworksData {
   const networks = answer.networks.map((network, index): NetworkInfo => {
     networkOf.fill(index, start, start + network.size);
     let hub = network.root;
-    for (let i = start; i < start + network.size; i++) if (names[i] !== null && degree[i]! > degree[hub]!) hub = i;
-    const info = { ...network, index, start, hub };
+    for (let i = start; i < start + network.size; i++) {
+      if (names[i] !== null && (names[hub] === null || degree[i]! > degree[hub]!)) hub = i;
+    }
+    // The member it is named after may have left while the answer was being made
+    const root = names[network.root] === null ? hub : network.root;
+    const info = { ...network, root, index, start, hub };
     start += network.size;
     return info;
   });

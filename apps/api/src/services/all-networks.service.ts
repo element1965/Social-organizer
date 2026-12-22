@@ -36,28 +36,25 @@ export interface AllNetworks {
 }
 
 export async function readAllNetworks(db: PrismaClient): Promise<AllNetworks> {
-  // Names first: from the graph on there is no await, so its arrays cannot change under the walk
-  const living = await db.user.findMany({
-    where: { deletedAt: null },
-    select: { id: true, name: true },
-    orderBy: { id: 'asc' },
-  });
   const graph = await getGraph(db);
-  const nameOf = new Map(living.map((u) => [u.id, u.name]));
-
+  // The walk over the graph has no await in it, so its arrays cannot change on the way
   const ids: string[] = [];
-  const names: Array<string | null> = [];
+  const deleted: boolean[] = [];
+  let people = 0;
   const networks: AllNetworks['networks'] = [];
   const position = new Int32Array(graph.size).fill(-1);
   const order: number[] = [];
 
   for (const component of findComponents(graph)) {
+    // One living person, linked only to deleted accounts: nobody to show them with, so no network either
+    if (component.members.length < 2) continue;
+    people += component.members.length;
     for (const n of component.people) {
       const id = graph.ids[n]!;
       position[n] = ids.length;
       order.push(n);
       ids.push(id);
-      names.push(nameOf.get(id) ?? null);
+      deleted.push(graph.isDeleted(n));
     }
     networks.push({
       size: component.people.length,
@@ -83,12 +80,22 @@ export async function readAllNetworks(db: PrismaClient): Promise<AllNetworks> {
     }
   }
 
+  // Names after the graph: whoever is in it has registered by now. An account the graph knows as deleted
+  // stays without a name whatever the table says a moment later.
+  const living = await db.user.findMany({
+    where: { deletedAt: null },
+    select: { id: true, name: true },
+    orderBy: { id: 'asc' },
+  });
+  const nameOf = new Map(living.map((u) => [u.id, u.name]));
+  const names = ids.map((id, i) => (deleted[i] ? null : nameOf.get(id) ?? null));
+  const placed = new Set(ids);
   const connected = ids.length;
   for (const u of living) {
-    const n = graph.find(u.id);
-    if (n !== undefined && position[n]! >= 0) continue;
+    if (placed.has(u.id)) continue;
     ids.push(u.id);
     names.push(u.name);
   }
-  return { ids, names, networks, links, people: living.length, alone: ids.length - connected };
+  const alone = ids.length - connected;
+  return { ids, names, networks, links, people: people + alone, alone };
 }

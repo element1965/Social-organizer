@@ -66,6 +66,7 @@ export const AllNetworksGraph = forwardRef<AllNetworksGraphHandle, AllNetworksGr
         onProgress: (p) => latest.current.onProgress?.(p),
       },
       { width: box.clientWidth, height: box.clientHeight },
+      now.insets,
     );
     sceneRef.current = scene;
 

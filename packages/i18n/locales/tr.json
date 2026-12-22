@@ -1418,7 +1418,7 @@
     }
   },
   "adminNet": {
-    "title": "Tüm ağlar",
+    "title": "GoodWill Net",
     "sub": "Herkes tek bir resimde, her ayrı ağ",
     "mine": "Ağım",
     "networks": "Ağlar",

@@ -1403,7 +1403,7 @@
     }
   },
   "adminNet": {
-    "title": "모든 네트워크",
+    "title": "GoodWill Net",
     "sub": "모든 사람을 한 화면에, 서로 떨어진 네트워크까지",
     "mine": "내 네트워크",
     "networks": "네트워크",

@@ -1433,7 +1433,7 @@
     }
   },
   "adminNet": {
-    "title": "Todas las redes",
+    "title": "GoodWill Net",
     "sub": "Todas las personas en una imagen, cada red por separado",
     "mine": "Mi red",
     "networks": "Redes",

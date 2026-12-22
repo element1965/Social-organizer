@@ -1,6 +1,7 @@
 import type { PrismaClient } from '@so/db';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { appRouter } from '../src/routers/index.js';
+import { readAllNetworks } from '../src/services/all-networks.service.js';
 import { createTestDatabase } from './test-database.js';
 
 vi.hoisted(() => {
@@ -21,9 +22,9 @@ const caller = (userId: string | null) => appRouter.createCaller({ db, userId, i
 beforeAll(async () => {
   ({ db, dispose } = await createTestDatabase());
   // Network A: a1 - a2 - (deleted bridge) - a3 - a4. Network B: b1 - b2 - b3, a triangle.
-  // No links: s1, s2 and a deleted account. A pair of deleted accounts still joined to each other.
-  const living = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 's1', 's2'];
-  const deleted = ['bridge', 'gone', 'pair1', 'pair2'];
+  // No links: s1, s2 and a deleted account. left1 is linked only to a deleted account. A pair of deleted accounts still joined to each other.
+  const living = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'left1', 's1', 's2'];
+  const deleted = ['bridge', 'left2', 'gone', 'pair1', 'pair2'];
   await db.user.createMany({
     data: [
       ...living.map((id) => ({ id, name: `Living ${id}` })),
@@ -33,7 +34,7 @@ beforeAll(async () => {
   await db.connection.createMany({
     data: [
       ['a2', 'a1'], ['a2', 'bridge'], ['bridge', 'a3'], ['a3', 'a4'],
-      ['b1', 'b2'], ['b3', 'b2'], ['b1', 'b3'], ['pair1', 'pair2'],
+      ['b1', 'b2'], ['b3', 'b2'], ['b1', 'b3'], ['pair1', 'pair2'], ['left1', 'left2'],
     ].map(([userAId, userBId]) => ({ userAId: userAId!, userBId: userBId! })),
   });
 }, 60_000);
@@ -69,8 +70,8 @@ describe('all networks for the admin map', () => {
     ]);
     expect(answer.ids.slice(0, 5).sort()).toEqual(['a1', 'a2', 'a3', 'a4', 'bridge']);
     expect(answer.ids.slice(5, 8).sort()).toEqual(['b1', 'b2', 'b3']);
-    expect(answer.ids.slice(8)).toEqual(['s1', 's2']);
-    expect(answer).toMatchObject({ people: 9, alone: 2 });
+    expect(answer.ids.slice(8)).toEqual(['left1', 's1', 's2']);
+    expect(answer).toMatchObject({ people: 10, alone: 3 });
     expect(answer.networks.reduce((sum, n) => sum + n.people, answer.alone)).toBe(answer.people);
   });
 
@@ -86,11 +87,45 @@ describe('all networks for the admin map', () => {
     ]);
   });
 
+  it('shows a person linked only to a deleted account without connections, and leaves the clusters list alone', async () => {
+    const [answer, list] = await Promise.all([caller('a1').cluster.map(), caller('a1').cluster.list()]);
+    expect(answer.ids.indexOf('left1')).toBeGreaterThanOrEqual(answer.ids.length - answer.alone);
+    expect(answer.ids).not.toContain('left2');
+    expect(list.find((c) => c.rootUserId === 'left1')?.memberCount).toBe(1);
+  });
+
   it('never sends the name of a deleted account', async () => {
     const answer = await caller('a1').cluster.map();
     expect(JSON.stringify(answer)).not.toContain('Secret');
     expect(answer.names[answer.ids.indexOf('bridge')]).toBeNull();
     for (const id of ['gone', 'pair1', 'pair2']) expect(answer.ids).not.toContain(id);
     expect(answer.names.filter((name) => name === null)).toHaveLength(1);
+  });
+
+  /** The database with something happening right before or after the names are read. */
+  function withNames(when: 'before' | 'after', happens: () => Promise<unknown>): PrismaClient {
+    const findMany = async (args: Parameters<typeof db.user.findMany>[0]) => {
+      const names = args?.where?.deletedAt === null;
+      if (names && when === 'before') await happens();
+      const rows = await db.user.findMany(args);
+      if (names && when === 'after') await happens();
+      return rows;
+    };
+    const user = new Proxy(db.user, { get: (target, key) => (key === 'findMany' ? findMany : Reflect.get(target, key)) });
+    return new Proxy(db, { get: (target, key) => (key === 'user' ? user : Reflect.get(target, key)) });
+  }
+
+  it('does not show somebody who registers in the same moment as deleted', async () => {
+    const answer = await readAllNetworks(withNames('after', async () => {
+      await db.user.create({ data: { id: 'new1', name: 'Living new1' } });
+      await db.connection.create({ data: { userAId: 'a4', userBId: 'new1' } });
+    }));
+    expect(answer.ids.filter((_, i) => answer.names[i] === null)).toEqual(['bridge']);
+  });
+
+  it('keeps an account without a name when only the table says it is back', async () => {
+    const answer = await readAllNetworks(withNames('before', () => db.user.update({ where: { id: 'bridge' }, data: { deletedAt: null } })));
+    expect(answer.names[answer.ids.indexOf('bridge')]).toBeNull();
+    expect(JSON.stringify(answer)).not.toContain('Secret');
   });
 });

@@ -141,7 +141,7 @@ function AllNetworks({ data }: { data: NetworksData }) {
   const rtl = i18n.dir() === 'rtl';
   return (
     <div className="scene-follows-theme flex h-[calc(100dvh-var(--sa-top)-var(--sa-bottom))] flex-col">
-      <MainBar title={t('adminNet.title')} back={fromStats ? { label: t('profile.statistics') } : undefined} />
+      <MainBar title={t('adminNet.title')} sub={t('adminNet.sub')} back={fromStats ? { label: t('profile.statistics') } : undefined} />
       <div className={cn('flex min-h-0 flex-1 gap-4 pb-4', mode === 'sidebar' ? 'px-7' : 'px-4')}>
         <div className={cn('relative min-w-0 flex-1 overflow-hidden rounded-xl', SCENE_BG)}>
           {scene({ top: 16, bottom: 68, left: rtl ? 64 : 16, right: rtl ? 16 : 64 })}
@@ -224,15 +224,18 @@ function PhoneNetworks({ panel, scene, controls, back }: PhoneProps) {
           <button
             type="button"
             onClick={back.onClick}
-            className="so-focus inline-flex min-h-11 min-w-0 items-center gap-1 rounded-md border border-node-1/15 bg-scene-2/80 ps-2 pe-3 text-caption font-bold text-node-1 backdrop-blur-md"
+            aria-label={back.label}
+            title={back.label}
+            className={cn(CONTROL, 'shrink-0')}
           >
-            <IconBack className="h-[18px] w-[18px] shrink-0" />
-            <span className="truncate">{back.label}</span>
+            <IconBack className="h-[18px] w-[18px]" />
           </button>
-        ) : (
-          <h1 className="min-w-0 break-words text-body font-extrabold leading-tight text-node-1">{t('adminNet.title')}</h1>
-        )}
-        <MyNetworkLink className="min-w-0 shrink-0 max-w-[60%]" />
+        ) : null}
+        {/* The map runs under it, so the title has the same backing as the buttons beside it */}
+        <h1 className="flex min-h-11 min-w-0 items-center rounded-md border border-node-1/15 bg-scene-2/80 px-3 text-body font-extrabold leading-tight text-node-1 backdrop-blur-md">
+          {t('adminNet.title')}
+        </h1>
+        <MyNetworkLink className="ms-auto min-w-0 max-w-[60%]" />
       </div>
       {open ? null : <div className="absolute inset-x-0" style={{ bottom: height }}>{controls('bottom-3 end-3')}</div>}
       <div
@@ -264,7 +267,10 @@ function PhoneNetworks({ panel, scene, controls, back }: PhoneProps) {
                 <NetworkLine data={data} index={named.index} />
               </Heading>
             ) : (
-              <NetworksTotals {...panel} onChoose={pick} />
+              <>
+                <p className="mb-2 px-2 text-center text-label font-semibold text-ink-muted">{t('adminNet.sub')}</p>
+                <NetworksTotals {...panel} onChoose={pick} />
+              </>
             )}
             {open ? (
               <div className="mt-3 min-h-0 overflow-y-auto overscroll-contain" style={{ height: '58dvh' }}>

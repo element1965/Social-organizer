@@ -29,67 +29,177 @@ export interface Slot {
   r: number;
 }
 
-/** Free space between two slots: room for a network's name under it. */
-const GAP = 20;
+/** Free space between two slots. The names under them have room of their own. */
+const GAP = 14;
+/** The largest networks are placed one by one, close to each other; the many small ones go around them in rings */
+const CORE = 12;
+const ANGLES = 48;
+
+export interface Box { x0: number; y0: number; x1: number; y1: number }
+/** Width and height of a name */
+export interface NameSize { w: number; h: number }
+
+export interface Packed {
+  slots: Slot[];
+  patch: Slot | null;
+  /** Everything, the names included */
+  box: Box;
+  /** So many networks, from the largest on, have free room under them for their name */
+  named: number;
+}
+
+/** The free rectangle under a slot where its name goes. */
+export function nameBox(slot: Slot, name: NameSize): Box {
+  return { x0: slot.x - name.w / 2, x1: slot.x + name.w / 2, y0: slot.y - slot.r - name.h, y1: slot.y - slot.r };
+}
+
+export function circleMeetsBox(slot: Slot, box: Box, free = 0): boolean {
+  const dx = Math.max(box.x0 - slot.x, 0, slot.x - box.x1), dy = Math.max(box.y0 - slot.y, 0, slot.y - box.y1);
+  return Math.hypot(dx, dy) < slot.r + free;
+}
 
 /**
- * Slots for networks sorted largest first: the largest in the middle, the others around it in rings, each
- * ring a little further out. Every network owns its wedge of a ring, so two slots never overlap. All slots
- * lie in one plane that faces the camera: the first view is a map without anything hidden behind.
- * The people without links get a slot of their own: below the networks on a tall screen, beside on a wide one.
+ * Slots for networks sorted largest first: the largest in the middle, the next ones as close to it as they and
+ * their names fit, the rest around them in rings, where every network owns its wedge. Two slots never overlap,
+ * nor does a slot a name. All slots lie in one plane that faces the camera: the first view is a map without
+ * anything hidden behind. The people without links get a slot of their own: below the networks on a tall
+ * screen, beside them on a wide one.
+ * `names`: sizes of the names that need room, in units of the map, for the first networks and for the patch.
+ * `stretch`: above 1 the networks spread more to the sides, below 1 more up and down.
  */
-export function packNetworks(sizes: ArrayLike<number>, alone: number, wide: boolean): { slots: Slot[]; patch: Slot | null } {
+export function packNetworks(
+  sizes: ArrayLike<number>, alone: number, wide: boolean,
+  names: { networks: NameSize[]; alone?: NameSize } = { networks: [] }, stretch = 1,
+): Packed {
   const slots: Slot[] = [];
+  const rooms: Box[] = [];
+  const core = Math.min(CORE, sizes.length);
+  const put = (slot: Slot, name: NameSize | undefined) => {
+    slots.push(slot);
+    if (name) rooms.push(nameBox(slot, name));
+  };
+  const free = (slot: Slot, name: NameSize | undefined): boolean => {
+    for (const s of slots) if (Math.hypot(s.x - slot.x, s.y - slot.y) < s.r + slot.r + GAP) return false;
+    for (const room of rooms) if (circleMeetsBox(slot, room, GAP / 3)) return false;
+    if (!name) return true;
+    const own = nameBox(slot, name);
+    for (const s of slots) if (circleMeetsBox(s, own, GAP / 3)) return false;
+    return !rooms.some((room) => own.x0 < room.x1 && own.x1 > room.x0 && own.y0 < room.y1 && own.y1 > room.y0);
+  };
+  for (let i = 0; i < core; i++) {
+    const r = slotRadius(sizes[i]!), name = names.networks[i];
+    if (i === 0) {
+      put({ x: 0, y: 0, r }, name);
+      continue;
+    }
+    let best: Slot | null = null, cost = Infinity;
+    const from = slots[0]!.r + r + GAP, step = Math.max(r / 3, slots[0]!.r / 16, (name?.w ?? 0) / 24);
+    for (let d = from; d / Math.max(stretch, 1 / stretch) < cost; d += step) {
+      for (let a = 0; a < ANGLES; a++) {
+        const angle = ((a + 0.5) / ANGLES) * 2 * Math.PI, x = Math.cos(angle) * d, y = Math.sin(angle) * d;
+        const c = Math.hypot(x / stretch, y * stretch);
+        if (c < cost - 1e-6 && free({ x, y, r }, name)) {
+          best = { x, y, r };
+          cost = c;
+        }
+      }
+    }
+    put(best!, name);
+  }
+
   let inner = 0; // where the current ring starts
-  let outer = 0; // where it ends
+  for (const s of slots) inner = Math.max(inner, Math.hypot(s.x, s.y) + s.r);
+  for (const room of rooms) inner = Math.max(inner, Math.hypot(Math.max(-room.x0, room.x1), Math.max(-room.y0, room.y1)));
+  inner += GAP;
+  let outer = inner; // where it ends
   let angle = 0; // how much of it is taken
   let ring: number[] = [];
+  const wedge = (r: number) => 2 * Math.asin(Math.min(1, (r + GAP / 2) / (inner + r)));
   const spread = () => {
     // What is left of the ring's circle is shared out evenly between its networks
-    if (ring.length === 0) return;
     const extra = ring.length > 1 ? (2 * Math.PI - angle) / ring.length : 0;
-    let at = 0;
+    let at = Math.PI / 6;
     for (const i of ring) {
-      const s = slots[i]!;
-      const half = Math.asin(Math.min(1, (s.r + GAP / 2) / (inner + s.r)));
-      const mid = at + half + extra / 2 + Math.PI / 6;
-      at += 2 * half + extra;
-      s.x = Math.cos(mid) * (inner + s.r);
-      s.y = Math.sin(mid) * (inner + s.r);
+      const s = slots[i]!, own = wedge(s.r) + extra;
+      s.x = Math.cos(at + own / 2) * (inner + s.r);
+      s.y = Math.sin(at + own / 2) * (inner + s.r);
+      at += own;
     }
     ring = [];
   };
-  for (let i = 0; i < sizes.length; i++) {
+  for (let i = core; i < sizes.length; i++) {
     const r = slotRadius(sizes[i]!);
-    slots.push({ x: 0, y: 0, r });
-    if (i === 0) {
-      outer = r + GAP;
-      inner = outer;
-      continue;
-    }
-    const wedge = 2 * Math.asin(Math.min(1, (r + GAP / 2) / (inner + r)));
-    if (angle + wedge > 2 * Math.PI) {
+    if (ring.length > 0 && angle + wedge(r) > 2 * Math.PI) {
       spread();
       inner = outer;
       angle = 0;
     }
+    slots.push({ x: 0, y: 0, r });
     ring.push(i);
-    angle += 2 * Math.asin(Math.min(1, (r + GAP / 2) / (inner + r)));
+    angle += wedge(r);
     outer = Math.max(outer, inner + 2 * r + GAP);
   }
   spread();
 
-  if (alone === 0) return { slots, patch: null };
-  const r = patchRadius(alone);
-  const box = boundsOf(slots);
-  if (slots.length === 0) return { slots, patch: { x: 0, y: 0, r } };
-  const patch = wide
-    ? { x: box.x1 + GAP + r, y: (box.y0 + box.y1) / 2, r }
-    : { x: (box.x0 + box.x1) / 2, y: box.y0 - GAP - r, r };
-  return { slots, patch };
+  const named = Math.min(core, names.networks.length);
+  const around = () => {
+    const box = boundsOf(patch ? [...slots, patch] : slots);
+    for (const room of rooms) {
+      box.x0 = Math.min(box.x0, room.x0);
+      box.x1 = Math.max(box.x1, room.x1);
+      box.y0 = Math.min(box.y0, room.y0);
+    }
+    return box;
+  };
+  let patch: Slot | null = null;
+  if (alone > 0) {
+    const r = patchRadius(alone), name = names.alone, half = Math.max(r, (name?.w ?? 0) / 2);
+    if (slots.length === 0) patch = { x: 0, y: 0, r };
+    else {
+      const box = around();
+      patch = wide
+        ? { x: box.x1 + GAP + half, y: (box.y0 + box.y1) / 2, r }
+        : { x: (box.x0 + box.x1) / 2, y: box.y0 - GAP - r, r };
+    }
+    if (name) rooms.push(nameBox(patch, name));
+  }
+  return { slots, patch, box: around(), named };
 }
 
-export function boundsOf(slots: Iterable<Slot>): { x0: number; y0: number; x1: number; y1: number } {
+/**
+ * The same with names given in pixels. How much of the map a name takes depends on the scale the whole map is
+ * shown at, and that on how much room the names take, so the two are brought together step by step. Where a
+ * small screen has no room for all names, the smaller networks go without.
+ * `scale`: units of the map per pixel when this box is on screen.
+ */
+export function packForView(
+  sizes: ArrayLike<number>, alone: number, wide: boolean,
+  names: { networks: NameSize[]; alone?: NameSize }, scale: (box: Box) => number, stretch = 1,
+): Packed {
+  const plain = packNetworks(sizes, alone, wide, undefined, stretch);
+  const base = scale(plain.box);
+  const at = (count: number, units: number) => {
+    const size = ({ w, h }: NameSize): NameSize => ({ w: w * units, h: h * units });
+    return packNetworks(sizes, alone, wide, {
+      networks: names.networks.slice(0, count).map(size),
+      ...(names.alone ? { alone: size(names.alone) } : {}),
+    }, stretch);
+  };
+  for (let count = Math.min(CORE, sizes.length, names.networks.length); count >= 0; count -= count > 6 ? 2 : 1) {
+    let units = base;
+    for (let round = 0; round < 8 && units < base * NAMES_COST; round++) {
+      const packed = at(count, units);
+      const needed = scale(packed.box);
+      if (needed <= units) return packed;
+      units = needed * 1.01;
+    }
+  }
+  return at(0, base * 1.2);
+}
+/** The names may make the whole map so much smaller, not more */
+const NAMES_COST = 1.6;
+
+export function boundsOf(slots: Iterable<Slot>): Box {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const s of slots) {
     x0 = Math.min(x0, s.x - s.r);
@@ -445,7 +555,8 @@ export function* layoutNetworks(job: LayoutJob, every: number, now: () => number
   const layouts = sizes.map((size, i) => new NetworkLayout(size, own[i]!));
   const all = new Float32Array(people * 3);
   layouts.forEach((layout, i) => layout.write(slots[i]!, all, starts[i]!));
-  yield { from: 0, xyz: all, progress: 0, settled: people === 0 };
+  yield { from: 0, xyz: all, progress: people === 0 ? 1 : 0, settled: people === 0 };
+  if (people === 0) return;
 
   const cost = (i: number) => layouts[i]!.ticks * sizes[i]! * Math.log2(sizes[i]! + 1);
   const total = sizes.reduce((sum, _, i) => sum + cost(i), 0) || 1;

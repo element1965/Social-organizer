@@ -14,8 +14,8 @@ const PILL =
 export type NetworksOrigin = { networksFrom?: 'circle' | 'stats' } | null;
 
 /**
- * My network ⇄ all networks, for admins. The same pill in the same corner of both graphs, so it reads as a
- * switch: on my graph it says "All networks", on the map of all networks "My network".
+ * My network ⇄ GoodWill Net (every network at once), for admins. The same pill in the same corner of both graphs, so it reads as a
+ * switch: on my graph it says "GoodWill Net", on the map of all networks "My network".
  */
 export function AllNetworksLink({ active = true, className }: { active?: boolean; className?: string }) {
   const { t } = useTranslation();
@@ -48,7 +48,7 @@ export function MyNetworkLink({ className }: { className?: string }) {
       className={cn(PILL, className)}
     >
       <IconCircle className="h-[18px] w-[18px] shrink-0" />
-      <span className="truncate">{t('adminNet.mine')}</span>
+      <span className="min-w-0 break-words leading-tight">{t('adminNet.mine')}</span>
     </Link>
   );
 }

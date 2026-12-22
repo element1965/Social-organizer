@@ -1418,7 +1418,7 @@
     }
   },
   "adminNet": {
-    "title": "Alla nätverk",
+    "title": "GoodWill Net",
     "sub": "Alla på en bild, varje enskilt nätverk för sig",
     "mine": "Mitt nätverk",
     "networks": "Nätverk",

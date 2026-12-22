@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GRAPH_COLORS, GRAPH_COLORS_LIGHT, networkColor, parseColor } from '../palette';
 import type { NetworksData } from './data';
-import { boundsOf, fillPatch, packNetworks, startPositions, type LayoutPart, type Slot } from './layout';
+import { boundsOf, circleMeetsBox, fillPatch, packForView, slotRadius, startPositions, type Box, type LayoutPart, type Packed, type Slot } from './layout';
 import { runLayout } from './runLayout';
 
 /**
@@ -46,11 +46,14 @@ const PICK_MOUSE_PX = 7;
 const LABELS_MAX = 22;
 /** How far a dimmed person keeps their own colour, 0 is the scene colour */
 const DIM = { dark: 0.09, light: 0.22 };
-/** Room under the lowest network for its name */
-const NAME_PX = 24;
-/** The picture turns a little to both sides until it is touched, so its depth shows and nothing gets hidden */
-const SWAY_SPEED = 0.9;
-const SWAY_RATE = 0.2;
+/** Once everybody has their place the picture turns a little to both sides, so its depth shows, and then rests */
+const SWAY_MS = 7000;
+const SWAY_ANGLE = 0.2;
+/** Names: the size of the letters, and the room left and right of them on their backing */
+const NAME_FONT = 12;
+const NAME_FONT_STRONG = 13;
+const NAME_MAX = 180;
+const NAME_PAD = 5;
 
 const DOT_VERTEX = /* glsl */ `
 attribute float size;
@@ -138,12 +141,18 @@ void main() {
 
 /** Kept with the data between visits: coming back from a person's page shows the same picture at once. */
 interface Kept {
-  wide: boolean;
+  packed: Packed;
   xyz: Float32Array;
   settled: boolean;
   camera: { position: THREE.Vector3; target: THREE.Vector3 } | null;
 }
 const keptOf = new WeakMap<NetworksData, Kept>();
+
+/** The angle of the turn at a moment: to one side, to the other and back, starting and ending at rest. */
+function swayAt(ms: number): number {
+  const k = Math.min(1, ms / SWAY_MS);
+  return SWAY_ANGLE * Math.sin(2 * Math.PI * k) * Math.sin(Math.PI * k) ** 2;
+}
 
 interface Label {
   el: HTMLSpanElement;
@@ -214,19 +223,21 @@ export class NetworksScene {
     private texts: SceneTexts,
     private readonly calls: SceneCallbacks,
     box: { width: number; height: number },
+    insets: NetworksInsets,
   ) {
     const count = data.ids.length;
     const links = data.links.length / 2;
     this.numbers = new Intl.NumberFormat(texts.language);
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 
-    const before = keptOf.get(data);
-    this.kept = before ?? { wide: box.width > box.height * 1.1, xyz: new Float32Array(count * 3), settled: false, camera: null };
-    keptOf.set(data, this.kept);
+    this.insets = insets;
+    this.width = Math.max(1, box.width);
+    this.height = Math.max(1, box.height);
     const sizes = data.networks.map((n) => n.size);
-    const packed = packNetworks(sizes, data.alone, this.kept.wide);
-    this.slots = packed.slots;
-    this.patch = packed.patch;
+    this.kept = keptOf.get(data) ?? { packed: this.pack(sizes), xyz: new Float32Array(count * 3), settled: false, camera: null };
+    keptOf.set(data, this.kept);
+    this.slots = this.kept.packed.slots;
+    this.patch = this.kept.packed.patch;
     if (this.patch) fillPatch(this.patch, this.kept.xyz, count - data.alone, data.alone);
     const job = { slots: this.slots, sizes, links: data.links };
     if (!this.kept.settled) this.kept.xyz.set(startPositions(job));
@@ -337,7 +348,7 @@ export class NetworksScene {
     if (person !== null) this.framePerson(person, animate);
     else if (network !== null) {
       const slot = this.slots[network] ?? this.patch;
-      if (slot) this.frameSlots([slot], animate, true);
+      if (slot) this.frameBox(boundsOf([slot]), slot === this.patch ? 0 : slot.r, animate, slot !== this.patch);
     } else if (had) this.fit(animate);
   }
 
@@ -358,8 +369,25 @@ export class NetworksScene {
   }
 
   fit(animate: boolean): void {
-    const all = this.patch ? [...this.slots, this.patch] : this.slots;
-    this.frameSlots(all, animate, false);
+    this.frameBox(this.kept.packed.box, this.slots[0]?.r ?? 0, animate, false);
+  }
+
+  /** Every network its place, with room for the names at the scale the whole map will have on this screen. */
+  private pack(sizes: number[]): Packed {
+    const context = document.createElement('canvas').getContext('2d');
+    if (context) context.font = `800 ${NAME_FONT_STRONG}px Manrope, sans-serif`;
+    const size = (text: string) => ({
+      w: Math.min(NAME_MAX, context?.measureText(text).width ?? NAME_MAX) + 2 * NAME_PAD + 2,
+      h: NAME_FONT_STRONG * 1.3 + 3,
+    });
+    const free = this.free();
+    const perPx = (2 * Math.tan((FOV * Math.PI) / 360)) / this.height;
+    return packForView(
+      sizes, this.data.alone, this.width > this.height * 1.1,
+      { networks: this.data.networks.slice(0, 12).map((net) => size(this.networkText(net.index))), alone: size(this.networkText(sizes.length)) },
+      (b) => this.overviewDistance(b, slotRadius(sizes[0] ?? 1)) * perPx,
+      THREE.MathUtils.clamp(Math.sqrt(free.w / free.h), 0.8, 1.25),
+    );
   }
 
   zoom(factor: number): void {
@@ -389,6 +417,7 @@ export class NetworksScene {
     this.dotMaterial.dispose();
     this.lineMaterial.dispose();
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
     this.labelBox.replaceChildren();
   }
 
@@ -508,17 +537,17 @@ export class NetworksScene {
     return Math.max(w / (free.w * perPx), h / (free.h * perPx));
   }
 
-  private frameSlots(slots: Slot[], animate: boolean, keepSide: boolean): void {
-    const b = boundsOf(slots);
-    let deepest = 0;
-    for (const s of slots) if (s !== this.patch) deepest = Math.max(deepest, s.r);
-    b.y0 -= (this.distanceFor(b.x1 - b.x0, b.y1 - b.y0) * NAME_PX * 2 * Math.tan((FOV * Math.PI) / 360)) / this.height;
+  /** A ball looks larger than its middle section from close by: `deepest` is the radius of the largest one. */
+  private overviewDistance(b: Box, deepest: number): number {
+    return Math.max(60, this.distanceFor(b.x1 - b.x0, b.y1 - b.y0) * 1.04 + deepest * 0.35);
+  }
+
+  private frameBox(b: Box, deepest: number, animate: boolean, keepSide: boolean): void {
     const target = new THREE.Vector3((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, 0);
-    // A ball looks larger than its middle section from close by
-    const distance = this.distanceFor(b.x1 - b.x0, b.y1 - b.y0) * 1.04 + deepest * 0.35;
+    const distance = this.overviewDistance(b, deepest);
     this.controls.maxDistance = Math.max(this.controls.maxDistance === Infinity ? 0 : this.controls.maxDistance, distance * 2.5);
     this.camera.far = Math.max(this.camera.far, distance * 8);
-    this.aim(target, Math.max(distance, 60), animate, keepSide && slots[0] !== this.patch);
+    this.aim(target, distance, animate, keepSide);
   }
 
   private framePerson(person: number, animate: boolean): void {
@@ -589,11 +618,14 @@ export class NetworksScene {
       this.dirty = true;
     }
 
-    const swaying = !this.touched && !this.reduced && !this.fly.on && this.person === null && this.network === null;
+    const swaying = this.sway < SWAY_MS && dt > 0 && !this.moving && !this.touched && !this.reduced && !this.fly.on
+      && this.person === null && this.network === null;
     this.controls.autoRotate = swaying;
     if (swaying) {
-      this.sway += (dt / 1000) * SWAY_RATE * 2;
-      this.controls.autoRotateSpeed = SWAY_SPEED * Math.cos(this.sway);
+      const before = swayAt(this.sway);
+      this.sway += dt;
+      // OrbitControls counts in turns per minute
+      this.controls.autoRotateSpeed = ((swayAt(this.sway) - before) / (dt / 1000)) * (60 / (2 * Math.PI));
     }
     if (this.controls.update(dt / 1000)) this.dirty = true;
     if (!this.dirty) return;
@@ -633,6 +665,12 @@ export class NetworksScene {
     return this.data.names[person] ?? this.texts.deleted;
   }
 
+  /** A network's name and how many people it has; `networks.length` is the patch. */
+  private networkText(index: number): string {
+    const net = this.data.networks[index];
+    return `${net ? this.nameOf(net.root) : this.texts.alone} \u00b7 ${this.numbers.format(net ? net.people : this.data.alone)}`;
+  }
+
   /** Whose names may show, the most important first. Which of them fit is decided on every frame. */
   private chooseLabels(): void {
     const { data, person, network } = this;
@@ -658,11 +696,9 @@ export class NetworksScene {
         .forEach((p) => add(p));
     } else {
       // Under every network its name and how many people it has; inside the larger ones, who ties it together
-      const nf = this.numbers;
-      const under = (slot: number, text: string, people: number) =>
-        list.push({ key: `n${slot}`, person: -1 - slot, text: `${text} \u00b7 ${nf.format(people)}`, strong: true });
-      if (this.patch) under(data.networks.length, this.texts.alone, data.alone);
-      for (const net of data.networks.slice(0, 12)) under(net.index, this.nameOf(net.root), net.people);
+      const under = (slot: number) => list.push({ key: `n${slot}`, person: -1 - slot, text: this.networkText(slot), strong: true });
+      if (this.patch) under(data.networks.length);
+      for (const net of data.networks.slice(0, 12)) under(net.index);
       for (const net of data.networks.slice(0, 6)) if (net.people >= 12) add(net.hub);
     }
     this.wanted = list;
@@ -680,7 +716,7 @@ export class NetworksScene {
     if (!label) {
       const el = document.createElement('span');
       el.dir = 'auto';
-      el.style.cssText = 'position:absolute;left:0;top:0;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;padding:0 3px;will-change:transform;visibility:hidden';
+      el.style.cssText = `position:absolute;left:0;top:0;max-width:${NAME_MAX + 2 * NAME_PAD}px;box-sizing:border-box;border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3;padding:0 ${NAME_PAD}px;will-change:transform;visibility:hidden`;
       this.labelBox.append(el);
       label = { el, text: '', w: 0, h: 0, shown: false };
       this.labels.set(want.key, label);
@@ -690,9 +726,10 @@ export class NetworksScene {
       const palette = this.theme === 'light' ? GRAPH_COLORS_LIGHT : GRAPH_COLORS;
       label.text = look;
       label.el.textContent = want.text;
-      label.el.style.font = `${want.strong ? 800 : 700} ${want.strong ? 13 : 12}px Manrope, sans-serif`;
+      label.el.style.font = `${want.strong ? 800 : 700} ${want.strong ? NAME_FONT_STRONG : NAME_FONT}px Manrope, sans-serif`;
       label.el.style.color = palette.label;
-      label.el.style.textShadow = Array(4).fill(`0 0 3px ${palette.scene}`).join(',');
+      // A backing in the scene colour: names stay readable over a crowd of dots
+      label.el.style.backgroundColor = `color-mix(in srgb, ${palette.scene} 82%, transparent)`;
       label.w = label.el.offsetWidth;
       label.h = label.el.offsetHeight;
     }
@@ -710,6 +747,17 @@ export class NetworksScene {
       const x = ((this.v.x + 1) / 2) * this.width, y = ((1 - this.v.y) / 2) * this.height, r = this.radiusPx(this.person, depth) * 1.8;
       if (depth > 1) placed.push({ x0: x - r, x1: x + r, y0: y - r, y1: y + r });
     }
+    // On the whole map a name stays off every other network
+    const discs: Slot[] = [];
+    if (this.person === null && this.network === null) {
+      const zoom = this.height / (2 * Math.tan((FOV * Math.PI) / 360));
+      for (const s of this.patch ? [...this.slots, this.patch] : this.slots) {
+        const depth = -this.v.set(s.x, s.y, 0).applyMatrix4(this.camera.matrixWorldInverse).z;
+        this.v.applyMatrix4(this.camera.projectionMatrix);
+        discs.push({ x: ((this.v.x + 1) / 2) * this.width, y: ((1 - this.v.y) / 2) * this.height, r: depth > 1 ? (s.r * zoom) / depth : -1 });
+      }
+    }
+    const { named } = this.kept.packed;
     for (const want of this.wanted) {
       const label = this.labelFor(want);
       let show = false;
@@ -722,12 +770,15 @@ export class NetworksScene {
         const x = ((this.v.x + 1) / 2) * this.width;
         const y = ((1 - this.v.y) / 2) * this.height;
         const r = slot ? 0 : this.radiusPx(want.person, depth) * (this.ring[want.person] ? 1.8 : 1);
+        const home = slot ? -1 - want.person : this.data.networkOf[want.person]!;
         const box = { x0: x - label.w / 2, x1: x + label.w / 2, y0: y + r + 1, y1: y + r + 1 + label.h };
         // From far away a name is wider than what it names and would only cover its neighbours: it waits for the zoom
         const own = this.person === null && this.network === null && !want.strong ? this.slots[this.data.networkOf[want.person]!] : slot;
-        const across = own && own !== this.patch ? (own.r * this.height) / Math.tan((FOV * Math.PI) / 360) / depth : Infinity;
+        const roomy = slot && (slot === this.patch || -1 - want.person < named);
+        const across = own && !roomy ? (own.r * this.height) / Math.tan((FOV * Math.PI) / 360) / depth : Infinity;
         show = across > label.w * (slot ? 0.6 : 1.7) && box.x0 >= left && box.x1 <= this.width - right && box.y0 >= top && box.y1 <= this.height - bottom
-          && !placed.some((p) => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0);
+          && !placed.some((p) => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0)
+          && !discs.some((disc, i) => i !== home && circleMeetsBox(disc, box));
         if (show) {
           placed.push(box);
           label.el.style.transform = `translate(${box.x0.toFixed(1)}px,${box.y0.toFixed(1)}px)`;

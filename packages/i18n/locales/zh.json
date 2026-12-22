@@ -1403,7 +1403,7 @@
     }
   },
   "adminNet": {
-    "title": "所有网络",
+    "title": "GoodWill Net",
     "sub": "所有人在一张图上，每个独立的网络都在",
     "mine": "我的网络",
     "networks": "网络",
