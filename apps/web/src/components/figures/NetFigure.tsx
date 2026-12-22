@@ -1,30 +1,24 @@
-import { useLayoutEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../../lib/scrollPlay';
 import { C, FigText, Glyph, polar, r1 } from './shared';
 
 export type NetStep = 0 | 1 | 2;
 
 export interface NetFigureLabels {
-  /** The six people you know, clockwise from the top. */
-  names: string[];
   you: string;
   /** Who asks (a friend of a friend). */
   asker: string;
   /** Amount tag on the request path. */
   amount: string;
   chatTitle: string;
-  chatMembers: readonly [string, string, string];
   rtl: boolean;
   aria: string;
 }
 
 export const NET_LABELS_RU: NetFigureLabels = {
-  names: ['Кира', 'Олег', 'Ира', 'Дима', 'Лена', 'Макс'],
   you: 'Вы',
-  asker: 'Мария',
+  asker: 'Автор',
   amount: '300 $',
   chatTitle: 'Чат участников',
-  chatMembers: ['Мария', 'Олег', 'Лена'],
   rtl: false,
   aria: 'Схема сети',
 };
@@ -42,72 +36,32 @@ const CY = 150;
 const R1 = 74;
 const R2 = 126;
 
-const CHAT = { x: 35, width: 250, anchorY: 238, bottom: 290, textOffset: 82 };
-const CHAT_MEMBERS_WIDTH = CHAT.width - CHAT.textOffset - 24;
+const CHAT = { x: 35, width: 250, height: 54, anchorY: 238, bottom: 290, textOffset: 82 };
 
-type ChatCardLabels = Pick<NetFigureLabels, 'chatTitle' | 'chatMembers' | 'rtl'>;
-
-function ChatCard({ chatTitle, chatMembers: [first, second, third], rtl }: ChatCardLabels) {
-  const all = `${first} · ${second} · ${third}`;
-  const firstPair = `${first} · ${second}`;
-  const lastPair = `${second} · ${third}`;
-  const measurements = useRef<SVGGElement>(null);
-  const [wrap, setWrap] = useState<'none' | 'after-pair' | 'before-pair' | 'each'>('none');
-
-  useLayoutEffect(() => {
-    const labels = Array.from(measurements.current!.querySelectorAll('text'));
-    const fits = (index: number) => labels[index]!.getComputedTextLength() <= CHAT_MEMBERS_WIDTH;
-    const measure = () => {
-      setWrap(fits(0) ? 'none' : fits(1) ? 'after-pair' : fits(2) ? 'before-pair' : 'each');
-    };
-    measure();
-    document.fonts.addEventListener('loadingdone', measure);
-    return () => document.fonts.removeEventListener('loadingdone', measure);
-  }, [all, firstPair, lastPair, rtl]);
-
-  const rows = {
-    none: [all],
-    'after-pair': [firstPair, third],
-    'before-pair': [first, lastPair],
-    each: [first, second, third],
-  }[wrap];
-  const height = 54 + (rows.length - 1) * 13;
-  const y = CHAT.bottom - height;
-  const centerY = y + height / 2;
+function ChatCard({ chatTitle, rtl }: Pick<NetFigureLabels, 'chatTitle' | 'rtl'>) {
+  const y = CHAT.bottom - CHAT.height;
+  const centerY = y + CHAT.height / 2;
   const fromStart = (offset: number) => CHAT.x + (rtl ? CHAT.width - offset : offset);
-  const memberRow = (content: string, baseline: number) => (
-    <FigText key={baseline} x={fromStart(CHAT.textOffset)} y={baseline} size={11} weight={700} color={C.muted} anchor="start">
-      {content}
-    </FigText>
-  );
 
   return (
     <g className="net-chat" direction={rtl ? 'rtl' : 'ltr'}>
-      <rect x={CHAT.x} y={y} width={CHAT.width} height={height} rx={27} fill={C.paper} stroke={C.line} />
-      <g className="net-chat-avatars">
-        {[
-          [C.care, C.onCare],
-          [C.ink, C.canvas],
-          [C.muted, C.canvas],
-        ].map(([bg, fg], i) => {
-          const x = fromStart(26 + i * 18);
-          return (
-            <g key={i}>
-              <circle cx={x} cy={centerY} r={12} fill={bg!} stroke={C.paper} strokeWidth={2} />
-              <Glyph x={x} y={centerY} r={11} color={fg!} />
-            </g>
-          );
-        })}
-      </g>
-      <g className="net-chat-labels">
-        <FigText x={fromStart(CHAT.textOffset)} y={y + 22} size={13} weight={800} color={C.ink} anchor="start">
-          {chatTitle}
-        </FigText>
-        {rows.map((row, i) => memberRow(row, y + 38 + i * 13))}
-      </g>
-      <g ref={measurements} visibility="hidden" aria-hidden="true">
-        {[all, firstPair, lastPair].map((row, i) => memberRow(row, i))}
-      </g>
+      <rect x={CHAT.x} y={y} width={CHAT.width} height={CHAT.height} rx={27} fill={C.paper} stroke={C.line} />
+      {[
+        [C.care, C.onCare],
+        [C.ink, C.canvas],
+        [C.muted, C.canvas],
+      ].map(([bg, fg], i) => {
+        const x = fromStart(26 + i * 18);
+        return (
+          <g key={i}>
+            <circle cx={x} cy={centerY} r={12} fill={bg!} stroke={C.paper} strokeWidth={2} />
+            <Glyph x={x} y={centerY} r={11} color={fg!} />
+          </g>
+        );
+      })}
+      <FigText x={fromStart(CHAT.textOffset)} y={centerY + 5} size={13} weight={800} color={C.ink} anchor="start">
+        {chatTitle}
+      </FigText>
     </g>
   );
 }
@@ -116,9 +70,8 @@ function ChatCard({ chatTitle, chatMembers: [first, second, third], rtl }: ChatC
 export function NetFigure({ step, labels, className }: NetFigureProps) {
   const reduce = usePrefersReducedMotion();
   const L = { ...NET_LABELS_RU, ...labels };
-  const names = L.names.length >= 6 ? L.names : NET_LABELS_RU.names;
 
-  const ring1 = names.slice(0, 6).map((n, i) => ({ n, i, ...polar(CX, CY, -90 + i * 60, R1) }));
+  const ring1 = Array.from({ length: 6 }, (_, i) => ({ i, ...polar(CX, CY, -90 + i * 60, R1) }));
   const kids = ring1.flatMap((_p, i) =>
     [-18, 18].map((d, k) => ({ p: i, k, ...polar(CX, CY, -90 + i * 60 + d, R2) })),
   );
@@ -134,18 +87,17 @@ export function NetFigure({ step, labels, className }: NetFigureProps) {
       {name}
     </FigText>
   );
-  const ava = (x: number, y: number, r: number, name: string) => (
-    <g key={name}>
+  const ava = (x: number, y: number, r: number, i: number) => (
+    <g key={i}>
       <circle cx={r1(x)} cy={r1(y)} r={r} fill={C.paper} stroke={C.lineStrong} strokeWidth={1.5} />
       <Glyph x={r1(x)} y={r1(y)} r={r} color={C.ink} />
-      {label(x, y, r, name, C.muted)}
     </g>
   );
-  const avaHot = (x: number, y: number, r: number, name: string) => (
-    <g key={`hot-${name}`}>
+  const avaHot = (x: number, y: number, r: number, name?: string) => (
+    <g>
       <circle cx={r1(x)} cy={r1(y)} r={r} fill={C.careSoft} stroke={C.care} strokeWidth={2} />
       <Glyph x={r1(x)} y={r1(y)} r={r} color={C.care} />
-      {label(x, y, r, name, C.care)}
+      {name ? label(x, y, r, name, C.care) : null}
     </g>
   );
 
@@ -177,13 +129,13 @@ export function NetFigure({ step, labels, className }: NetFigureProps) {
             <circle key={`k${k.p}-${k.k}`} cx={r1(k.x)} cy={r1(k.y)} r={7} fill={C.surface2} stroke={C.lineStrong} strokeWidth={1.2} />
           ),
         )}
-        {ring1.map((p) => (hot1.includes(p.i) ? null : ava(p.x, p.y, 17, p.n)))}
+        {ring1.map((p) => (hot1.includes(p.i) ? null : ava(p.x, p.y, 17, p.i)))}
       </g>
 
       {step === 1 && (
         <>
           <path d={requestPath} fill="none" stroke={C.care} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-          {avaHot(ask.x, ask.y, 17, ask.n)}
+          {avaHot(ask.x, ask.y, 17)}
           {avaHot(asker.x, asker.y, 15, L.asker)}
           <g>
             <rect x={r1(asker.x - 40)} y={r1(asker.y - 40)} width={50} height={22} rx={11} fill={C.care} />
@@ -205,8 +157,8 @@ export function NetFigure({ step, labels, className }: NetFigureProps) {
           {[helper, ask, asker].map((p, i) => (
             <line key={i} x1={r1(p.x)} y1={r1(p.y)} x2={CX} y2={CHAT.anchorY} stroke={C.care} strokeWidth={2} strokeLinecap="round" opacity={0.7} />
           ))}
-          {avaHot(helper.x, helper.y, 17, helper.n)}
-          {avaHot(ask.x, ask.y, 17, ask.n)}
+          {avaHot(helper.x, helper.y, 17)}
+          {avaHot(ask.x, ask.y, 17)}
           {avaHot(asker.x, asker.y, 15, L.asker)}
           {you}
           <ChatCard {...L} />

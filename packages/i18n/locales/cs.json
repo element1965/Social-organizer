@@ -767,215 +767,20 @@
       "qrText": "Namiřte foťák: otevře se ten správný obchod.",
       "qrAria": "QR kód s odkazem na aplikaci"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: síť známých",
-        "description": "Síť lidí, kteří se znají osobně. Když je někomu těžko, může se zapojit mnoho lidí."
-      },
-      "nav": {
-        "label": "Sekce",
-        "how": "Jak to funguje",
-        "grow": "Růst sítě",
-        "join": "Zapojte se",
-        "faq": "Otázky",
-        "signin": "Přihlásit se"
-      },
-      "motion": {
-        "pause": "Pozastavit animaci",
-        "play": "Přehrát animaci",
-        "paused": "Animace je pozastavená"
-      },
-      "hero": {
-        "title": "Svět je menší, než se zdá.",
-        "lead": "V Social Organizer se scházejí lidé, kteří se znají osobně. Když je někomu těžko, dozvědí se to nejdřív jeho známí, pak jejich známí.",
-        "cta": "Vybudujte svou síť",
-        "how": "Jak to funguje",
-        "facts": "Zdarma · bez poplatků · <code>otevřený kód</code>"
-      },
-      "story": {
-        "sceneAria": "Hejno špačků: každý pták představuje člověka v síti",
-        "railAria": "Kapitoly příběhu",
-        "b1": {
-          "label": "Špačci",
-          "say": "Špaček sleduje jen šest nebo sedm sousedů, a přesto hejno tisíců ptáků letí jako jeden celek."
-        },
-        "b2": {
-          "say": "Lidé jsou propojeni stejně.",
-          "stat": "podání ruky dělilo v roce 2016 v průměru dva náhodné uživatele Facebooku: mezi nimi byly necelé čtyři osoby. <study>Studie</study>"
-        },
-        "b3": {
-          "label": "1 · Síť známých",
-          "say": "Pozvete někoho, koho znáte osobně, a oba potvrdíte, že se znáte.",
-          "late": "Ten pak pozve své známé."
-        },
-        "b4": {
-          "label": "2 · Potřeba",
-          "say": "Například Jana přišla o práci a za týden má platit nájem. Chybí jí {{shortfall}}.",
-          "late": "Jana oznámí potřebu a přidá odkaz na chat. O potřebě ve výši {{shortfall}} se dozví až {{reach}} lidí, nejdřív ti nejbližší."
-        },
-        "b5": {
-          "label": "3 · Každý se rozhoduje sám",
-          "say": "Znáte Tomáše a Tomáš zná Janu. Vidíte tento řetězec a můžete se Tomáše zeptat, co se stalo.",
-          "late": "Jestli se zapojíte, je na vás."
-        },
-        "b6": {
-          "label": "4 · Trochu od mnoha",
-          "say": "Kdo se chce zapojit, uvede částku od {{min}}. Vy uvedete {{mine}}.",
-          "late": "Je to záměr, teď se nic neplatí. Dokud je potřeba otevřená, můžete částku změnit nebo účast odvolat."
-        },
-        "b7": {
-          "label": "5 · Přímá domluva",
-          "say": "Jana a účastníci všechno probírají v chatu. Katka píše, že u nich v obchodě hledají někoho do práce.",
-          "late": "Pokud jde o peníze, lidé si je předají sami. Aplikace na peníze nesahá."
-        },
-        "b8": {
-          "label": "Vy",
-          "say": "Zítra můžete být na místě Jany vy.",
-          "late": "Pak se o vaší potřebě jako první dozvědí vaši známí."
-        },
-        "b9": {
-          "label": "V aplikaci",
-          "say": "Takhle vypadá vaše síť v aplikaci: vy uprostřed, kolem vaši známí, dál jejich známí.",
-          "late": "Když někdo nahlásí potřebu, vidíte řetězec známých od tohoto člověka až k vám."
-        },
-        "rail": {
-          "1": "Hejno",
-          "3": "Síť",
-          "4": "Potřeba",
-          "5": "Volba",
-          "6": "Účast",
-          "7": "Chat",
-          "8": "Vy",
-          "9": "Aplikace"
-        },
-        "tags": {
-          "you": "Vy"
-        },
-        "hud": {
-          "reached_one": "ví o potřebě",
-          "reached_few": "vědí o potřebě",
-          "reached_many": "ví o potřebě",
-          "reached_other": "ví o potřebě",
-          "reported": "z {{shortfall}} uvedeno",
-          "people_one": "účastník",
-          "people_few": "účastníci",
-          "people_many": "účastníka",
-          "people_other": "účastníků"
-        },
-        "cast": {
-          "asker": "Jana",
-          "mediator": "Tomáš",
-          "supporter": "Katka",
-          "newcomer": "Lucie",
-          "friend1": "Eva",
-          "friend2": "Petr",
-          "friend3": "Lenka",
-          "friend4": "Martin"
-        }
-      },
-      "app": {
-        "title": "Samotná aplikace",
-        "circle": "Vaše síť: vaši známí a jejich známí. Potřeba Jany se k vám dostane přes Tomáše.",
-        "circleSubtitle": "Potřeba · přes Tomáše",
-        "need": "Potřeba Jany: oznámíte svůj podíl a účastníci se domluví ve vlastním chatu.",
-        "add": "Začíná to tady: pošlete svůj odkaz nebo ukažte svůj QR lidem, které osobně znáte."
-      },
-      "grow": {
-        "title": "Jak síť roste",
-        "text": "Každý přidává lidi, které osobně zná. Nastavte průměr a podívejte se, kolik lidí od vás dělí jen pár podání ruky.",
-        "canvasAria": "Model růstu sítě: od jednoho člověka vedou spojení k jeho známým",
-        "slider": "Každý přidá v průměru",
-        "unit_one": "známého",
-        "unit_few": "známé",
-        "unit_many": "známého",
-        "unit_other": "známých",
-        "statPeople_one": "člověk v síti",
-        "statPeople_few": "lidé v síti",
-        "statPeople_many": "člověka v síti",
-        "statPeople_other": "lidí v síti",
-        "statWaves_one": "podání ruky",
-        "statWaves_few": "podání ruky",
-        "statWaves_many": "podání ruky",
-        "statWaves_other": "podání ruky",
-        "insight": "Při zhruba 30 známých na člověka roste síť exponenciálně: už po třech podáních ruky čítá desítky tisíc lidí. V takové síti má účast konkrétní přínos: až bude těžko vám, bude mít kdo zareagovat.",
-        "full": "Další růst sítě omezuje velikost skutečných komunit",
-        "restart": "Začít znovu",
-        "hint": "Klepnutím na model začnete od někoho jiného",
-        "note": "Model je zjednodušený. V životě mají lidé hodně společných známých, takže s každým podáním ruky přibývá méně nových lidí.",
-        "axisX": "podání ruky",
-        "axisY": "lidé"
-      },
-      "next": {
-        "label": "Dál",
-        "title": "Účast od {{min}} je jen začátek",
-        "text": "Dnes se v síti potřebná částka dělí mezi mnoho lidí: každý uvede svůj díl. Časem chceme, aby si lidé přes síť známých našli i řemeslníka na doporučení, partnery pro společný projekt nebo podobně smýšlející lidi pro svou iniciativu. A domluvili se, stejně jako dnes, přímo.",
-        "now": "Teď",
-        "later": "Později",
-        "need": "Potřeba",
-        "participation": "Účast",
-        "tradesperson": "Řemeslník na doporučení",
-        "project": "Společný projekt"
-      },
-      "join": {
-        "label": "Experiment",
-        "title": "Zapojte se do experimentu",
-        "text": "Aplikace i teorie už existují. Teď je musíme ověřit v praxi a na to potřebujeme lidi.",
-        "now": "lidí má v síti známé (k 13. listopadu 2026)",
-        "cta": "Napsat týmu",
-        "share": "Sdílet",
-        "shared": "Odkaz zkopírován",
-        "safe": "Tým odpovídá jen z {{bot}} a nikdy nežádá peníze, přihlašovací kódy ani údaje o kartě.",
-        "w1Title": "Vybudujte síť ve své komunitě",
-        "w1": "Pokud máte vlastní komunitu, vyzkoušejte aplikaci tam. Pomůžeme vám o ní mluvit slovy, která používá vaše komunita.",
-        "w2Title": "Řekněte o projektu dalším",
-        "w2": "Pošlete tuto stránku lidem, kterým by mohla být blízká, nebo o Social Organizer napište sami.",
-        "w3Title": "Pomozte s výzkumem nebo kódem",
-        "w3": "Teorii najdete ve <report>výzkumné zprávě</report>, kód je otevřený na <code>GitHub</code>u. Pomozte ověřit teorii nebo se zapojte do práce na aplikaci.",
-        "selectLink": "Zkopírujte odkaz z pole níže.",
-        "nowLive_one": "člověk má v síti známé",
-        "nowLive_few": "lidé mají v síti známé",
-        "nowLive_many": "lidí má v síti známé",
-        "nowLive_other": "lidí má v síti známé"
-      },
-      "faq": {
-        "title": "Otázky",
-        "q1": "Kdo dohlédne na to, aby lidé dodrželi slovo?",
-        "a1": "Bez prostředníků. Sami rozhodujete, s kým budete jednat, a vidíte historii jeho činnosti v síti. Svou účastí si vytváříte vlastní historii.",
-        "q2": "Je to pojištění nebo fond?",
-        "a2": "Ne. Nikdo neplatí předem a nikdo neslibuje výplatu. Není tu žádná společná kasa ani pokladník.",
-        "q3": "Je to sbírka darů?",
-        "a3": "Ne. Potřebu vidí jen lidé, kteří jsou s autorem spojeni přes známé, a příště můžete o pomoc žádat vy.",
-        "q4": "Je to pyramidová hra?",
-        "a4": "Ne. Nikdo neplatí za vstup a nikdo nevydělává na pozvánkách.",
-        "q6": "Jaká data uchováváte?",
-        "data": {
-          "account": "Uchováváme údaje o účtu a profilu, například jméno, e-mail, identifikátory přihlašovací služby a údaje, které přidáte, třeba fotku, telefon či polohu.",
-          "activity": "Ukládáme nastavení, například jazyk a motiv, historii pozvánek a spojení, nahlášené potřeby, účast a uvedené částky záměrů.",
-          "notifications": "Ukládáme také přihlašovací kódy, údaje pro oznámení a jejich historii i stížnosti a zprávy, které pošlete podpoře.",
-          "money": "Aplikace s penězi nenakládá a nežádá údaje o kartě ani bankovním účtu."
-        }
-      },
-      "start": {
-        "label": "Aplikace",
-        "title": "Připojte se na pozvání známého nebo začněte budovat vlastní síť",
-        "text": "Síť je lepší vytvořit předem: až bude těžko, nezbude na to čas ani síla.",
-        "s1": "Otevřete odkaz od známého, nebo se přihlaste sami: přes Google, Apple, Telegram nebo kódem z e-mailu. Heslo nepotřebujete.",
-        "s2": "Přidejte lidi, které znáte osobně: odkazem, QR kódem nebo protřepáním telefonů vedle sebe.",
-        "qr": "Namiřte sem fotoaparát telefonu a otevře se ten správný obchod.",
-        "playTop": "Nyní na",
-        "play": "Google Play",
-        "iosTop": "Stáhnout v",
-        "ios": "App Store",
-        "webTop": "Otevřít",
-        "web": "v prohlížeči",
-        "tgTop": "Otevřít v",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · bezplatný projekt s otevřeným kódem",
-        "credits": "Ilustrace vytvořila umělá inteligence · Ikony: {{icons}}",
-        "links": "Odkazy"
-      }
+    "motion": {
+      "play": "Přehrát animaci",
+      "pause": "Pozastavit animaci"
+    },
+    "people": {
+      "now": "lidí má v síti známé (k 13. listopadu 2026)",
+      "nowLive_one": "člověk má v síti známé",
+      "nowLive_few": "lidé mají v síti známé",
+      "nowLive_many": "lidí má v síti známé",
+      "nowLive_other": "lidí má v síti známé"
+    },
+    "contact": {
+      "cta": "Napsat týmu",
+      "safe": "Tým odpovídá jen z {{bot}} a nikdy nežádá peníze, přihlašovací kódy ani údaje o kartě."
     }
   },
   "how": {
@@ -1007,17 +812,17 @@
       "title": "Cesta přes známé",
       "lead": "Potřeba se dostane k tolika lidem, kolik dolarů uvádí, nejdřív k nejbližším podle podání ruky. Vidíte jen potřeby, ke kterým vede cesta přes lidi, které znáte. Klepněte na člověka.",
       "says": [
-        "<b>Jana</b> oznamuje potřebu. Vy ji neznáte.",
-        "<b>Tomáš</b>, váš bratr, zná Janu. Proto její oznámení dostane on.",
-        "<b>Vy</b> oznámení dostanete, protože znáte Tomáše. O zapojení rozhodujete vy."
+        "Potřebu oznámí <b>někdo, koho neznáte</b>.",
+        "<b>Někdo z vašich známých</b> dostane zprávu, protože odesílatele osobně zná.",
+        "Přes společnou známost se zpráva dostane i k <b>vám</b>. O účasti rozhodujete vy."
       ]
     },
     "join": {
       "title": "Začíná to člověkem, kterého znáte",
       "lead": "Síť roste jen přes lidi, kteří se znají: někdo se připojí přes váš odkaz a vy známost potvrdíte.",
       "says": [
-        "Lucie otevře váš odkaz a přihlásí se. <b>To ještě není spojení:</b> přijde vám oznámení s žádostí o potvrzení, že se znáte.",
-        "Potvrdíte: ano, známe se. <b>Lucie teď patří mezi vaše přímé známé v síti.</b>"
+        "Někdo otevře váš odkaz a přihlásí se. Přijde vám push oznámení. <b>Spojení zatím nevzniklo.</b>",
+        "Potvrdíte, že se osobně znáte. <b>Teď vás dělí jedno podání ruky.</b>"
       ]
     },
     "cta": {
@@ -1042,14 +847,14 @@
       },
       "chain": {
         "askerSub": "potřeba {{amount}}",
-        "mediatorSub": "váš bratr",
+        "mediatorSub": "zná vás oba",
         "you": "Vy",
         "youSub": "rozhodujete vy",
         "aria": "Cesta oznámení"
       },
       "join": {
         "newcomerSub": [
-          "přišla přes odkaz",
+          "přes odkaz",
           "1. podání ruky"
         ],
         "you": "Vy",
@@ -1084,6 +889,11 @@
         "onTable": "podíly na stole",
         "takes": "bere si to {{name}}",
         "aria": "Stůl hui"
+      },
+      "cast": {
+        "author": "Odesílatel",
+        "mediator": "Někdo ze známých",
+        "newcomer": "Nová osoba"
       }
     },
     "backToInvite": "Zpět na pozvánku",
@@ -1975,6 +1785,99 @@
     "connectionInvited": {
       "title": "Pozvání přijato",
       "body": "{{name}} přijímá vaše pozvání. Potvrďte, že se znáte."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | Komunita vašich známých a jejich známých",
+      "description": "Pozvěte lidi, které osobně znáte. V síti uvidíte, kdo vás s ostatními spojuje. Sami se rozhodnete, co podniknete společně, a domluvíte se přímo."
+    },
+    "hero": {
+      "title": "Komunita vašich známých a jejich známých",
+      "lead": "Lidé, kteří se osobně znají, se přímo domlouvají, co spolu podniknou, a v nouzi si pomáhají. Komunita nemá vlastníka.",
+      "ctaWeb": "V prohlížeči"
+    },
+    "grow": {
+      "title": "Jak roste vaše síť",
+      "b1": {
+        "title": "Vy",
+        "text": "Někomu ze svých známých pošlete osobní odkaz s pozvánkou."
+      },
+      "b2": {
+        "title": "1. podání ruky",
+        "text": "Jakmile oba potvrdíte, že se osobně znáte, spojení se uloží do sítě."
+      },
+      "b3": {
+        "title": "2. podání ruky",
+        "text": "Jsou to známí vašich známých, které sami pozvali."
+      },
+      "b4": {
+        "title": "3. podání ruky",
+        "text": "Jsou to známí lidí z druhého podání ruky, o krok dál od vás."
+      },
+      "note": "Tato čísla platí, pokud každý přidá 50 lidí, které zatím nikdo nepřidal."
+    },
+    "together": {
+      "title": "Jak komunita funguje",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "Tak se jmenuje komunita všech, které propojuje Social Organizer. Stojí na osobních známostech. Nikdo ji nevlastní ani neřídí."
+      },
+      "b2": {
+        "title": "Domluvíte se přímo",
+        "text": "Už teď si můžete v nouzi pomáhat. Časem chceme přidat možnost hledat partnery pro společné projekty."
+      },
+      "kinds": {
+        "support": "Pomoc v nouzi",
+        "craft": "Řemeslník na doporučení",
+        "project": "Partneři pro projekt",
+        "initiative": "Podobně smýšlející"
+      },
+      "now": "Už funguje",
+      "next": "V plánu"
+    },
+    "need": {
+      "title": "Vzájemná pomoc v nouzi",
+      "b1": {
+        "title": "Oznamte potřebu",
+        "text": "Uveďte, kolik potřebujete, a přidejte odkaz na chat v libovolné aplikaci pro zasílání zpráv."
+      },
+      "b2": {
+        "title": "Nejdřív vaši známí",
+        "text": "Pokud potřebujete 300 $, zprávu dostane až 300 lidí. Nejdřív ti z prvního podání ruky, pak z druhého."
+      },
+      "b3": {
+        "title": "Účast od 1 $",
+        "text": "Každý vidí, kdo vás spojuje, a sám se rozhodne, zda se zapojí a jakou částkou."
+      },
+      "b4": {
+        "title": "Chat účastníků",
+        "text": "Domluvíte se v chatu a účastníci vám pošlou peníze přímo, mimo aplikaci."
+      }
+    },
+    "facts": {
+      "title": "Časté otázky",
+      "q1": {
+        "q": "Co můžu dělat už teď?",
+        "a": "Potvrzovat známosti a dívat se, kdo vás spojuje s ostatními. V nouzi můžete oznámit vlastní potřebu nebo reagovat na potřebu někoho jiného."
+      },
+      "q2": {
+        "q": "Najdu už přes známé řemeslníka?",
+        "a": "Zatím ne. Chceme, abyste v síti mohli najít řemeslníka na doporučení nebo lidi, kteří mají chuť podpořit vaši iniciativu."
+      },
+      "q3": {
+        "q": "Procházejí peníze aplikací?",
+        "a": "Ne. Peníze si posíláte přímo. Social Organizer peníze nepřijímá ani neuchovává. Aplikace je zdarma a má otevřený zdrojový kód."
+      },
+      "q4": {
+        "q": "Je to pojištění?",
+        "a": "Ne. Předem nic neplatíte. Každý se o účasti rozhoduje sám, takže můžete dostat méně, než potřebujete, nebo vůbec nic."
+      }
+    },
+    "start": {
+      "title": "Jak se připojit k síti",
+      "text": "Otevřete odkaz od někoho, koho znáte. Pokud vás zatím nikdo nepozval, vytvořte si vlastní síť.",
+      "qr": "Namiřte fotoaparát na kód a otevře se obchod s aplikacemi"
     }
   }
 }

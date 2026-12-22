@@ -25,7 +25,7 @@ Social organizer/
 - **Backend:** Fastify + tRPC + Prisma + PostgreSQL 17 + BullMQ + Redis
 - **Frontend:** React 19 + Vite + Tailwind CSS + ui2
 - **Mobile:** Capacitor wrappers for Android and iOS
-- **3D:** Three.js + react-force-graph-3d for the Circle; Three.js alone for the guest landing's starling flock. Both load on demand
+- **3D:** Three.js + react-force-graph-3d for the Circle, loaded on demand; the guest landing has its own small WebGL2 renderer (`apps/web/src/components/home/`)
 - **Backup:** Gun.js (IndexedDB)
 - **i18n:** i18next (28 languages: en, ru, es, fr, de, pt, it, zh, ja, ko, ar, hi, tr, pl, uk, nl, sv, da, fi, no, cs, ro, th, vi, id, sr, be, he)
 

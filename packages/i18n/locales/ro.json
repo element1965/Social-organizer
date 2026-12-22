@@ -758,209 +758,19 @@
       "qrText": "Îndreaptă camera: se deschide magazinul potrivit.",
       "qrAria": "Cod QR cu un link către aplicație"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: o rețea de oameni pe care îi cunoști",
-        "description": "O rețea de oameni care se cunosc personal. Când cuiva îi e greu, mulți se pot implica."
-      },
-      "nav": {
-        "label": "Secțiuni",
-        "how": "Cum funcționează",
-        "grow": "Cum crește",
-        "join": "Implică-te",
-        "faq": "Întrebări",
-        "signin": "Conectează-te"
-      },
-      "motion": {
-        "pause": "Pauză animație",
-        "play": "Redă animația",
-        "paused": "Animația este în pauză"
-      },
-      "hero": {
-        "title": "Lumea e mai mică decât crezi.",
-        "lead": "În Social Organizer îți construiești o rețea cu oameni pe care îi cunoști personal. Când unuia dintre ei îi e greu, află mai întâi cunoscuții lui, apoi cunoscuții acestora.",
-        "cta": "Construiește-ți rețeaua",
-        "how": "Cum funcționează",
-        "facts": "Gratuit · fără comisioane · <code>cod deschis</code>"
-      },
-      "story": {
-        "sceneAria": "Un stol de grauri: fiecare pasăre înseamnă un om din rețea",
-        "railAria": "Capitolele poveștii",
-        "b1": {
-          "label": "Grauri",
-          "say": "Un graur urmărește doar șase-șapte vecini, și totuși un stol de mii de păsări zboară ca una singură."
-        },
-        "b2": {
-          "say": "Oamenii sunt legați la fel.",
-          "stat": "strângeri de mână despărțeau în medie doi utilizatori Facebook aleși la întâmplare în 2016: mai puțin de patru oameni între ei. <study>Studiul</study>"
-        },
-        "b3": {
-          "label": "1 · O rețea de cunoscuți",
-          "say": "Inviți pe cineva pe care îl cunoști personal, iar amândoi confirmați că vă cunoașteți.",
-          "late": "Apoi și el își invită cunoscuții."
-        },
-        "b4": {
-          "label": "2 · O nevoie",
-          "say": "De exemplu, Ioana și-a pierdut locul de muncă, iar peste o săptămână trebuie să plătească chiria. Îi lipsesc {{shortfall}}.",
-          "late": "Ioana anunță o nevoie și adaugă linkul unui chat. O nevoie de {{shortfall}} ajunge până la {{reach}} de oameni, începând cu cei mai apropiați."
-        },
-        "b5": {
-          "label": "3 · Fiecare decide singur",
-          "say": "Tu îl cunoști pe Mihai, iar Mihai o cunoaște pe Ioana. Vezi acest lanț și îl poți întreba pe Mihai ce s-a întâmplat.",
-          "late": "Dacă participi sau nu, alegi tu."
-        },
-        "b6": {
-          "label": "4 · Câte puțin de la mulți",
-          "say": "Cine vrea să participe indică o sumă, de la {{min}} în sus. Tu indici {{mine}}.",
-          "late": "E o intenție, acum nu plătești nimic. Cât timp nevoia e deschisă, poți schimba suma sau îți poți retrage participarea."
-        },
-        "b7": {
-          "label": "5 · Înțelegere directă",
-          "say": "Ioana și participanții discută totul în chat. Alina scrie că la magazinul unde lucrează se caută cineva.",
-          "late": "Dacă e vorba de bani, oamenii și-i dau direct unii altora. Aplicația nu se atinge de ei."
-        },
-        "b8": {
-          "label": "Tu",
-          "say": "Mâine, în locul Ioanei ai putea fi tu.",
-          "late": "Atunci cunoscuții tăi vor afla primii de nevoia ta."
-        },
-        "b9": {
-          "label": "În aplicație",
-          "say": "Așa arată rețeaua ta în aplicație: tu în centru, în jur cunoscuții tăi, mai departe cunoscuții lor.",
-          "late": "Când cineva raportează o nevoie, vezi lanțul de cunoscuți care leagă acea persoană de tine."
-        },
-        "rail": {
-          "1": "Stol",
-          "3": "Rețea",
-          "4": "Nevoie",
-          "5": "Decizie",
-          "6": "Participare",
-          "7": "Chat",
-          "8": "Tu",
-          "9": "Aplicație"
-        },
-        "tags": {
-          "you": "Tu"
-        },
-        "hud": {
-          "reached_one": "a aflat despre nevoie",
-          "reached_few": "au aflat despre nevoie",
-          "reached_other": "au aflat despre nevoie",
-          "reported": "declarați din {{shortfall}}",
-          "people_one": "participant",
-          "people_few": "participanți",
-          "people_other": "de participanți"
-        },
-        "cast": {
-          "asker": "Ioana",
-          "mediator": "Mihai",
-          "supporter": "Alina",
-          "newcomer": "Irina",
-          "friend1": "Elena",
-          "friend2": "Andrei",
-          "friend3": "Ana",
-          "friend4": "Vlad"
-        }
-      },
-      "app": {
-        "title": "Aplicația în sine",
-        "circle": "Rețeaua ta: cunoscuții tăi și cunoscuții lor. Nevoia Ioanei ajunge la tine prin Mihai.",
-        "circleSubtitle": "Nevoie · prin Mihai",
-        "need": "Nevoia Ioanei: îți anunți partea, iar participanții se înțeleg în propriul lor chat.",
-        "add": "Totul începe aici: trimite linkul tău sau arată QR-ul tău oamenilor pe care îi cunoști personal."
-      },
-      "grow": {
-        "title": "Cum crește rețeaua",
-        "text": "Fiecare adaugă persoanele pe care le cunoaște personal. Alege câte persoane adaugă în medie și vezi câți oameni sunt la doar câteva strângeri de mână de tine.",
-        "canvasAria": "Model de creștere a rețelei: de la o persoană pornesc legături către cunoștințele sale",
-        "slider": "Fiecare adaugă în medie",
-        "unit_one": "cunoștință",
-        "unit_few": "cunoștințe",
-        "unit_other": "de cunoștințe",
-        "statPeople_one": "persoană în rețea",
-        "statPeople_few": "persoane în rețea",
-        "statPeople_other": "de persoane în rețea",
-        "statWaves_one": "strângere de mână",
-        "statWaves_few": "strângeri de mână",
-        "statWaves_other": "de strângeri de mână",
-        "insight": "Cu aproximativ 30 de cunoștințe de persoană, rețeaua crește exponențial: în doar trei strângeri de mână ajunge la zeci de mii de oameni. Într-o astfel de rețea, participarea are un avantaj concret: când îți va fi ție greu, va avea cine să răspundă.",
-        "full": "De aici, creșterea rețelei este limitată de dimensiunea comunităților reale",
-        "restart": "Ia-o de la capăt",
-        "hint": "Atinge modelul ca să începi de la altcineva",
-        "note": "Modelul e simplificat. În viață oamenii au mulți cunoscuți comuni, așa că fiecare strângere de mână adaugă mai puțini oameni noi.",
-        "axisX": "strângeri de mână",
-        "axisY": "oameni"
-      },
-      "next": {
-        "label": "Mai departe",
-        "title": "Participarea de la {{min}} e doar începutul",
-        "text": "Acum, în rețea, suma necesară se împarte la mulți: fiecare își spune partea. Cu timpul, vrem ca prin rețeaua de cunoștințe oamenii să găsească un meșter recomandat, parteneri pentru un proiect comun, oameni cu aceleași idei pentru inițiativa lor. Și să se înțeleagă, ca și acum, direct.",
-        "now": "Acum",
-        "later": "Mai târziu",
-        "need": "Nevoie",
-        "participation": "Participare",
-        "tradesperson": "Un meșter recomandat",
-        "project": "Un proiect comun"
-      },
-      "join": {
-        "label": "Experiment",
-        "title": "Alătură-te experimentului",
-        "text": "Aplicația și teoria există deja. Acum trebuie verificate în practică, iar pentru asta ne trebuie oameni.",
-        "now": "de oameni cu legături în rețea la 13 noiembrie 2026",
-        "cta": "Scrie echipei",
-        "share": "Distribuie",
-        "shared": "Link copiat",
-        "safe": "Echipa răspunde doar de pe {{bot}} și nu cere niciodată bani, coduri de conectare sau datele cardului.",
-        "w1Title": "Construiește o rețea în comunitatea ta",
-        "w1": "Dacă ai o comunitate a ta, încearcă aplicația acolo. Te ajutăm s-o explici pe limba oamenilor tăi.",
-        "w2Title": "Povestește despre proiect",
-        "w2": "Trimite pagina asta celor care ar putea fi interesați sau scrie tu despre Social Organizer.",
-        "w3Title": "Ajută la cercetare sau la dezvoltare",
-        "w3": "Teoria e descrisă în <report>raportul de cercetare</report>, iar codul e public pe <code>GitHub</code>. Ajută la verificarea teoriei sau la dezvoltarea aplicației.",
-        "selectLink": "Copiază linkul din câmpul de mai jos.",
-        "nowLive_one": "om cu legături în rețea",
-        "nowLive_few": "oameni cu legături în rețea",
-        "nowLive_other": "de oameni cu legături în rețea"
-      },
-      "faq": {
-        "title": "Întrebări",
-        "q1": "Cine se asigură că oamenii se țin de cuvânt?",
-        "a1": "Fără intermediari. Tu decizi cu cine ai de-a face și poți vedea istoricul activității persoanei în rețea. Participând, îți construiești propriul istoric.",
-        "q2": "Este o asigurare sau un fond?",
-        "a2": "Nu. Nimeni nu plătește în avans și nimeni nu promite vreo plată. Nu se strâng bani la comun și nu există casier.",
-        "q3": "Este o campanie de donații?",
-        "a3": "Nu. O nevoie ajunge doar la oameni legați de autor prin cunoscuți, iar data viitoare s-ar putea să ceri tu.",
-        "q4": "Este o schemă piramidală?",
-        "a4": "Nu. Nimeni nu plătește ca să intre și nimeni nu câștigă din invitații.",
-        "q6": "Ce date păstrați?",
-        "data": {
-          "account": "Păstrăm datele contului și ale profilului, cum ar fi numele, adresa de e-mail, identificatorii serviciului de autentificare și informațiile adăugate, cum ar fi fotografia, numărul de telefon sau locația.",
-          "activity": "Păstrăm setările tale, cum ar fi limba și tema, istoricul invitațiilor și al legăturilor, nevoile raportate, participarea și sumele pe care le-ai indicat ca intenție.",
-          "notifications": "Mai păstrăm codurile de autentificare, datele pentru trimiterea notificărilor și istoricul lor, precum și sesizările și mesajele trimise echipei de asistență.",
-          "money": "Aplicația nu gestionează bani și nu solicită datele cardului sau ale contului bancar."
-        }
-      },
-      "start": {
-        "label": "Aplicația",
-        "title": "Alătură-te prin invitația unei cunoștințe sau începe să-ți construiești propria rețea",
-        "text": "E mai bine să-ți construiești rețeaua din timp: într-o zi grea nu vei avea nici timp, nici energie pentru asta.",
-        "s1": "Deschide linkul primit de la un cunoscut sau conectează-te direct cu Google, Apple, Telegram ori cu un cod primit pe e-mail. Nu-ți trebuie parolă.",
-        "s2": "Adaugă oamenii pe care îi cunoști personal: cu un link, cu un cod QR sau scuturând telefoanele unul lângă altul.",
-        "qr": "Îndreaptă aici camera telefonului și se va deschide magazinul potrivit.",
-        "playTop": "Disponibil pe",
-        "play": "Google Play",
-        "iosTop": "Descarcă din",
-        "ios": "App Store",
-        "webTop": "Deschide",
-        "web": "în browser",
-        "tgTop": "Deschide în",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · proiect gratuit, cu cod deschis",
-        "credits": "Ilustrații generate cu AI · Pictograme: {{icons}}",
-        "links": "Linkuri"
-      }
+    "motion": {
+      "play": "Redă animația",
+      "pause": "Pauză animație"
+    },
+    "people": {
+      "now": "de oameni cu legături în rețea la 13 noiembrie 2026",
+      "nowLive_one": "om cu legături în rețea",
+      "nowLive_few": "oameni cu legături în rețea",
+      "nowLive_other": "de oameni cu legături în rețea"
+    },
+    "contact": {
+      "cta": "Scrie echipei",
+      "safe": "Echipa răspunde doar de pe {{bot}} și nu cere niciodată bani, coduri de conectare sau datele cardului."
     }
   },
   "how": {
@@ -992,17 +802,17 @@
       "title": "Un drum prin cunoscuți",
       "lead": "O nevoie ajunge la atâția oameni câți dolari are suma, începând cu cei mai apropiați prin strângeri de mână. Vezi doar nevoile care au un drum până la tine prin oameni pe care îi cunoști. Atinge o persoană.",
       "says": [
-        "<b>Ioana</b> anunță o nevoie. Nu o cunoști.",
-        "<b>Mihai</b>, fratele tău, o cunoaște pe Ioana. De aceea mesajul ei ajunge la el.",
-        "<b>Tu</b> primești mesajul pentru că îl cunoști pe Mihai. Dacă participi sau nu, decizi tu."
+        "<b>O persoană pe care nu o cunoști</b> anunță o nevoie.",
+        "<b>O cunoștință de-a ta</b> primește mesajul fiindcă îl cunoaște personal pe expeditor.",
+        "Prin această cunoștință, mesajul ajunge și la <b>tine</b>. Tu decizi dacă participi."
       ]
     },
     "join": {
       "title": "Începe cu o persoană pe care o cunoști",
       "lead": "Rețeaua crește doar prin oameni care se cunosc: cineva se alătură prin linkul tău, iar tu confirmi cunoștința.",
       "says": [
-        "Irina îți deschide linkul și se conectează. <b>Încă nu e o legătură:</b> primești o notificare prin care ți se cere să confirmi că o cunoști.",
-        "Confirmi: da, ne cunoaștem. <b>Irina face acum parte din cercul tău de cunoscuți direcți.</b>"
+        "Cineva deschide linkul tău și se conectează. Primești o notificare push. <b>Încă nu există o legătură între voi.</b>",
+        "Confirmi că vă cunoașteți personal. <b>Acum vă desparte o singură strângere de mână.</b>"
       ]
     },
     "cta": {
@@ -1027,15 +837,15 @@
       },
       "chain": {
         "askerSub": "are nevoie de {{amount}}",
-        "mediatorSub": "fratele tău",
+        "mediatorSub": "vă știe pe amândoi",
         "you": "Tu",
         "youSub": "decizi tu",
         "aria": "Drumul unui mesaj"
       },
       "join": {
         "newcomerSub": [
-          "a venit prin link",
-          "prima strângere de mână"
+          "prin link",
+          "prima strângere"
         ],
         "you": "Tu",
         "youSub": [
@@ -1069,6 +879,11 @@
         "onTable": "părțile de pe masă",
         "takes": "le ia {{name}}",
         "aria": "Masa hui"
+      },
+      "cast": {
+        "author": "Expeditor",
+        "mediator": "O cunoștință",
+        "newcomer": "Persoană nouă"
       }
     },
     "backToInvite": "Înapoi la invitație",
@@ -1951,6 +1766,99 @@
     "connectionInvited": {
       "title": "Invitație acceptată",
       "body": "{{name}} îți acceptă invitația. Confirmă cunoștința."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | Comunitatea cunoscuților tăi și ai lor",
+      "description": "Invită oameni pe care îi cunoști personal. În rețea vezi cine te leagă de ceilalți. Tu decizi ce faceți împreună și discuți direct cu ei."
+    },
+    "hero": {
+      "title": "Comunitatea cunoscuților tăi și ai lor",
+      "lead": "Oamenii care se cunosc personal stabilesc direct între ei ce să facă împreună și se ajută în situații de urgență. Comunitatea nu are proprietar.",
+      "ctaWeb": "În browser"
+    },
+    "grow": {
+      "title": "Cum crește rețeaua ta",
+      "b1": {
+        "title": "Tu",
+        "text": "Trimiți un link personal de invitație unei persoane pe care o cunoști."
+      },
+      "b2": {
+        "title": "Prima strângere",
+        "text": "Când ambele persoane confirmă că se cunosc personal, legătura se salvează în rețea. Aceasta este prima strângere de mână."
+      },
+      "b3": {
+        "title": "A doua strângere",
+        "text": "A doua strângere de mână te leagă de cunoscuții cunoscuților tăi, adică de oamenii pe care i-au invitat ei."
+      },
+      "b4": {
+        "title": "A treia strângere",
+        "text": "Sunt cunoscuții celor de la a doua strângere de mână, cu încă un pas mai departe de tine."
+      },
+      "note": "Aceste cifre presupun că fiecare adaugă 50 de persoane pe care nu le-a mai adăugat nimeni."
+    },
+    "together": {
+      "title": "Despre comunitate",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "Așa se numește comunitatea tuturor celor conectați prin Social Organizer. Se bazează pe relații personale. Nu are nici proprietar, nici conducător."
+      },
+      "b2": {
+        "title": "Vă înțelegeți direct",
+        "text": "Vă puteți ajuta deja în caz de urgență. Pe viitor vrem să puteți căuta și parteneri pentru proiecte comune."
+      },
+      "kinds": {
+        "support": "Ajutor la nevoie",
+        "craft": "Meseriaș recomandat",
+        "project": "Parteneri de proiect",
+        "initiative": "Cu idei similare"
+      },
+      "now": "Disponibil",
+      "next": "În plan"
+    },
+    "need": {
+      "title": "Ajutor reciproc în caz de urgență",
+      "b1": {
+        "title": "Anunță o nevoie",
+        "text": "Spune de ce sumă ai nevoie și adaugă un link către un chat din orice aplicație de mesagerie."
+      },
+      "b2": {
+        "title": "Cunoscuții află primii",
+        "text": "Dacă ai nevoie de 300 $, mesajul ajunge la cel mult 300 de persoane. Mai întâi la cele de la prima strângere de mână, apoi la cele de la a doua."
+      },
+      "b3": {
+        "title": "Participare de la 1 $",
+        "text": "Fiecare vede cine vă leagă și decide dacă participă și cu ce sumă."
+      },
+      "b4": {
+        "title": "Chatul grupului",
+        "text": "Vă înțelegeți în chat, iar participanții îți trimit banii direct, în afara aplicației."
+      }
+    },
+    "facts": {
+      "title": "Întrebări frecvente",
+      "q1": {
+        "q": "Ce pot face deja?",
+        "a": "Poți confirma că știi pe cineva și poți vedea cine te leagă de ceilalți. În caz de urgență poți anunța o nevoie proprie sau răspunde la nevoia altei persoane."
+      },
+      "q2": {
+        "q": "Pot găsi deja un meseriaș prin cunoscuți?",
+        "a": "Încă nu. Vrem să poți găsi în rețea un meseriaș recomandat sau oameni care să îți susțină inițiativa."
+      },
+      "q3": {
+        "q": "Banii trec prin aplicație?",
+        "a": "Nu. Vă trimiteți banii direct. Social Organizer nu primește și nu păstrează bani. Aplicația este gratuită și are codul sursă deschis."
+      },
+      "q4": {
+        "q": "Este o asigurare?",
+        "a": "Nu. Nu plătești nimic în avans. Fiecare decide dacă participă, așa că poți primi mai puțin decât ai nevoie sau chiar nimic."
+      }
+    },
+    "start": {
+      "title": "Cum intri în rețea",
+      "text": "Deschide linkul de la o persoană cunoscută. Dacă nu ai primit încă o invitație, creează-ți propria rețea.",
+      "qr": "Îndreaptă camera spre cod pentru a deschide magazinul de aplicații"
     }
   }
 }

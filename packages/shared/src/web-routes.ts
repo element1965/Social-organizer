@@ -80,7 +80,7 @@ export function isProductionWebRoute(path: string): boolean {
 }
 
 export const PUBLIC_PAGE_METADATA = {
-  [WEB_ROUTES.HOME]: { title: 'landing.v2.meta.title', description: 'landing.v2.meta.description' },
+  [WEB_ROUTES.HOME]: { title: 'home.meta.title', description: 'home.meta.description' },
   [WEB_ROUTES.HOW]: { title: 'how.meta.title', description: 'how.meta.description' },
   [WEB_ROUTES.GROUPS]: { title: 'groups.meta.title', description: 'groups.meta.description' },
   [WEB_ROUTES.PRESS]: { title: 'press.meta.title', description: 'press.meta.description' },

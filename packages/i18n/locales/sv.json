@@ -749,203 +749,18 @@
       "qrText": "Rikta kameran: rätt butik öppnas.",
       "qrAria": "QR-kod med en länk till appen"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: ett nätverk av människor du känner",
-        "description": "Ett nätverk av människor som känner varandra personligen. När någon hamnar i knipa kan många delta."
-      },
-      "nav": {
-        "label": "Avsnitt",
-        "how": "Så fungerar det",
-        "grow": "Så växer det",
-        "join": "Var med",
-        "faq": "Frågor",
-        "signin": "Logga in"
-      },
-      "motion": {
-        "pause": "Pausa animeringen",
-        "play": "Spela animeringen",
-        "paused": "Animeringen är pausad"
-      },
-      "hero": {
-        "title": "Världen är mindre än du tror.",
-        "lead": "I Social Organizer samlas människor som känner varandra personligen. När någon hamnar i knipa får hens bekanta veta det först, sedan deras bekanta.",
-        "cta": "Bygg ditt nätverk",
-        "how": "Så fungerar det",
-        "facts": "Gratis · inga avgifter · <code>öppen källkod</code>"
-      },
-      "story": {
-        "sceneAria": "En stareflock: varje fågel står för en människa i nätverket",
-        "railAria": "Berättelsens kapitel",
-        "b1": {
-          "label": "Starar",
-          "say": "En stare håller bara koll på sex eller sju grannar, men ändå flyger en flock på tusentals fåglar som en enda."
-        },
-        "b2": {
-          "say": "Människor är förbundna på samma sätt.",
-          "stat": "handslag låg 2016 i genomsnitt mellan två slumpvis utvalda Facebookanvändare: färre än fyra personer emellan. <study>Studien</study>"
-        },
-        "b3": {
-          "label": "1 · Ett nätverk av bekanta",
-          "say": "Du bjuder in någon du känner personligen, och ni bekräftar båda att ni känner varandra.",
-          "late": "Sedan bjuder hen in sina bekanta."
-        },
-        "b4": {
-          "label": "2 · Ett behov",
-          "say": "Till exempel har Anna förlorat jobbet, och om en vecka ska hyran betalas. Hon saknar {{shortfall}}.",
-          "late": "Anna anmäler ett behov och lägger till en länk till en chatt. Ett behov på {{shortfall}} når upp till {{reach}} personer, de närmaste först."
-        },
-        "b5": {
-          "label": "3 · Var och en bestämmer själv",
-          "say": "Du känner Johan, och Johan känner Anna. Du ser den här kedjan och kan fråga Johan vad som har hänt.",
-          "late": "Om du vill delta väljer du själv."
-        },
-        "b6": {
-          "label": "4 · Lite från många",
-          "say": "Den som vill delta anger ett belopp från {{min}}. Du anger {{mine}}.",
-          "late": "Det är en avsikt, och inget betalas nu. Så länge behovet är öppet kan du ändra beloppet eller dra tillbaka ditt deltagande."
-        },
-        "b7": {
-          "label": "5 · Direkt överenskommelse",
-          "say": "Anna och deltagarna pratar igenom allt i chatten. Lotta skriver att butiken där hon jobbar söker personal.",
-          "late": "Handlar det om pengar lämnar folk själva över dem. Appen rör aldrig pengarna."
-        },
-        "b8": {
-          "label": "Du",
-          "say": "I morgon kan det vara du som står i Annas ställe.",
-          "late": "Då är det dina bekanta som först får höra om ditt behov."
-        },
-        "b9": {
-          "label": "I appen",
-          "say": "Så här ser ditt nätverk ut i appen: du i mitten, runt dig dina bekanta, längre ut deras bekanta.",
-          "late": "När någon anmäler ett behov ser du kedjan av bekanta från den personen till dig."
-        },
-        "rail": {
-          "1": "Flock",
-          "3": "Nätverk",
-          "4": "Behov",
-          "5": "Beslut",
-          "6": "Deltagande",
-          "7": "Chatt",
-          "8": "Du",
-          "9": "Appen"
-        },
-        "tags": {
-          "you": "Du"
-        },
-        "hud": {
-          "reached_one": "har hört om behovet",
-          "reached_other": "har hört om behovet",
-          "reported": "av {{shortfall}} angivet",
-          "people_one": "deltagare",
-          "people_other": "deltagare"
-        },
-        "cast": {
-          "asker": "Anna",
-          "mediator": "Johan",
-          "supporter": "Lotta",
-          "newcomer": "Elin",
-          "friend1": "Emma",
-          "friend2": "Erik",
-          "friend3": "Sara",
-          "friend4": "Anders"
-        }
-      },
-      "app": {
-        "title": "Själva appen",
-        "circle": "Ditt nätverk: de du känner och de som de känner. Annas behov når dig genom Johan.",
-        "circleSubtitle": "Behov · via Johan",
-        "need": "Annas Behov: du rapporterar din andel, och deltagarna kommer överens i sin egen chatt.",
-        "add": "Det börjar här: skicka din länk eller visa din QR för människor du känner personligen."
-      },
-      "grow": {
-        "title": "Så växer nätverket",
-        "text": "Alla lägger till dem de känner personligen. Ställ in hur många i genomsnitt och se hur många som finns bara några handslag bort.",
-        "canvasAria": "Modell av nätverkets tillväxt: Från en person går förbindelser ut till personens bekanta",
-        "slider": "Varje person lägger i genomsnitt till",
-        "unit_one": "bekant",
-        "unit_other": "bekanta",
-        "statPeople_one": "person i nätverket",
-        "statPeople_other": "personer i nätverket",
-        "statWaves_one": "handslag",
-        "statWaves_other": "handslag",
-        "insight": "Med ungefär 30 bekanta per person växer nätverket exponentiellt: Efter bara tre handslag rymmer det tiotusentals människor. I ett sådant nätverk lönar det sig att delta: När du själv får det svårt finns det människor som kan svara.",
-        "full": "Härifrån sätter verkliga gemenskapers storlek gränsen för nätverket",
-        "restart": "Börja om",
-        "hint": "Tryck på modellen för att börja från någon annan",
-        "note": "Det här är en förenklad modell. I verkligheten har människor många gemensamma bekanta, så varje handslag lägger till färre nya personer.",
-        "axisX": "handslag",
-        "axisY": "personer"
-      },
-      "next": {
-        "label": "Framåt",
-        "title": "Deltagande från {{min}} är bara början",
-        "text": "Just nu delar personer i nätverket upp beloppet som behövs på många: var och en anger sin egen del. Med tiden vill vi att människor ska använda nätverket av bekanta för att hitta en rekommenderad hantverkare, partner till ett gemensamt projekt och likasinnade till sitt eget initiativ, och komma överens direkt med varandra, precis som nu.",
-        "now": "Nu",
-        "later": "Senare",
-        "need": "Behov",
-        "participation": "Deltagande",
-        "tradesperson": "En rekommenderad hantverkare",
-        "project": "Ett gemensamt projekt"
-      },
-      "join": {
-        "label": "Experiment",
-        "title": "Var med i experimentet",
-        "text": "Appen och teorin finns redan. Nu behöver de prövas i praktiken, och till det behövs människor.",
-        "now": "personer med kontakter i nätverket den 13 november 2026",
-        "cta": "Skriv till teamet",
-        "share": "Dela",
-        "shared": "Länk kopierad",
-        "safe": "Teamet svarar bara från {{bot}} och ber aldrig om pengar, inloggningskoder eller kortuppgifter.",
-        "w1Title": "Bygg ett nätverk i din gemenskap",
-        "w1": "Har du en egen gemenskap, prova appen där. Vi hjälper dig att förklara den med de ord som gemenskapen använder.",
-        "w2Title": "Berätta om projektet",
-        "w2": "Skicka den här sidan till dem som den kan betyda något för, eller skriv själv om Social Organizer.",
-        "w3Title": "Hjälp till med forskningen eller koden",
-        "w3": "Teorin beskrivs i <report>forskningsrapporten</report>, och koden är öppen på <code>GitHub</code>. Hjälp till att testa teorin eller att utveckla appen.",
-        "selectLink": "Kopiera länken i fältet nedan.",
-        "nowLive_one": "person med kontakter i nätverket",
-        "nowLive_other": "personer med kontakter i nätverket"
-      },
-      "faq": {
-        "title": "Frågor",
-        "q1": "Vem ser till att folk håller sitt ord?",
-        "a1": "Inga mellanhänder. Du väljer själv vem du har att göra med och kan se personens tidigare aktivitet i nätverket. När du deltar bygger du upp din egen historik.",
-        "q2": "Är det här en försäkring eller en fond?",
-        "a2": "Nej. Ingen betalar i förväg och ingen lovar någon utbetalning. Det finns ingen gemensam kassa och ingen kassör.",
-        "q3": "Är det här en insamling?",
-        "a3": "Nej. Ett behov når bara människor som via bekanta är kopplade till den som anmälde det, och nästa gång kan det vara du som ber om hjälp.",
-        "q4": "Är det här ett pyramidspel?",
-        "a4": "Nej. Ingen betalar för att gå med och ingen tjänar på inbjudningar.",
-        "q6": "Vilka uppgifter sparar ni?",
-        "data": {
-          "account": "Vi sparar konto- och profiluppgifter som namn, e-postadress och identifierare från inloggningstjänsten samt det du lägger till, till exempel foto, telefonnummer eller plats.",
-          "activity": "Vi sparar dina inställningar, bland annat språk och tema, historik över inbjudningar och kontakter, anmälda behov, deltagande och de belopp du anger som avsikt.",
-          "notifications": "Vi sparar inloggningskoder, uppgifter för att skicka notiser och notishistorik samt klagomål och supportmeddelanden som du skickar.",
-          "money": "Appen hanterar inga pengar och ber aldrig om kort- eller bankuppgifter."
-        }
-      },
-      "start": {
-        "label": "Appen",
-        "title": "Gå med via en inbjudan från en bekant eller börja bygga ditt eget nätverk",
-        "text": "Bygg gärna nätverket i förväg: En svår dag har du varken tid eller ork till det.",
-        "s1": "Öppna en länk från någon du känner, eller logga in själv med Google, Apple, Telegram eller en kod via e-post. Inget lösenord behövs.",
-        "s2": "Lägg till människor du känner personligen: med en länk, en QR-kod eller genom att skaka telefonerna bredvid varandra.",
-        "qr": "Rikta telefonens kamera hit så öppnas rätt butik.",
-        "playTop": "Ladda ned på",
-        "play": "Google Play",
-        "iosTop": "Hämta i",
-        "ios": "App Store",
-        "webTop": "Öppna",
-        "web": "i webbläsaren",
-        "tgTop": "Öppna i",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · ett gratis projekt med öppen källkod",
-        "credits": "Illustrationerna är AI-genererade · Ikoner: {{icons}}",
-        "links": "Länkar"
-      }
+    "motion": {
+      "play": "Spela animeringen",
+      "pause": "Pausa animeringen"
+    },
+    "people": {
+      "now": "personer med kontakter i nätverket den 13 november 2026",
+      "nowLive_one": "person med kontakter i nätverket",
+      "nowLive_other": "personer med kontakter i nätverket"
+    },
+    "contact": {
+      "cta": "Skriv till teamet",
+      "safe": "Teamet svarar bara från {{bot}} och ber aldrig om pengar, inloggningskoder eller kortuppgifter."
     }
   },
   "how": {
@@ -977,17 +792,17 @@
       "title": "En väg genom personer du känner",
       "lead": "Ett behov når lika många personer som det anger dollar, de närmaste i handslag först. Du ser bara behov som har en väg till dig via människor du känner. Tryck på en person.",
       "says": [
-        "<b>Anna</b> anmäler ett behov. Du känner henne inte.",
-        "<b>Johan</b>, din bror, känner Anna. Därför får han hennes meddelande.",
-        "<b>Du</b> får meddelandet för att du känner Johan. Om du vill delta bestämmer du själv."
+        "<b>Någon du inte känner</b> anmäler ett behov.",
+        "<b>En av dina bekanta</b> känner avsändaren personligen och får därför meddelandet.",
+        "Via er gemensamma bekant når meddelandet även <b>dig</b>. Du väljer själv om du vill delta."
       ]
     },
     "join": {
       "title": "Det börjar med en person du känner",
       "lead": "Nätverket växer bara genom människor som känner varandra: någon går med via din länk, och du bekräftar bekantskapen.",
       "says": [
-        "Elin öppnar din länk och loggar in. <b>Det är inte en koppling ännu:</b> du får en notis.",
-        "Du bekräftar: ja, vi känner varandra. <b>Nu är det ett handslag mellan dig och Elin.</b>"
+        "Någon öppnar din länk och loggar in. Du får en pushnotis. <b>Ni är inte sammankopplade än.</b>",
+        "Du bekräftar att ni känner varandra personligen. <b>Nu är det ett handslag mellan er.</b>"
       ]
     },
     "cta": {
@@ -1012,14 +827,14 @@
       },
       "chain": {
         "askerSub": "behöver {{amount}}",
-        "mediatorSub": "din bror",
+        "mediatorSub": "känner er båda",
         "you": "Du",
         "youSub": "du bestämmer",
         "aria": "Meddelandets väg"
       },
       "join": {
         "newcomerSub": [
-          "kom via länk",
+          "via din länk",
           "1:a handslaget"
         ],
         "you": "Du",
@@ -1054,6 +869,11 @@
         "onTable": "andelar på bordet",
         "takes": "{{name}} tar dem",
         "aria": "Hui-bordet"
+      },
+      "cast": {
+        "author": "Avsändare",
+        "mediator": "En bekant",
+        "newcomer": "Ny person"
       }
     },
     "backToInvite": "Tillbaka till inbjudan",
@@ -1927,6 +1747,99 @@
     "connectionInvited": {
       "title": "Inbjudan accepterad",
       "body": "{{name}} har accepterat din inbjudan. Bekräfta att ni känner varandra."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | En gemenskap för dina bekanta och deras bekanta",
+      "description": "Bjud in folk du känner personligen. Se vem som knyter dig till andra i nätverket. Ni väljer själva vad ni vill göra ihop och kommer överens direkt med varandra."
+    },
+    "hero": {
+      "title": "En gemenskap för dina bekanta och deras bekanta",
+      "lead": "Människor som känner varandra personligen kommer direkt överens om vad de vill göra tillsammans och hjälper varandra i nödsituationer. Ingen äger gemenskapen.",
+      "ctaWeb": "Öppna i webbläsare"
+    },
+    "grow": {
+      "title": "Så växer ditt nätverk",
+      "b1": {
+        "title": "Du",
+        "text": "Du skickar en personlig inbjudningslänk till någon du känner."
+      },
+      "b2": {
+        "title": "1:a handslaget",
+        "text": "När ni båda har bekräftat att ni känner varandra personligen sparas kopplingen i nätverket."
+      },
+      "b3": {
+        "title": "2:a handslaget",
+        "text": "Det är dina bekantas bekanta, de som dina bekanta själva har bjudit in."
+      },
+      "b4": {
+        "title": "3:e handslaget",
+        "text": "Det är bekanta till personerna i ditt andra handslag, ytterligare ett steg bort från dig."
+      },
+      "note": "Siffrorna gäller om alla lägger till 50 personer som ingen har lagt till tidigare."
+    },
+    "together": {
+      "title": "Så fungerar gemenskapen",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "Så heter gemenskapen för alla som är sammanlänkade genom Social Organizer. Den bygger på personliga kontakter. Ingen äger eller leder den."
+      },
+      "b2": {
+        "title": "Ni kommer överens direkt",
+        "text": "Ni kan redan nu hjälpa varandra i nödsituationer. Vi vill framöver göra det möjligt att hitta partner till gemensamma projekt."
+      },
+      "kinds": {
+        "support": "Hjälp i nödlägen",
+        "craft": "Tips på hantverkare",
+        "project": "Projektpartner",
+        "initiative": "Likasinnade"
+      },
+      "now": "Finns nu",
+      "next": "Planerat"
+    },
+    "need": {
+      "title": "Hjälp varandra i nödsituationer",
+      "b1": {
+        "title": "Anmäl ett behov",
+        "text": "Ange hur mycket du behöver och lägg till en länk till en chatt i valfri meddelandeapp."
+      },
+      "b2": {
+        "title": "Dina bekanta får veta först",
+        "text": "För 300 $ får upp till 300 personer meddelandet. Först de i ditt första handslag, sedan de i ditt andra."
+      },
+      "b3": {
+        "title": "Deltagande från 1 $",
+        "text": "Alla ser vem som knyter dem till dig och väljer själva om de vill delta och med vilket belopp."
+      },
+      "b4": {
+        "title": "Deltagarnas chatt",
+        "text": "Ni kommer överens i chatten och deltagarna för över pengarna direkt till dig utanför appen."
+      }
+    },
+    "facts": {
+      "title": "Vanliga frågor",
+      "q1": {
+        "q": "Vad kan jag göra redan nu?",
+        "a": "Du kan bekräfta vilka du känner och se vem som knyter dig till andra. I en nödsituation kan du anmäla ett eget behov eller svara på någon annans meddelande."
+      },
+      "q2": {
+        "q": "Kan jag redan hitta en hantverkare genom bekanta?",
+        "a": "Inte än. Vi vill att du via nätverket ska kunna hitta en rekommenderad hantverkare eller personer som vill stödja ditt initiativ."
+      },
+      "q3": {
+        "q": "Går pengarna via appen?",
+        "a": "Nej. Ni för över pengarna direkt till varandra. Social Organizer tar inte emot eller förvarar pengar. Appen är gratis och har öppen källkod."
+      },
+      "q4": {
+        "q": "Är det en försäkring?",
+        "a": "Nej. Du betalar inget i förväg. Var och en väljer själv om de vill delta. Du kan därför få mindre än du behöver eller ingenting alls."
+      }
+    },
+    "start": {
+      "title": "Så går du med i nätverket",
+      "text": "Öppna länken från någon du känner. Om du inte fått någon inbjudan än kan du starta ett eget nätverk.",
+      "qr": "Skanna koden för att öppna mobilens appbutik"
     }
   }
 }

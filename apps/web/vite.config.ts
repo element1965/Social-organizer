@@ -149,13 +149,8 @@ export default defineConfig(({ mode }) => {
             const pkg = packageName(id);
             if (!pkg) return;
             if (pkg === 'gun') return 'gun';
-            // Three.js core alone: the guest landing's flock scene needs it without the graph libraries. The
-            // examples the graph uses (controls, renderers) go with the graph; the landing's line addons stay
-            // with the scene that imports them.
-            if (pkg === 'three') {
-              if (/[\\/]three[\\/]examples[\\/]jsm[\\/]lines[\\/]/.test(id)) return;
-              return /[\\/]three[\\/]examples[\\/]/.test(id) ? 'graph3d' : 'three';
-            }
+            // Three.js core in a chunk of its own; its examples (controls, renderers) go with the graph.
+            if (pkg === 'three') return /[\\/]three[\\/]examples[\\/]/.test(id) ? 'graph3d' : 'three';
             if (GRAPH_PACKAGES.has(pkg) || pkg.startsWith('@react-three/') || pkg.startsWith('d3-') || pkg.startsWith('ngraph.')) {
               return 'graph3d';
             }

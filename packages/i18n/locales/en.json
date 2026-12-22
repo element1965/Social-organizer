@@ -749,203 +749,18 @@
       "qrText": "Point your camera: the right store opens.",
       "qrAria": "QR code with a link to the app"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: a network of people you know",
-        "description": "A network of people who know each other in person. When someone is in trouble, many can take part."
-      },
-      "nav": {
-        "label": "Sections",
-        "how": "How it works",
-        "grow": "How it grows",
-        "join": "Get involved",
-        "faq": "Questions",
-        "signin": "Sign in"
-      },
-      "motion": {
-        "pause": "Pause animation",
-        "play": "Play animation",
-        "paused": "Animation paused"
-      },
-      "hero": {
-        "title": "It's a smaller world than you think.",
-        "lead": "In Social Organizer, you build a network with people you know in person. When someone is in trouble, their acquaintances hear about it first, then the people those acquaintances know.",
-        "cta": "Build your network",
-        "how": "How it works",
-        "facts": "Free · no fees · <code>open source</code>"
-      },
-      "story": {
-        "sceneAria": "A flock of starlings: each bird stands for a person in the network",
-        "railAria": "Story chapters",
-        "b1": {
-          "label": "Starlings",
-          "say": "A starling keeps track of only six or seven neighbours, yet a flock of thousands flies as one."
-        },
-        "b2": {
-          "say": "People are connected the same way.",
-          "stat": "handshakes separated two random Facebook users on average in 2016: fewer than four people in between. <study>The study</study>"
-        },
-        "b3": {
-          "label": "1 · A network of people you know",
-          "say": "You invite someone you know in person, and you both confirm you know each other.",
-          "late": "Then they invite people they know."
-        },
-        "b4": {
-          "label": "2 · A Need",
-          "say": "Say Sarah has lost her job and the rent is due in a week. She's {{shortfall}} short.",
-          "late": "Sarah reports a Need and adds a link to a chat. A {{shortfall}} Need reaches up to {{reach}} people, nearest first."
-        },
-        "b5": {
-          "label": "3 · Everyone decides for themselves",
-          "say": "You know Tom, and Tom knows Sarah. You can see this chain and ask Tom what happened.",
-          "late": "Whether to take part is your choice."
-        },
-        "b6": {
-          "label": "4 · A little from many",
-          "say": "Anyone willing to take part names an amount from {{min}}. You name {{mine}}.",
-          "late": "It's an intention, and nothing is paid now. While the Need is open, you can change the amount or withdraw."
-        },
-        "b7": {
-          "label": "5 · People agree directly",
-          "say": "Sarah and the participants talk it over in the chat. Emma says the shop where she works is hiring.",
-          "late": "If money is involved, people hand it over themselves. The app never touches it."
-        },
-        "b8": {
-          "label": "You",
-          "say": "Tomorrow it could be you in Sarah's place.",
-          "late": "Then the people you know will be the first to hear about your Need."
-        },
-        "b9": {
-          "label": "In the app",
-          "say": "This is how your network looks in the app: you in the middle, the people you know around you, the people they know further out.",
-          "late": "When someone reports a Need, you see the chain of acquaintances from them to you."
-        },
-        "rail": {
-          "1": "Flock",
-          "3": "Network",
-          "4": "Need",
-          "5": "Decision",
-          "6": "Participation",
-          "7": "Chat",
-          "8": "You",
-          "9": "App"
-        },
-        "tags": {
-          "you": "You"
-        },
-        "hud": {
-          "reached_one": "heard about the Need",
-          "reached_other": "heard about the Need",
-          "reported": "of {{shortfall}} reported",
-          "people_one": "participant",
-          "people_other": "participants"
-        },
-        "cast": {
-          "asker": "Sarah",
-          "mediator": "Tom",
-          "supporter": "Emma",
-          "newcomer": "Ruth",
-          "friend1": "Grace",
-          "friend2": "Joseph",
-          "friend3": "Amina",
-          "friend4": "Daniel"
-        }
-      },
-      "app": {
-        "title": "The app itself",
-        "circle": "Your network: the people you know and the people they know. Sarah’s Need reaches you through Tom.",
-        "circleSubtitle": "Need · through Tom",
-        "need": "Sarah’s Need: you report your share, and the participants agree in their own chat.",
-        "add": "It starts here: send your link or show your QR to people you know in person."
-      },
-      "grow": {
-        "title": "How the network grows",
-        "text": "Everyone adds the people they know personally. Set how many on average and see how many people end up a few handshakes away from you.",
-        "canvasAria": "Network growth model: connections spread out from one person to the people they know",
-        "slider": "Each person adds on average",
-        "unit_one": "acquaintance",
-        "unit_other": "acquaintances",
-        "statPeople_one": "person in the network",
-        "statPeople_other": "people in the network",
-        "statWaves_one": "handshake",
-        "statWaves_other": "handshakes",
-        "insight": "From about 30 acquaintances each, the network grows exponentially: within three handshakes it holds tens of thousands of people. With a network like that, Participation pays off: when you are the one in need, there will be people to respond.",
-        "full": "From here the network runs into the size of real communities",
-        "restart": "Start over",
-        "hint": "Tap the model to start from someone else",
-        "note": "This is a simplified model. In real life people share many acquaintances, so each handshake adds fewer new people.",
-        "axisX": "handshakes",
-        "axisY": "people"
-      },
-      "next": {
-        "label": "Next",
-        "title": "Participation from {{min}} is only the beginning",
-        "text": "Right now people in the network split the amount needed among many: each names their own share. Over time we want people to use the network of acquaintances to find a recommended tradesperson, partners for a joint project, like-minded people for their own initiative, and to agree with each other directly, as they do now.",
-        "now": "Now",
-        "later": "Later",
-        "need": "Need",
-        "participation": "Participation",
-        "tradesperson": "A recommended tradesperson",
-        "project": "A shared project"
-      },
-      "join": {
-        "label": "Experiment",
-        "title": "Join the experiment",
-        "text": "The app and the theory exist. Now they need testing in practice, and that takes people.",
-        "now": "people connected in the network as of 13 November 2026",
-        "cta": "Write to the team",
-        "share": "Share",
-        "shared": "Link copied",
-        "safe": "The team replies only from {{bot}} and never asks for money, sign-in codes or card details.",
-        "w1Title": "Build a network in your community",
-        "w1": "If you have a community of your own, try the app there. We'll help you explain it in words your community uses.",
-        "w2Title": "Tell others about the project",
-        "w2": "Send this page to people who might care, or write about Social Organizer yourself.",
-        "w3Title": "Help with the research or the code",
-        "w3": "The theory is set out in <report>the research report</report>, and the code is open on <code>GitHub</code>. Help test the theory or work on the app.",
-        "selectLink": "Copy the link from the field below.",
-        "nowLive_one": "person connected in the network",
-        "nowLive_other": "people connected in the network"
-      },
-      "faq": {
-        "title": "Questions",
-        "q1": "Who makes sure people keep their word?",
-        "a1": "There are no middlemen. You decide who to deal with, and you can see a person's history of activity in the network. By taking part, you build a history of your own.",
-        "q2": "Is this insurance or a fund?",
-        "a2": "No. Nobody pays in advance and nobody promises a payout. There's no common pot and no treasurer.",
-        "q3": "Is this a donation drive?",
-        "a3": "No. A Need reaches only people linked to its author through acquaintances, and next time you may be the one who asks.",
-        "q4": "Is this a pyramid scheme?",
-        "a4": "No. Nobody pays to join and nobody earns from invites.",
-        "q6": "What data do you keep?",
-        "data": {
-          "account": "We keep account and profile details, including your name, email, sign-in account identifiers and anything you add, such as a photo, phone number or location.",
-          "activity": "We keep your settings (such as language and theme), invitation and connection history, reported Needs, Participation and the intention figures you enter.",
-          "notifications": "We also keep sign-in codes, push tokens and notification history, and any complaints or support messages you send.",
-          "money": "The app never touches money and asks for no card or bank details."
-        }
-      },
-      "start": {
-        "label": "The app",
-        "title": "Join through an acquaintance's invitation or start building your own network",
-        "text": "It is better to build the network in advance: on a hard day there will be neither time nor energy for it.",
-        "s1": "Open a link from someone you know, or sign in yourself with Google, Apple, Telegram or a code sent by e-mail. No password needed.",
-        "s2": "Add people you know in person: with a link, a QR code or by shaking your phones side by side.",
-        "qr": "Point your phone's camera here and the right store will open.",
-        "playTop": "Get it on",
-        "play": "Google Play",
-        "iosTop": "Download on the",
-        "ios": "App Store",
-        "webTop": "Open",
-        "web": "in the browser",
-        "tgTop": "Open in",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · A free, open-source project",
-        "credits": "Illustrations are AI-generated · Icons: {{icons}}",
-        "links": "Links"
-      }
+    "motion": {
+      "play": "Play animation",
+      "pause": "Pause animation"
+    },
+    "people": {
+      "now": "people connected in the network as of 13 November 2026",
+      "nowLive_one": "person connected in the network",
+      "nowLive_other": "people connected in the network"
+    },
+    "contact": {
+      "cta": "Write to the team",
+      "safe": "The team replies only from {{bot}} and never asks for money, sign-in codes or card details."
     }
   },
   "how": {
@@ -977,17 +792,17 @@
       "title": "A path through people you know",
       "lead": "A Need reaches as many people as it names dollars, the nearest by handshakes first. You only see Needs that have a path to you through people you know. Tap a person.",
       "says": [
-        "<b>Sarah</b> reports a Need. You’ve never met her.",
-        "<b>Tom</b>, your brother, knows Sarah. That’s how he hears about her Need.",
-        "<b>You</b> hear about the Need through Tom. You decide whether to take part."
+        "<b>Someone you don’t know</b> reports a Need.",
+        "<b>Someone you know</b> gets the message because they know the sender personally.",
+        "The message reaches <b>you</b> through that person. You decide whether to take part."
       ]
     },
     "join": {
       "title": "It starts with a person you know",
       "lead": "The network grows only through people who know each other: someone joins by your link, and you confirm the acquaintance.",
       "says": [
-        "Ruth opens your link and signs in. <b>You get a notification to confirm that you know her.</b>",
-        "You confirm that you know each other. <b>Ruth is now one handshake away from you.</b>"
+        "Someone opens your link and signs in. You get a push notification. <b>You’re not connected yet.</b>",
+        "You confirm you know each other in person. <b>Now you’re one handshake apart.</b>"
       ]
     },
     "cta": {
@@ -1012,14 +827,14 @@
       },
       "chain": {
         "askerSub": "needs {{amount}}",
-        "mediatorSub": "your brother",
+        "mediatorSub": "knows you both",
         "you": "You",
         "youSub": "you decide",
         "aria": "Path of a message"
       },
       "join": {
         "newcomerSub": [
-          "came by link",
+          "signed in via link",
           "1st handshake"
         ],
         "you": "You",
@@ -1054,6 +869,11 @@
         "onTable": "shares on the table",
         "takes": "{{name}} takes it",
         "aria": "Hui table"
+      },
+      "cast": {
+        "author": "Sender",
+        "mediator": "Someone you know",
+        "newcomer": "Newcomer"
       }
     },
     "backToInvite": "Back to the invitation",
@@ -1927,6 +1747,99 @@
     "connectionInvited": {
       "title": "Invitation accepted",
       "body": "{{name}} accepted your invitation. Confirm that you know each other."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | A community built on personal connections",
+      "description": "Invite people you know in person. See how you’re connected to others in the network and talk to them directly about what you’d like to do together."
+    },
+    "hero": {
+      "title": "A community of friends and friends of friends",
+      "lead": "People who know each other in person agree directly on what to do together and support each other in an emergency. No one owns the community.",
+      "ctaWeb": "Open in browser"
+    },
+    "grow": {
+      "title": "How your network grows",
+      "b1": {
+        "title": "You",
+        "text": "You send a personal invitation link to someone you know."
+      },
+      "b2": {
+        "title": "1st handshake",
+        "text": "Once you both confirm you know each other in person, the connection stays in your network."
+      },
+      "b3": {
+        "title": "2nd handshake",
+        "text": "Friends of your friends: the people they have added themselves."
+      },
+      "b4": {
+        "title": "3rd handshake",
+        "text": "People added by those in your 2nd handshake, one step further from you."
+      },
+      "note": "These numbers assume everyone adds 50 people no one else has added."
+    },
+    "together": {
+      "title": "How the community works",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "This is the community of everyone connected through Social Organizer. It rests on personal connections, and no one owns or runs it."
+      },
+      "b2": {
+        "title": "You agree directly",
+        "text": "You can already support each other in emergencies. Next, we want people to find project partners through their networks."
+      },
+      "kinds": {
+        "support": "Emergency support",
+        "craft": "Recommended tradesperson",
+        "project": "Project partners",
+        "initiative": "Like-minded people"
+      },
+      "now": "Available now",
+      "next": "Planned"
+    },
+    "need": {
+      "title": "Mutual support in an emergency",
+      "b1": {
+        "title": "Report a Need",
+        "text": "Enter how much you need and add a link to a chat in any messenger."
+      },
+      "b2": {
+        "title": "Friends hear first",
+        "text": "For 300 $, up to 300 people get the message: 1st handshake first, then 2nd."
+      },
+      "b3": {
+        "title": "Participation from 1 $",
+        "text": "Each person sees who connects them to you and decides whether to take part and for how much."
+      },
+      "b4": {
+        "title": "Participants’ chat",
+        "text": "You agree in the chat and participants send you money directly, outside the app."
+      }
+    },
+    "facts": {
+      "title": "Common questions",
+      "q1": {
+        "q": "What can I do today?",
+        "a": "Confirm who you know and see how you’re connected to others. In an emergency, you can report a Need or respond to someone else’s."
+      },
+      "q2": {
+        "q": "Can I find a tradesperson through my network yet?",
+        "a": "Not yet. We’d like you to be able to find a recommended tradesperson or people who want to join an initiative you start."
+      },
+      "q3": {
+        "q": "Does the money go through the app?",
+        "a": "No. You send money directly to each other. Social Organizer never receives or holds money. The app is free and open source."
+      },
+      "q4": {
+        "q": "Is this insurance?",
+        "a": "No. You pay nothing up front. Everyone decides whether to take part, so you may receive less than you need or nothing at all."
+      }
+    },
+    "start": {
+      "title": "How to join the network",
+      "text": "Open a link from someone you know. You can also start your own network without an invitation.",
+      "qr": "Scan to open your phone’s app store"
     }
   }
 }

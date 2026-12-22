@@ -175,7 +175,7 @@ export function PressPage() {
           <p className="site-note">{t('press.contact.lead')}</p>
         </div>
         <a className="site-btn primary" href={TEAM_URL} {...ext}>
-          {t('landing.v2.join.cta')}
+          {t('landing.contact.cta')}
         </a>
         <a className="site-btn secondary" href={`${GITHUB_URL}/issues`} {...ext}>
           GitHub

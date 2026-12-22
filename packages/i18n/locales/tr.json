@@ -749,203 +749,18 @@
       "qrText": "Kameranızı tutun: doğru mağaza açılır.",
       "qrAria": "Uygulama bağlantılı QR kodu"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: tanıdığınız insanların ağı",
-        "description": "Birbirini yüz yüze tanıyan insanların ağı. Biri zor durumda kaldığında pek çok kişi katılabilir."
-      },
-      "nav": {
-        "label": "Bölümler",
-        "how": "Nasıl çalışır",
-        "grow": "Ağ nasıl büyür",
-        "join": "Dahil olun",
-        "faq": "Sorular",
-        "signin": "Giriş yap"
-      },
-      "motion": {
-        "pause": "Animasyonu duraklat",
-        "play": "Animasyonu oynat",
-        "paused": "Animasyon duraklatıldı"
-      },
-      "hero": {
-        "title": "Dünya sandığınızdan daha küçük.",
-        "lead": "Social Organizer’da yüz yüze tanıdığınız insanlarla bir ağ kurarsınız. Biri zor durumda kaldığında önce onun tanıdıkları duyar, sonra onların tanıdıkları.",
-        "cta": "Ağınızı kurun",
-        "how": "Nasıl çalışır",
-        "facts": "Ücretsiz · komisyon yok · <code>açık kaynak</code>"
-      },
-      "story": {
-        "sceneAria": "Bir sığırcık sürüsü: her kuş ağdaki bir kişiyi temsil ediyor",
-        "railAria": "Hikâyenin bölümleri",
-        "b1": {
-          "label": "Sığırcıklar",
-          "say": "Bir sığırcık yalnızca altı yedi komşusunu izler, ama binlerce kuştan oluşan sürü tek bir beden gibi uçar."
-        },
-        "b2": {
-          "say": "İnsanlar da aynı şekilde bağlıdır.",
-          "stat": "tokalaşma: 2016'da rastgele iki Facebook kullanıcısı arasındaki ortalama mesafe buydu. Yani aralarında dörtten az kişi vardı. <study>Araştırma</study>"
-        },
-        "b3": {
-          "label": "1 · Tanıdıklardan bir ağ",
-          "say": "Yüz yüze tanıdığınız birini davet edersiniz ve ikiniz de tanıştığınızı onaylarsınız.",
-          "late": "Sonra o da kendi tanıdıklarını davet eder."
-        },
-        "b4": {
-          "label": "2 · İhtiyaç",
-          "say": "Örneğin Ayşe işini kaybetti ve bir hafta sonra kirayı ödemesi gerekiyor. {{shortfall}} eksiği var.",
-          "late": "Ayşe bir ihtiyaç bildiriyor ve bir sohbet bağlantısı ekliyor. {{shortfall}} tutarındaki bir ihtiyaç, en yakınlardan başlayarak en fazla {{reach}} kişiye ulaşır."
-        },
-        "b5": {
-          "label": "3 · Herkes kendisi karar verir",
-          "say": "Siz Murat'ı tanıyorsunuz, Murat da Ayşe'yi. Bu zinciri görüyor ve Murat'a ne olduğunu sorabiliyorsunuz.",
-          "late": "Katılıp katılmamak sizin seçiminiz."
-        },
-        "b6": {
-          "label": "4 · Çok kişiden azar azar",
-          "say": "Katılmak isteyen herkes en az {{min}} olmak üzere bir tutar belirtir. Sizin belirttiğiniz tutar {{mine}}.",
-          "late": "Bu bir niyet, şu an hiçbir şey ödenmiyor. İhtiyaç açık olduğu sürece tutarı değiştirebilir ya da katılımınızı geri çekebilirsiniz."
-        },
-        "b7": {
-          "label": "5 · İnsanlar doğrudan anlaşır",
-          "say": "Ayşe ve katılımcılar sohbette konuşuyor. Elif, çalıştığı mağazanın eleman aradığını yazıyor.",
-          "late": "Para söz konusuysa insanlar onu birbirlerine kendileri verir. Uygulama paraya hiç dokunmaz."
-        },
-        "b8": {
-          "label": "Siz",
-          "say": "Yarın Ayşe'nin yerinde siz olabilirsiniz.",
-          "late": "O zaman ihtiyacınızı ilk duyanlar tanıdıklarınız olur."
-        },
-        "b9": {
-          "label": "Uygulamada",
-          "say": "Ağınız uygulamada böyle görünür: siz ortadasınız, çevrenizde tanıdıklarınız, daha dışarıda onların tanıdıkları.",
-          "late": "Biri bir ihtiyaç bildirdiğinde, o kişiden size uzanan tanıdık zincirini görürsünüz."
-        },
-        "rail": {
-          "1": "Sürü",
-          "3": "Ağ",
-          "4": "İhtiyaç",
-          "5": "Karar",
-          "6": "Katılım",
-          "7": "Sohbet",
-          "8": "Siz",
-          "9": "Uygulama"
-        },
-        "tags": {
-          "you": "Siz"
-        },
-        "hud": {
-          "reached_one": "kişi ihtiyaçtan haberdar oldu",
-          "reached_other": "kişi ihtiyaçtan haberdar oldu",
-          "reported": "belirtildi, hedef {{shortfall}}",
-          "people_one": "katılımcı",
-          "people_other": "katılımcı"
-        },
-        "cast": {
-          "asker": "Ayşe",
-          "mediator": "Murat",
-          "supporter": "Elif",
-          "newcomer": "Deniz",
-          "friend1": "Zeynep",
-          "friend2": "Emre",
-          "friend3": "Ece",
-          "friend4": "Can"
-        }
-      },
-      "app": {
-        "title": "Uygulamanın kendisi",
-        "circle": "Ağınız: tanıdıklarınız ve onların tanıdıkları. Ayşe'nin ihtiyacı size Murat aracılığıyla ulaşıyor.",
-        "circleSubtitle": "İhtiyaç · Murat üzerinden",
-        "need": "Ayşe’nin İhtiyacı: payınızı bildiriyorsunuz, katılımcılar da kendi sohbetlerinde anlaşıyor.",
-        "add": "Her şey burada başlıyor: bağlantınızı gönderin ya da QR’ınızı yüz yüze tanıdığınız kişilere gösterin."
-      },
-      "grow": {
-        "title": "Ağ nasıl büyür",
-        "text": "Herkes şahsen tanıdığı kişileri ekler. Kişi başına ortalama kaç tanıdık eklendiğini seç, birkaç el sıkışmasıyla kaç kişiye ulaşabildiğini gör.",
-        "canvasAria": "Ağ büyüme modeli: bağlantılar bir kişiden onun tanıdıklarına yayılır",
-        "slider": "Herkes ortalama şu kadar kişi ekler:",
-        "unit_one": "tanıdık",
-        "unit_other": "tanıdık",
-        "statPeople_one": "kişi ağda",
-        "statPeople_other": "kişi ağda",
-        "statWaves_one": "el sıkışması",
-        "statWaves_other": "el sıkışması",
-        "insight": "Kişi başına yaklaşık 30 tanıdıktan itibaren ağ üstel olarak büyür: üç el sıkışmasında on binlerce kişiye ulaşır. Böyle bir ağda katılımın sana da somut bir faydası olur: zor durumda kaldığında karşılık verecek insanlar vardır.",
-        "full": "Bu noktadan sonra ağın büyümesini gerçek toplulukların büyüklüğü sınırlar",
-        "restart": "Baştan başla",
-        "hint": "Başka birinden başlamak için modele dokunun",
-        "note": "Bu basitleştirilmiş bir model. Gerçek hayatta insanların birçok ortak tanıdığı vardır, bu yüzden her tokalaşma daha az yeni kişi ekler.",
-        "axisX": "el sıkışması",
-        "axisY": "kişi"
-      },
-      "next": {
-        "label": "Sonrası",
-        "title": "{{min}} tutarından başlayan katılım yalnızca başlangıç",
-        "text": "Şu anda ağdaki insanlar gereken tutarı birçok kişi arasında paylaşıyor: herkes kendi payını söylüyor. Zamanla insanların tanıdık ağı üzerinden tavsiyeyle bir usta, ortak bir proje için ortaklar, kendi girişimleri için benzer düşünen insanlar bulmasını ve şimdi olduğu gibi doğrudan anlaşmasını istiyoruz.",
-        "now": "Şimdi",
-        "later": "Sonra",
-        "need": "İhtiyaç",
-        "participation": "Katılım",
-        "tradesperson": "Tavsiye edilen usta",
-        "project": "Ortak proje"
-      },
-      "join": {
-        "label": "Deney",
-        "title": "Deneye katılın",
-        "text": "Uygulama da teori de var. Şimdi bunları gerçek hayatta sınamak gerekiyor ve bunun için insanlar lazım.",
-        "now": "kişi 13 Kasım 2026 itibarıyla ağda bağlantılı",
-        "cta": "Ekibe yazın",
-        "share": "Paylaş",
-        "shared": "Bağlantı kopyalandı",
-        "safe": "Ekip yalnızca {{bot}} üzerinden yanıt verir ve asla para, giriş kodu ya da kart bilgisi istemez.",
-        "w1Title": "Topluluğunuzda bir ağ kurun",
-        "w1": "Kendi topluluğunuz varsa uygulamayı orada deneyin. Onu topluluğunuzun kullandığı kelimelerle anlatmanıza yardım ederiz.",
-        "w2Title": "Projeyi başkalarına anlatın",
-        "w2": "Bu sayfayı ilgilenebilecek kişilere gönderin ya da Social Organizer hakkında kendiniz yazın.",
-        "w3Title": "Araştırmaya ya da koda yardım edin",
-        "w3": "Teori <report>araştırma raporunda</report> anlatılıyor, kod ise <code>GitHub</code>'da açık. Teoriyi sınamaya ya da uygulama üzerinde çalışmaya yardım edin.",
-        "selectLink": "Aşağıdaki alandan bağlantıyı kopyalayın.",
-        "nowLive_one": "kişi ağda bağlantılı",
-        "nowLive_other": "kişi ağda bağlantılı"
-      },
-      "faq": {
-        "title": "Sorular",
-        "q1": "İnsanların sözünü tutmasını kim sağlıyor?",
-        "a1": "Aracı yok. Kiminle muhatap olacağına sen karar verirsin ve o kişinin ağdaki etkinlik geçmişini görebilirsin. Katıldıkça kendi geçmişini oluşturursun.",
-        "q2": "Bu bir sigorta ya da fon mu?",
-        "a2": "Hayır. Kimse önceden ödeme yapmaz, kimse ödeme vaat etmez. Ortak bir kasa da sayman da yok.",
-        "q3": "Bu bir bağış kampanyası mı?",
-        "a3": "Hayır. İhtiyaç yalnızca sahibiyle tanıdıklar üzerinden bağlantılı kişilere ulaşır ve bir dahaki sefere isteyen siz olabilirsiniz.",
-        "q4": "Bu bir saadet zinciri mi?",
-        "a4": "Hayır. Kimse katılmak için para ödemez, kimse davetlerden kazanç sağlamaz.",
-        "q6": "Hangi verileri saklıyorsunuz?",
-        "data": {
-          "account": "Ad, e-posta, giriş yaptığınız hizmetteki hesap kimlikleri ve eklediğiniz fotoğraf, telefon numarası veya konum gibi hesap ve profil bilgilerini saklarız.",
-          "activity": "Dil ve tema gibi ayarlarını, davet ve bağlantı geçmişini, bildirilen ihtiyaçları, katılımı ve niyet olarak belirttiğin tutarları saklıyoruz.",
-          "notifications": "Giriş kodlarını, bildirim gönderme verilerini ve bildirim geçmişini, ayrıca gönderdiğiniz şikâyet ve destek mesajlarını saklarız.",
-          "money": "Uygulama paraya dokunmaz, kart veya banka bilgisi istemez."
-        }
-      },
-      "start": {
-        "label": "Uygulama",
-        "title": "Bir tanıdığının davetiyle katıl veya kendi ağını kurmaya başla",
-        "text": "Ağını önceden kurman daha iyi: zor bir günde buna ne zamanın ne de gücün olur.",
-        "s1": "Tanıdığınız birinden gelen bağlantıyı açın ya da kendiniz Google, Apple, Telegram veya e-postayla gelen bir kodla giriş yapın. Şifre gerekmez.",
-        "s2": "Yüz yüze tanıdığınız kişileri ekleyin: bir bağlantıyla, QR kodla ya da telefonlarınızı yan yana sallayarak.",
-        "qr": "Telefonunuzun kamerasını buraya tutun, doğru mağaza açılır.",
-        "playTop": "Şimdi edinin",
-        "play": "Google Play'den",
-        "iosTop": "Şimdi indirin",
-        "ios": "App Store'dan",
-        "webTop": "Şimdi açın",
-        "web": "Tarayıcıda",
-        "tgTop": "Şimdi açın",
-        "tg": "Telegram'da"
-      },
-      "footer": {
-        "about": "Social Organizer · ücretsiz, açık kaynaklı bir proje",
-        "credits": "Görseller yapay zekâyla üretildi · Simgeler: {{icons}}",
-        "links": "Bağlantılar"
-      }
+    "motion": {
+      "play": "Animasyonu oynat",
+      "pause": "Animasyonu duraklat"
+    },
+    "people": {
+      "now": "kişi 13 Kasım 2026 itibarıyla ağda bağlantılı",
+      "nowLive_one": "kişi ağda bağlantılı",
+      "nowLive_other": "kişi ağda bağlantılı"
+    },
+    "contact": {
+      "cta": "Ekibe yazın",
+      "safe": "Ekip yalnızca {{bot}} üzerinden yanıt verir ve asla para, giriş kodu ya da kart bilgisi istemez."
     }
   },
   "how": {
@@ -977,17 +792,17 @@
       "title": "Tanıdıklar üzerinden bir yol",
       "lead": "İhtiyaç, belirttiği dolar kadar kişiye ulaşır, önce tokalaşma olarak en yakınlara. Yalnızca tanıdığınız insanlar üzerinden size yolu olan ihtiyaçları görürsünüz. Bir kişiye dokunun.",
       "says": [
-        "<b>Ayşe</b> ihtiyaç bildiriyor. Onu tanımıyorsunuz.",
-        "Kardeşiniz <b>Murat</b>, Ayşe'yi tanıyor. Bu yüzden onun bildirimini o alıyor.",
-        "<b>Siz</b> bildirimi alıyorsunuz çünkü Murat'ı tanıyorsunuz. Katılıp katılmamak size kalmış."
+        "<b>Tanımadığınız biri</b> bir ihtiyaç bildirir.",
+        "<b>Bir tanıdığınız</b> mesajı gönderen kişiyi şahsen tanıdığı için mesajı alır.",
+        "Mesaj bu ortak tanıdığınız aracılığıyla <b>size</b> de ulaşır. Katılıp katılmamaya siz karar verirsiniz."
       ]
     },
     "join": {
       "title": "Tanıdığınız bir kişiyle başlar",
       "lead": "Ağ yalnızca birbirini tanıyan insanlar üzerinden büyür: biri bağlantınızla katılır ve siz tanışıklığı onaylarsınız.",
       "says": [
-        "Deniz bağlantınızı açıp giriş yapar. <b>Bu henüz bir bağlantı değil:</b> size bir bildirim gelir.",
-        "Onaylarsınız: evet, birbirimizi tanıyoruz. <b>Artık Deniz’le ağda doğrudan bağlantınız var.</b>"
+        "Birisi bağlantınızı açıp giriş yapar. Size anlık bildirim gelir. <b>Aranızda henüz bağlantı yoktur.</b>",
+        "Birbirinizi şahsen tanıdığınızı onaylarsınız. <b>Artık aranızda tek bir tokalaşma var.</b>"
       ]
     },
     "cta": {
@@ -1012,14 +827,14 @@
       },
       "chain": {
         "askerSub": "{{amount}} gerekiyor",
-        "mediatorSub": "kardeşiniz",
+        "mediatorSub": "ikinizi de tanıyor",
         "you": "Siz",
         "youSub": "siz karar verirsiniz",
         "aria": "Bildirimin yolu"
       },
       "join": {
         "newcomerSub": [
-          "bağlantıyla geldi",
+          "bağlantıyla giriş",
           "1. tokalaşma"
         ],
         "you": "Siz",
@@ -1054,6 +869,11 @@
         "onTable": "masadaki paylar",
         "takes": "{{name}} alır",
         "aria": "Hui masası"
+      },
+      "cast": {
+        "author": "Gönderen",
+        "mediator": "Bir tanıdığınız",
+        "newcomer": "Yeni kişi"
       }
     },
     "backToInvite": "Davete dön",
@@ -1927,6 +1747,99 @@
     "connectionInvited": {
       "title": "Davet kabul edildi",
       "body": "{{name}} davetinizi kabul etti. Tanıştığınızı onaylayın."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | Tanıdıklarınız ve onların tanıdıkları bir arada",
+      "description": "Şahsen tanıdığınız kişileri davet edin. Ağda sizi başkalarına kimin bağladığını görün. Birlikte ne yapacağınıza kendiniz karar verin ve doğrudan anlaşın."
+    },
+    "hero": {
+      "title": "Tanıdıklarınız ve onların tanıdıkları bir arada",
+      "lead": "Birbirini şahsen tanıyan insanlar birlikte ne yapacaklarını doğrudan konuşup kararlaştırır, acil durumlarda birbirlerine destek olur. Topluluğun sahibi yoktur.",
+      "ctaWeb": "Tarayıcıda aç"
+    },
+    "grow": {
+      "title": "Ağınız nasıl büyür?",
+      "b1": {
+        "title": "Siz",
+        "text": "Tanıdığınız birine kişisel davet bağlantınızı gönderirsiniz."
+      },
+      "b2": {
+        "title": "1. tokalaşma",
+        "text": "İkiniz de birbirinizi şahsen tanıdığınızı onaylayınca aranızdaki bağ ağa kaydedilir."
+      },
+      "b3": {
+        "title": "2. tokalaşma",
+        "text": "Bunlar tanıdıklarınızın bizzat davet ettiği kişiler, yani onların tanıdıklarıdır."
+      },
+      "b4": {
+        "title": "3. tokalaşma",
+        "text": "Bunlar ikinci tokalaşmadaki kişilerin tanıdıklarıdır. Sizden bir adım daha uzaktalar."
+      },
+      "note": "Bu sayılar, herkesin daha önce kimsenin eklemediği 50 kişiyi eklemesiyle elde edilir."
+    },
+    "together": {
+      "title": "Topluluk nasıl işler?",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "Social Organizer üzerinden birbirine bağlı herkesin oluşturduğu topluluğun adıdır. Kişisel tanışıklıklara dayanır. Sahibi de yöneticisi de yoktur."
+      },
+      "b2": {
+        "title": "Doğrudan anlaşırsınız",
+        "text": "Şimdiden acil durumlarda birbirinize destek olabilirsiniz. İleride ortak projeler için iş ortağı arama özelliğini de eklemek istiyoruz."
+      },
+      "kinds": {
+        "support": "Acil durumda destek",
+        "craft": "Tavsiye edilen usta",
+        "project": "Proje ortakları",
+        "initiative": "Benzer düşünenler"
+      },
+      "now": "Kullanımda",
+      "next": "Planda"
+    },
+    "need": {
+      "title": "Acil durumlarda yardımlaşma",
+      "b1": {
+        "title": "İhtiyacınızı bildirin",
+        "text": "Gereken tutarı yazın ve dilediğiniz mesajlaşma uygulamasından bir sohbet bağlantısı ekleyin."
+      },
+      "b2": {
+        "title": "Önce tanıdıklarınız duyar",
+        "text": "300 $ için mesaj en fazla 300 kişiye ulaşır. Önce birinci tokalaşmadakilere, ardından ikinci tokalaşmadakilere gider."
+      },
+      "b3": {
+        "title": "En az 1 $ ile katılım",
+        "text": "Herkes sizinle arasındaki ortak tanıdığı görür ve katılıp katılmayacağına kendisi karar verir. Katılanlar tutarı da kendileri belirler."
+      },
+      "b4": {
+        "title": "Katılımcı sohbeti",
+        "text": "Sohbette anlaşırsınız. Katılımcılar parayı uygulama dışında doğrudan size gönderir."
+      }
+    },
+    "facts": {
+      "title": "Sık sorulan sorular",
+      "q1": {
+        "q": "Şu anda ne yapabilirim?",
+        "a": "Tanışıklıkları onaylayabilir ve sizi başkalarına kimin bağladığını görebilirsiniz. Acil durumlarda kendi ihtiyacınızı bildirebilir veya başkasının ihtiyacına yanıt verebilirsiniz."
+      },
+      "q2": {
+        "q": "Tanıdıklarım aracılığıyla usta bulabiliyor muyum?",
+        "a": "Henüz değil. Ağ üzerinden tavsiye edilen bir usta ya da girişiminizi desteklemek isteyen kişiler bulabilmenizi istiyoruz."
+      },
+      "q3": {
+        "q": "Para uygulama üzerinden mi geçiyor?",
+        "a": "Hayır. Parayı doğrudan birbirinize gönderirsiniz. Social Organizer para kabul etmez ve saklamaz. Uygulama ücretsiz ve açık kaynaklıdır."
+      },
+      "q4": {
+        "q": "Bu bir sigorta mı?",
+        "a": "Hayır. Önceden ödeme yapmanız gerekmez. Katılıp katılmamaya herkes kendi karar verir. Bu yüzden ihtiyacınızdan daha az para gelebilir ya da hiç gelmeyebilir."
+      }
+    },
+    "start": {
+      "title": "Ağa nasıl katılabilirsiniz?",
+      "text": "Bir tanıdığınızın gönderdiği bağlantıyı açın. Henüz davet almadıysanız kendi ağınızı kurun.",
+      "qr": "Uygulama mağazasını açmak için kameranızı koda tutun"
     }
   }
 }

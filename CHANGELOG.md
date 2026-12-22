@@ -10,11 +10,12 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
+- A new landing: five screens over one live 3D network that looks like the app's own graph, with buttons to the first and the last screen, gentle settling on each step, a pause button, and light and dark themes. The starlings, the photographs and the example people are gone from the landing and How it works.
+- The dark theme has a brighter teal for buttons and links, the greys of the graph lean towards teal in both themes, and the logo tile looks the same everywhere.
 - On Add, "Change link" sits in the address itself. The separate "Personal invitations" action is gone.
 
 ### Fixed
 
-- The landing's starlings fly into the opening screen soon after it loads instead of popping in once the visitor scrolls; opened at a later section or with reduced motion, the scene fades in.
 - "Continue with Google" on a computer opens Google's account chooser on the first click. Before, the button was replaced by Google's own button, which had to be clicked again.
 - The Telegram bot no longer invites people to their own network when they open their own invite link; it says it is their link, as the app does.
 - "Learn more" in the bot's welcome and invite messages opens the landing in the reader's language, with a current link preview instead of an old English card.

@@ -1,12 +1,12 @@
 /**
  * Dev-only page that draws the store screenshots and the Google Play feature graphic from the app's own screens,
- * with the landing's example (Sarah has lost her job and is $300 short of the rent; you report $5) and no server.
+ * with an invented example (Sarah has lost her job and is $300 short of the rent; you report $5) and no server.
  * It is not part of the app build: Vite serves it in dev from apps/web/dev/store-shots.html, and
  * scripts/capture-store-shots.mjs photographs it at the stores' pixel sizes.
  *
  *   ?device=play|iphone|ipad|feature  &shot=circle|need|join|ask|add  &lang=en|ru
  *
- * The screens are the landing's (AppScreens.tsx) plus the real Need tab (AskPage), which reads fixed answers from
+ * The screens are AppScreens.tsx plus the real Need tab (AskPage), which reads fixed answers from
  * a local tRPC link instead of the API. The HTML page sets a Capacitor custom platform, so the shell is the one the
  * native app shows: the phone tab bar at every width, iPad included.
  */
@@ -15,20 +15,20 @@ import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { TRPCLink } from '@trpc/client';
-import type { AppRouter } from '../../../../../api/src/routers/index';
-import i18n, { i18nReady } from '../../../lib/i18n';
-import { trpc } from '../../../lib/trpc';
-import { useAuth } from '../../../hooks/useAuth';
-import { AskPage } from '../../../pages/AskPage';
-import { Logo } from '../../Logo';
-import { QrCodeView } from '../../add/QrCodeView';
-import { shellSection, type ShellSection } from '../../ui2/shell-mode';
-import { WEB_APP_URL } from '../../../lib/deployment';
+import type { AppRouter } from '../../../../api/src/routers/index';
+import i18n, { i18nReady } from '../../lib/i18n';
+import { trpc } from '../../lib/trpc';
+import { useAuth } from '../../hooks/useAuth';
+import { AskPage } from '../../pages/AskPage';
+import { Logo } from '../Logo';
+import { QrCodeView } from '../add/QrCodeView';
+import { shellSection, type ShellSection } from '../ui2/shell-mode';
+import { WEB_APP_URL } from '../../lib/deployment';
 import { AddScreen, AppFrame, CircleScreen, NeedScreen, useCast, type CircleScene } from './AppScreens';
 import { DEMO_CAN_HELP, DEMO_FAR, DEMO_PEOPLE, DEMO_RINGS } from './demo';
 import { PHONE_SCREEN, SCENE_BOX } from './scene-box';
 import labels from './graph-labels.json';
-import '../../../index.css';
+import '../../index.css';
 import './store-shots.css';
 
 /** The example's sums, the same in every language of the listing (a neutral middle for a global store). */
@@ -111,7 +111,7 @@ const SECTION: Record<Shot, ShellSection | null> = {
   add: 'add',
 };
 
-/** Graph stills the capture script hands over (fresh, at the canvas's pixel density); without them, the landing's. */
+/** Graph stills the capture script hands over (fresh, at the canvas's pixel density); without them, the ones in public/landing/app. */
 type Still = { src: string; labels: CircleScene['labels'] };
 declare global {
   interface Window {
@@ -234,7 +234,7 @@ function Frame({ shot, tablet, k, children }: { shot: Shot; tablet: boolean; k: 
   );
 }
 
-/** The live QR card (QrPage) over the Add screen, as on the landing: a real code that opens the download page. */
+/** The live QR card (QrPage) over the Add screen: a real code that opens the download page. */
 function QrCard({ k }: { k: number }) {
   return (
     <div className="ss-qr bg-surface text-ink shadow-sheet" style={{ width: 300 * k, height: 452 * k }}>

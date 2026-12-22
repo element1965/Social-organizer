@@ -1,6 +1,6 @@
 /**
- * The example behind the landing's "In the app" chapter: a person who joined recently, with six acquaintances.
- * One cast with the story above it: you, Tom (Oleg in Russian) whom you know, Sarah (Maria) whom Tom knows and
+ * The example of the store screenshots: a person who joined recently, with six acquaintances.
+ * The cast: you, Tom (Oleg in Russian) whom you know, Sarah (Maria) whom Tom knows and
  * who is short of the rent, Emma (Lena) who knows Sarah. The counts are invented and shown under "Example".
  */
 

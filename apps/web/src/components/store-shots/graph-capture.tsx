@@ -1,7 +1,7 @@
 /**
- * Dev-only page that draws the example network with the app's own graph (@so/graph-3d), for the still pictures in
- * the landing's "In the app" chapter. It is not part of the app build: Vite serves it in dev from
- * apps/web/dev/landing-app-graph.html, and scripts/capture-landing-app-graph.mjs photographs it in both themes and
+ * Dev-only page that draws the example network with the app's own graph (@so/graph-3d), for the still pictures
+ * in the README, in the store screenshots and on the home page when the browser has no WebGL. It is not part of the app build: Vite serves it in dev from
+ * apps/web/dev/app-graph.html, and scripts/capture-app-graph.mjs photographs it in both themes and
  * writes the pictures and the label positions. The box is the Circle's scene on a 390 x 844 phone with the feed
  * open (CirclePage, PhoneCircle): the graph above the sheet, the header and the ring chips over it.
  * ?w=&h= draw another box (the store screenshots' iPad Circle, scripts/capture-store-shots.mjs).
@@ -11,7 +11,7 @@ import { createRoot } from 'react-dom/client';
 import { NetworkGraph, type GraphNode } from '@so/graph-3d';
 import { DEMO_FAR, demoNetwork, type DemoLabel } from './demo';
 import { SCENE_BOX } from './scene-box';
-import '../../../index.css';
+import '../../index.css';
 
 type SimNode = { id: string; x?: number; y?: number; z?: number };
 type SceneObject = { __data?: SimNode; children: SceneObject[] };

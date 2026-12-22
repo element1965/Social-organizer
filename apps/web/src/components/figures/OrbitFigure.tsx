@@ -4,7 +4,6 @@ import { C, Person, Pill, You, polar, r1 } from './shared';
 export type OrbitDepth = 0 | 1 | 2;
 
 export interface OrbitFigureLabels {
-  names: string[];
   you: string;
   /** Pills on the rings: 1st, 2nd and 3rd handshake with the number of people. */
   pills: [string, string, string];
@@ -12,7 +11,6 @@ export interface OrbitFigureLabels {
 }
 
 export const ORBIT_LABELS_RU: OrbitFigureLabels = {
-  names: ['Кира', 'Олег', 'Ира', 'Дима', 'Лена', 'Макс'],
   you: 'Вы',
   pills: ['1-е · 6', '2-е · 36', '3-е · 216'],
   aria: 'Кольца рукопожатий',
@@ -32,13 +30,12 @@ const R = [78, 140, 200] as const;
 export function OrbitFigure({ depth, labels, className }: OrbitFigureProps) {
   const reduce = usePrefersReducedMotion();
   const L = { ...ORBIT_LABELS_RU, ...labels };
-  const names = L.names.length >= 6 ? L.names : ORBIT_LABELS_RU.names;
   const on = (k: number) => k <= depth;
   const fade = reduce ? undefined : { transition: 'opacity var(--dur-base, .26s)' };
 
   const ring3 = Array.from({ length: 72 }, (_, i) => polar(C0, C0, i * 5 - 90 + 2.5, R[2]));
   const ring2 = Array.from({ length: 36 }, (_, i) => polar(C0, C0, i * 10 - 90 + 5, R[1]));
-  const people = names.slice(0, 6).map((n, i) => ({ n, ...polar(C0, C0, -90 + i * 60, R[0]) }));
+  const people = Array.from({ length: 6 }, (_, i) => polar(C0, C0, -90 + i * 60, R[0]));
 
   return (
     <svg viewBox="0 0 440 440" role="img" aria-label={L.aria} className={className}>
@@ -60,12 +57,12 @@ export function OrbitFigure({ depth, labels, className }: OrbitFigureProps) {
           <line key={i} x1={C0} y1={C0} x2={r1(p.x)} y2={r1(p.y)} stroke={C.lineStrong} strokeWidth={1.5} />
         ))}
         {people.map((p, i) => (
-          <Person key={i} x={r1(p.x)} y={r1(p.y)} r={16} name={p.n} />
+          <Person key={i} x={r1(p.x)} y={r1(p.y)} r={16} />
         ))}
       </g>
       <You x={C0} y={C0} r={24} halo={depth === 0} label={L.you} />
       {L.pills.map((t, k) => {
-        // -60 is halfway between Kira (-90) and Oleg (-30). The first ring is full of people and names, so its pill
+        // -60 is halfway between two people (-90 and -30). The first ring is full of people, so its pill
         // sits just outside them, in the free band before the second ring; the others sit on their own ring, a little higher, so
         // the first two pills do not touch.
         const p = k === 0 ? polar(C0, C0, -60, 108) : polar(C0, C0, -66, R[k]!);

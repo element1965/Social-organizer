@@ -758,209 +758,19 @@
       "qrText": "Apunte con la cámara: se abre la tienda correcta.",
       "qrAria": "Código QR con un enlace a la aplicación"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: una red de conocidos",
-        "description": "Una red de personas que se conocen personalmente. Cuando alguien pasa por un mal momento, muchas personas pueden participar."
-      },
-      "nav": {
-        "label": "Secciones",
-        "how": "Cómo funciona",
-        "grow": "Cómo crece la red",
-        "join": "Colaborar",
-        "faq": "Preguntas",
-        "signin": "Iniciar sesión"
-      },
-      "motion": {
-        "pause": "Pausar la animación",
-        "play": "Reproducir la animación",
-        "paused": "Animación en pausa"
-      },
-      "hero": {
-        "title": "El mundo es más pequeño de lo que cree.",
-        "lead": "En Social Organizer, usted forma una red con personas que conoce personalmente. Cuando una de ellas pasa por un mal momento, primero se enteran sus conocidos y después los conocidos de estos.",
-        "cta": "Crear mi red",
-        "how": "Cómo funciona",
-        "facts": "Gratis · sin comisiones · <code>código abierto</code>"
-      },
-      "story": {
-        "sceneAria": "Una bandada de estorninos: cada pájaro representa a una persona de la red",
-        "railAria": "Capítulos de la historia",
-        "b1": {
-          "label": "Estorninos",
-          "say": "Un estornino solo se fija en seis o siete vecinos, y aun así una bandada de miles de aves vuela como una sola."
-        },
-        "b2": {
-          "say": "Las personas están conectadas de la misma manera.",
-          "stat": "apretones de manos separaban de media a dos usuarios de Facebook elegidos al azar en 2016: menos de cuatro personas entre ellos. <study>El estudio</study>"
-        },
-        "b3": {
-          "label": "1 · Una red de conocidos",
-          "say": "Usted invita a alguien a quien conoce en persona, y los dos confirman que se conocen.",
-          "late": "Después, esa persona invita a sus conocidos."
-        },
-        "b4": {
-          "label": "2 · Una necesidad",
-          "say": "Por ejemplo, Lucía ha perdido su trabajo y dentro de una semana tiene que pagar el alquiler. Le faltan {{shortfall}}.",
-          "late": "Lucía comunica una necesidad y añade el enlace a un chat. Una necesidad de {{shortfall}} llega hasta {{reach}} personas, primero a las más cercanas."
-        },
-        "b5": {
-          "label": "3 · Cada uno decide",
-          "say": "Usted conoce a Carlos, y Carlos conoce a Lucía. Ve esta cadena y puede preguntarle a Carlos qué ha pasado.",
-          "late": "Participar o no lo decide usted."
-        },
-        "b6": {
-          "label": "4 · Un poco de muchos",
-          "say": "Quien quiera participar indica una cantidad a partir de {{min}}. Usted indica {{mine}}.",
-          "late": "Es una intención, ahora no se paga nada. Mientras la necesidad siga abierta, puede cambiar la cantidad o retirar su participación."
-        },
-        "b7": {
-          "label": "5 · Acuerdo directo",
-          "say": "Lucía y los participantes lo hablan en el chat. Ana escribe que en la tienda donde trabaja buscan a alguien.",
-          "late": "Si hay dinero de por medio, las personas se lo entregan directamente. La aplicación nunca lo toca."
-        },
-        "b8": {
-          "label": "Usted",
-          "say": "Mañana usted podría estar en el lugar de Lucía.",
-          "late": "Entonces sus conocidos serán los primeros en enterarse de su necesidad."
-        },
-        "b9": {
-          "label": "En la aplicación",
-          "say": "Así se ve su red en la aplicación: usted en el centro, a su alrededor sus conocidos y, más allá, los conocidos de ellos.",
-          "late": "Cuando alguien comunica una necesidad, usted ve la cadena de conocidos que va desde esa persona hasta usted."
-        },
-        "rail": {
-          "1": "Bandada",
-          "3": "Red",
-          "4": "Necesidad",
-          "5": "Decisión",
-          "6": "Participación",
-          "7": "Chat",
-          "8": "Usted",
-          "9": "Aplicación"
-        },
-        "tags": {
-          "you": "Usted"
-        },
-        "hud": {
-          "reached_one": "sabe de la necesidad",
-          "reached_many": "saben de la necesidad",
-          "reached_other": "saben de la necesidad",
-          "reported": "declarados de {{shortfall}}",
-          "people_one": "participante",
-          "people_many": "de participantes",
-          "people_other": "participantes"
-        },
-        "cast": {
-          "asker": "Lucía",
-          "mediator": "Carlos",
-          "supporter": "Ana",
-          "newcomer": "Paula",
-          "friend1": "Elena",
-          "friend2": "José",
-          "friend3": "Clara",
-          "friend4": "Diego"
-        }
-      },
-      "app": {
-        "title": "La aplicación en sí",
-        "circle": "Su red: las personas que conoce y las que ellas conocen. La necesidad de Lucía le llega a través de Carlos.",
-        "circleSubtitle": "Necesidad · a través de Carlos",
-        "need": "La Necesidad de Lucía: usted indica su parte y los participantes se ponen de acuerdo en su propio chat.",
-        "add": "Todo empieza aquí: envíe su enlace o muestre su QR a las personas que conoce en persona."
-      },
-      "grow": {
-        "title": "Cómo crece la red",
-        "text": "Cada persona añade a quienes conoce personalmente. Elija cuántos conocidos se añaden de media y vea cuánta gente está a solo unos apretones de manos de usted.",
-        "canvasAria": "Modelo de crecimiento de la red: las conexiones se extienden desde una persona hasta sus conocidos",
-        "slider": "Cada persona añade de media",
-        "unit_one": "conocido",
-        "unit_many": "conocidos",
-        "unit_other": "conocidos",
-        "statPeople_one": "persona en la red",
-        "statPeople_many": "de personas en la red",
-        "statPeople_other": "personas en la red",
-        "statWaves_one": "apretón de manos",
-        "statWaves_many": "apretones de manos",
-        "statWaves_other": "apretones de manos",
-        "insight": "Con unos 30 conocidos por persona, la red crece exponencialmente: en solo tres apretones de manos ya reúne a decenas de miles de personas. En una red así, participar tiene una ventaja concreta: cuando usted pase por un mal momento, habrá gente que pueda responder.",
-        "full": "A partir de aquí, el tamaño de las comunidades reales limita el crecimiento de la red",
-        "restart": "Empezar de nuevo",
-        "hint": "Toque el modelo para empezar por otra persona",
-        "note": "El modelo está simplificado. En la vida real la gente tiene muchos conocidos en común, así que cada apretón de manos suma menos personas nuevas.",
-        "axisX": "apretones de manos",
-        "axisY": "personas"
-      },
-      "next": {
-        "label": "Lo siguiente",
-        "title": "La participación desde {{min}} es solo el comienzo",
-        "text": "Hoy, en la red, la cantidad necesaria se reparte entre muchas personas: cada una indica su parte. Con el tiempo queremos que, a través de la red de conocidos, la gente encuentre también a un profesional recomendado, socios para un proyecto común, personas afines para su propia iniciativa. Y que se pongan de acuerdo directamente, como ahora.",
-        "now": "Ahora",
-        "later": "Más adelante",
-        "need": "Necesidad",
-        "participation": "Participación",
-        "tradesperson": "Un profesional recomendado",
-        "project": "Un proyecto común"
-      },
-      "join": {
-        "label": "Experimento",
-        "title": "Súmese al experimento",
-        "text": "La aplicación y la teoría ya existen. Ahora hay que ponerlas a prueba en la práctica, y para eso hacen falta personas.",
-        "now": "personas con conexiones en la red a 13 de noviembre de 2026",
-        "cta": "Escribir al equipo",
-        "share": "Compartir",
-        "shared": "Enlace copiado",
-        "safe": "El equipo solo responde desde {{bot}} y nunca pide dinero, códigos de acceso ni datos de la tarjeta.",
-        "w1Title": "Cree una red en su comunidad",
-        "w1": "Si tiene una comunidad propia, pruebe allí la aplicación. Le ayudaremos a explicarla con las palabras de su gente.",
-        "w2Title": "Hable del proyecto",
-        "w2": "Envíe esta página a quien pueda interesarle, o escriba sobre Social Organizer por su cuenta.",
-        "w3Title": "Ayude con la investigación o el código",
-        "w3": "La teoría se explica en el <report>informe de investigación</report>, y el código abierto está en <code>GitHub</code>. Ayude a poner a prueba la teoría o a desarrollar la aplicación.",
-        "selectLink": "Copie el enlace del campo de abajo.",
-        "nowLive_one": "persona con conexiones en la red",
-        "nowLive_many": "personas con conexiones en la red",
-        "nowLive_other": "personas con conexiones en la red"
-      },
-      "faq": {
-        "title": "Preguntas",
-        "q1": "¿Quién se asegura de que la gente cumpla su palabra?",
-        "a1": "No hay intermediarios. Usted decide con quién tratar y puede ver el historial de actividad de esa persona en la red. Al participar, construye su propio historial.",
-        "q2": "¿Es un seguro o un fondo?",
-        "a2": "No. Nadie paga por adelantado y nadie promete pagos. No hay caja común ni tesorero.",
-        "q3": "¿Es una recogida de donaciones?",
-        "a3": "No. Una necesidad solo llega a personas unidas al autor a través de conocidos, y la próxima vez quien pida puede ser usted.",
-        "q4": "¿Es un esquema piramidal?",
-        "a4": "No. Nadie paga por entrar y nadie gana dinero con las invitaciones.",
-        "q6": "¿Qué datos guardan?",
-        "data": {
-          "account": "Guardamos los datos de la cuenta y del perfil, como el nombre, el correo, los identificadores del servicio con el que inicia sesión y lo que añada, como una foto, un teléfono o su ubicación.",
-          "activity": "Guardamos sus ajustes, como el idioma y el tema, el historial de invitaciones y conexiones, las necesidades comunicadas, la participación y las cantidades que indica como intención.",
-          "notifications": "También guardamos los códigos de acceso, los datos para enviar notificaciones y su historial, y las denuncias o mensajes que envíe al equipo de asistencia.",
-          "money": "La aplicación no maneja dinero ni pide datos bancarios o de tarjetas."
-        }
-      },
-      "start": {
-        "label": "La aplicación",
-        "title": "Únase con la invitación de alguien conocido o empiece a construir su propia red",
-        "text": "Es mejor crear la red con antelación: en un día difícil no tendrá ni tiempo ni fuerzas para hacerlo.",
-        "s1": "Abra el enlace de un conocido o entre por su cuenta con Google, Apple, Telegram o con un código enviado a su correo. No hace falta contraseña.",
-        "s2": "Añada a las personas que conoce en persona: con un enlace, con un código QR o sacudiendo los teléfonos uno junto al otro.",
-        "qr": "Apunte aquí con la cámara del teléfono y se abrirá la tienda adecuada.",
-        "playTop": "Disponible en",
-        "play": "Google Play",
-        "iosTop": "Descargar en el",
-        "ios": "App Store",
-        "webTop": "Abrir",
-        "web": "en el navegador",
-        "tgTop": "Abrir en",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · un proyecto gratuito y de código abierto",
-        "credits": "Ilustraciones generadas con IA · Iconos: {{icons}}",
-        "links": "Enlaces"
-      }
+    "motion": {
+      "play": "Reproducir la animación",
+      "pause": "Pausar la animación"
+    },
+    "people": {
+      "now": "personas con conexiones en la red a 13 de noviembre de 2026",
+      "nowLive_one": "persona con conexiones en la red",
+      "nowLive_many": "personas con conexiones en la red",
+      "nowLive_other": "personas con conexiones en la red"
+    },
+    "contact": {
+      "cta": "Escribir al equipo",
+      "safe": "El equipo solo responde desde {{bot}} y nunca pide dinero, códigos de acceso ni datos de la tarjeta."
     }
   },
   "how": {
@@ -992,17 +802,17 @@
       "title": "Un camino de conocidos",
       "lead": "Una necesidad llega a tantas personas como dólares indica, primero las más cercanas por apretones de manos. Solo ve las necesidades que llegan hasta usted por un camino de conocidos. Toque a una persona.",
       "says": [
-        "<b>Lucía</b> comunica una necesidad. Usted no la conoce.",
-        "<b>Carlos</b>, su hermano, conoce a Lucía. Por eso él recibe su mensaje.",
-        "<b>Usted</b> recibe el mensaje porque conoce a Carlos. Usted decide si participa."
+        "<b>Alguien que usted no conoce</b> comunica una necesidad.",
+        "<b>Una persona que usted conoce</b> recibe el mensaje porque conoce en persona a quien lo envió.",
+        "A través de esa persona, el mensaje también le llega a <b>usted</b>. Usted decide si participa."
       ]
     },
     "join": {
       "title": "Empieza con una persona que usted conoce",
       "lead": "La red crece solo a través de personas que se conocen: alguien entra con su enlace y usted confirma el conocimiento.",
       "says": [
-        "Paula abre su enlace y entra. <b>Esto aún no es una conexión:</b> le llega un aviso.",
-        "Usted confirma: sí, nos conocemos. <b>Ahora Paula forma parte de su círculo de contactos directos.</b>"
+        "Alguien abre su enlace e inicia sesión. A usted le llega una notificación push. <b>Aún no hay conexión entre ustedes.</b>",
+        "Usted confirma que se conocen en persona. <b>Ahora solo hay un apretón de manos entre ustedes.</b>"
       ]
     },
     "cta": {
@@ -1027,14 +837,14 @@
       },
       "chain": {
         "askerSub": "necesita {{amount}}",
-        "mediatorSub": "su hermano",
+        "mediatorSub": "conoce a ambos",
         "you": "Usted",
         "youSub": "usted decide",
         "aria": "Camino de un mensaje"
       },
       "join": {
         "newcomerSub": [
-          "llegó por el enlace",
+          "por su enlace",
           "1.er apretón"
         ],
         "you": "Usted",
@@ -1069,6 +879,11 @@
         "onTable": "partes sobre la mesa",
         "takes": "{{name}} se la lleva",
         "aria": "Mesa del hui"
+      },
+      "cast": {
+        "author": "Remitente",
+        "mediator": "Alguien conocido",
+        "newcomer": "Persona nueva"
       }
     },
     "backToInvite": "Volver a la invitación",
@@ -1951,6 +1766,99 @@
     "connectionInvited": {
       "title": "Invitación aceptada",
       "body": "{{name}} aceptó su invitación. Confirme que se conocen."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | Sus conocidos y los de ellos en una comunidad",
+      "description": "Invite a quienes conoce en persona. En la red verá quién le conecta con los demás. Usted decide qué hacer en común y lo acuerda directamente con ellos."
+    },
+    "hero": {
+      "title": "Sus conocidos y los de ellos en una comunidad",
+      "lead": "Quienes se conocen en la vida real acuerdan directamente qué hacer juntos y se ayudan en caso de emergencia. La comunidad no tiene dueño.",
+      "ctaWeb": "Abrir en navegador"
+    },
+    "grow": {
+      "title": "Cómo crece su red",
+      "b1": {
+        "title": "Ud.",
+        "text": "Envía un enlace de invitación personal a alguien que conoce."
+      },
+      "b2": {
+        "title": "1.er apretón",
+        "text": "Cuando ambas partes confirman que se conocen personalmente, la conexión queda guardada en la red."
+      },
+      "b3": {
+        "title": "2.º apretón",
+        "text": "Son los conocidos de sus conocidos, las personas a las que ellos mismos han invitado."
+      },
+      "b4": {
+        "title": "3.er apretón",
+        "text": "Son los conocidos de las personas del segundo apretón de manos, un paso más allá."
+      },
+      "note": "Estas cifras suponen que cada persona añade a otras 50 que nadie ha añadido antes."
+    },
+    "together": {
+      "title": "Cómo funciona la comunidad",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "Así se llama la comunidad de todas las personas conectadas a través de Social Organizer. Se basa en relaciones personales. Nadie es su dueño ni la dirige."
+      },
+      "b2": {
+        "title": "Acuerdos directos",
+        "text": "Ya pueden ayudarse en caso de emergencia. Más adelante queremos que también puedan buscar socios para proyectos en común."
+      },
+      "kinds": {
+        "support": "Ayuda en emergencias",
+        "craft": "Profesional recomendado",
+        "project": "Socios de proyecto",
+        "initiative": "Personas afines"
+      },
+      "now": "Ya disponible",
+      "next": "Previsto"
+    },
+    "need": {
+      "title": "Ayuda mutua en emergencias",
+      "b1": {
+        "title": "Comunique una necesidad",
+        "text": "Indique cuánto necesita y añada un enlace a un chat de cualquier aplicación de mensajería."
+      },
+      "b2": {
+        "title": "Sus conocidos, primero",
+        "text": "Si necesita 300 $, hasta 300 personas recibirán el mensaje. Primero las del primer apretón de manos y luego las del segundo."
+      },
+      "b3": {
+        "title": "Participación desde 1 $",
+        "text": "Cada persona ve quién la conecta con usted y decide si participa y con qué cantidad."
+      },
+      "b4": {
+        "title": "Chat de participantes",
+        "text": "Ustedes se ponen de acuerdo en el chat y los participantes le envían el dinero directamente, fuera de la aplicación."
+      }
+    },
+    "facts": {
+      "title": "Dudas frecuentes",
+      "q1": {
+        "q": "¿Qué puedo hacer ya?",
+        "a": "Confirmar a quién conoce y ver quién le conecta con otras personas. En una emergencia puede comunicar una necesidad propia o responder a la de otra persona."
+      },
+      "q2": {
+        "q": "¿Ya puedo encontrar a un profesional a través de mis conocidos?",
+        "a": "Todavía no. Queremos que pueda encontrar en la red a un profesional recomendado o a personas que quieran apoyar su iniciativa."
+      },
+      "q3": {
+        "q": "¿El dinero pasa por la aplicación?",
+        "a": "No. Se envían el dinero directamente. Social Organizer no recibe ni guarda dinero. La aplicación es gratuita y de código abierto."
+      },
+      "q4": {
+        "q": "¿Es un seguro?",
+        "a": "No. No paga nada por adelantado. Cada persona decide si participa, así que es posible que reciba menos de lo que necesita o que no reciba nada."
+      }
+    },
+    "start": {
+      "title": "Cómo unirse a la red",
+      "text": "Abra el enlace de alguien que conoce. Si aún no ha recibido una invitación, cree su propia red.",
+      "qr": "Escanee el código para abrir la tienda de aplicaciones de su teléfono"
     }
   }
 }

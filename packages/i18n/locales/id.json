@@ -740,197 +740,17 @@
       "qrText": "Arahkan kamera: toko yang tepat akan terbuka.",
       "qrAria": "Kode QR dengan tautan ke aplikasi"
     },
-    "v2": {
-      "meta": {
-        "title": "Social Organizer: jaringan orang yang Anda kenal",
-        "description": "Jaringan orang yang saling kenal secara langsung. Saat seseorang kesulitan, banyak orang bisa ikut serta."
-      },
-      "nav": {
-        "label": "Bagian",
-        "how": "Cara kerja",
-        "grow": "Pertumbuhan",
-        "join": "Ikut terlibat",
-        "faq": "Pertanyaan",
-        "signin": "Masuk"
-      },
-      "motion": {
-        "pause": "Jeda animasi",
-        "play": "Putar animasi",
-        "paused": "Animasi dijeda"
-      },
-      "hero": {
-        "title": "Dunia ini lebih kecil dari yang Anda kira.",
-        "lead": "Di Social Organizer, Anda membangun jaringan bersama orang-orang yang Anda kenal langsung. Saat salah satu dari mereka kesulitan, orang yang ia kenal tahu lebih dulu, lalu orang yang dikenal orang-orang itu.",
-        "cta": "Bangun jaringan Anda",
-        "how": "Lihat cara kerjanya",
-        "facts": "Gratis · tanpa biaya · <code>sumber terbuka</code>"
-      },
-      "story": {
-        "sceneAria": "Kawanan burung jalak: setiap burung mewakili satu orang di jaringan",
-        "railAria": "Bab cerita",
-        "b1": {
-          "label": "Jalak",
-          "say": "Seekor jalak hanya memperhatikan enam atau tujuh burung di dekatnya, tetapi kawanan ribuan ekor terbang seperti satu tubuh."
-        },
-        "b2": {
-          "say": "Manusia terhubung dengan cara yang sama.",
-          "stat": "jabat tangan: rata-rata jarak antara dua pengguna Facebook acak pada 2016. Di antara mereka ada kurang dari empat orang. <study>Studinya</study>"
-        },
-        "b3": {
-          "label": "1 · Jaringan orang yang Anda kenal",
-          "say": "Anda mengundang orang yang Anda kenal secara langsung, dan Anda berdua mengonfirmasi bahwa Anda saling mengenal.",
-          "late": "Lalu ia mengundang orang-orang yang ia kenal."
-        },
-        "b4": {
-          "label": "2 · Kebutuhan",
-          "say": "Misalnya, Siti kehilangan pekerjaan, dan seminggu lagi ia harus membayar sewa rumah. Ia kekurangan {{shortfall}}.",
-          "late": "Siti menyampaikan kebutuhan dan menambahkan tautan ke chat. Kebutuhan {{shortfall}} menjangkau hingga {{reach}} orang, dimulai dari yang terdekat."
-        },
-        "b5": {
-          "label": "3 · Setiap orang memutuskan sendiri",
-          "say": "Anda kenal Agus, dan Agus kenal Siti. Anda bisa melihat rantai ini dan bertanya kepada Agus apa yang terjadi.",
-          "late": "Ikut atau tidak, Anda yang memilih."
-        },
-        "b6": {
-          "label": "4 · Sedikit dari banyak orang",
-          "say": "Siapa pun yang mau ikut menyebutkan jumlah, mulai dari {{min}}. Anda menyebutkan {{mine}}.",
-          "late": "Itu sebuah niat, tidak ada yang dibayar sekarang. Selama kebutuhan masih terbuka, Anda bisa mengubah jumlahnya atau menarik partisipasi."
-        },
-        "b7": {
-          "label": "5 · Bersepakat langsung",
-          "say": "Siti dan para peserta membicarakannya di chat. Rina menulis bahwa toko tempatnya bekerja sedang mencari karyawan.",
-          "late": "Kalau menyangkut uang, orang menyerahkannya sendiri. Aplikasi tidak pernah menyentuh uang."
-        },
-        "b8": {
-          "label": "Anda",
-          "say": "Besok, Anda yang bisa berada di posisi Siti.",
-          "late": "Saat itu, orang-orang yang Anda kenal akan jadi yang pertama tahu tentang kebutuhan Anda."
-        },
-        "b9": {
-          "label": "Di aplikasi",
-          "say": "Seperti inilah jaringan Anda di aplikasi: Anda di tengah, di sekitar Anda orang yang Anda kenal, lebih jauh lagi orang yang mereka kenal.",
-          "late": "Saat seseorang melaporkan kebutuhan, Anda melihat rantai kenalan yang menghubungkan orang itu dengan Anda."
-        },
-        "rail": {
-          "1": "Kawanan",
-          "3": "Jaringan",
-          "4": "Kebutuhan",
-          "5": "Keputusan",
-          "6": "Partisipasi",
-          "7": "Chat",
-          "8": "Anda",
-          "9": "Aplikasi"
-        },
-        "tags": {
-          "you": "Anda"
-        },
-        "hud": {
-          "reached_other": "orang sudah tahu tentang kebutuhan ini",
-          "reported": "dari {{shortfall}} dinyatakan",
-          "people_other": "peserta"
-        },
-        "cast": {
-          "asker": "Siti",
-          "mediator": "Agus",
-          "supporter": "Rina",
-          "newcomer": "Putri",
-          "friend1": "Dewi",
-          "friend2": "Budi",
-          "friend3": "Ayu",
-          "friend4": "Rizky"
-        }
-      },
-      "app": {
-        "title": "Aplikasinya sendiri",
-        "circle": "Jaringan Anda: orang-orang yang Anda kenal dan orang-orang yang mereka kenal. Kebutuhan Siti sampai kepada Anda lewat Agus.",
-        "circleSubtitle": "Kebutuhan · lewat Agus",
-        "need": "Kebutuhan Siti: Anda melaporkan bagian Anda, lalu para peserta bersepakat di chat mereka sendiri.",
-        "add": "Semuanya dimulai di sini: kirim tautan Anda atau tunjukkan QR Anda kepada orang yang Anda kenal secara langsung."
-      },
-      "grow": {
-        "title": "Bagaimana jaringan tumbuh",
-        "text": "Setiap orang menambahkan orang yang mereka kenal secara pribadi. Tentukan rata-ratanya, lalu lihat berapa banyak orang yang hanya berjarak beberapa jabat tangan dari Anda.",
-        "canvasAria": "Model pertumbuhan jaringan: dari satu orang, hubungan menyebar ke orang-orang yang mereka kenal",
-        "slider": "Setiap orang rata-rata menambahkan",
-        "unit_other": "kenalan",
-        "statPeople_other": "orang di jaringan",
-        "statWaves_other": "jabat tangan",
-        "insight": "Dengan sekitar 30 kenalan per orang, jaringan tumbuh secara eksponensial. Dalam tiga jabat tangan saja, sudah ada puluhan ribu orang di dalamnya. Di jaringan seperti ini, partisipasi membawa manfaat nyata: ketika Anda sendiri kesulitan, ada yang bisa menanggapi kebutuhan Anda.",
-        "full": "Setelah titik ini, ukuran komunitas nyata membatasi pertumbuhan jaringan",
-        "restart": "Mulai lagi",
-        "hint": "Ketuk modelnya untuk mulai dari orang lain",
-        "note": "Model ini disederhanakan. Dalam kehidupan nyata orang punya banyak kenalan bersama, jadi setiap jabat tangan menambah lebih sedikit orang baru.",
-        "axisX": "jabat tangan",
-        "axisY": "orang"
-      },
-      "next": {
-        "label": "Berikutnya",
-        "title": "Partisipasi mulai dari {{min}} hanyalah awal",
-        "text": "Saat ini orang-orang di jaringan membagi jumlah yang dibutuhkan di antara banyak orang: setiap orang menyebut bagiannya sendiri. Seiring waktu, kami ingin orang-orang juga bisa menemukan tukang yang direkomendasikan, mitra untuk proyek bersama, dan orang yang sepemikiran untuk inisiatif mereka lewat jaringan kenalan. Lalu bersepakat langsung, seperti sekarang.",
-        "now": "Sekarang",
-        "later": "Nanti",
-        "need": "Kebutuhan",
-        "participation": "Partisipasi",
-        "tradesperson": "Tukang yang direkomendasikan",
-        "project": "Proyek bersama"
-      },
-      "join": {
-        "label": "Eksperimen",
-        "title": "Ikuti eksperimen ini",
-        "text": "Aplikasi dan teorinya sudah ada. Sekarang keduanya perlu diuji dalam praktik, dan untuk itu dibutuhkan orang.",
-        "now": "orang punya koneksi di jaringan per 13 November 2026",
-        "cta": "Tulis ke tim",
-        "share": "Bagikan",
-        "shared": "Tautan disalin",
-        "safe": "Tim hanya membalas dari {{bot}} dan tidak pernah meminta uang, kode masuk, atau data kartu.",
-        "w1Title": "Bangun jaringan di komunitas Anda",
-        "w1": "Kalau Anda punya komunitas sendiri, coba aplikasinya di sana. Kami akan membantu menjelaskannya dengan bahasa yang dipakai di komunitas Anda.",
-        "w2Title": "Ceritakan proyek ini",
-        "w2": "Kirim halaman ini kepada orang yang mungkin peduli, atau tulis sendiri tentang Social Organizer.",
-        "w3Title": "Bantu riset atau kode",
-        "w3": "Teorinya dijelaskan dalam <report>laporan penelitian</report>, dan kodenya terbuka di <code>GitHub</code>. Bantu uji teorinya atau kembangkan aplikasinya.",
-        "selectLink": "Salin tautan dari kolom di bawah ini.",
-        "nowLive_other": "orang punya koneksi di jaringan"
-      },
-      "faq": {
-        "title": "Pertanyaan",
-        "q1": "Siapa yang memastikan orang menepati janji?",
-        "a1": "Tanpa perantara. Anda sendiri yang menentukan dengan siapa Anda berurusan, dan Anda bisa melihat riwayat aktivitasnya di jaringan. Dengan berpartisipasi, Anda membangun riwayat sendiri.",
-        "q2": "Apakah ini asuransi atau dana bersama?",
-        "a2": "Bukan. Tidak ada yang membayar di muka dan tidak ada yang menjanjikan pembayaran. Tidak ada kas bersama dan tidak ada bendahara.",
-        "q3": "Apakah ini penggalangan donasi?",
-        "a3": "Bukan. Kebutuhan hanya sampai ke orang yang terhubung dengan penyampainya lewat kenalan, dan lain kali mungkin Anda yang meminta.",
-        "q4": "Apakah ini skema piramida?",
-        "a4": "Bukan. Tidak ada yang membayar untuk bergabung dan tidak ada yang mendapat uang dari undangan.",
-        "q6": "Data apa yang kalian simpan?",
-        "data": {
-          "account": "Kami menyimpan data akun dan profil, seperti nama, email, pengenal layanan masuk, serta data yang Anda tambahkan, seperti foto, nomor telepon, atau lokasi.",
-          "activity": "Kami menyimpan pengaturan Anda, seperti bahasa dan tema, riwayat undangan dan koneksi, kebutuhan yang dilaporkan, partisipasi, serta nominal yang Anda masukkan sebagai niat.",
-          "notifications": "Kami menyimpan kode masuk, data untuk mengirim notifikasi dan riwayatnya, serta keluhan dan pesan dukungan yang Anda kirim.",
-          "money": "Aplikasi tidak menangani uang dan tidak meminta data kartu atau rekening bank."
-        }
-      },
-      "start": {
-        "label": "Aplikasi",
-        "title": "Bergabung lewat undangan kenalan atau mulai bangun jaringan Anda sendiri",
-        "text": "Sebaiknya bangun jaringan sejak awal: saat keadaan sulit, Anda tidak punya waktu atau tenaga untuk melakukannya.",
-        "s1": "Buka tautan dari orang yang Anda kenal, atau masuk sendiri dengan Google, Apple, Telegram, atau kode yang dikirim lewat email. Tanpa kata sandi.",
-        "s2": "Tambahkan orang yang Anda kenal secara langsung: lewat tautan, kode QR, atau dengan menggoyangkan ponsel berdampingan.",
-        "qr": "Arahkan kamera ponsel ke sini, toko yang sesuai akan terbuka.",
-        "playTop": "Tersedia di",
-        "play": "Google Play",
-        "iosTop": "Unduh di",
-        "ios": "App Store",
-        "webTop": "Buka",
-        "web": "di browser",
-        "tgTop": "Buka di",
-        "tg": "Telegram"
-      },
-      "footer": {
-        "about": "Social Organizer · proyek gratis dengan kode sumber terbuka",
-        "credits": "Ilustrasi dibuat dengan AI · Ikon: {{icons}}",
-        "links": "Tautan"
-      }
+    "motion": {
+      "play": "Putar animasi",
+      "pause": "Jeda animasi"
+    },
+    "people": {
+      "now": "orang punya koneksi di jaringan per 13 November 2026",
+      "nowLive_other": "orang punya koneksi di jaringan"
+    },
+    "contact": {
+      "cta": "Tulis ke tim",
+      "safe": "Tim hanya membalas dari {{bot}} dan tidak pernah meminta uang, kode masuk, atau data kartu."
     }
   },
   "how": {
@@ -962,17 +782,17 @@
       "title": "Jalur lewat orang yang Anda kenal",
       "lead": "Kebutuhan menjangkau sebanyak dolar yang disebutkannya, dimulai dari yang terdekat lewat jabat tangan. Anda hanya melihat kebutuhan yang punya jalur ke Anda lewat orang yang Anda kenal. Ketuk seseorang.",
       "says": [
-        "<b>Siti</b> menyampaikan kebutuhan. Anda tidak mengenalnya.",
-        "<b>Agus</b>, saudara Anda, mengenal Siti. Itu sebabnya ia menerima pesannya.",
-        "<b>Anda</b> menerima pesan karena Anda mengenal Agus. Anda yang memutuskan ikut atau tidak."
+        "<b>Orang yang tidak Anda kenal</b> menyampaikan kebutuhan.",
+        "<b>Kenalan Anda</b> mengenal pengirim secara langsung, jadi pesan itu sampai kepadanya.",
+        "Lewat kenalan tadi, pesan itu sampai juga kepada <b>Anda</b>. Anda sendiri yang memutuskan apakah akan ikut."
       ]
     },
     "join": {
       "title": "Dimulai dari orang yang Anda kenal",
       "lead": "Jaringan tumbuh hanya lewat orang yang saling kenal: seseorang bergabung lewat tautan Anda, dan Anda mengonfirmasi perkenalan itu.",
       "says": [
-        "Putri membuka tautan Anda dan masuk. <b>Anda mendapat notifikasi untuk mengonfirmasi bahwa Anda mengenalnya.</b>",
-        "Anda mengonfirmasi bahwa kalian saling kenal. <b>Kini Anda dan Putri terhubung langsung di jaringan.</b>"
+        "Seseorang membuka tautan Anda dan masuk. Anda menerima notifikasi push. <b>Anda berdua belum terhubung.</b>",
+        "Anda mengonfirmasi bahwa Anda saling kenal secara langsung. <b>Kini jarak Anda berdua hanya satu jabat tangan.</b>"
       ]
     },
     "cta": {
@@ -997,15 +817,15 @@
       },
       "chain": {
         "askerSub": "butuh {{amount}}",
-        "mediatorSub": "saudara Anda",
+        "mediatorSub": "kenal Anda berdua",
         "you": "Anda",
         "youSub": "Anda yang memutuskan",
         "aria": "Jalur pesan"
       },
       "join": {
         "newcomerSub": [
-          "datang lewat tautan",
-          "jabat tangan ke-1"
+          "lewat tautan",
+          "Jabat tangan ke-1"
         ],
         "you": "Anda",
         "youSub": [
@@ -1039,6 +859,11 @@
         "onTable": "bagian di meja",
         "takes": "{{name}} mengambilnya",
         "aria": "Meja hui"
+      },
+      "cast": {
+        "author": "Pengirim",
+        "mediator": "Kenalan Anda",
+        "newcomer": "Orang baru"
       }
     },
     "backToInvite": "Kembali ke undangan",
@@ -1903,6 +1728,99 @@
     "connectionInvited": {
       "title": "Undangan diterima",
       "body": "{{name}} menerima undangan Anda. Konfirmasikan bahwa Anda saling kenal."
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Social Organizer | Komunitas kenalan Anda dan kenalan mereka",
+      "description": "Undang orang yang Anda kenal secara langsung. Lihat siapa yang menghubungkan Anda dengan orang lain di jaringan. Tentukan kegiatan bersama dan bahas langsung."
+    },
+    "hero": {
+      "title": "Komunitas kenalan Anda dan kenalan mereka",
+      "lead": "Orang yang saling kenal secara langsung bisa bersepakat tentang kegiatan bersama dan saling membantu dalam keadaan darurat. Komunitas ini tidak punya pemilik.",
+      "ctaWeb": "Buka di peramban"
+    },
+    "grow": {
+      "title": "Jaringan Anda berkembang",
+      "b1": {
+        "title": "Anda",
+        "text": "Anda mengirim tautan undangan pribadi kepada kenalan Anda."
+      },
+      "b2": {
+        "title": "Jabat tangan ke-1",
+        "text": "Setelah Anda berdua mengonfirmasi bahwa Anda saling kenal secara langsung, hubungan itu tersimpan di jaringan."
+      },
+      "b3": {
+        "title": "Jabat tangan ke-2",
+        "text": "Mereka adalah kenalan dari kenalan Anda, yaitu orang-orang yang mereka undang sendiri."
+      },
+      "b4": {
+        "title": "Jabat tangan ke-3",
+        "text": "Mereka kenalan orang-orang di jabat tangan kedua, selangkah lebih jauh dari Anda."
+      },
+      "note": "Angka ini berlaku jika setiap orang menambahkan 50 orang yang belum pernah ditambahkan siapa pun."
+    },
+    "together": {
+      "title": "Cara kerja komunitas",
+      "b1": {
+        "title": "GoodWill Net",
+        "text": "Inilah nama komunitas semua orang yang terhubung lewat Social Organizer. Komunitas ini terbentuk dari hubungan pribadi dan tidak punya pemilik atau pemimpin."
+      },
+      "b2": {
+        "title": "Anda bersepakat langsung",
+        "text": "Anda sudah bisa saling membantu dalam keadaan darurat. Kami juga berencana menambahkan fitur untuk mencari mitra proyek bersama."
+      },
+      "kinds": {
+        "support": "Bantuan darurat",
+        "craft": "Rekomendasi tukang",
+        "project": "Mitra proyek",
+        "initiative": "Orang yang sevisi"
+      },
+      "now": "Sudah ada",
+      "next": "Rencana"
+    },
+    "need": {
+      "title": "Saling membantu saat darurat",
+      "b1": {
+        "title": "Sampaikan kebutuhan",
+        "text": "Masukkan jumlah yang Anda perlukan dan tambahkan tautan ke chat di aplikasi pesan apa saja."
+      },
+      "b2": {
+        "title": "Kenalan tahu lebih dulu",
+        "text": "Jika Anda membutuhkan 300 $, pesan akan diterima hingga 300 orang. Mulai dari jabat tangan pertama, lalu yang kedua."
+      },
+      "b3": {
+        "title": "Partisipasi mulai 1 $",
+        "text": "Setiap orang bisa melihat siapa yang menghubungkan mereka dengan Anda, lalu memutuskan sendiri apakah akan ikut dan berapa jumlahnya."
+      },
+      "b4": {
+        "title": "Chat peserta",
+        "text": "Anda bersepakat di chat, lalu peserta mentransfer uang langsung kepada Anda di luar aplikasi."
+      }
+    },
+    "facts": {
+      "title": "Pertanyaan umum",
+      "q1": {
+        "q": "Apa yang bisa saya lakukan sekarang?",
+        "a": "Anda bisa mengonfirmasi siapa saja yang Anda kenal dan melihat siapa yang menghubungkan Anda dengan orang lain. Saat darurat, Anda bisa menyampaikan kebutuhan sendiri atau menanggapi kebutuhan orang lain."
+      },
+      "q2": {
+        "q": "Apakah saya sudah bisa mencari tukang lewat kenalan?",
+        "a": "Belum. Kami ingin agar Anda bisa mencari tukang yang direkomendasikan atau orang yang mau mendukung inisiatif Anda lewat jaringan."
+      },
+      "q3": {
+        "q": "Apakah uang dikirim lewat aplikasi?",
+        "a": "Tidak. Anda saling mentransfer uang secara langsung. Social Organizer tidak menerima atau menyimpan uang. Aplikasi ini gratis dan kode sumbernya terbuka."
+      },
+      "q4": {
+        "q": "Apakah ini asuransi?",
+        "a": "Tidak. Anda tidak perlu membayar di muka. Setiap orang bebas memilih untuk ikut atau tidak. Jadi, Anda mungkin menerima kurang dari yang dibutuhkan atau tidak menerima apa pun."
+      }
+    },
+    "start": {
+      "title": "Cara bergabung ke jaringan",
+      "text": "Buka tautan dari kenalan Anda. Jika belum ada yang mengundang Anda, buat jaringan sendiri.",
+      "qr": "Pindai kode dengan kamera untuk membuka toko aplikasi"
     }
   }
 }
