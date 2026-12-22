@@ -110,6 +110,13 @@ export interface NetworkGraphProps {
   insetTop?: number;
   /** Height in CSS px of the UI laid over the bottom of the canvas. */
   labelInsetBottom?: number;
+  /**
+   * Height in CSS px of the UI over the top and the bottom of the canvas that the picture should be centred
+   * between (the camera's view window shifts; the orbit still turns around what it looks at). Used while no node
+   * is focused; a focused node uses `focusLift`. 0 by default: the picture stays centred on the canvas.
+   */
+  viewInsetTop?: number;
+  viewInsetBottom?: number;
   /** Areas in canvas-relative CSS pixels occupied by UI over the graph. */
   labelExclusions?: readonly GraphLabelExclusion[];
   /** Enforce label bounds and collisions between layout passes, for scenes with changing overlays. */
@@ -1337,6 +1344,8 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
   farRings,
   insetTop = 0,
   labelInsetBottom = 0,
+  viewInsetTop = 0,
+  viewInsetBottom = 0,
   labelExclusions = NO_LABEL_EXCLUSIONS,
   constrainLabelsDuringMotion = false,
   sceneTheme = 'dark',
@@ -1390,6 +1399,8 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
   insetTopRef.current = insetTop;
   const labelInsetRef = useRef(labelInsetBottom);
   labelInsetRef.current = labelInsetBottom;
+  const viewInsetRef = useRef({ top: viewInsetTop, bottom: viewInsetBottom });
+  viewInsetRef.current = { top: viewInsetTop, bottom: viewInsetBottom };
   const labelExclusionsRef = useRef(labelExclusions);
   labelExclusionsRef.current = labelExclusions;
   const constrainLabelsRef = useRef(constrainLabelsDuringMotion);
@@ -2660,10 +2671,15 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
         }
       }
       const persp = cam as THREE.PerspectiveCamera;
-      const liftWant = foc.id ? foc.lift : 0;
+      const el = (fg.renderer() as THREE.WebGLRenderer | undefined)?.domElement;
+      // One view offset for both: a focused node is lifted above its card; otherwise the picture is centred
+      // between the UI over the top and the bottom of the canvas (0 when the caller passes no insets)
+      const inset = viewInsetRef.current;
+      const baseLift = el && el.clientHeight > 0 ? (inset.bottom - inset.top) / (2 * el.clientHeight) : 0;
+      const liftWant = foc.id ? foc.lift : baseLift;
       if (liftWant !== 0 || liftCur !== 0) {
-        liftCur += (liftWant - liftCur) * Math.min(1, dt * 0.006);
-        const el = (fg.renderer() as THREE.WebGLRenderer | undefined)?.domElement;
+        // Reduced motion: the overview centre moves at once (a focused node keeps its glide)
+        liftCur = reducedRef.current && !foc.id ? liftWant : liftCur + (liftWant - liftCur) * Math.min(1, dt * 0.006);
         if (Math.abs(liftCur) < 0.002 && liftWant === 0) {
           liftCur = 0;
           persp.clearViewOffset();

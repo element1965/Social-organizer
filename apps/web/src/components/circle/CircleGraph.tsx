@@ -35,6 +35,9 @@ type CircleGraphProps = {
   insetTop?: number;
   /** Height in CSS px of the UI over the bottom of the canvas. */
   labelInsetBottom?: number;
+  /** UI over the top and bottom of the canvas (CSS px): with nobody focused, the picture is centred between them. */
+  viewInsetTop?: number;
+  viewInsetBottom?: number;
   labelExclusions?: readonly GraphLabelExclusion[];
 };
 
@@ -49,7 +52,7 @@ type CircleGraphProps = {
  * People, or a phone/desktop layout switch) and handed back as `initialView`, which skips the intro fly.
  */
 export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(function CircleGraph(
-  { myId, people, edges, links, highlightPath, impulses, motionPaused, hiddenRings, onNodeTap, dimmed, focusId, focusLift, farRings, insetTop, labelInsetBottom, labelExclusions },
+  { myId, people, edges, links, highlightPath, impulses, motionPaused, hiddenRings, onNodeTap, dimmed, focusId, focusLift, farRings, insetTop, labelInsetBottom, viewInsetTop, viewInsetBottom, labelExclusions },
   ref,
 ) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -142,6 +145,8 @@ export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(funct
             farRings={farRings}
             insetTop={insetTop}
             labelInsetBottom={labelInsetBottom}
+            viewInsetTop={viewInsetTop}
+            viewInsetBottom={viewInsetBottom}
             labelExclusions={labelExclusions}
             constrainLabelsDuringMotion
             showControls={false}
