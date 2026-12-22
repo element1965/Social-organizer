@@ -250,6 +250,9 @@ export function useNetwork(
       const was = covered;
       covered = (y > tops.facts && y < tops.start - screen) || y > tops.end;
       root.toggleAttribute('data-reading', y > tops.facts - screen * 0.4 && y < tops.start - screen * 0.5);
+      // Words move under the header everywhere but on the first screen, on a pinned step and on the last screen
+      const still = y < 4 || Math.abs(y - tops.start) < 4 || stretches.some(({ top, end }) => y >= top && y <= end);
+      root.toggleAttribute('data-passing', !still);
       net.setShown(!covered);
       const story = storyAt(y, screen, stretches, tops.facts);
       // The last step is set while the questions cover the network, so it needs no way there.

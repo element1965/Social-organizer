@@ -11,7 +11,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
-- A new landing: five screens over one live 3D network that looks like the app's own graph, with buttons to the first and the last screen, gentle settling on each step, a pause button, and light and dark themes. The starlings, the photographs and the example people are gone from the landing and How it works.
+- A new landing: five screens over one live 3D network that looks like the app's own graph, with buttons to the first and the last screen, gentle settling on each step, a pause button, and light and dark themes. The network goes dim softly under the header, with no edge through the menu. The starlings, the photographs and the example people are gone from the landing and How it works.
 - The dark theme has a brighter teal for buttons and links, the greys of the graph lean towards teal in both themes, and the logo tile looks the same everywhere.
 - On Add, "Change link" sits in the address itself. The separate "Personal invitations" action is gone.
 

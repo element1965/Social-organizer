@@ -28,6 +28,8 @@
 .home { --scene-glow: var(--paper); }
 .dark .home { --scene-glow: var(--scene-3); }
 .home-scene canvas { display: block; width: 100%; height: 100%; }
+/* Under the header the network goes dim over a long way, so no edge runs through the menu. The words are above this. */
+.home-scene::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) * 2.2); background: linear-gradient(color-mix(in srgb, var(--scene) 94%, transparent), color-mix(in srgb, var(--scene) 82%, transparent) 25%, color-mix(in srgb, var(--scene) 50%, transparent) 52%, color-mix(in srgb, var(--scene) 16%, transparent) 78%, transparent); }
 .home-scene img { position: absolute; inset-block-start: 14%; inset-inline-end: 4%; width: 46%; height: 70%; object-fit: contain; }
 .home .labels span { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .3s var(--ease-out); will-change: transform; }
 .home .labels span.on { opacity: 1; }
@@ -41,7 +43,10 @@
 .home .labels .works small { color: inherit; }
 
 /* ---------- header ---------- */
-.home-top { position: fixed; z-index: 5; inset: 0 0 auto; background: linear-gradient(var(--scene) 55%, transparent); }
+.home-top { position: fixed; z-index: 5; inset: 0 0 auto; }
+/* Hides the words that move under the header; while a step stands still there are none. */
+.home-top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(var(--top) * 1.5); pointer-events: none; background: linear-gradient(var(--scene) 42%, color-mix(in srgb, var(--scene) 78%, transparent) 58%, color-mix(in srgb, var(--scene) 30%, transparent) 80%, transparent); opacity: 0; transition: opacity .25s var(--ease-out); }
+.home[data-passing] .home-top::before { opacity: 1; }
 .home-top .home-wrap { height: var(--top); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .home-top .site-brand { min-width: 44px; min-height: 44px; }
 .home-top .right { display: flex; align-items: center; gap: 8px; }
