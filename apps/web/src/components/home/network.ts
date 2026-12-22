@@ -70,7 +70,7 @@ const COMET = 14;
 const COMMON = /* glsl */ `#version 300 es
 precision highp float;
 uniform float uGrow, uFar, uDim, uWave, uPart, uSeat, uMesh, uKinds, uTime;
-uniform vec2 uYaw, uTilt, uFocal, uShift, uView, uMaskDir, uMask;
+uniform vec2 uYaw, uTilt, uFocal, uShift, uView, uMaskDir, uMask, uLid;
 
 float easeOut(float t) { return 1. - pow(1. - t, 3.); }
 float joined(float level, float rnd) {
@@ -91,9 +91,9 @@ vec3 bend(vec3 a, vec3 b, float t) {
   vec3 d = b - a, c = (a + b) * .5 + .15 * vec3(d.y, -d.x, 0.);
   return mix(mix(a, c, t), mix(c, b, t), t);
 }
+float close(float d) { return smoothstep(.25, 1.1, d); }
 float veil(vec2 ndc, float d) {
-  float side = smoothstep(uMask.x, uMask.y, dot(ndc, uMaskDir));
-  return side * smoothstep(.25, 1.1, d);
+  return smoothstep(uMask.x, uMask.y, dot(ndc, uMaskDir)) * smoothstep(uLid.x, uLid.y, -ndc.y) * close(d);
 }
 /* the far side of the ball steps back into the scene */
 float depth(float d) { return 1. - .78 * smoothstep(-.12, .5, (d - uFar) / uFar); }
@@ -127,7 +127,7 @@ void main() {
   float told = smoothstep(.8, 1., at);
   float flash = exp(-pow((at - 1.15) * 3., 2.));
   float size = level < 1.5 ? mix(.05, .034, uMesh) : level < 2.5 ? .0215 : level < 3.5 ? .0078 : .0085;
-  size *= (1. + .25 * told + flash * .8) * mix(1., level < 1.5 ? 1.1 : 1.9, taking) * mix(1., level < 1.5 ? 1.2 : 1.85, grouped);
+  size *= (1. + .25 * told + flash * .5) * mix(1., level < 1.5 ? 1.1 : 1.9, taking) * mix(1., level < 1.5 ? 1.2 : 1.85, grouped);
   size = mix(size, .055, step(.75, role) * uSeat);
   float px = size * uFocal.y * uView.y / v.z * uScale * (level < 2.5 ? mix(.3, 1., t) : 1.);
 
@@ -236,7 +236,7 @@ void main() {
   vec2 at = (v.xy + uShift) * uView * .5 + vec2(-dir.y, dir.x) * vAcross;
   vAlong = along;
   vTold = uMode < .5 ? clamp(sent(order), -1., 1.) : -1.;
-  vAlpha = alpha * smoothstep(0., .1, t) * depth(v.z) * veil(at / uView * 2., v.z);
+  vAlpha = alpha * smoothstep(0., .1, t) * depth(v.z) * close(v.z);
   gl_Position = min(look(from).z, look(to).z) < .1 ? vec4(2., 2., 2., 1.) : vec4(at / uView * 2., 0., 1.);
 }`;
 
@@ -244,12 +244,16 @@ const LINE_FS = /* glsl */ `#version 300 es
 precision highp float;
 uniform vec3 uLine, uCare;
 uniform float uPart;
+uniform vec2 uView, uMaskDir, uMask, uLid;
 in float vAlong; in float vAcross; in float vHalf; in float vAlpha; in float vTold; in float vCare;
 out vec4 color;
 void main() {
   float cover = 1. - smoothstep(vHalf - .5, vHalf + .5, abs(vAcross));
   float told = vTold > 0. ? step(vAlong, vTold) : 0.;
   float a = cover * mix(vAlpha, max(vAlpha, .5 * (1. - .8 * uPart)) * step(.001, vAlpha), told);
+  // A link is long: it fades under the words where it passes them, not between its two ends.
+  vec2 ndc = gl_FragCoord.xy / uView * 2. - 1.;
+  a *= smoothstep(uMask.x, uMask.y, dot(ndc, uMaskDir)) * smoothstep(uLid.x, uLid.y, -ndc.y);
   color = vec4(mix(uLine, uCare, max(vCare, told)) * a, a);
 }`;
 
@@ -361,6 +365,12 @@ export interface Frame {
   towards: 'left' | 'right' | 'up';
   /** Fade: fully hidden at the first pixel, fully shown at the second, along `towards`. */
   fade: [number, number];
+  /** The same from the top down, under a heading that stands above the network. */
+  lid?: [number, number];
+  /** Where labels may stand. */
+  area: { left: number; right: number; top: number; bottom: number };
+  /** The floating buttons over it. */
+  dock: { left: number; right: number; top: number; bottom: number };
 }
 
 export interface Label {
@@ -369,6 +379,8 @@ export interface Label {
   node: number;
   /** -1 above the person, 1 below, 0 on the side away from you. */
   side: 1 | -1 | 0;
+  /** Stands further out along the line from you to the person. */
+  outward?: boolean;
   /** Story positions at which the label shows. */
   from: number;
   to: number;
@@ -590,6 +602,8 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
   let dirty = true;
   /** Label widths, so a frame never asks the page for its layout. */
   let widths = new WeakMap<HTMLElement, { text: string; width: number; height: number }>();
+  /** When each label was last on. */
+  const left = new WeakMap<HTMLElement, number>();
   let slow = 0;
   let measured = 0;
   const now: Shot = { ...SHOTS[0]! };
@@ -670,6 +684,8 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
     const dir: [number, number] = f.towards === 'up' ? [0, 1] : f.towards === 'right' ? [1, 0] : [-1, 0];
     const fade = f.fade.map((px) => (f.towards === 'up' ? 1 - (px / height) * 2 : ((px / width) * 2 - 1) * dir[0]));
 
+    const lid = f.lid ? f.lid.map((px) => (px / height) * 2 - 1) as [number, number] : [-3, -2];
+
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -695,6 +711,7 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
       gl.uniform2f(loc('uView'), canvas.width, canvas.height);
       gl.uniform2f(loc('uMaskDir'), dir[0], dir[1]);
       gl.uniform2f(loc('uMask'), fade[0]!, fade[1]!);
+      gl.uniform2f(loc('uLid'), lid[0], lid[1]);
       for (const [name, value] of Object.entries(colors)) {
         const at = loc(name);
         if (at) gl.uniform3f(at, ...value);
@@ -775,10 +792,13 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
     gl.drawElements(gl.POINTS, LINES, gl.UNSIGNED_SHORT, 0);
     you();
 
+    const time = performance.now();
     for (const label of labels) {
       const on = story > label.from && story < label.to;
       label.el.classList.toggle('on', on);
-      if (!on && !dirty) continue;
+      // A label that fades out still goes with its person
+      if (on) left.set(label.el, time);
+      else if (!dirty && time - (left.get(label.el) ?? -1e9) > 350) continue;
       const at = locate(label.node, view);
       const side = label.side || (at.y < f.y ? -1 : 1);
       const text = label.el.textContent ?? '';
@@ -787,9 +807,26 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
         box = { text, width: label.el.offsetWidth, height: label.el.offsetHeight };
         widths.set(label.el, box);
       }
-      const half = box.width / 2 + 8;
-      const x = Math.min(width - half, Math.max(half, at.x));
-      label.el.style.transform = `translate3d(${x.toFixed(1)}px, ${(at.y + side * (at.radius * scale + (label.side ? 9 : 16)) - (label.side || side > 0 ? 0 : box.height)).toFixed(1)}px, 0)`;
+      const half = box.width / 2;
+      let x = at.x;
+      // `top` is the edge that touches the person: `side` -1 labels are lifted by their own height in CSS
+      let top = at.y + side * (at.radius * scale + (label.side ? 9 : 16)) - (label.side || side > 0 ? 0 : box.height);
+      if (label.outward) {
+        const away = Math.hypot(at.x - f.x, at.y - f.y) || 1;
+        const ux = (at.x - f.x) / away;
+        const uy = (at.y - f.y) / away;
+        const reach = at.radius * scale + 8 + Math.abs(ux) * half + Math.abs(uy) * box.height * 0.5;
+        x = at.x + ux * reach;
+        top = at.y + uy * reach - box.height / 2;
+      }
+      if (label.side === 0) top = Math.max(f.area.top, Math.min(f.area.bottom - box.height, top));
+      let { left: from, right: to } = f.area;
+      if (top < f.dock.bottom + 6 && top + box.height > f.dock.top - 6) {
+        if (f.dock.left > width / 2) to = Math.min(to, f.dock.left - 8);
+        else from = Math.max(from, f.dock.right + 8);
+      }
+      if (label.node) x = Math.min(to - half, Math.max(from + half, x));
+      label.el.style.transform = `translate3d(${x.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
     }
     onStory?.(story, now.wave);
   }
@@ -828,6 +865,9 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
     const a = SHOTS[i]!;
     const b = SHOTS[i + 1]!;
     for (const key of KEYS) now[key] = key === 'far' ? a.far * Math.pow(b.far / a.far, part) : a[key] + (b[key] - a[key]) * part;
+
+    // The message leaves once the camera has stepped back: up close every person who lights up would be a big ball
+    if (i === 7) now.wave = Math.min(1, Math.max(0, (part - 0.4) / 0.6));
 
     let turning = false;
     let pace = playing ? 0.085 * (1 - now.hold) : 0;

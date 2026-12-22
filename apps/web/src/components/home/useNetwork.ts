@@ -28,8 +28,9 @@ const IDS = Object.keys(STORIES) as StoryId[];
 /** The way in, after the last beat. */
 const LAST = 11;
 
-interface Space { top: number; bottom: number }
-const none: Space = { top: 0, bottom: 1 };
+/** `lid` is where the heading ends: the network fades out under it. */
+interface Space { top: number; bottom: number; lid: number }
+const none: Space = { top: 0, bottom: 1, lid: -400 };
 interface Stretch { first: number; beats: number; top: number; end: number }
 
 /** Scroll position to story position. A section that is not pinned (reduced motion) shows its last beat. */
@@ -89,6 +90,8 @@ export function useNetwork(
     let cardTop = 0;
     /** Where the headline ends, from the side the words are on. */
     let headline = 0;
+    /** The floating buttons, which labels keep clear of. */
+    let dock = { left: 0, right: 0, top: 0, bottom: 0 };
     /** On a phone or an upright tablet: the free height between the heading (or the header) and the words. */
     const spaces: Record<'hero' | StoryId | 'start', Space> = { hero: none, grow: none, together: none, need: none, start: none };
 
@@ -96,10 +99,10 @@ export function useNetwork(
       if (stackedQuery.matches) {
         const at = (space: Space) => {
           const room = Math.min(wide * 0.5, (space.bottom - space.top) / 1.36, screen * 0.36);
-          return { y: space.top + (space.bottom - space.top) * 0.47, room, clear: space.bottom };
+          return { y: space.top + (space.bottom - space.top) * 0.47, room, clear: space.bottom, lid: space.lid };
         };
         const mix = (a: ReturnType<typeof at>, b: ReturnType<typeof at>, t: number) => ({
-          y: a.y + (b.y - a.y) * t, room: a.room + (b.room - a.room) * t, clear: a.clear + (b.clear - a.clear) * t,
+          y: a.y + (b.y - a.y) * t, room: a.room + (b.room - a.room) * t, clear: a.clear + (b.clear - a.clear) * t, lid: a.lid + (b.lid - a.lid) * t,
         });
         let f = at(spaces.hero);
         let before = 0;
@@ -115,7 +118,12 @@ export function useNetwork(
           f.y += moved;
           f.clear += moved;
         }
-        return { x: wide / 2, y: f.y, room: f.room, towards: 'up', fade: [f.clear + screen * 0.02, f.clear - screen * 0.07] };
+        return {
+          x: wide / 2, y: f.y, room: f.room, towards: 'up', fade: [f.clear + screen * 0.02, f.clear - screen * 0.07],
+          lid: [f.lid - 4, f.lid + screen * 0.05],
+          area: { left: 8, right: wide - 8, top: f.lid + 6, bottom: f.clear - 6 },
+          dock,
+        };
       }
       const wrap = Math.min(1280, wide - 96);
       const left = (wide - wrap) / 2;
@@ -135,12 +143,21 @@ export function useNetwork(
       }
       const clear = words - wrap * 0.02 + Math.max(0, headline - words + wrap * 0.02) * first;
       const full = clear + wrap * 0.18;
+      const area = { left: rtl ? 8 : words, right: rtl ? wide - words : wide - 8, top: 0, bottom: screen };
       return rtl
-        ? { x: wide - x, y, room, towards: 'left', fade: [wide - clear, wide - full] }
-        : { x, y, room, towards: 'right', fade: [clear, full] };
+        ? { x: wide - x, y, room, towards: 'left', fade: [wide - clear, wide - full], area, dock }
+        : { x, y, room, towards: 'right', fade: [clear, full], area, dock };
     };
 
-    const net = createNetwork({ canvas, root, frame, onStory: (story, wave) => calls.current.onStory(story, wave) });
+    const net = (() => {
+      try {
+        return createNetwork({ canvas, root, frame, onStory: (story, wave) => calls.current.onStory(story, wave) });
+      } catch (error) {
+        // A driver that refuses a shader must not take the page with it: the still picture stands in.
+        console.warn(error);
+        return null;
+      }
+    })();
     network.current = net;
     calls.current.onReady(net);
     if (!net) return;
@@ -153,15 +170,33 @@ export function useNetwork(
     let rests: number[] = [];
     let idle = 0;
     let gliding = 0;
+    /** Where the current glide ends. */
+    let aim = 0;
     let byTab = false;
 
     const stopGlide = () => {
       cancelAnimationFrame(gliding);
       gliding = 0;
     };
+    const glide = (to: number) => {
+      stopGlide();
+      const y = window.scrollY;
+      const way = to - y;
+      if (Math.abs(way) < 2) return;
+      aim = to;
+      const time = 320 + Math.min(420, Math.abs(way) * 0.8);
+      const began = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - began) / time);
+        window.scrollTo(0, y + way * (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2));
+        gliding = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      gliding = requestAnimationFrame(step);
+    };
     /**
-     * The reader stopped between two steps: finish the step they were heading for. Nothing happens on a step that
-     * already stands, inside questions taller than the screen, or below the way in; any input takes over at once.
+     * The reader stopped between two steps: finish the step they were heading for, once they are clearly on the way.
+     * It never pulls back. Nothing happens on a step that already stands, inside questions taller than the screen,
+     * or below the way in; any input takes over at once.
      */
     const settle = () => {
       const y = window.scrollY;
@@ -172,18 +207,22 @@ export function useNetwork(
       const next = rests.findIndex((rest) => rest > y);
       if (next < 1) return;
       const from = rests[next - 1]!;
-      const share = (y - from) / (rests[next]! - from);
-      const to = share > (down ? 0.22 : 0.78) ? rests[next]! : from;
-      const way = to - y;
-      if (Math.abs(way) < 2) return;
-      const time = 320 + Math.min(420, Math.abs(way) * 0.8);
-      const began = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - began) / time);
-        window.scrollTo(0, y + way * (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2));
-        gliding = t < 1 ? requestAnimationFrame(step) : 0;
-      };
-      gliding = requestAnimationFrame(step);
+      const gap = rests[next]! - from;
+      if ((down ? y - from : rests[next]! - y) > gap * 0.2) glide(down ? rests[next]! : from);
+    };
+    /** Page keys and Space go step by step through the pinned part; a screen at a time they would skip some. */
+    const onPage = (event: KeyboardEvent) => {
+      const space = event.key === ' ';
+      if (!space && event.key !== 'PageDown' && event.key !== 'PageUp') return;
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || motion.current.still) return;
+      if (event.target instanceof Element && event.target.closest('a, button, input, select, textarea, [role="dialog"], [contenteditable]')) return;
+      const up = event.key === 'PageUp' || (space && event.shiftKey);
+      const y = gliding ? aim : window.scrollY;
+      if (y > (stretches[stretches.length - 1]?.end ?? 0) + 2) return;
+      const to = up ? rests.filter((rest) => rest < y - 2).pop() : rests.find((rest) => rest > y + 2);
+      if (to == null) return;
+      event.preventDefault();
+      glide(to);
     };
     const later = () => {
       clearTimeout(idle);
@@ -191,6 +230,7 @@ export function useNetwork(
     };
     const touching = { on: false };
     const onInput = (event: Event) => {
+      if (event.defaultPrevented) return; // a page key, already on its way
       stopGlide();
       byTab = event instanceof KeyboardEvent && event.key === 'Tab';
       touching.on = event.type === 'touchstart';
@@ -198,6 +238,7 @@ export function useNetwork(
       else if (event.type !== 'keydown') later();
     };
     const inputs = ['wheel', 'touchstart', 'touchend', 'touchcancel', 'pointerdown', 'keydown'] as const;
+    window.addEventListener('keydown', onPage);
     for (const name of inputs) window.addEventListener(name, onInput, { passive: true });
 
     const update = (jump = false) => {
@@ -208,6 +249,7 @@ export function useNetwork(
       root.dataset.at = y < screen * 0.5 ? 'first' : y > tops.start - screen * 0.5 ? 'last' : 'between';
       const was = covered;
       covered = (y > tops.facts && y < tops.start - screen) || y > tops.end;
+      root.toggleAttribute('data-reading', y > tops.facts - screen * 0.4 && y < tops.start - screen * 0.5);
       net.setShown(!covered);
       const story = storyAt(y, screen, stretches, tops.facts);
       // The last step is set while the questions cover the network, so it needs no way there.
@@ -215,6 +257,10 @@ export function useNetwork(
       before = story;
     };
     const measure = () => {
+      // A turned phone or a resized window keeps the reader on the same step
+      const y = window.scrollY;
+      const turned = stretches.length > 0 && document.documentElement.clientWidth !== wide && !motion.current.still && y > 0;
+      const was = { story: Math.round(storyAt(y, screen, stretches, tops.facts)), facts: y - tops.facts, start: y - tops.start };
       screen = window.innerHeight;
       wide = document.documentElement.clientWidth;
       const box = (ref: RefObject<HTMLElement | null>) => {
@@ -234,7 +280,16 @@ export function useNetwork(
       };
       rests = [0, ...stretches.flatMap(({ beats, top, end }) => (
         end - top > screen * 0.5 ? Array.from({ length: beats }, (_, i) => top + ((end - top) * (i + REST / 2)) / beats) : [top]
-      )), facts.top, start.top].map(Math.round);
+      )),
+      // Questions taller than the screen are read freely, down to the way in
+      ...(facts.height > screen * 1.02 ? [] : [facts.top, start.top])].map(Math.round);
+      if (turned) {
+        const to = was.start > -screen * 0.5 ? start.top + Math.max(0, was.start)
+          : was.facts > -screen * 0.5 ? facts.top + Math.max(0, was.facts)
+            : rests[Math.min(was.story, LAST - 1)];
+        stopGlide();
+        if (to != null) window.scrollTo(0, to);
+      }
       card = parts.card.current?.getBoundingClientRect() ?? null;
       if (card && !card.width) card = null;
       cardTop = card ? card.top + window.scrollY : 0;
@@ -243,6 +298,7 @@ export function useNetwork(
         return rtl ? wide - r.left : r.right;
       }));
       const header = root.querySelector('header')?.clientHeight ?? 0;
+      dock = root.querySelector('.home-dock')?.getBoundingClientRect() ?? dock;
       const inside = (selector: string, from: 'hero' | StoryId | 'start', heading: boolean) => {
         const section = root.querySelector<HTMLElement>(selector);
         const pin = section?.querySelector<HTMLElement>('.pin') ?? section;
@@ -252,7 +308,7 @@ export function useNetwork(
         const top = heading ? pin.querySelector('h2')!.getBoundingClientRect().bottom - base : header;
         // On a phone the group labels stand above and below the network, so it leaves them a line or two.
         const labels = from === 'together' && wide < 600 ? 30 : 0;
-        spaces[from] = { top: top + labels, bottom: words.getBoundingClientRect().top - base - labels };
+        spaces[from] = { top: top + labels, bottom: words.getBoundingClientRect().top - base - labels, lid: heading ? top : -screen * 0.4 };
       };
       inside('.home-hero', 'hero', false);
       for (const id of IDS) inside(`.home-story.${id}`, id, true);
@@ -275,6 +331,7 @@ export function useNetwork(
       clearTimeout(idle);
       stopGlide();
       for (const name of inputs) window.removeEventListener(name, onInput);
+      window.removeEventListener('keydown', onPage);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', measure);
       document.removeEventListener('visibilitychange', visible);

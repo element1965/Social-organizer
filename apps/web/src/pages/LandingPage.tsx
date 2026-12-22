@@ -133,6 +133,7 @@ export function LandingPage() {
       return {
         el,
         node: name === 'kind' ? network.groups[Number(el.dataset.group)]! : seat >= 0 ? seats[Math.floor((seat * seats.length) / SUMS.length)]! : node[name]!,
+        outward: name === 'sum',
         side: name === 'sum' || name === 'kind' ? 0 : el.classList.contains('ask') ? -1 : 1,
         from: Number(el.dataset.from),
         to: Number(el.dataset.to),
@@ -224,7 +225,7 @@ export function LandingPage() {
         <div className="labels" ref={labels}>
           <span data-label="you" data-from="0.55" data-to="5.5">{t('common.you')}</span>
           <span data-label="asked" data-from="6.6" data-to="10.6" className="ask">{formatIsolatedMoney(NEED_SUM)}</span>
-          <span data-label="asked" data-from="7.2" data-to="8.5" className="reached" ref={told}>{people(NEED_SUM)}</span>
+          <span data-label="asked" data-from="7.42" data-to="8.5" className="reached" ref={told}>{people(NEED_SUM)}</span>
           <span data-label="near" data-from="8.6" data-to="9.4" className="care">{t('home.grow.b2.title')}</span>
           <span data-label="far" data-from="8.6" data-to="9.4" className="care">{t('home.grow.b3.title')}</span>
           {SUMS.map((sum, i) => (
@@ -297,8 +298,8 @@ export function LandingPage() {
         </section>
       </main>
 
-      <nav className="home-dock" aria-label={t('home.start.title')}>
-        <a className="up" href="#top" onClick={leap} aria-label={title} title={title}>
+      <nav className="home-dock" aria-label={t('home.dock.label')}>
+        <a className="up" href="#top" onClick={leap} aria-label={t('home.dock.top')} title={t('home.dock.top')}>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 16V4M4.8 9.2 10 4l5.2 5.2" /></svg>
         </a>
         {still ? null : (
@@ -308,7 +309,7 @@ export function LandingPage() {
             </svg>
           </button>
         )}
-        <a className="qr" href="#start" onClick={leap} aria-label={t('home.start.title')} title={t('home.start.title')}>
+        <a className="qr" href="#start" onClick={leap} aria-label={t('home.dock.end')} title={t('home.dock.end')}>
           <svg className="code" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h2v2M17 12v2.5M12 17h2M17 17h-.1" strokeLinecap="round" /></svg>
           <svg className="down" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3v10M4.8 8 10 13.2 15.2 8M4 17h12" /></svg>
         </a>
