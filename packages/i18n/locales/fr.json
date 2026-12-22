@@ -1536,58 +1536,58 @@
     "replay": "Revoir les conseils",
     "start": {
       "me": {
-        "title": "C’est vous",
-        "text": "Votre réseau commence ici. Les personnes que vous ajoutez apparaîtront autour de vous."
+        "title": "Vous êtes ici",
+        "text": "Votre réseau commence ici. Dans la communauté GoodWill Net, vous pouvez faire des projets avec vos connaissances."
       },
       "potential": {
-        "title": "Le potentiel de votre réseau",
-        "text": "Déplacez le curseur pour voir la taille que votre réseau pourrait atteindre si chacun ajoutait autant de personnes."
+        "title": "Votre réseau peut grandir",
+        "text": "Déplacez le curseur pour voir la taille du réseau si chacun ajoutait autant de connaissances."
       },
       "need": {
         "title": "Besoin",
-        "text": "Vous pourrez annoncer un besoin quand votre réseau comptera 10 personnes, dont 5 que vous connaissez personnellement."
+        "text": "Pour signaler un besoin, il faut 10 personnes dans votre réseau, dont 5 que vous connaissez personnellement."
       },
       "invite": {
         "title": "Votre première invitation",
-        "text": "Touchez « Inviter » pour ajouter une personne que vous connaissez personnellement."
+        "text": "Touchez « Inviter » pour ajouter une connaissance."
       },
       "link": {
         "title": "Un lien par personne",
-        "text": "Touchez « Partager ». Quand la personne aura accepté, confirmez que vous vous connaissez."
+        "text": "Touchez « Partager ». Une fois l’invitation acceptée, confirmez que vous vous connaissez."
       },
       "qr": {
-        "title": "En face à face",
-        "text": "Touchez « Mon QR », montrez le code à la personne à côté de vous, puis confirmez que vous vous connaissez."
+        "title": "En personne",
+        "text": "Touchez « Mon QR » et montrez le code. Confirmez ensuite que vous vous connaissez."
       }
     },
     "joined": {
       "first": {
         "title": "1re poignée de main",
-        "text": "{{name}} et vous avez confirmé que vous vous connaissez personnellement."
+        "text": "Vous et {{name}} avez confirmé vous connaître personnellement. Vous pouvez agir ensemble au sein de GoodWill Net."
       },
       "open": {
         "title": "Tout votre réseau",
-        "text": "Touchez le réseau pour voir toutes les personnes qui s’y trouvent."
+        "text": "Touchez le réseau pour voir tout le monde."
       },
       "rings": {
-        "title": "Les trois premières poignées de main",
-        "text": "Personnes dans chaque poignée de main. {{name}} vous relie à toutes : {{people}} pour l’instant."
+        "title": "Les trois poignées de main",
+        "text": "Voici le nombre de personnes par poignée de main. {{name}} vous relie au reste du réseau. Total : {{people}}."
       },
       "person": {
-        "title": "Qui vous relie",
-        "text": "Touchez une personne pour voir qui vous relie l’un à l’autre."
+        "title": "Qui vous relie ?",
+        "text": "Touchez une personne pour voir quelles connaissances vous relient."
       },
       "events": {
         "title": "Événements",
-        "text": "Les nouveaux besoins apparaissent ici. Vous décidez à chaque fois de participer ou non."
+        "text": "Les nouveaux besoins s’affichent ici. À vous de décider si vous participez."
       },
       "intention": {
         "title": "Mon intention",
-        "text": "Choisissez dans votre profil un montant proposé quand vous participez. Vous restez libre à chaque fois."
+        "text": "Dans « Profil », choisissez le montant prérempli dans le formulaire de participation. Cela ne vous engage à rien."
       },
       "add": {
         "title": "Ajouter",
-        "text": "Touchez « Ajouter » pour inviter des personnes que vous connaissez. Elles entreront dans le réseau grâce à vous."
+        "text": "Touchez « Ajouter » pour inviter vos connaissances à rejoindre le réseau par votre intermédiaire."
       }
     }
   },

@@ -1519,11 +1519,11 @@
     "start": {
       "me": {
         "title": "This is you",
-        "text": "Your network starts here. The people you add will appear around you."
+        "text": "Your network starts here. GoodWill Net is a community where you and people you know can work together."
       },
       "potential": {
         "title": "Your network's potential",
-        "text": "Drag the slider to see how large your network could grow if everyone added that many."
+        "text": "Drag the slider to see how large your network could grow if everyone added that many people."
       },
       "need": {
         "title": "Need",
@@ -1539,13 +1539,13 @@
       },
       "qr": {
         "title": "In person",
-        "text": "Tap “My QR”, show the code to the person next to you, then confirm the acquaintance."
+        "text": "Tap “My QR” and show them the code. Then confirm that you know each other."
       }
     },
     "joined": {
       "first": {
         "title": "1st handshake",
-        "text": "You and {{name}} have both confirmed that you know each other in person."
+        "text": "You and {{name}} confirmed you know each other in person. You can now work together in the GoodWill Net community."
       },
       "open": {
         "title": "Your full network",
@@ -1553,7 +1553,7 @@
       },
       "rings": {
         "title": "The first three handshakes",
-        "text": "People in each handshake. {{name}} connects you to all of them: {{people}} so far."
+        "text": "See how many people are in each handshake. {{name}} connects you to the rest of your network ({{people}} in all)."
       },
       "person": {
         "title": "Who connects you",
@@ -1565,7 +1565,7 @@
       },
       "intention": {
         "title": "My intention",
-        "text": "Set a default amount in your profile. You’re still free to decide each time."
+        "text": "In “Profile”, set a default amount for the Participation form. You’re still free to decide each time."
       },
       "add": {
         "title": "Add",

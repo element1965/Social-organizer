@@ -1531,63 +1531,63 @@
   },
   "guide": {
     "next": "Înainte",
-    "skip": "Treci peste",
+    "skip": "Omite",
     "done": "Am înțeles",
-    "replay": "Arată din nou indicațiile",
+    "replay": "Arată din nou sfaturile",
     "start": {
       "me": {
-        "title": "Acesta ești tu",
-        "text": "Rețeaua ta începe aici. Oamenii pe care îi adaugi vor apărea în jurul tău."
+        "title": "Aici ești tu",
+        "text": "Aici începe rețeaua ta. În comunitatea GoodWill Net poți face planuri împreună cu oamenii pe care îi cunoști."
       },
       "potential": {
         "title": "Potențialul rețelei tale",
-        "text": "Mută cursorul și vezi cât de mare poate deveni rețeaua dacă fiecare adaugă atâția oameni."
+        "text": "Mișcă glisorul ca să vezi cât ar crește rețeaua dacă fiecare ar adăuga atâtea cunoștințe."
       },
       "need": {
         "title": "Nevoie",
-        "text": "Poți anunța o nevoie când rețeaua ta are 10 oameni, dintre care 5 pe care îi cunoști personal."
+        "text": "Poți anunța o nevoie când ai 10 persoane în rețea și cunoști personal cel puțin 5 dintre ele."
       },
       "invite": {
-        "title": "Prima ta invitație",
-        "text": "Atinge „Invită” ca să adaugi pe cineva pe care îl cunoști personal."
+        "title": "Prima invitație",
+        "text": "Apasă pe «Invită» ca să adaugi o persoană cunoscută personal."
       },
       "link": {
-        "title": "Un link, o persoană",
-        "text": "Atinge „Distribuie”. După ce persoana acceptă, confirmă că vă cunoașteți."
+        "title": "Un link de persoană",
+        "text": "Apasă pe «Distribuie». Când cealaltă persoană acceptă invitația, confirmă că vă cunoașteți."
       },
       "qr": {
-        "title": "Față în față",
-        "text": "Atinge „QR-ul meu”, arată codul persoanei de lângă tine, apoi confirmă cunoștința."
+        "title": "Când vă întâlniți",
+        "text": "Apasă pe «QR-ul meu» și arată codul celeilalte persoane. Apoi confirmă că vă cunoașteți."
       }
     },
     "joined": {
       "first": {
         "title": "prima strângere de mână",
-        "text": "Tu și {{name}} ați confirmat că vă cunoașteți personal."
+        "text": "Tu și {{name}} ați confirmat că vă cunoașteți personal. Acum puteți lucra împreună în comunitatea GoodWill Net."
       },
       "open": {
         "title": "Toată rețeaua ta",
-        "text": "Atinge rețeaua ca să vezi pe toată lumea."
+        "text": "Apasă ca să vezi pe toată lumea din rețea."
       },
       "rings": {
-        "title": "Primele trei strângeri de mână",
-        "text": "Oameni în fiecare strângere de mână. {{name}} te leagă de toți: {{people}} până acum."
+        "title": "Trei strângeri de mână",
+        "text": "Aici vezi câte persoane sunt la fiecare strângere de mână. {{name}} te leagă de restul rețelei. Total: {{people}}."
       },
       "person": {
         "title": "Cine vă leagă",
-        "text": "Atinge orice persoană ca să vezi cine vă leagă."
+        "text": "Apasă pe o persoană ca să vezi ce cunoștințe vă leagă."
       },
       "events": {
         "title": "Evenimente",
-        "text": "Aici apar nevoile noi. De fiecare dată tu decizi dacă participi."
+        "text": "Aici apar nevoile noi. De fiecare dată, tu decizi dacă participi."
       },
       "intention": {
         "title": "Intenția mea",
-        "text": "Alege în profil o sumă care apare când participi. Rămâi liber să decizi de fiecare dată."
+        "text": "În «Profil», alege suma care va apărea în formularul de participare. Nu te obligă la nimic."
       },
       "add": {
         "title": "Adaugă",
-        "text": "Atinge „Adaugă” ca să inviți oameni pe care îi cunoști. Vor intra în rețea prin tine."
+        "text": "Apasă pe «Adaugă» ca să inviți persoane cunoscute. Vor intra în rețea prin tine."
       }
     }
   },

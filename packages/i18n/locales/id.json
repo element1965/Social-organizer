@@ -1494,64 +1494,64 @@
     "haveTelegramLink": "Pernah memakai Social Organizer lewat Telegram? Hubungkan"
   },
   "guide": {
-    "next": "Berikutnya",
+    "next": "Lanjut",
     "skip": "Lewati",
     "done": "Mengerti",
-    "replay": "Tampilkan petunjuk lagi",
+    "replay": "Tampilkan lagi petunjuk",
     "start": {
       "me": {
         "title": "Ini Anda",
-        "text": "Jaringan Anda dimulai di sini. Orang yang Anda tambahkan akan muncul di sekitar Anda."
+        "text": "Jaringan Anda dimulai di sini. Di komunitas GoodWill Net, Anda bisa membuat rencana bersama kenalan Anda."
       },
       "potential": {
         "title": "Potensi jaringan Anda",
-        "text": "Geser penggeser untuk melihat seberapa besar jaringan Anda jika setiap orang menambahkan sebanyak itu."
+        "text": "Geser untuk melihat seberapa besar jaringan Anda jika setiap orang menambahkan kenalan sebanyak itu."
       },
       "need": {
         "title": "Kebutuhan",
-        "text": "Anda dapat menyampaikan kebutuhan setelah jaringan berisi 10 orang, termasuk 5 yang Anda kenal secara pribadi."
+        "text": "Untuk menyampaikan kebutuhan, perlu 10 orang dalam jaringan, termasuk 5 yang Anda kenal langsung."
       },
       "invite": {
-        "title": "Undangan pertama Anda",
-        "text": "Ketuk “Undang” untuk menambahkan orang yang Anda kenal secara pribadi."
+        "title": "Undangan pertama",
+        "text": "Ketuk “Undang” untuk menambahkan orang yang Anda kenal langsung."
       },
       "link": {
-        "title": "Satu tautan, satu orang",
-        "text": "Ketuk “Bagikan”. Setelah orang itu menerima, konfirmasikan bahwa kalian saling kenal."
+        "title": "Satu tautan per orang",
+        "text": "Ketuk “Bagikan”. Setelah undangan diterima, konfirmasikan bahwa Anda berdua saling kenal."
       },
       "qr": {
         "title": "Saat bertemu",
-        "text": "Ketuk “QR saya”, tunjukkan kode kepada orang di sebelah Anda, lalu konfirmasikan perkenalan."
+        "text": "Ketuk “QR saya” dan tunjukkan kodenya kepada orang itu. Lalu konfirmasikan bahwa Anda saling kenal."
       }
     },
     "joined": {
       "first": {
         "title": "Jabat tangan ke-1",
-        "text": "Anda dan {{name}} sudah mengonfirmasi bahwa kalian saling kenal secara pribadi."
+        "text": "Anda dan {{name}} sudah mengonfirmasi bahwa Anda saling kenal. Kini Anda bisa bekerja sama di komunitas GoodWill Net."
       },
       "open": {
         "title": "Seluruh jaringan Anda",
-        "text": "Ketuk jaringan untuk melihat semua orang di dalamnya."
+        "text": "Ketuk untuk melihat semua orang di jaringan Anda."
       },
       "rings": {
         "title": "Tiga jabat tangan pertama",
-        "text": "Jumlah orang di setiap jabat tangan. {{name}} menghubungkan Anda dengan mereka semua: {{people}} sejauh ini."
+        "text": "Lihat jumlah orang di tiap jabat tangan. {{name}} menghubungkan Anda dengan yang lain. Total: {{people}} orang."
       },
       "person": {
-        "title": "Siapa yang menghubungkan",
-        "text": "Ketuk siapa saja untuk melihat orang yang menghubungkan kalian berdua."
+        "title": "Siapa yang menghubungkan?",
+        "text": "Ketuk seseorang untuk melihat siapa yang menghubungkan Anda berdua."
       },
       "events": {
         "title": "Peristiwa",
-        "text": "Kebutuhan baru muncul di sini. Setiap kali, Anda yang memutuskan apakah ikut serta."
+        "text": "Kebutuhan baru muncul di sini. Setiap kali, Anda sendiri yang memutuskan apakah akan ikut."
       },
       "intention": {
         "title": "Niat saya",
-        "text": "Tetapkan di profil jumlah yang muncul saat Anda ikut serta. Anda tetap bebas memutuskan setiap kali."
+        "text": "Di “Profil”, pilih nominal yang otomatis terisi di formulir partisipasi. Pilihan ini tidak mengikat Anda."
       },
       "add": {
         "title": "Tambah",
-        "text": "Ketuk “Tambah” untuk mengundang orang yang Anda kenal. Mereka masuk ke jaringan melalui Anda."
+        "text": "Ketuk “Tambah” untuk mengundang kenalan Anda. Mereka akan bergabung ke jaringan lewat Anda."
       }
     }
   },

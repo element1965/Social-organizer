@@ -1497,61 +1497,61 @@
     "next": "Tiếp",
     "skip": "Bỏ qua",
     "done": "Đã hiểu",
-    "replay": "Xem lại các gợi ý",
+    "replay": "Xem lại hướng dẫn",
     "start": {
       "me": {
         "title": "Đây là bạn",
-        "text": "Mạng lưới của bạn bắt đầu từ đây. Những người bạn thêm sẽ xuất hiện quanh bạn."
+        "text": "Mạng lưới của bạn bắt đầu từ đây. Trong cộng đồng GoodWill Net, bạn có thể cùng người quen lên kế hoạch."
       },
       "potential": {
-        "title": "Tiềm năng mạng lưới của bạn",
-        "text": "Kéo thanh trượt để xem mạng lưới có thể lớn đến đâu nếu ai cũng thêm chừng ấy người."
+        "title": "Mạng lưới của bạn",
+        "text": "Kéo thanh trượt để xem mạng lưới có thể lớn đến đâu nếu ai cũng thêm từng ấy người quen."
       },
       "need": {
         "title": "Nhu cầu",
-        "text": "Bạn có thể thông báo nhu cầu khi mạng lưới có 10 người, trong đó có 5 người bạn quen trực tiếp."
+        "text": "Bạn có thể thông báo nhu cầu khi mạng lưới có 10 người, trong đó ít nhất 5 người bạn quen ngoài đời."
       },
       "invite": {
         "title": "Lời mời đầu tiên",
-        "text": "Chạm «Mời» để thêm một người bạn quen trực tiếp."
+        "text": "Nhấn “Mời” để thêm một người bạn quen ngoài đời."
       },
       "link": {
-        "title": "Mỗi liên kết cho một người",
-        "text": "Chạm «Chia sẻ». Khi người đó chấp nhận, hãy xác nhận hai bạn quen nhau."
+        "title": "Mỗi người một liên kết",
+        "text": "Nhấn “Chia sẻ”. Khi người kia nhận lời mời, hãy xác nhận hai người quen nhau."
       },
       "qr": {
-        "title": "Khi gặp mặt",
-        "text": "Chạm «QR của tôi», đưa mã cho người bên cạnh xem, rồi xác nhận việc quen nhau."
+        "title": "Khi gặp nhau",
+        "text": "Nhấn “QR của tôi” và cho người kia xem mã. Sau đó, xác nhận hai người quen nhau."
       }
     },
     "joined": {
       "first": {
         "title": "Cái bắt tay thứ 1",
-        "text": "Bạn và {{name}} đã xác nhận là quen nhau trực tiếp."
+        "text": "Bạn và {{name}} đã xác nhận mình quen nhau ngoài đời. Giờ hai người có thể hợp tác trong cộng đồng GoodWill Net."
       },
       "open": {
         "title": "Toàn bộ mạng lưới",
-        "text": "Chạm vào mạng lưới để xem tất cả mọi người."
+        "text": "Nhấn để xem tất cả mọi người trong mạng lưới."
       },
       "rings": {
         "title": "Ba cái bắt tay đầu tiên",
-        "text": "Số người ở mỗi cái bắt tay. {{name}} kết nối bạn với tất cả: đến nay là {{people}}."
+        "text": "Đây là số người ở mỗi lần bắt tay. {{name}} kết nối bạn với những người còn lại. Tổng cộng có {{people}} người."
       },
       "person": {
-        "title": "Ai kết nối hai bạn",
-        "text": "Chạm vào bất kỳ ai để xem những người kết nối hai bạn."
+        "title": "Ai kết nối hai người?",
+        "text": "Nhấn vào một người để xem những người quen nào kết nối hai người."
       },
       "events": {
         "title": "Sự kiện",
-        "text": "Nhu cầu mới xuất hiện ở đây. Mỗi lần, bạn tự quyết định có tham gia hay không."
+        "text": "Các nhu cầu mới hiện ở đây. Mỗi lần, bạn tự quyết định có tham gia hay không."
       },
       "intention": {
         "title": "Dự định của tôi",
-        "text": "Đặt trong hồ sơ số tiền hiện sẵn khi bạn tham gia. Mỗi lần bạn vẫn tự quyết định."
+        "text": "Trong “Hồ sơ”, chọn số tiền sẽ được điền sẵn vào mẫu đăng ký tham gia. Bạn vẫn tự quyết định mỗi lần."
       },
       "add": {
         "title": "Thêm",
-        "text": "Chạm «Thêm» để mời người bạn quen. Họ sẽ vào mạng lưới qua bạn."
+        "text": "Nhấn “Thêm” để mời người quen. Họ sẽ tham gia mạng lưới qua bạn."
       }
     }
   },

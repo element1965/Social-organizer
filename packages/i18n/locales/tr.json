@@ -1513,63 +1513,63 @@
   },
   "guide": {
     "next": "İleri",
-    "skip": "Geç",
+    "skip": "Atla",
     "done": "Anladım",
-    "replay": "İpuçlarını yeniden göster",
+    "replay": "İpuçlarını tekrar göster",
     "start": {
       "me": {
         "title": "Bu sizsiniz",
-        "text": "Ağınız burada başlar. Eklediğiniz kişiler çevrenizde görünür."
+        "text": "Ağınız burada başlar. GoodWill Net topluluğunda tanıdıklarınızla birlikte plan yapabilirsiniz."
       },
       "potential": {
         "title": "Ağınızın potansiyeli",
-        "text": "Kaydırıcıyı hareket ettirin ve herkes bu kadar kişi eklerse ağınızın ne kadar büyüyebileceğini görün."
+        "text": "Kaydırıcıyı hareket ettirin. Herkes bu kadar tanıdığını eklerse ağınızın ne kadar büyüyebileceğini görün."
       },
       "need": {
         "title": "İhtiyaç",
-        "text": "Ağınızda 10 kişi olunca ve 5’ini şahsen tanıyorsanız ihtiyaç bildirebilirsiniz."
+        "text": "Ağınızda en az 10 kişi olduğunda ve en az 5’ini şahsen tanıdığınızda ihtiyacınızı bildirebilirsiniz."
       },
       "invite": {
         "title": "İlk davetiniz",
-        "text": "Şahsen tanıdığınız birini eklemek için «Davet et» düğmesine dokunun."
+        "text": "Şahsen tanıdığınız birini eklemek için “Davet et” düğmesine dokunun."
       },
       "link": {
-        "title": "Her kişiye bir bağlantı",
-        "text": "«Paylaş» düğmesine dokunun. Kişi kabul edince tanıştığınızı onaylayın."
+        "title": "Kişi başına tek bağlantı",
+        "text": "“Paylaş” düğmesine dokunun. Davet kabul edilince birbirinizi tanıdığınızı onaylayın."
       },
       "qr": {
         "title": "Yüz yüze",
-        "text": "«QR'ım» düğmesine dokunun, kodu yanınızdaki kişiye gösterin, sonra tanışıklığı onaylayın."
+        "text": "“QR'ım” düğmesine dokunup kodu gösterin. Sonra birbirinizi tanıdığınızı onaylayın."
       }
     },
     "joined": {
       "first": {
         "title": "1. tokalaşma",
-        "text": "Siz ve {{name}}, birbirinizi şahsen tanıdığınızı onayladınız."
+        "text": "Siz ve {{name}} birbirinizi şahsen tanıdığınızı onayladınız. Artık GoodWill Net topluluğunda birlikte çalışabilirsiniz."
       },
       "open": {
-        "title": "Ağınızın tamamı",
-        "text": "Ağdaki herkesi görmek için ağa dokunun."
+        "title": "Tüm ağınız",
+        "text": "Ağınızdaki herkesi görmek için dokunun."
       },
       "rings": {
         "title": "İlk üç tokalaşma",
-        "text": "Her tokalaşmadaki kişi sayısı. Sizi hepsine {{name}} bağlıyor: şimdilik {{people}}."
+        "text": "Burada her tokalaşmadaki kişi sayısını görürsünüz. Diğer kişilerle bağlantınızı {{name}} sağlıyor. Toplam: {{people}}."
       },
       "person": {
-        "title": "Sizi kim bağlıyor",
-        "text": "İkinizi bağlayan kişileri görmek için birine dokunun."
+        "title": "Sizi kim bağlıyor?",
+        "text": "Bir kişiye dokunarak sizi birbirinize bağlayan tanıdıkları görebilirsiniz."
       },
       "events": {
         "title": "Olaylar",
-        "text": "Yeni ihtiyaçlar burada görünür. Katılıp katılmamaya her seferinde siz karar verirsiniz."
+        "text": "Yeni ihtiyaçlar burada görünür. Her defasında katılıp katılmamaya siz karar verirsiniz."
       },
       "intention": {
         "title": "Niyetim",
-        "text": "Profilinizde, katılırken hazır gelecek bir tutar belirleyin. Yine de her seferinde siz karar verirsiniz."
+        "text": "“Profil” bölümünde katılım formunda hazır gelecek tutarı seçin. Bu seçim sizi bağlamaz."
       },
       "add": {
         "title": "Ekle",
-        "text": "Tanıdıklarınızı davet etmek için «Ekle» düğmesine dokunun. Ağa sizin aracılığınızla katılırlar."
+        "text": "Tanıdıklarınızı davet etmek için “Ekle” düğmesine dokunun. Ağa sizin aracılığınızla katılırlar."
       }
     }
   },

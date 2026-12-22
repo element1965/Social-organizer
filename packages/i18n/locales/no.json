@@ -1514,62 +1514,62 @@
   "guide": {
     "next": "Neste",
     "skip": "Hopp over",
-    "done": "Skjønner",
+    "done": "Forstått",
     "replay": "Vis tipsene igjen",
     "start": {
       "me": {
         "title": "Dette er deg",
-        "text": "Nettverket ditt starter her. De du legger til, dukker opp rundt deg."
+        "text": "Nettverket ditt begynner her. I fellesskapet GoodWill Net kan du legge planer sammen med folk du kjenner."
       },
       "potential": {
         "title": "Nettverkets potensial",
-        "text": "Dra i glidebryteren og se hvor stort nettverket kan bli hvis alle legger til så mange."
+        "text": "Flytt glidebryteren og se hvor stort nettverket kan bli hvis alle legger til så mange de kjenner."
       },
       "need": {
         "title": "Behov",
-        "text": "Du kan melde et behov når nettverket har 10 personer, og du kjenner 5 av dem personlig."
+        "text": "Du kan melde et behov når du har 10 personer i nettverket og kjenner minst 5 av dem personlig."
       },
       "invite": {
         "title": "Din første invitasjon",
         "text": "Trykk på «Inviter» for å legge til noen du kjenner personlig."
       },
       "link": {
-        "title": "Én person per lenke",
-        "text": "Trykk på «Del». Når personen har godtatt, bekrefter du at dere kjenner hverandre."
+        "title": "Én lenke per person",
+        "text": "Trykk på «Del». Når den andre har takket ja, bekrefter du at dere kjenner hverandre."
       },
       "qr": {
-        "title": "Ansikt til ansikt",
-        "text": "Trykk på «Min QR», vis koden til personen ved siden av deg, og bekreft bekjentskapet."
+        "title": "Når dere møtes",
+        "text": "Trykk på «Min QR» og vis koden til den andre. Bekreft så at dere kjenner hverandre."
       }
     },
     "joined": {
       "first": {
         "title": "1. håndtrykk",
-        "text": "Du og {{name}} har bekreftet at dere kjenner hverandre personlig."
+        "text": "Du og {{name}} har bekreftet at dere kjenner hverandre personlig. Nå kan dere samarbeide i fellesskapet GoodWill Net."
       },
       "open": {
         "title": "Hele nettverket ditt",
-        "text": "Trykk på nettverket for å se alle i det."
+        "text": "Trykk for å se alle i nettverket ditt."
       },
       "rings": {
         "title": "De tre første håndtrykkene",
-        "text": "Antall personer i hvert håndtrykk. {{name}} knytter deg til alle: {{people}} så langt."
+        "text": "Her ser du antall personer per håndtrykk. {{name}} knytter deg til resten av nettverket. Totalt: {{people}}."
       },
       "person": {
-        "title": "Hvem knytter dere sammen",
+        "title": "Hvem knytter dere sammen?",
         "text": "Trykk på en person for å se hvem som knytter dere sammen."
       },
       "events": {
         "title": "Hendelser",
-        "text": "Nye behov vises her. Du bestemmer hver gang om du vil delta."
+        "text": "Her ser du nye behov. Du velger selv om du vil delta hver gang."
       },
       "intention": {
         "title": "Min intensjon",
-        "text": "Velg et beløp i profilen som foreslås når du deltar. Du bestemmer fortsatt selv hver gang."
+        "text": "Under «Profil» velger du et beløp som fylles ut på forhånd i skjemaet for deltakelse. Det er uforpliktende."
       },
       "add": {
         "title": "Legg til",
-        "text": "Trykk på «Legg til» for å invitere noen du kjenner. De blir med i nettverket gjennom deg."
+        "text": "Trykk på «Legg til» for å invitere folk du kjenner. De blir med i nettverket via deg."
       }
     }
   },

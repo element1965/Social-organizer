@@ -1519,57 +1519,57 @@
     "start": {
       "me": {
         "title": "Dit ben jij",
-        "text": "Je netwerk begint hier. De mensen die je toevoegt, verschijnen om je heen."
+        "text": "Hier begint je netwerk. In de gemeenschap van GoodWill Net kun je samen met bekenden plannen maken."
       },
       "potential": {
-        "title": "Het potentieel van je netwerk",
-        "text": "Verschuif de regelaar en zie hoe groot je netwerk kan worden als iedereen er zoveel toevoegt."
+        "title": "Hoe je netwerk kan groeien",
+        "text": "Verschuif de regelaar om te zien hoe groot je netwerk kan worden als iedereen zoveel bekenden toevoegt."
       },
       "need": {
         "title": "Behoefte",
-        "text": "Je kunt een behoefte melden zodra je netwerk 10 mensen telt, van wie je er 5 persoonlijk kent."
+        "text": "Je kunt een behoefte melden zodra je netwerk 10 mensen telt van wie je er minstens 5 persoonlijk kent."
       },
       "invite": {
         "title": "Je eerste uitnodiging",
         "text": "Tik op “Uitnodigen” om iemand toe te voegen die je persoonlijk kent."
       },
       "link": {
-        "title": "Eén link, één persoon",
-        "text": "Tik op “Delen”. Bevestig na het accepteren dat jullie elkaar kennen."
+        "title": "Eén link per persoon",
+        "text": "Tik op “Delen”. Bevestig dat jullie elkaar kennen zodra de ander de uitnodiging aanneemt."
       },
       "qr": {
         "title": "Als je elkaar ziet",
-        "text": "Tik op “Mijn QR”, laat de code zien aan de persoon naast je en bevestig dan de kennismaking."
+        "text": "Tik op “Mijn QR” en laat de ander de code zien. Bevestig daarna dat jullie elkaar kennen."
       }
     },
     "joined": {
       "first": {
         "title": "1e handdruk",
-        "text": "Jij en {{name}} hebben bevestigd dat jullie elkaar persoonlijk kennen."
+        "text": "Jij en {{name}} hebben bevestigd dat jullie elkaar kennen. In GoodWill Net kunnen jullie nu samen iets ondernemen."
       },
       "open": {
         "title": "Je hele netwerk",
-        "text": "Tik op het netwerk om iedereen te zien."
+        "text": "Tik om iedereen in je netwerk te zien."
       },
       "rings": {
         "title": "De eerste drie handdrukken",
-        "text": "Mensen in elke handdruk. {{name}} verbindt je met iedereen: {{people}} tot nu toe."
+        "text": "Je ziet het aantal mensen per handdruk. {{name}} verbindt je met de rest van je netwerk. Totaal: {{people}}."
       },
       "person": {
         "title": "Wie jullie verbindt",
-        "text": "Tik op iemand om te zien wie jullie verbindt."
+        "text": "Tik op iemand om te zien welke bekenden jullie met elkaar verbinden."
       },
       "events": {
         "title": "Gebeurtenissen",
-        "text": "Hier verschijnen nieuwe behoeften. Je beslist elke keer zelf of je deelneemt."
+        "text": "Hier zie je nieuwe behoeften. Je kiest elke keer zelf of je meedoet."
       },
       "intention": {
         "title": "Mijn intentie",
-        "text": "Kies in je profiel een bedrag dat bij deelname klaarstaat. Je beslist nog steeds elke keer zelf."
+        "text": "Kies onder “Profiel” een bedrag dat alvast op het deelnameformulier komt te staan. Je zit nergens aan vast."
       },
       "add": {
         "title": "Toevoegen",
-        "text": "Tik op “Toevoegen” om bekenden uit te nodigen. Zij komen via jou in het netwerk."
+        "text": "Tik op “Toevoegen” om bekenden uit te nodigen. Via jou komen ze in het netwerk."
       }
     }
   },

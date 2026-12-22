@@ -1548,64 +1548,64 @@
     "haveTelegramLink": "Už jste se přihlašovali přes Telegram? Propojte ho"
   },
   "guide": {
-    "next": "Dál",
+    "next": "Další",
     "skip": "Přeskočit",
     "done": "Rozumím",
-    "replay": "Ukázat nápovědu znovu",
+    "replay": "Znovu zobrazit tipy",
     "start": {
       "me": {
-        "title": "Tohle jste vy",
-        "text": "Tady začíná vaše síť. Kolem vás se objeví lidé, které přidáte."
+        "title": "To jste vy",
+        "text": "Tady začíná vaše síť. V komunitě GoodWill Net můžete se známými plánovat, co společně podniknete."
       },
       "potential": {
         "title": "Potenciál vaší sítě",
-        "text": "Posuňte jezdec a podívejte se, jak může síť vyrůst, když každý přidá tolik lidí."
+        "text": "Posuňte jezdec a podívejte se, jak velká by síť byla, kdyby každý přidal tolik známých."
       },
       "need": {
         "title": "Potřeba",
-        "text": "Potřebu můžete oznámit, až bude v síti 10 lidí, z toho 5, které znáte osobně."
+        "text": "Potřebu můžete oznámit, když máte v síti alespoň 10 lidí a nejméně 5 z nich znáte osobně."
       },
       "invite": {
         "title": "První pozvánka",
-        "text": "Klepněte na „Pozvat“ a přidejte někoho, koho znáte osobně."
+        "text": "Klepněte na „Pozvat“ a přidejte někoho, koho osobně znáte."
       },
       "link": {
-        "title": "Jeden odkaz, jeden člověk",
-        "text": "Klepněte na „Sdílet“. Až člověk pozvání přijme, potvrďte, že se znáte."
+        "title": "Jeden odkaz na osobu",
+        "text": "Klepněte na „Sdílet“. Až druhá osoba pozvánku přijme, potvrďte, že se znáte."
       },
       "qr": {
         "title": "Při setkání",
-        "text": "Klepněte na „Můj QR“ a ukažte kód člověku vedle vás. Potom známost potvrďte."
+        "text": "Klepněte na „Můj QR“ a ukažte kód druhé osobě. Pak potvrďte, že se znáte."
       }
     },
     "joined": {
       "first": {
         "title": "1. podání ruky",
-        "text": "Vy a {{name}} jste potvrdili, že se znáte osobně."
+        "text": "Vy i {{name}} máte potvrzeno, že se osobně znáte. V komunitě GoodWill Net teď můžete něco podniknout společně."
       },
       "open": {
         "title": "Celá síť",
-        "text": "Klepněte na síť a uvidíte ji celou."
+        "text": "Klepnutím na síť zobrazíte všechny, kdo do ní patří."
       },
       "rings": {
         "title": "První tři podání ruky",
-        "text": "Počet lidí v každém podání ruky. Zatím celkem {{people}} a spojuje vás s nimi {{name}}."
+        "text": "Tady vidíte počty lidí podle podání ruky. S ostatními vás spojuje {{name}}. Celkem lidí: {{people}}."
       },
       "person": {
         "title": "Kdo vás spojuje",
-        "text": "Klepněte na kohokoli a uvidíte řetězec známých mezi vámi."
+        "text": "Klepněte na někoho v síti a uvidíte, kteří známí vás spojují."
       },
       "events": {
         "title": "Události",
-        "text": "Tady uvidíte nové potřeby. Pokaždé se sami rozhodnete, jestli se zapojíte."
+        "text": "Tady se zobrazují nové potřeby. Pokaždé se rozhodnete, zda se zapojíte."
       },
       "intention": {
         "title": "Můj záměr",
-        "text": "V profilu nastavte částku, která se předvyplní při účasti. Pokaždé se můžete rozhodnout jinak."
+        "text": "V části „Profil“ nastavte částku, která se předvyplní ve formuláři účasti. K ničemu vás to nezavazuje."
       },
       "add": {
         "title": "Přidat",
-        "text": "Klepněte na „Přidat“ a pozvěte lidi, které znáte. Do sítě vstoupí přes vás."
+        "text": "Klepněte na „Přidat“ a pozvěte své známé. Přes vás se připojí k síti."
       }
     }
   },

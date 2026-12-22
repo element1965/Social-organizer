@@ -1533,61 +1533,61 @@
     "next": "Siguiente",
     "skip": "Omitir",
     "done": "Entendido",
-    "replay": "Ver las indicaciones otra vez",
+    "replay": "Volver a ver los consejos",
     "start": {
       "me": {
-        "title": "Este es usted",
-        "text": "Su red empieza aquí. A su alrededor aparecerán las personas que añada."
+        "title": "Aquí está usted",
+        "text": "Aquí empieza su red. En la comunidad GoodWill Net puede hacer planes con personas que conoce."
       },
       "potential": {
         "title": "El potencial de su red",
-        "text": "Mueva el control para ver cuánto podría crecer su red si cada persona añadiera a tantas."
+        "text": "Mueva el control para ver cuánto crecería su red si cada persona añadiera a tantos conocidos."
       },
       "need": {
         "title": "Necesidad",
-        "text": "Podrá comunicar una necesidad cuando su red tenga 10 personas, incluidas 5 que conozca en persona."
+        "text": "Puede comunicar una necesidad cuando su red tenga 10 personas y conozca en persona al menos a 5 de ellas."
       },
       "invite": {
         "title": "Su primera invitación",
-        "text": "Toque «Invitar» para añadir a alguien que conozca en persona."
+        "text": "Pulse «Invitar» para añadir a alguien que conoce en persona."
       },
       "link": {
         "title": "Un enlace por persona",
-        "text": "Toque «Compartir». Cuando la persona acepte, confirme que se conocen."
+        "text": "Pulse «Compartir». Cuando la otra persona acepte la invitación, confirme que se conocen."
       },
       "qr": {
         "title": "En persona",
-        "text": "Toque «Mi QR», muestre el código a quien tiene al lado y confirme que se conocen."
+        "text": "Pulse «Mi QR» y muestre el código a la otra persona. Luego confirme que se conocen."
       }
     },
     "joined": {
       "first": {
         "title": "1.er apretón",
-        "text": "Usted y {{name}} han confirmado que se conocen en persona."
+        "text": "Usted y {{name}} han confirmado que se conocen en persona. Ahora pueden colaborar en la comunidad GoodWill Net."
       },
       "open": {
         "title": "Toda su red",
-        "text": "Toque la red para ver a todas las personas."
+        "text": "Pulse para ver a todos en su red."
       },
       "rings": {
-        "title": "Los tres primeros apretones",
-        "text": "Personas en cada apretón de manos. {{name}} le conecta con todas: {{people}} hasta ahora."
+        "title": "Tres apretones de manos",
+        "text": "Aquí ve cuántas personas hay en cada apretón de manos. {{name}} le conecta con el resto de la red. Total: {{people}}."
       },
       "person": {
-        "title": "Quién los conecta",
-        "text": "Toque a cualquier persona para ver quiénes los conectan."
+        "title": "Quién les conecta",
+        "text": "Pulse sobre alguien para ver qué personas les conectan."
       },
       "events": {
-        "title": "Novedades",
-        "text": "Aquí aparecen las necesidades nuevas. Usted decide cada vez si participa."
+        "title": "Eventos",
+        "text": "Aquí verá las nuevas necesidades. Usted decide en cada caso si participa."
       },
       "intention": {
         "title": "Mi intención",
-        "text": "Elija en su perfil un importe que aparecerá al participar. Podrá decidir cada vez."
+        "text": "En «Perfil», elija el importe que aparecerá en el formulario de participación. No le compromete a nada."
       },
       "add": {
         "title": "Añadir",
-        "text": "Toque «Añadir» para invitar a personas que conoce. Entrarán en la red a través de usted."
+        "text": "Pulse «Añadir» para invitar a sus conocidos. Se unirán a la red a través de usted."
       }
     }
   },

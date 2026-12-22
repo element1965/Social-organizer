@@ -1518,58 +1518,58 @@
     "replay": "Näytä vinkit uudelleen",
     "start": {
       "me": {
-        "title": "Tämä olet sinä",
-        "text": "Verkostosi alkaa tästä. Lisäämäsi ihmiset ilmestyvät ympärillesi."
+        "title": "Tässä olet sinä",
+        "text": "Verkostosi alkaa tästä. GoodWill Net on yhteisö, jossa voit suunnitella yhteistä tekemistä tuttujesi kanssa."
       },
       "potential": {
         "title": "Verkostosi potentiaali",
-        "text": "Vedä liukusäädintä ja katso, kuinka suureksi verkostosi voi kasvaa, jos jokainen lisää näin monta."
+        "text": "Siirrä liukusäädintä ja katso, miten suureksi verkostosi voi kasvaa, jos jokainen lisää näin monta tuttua."
       },
       "need": {
         "title": "Tarve",
-        "text": "Voit ilmoittaa tarpeesta, kun verkostossasi on 10 ihmistä, joista 5 tunnet henkilökohtaisesti."
+        "text": "Voit ilmoittaa tarpeesta, kun verkostossasi on 10 ihmistä, joista tunnet ainakin 5 henkilökohtaisesti."
       },
       "invite": {
         "title": "Ensimmäinen kutsusi",
-        "text": "Napauta ”Kutsu” ja lisää joku, jonka tunnet henkilökohtaisesti."
+        "text": "Napauta “Kutsu” ja lisää joku, jonka tunnet henkilökohtaisesti."
       },
       "link": {
-        "title": "Yksi linkki, yksi ihminen",
-        "text": "Napauta ”Jaa”. Kun kutsu on hyväksytty, vahvista, että tunnette toisenne."
+        "title": "Oma linkki jokaiselle",
+        "text": "Napauta “Jaa”. Kun toinen hyväksyy kutsun, vahvista, että tunnette toisenne."
       },
       "qr": {
-        "title": "Kasvokkain",
-        "text": "Napauta ”Oma QR”, näytä koodi vieressäsi olevalle ja vahvista sitten tuttavuus."
+        "title": "Kun tapaatte",
+        "text": "Napauta “Oma QR” ja näytä koodi toiselle. Vahvista sitten, että tunnette toisenne."
       }
     },
     "joined": {
       "first": {
         "title": "1. kädenpuristus",
-        "text": "Sinä ja {{name}} olette vahvistaneet tuntevanne toisenne henkilökohtaisesti."
+        "text": "Sinä ja {{name}} olette vahvistaneet, että tunnette toisenne. Nyt voitte toimia yhdessä GoodWill Net -yhteisössä."
       },
       "open": {
         "title": "Koko verkostosi",
-        "text": "Napauta verkostoa, niin näet kaikki siinä olevat."
+        "text": "Näet kaikki verkostosi ihmiset napauttamalla."
       },
       "rings": {
-        "title": "Kolme ensimmäistä kädenpuristusta",
-        "text": "Ihmisiä kussakin kädenpuristuksessa. {{name}} yhdistää sinut heihin kaikkiin: tähän mennessä {{people}}."
+        "title": "Kolme kädenpuristusta",
+        "text": "Luvut kertovat, montako ihmistä kuhunkin kädenpuristukseen kuuluu. {{name}} yhdistää sinut muihin. Yhteensä: {{people}}."
       },
       "person": {
-        "title": "Kuka teidät yhdistää",
-        "text": "Napauta ketä tahansa, niin näet, ketkä yhdistävät teidät."
+        "title": "Kuka yhdistää teitä?",
+        "text": "Napauta henkilöä, niin näet, ketkä tutut yhdistävät teitä."
       },
       "events": {
         "title": "Tapahtumat",
-        "text": "Uudet tarpeet näkyvät täällä. Päätät joka kerta itse, osallistutko."
+        "text": "Tässä näet uudet tarpeet. Päätät joka kerta itse, osallistutko."
       },
       "intention": {
         "title": "Aikomukseni",
-        "text": "Aseta profiilissa summa, jota ehdotetaan osallistuessasi. Päätät silti joka kerta itse."
+        "text": "Valitse kohdassa “Profiili” summa, joka näkyy valmiina osallistumislomakkeella. Se ei sido sinua mihinkään."
       },
       "add": {
         "title": "Lisää",
-        "text": "Napauta ”Lisää” ja kutsu tuttujasi. He liittyvät verkostoon sinun kauttasi."
+        "text": "Napauta “Lisää” ja kutsu tuttujasi. He liittyvät verkostoon sinun kauttasi."
       }
     }
   },

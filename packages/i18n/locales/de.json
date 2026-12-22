@@ -1515,61 +1515,61 @@
     "next": "Weiter",
     "skip": "Überspringen",
     "done": "Verstanden",
-    "replay": "Hinweise noch einmal zeigen",
+    "replay": "Tipps erneut anzeigen",
     "start": {
       "me": {
         "title": "Das sind Sie",
-        "text": "Hier beginnt Ihr Netzwerk. Um Sie herum erscheinen die Menschen, die Sie hinzufügen."
+        "text": "Hier beginnt Ihr Netzwerk. In der Gemeinschaft GoodWill Net können Sie gemeinsam mit Bekannten etwas unternehmen."
       },
       "potential": {
         "title": "Potenzial Ihres Netzwerks",
-        "text": "Bewegen Sie den Regler und sehen Sie, wie groß Ihr Netzwerk werden kann, wenn jeder so viele hinzufügt."
+        "text": "Bewegen Sie den Regler. So groß könnte Ihr Netzwerk werden, wenn alle so viele Bekannte hinzufügen."
       },
       "need": {
         "title": "Bedarf",
-        "text": "Einen Bedarf können Sie melden, sobald Ihr Netzwerk 10 Personen hat, davon 5, die Sie persönlich kennen."
+        "text": "Für eine Bedarfsmeldung brauchen Sie 10 Personen im Netzwerk, davon 5 persönliche Bekannte."
       },
       "invite": {
         "title": "Ihre erste Einladung",
-        "text": "Tippen Sie auf „Einladen“, um jemanden hinzuzufügen, den Sie persönlich kennen."
+        "text": "Tippen Sie auf „Einladen“, um persönliche Bekannte hinzuzufügen."
       },
       "link": {
-        "title": "Ein Link, eine Person",
-        "text": "Tippen Sie auf „Teilen“. Nimmt die Person an, bestätigen Sie, dass Sie sich kennen."
+        "title": "Ein Link pro Person",
+        "text": "Tippen Sie auf „Teilen“. Nach der Zusage bestätigen Sie, dass Sie sich kennen."
       },
       "qr": {
         "title": "Beim Treffen",
-        "text": "Tippen Sie auf „Mein QR“ und zeigen Sie der Person neben Ihnen den Code. Bestätigen Sie dann die Bekanntschaft."
+        "text": "Tippen Sie auf „Mein QR“ und zeigen Sie den Code. Bestätigen Sie dann die Bekanntschaft."
       }
     },
     "joined": {
       "first": {
         "title": "1. Handschlag",
-        "text": "Sie und {{name}} haben bestätigt, dass Sie sich persönlich kennen."
+        "text": "Sie und {{name}} haben bestätigt, dass Sie sich persönlich kennen. In der Gemeinschaft GoodWill Net können Sie zusammenarbeiten."
       },
       "open": {
         "title": "Ihr ganzes Netzwerk",
-        "text": "Tippen Sie auf das Netzwerk, um alle darin zu sehen."
+        "text": "Tippen Sie hier, um alle zu sehen."
       },
       "rings": {
-        "title": "Die ersten drei Handschläge",
-        "text": "Personen in jedem Handschlag. {{name}} verbindet Sie mit allen: bisher {{people}}."
+        "title": "Drei Handschläge",
+        "text": "Hier sehen Sie die Anzahl pro Handschlag. {{name}} verbindet Sie mit den anderen. Insgesamt sind es {{people}}."
       },
       "person": {
         "title": "Wer Sie verbindet",
-        "text": "Tippen Sie auf eine Person, um zu sehen, über wen Sie beide verbunden sind."
+        "text": "Tippen Sie auf eine Person, um zu sehen, wer Sie verbindet."
       },
       "events": {
         "title": "Ereignisse",
-        "text": "Hier sehen Sie neue Bedarfe. Sie entscheiden jedes Mal selbst, ob Sie sich beteiligen."
+        "text": "Hier erscheint neuer Bedarf. Sie entscheiden jedes Mal, ob Sie sich beteiligen."
       },
       "intention": {
         "title": "Meine Absicht",
-        "text": "Legen Sie im Profil einen Betrag fest, der bei der Beteiligung vorgeschlagen wird. Sie entscheiden jedes Mal neu."
+        "text": "Unter „Profil“ legen Sie einen Betrag für das Beteiligungsformular fest. Sie entscheiden jedes Mal neu."
       },
       "add": {
         "title": "Hinzufügen",
-        "text": "Tippen Sie auf „Hinzufügen“, um Bekannte einzuladen. Sie kommen über Sie ins Netzwerk."
+        "text": "Tippen Sie auf „Hinzufügen“ und laden Sie Bekannte ein. Über Sie kommen sie ins Netzwerk."
       }
     }
   },

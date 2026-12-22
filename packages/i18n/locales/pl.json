@@ -1550,62 +1550,62 @@
   "guide": {
     "next": "Dalej",
     "skip": "Pomiń",
-    "done": "Jasne",
-    "replay": "Pokaż wskazówki jeszcze raz",
+    "done": "Rozumiem",
+    "replay": "Pokaż wskazówki ponownie",
     "start": {
       "me": {
         "title": "To Ty",
-        "text": "Tu zaczyna się Twoja sieć. Osoby, które dodasz, pojawią się wokół Ciebie."
+        "text": "Tu zaczyna się Twoja sieć. W społeczności GoodWill Net możesz działać razem ze znajomymi."
       },
       "potential": {
         "title": "Potencjał Twojej sieci",
-        "text": "Przesuń suwak i zobacz, jak duża może być Twoja sieć, jeśli każdy doda tyle osób."
+        "text": "Przesuń suwak i zobacz, jak duża byłaby sieć, gdyby każdy dodał tylu znajomych."
       },
       "need": {
         "title": "Potrzeba",
-        "text": "Potrzebę możesz zgłosić, gdy w sieci będzie 10 osób, w tym 5, które znasz osobiście."
+        "text": "Możesz zgłosić potrzebę, gdy w Twojej sieci jest co najmniej 10 osób, z których przynajmniej 5 znasz osobiście."
       },
       "invite": {
         "title": "Pierwsze zaproszenie",
-        "text": "Dotknij „Zaproś”, aby dodać kogoś, kogo znasz osobiście."
+        "text": "Naciśnij „Zaproś”, aby dodać kogoś, kogo znasz osobiście."
       },
       "link": {
-        "title": "Jeden link, jedna osoba",
-        "text": "Dotknij „Udostępnij”. Gdy ta osoba przyjmie zaproszenie, potwierdź, że się znacie."
+        "title": "Jeden link na osobę",
+        "text": "Naciśnij „Udostępnij”. Gdy druga osoba przyjmie zaproszenie, potwierdź, że się znacie."
       },
       "qr": {
         "title": "Przy spotkaniu",
-        "text": "Dotknij „Mój kod QR”, pokaż kod osobie obok, a potem potwierdź znajomość."
+        "text": "Naciśnij „Mój kod QR” i pokaż kod drugiej osobie. Potem potwierdź, że się znacie."
       }
     },
     "joined": {
       "first": {
         "title": "1. uścisk dłoni",
-        "text": "Ty i {{name}} potwierdziliście, że znacie się osobiście."
+        "text": "Ty i {{name}} macie już potwierdzoną znajomość. Teraz możecie działać razem w społeczności GoodWill Net."
       },
       "open": {
-        "title": "Cała sieć",
-        "text": "Dotknij sieci, aby zobaczyć ją w całości."
+        "title": "Cała Twoja sieć",
+        "text": "Dotknij sieci, aby zobaczyć wszystkie osoby."
       },
       "rings": {
-        "title": "Pierwsze trzy uściski dłoni",
-        "text": "Liczba osób w każdym uścisku dłoni. Razem już {{people}}, a łączy Cię z nimi {{name}}."
+        "title": "Trzy uściski dłoni",
+        "text": "Tu widać liczbę osób przy każdym uścisku dłoni. Z resztą sieci łączy Cię {{name}}. Łącznie osób: {{people}}."
       },
       "person": {
         "title": "Kto Was łączy",
-        "text": "Dotknij dowolnej osoby, aby zobaczyć, kto Was łączy."
+        "text": "Dotknij wybranej osoby, aby zobaczyć, którzy znajomi Was łączą."
       },
       "events": {
-        "title": "Wydarzenia",
-        "text": "Tu pojawiają się nowe potrzeby. Za każdym razem decydujesz, czy weźmiesz udział."
+        "title": "Zdarzenia",
+        "text": "Tu pojawiają się zgłoszenia potrzeb. Za każdym razem decydujesz, czy wziąć udział."
       },
       "intention": {
         "title": "Mój zamiar",
-        "text": "Ustaw w profilu kwotę, która pojawi się przy udziale. Za każdym razem i tak decydujesz Ty."
+        "text": "W zakładce „Profil” ustaw kwotę, która pojawi się w formularzu udziału. Do niczego Cię to nie zobowiązuje."
       },
       "add": {
         "title": "Dodaj",
-        "text": "Dotknij „Dodaj”, aby zaprosić znajomych. Wejdą do sieci przez Ciebie."
+        "text": "Naciśnij „Dodaj”, aby zaprosić znajomych. Dzięki Tobie dołączą do sieci."
       }
     }
   },

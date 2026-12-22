@@ -1519,57 +1519,57 @@
     "start": {
       "me": {
         "title": "Det här är du",
-        "text": "Ditt nätverk börjar här. Personerna du lägger till dyker upp runt dig."
+        "text": "Ditt nätverk börjar här. I gemenskapen GoodWill Net kan du planera saker tillsammans med folk du känner."
       },
       "potential": {
         "title": "Ditt nätverks potential",
-        "text": "Dra i reglaget och se hur stort nätverket kan bli om alla lägger till så många."
+        "text": "Dra i reglaget och se hur stort nätverket kan bli om alla lägger till så många bekanta."
       },
       "need": {
         "title": "Behov",
-        "text": "Du kan anmäla ett behov när nätverket har 10 personer, varav 5 du känner personligen."
+        "text": "Du kan anmäla ett behov när du har 10 personer i nätverket och känner minst 5 av dem personligen."
       },
       "invite": {
         "title": "Din första inbjudan",
         "text": "Tryck på ”Bjud in” för att lägga till någon du känner personligen."
       },
       "link": {
-        "title": "En person per länk",
-        "text": "Tryck på ”Dela”. När personen har tackat ja bekräftar du att ni känner varandra."
+        "title": "En länk per person",
+        "text": "Tryck på ”Dela”. När den andra tackar ja bekräftar du att ni känner varandra."
       },
       "qr": {
-        "title": "När ni ses",
-        "text": "Tryck på ”Min QR”, visa koden för personen bredvid dig och bekräfta sedan bekantskapen."
+        "title": "När ni träffas",
+        "text": "Tryck på ”Min QR” och visa koden för den andra personen. Bekräfta sedan att ni känner varandra."
       }
     },
     "joined": {
       "first": {
         "title": "1:a handslaget",
-        "text": "Du och {{name}} har bekräftat att ni känner varandra personligen."
+        "text": "Du och {{name}} har bekräftat att ni känner varandra personligen. Nu kan ni göra saker tillsammans i GoodWill Net."
       },
       "open": {
         "title": "Hela ditt nätverk",
-        "text": "Tryck på nätverket för att se alla i det."
+        "text": "Tryck för att se alla i ditt nätverk."
       },
       "rings": {
         "title": "De tre första handslagen",
-        "text": "Antal personer i varje handslag. {{name}} länkar dig till alla: {{people}} hittills."
+        "text": "Här ser du antalet personer per handslag. {{name}} är din kontakt med resten av nätverket. Totalt: {{people}}."
       },
       "person": {
-        "title": "Vem länkar er samman",
-        "text": "Tryck på en person för att se vilka som länkar er samman."
+        "title": "Vem förbinder er?",
+        "text": "Tryck på en person för att se vilka bekanta som förbinder er."
       },
       "events": {
         "title": "Händelser",
-        "text": "Nya behov visas här. Du bestämmer varje gång om du vill delta."
+        "text": "Här visas nya behov. Du väljer själv varje gång om du vill delta."
       },
       "intention": {
         "title": "Min avsikt",
-        "text": "Välj ett belopp i profilen som föreslås när du deltar. Du bestämmer ändå själv varje gång."
+        "text": "Under ”Profil” kan du välja ett belopp som fylls i automatiskt när du vill delta. Du bestämmer varje gång."
       },
       "add": {
         "title": "Lägg till",
-        "text": "Tryck på ”Lägg till” för att bjuda in personer du känner. De kommer med i nätverket genom dig."
+        "text": "Tryck på ”Lägg till” för att bjuda in folk du känner. De går med i nätverket via dig."
       }
     }
   },
