@@ -41,8 +41,9 @@ export function AskPage() {
       action={desktop ? <NeedsLink /> : undefined}
     >
       {desktop ? null : (
-        <div className="flex items-center justify-between gap-3 pt-6">
-          <h1 className="min-w-0 truncate text-h1 font-extrabold text-ink">{t('ask.title')}</h1>
+        // On a narrow phone the link goes under the title: the title is never cut
+        <div className="flex flex-wrap items-center justify-between gap-x-3 pt-6">
+          <h1 className="max-w-full break-words text-h1 font-extrabold text-ink">{t('ask.title')}</h1>
           <NeedsLink />
         </div>
       )}
@@ -354,7 +355,7 @@ function OwnCollection({ col }: { col: { id: string; type: AskType; amount: numb
     <Link to={`/collection/${col.id}`} state={{ needOrigin: 'ask' }} className="so-focus flex items-center gap-3 rounded-xl bg-surface p-3 shadow-card">
       <Ring ratio={goal > 0 ? ratio : null} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-body-s font-extrabold tracking-tight">{title}</span>
+        <span className="line-clamp-2 break-words text-body-s font-extrabold tracking-tight">{title}</span>
         <span className="mt-0.5 block text-label font-semibold text-ink-muted">
           {t(col.type === 'REGULAR' ? 'ask.every28' : 'ask.once')} · {meta}
         </span>

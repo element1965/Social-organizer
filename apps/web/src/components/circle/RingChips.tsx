@@ -46,7 +46,7 @@ export function RingChips({ counts, farLabel, hiddenRings, compact = false, onSe
           {farLabel ? <span className="truncate">{farLabel}</span> : null}
         </p>
       )}
-      <div className="flex items-center gap-2">
+      <div className={cn('flex gap-2', compact ? 'items-stretch' : 'items-center')}>
         {rings.map((ring) => {
           const hidden = hiddenRings.includes(ring);
           const label = localDigits(t(`circle.rings.chip${ring}`), nf);
@@ -61,12 +61,15 @@ export function RingChips({ counts, farLabel, hiddenRings, compact = false, onSe
               key={ring}
               to={`/people/${ring}`}
               aria-label={counts ? t('circle.rings.open', { ring: t(`circle.rings.full${ring}`), count: counts[ring] }) : t(`circle.rings.full${ring}`)}
-              className="so-focus relative inline-flex h-[34px] min-w-[46px] items-center justify-center gap-1 whitespace-nowrap rounded-md border border-node-1/15 bg-scene-2/[0.86] px-2.5 text-micro font-bold text-node-2 backdrop-blur-md before:absolute before:-inset-y-1.5 before:inset-x-0"
+              className={cn(
+                'so-focus relative inline-flex min-w-[46px] items-center justify-center gap-1 whitespace-nowrap rounded-md border border-node-1/15 bg-scene-2/[0.86] text-micro font-bold text-node-2 backdrop-blur-md before:absolute before:-inset-y-1.5 before:inset-x-0',
+                compact ? 'min-h-[34px] px-2 py-1' : 'h-[34px] px-2.5',
+              )}
             >
               {compact ? (
-                // Where the ring's name does not fit beside a long number, it wraps under the clipped edge and goes
-                // whole, never as "1…"; the number always stays (the link's label names both)
-                <span className="flex h-5 min-w-0 flex-wrap items-center justify-center gap-x-1 overflow-hidden leading-5">
+                // Where the ring's name does not fit beside a long number (a narrow phone, a large network), it goes
+                // under the number; nothing is cut
+                <span className="flex min-w-0 flex-wrap items-center justify-center gap-x-1 leading-4">
                   <span className="flex items-center gap-1">{dot}{number}</span>
                   <span>{label}</span>
                 </span>

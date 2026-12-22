@@ -725,6 +725,8 @@ function PhoneCircle({
   const [sceneRef, personRef, exclusions] = useLabelExclusion(layer === 'person' && !!person, i18n.dir());
   const [headerRef, headerHeight] = useBoxMetrics<HTMLDivElement>();
   const [chipsRef, chipsHeight] = useBoxMetrics<HTMLDivElement>(!empty);
+  // One line high, or two where the names of the handshakes go under long numbers
+  const [rowRef, rowHeight] = useBoxMetrics<HTMLDivElement>(!empty);
   const [rootRef, height, safeTop] = useBoxMetrics<HTMLDivElement>();
   const [feedRef, feedContentH] = useBoxMetrics<HTMLDivElement>();
   // An empty circle has nothing to show in the graph, so the sheet grows to fit the start card and its
@@ -751,15 +753,16 @@ function PhoneCircle({
   // the finger instead of leaving an empty band (CircleGraph scales its picture until the size settles).
   const slide = drag != null && !expanded && drag > 0 && !empty ? drag : 0;
   const sceneBottom = feedLayer ? Math.max(0, sheetH - 24 - slide) : 0;
-  const chipsBottom = feedLayer ? Math.max(GRAPH_CHIP_BOTTOM, sheetH + 12 - slide) : GRAPH_CHIP_BOTTOM;
+  const chipsBottom = feedLayer ? Math.max(GRAPH_CHIP_BOTTOM, sheetH + 12 - slide) : GRAPH_CHIP_BOTTOM + Math.max(0, rowHeight - chipsHeight) / 2;
+  const graphRowTop = GRAPH_CHIP_BOTTOM + Math.max(rowHeight, chipsHeight);
   const labelTop = feedLayer ? headerHeight : safeTop + (hint && layer === 'graph' ? 92 : 56);
   // Over the feed "Back to me" keeps its place above the scene's lower edge, also while the sheet is pulled
-  const labelBottom = layer === 'person' ? 0 : (feedLayer ? 36 : GRAPH_CHIP_BOTTOM) + safeTop + chipsHeight + LABEL_CLEARANCE;
+  const labelBottom = layer === 'person' ? 0 : (feedLayer ? 36 + chipsHeight : graphRowTop) + safeTop + LABEL_CLEARANCE;
   // Expanded graph: the picture is centred in the free area between the back button and the row of counters,
   // not on the whole canvas.
   // The scene reaches past the status bar at both ends, hence safeTop on both sides. Feed and person: none.
   const viewInset = layer === 'graph' && !empty
-    ? { top: safeTop + GRAPH_TOP_UI, bottom: safeTop + chipsBottom + chipsHeight }
+    ? { top: safeTop + GRAPH_TOP_UI, bottom: safeTop + graphRowTop }
     : undefined;
   const viewTop = viewInset?.top;
   const viewBottom = viewInset?.bottom;
@@ -982,7 +985,7 @@ function PhoneCircle({
             ease,
             layer === 'graph' ? 'opacity-100' : 'opacity-0',
           )}
-          style={{ bottom: sceneBottom, height: chipsBottom - sceneBottom + chipsHeight + 32 }}
+          style={{ bottom: sceneBottom, height: graphRowTop + 32 }}
         />
       )}
 
@@ -1015,6 +1018,7 @@ function PhoneCircle({
           the "Events" pill from under the leaving sheet; it never rides the sheet's edge over the graph. */}
       {empty ? null : (
         <RingChips
+          ref={rowRef}
           compact
           counts={counts}
           hiddenRings={hiddenRings}

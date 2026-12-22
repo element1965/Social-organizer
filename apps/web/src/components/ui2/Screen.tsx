@@ -36,12 +36,12 @@ export function Screen({ title, back, action, width = 'full', children, classNam
     >
       {showHeader && desktop ? <MainBar back={back} title={title} action={action} column={width === 'column'} /> : null}
       {showHeader && !desktop ? (
-        <div className="relative sticky top-[var(--sa-top)] z-20 flex h-12 items-center bg-canvas px-2">
-          {back ? <CrumbLink crumb={back} size="lg" /> : <span />}
-          {title ? (
-            <h1 className="pointer-events-none absolute inset-x-24 truncate text-center text-body-l font-bold">{title}</h1>
-          ) : null}
-          {action ? <div className="ms-auto flex items-center">{action}</div> : null}
+        // The sides are at least as wide as what they hold and share the free room equally: the title is centred where
+        // it fits, else it takes all the room between them, on two lines at most. It never runs under the back link.
+        <div className="sticky top-[var(--sa-top)] z-20 grid h-12 grid-cols-[minmax(max-content,1fr)_minmax(0,auto)_minmax(max-content,1fr)] items-center gap-x-2 bg-canvas px-2">
+          <div className="flex items-center">{back ? <CrumbLink crumb={back} size="lg" /> : null}</div>
+          {title ? <h1 className="line-clamp-2 text-balance break-words text-center text-body-l font-bold leading-5">{title}</h1> : <span />}
+          <div className="flex items-center justify-end">{action}</div>
         </div>
       ) : null}
       <div

@@ -158,7 +158,8 @@ export function ShellChrome({
     const tab = (to: string, label: string, active: boolean, icon: ReactNode, mark?: { count?: string | null }) => {
       const current = navCurrent(to, active);
       const className = cn(
-        'so-focus flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-1 pt-4 text-tab font-bold transition-colors duration-base ease-so motion-reduce:transition-none',
+        // Equal columns, but never narrower than a whole word: at 320 px a long label takes a little from its neighbours
+        'so-focus flex h-full min-w-min flex-1 flex-col items-center justify-center gap-1 pt-4 text-tab font-bold transition-colors duration-base ease-so motion-reduce:transition-none',
         active ? 'text-care' : 'text-ink-subtle',
       );
       // Fixed icon and label slots keep the icons aligned when a translated label wraps.

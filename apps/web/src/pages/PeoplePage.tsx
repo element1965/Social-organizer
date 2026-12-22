@@ -398,7 +398,8 @@ export function PeoplePage() {
 
   return (
     <Screen
-      title={t('people.title', { ring: t(`circle.rings.full${ring}`), count: total })}
+      // The count stays with the last word of the ring's name when the title wraps
+      title={t('people.title', { ring: t(`circle.rings.full${ring}`), count: total }).replace(' · ', '\u00a0·\u00a0')}
       back={{ label: t('nav.circle'), to: '/' }}
       width="column"
     >
