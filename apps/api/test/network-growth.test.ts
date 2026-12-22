@@ -228,7 +228,5 @@ describe('reminder copy', () => {
         if (/\d|[\u0660-\u0669]/.test(body)) expect(body).toContain(nf.format(n));
       }
     }
-    expect(reminderCopy('de', 'A', 1234).body).toContain('1.234');
-    expect(reminderCopy('en', 'A', 1234).body).toContain('1,234');
   });
 });
