@@ -10,7 +10,7 @@ import { useGraphAnimation } from '../hooks/useGraphAnimation';
 import { useNetworkFigure } from '../hooks/useNetworkFigure';
 import { useCircleAttention } from '../hooks/useCircleAttention';
 import { useAskAccess } from '../hooks/useAskAccess';
-import { MILESTONE_KEYS, useDeclineNeed, useEvents, useNewEvents, type FeedEvent, type MilestoneKind } from '../hooks/useEvents';
+import { MILESTONE_KEYS, feedGroup, useDeclineNeed, useEvents, useNewEvents, type FeedEvent, type MilestoneKind } from '../hooks/useEvents';
 import { useBanner } from '../components/ui2/Banner';
 import { Button } from '../components/ui2/Button';
 import { MainBar } from '../components/ui2/MainBar';
@@ -59,14 +59,29 @@ const SCENE_BG =
 const FEED_HANDLE_HEIGHT = 44;
 const SHEET_CHROME = FEED_HANDLE_HEIGHT + 16;
 const GRAPH_CHIP_BOTTOM = 76;
+/** The back button's lower edge in the graph layer (0.5rem + 44 px), measured from under the status bar. */
+const GRAPH_TOP_UI = 56;
 /**
- * The handshake block is the feed's first card on the phone: the sheet is this much taller, about what the ring
- * chips used to cover over the graph, so the first event still shows under the block without scrolling.
+ * The handshake block is the feed's first card on the phone: the sheet is this much taller, so what comes under
+ * the block (a row that waits for an answer, or the potential card's title and slider) shows without scrolling.
+ * 360x740 in Russian, the longest block: the slider's lower edge sits about 30 px above the sheet's edge.
  */
-const HANDSHAKE_ROOM = 72;
+const HANDSHAKE_ROOM = 88;
 const LABEL_CLEARANCE = 8;
 
-type RenderGraph = (insetTop: number, labelInsetBottom: number, exclusions?: readonly GraphLabelExclusion[]) => React.ReactNode;
+/** UI over the top and bottom of the scene (CSS px) that the camera centres the picture between. */
+type ViewInset = { top: number; bottom: number };
+type RenderGraph = (
+  insetTop: number,
+  labelInsetBottom: number,
+  exclusions?: readonly GraphLabelExclusion[],
+  view?: ViewInset,
+) => React.ReactNode;
+/**
+ * The feed in three parts: what waits for an answer, the network's potential, everything else. The side column
+ * puts its one feed title above the first part that holds events.
+ */
+type FeedParts = { top: React.ReactNode; growth: React.ReactNode; rest: React.ReactNode; titleFirst: boolean };
 
 function useLabelExclusion(active: boolean, direction: string) {
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -150,19 +165,6 @@ export function CirclePage() {
 
   const [params, setParams] = useSearchParams();
   const selectedId = params.get('person');
-  // The graph layer exists only on the phone; tablet and desktop always show scene and feed.
-  const layer: Layer = selectedId ? 'person' : params.get('graph') && phone ? 'graph' : 'feed';
-
-  // Confirmations are highlighted until they have appeared in the feed.
-  const unseenAccepted = events.some((e) => e.kind === 'accepted' && e.hot);
-  const feedVisible = !phone || layer === 'feed';
-  useEffect(() => {
-    if (!unseenAccepted || !feedVisible) return;
-    const timer = window.setTimeout(() => {
-      if (document.visibilityState === 'visible') markAcceptedSeen();
-    }, 1500);
-    return () => window.clearTimeout(timer);
-  }, [unseenAccepted, feedVisible, markAcceptedSeen]);
 
   const graphRef = useRef<CircleGraphHandle | null>(null);
   const graphAnimation = useGraphAnimation((state) => state.enabled);
@@ -178,6 +180,28 @@ export function CirclePage() {
   const direct = Math.max(net.connections.data?.length ?? 0, net.joining ? 1 : 0);
   const connectionsReady = net.connections.isSuccess || net.joining != null;
   const empty = connectionsReady && direct === 0;
+  // The graph layer exists only on the phone; tablet and desktop always show scene and feed. An empty network
+  // has nothing to explore, so it never opens (a tap, a pull, a link or a restored ?graph=1 alike).
+  const graphParam = params.get('graph') != null;
+  const layer: Layer = selectedId ? 'person' : graphParam && phone && !empty ? 'graph' : 'feed';
+  useEffect(() => {
+    if (empty && graphParam) setParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete('graph');
+      return next;
+    }, { replace: true });
+  }, [empty, graphParam, setParams]);
+
+  // Confirmations are highlighted until they have appeared in the feed.
+  const unseenAccepted = events.some((e) => e.kind === 'accepted' && e.hot);
+  const feedVisible = !phone || layer === 'feed';
+  useEffect(() => {
+    if (!unseenAccepted || !feedVisible) return;
+    const timer = window.setTimeout(() => {
+      if (document.visibilityState === 'visible') markAcceptedSeen();
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [unseenAccepted, feedVisible, markAcceptedSeen]);
   // The network figure (people up to the 6th handshake and their declared participation) with its chips, as one
   // value from one answer; it carries its own zeros (a person without connections gets 0 from the server)
   const counts: Record<Ring, number> = figure?.rings ?? { 1: 0, 2: 0, 3: 0 };
@@ -196,6 +220,7 @@ export function CirclePage() {
 
   const openLayer = useCallback(
     (next: Layer, personId?: string) => {
+      if (next === 'graph' && empty) return;
       const search = next === 'person' && personId ? `?person=${encodeURIComponent(personId)}` : next === 'graph' ? '?graph=1' : '';
       if (next === 'feed') {
         // Only step back over an entry this page pushed itself; a cold load or a deep link
@@ -210,7 +235,7 @@ export function CirclePage() {
       const pushed = replace ? Boolean((location.state as { pushed?: boolean } | null)?.pushed) : true;
       navigate({ pathname: '/', search }, { replace, state: { pushed } });
     },
-    [layer, location.key, location.state, navigate, setParams],
+    [empty, layer, location.key, location.state, navigate, setParams],
   );
 
   const closeCard = useCallback(() => {
@@ -244,9 +269,10 @@ export function CirclePage() {
     return () => window.removeEventListener('keydown', onKey);
   }, [closeCard, layer, openLayer]);
 
-  // Gesture hint: once per session, three seconds, the first time the graph opens.
+  // Gesture hint: once per session, three seconds, the first time the graph opens. Not while the connections
+  // load: a restored ?graph=1 of an empty network must not use it up before the layer closes.
   useEffect(() => {
-    if (layer !== 'graph') return;
+    if (layer !== 'graph' || !connectionsReady) return;
     try {
       if (sessionStorage.getItem(HINT_KEY)) return;
       sessionStorage.setItem(HINT_KEY, '1');
@@ -256,7 +282,7 @@ export function CirclePage() {
     setHint(true);
     const timer = window.setTimeout(() => setHint(false), 3000);
     return () => window.clearTimeout(timer);
-  }, [layer]);
+  }, [layer, connectionsReady]);
 
   /* ----- selection, path, saved camera ----- */
 
@@ -452,7 +478,7 @@ export function CirclePage() {
 
   /* ----- pieces ----- */
 
-  const renderGraph: RenderGraph = (insetTop, labelInsetBottom, exclusions) => empty ? (
+  const renderGraph: RenderGraph = (insetTop, labelInsetBottom, exclusions, view) => empty ? (
     <EmptyScene name={me.data?.name ?? ''} waitingFor={waitingFor} />
   ) : (
     <CircleGraph
@@ -472,12 +498,18 @@ export function CirclePage() {
       farRings={farRings}
       insetTop={insetTop}
       labelInsetBottom={labelInsetBottom}
+      viewInsetTop={view?.top}
+      viewInsetBottom={view?.bottom}
       labelExclusions={exclusions}
     />
   );
 
 
-  const feedBody = empty ? (
+  // What waits for an answer (Needs to decide on, people asking to connect, renewals to confirm: the feed's
+  // "needs" section, the one that carries the waiting count) stays above the potential card; the rest goes below
+  const needsEvents = events.filter((e) => feedGroup(e, myId) === 'needs');
+  const otherEvents = events.filter((e) => feedGroup(e, myId) !== 'needs');
+  const emptyBody = (
     <>
       <ReviewFeedRows />
       {/* The first person who comes by the link is an incoming request: it must show here, above the start steps.
@@ -496,24 +528,57 @@ export function CirclePage() {
       {waitingFor ? <WaitingCard person={waitingFor} /> : null}
       <GetAppCard />
     </>
-  ) : (
+  );
+  const feedParts: FeedParts = empty ? { top: emptyBody, growth: null, rest: null, titleFirst: true } : {
+    top: (
+      <>
+        {net.joining ? <JoinCard joining={net.joining} onDone={net.clearJoining} /> : null}
+        <ReviewFeedRows />
+        {/* Only rows that wait for an answer; nothing here (no skeleton, no quiet state) when none does */}
+        {needsEvents.length > 0 ? (
+          <EventFeed
+            myId={myId}
+            events={needsEvents}
+            waitingCount={waitingCount}
+            loading={loading}
+            onOpen={openEvent}
+            onDismiss={dismissEvent}
+          />
+        ) : null}
+      </>
+    ),
+    // Right under the handshakes and what waits for an answer: the network's potential and its growth
+    growth: (
+      <>
+        <GrowthCard people={peopleCount} first={figure ? counts[1] : null} />
+        {/* Not for someone already allowed to ask (authors, developers, admins): the ring and the sheet say "open" */}
+        {connectionsReady && direct < ASK_MIN_DIRECT && gate.data?.allowed !== true ? <GrowStrip direct={direct} onOpen={() => setPathOpen(true)} /> : null}
+      </>
+    ),
+    rest: (
+      <>
+        {/* The other events; the loading rows and the quiet state show here, once, for the whole feed */}
+        {otherEvents.length > 0 || needsEvents.length === 0 ? (
+          <EventFeed
+            myId={myId}
+            events={otherEvents}
+            waitingCount={waitingCount}
+            loading={loading}
+            onOpen={openEvent}
+            onDismiss={dismissEvent}
+          />
+        ) : null}
+        {/* Below the events: what waits for the person matters more than the install prompt */}
+        <GetAppCard />
+      </>
+    ),
+    titleFirst: needsEvents.length > 0,
+  };
+  const feedBody = (
     <>
-      {net.joining ? <JoinCard joining={net.joining} onDone={net.clearJoining} /> : null}
-      <ReviewFeedRows />
-      {/* Not for someone already allowed to ask (authors, developers, admins): the ring and the sheet say "open" */}
-      {connectionsReady && direct < ASK_MIN_DIRECT && gate.data?.allowed !== true ? <GrowStrip direct={direct} onOpen={() => setPathOpen(true)} /> : null}
-      <EventFeed
-        myId={myId}
-        events={events}
-        waitingCount={waitingCount}
-        loading={loading}
-        onOpen={openEvent}
-        onDismiss={dismissEvent}
-      />
-      {/* Below the events (what waits for the person comes first): the network's potential and its growth */}
-      <GrowthCard people={peopleCount} first={figure ? counts[1] : null} />
-      {/* Below the events: what waits for the person matters more than the install prompt */}
-      <GetAppCard />
+      {feedParts.top}
+      {feedParts.growth}
+      {feedParts.rest}
     </>
   );
 
@@ -546,7 +611,8 @@ export function CirclePage() {
         description={milestoneDescription}
         footer={milestoneAction}
       >
-        {firstConnection && firstConnectionPeople !== null ? <NetworkBar people={firstConnectionPeople} /> : null}
+        {/* The title already says the number: the bar shows only the way to the goal */}
+        {firstConnection && firstConnectionPeople !== null ? <NetworkBar people={firstConnectionPeople} variant="goal" /> : null}
       </Sheet>
     </>
   );
@@ -563,7 +629,7 @@ export function CirclePage() {
         hiddenRings={hiddenRings}
         stats={<NetStats variant="card" people={peopleCount} />}
         newCount={events.filter((e) => e.hot).length}
-        feed={feedBody}
+        feed={feedParts}
         person={cardPerson ? <PersonCard person={cardPerson} variant="column" onClose={closeCard} step={step} /> : null}
         sheets={sheets}
       />
@@ -589,7 +655,7 @@ export function CirclePage() {
         // A node tap fires first; an empty-space tap opens the graph or closes the card.
         window.setTimeout(() => {
           if (Date.now() - lastNodeTap.current < 400) return;
-          if (layer === 'feed') openLayer('graph');
+          if (layer === 'feed' && !empty) openLayer('graph');
           else if (layer === 'person') closeCard();
         }, 60);
       }}
@@ -660,6 +726,12 @@ function PhoneCircle({
   const chipsBottom = feedLayer ? sheetH + 12 : GRAPH_CHIP_BOTTOM;
   const labelTop = feedLayer ? headerHeight : safeTop + (hint && layer === 'graph' ? 80 : 56);
   const labelBottom = layer === 'person' ? 0 : chipsBottom - sceneBottom + safeTop + chipsHeight + LABEL_CLEARANCE;
+  // Expanded graph: the picture is centred in the free area between the back button and the handshake block
+  // ("Back to me" included), not on the whole canvas, so "me" and the first handshake are not under the block.
+  // The scene reaches past the status bar at both ends, hence safeTop on both sides. Feed and person: none.
+  const viewInset = layer === 'graph' && !empty
+    ? { top: safeTop + GRAPH_TOP_UI, bottom: safeTop + chipsBottom + chipsHeight }
+    : undefined;
   const [expanded, setExpanded] = useState(false);
   const [drag, setDrag] = useState<number | null>(null);
   const dragStart = useRef<number | null>(null);
@@ -753,7 +825,7 @@ function PhoneCircle({
       if (dy > 60) setExpanded(false);
     } else if (dy < -60) {
       setExpanded(true);
-    } else if (dy > 80) {
+    } else if (dy > 80 && !empty) {
       onOpenGraph();
     }
   };
@@ -789,7 +861,7 @@ function PhoneCircle({
   const d = drag ?? 0;
   const baseH = expanded ? fullH : sheetH;
   const liveH = drag == null ? baseH : Math.min(fullH, Math.max(sheetH, baseH - d));
-  const slide = drag != null && !expanded && d > 0 ? d : 0;
+  const slide = drag != null && !expanded && d > 0 && !empty ? d : 0;
 
   const ease = 'transition-[transform,opacity,bottom,height] duration-screen ease-so motion-reduce:transition-none';
 
@@ -818,7 +890,7 @@ function PhoneCircle({
           onSceneTap();
         }}
       >
-        {renderGraph(labelTop, labelBottom, exclusions)}
+        {renderGraph(labelTop, labelBottom, exclusions, viewInset)}
       </div>
 
       {/* Header: brand and numbers; fades out when the graph opens. */}
@@ -883,7 +955,7 @@ function PhoneCircle({
           ref={chipsRef}
           inert={layer === 'person' || (feedLayer && expanded)}
           className={cn(
-            'pointer-events-none absolute inset-x-4 z-20 flex flex-col items-end gap-2',
+            'pointer-events-none absolute inset-x-4 z-20 flex flex-col items-end gap-4',
             ease,
             (layer === 'person' || (feedLayer && expanded)) && 'translate-y-16 opacity-0',
           )}
@@ -967,14 +1039,14 @@ function PhoneCircle({
           setPull(null);
         }}
         className={cn(
-          'so-focus absolute bottom-4 left-1/2 z-20 inline-flex h-11 -translate-x-1/2 touch-none items-center gap-2 whitespace-nowrap rounded-lg bg-surface ps-3.5 pe-4 text-caption font-bold text-ink shadow-sheet',
+          'so-focus absolute bottom-4 left-1/2 z-20 inline-flex h-11 -translate-x-1/2 touch-none items-center gap-2 whitespace-nowrap rounded-lg bg-surface ps-3.5 pe-4 text-caption font-bold text-ink shadow-float',
           pull == null && ease,
           layer === 'graph' ? 'opacity-100' : 'pointer-events-none translate-y-20 opacity-0',
         )}
         style={pull != null ? { transform: `translate(-50%, ${pull}px)`, opacity: Math.max(0, 1 + pull / 120) } : undefined}
         inert={layer !== 'graph'}
       >
-        {empty ? t('circle.startPill') : t('circle.eventsPill')}
+        {t('circle.eventsPill')}
         <IconUp className="h-4 w-4 text-ink-subtle" />
       </button>
 
@@ -1026,7 +1098,7 @@ type DesktopProps = {
   hiddenRings: Ring[];
   stats: React.ReactNode;
   newCount: number;
-  feed: React.ReactNode;
+  feed: FeedParts;
   person: React.ReactNode;
   sheets: React.ReactNode;
 };
@@ -1053,6 +1125,12 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
     // toggleWide only reads refs and setters
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wide]);
+  const feedTitle = (
+    <div className="mx-1 mb-2 mt-5 flex items-baseline justify-between text-label font-bold text-ink-muted">
+      <h2>{t('circle.feed.title')}</h2>
+      {newCount > 0 ? <span>{t('circle.feed.newCount', { count: newCount })}</span> : null}
+    </div>
+  );
   // A person card needs the column: opening one leaves the expanded scene.
   useEffect(() => {
     if (person) setWide(false);
@@ -1119,11 +1197,13 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
             <>
               {stats}
               {empty ? null : <HandshakeRows counts={counts} farLabel={farLabel} hiddenRings={hiddenRings} className="mt-5" />}
-              <div className="mx-1 mb-2 mt-5 flex items-baseline justify-between text-label font-bold text-ink-muted">
-                <h2>{t('circle.feed.title')}</h2>
-                {newCount > 0 ? <span>{t('circle.feed.newCount', { count: newCount })}</span> : null}
-              </div>
-              {feed}
+              {/* The phone's order: what waits for an answer, the potential, the rest. The one feed title stands
+                  above the first part that holds events. */}
+              {feed.titleFirst ? feedTitle : <div className="mt-5" />}
+              {feed.top}
+              {feed.growth}
+              {feed.titleFirst ? null : feedTitle}
+              {feed.rest}
             </>
           )}
         </aside>
