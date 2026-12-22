@@ -17,6 +17,7 @@ rerun `pnpm db:setup` to sync the schema. It skips the demo seed if any users al
 
 | Command | Description |
 |---------|-------------|
+| `pnpm check` | Run every check below: build, types, lint, translations, then the tests |
 | `pnpm build` | Build all packages |
 | `pnpm dev` | Start dev servers |
 | `pnpm typecheck` | Type check |
@@ -27,7 +28,10 @@ rerun `pnpm db:setup` to sync the schema. It skips the demo seed if any users al
 | `pnpm db:generate` | Generate Prisma Client |
 | `pnpm db:studio` | Open Prisma Studio |
 
-Set `DATABASE_URL` explicitly when you run the tests: otherwise Prisma picks up
+`pnpm check` runs the independent checks side by side and prints the full output only for a failed one.
+It takes the local server from `apps/api/.env` and swaps in a test database name, so it needs no `DATABASE_URL`.
+
+Set `DATABASE_URL` explicitly when you run `pnpm test` on its own: otherwise Prisma picks up
 `packages/db/.env` (your dev database) and the suite's guard refuses to run. For
 the quick-start container or another local server, export `DATABASE_URL` with a database name containing `test`
 and a role with `CREATEDB`. The name in the URL need not exist. The suite

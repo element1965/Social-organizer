@@ -8,14 +8,10 @@ Run these from the repository root before opening a pull request:
 
 ```sh
 pnpm db:generate
-pnpm build
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm i18n:check
+pnpm check
 ```
 
-Set `DATABASE_URL` explicitly for the Need protocol tests. Use local PostgreSQL, a role with `CREATEDB`, and a database name containing `test`. The suite creates and drops its own temporary database. See the [test setup](docs/development.md#scripts).
+`pnpm check` builds everything, checks types, lint and translations, and runs the tests. It uses the PostgreSQL server from `apps/api/.env`; set `DATABASE_URL` to choose another one. Use local PostgreSQL, a role with `CREATEDB`, and a database name containing `test`. The suite creates and drops its own temporary database. See the [test setup](docs/development.md#scripts).
 
 Keep commits focused. Write short, imperative subjects in English, such as `fix(web): keep the invite link after sign-in`. Describe what changed and how you checked it in the pull request. Use fictional accounts and redact personal data, tokens, credentials, and environment values from issues, pull requests, screenshots, and logs. Report vulnerabilities privately using the [security policy](SECURITY.md).
 

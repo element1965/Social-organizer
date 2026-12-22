@@ -11,7 +11,7 @@ import { invalidateGraph } from '../src/services/graph-cache.service.js';
 import { runInactiveCleanup } from '../src/services/inactive-cleanup.service.js';
 import { sendCycleRenewalReminderTg, sendCycleRenewedTg } from '../src/services/notification.service.js';
 import { respondToConnectionRequest } from '../src/services/connection-request.service.js';
-import { pruneDeliveries } from '../src/services/delivery.service.js';
+import { pruneDeliveries, REQUEST_BATCH_SIZE, TELEGRAM_BATCH_DELAY_MS } from '../src/services/delivery.service.js';
 import { dispatchPendingNeedNotices, startDirectNeedNoticeDrain } from '../src/services/notice-delivery.js';
 import { enqueueNeedNotice } from '../src/services/need-delivery-state.js';
 import * as notifications from '../src/services/notification.service.js';
@@ -1029,14 +1029,24 @@ describe('Need concurrency regressions', () => {
     const { job: { data: { messages } }, eventKey } = await seedQueuedRequests(need, circle);
     const getDb = vi.spyOn(database, 'getDb').mockReturnValue(db);
     const jobs = workers.tgJobs(messages, 'wave');
+    // Count the pauses that keep us under Telegram's rate limit without waiting them out (12.6 s here).
+    const wait = globalThis.setTimeout;
+    let pauses = 0;
+    const timer = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((run: () => void, ms?: number, ...args: []) => {
+      if (ms !== TELEGRAM_BATCH_DELAY_MS) return wait(run, ms, ...args);
+      pauses++;
+      return wait(run, 0);
+    }) as typeof setTimeout);
     const start = queryCount;
     try {
       for (const job of jobs) await processTgBroadcast(job as unknown as Parameters<typeof processTgBroadcast>[0]);
+      expect(pauses).toBe(300 / REQUEST_BATCH_SIZE);
       const statements = queryCount - start;
       console.log(`[Need delivery SQL] ${statements} statements for 300 recipients`);
       expect(statements).toBeLessThan(3_300);
       expect(await db.notificationDelivery.count({ where: { eventKey } })).toBe(300);
     } finally {
+      timer.mockRestore();
       getDb.mockRestore();
     }
   }, 45_000);

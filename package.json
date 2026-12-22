@@ -7,7 +7,8 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
-    "lint": "eslint .",
+    "check": "node scripts/check.mjs",
+    "lint": "eslint . --cache --cache-strategy content --cache-location node_modules/.cache/eslint/",
     "typecheck": "turbo typecheck",
     "i18n:check": "node scripts/i18n-check.mjs",
     "db:setup": "pnpm --filter @so/db run setup",
