@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../ui2/Button';
+import { TelegramOffer } from '../onboarding/TelegramOffer';
 import { NetworkPotential } from './NetworkPotential';
 
 type StartCardProps = {
@@ -22,9 +23,10 @@ export function StartCard({ waiting }: StartCardProps) {
         <NetworkPotential real={0} />
       </div>
       {waiting ? <p className="mt-3 text-label font-semibold text-ink-muted">{t('circle.start.step2Waiting')}</p> : null}
-      <Button className="mt-4 w-full" onClick={() => navigate('/add')}>
+      <Button className="mt-4 w-full" data-guide="invite" onClick={() => navigate('/add')}>
         {t('circle.invite')}
       </Button>
+      <TelegramOffer />
     </section>
   );
 }

@@ -110,7 +110,7 @@ The [router registry](../apps/api/src/routers/index.ts) mounts 22 routers.
 |---|---|
 | [shake](../apps/api/src/routers/shake.router.ts) | `register`, `status`, `respond` |
 | [auth](../apps/api/src/routers/auth.router.ts) | `registerWithEmail` (retired, FORBIDDEN), `loginWithEmail`, `loginWithTelegram`, `loginWithGoogle`, `methods`, `requestEmailCode`, `verifyEmailCode`, `loginWithTelegramWidget`, `refresh`, `generateLinkCode`, `loginWithLinkCode`, `claimWithLinkCode` (retired, FORBIDDEN) |
-| [user](../apps/api/src/routers/user.router.ts) | `me`, `update`, `getById`, `getStats`, `getContacts`, `updateContacts`, `completeOnboarding`, `setPreferredCurrency`, `setMonthlyBudget`, `inviteSlug`, `updateReferralSlug`, `checkRequiredInfo`, `delete` |
+| [user](../apps/api/src/routers/user.router.ts) | `me`, `update`, `getById`, `getStats`, `getContacts`, `updateContacts`, `completeOnboarding`, `markGuideSeen`, `setPreferredCurrency`, `setMonthlyBudget`, `inviteSlug`, `updateReferralSlug`, `checkRequiredInfo`, `delete` |
 | [connection](../apps/api/src/routers/connection.router.ts) | `list`, `listForUser`, `suggestions`, `getCount`, `graphSlice`, `findPath`, `getNetworkStats`, `ringPeople`, `getNickname`, `setNickname`, `revoke`, `growthHistory` |
 | [collection](../apps/api/src/routers/collection.router.ts) | `askAccess`, `block`, `unblock`, `create`, `getById`, `updateAmount`, `updateChatLink`, `updateDescription`, `close`, `cancel`, `myActive`, `myParticipating`, `myHistory`, `getPublic` |
 | [obligation](../apps/api/src/routers/obligation.router.ts) | `create`, `myList`, `updateAmount`, `confirmPayment`, `setPaid`, `receiptHistory`, `unsubscribe`, `unsubscribeFromCollection`, `confirmCycle` |

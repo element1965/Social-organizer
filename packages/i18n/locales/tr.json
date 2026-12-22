@@ -1493,23 +1493,6 @@
     "lonely_other": "{{names}} henüz kimseyi eklemedi. Kişileriniz kendilerininkini getirdiğinde bildirimi daha çok kişi alır."
   },
   "intro": {
-    "skip": "Geç",
-    "next": "İleri",
-    "done": "Anladım",
-    "progress": "Giriş kareleri",
-    "frame": "Kare {{n}} / {{total}}",
-    "s1": {
-      "title": "Ağınızın merkezindesiniz",
-      "text": "Çevrenizde <b>kişisel olarak tanıdığınız kişiler</b> var. Onlar aracılığıyla tanıdıklarını görürsünüz: 2. ve 3. tokalaşma."
-    },
-    "s2": {
-      "title": "İhtiyaç bildirimi tokalaşmalarla ilerler",
-      "text": "Bir katılımcı ihtiyaç bildirdiğinde önce kendi kişileri, sonra onların kişileri öğrenir. <b>Katılıp katılmamaya herkes kendisi karar verir.</b>"
-    },
-    "s3": {
-      "title": "Katılımcılar doğrudan anlaşır",
-      "text": "Katılmaya karar veren kişi kendi tutarını belirtir ve sohbete girer. <b>Gerisi insanlar arasındadır, Social Organizer dışında.</b>"
-    },
     "figure": {
       "you": "Siz",
       "amount": "300 $",
@@ -1527,6 +1510,68 @@
       "nameTitle": "Adınız"
     },
     "haveTelegramLink": "Social Organizer'ı daha önce Telegram üzerinden mi kullandınız? Bağlayın"
+  },
+  "guide": {
+    "next": "İleri",
+    "skip": "Geç",
+    "done": "Anladım",
+    "replay": "İpuçlarını yeniden göster",
+    "start": {
+      "me": {
+        "title": "Bu sizsiniz",
+        "text": "Ağınız burada başlar. Eklediğiniz kişiler çevrenizde görünür."
+      },
+      "potential": {
+        "title": "Ağınızın potansiyeli",
+        "text": "Kaydırıcıyı hareket ettirin ve herkes bu kadar kişi eklerse ağınızın ne kadar büyüyebileceğini görün."
+      },
+      "need": {
+        "title": "İhtiyaç",
+        "text": "Ağınızda 10 kişi olunca ve 5’ini şahsen tanıyorsanız ihtiyaç bildirebilirsiniz."
+      },
+      "invite": {
+        "title": "İlk davetiniz",
+        "text": "Şahsen tanıdığınız birini eklemek için «Davet et» düğmesine dokunun."
+      },
+      "link": {
+        "title": "Her kişiye bir bağlantı",
+        "text": "«Paylaş» düğmesine dokunun. Kişi kabul edince tanıştığınızı onaylayın."
+      },
+      "qr": {
+        "title": "Yüz yüze",
+        "text": "«QR'ım» düğmesine dokunun, kodu yanınızdaki kişiye gösterin, sonra tanışıklığı onaylayın."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1. tokalaşma",
+        "text": "Siz ve {{name}}, birbirinizi şahsen tanıdığınızı onayladınız."
+      },
+      "open": {
+        "title": "Ağınızın tamamı",
+        "text": "Ağdaki herkesi görmek için ağa dokunun."
+      },
+      "rings": {
+        "title": "İlk üç tokalaşma",
+        "text": "Her tokalaşmadaki kişi sayısı. Sizi hepsine {{name}} bağlıyor: şimdilik {{people}}."
+      },
+      "person": {
+        "title": "Sizi kim bağlıyor",
+        "text": "İkinizi bağlayan kişileri görmek için birine dokunun."
+      },
+      "events": {
+        "title": "Olaylar",
+        "text": "Yeni ihtiyaçlar burada görünür. Katılıp katılmamaya her seferinde siz karar verirsiniz."
+      },
+      "intention": {
+        "title": "Niyetim",
+        "text": "Profilinizde, katılırken hazır gelecek bir tutar belirleyin. Yine de her seferinde siz karar verirsiniz."
+      },
+      "add": {
+        "title": "Ekle",
+        "text": "Tanıdıklarınızı davet etmek için «Ekle» düğmesine dokunun. Ağa sizin aracılığınızla katılırlar."
+      }
+    }
   },
   "add": {
     "inPerson": "Yüz yüze",
@@ -1688,7 +1733,6 @@
     "assistant": "Asistan",
     "assistantHint": "Sohbette sorun",
     "how": "Nasıl çalışır",
-    "replayIntro": "Girişi yeniden göster",
     "community": "Topluluk sohbeti",
     "voice": "Ses"
   },

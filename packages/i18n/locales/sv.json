@@ -1493,23 +1493,6 @@
     "lonely_other": "{{names}} har inte tagit med några egna personer ännu. När dina personer tar med sina får fler meddelandet."
   },
   "intro": {
-    "skip": "Hoppa över",
-    "next": "Nästa",
-    "done": "Jag förstår",
-    "progress": "Introbilder",
-    "frame": "Bild {{n}} av {{total}}",
-    "s1": {
-      "title": "Du står i mitten av ditt nätverk",
-      "text": "Runt dig finns <b>personer du känner personligen</b>. Genom dem ser du personerna de känner: 2:a och 3:e handslaget."
-    },
-    "s2": {
-      "title": "Ett behov går via handslag",
-      "text": "När en deltagare anmäler ett behov får först hens personer veta, sedan deras personer. <b>Var och en bestämmer själv om hen vill delta.</b>"
-    },
-    "s3": {
-      "title": "Deltagarna kommer överens direkt",
-      "text": "Den som bestämmer sig för att delta anger sitt belopp och går med i chatten. <b>Allt annat sker mellan människor, utanför Social Organizer.</b>"
-    },
     "figure": {
       "you": "Du",
       "amount": "300 $",
@@ -1527,6 +1510,68 @@
       "nameTitle": "Ditt namn"
     },
     "haveTelegramLink": "Har du redan använt Social Organizer via Telegram? Anslut Telegram"
+  },
+  "guide": {
+    "next": "Nästa",
+    "skip": "Hoppa över",
+    "done": "Jag förstår",
+    "replay": "Visa tipsen igen",
+    "start": {
+      "me": {
+        "title": "Det här är du",
+        "text": "Ditt nätverk börjar här. Personerna du lägger till dyker upp runt dig."
+      },
+      "potential": {
+        "title": "Ditt nätverks potential",
+        "text": "Dra i reglaget och se hur stort nätverket kan bli om alla lägger till så många."
+      },
+      "need": {
+        "title": "Behov",
+        "text": "Du kan anmäla ett behov när nätverket har 10 personer, varav 5 du känner personligen."
+      },
+      "invite": {
+        "title": "Din första inbjudan",
+        "text": "Tryck på ”Bjud in” för att lägga till någon du känner personligen."
+      },
+      "link": {
+        "title": "En person per länk",
+        "text": "Tryck på ”Dela”. När personen har tackat ja bekräftar du att ni känner varandra."
+      },
+      "qr": {
+        "title": "När ni ses",
+        "text": "Tryck på ”Min QR”, visa koden för personen bredvid dig och bekräfta sedan bekantskapen."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1:a handslaget",
+        "text": "Du och {{name}} har bekräftat att ni känner varandra personligen."
+      },
+      "open": {
+        "title": "Hela ditt nätverk",
+        "text": "Tryck på nätverket för att se alla i det."
+      },
+      "rings": {
+        "title": "De tre första handslagen",
+        "text": "Antal personer i varje handslag. {{name}} länkar dig till alla: {{people}} hittills."
+      },
+      "person": {
+        "title": "Vem länkar er samman",
+        "text": "Tryck på en person för att se vilka som länkar er samman."
+      },
+      "events": {
+        "title": "Händelser",
+        "text": "Nya behov visas här. Du bestämmer varje gång om du vill delta."
+      },
+      "intention": {
+        "title": "Min avsikt",
+        "text": "Välj ett belopp i profilen som föreslås när du deltar. Du bestämmer ändå själv varje gång."
+      },
+      "add": {
+        "title": "Lägg till",
+        "text": "Tryck på ”Lägg till” för att bjuda in personer du känner. De kommer med i nätverket genom dig."
+      }
+    }
   },
   "add": {
     "inPerson": "När ni ses",
@@ -1688,7 +1733,6 @@
     "assistant": "Assistent",
     "assistantHint": "Fråga i chatten",
     "how": "Så fungerar det",
-    "replayIntro": "Visa introt igen",
     "community": "Gemenskapschatt",
     "voice": "Röst"
   },

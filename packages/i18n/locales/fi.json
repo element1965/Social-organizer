@@ -1493,23 +1493,6 @@
     "lonely_other": "{{names}} eivät ole vielä lisänneet ketään. Kun ihmisesi tuovat omansa, useampi saa viestin."
   },
   "intro": {
-    "skip": "Ohita",
-    "next": "Seuraava",
-    "done": "Selvä",
-    "progress": "Esittelyn ruudut",
-    "frame": "Ruutu {{n}} / {{total}}",
-    "s1": {
-      "title": "Olet verkostosi keskellä",
-      "text": "Ympärilläsi on <b>ihmisiä, jotka tunnet henkilökohtaisesti</b>. Heidän kauttaan näet ihmiset, jotka he tuntevat: 2. ja 3. kädenpuristuksen."
-    },
-    "s2": {
-      "title": "Viesti kulkee kädenpuristuksia pitkin",
-      "text": "Kun osallistuja ilmoittaa tarpeesta, siitä kuulevat ensin hänen ihmisensä, sitten heidän ihmisensä. <b>Jokainen päättää itse, osallistuuko.</b>"
-    },
-    "s3": {
-      "title": "Osallistujat sopivat suoraan",
-      "text": "Joka päättää osallistua, nimeää oman summansa ja liittyy keskusteluun. <b>Kaikki muu tapahtuu ihmisten kesken, Social Organizerin ulkopuolella.</b>"
-    },
     "figure": {
       "you": "Sinä",
       "amount": "300 $",
@@ -1527,6 +1510,68 @@
       "nameTitle": "Nimesi"
     },
     "haveTelegramLink": "Oletko jo käyttänyt Social Organizeria Telegramin kautta? Yhdistä Telegram"
+  },
+  "guide": {
+    "next": "Seuraava",
+    "skip": "Ohita",
+    "done": "Selvä",
+    "replay": "Näytä vinkit uudelleen",
+    "start": {
+      "me": {
+        "title": "Tämä olet sinä",
+        "text": "Verkostosi alkaa tästä. Lisäämäsi ihmiset ilmestyvät ympärillesi."
+      },
+      "potential": {
+        "title": "Verkostosi potentiaali",
+        "text": "Vedä liukusäädintä ja katso, kuinka suureksi verkostosi voi kasvaa, jos jokainen lisää näin monta."
+      },
+      "need": {
+        "title": "Tarve",
+        "text": "Voit ilmoittaa tarpeesta, kun verkostossasi on 10 ihmistä, joista 5 tunnet henkilökohtaisesti."
+      },
+      "invite": {
+        "title": "Ensimmäinen kutsusi",
+        "text": "Napauta ”Kutsu” ja lisää joku, jonka tunnet henkilökohtaisesti."
+      },
+      "link": {
+        "title": "Yksi linkki, yksi ihminen",
+        "text": "Napauta ”Jaa”. Kun kutsu on hyväksytty, vahvista, että tunnette toisenne."
+      },
+      "qr": {
+        "title": "Kasvokkain",
+        "text": "Napauta ”Oma QR”, näytä koodi vieressäsi olevalle ja vahvista sitten tuttavuus."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1. kädenpuristus",
+        "text": "Sinä ja {{name}} olette vahvistaneet tuntevanne toisenne henkilökohtaisesti."
+      },
+      "open": {
+        "title": "Koko verkostosi",
+        "text": "Napauta verkostoa, niin näet kaikki siinä olevat."
+      },
+      "rings": {
+        "title": "Kolme ensimmäistä kädenpuristusta",
+        "text": "Ihmisiä kussakin kädenpuristuksessa. {{name}} yhdistää sinut heihin kaikkiin: tähän mennessä {{people}}."
+      },
+      "person": {
+        "title": "Kuka teidät yhdistää",
+        "text": "Napauta ketä tahansa, niin näet, ketkä yhdistävät teidät."
+      },
+      "events": {
+        "title": "Tapahtumat",
+        "text": "Uudet tarpeet näkyvät täällä. Päätät joka kerta itse, osallistutko."
+      },
+      "intention": {
+        "title": "Aikomukseni",
+        "text": "Aseta profiilissa summa, jota ehdotetaan osallistuessasi. Päätät silti joka kerta itse."
+      },
+      "add": {
+        "title": "Lisää",
+        "text": "Napauta ”Lisää” ja kutsu tuttujasi. He liittyvät verkostoon sinun kauttasi."
+      }
+    }
   },
   "add": {
     "inPerson": "Kasvotusten",
@@ -1688,7 +1733,6 @@
     "assistant": "Avustaja",
     "assistantHint": "Kysy keskustelussa",
     "how": "Näin se toimii",
-    "replayIntro": "Näytä esittely uudelleen",
     "community": "Yhteisön keskustelu",
     "voice": "Ääni"
   },

@@ -49,7 +49,7 @@ export function NetworkPotential({ real }: { real: number | null }) {
   const showFigures = known || moved.current;
 
   return (
-    <div>
+    <div data-guide="potential">
       {/* 22px of text, a 44px hit area (before:) that adds no height */}
       <button
         type="button"

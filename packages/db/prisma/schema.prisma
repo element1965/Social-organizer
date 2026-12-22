@@ -101,6 +101,9 @@ model User {
   role                UserRole  @default(REGULAR)
   onboardingCompleted Boolean   @default(false)
   onboardingReminderSent Int    @default(0)
+  // The in-app guide (two routes): when it was finished or skipped. null = not shown yet, on any device
+  guideStartSeenAt    DateTime?
+  guideJoinedSeenAt   DateTime?
   preferredCurrency   String    @default("USD")
   monthlyBudget       Float?
   remainingBudget     Float?

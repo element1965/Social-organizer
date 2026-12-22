@@ -4,6 +4,10 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ## [Unreleased]
 
+### Added
+
+- A guide on the real screens for newcomers, in all 28 languages: the screen dims, one element stays lit, and a short card explains it. One route is for an empty network, another for the first confirmed acquaintance. It takes the place of the three intro pictures; Help → "Show the tips again" replays it. **Needs the `20261222120000_guide_seen` migration before the API is deployed.**
+
 ### Changed
 
 - On Add, "Change link" sits in the address itself. The separate "Personal invitations" action is gone.

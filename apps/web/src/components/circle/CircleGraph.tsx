@@ -245,7 +245,7 @@ function GraphFailed({ onRetry }: { onRetry: () => void }) {
 
 export function SceneSkeleton() {
   return (
-    <div className="absolute inset-0 grid place-items-center" aria-hidden>
+    <div data-scene-loading className="absolute inset-0 grid place-items-center" aria-hidden>
       <span className="h-40 w-40 animate-pulse rounded-full bg-scene-3/60 motion-reduce:animate-none" />
     </div>
   );

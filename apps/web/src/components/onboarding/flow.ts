@@ -4,7 +4,7 @@
  * "First run" is decided by the sign-in path (`isNew` from the server), not by `user.me`: new accounts are
  * created with onboardingCompleted=true on the API, so `me` cannot tell a newcomer from a rewatch.
  * The flag survives full reloads and OAuth round-trips in localStorage until the first run ends: the name step
- * after the intro (namePath with `end`).
+ * (namePath with `end`). The in-app guide has its own record on the server (components/guide/seen.ts).
  */
 
 const PENDING_SOS_KEY = 'pendingSosCollection';
@@ -119,7 +119,7 @@ export function signedUpFromInvite(userId: string | null, inviteToken: string): 
   }
 }
 
-/** The intro for a newcomer; `next` (a safe path) is where the name step continues to. */
+/** The start of a first run (IntroPage passes it on to the name step); `next` (a safe path) is where the name step continues to. */
 export function introPath(next?: string | null): string {
   const target = safePath(next);
   return target && target !== '/' ? `/intro?first=1&next=${encodeURIComponent(target)}` : '/intro?first=1';
@@ -127,8 +127,8 @@ export function introPath(next?: string | null): string {
 
 /**
  * The name step of a first run (/seed): asked only when the account has no real name yet (an e-mail sign-up),
- * otherwise it passes straight on to `next`. `end` closes the first run there (after the intro); without it the
- * first run stays pending, so a newcomer who came for a Need is still offered the intro after taking part.
+ * otherwise it passes straight on to `next`. `end` closes the first run there; without it the
+ * first run stays pending, so a newcomer who came for a Need is still offered the guide after taking part.
  */
 export function namePath(next?: string | null, end = false): string {
   const target = safePath(next);
@@ -138,7 +138,7 @@ export function namePath(next?: string | null, end = false): string {
   return `/seed?${query.toString()}`;
 }
 
-/** Where a signed-in person goes "home": the intro while a first run is pending, else the Circle. */
+/** Where a signed-in person goes "home": the first run while a first run is pending, else the Circle. */
 export function homePath(userId: string | null, next?: string | null): string {
   return isFirstRunPending(userId) ? introPath(next) : safePath(next) ?? '/';
 }
@@ -187,8 +187,8 @@ export function telegramStartPath(startParam: string | null): string | null {
 
 /**
  * Where to go right after a sign-in. An invite target is opened first (the invite page sends a newcomer on to
- * the intro after accepting). A newcomer who came for a Need goes to that Need (through the name step) and is
- * offered the intro after taking part; any other target waits behind the intro for a new account.
+ * the first run after accepting). A newcomer who came for a Need goes to that Need (through the name step) and is
+ * offered the guide after taking part; any other target waits behind the first run for a new account.
  * `isNew` starts the first run (an old account that never finished onboarding too); `created` is the server's
  * own "this account was just created", which alone lets an invite keep its language for the newcomer.
  */

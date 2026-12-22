@@ -5,9 +5,10 @@ import { useAuth } from '../hooks/useAuth';
 import { trpc } from '../lib/trpc';
 import { Button, Card } from '../components/ui2';
 import { AppLoader } from '../components/ui2/AppLoader';
-import { BackLink, BrandLine, OnboardingFrame, StepText } from '../components/onboarding/OnboardingFrame';
+import { BrandLine, OnboardingFrame, StepText } from '../components/onboarding/OnboardingFrame';
 import { CheckMark } from '../components/onboarding/brand';
-import { clearFirstRun, introPath, safePath } from '../components/onboarding/flow';
+import { TelegramOffer } from '../components/onboarding/TelegramOffer';
+import { clearFirstRun, safePath } from '../components/onboarding/flow';
 
 /**
  * A name made up by the sign-in, not chosen by the person: the part of an e-mail address before "@" ("anna.k"),
@@ -24,8 +25,9 @@ function madeUpName(name: string, email: string): boolean {
  * The name step of a first run (screens.md §15). Asked only when the account has no real name yet (an e-mail
  * sign-up); Google, Apple and Telegram bring one, and then this step passes straight on. The intention is not asked
  * here any more: new accounts start at 1 $ and the person meets the question where it means something (the first
- * step on the empty Circle, and after a first Participation). `?end=1` (after the intro) closes the first run;
- * without it (a newcomer on the way to a Need) the first run stays pending, so the intro is offered after taking part.
+ * step on the empty Circle, and after a first Participation). `?end=1` closes the first run, and the in-app guide
+ * starts on the home screen; without it (a newcomer on the way to a Need) the first run stays pending, so the guide is
+ * offered after taking part.
  */
 export function SeedPage() {
   const { t } = useTranslation();
@@ -94,11 +96,14 @@ export function SeedPage() {
 
   return (
     <OnboardingFrame
-      top={end ? <BackLink label={t('common.back')} to={introPath(next)} /> : <BrandLine />}
+      top={<BrandLine />}
       foot={
-        <Button className="w-full" loading={updateUser.isPending} onClick={() => void submit()}>
-          {t('intro.seed.go')}
-        </Button>
+        <>
+          <Button className="w-full" loading={updateUser.isPending} onClick={() => void submit()}>
+            {t('intro.seed.go')}
+          </Button>
+          {end ? <TelegramOffer /> : null}
+        </>
       }
     >
       <div className="mt-1">

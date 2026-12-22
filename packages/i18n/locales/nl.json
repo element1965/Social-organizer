@@ -1493,23 +1493,6 @@
     "lonely_other": "{{names}} hebben nog niemand toegevoegd. Als jouw mensen hun mensen meenemen, ontvangen meer mensen het bericht."
   },
   "intro": {
-    "skip": "Overslaan",
-    "next": "Volgende",
-    "done": "Begrepen",
-    "progress": "Intro-beelden",
-    "frame": "Beeld {{n}} van {{total}}",
-    "s1": {
-      "title": "Jij staat in het midden van je netwerk",
-      "text": "Om je heen staan <b>mensen die je persoonlijk kent</b>. Via hen zie je de mensen die zij kennen: je 2e en 3e handdruk."
-    },
-    "s2": {
-      "title": "Een bericht gaat via handdrukken",
-      "text": "Wanneer een deelnemer een behoefte meldt, horen eerst zijn of haar mensen het, daarna hun mensen. <b>Iedereen beslist zelf of hij of zij deelneemt.</b>"
-    },
-    "s3": {
-      "title": "Deelnemers spreken rechtstreeks af",
-      "text": "Wie besluit deel te nemen, noemt een eigen bedrag en komt in de chat. <b>Al het andere is tussen mensen, buiten Social Organizer.</b>"
-    },
     "figure": {
       "you": "Jij",
       "amount": "300 $",
@@ -1527,6 +1510,68 @@
       "nameTitle": "Je naam"
     },
     "haveTelegramLink": "Al eerder Social Organizer via Telegram gebruikt? Telegram koppelen"
+  },
+  "guide": {
+    "next": "Volgende",
+    "skip": "Overslaan",
+    "done": "Begrepen",
+    "replay": "Tips opnieuw tonen",
+    "start": {
+      "me": {
+        "title": "Dit ben jij",
+        "text": "Je netwerk begint hier. De mensen die je toevoegt, verschijnen om je heen."
+      },
+      "potential": {
+        "title": "Het potentieel van je netwerk",
+        "text": "Verschuif de regelaar en zie hoe groot je netwerk kan worden als iedereen er zoveel toevoegt."
+      },
+      "need": {
+        "title": "Behoefte",
+        "text": "Je kunt een behoefte melden zodra je netwerk 10 mensen telt, van wie je er 5 persoonlijk kent."
+      },
+      "invite": {
+        "title": "Je eerste uitnodiging",
+        "text": "Tik op “Uitnodigen” om iemand toe te voegen die je persoonlijk kent."
+      },
+      "link": {
+        "title": "Eén link, één persoon",
+        "text": "Tik op “Delen”. Bevestig na het accepteren dat jullie elkaar kennen."
+      },
+      "qr": {
+        "title": "Als je elkaar ziet",
+        "text": "Tik op “Mijn QR”, laat de code zien aan de persoon naast je en bevestig dan de kennismaking."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1e handdruk",
+        "text": "Jij en {{name}} hebben bevestigd dat jullie elkaar persoonlijk kennen."
+      },
+      "open": {
+        "title": "Je hele netwerk",
+        "text": "Tik op het netwerk om iedereen te zien."
+      },
+      "rings": {
+        "title": "De eerste drie handdrukken",
+        "text": "Mensen in elke handdruk. {{name}} verbindt je met iedereen: {{people}} tot nu toe."
+      },
+      "person": {
+        "title": "Wie jullie verbindt",
+        "text": "Tik op iemand om te zien wie jullie verbindt."
+      },
+      "events": {
+        "title": "Gebeurtenissen",
+        "text": "Hier verschijnen nieuwe behoeften. Je beslist elke keer zelf of je deelneemt."
+      },
+      "intention": {
+        "title": "Mijn intentie",
+        "text": "Kies in je profiel een bedrag dat bij deelname klaarstaat. Je beslist nog steeds elke keer zelf."
+      },
+      "add": {
+        "title": "Toevoegen",
+        "text": "Tik op “Toevoegen” om bekenden uit te nodigen. Zij komen via jou in het netwerk."
+      }
+    }
   },
   "add": {
     "inPerson": "In persoon",
@@ -1688,7 +1733,6 @@
     "assistant": "Assistent",
     "assistantHint": "Vraag het in de chat",
     "how": "Hoe het werkt",
-    "replayIntro": "Intro opnieuw tonen",
     "community": "Communitychat",
     "voice": "Stem"
   },

@@ -1475,23 +1475,6 @@
     "lonely_other": "{{names}} belum menambahkan siapa pun. Saat orang Anda membawa orang mereka, lebih banyak orang menerima pesan."
   },
   "intro": {
-    "skip": "Lewati",
-    "next": "Berikutnya",
-    "done": "Mengerti",
-    "progress": "Bingkai intro",
-    "frame": "Bingkai {{n}} dari {{total}}",
-    "s1": {
-      "title": "Anda ada di pusat jaringan Anda",
-      "text": "Di sekitar Anda ada <b>orang yang Anda kenal secara pribadi</b>. Melalui mereka Anda melihat orang yang mereka kenal: jabat tangan ke-2 dan ke-3."
-    },
-    "s2": {
-      "title": "Pesan berjalan lewat jabat tangan",
-      "text": "Saat peserta menyampaikan kebutuhan, orangnya mengetahuinya lebih dulu, lalu orang mereka. <b>Setiap orang memutuskan sendiri apakah ikut serta.</b>"
-    },
-    "s3": {
-      "title": "Peserta bersepakat langsung",
-      "text": "Siapa yang memutuskan ikut serta menyebut jumlahnya sendiri dan bergabung ke chat. <b>Segala hal lain terjadi antarorang, di luar Social Organizer.</b>"
-    },
     "figure": {
       "you": "Anda",
       "amount": "300 $",
@@ -1509,6 +1492,68 @@
       "nameTitle": "Nama Anda"
     },
     "haveTelegramLink": "Pernah memakai Social Organizer lewat Telegram? Hubungkan"
+  },
+  "guide": {
+    "next": "Berikutnya",
+    "skip": "Lewati",
+    "done": "Mengerti",
+    "replay": "Tampilkan petunjuk lagi",
+    "start": {
+      "me": {
+        "title": "Ini Anda",
+        "text": "Jaringan Anda dimulai di sini. Orang yang Anda tambahkan akan muncul di sekitar Anda."
+      },
+      "potential": {
+        "title": "Potensi jaringan Anda",
+        "text": "Geser penggeser untuk melihat seberapa besar jaringan Anda jika setiap orang menambahkan sebanyak itu."
+      },
+      "need": {
+        "title": "Kebutuhan",
+        "text": "Anda dapat menyampaikan kebutuhan setelah jaringan berisi 10 orang, termasuk 5 yang Anda kenal secara pribadi."
+      },
+      "invite": {
+        "title": "Undangan pertama Anda",
+        "text": "Ketuk “Undang” untuk menambahkan orang yang Anda kenal secara pribadi."
+      },
+      "link": {
+        "title": "Satu tautan, satu orang",
+        "text": "Ketuk “Bagikan”. Setelah orang itu menerima, konfirmasikan bahwa kalian saling kenal."
+      },
+      "qr": {
+        "title": "Saat bertemu",
+        "text": "Ketuk “QR saya”, tunjukkan kode kepada orang di sebelah Anda, lalu konfirmasikan perkenalan."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "Jabat tangan ke-1",
+        "text": "Anda dan {{name}} sudah mengonfirmasi bahwa kalian saling kenal secara pribadi."
+      },
+      "open": {
+        "title": "Seluruh jaringan Anda",
+        "text": "Ketuk jaringan untuk melihat semua orang di dalamnya."
+      },
+      "rings": {
+        "title": "Tiga jabat tangan pertama",
+        "text": "Jumlah orang di setiap jabat tangan. {{name}} menghubungkan Anda dengan mereka semua: {{people}} sejauh ini."
+      },
+      "person": {
+        "title": "Siapa yang menghubungkan",
+        "text": "Ketuk siapa saja untuk melihat orang yang menghubungkan kalian berdua."
+      },
+      "events": {
+        "title": "Peristiwa",
+        "text": "Kebutuhan baru muncul di sini. Setiap kali, Anda yang memutuskan apakah ikut serta."
+      },
+      "intention": {
+        "title": "Niat saya",
+        "text": "Tetapkan di profil jumlah yang muncul saat Anda ikut serta. Anda tetap bebas memutuskan setiap kali."
+      },
+      "add": {
+        "title": "Tambah",
+        "text": "Ketuk “Tambah” untuk mengundang orang yang Anda kenal. Mereka masuk ke jaringan melalui Anda."
+      }
+    }
   },
   "add": {
     "inPerson": "Saat bertemu",
@@ -1665,7 +1710,6 @@
     "assistant": "Asisten",
     "assistantHint": "Tanya di chat",
     "how": "Cara kerja",
-    "replayIntro": "Tampilkan intro lagi",
     "community": "Chat komunitas",
     "voice": "Suara"
   },

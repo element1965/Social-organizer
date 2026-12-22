@@ -38,7 +38,7 @@ export function RingChips({ counts, farLabel, hiddenRings, compact = false, onSe
   const nf = useMemo(() => new Intl.NumberFormat(i18n.language), [i18n.language]);
 
   return (
-    <div ref={ref} className={className} style={style} inert={inert}>
+    <div ref={ref} data-guide="rings" className={className} style={style} inert={inert}>
       {compact ? null : (
         <p className="mb-1 flex items-baseline justify-between gap-3 px-1 text-micro font-bold text-node-2">
           <span aria-hidden>{t('circle.rings.caption')}</span>

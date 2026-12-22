@@ -17,6 +17,7 @@ import { Avatar } from './Avatar';
 import { BannerProvider } from './Banner';
 import { useAskProgress, type AskProgress } from './ask-progress';
 import { AskProgressSync } from '../collection/AskProgressSync';
+import { GuideGate } from '../guide/GuideGate';
 import {
   IconAdd,
   IconCircle,
@@ -67,9 +68,11 @@ type ItemProps = {
   children: ReactNode;
   badge?: string | null;
   state?: { fromCircle: true };
+  /** Name for the in-app guide (`data-guide`), the same on the tab bar and in the sidebar */
+  guide?: string;
 };
 
-function NavItem({ to, label, current, rail, interactive, onActivate, children, badge, state }: ItemProps) {
+function NavItem({ to, label, current, rail, interactive, onActivate, children, badge, state, guide }: ItemProps) {
   const className = cn(
     'so-focus group relative flex items-center gap-3 rounded-md text-body-s font-bold transition-colors duration-base ease-so motion-reduce:transition-none',
     rail ? 'h-[52px] w-[52px] justify-center' : 'h-11 px-3',
@@ -99,7 +102,7 @@ function NavItem({ to, label, current, rail, interactive, onActivate, children, 
     );
   }
   return (
-    <Link to={to} state={state} className={className} aria-current={current} aria-label={rail ? label : undefined} onClick={onActivate}>
+    <Link to={to} state={state} data-guide={guide} className={className} aria-current={current} aria-label={rail ? label : undefined} onClick={onActivate}>
       {inner}
     </Link>
   );
@@ -144,12 +147,12 @@ export function ShellChrome({
     </NavItem>
   );
   const askItem = (
-    <NavItem to="/ask" state={askState} label={t('nav.ask')} current={navCurrent('/ask', askActive)} rail={rail} interactive={interactive} onActivate={activate}>
+    <NavItem to="/ask" guide="tab-ask" state={askState} label={t('nav.ask')} current={navCurrent('/ask', askActive)} rail={rail} interactive={interactive} onActivate={activate}>
       <AskMark progress={ask} active={askActive} />
     </NavItem>
   );
   const profile = (
-    <NavItem to="/me" label={t('nav.profile')} current={navCurrent('/me', section === 'profile')} rail={rail} interactive={interactive} onActivate={activate}>
+    <NavItem to="/me" guide="tab-me" label={t('nav.profile')} current={navCurrent('/me', section === 'profile')} rail={rail} interactive={interactive} onActivate={activate}>
       <IconPerson className="h-[22px] w-[22px]" />
     </NavItem>
   );
@@ -188,7 +191,7 @@ export function ShellChrome({
         );
       }
       return (
-        <Link key={to} to={to} state={to === '/ask' ? askState : undefined} aria-current={current} className={className} onClick={activate}>
+        <Link key={to} to={to} data-guide={`tab-${to.slice(1) || 'home'}`} state={to === '/ask' ? askState : undefined} aria-current={current} className={className} onClick={activate}>
           {inner}
         </Link>
       );
@@ -213,7 +216,7 @@ export function ShellChrome({
   }
 
   const addItem = (
-    <NavItem to="/add" label={t('nav.add')} current={navCurrent('/add', section === 'add')} rail={rail} interactive={interactive} onActivate={activate}>
+    <NavItem to="/add" guide="tab-add" label={t('nav.add')} current={navCurrent('/add', section === 'add')} rail={rail} interactive={interactive} onActivate={activate}>
       <IconAdd className="h-[22px] w-[22px]" />
     </NavItem>
   );
@@ -345,6 +348,7 @@ function LiveShell({ children }: { children?: ReactNode }) {
           onTheme={setMode}
         />
       ) : null}
+      <GuideGate />
     </div>
   );
 }

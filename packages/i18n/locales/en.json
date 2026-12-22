@@ -1493,23 +1493,6 @@
     "later": "Later"
   },
   "intro": {
-    "skip": "Skip",
-    "next": "Next",
-    "done": "Got it",
-    "progress": "Intro frames",
-    "frame": "Frame {{n}} of {{total}}",
-    "s1": {
-      "title": "You are at the centre of your network",
-      "text": "Around you are <b>people you know personally</b>. Through them you see the people they know: your second and third handshake."
-    },
-    "s2": {
-      "title": "A Need travels by handshakes",
-      "text": "When a participant reports a Need, their people learn of it first, then their people. <b>Everyone decides for themselves whether to take part.</b>"
-    },
-    "s3": {
-      "title": "Participants agree directly",
-      "text": "Whoever decides to take part names their amount and joins the chat. <b>Everything else is between people, outside Social Organizer.</b>"
-    },
     "figure": {
       "you": "You",
       "amount": "300 $",
@@ -1527,6 +1510,68 @@
       "nameTitle": "Your name"
     },
     "haveTelegramLink": "Already used Social Organizer through Telegram? Connect it"
+  },
+  "guide": {
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Got it",
+    "replay": "Show the tips again",
+    "start": {
+      "me": {
+        "title": "This is you",
+        "text": "Your network starts here. The people you add will appear around you."
+      },
+      "potential": {
+        "title": "Your network's potential",
+        "text": "Drag the slider to see how large your network could grow if everyone added that many."
+      },
+      "need": {
+        "title": "Need",
+        "text": "Report a Need once your network has 10 people, including 5 you know in person."
+      },
+      "invite": {
+        "title": "Your first invitation",
+        "text": "Tap “Invite” to add someone you know in person."
+      },
+      "link": {
+        "title": "One person per link",
+        "text": "Tap “Share”. Once they accept, confirm that you know each other."
+      },
+      "qr": {
+        "title": "In person",
+        "text": "Tap “My QR”, show the code to the person next to you, then confirm the acquaintance."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1st handshake",
+        "text": "You and {{name}} have both confirmed that you know each other in person."
+      },
+      "open": {
+        "title": "Your full network",
+        "text": "Tap to see everyone in your network."
+      },
+      "rings": {
+        "title": "The first three handshakes",
+        "text": "People in each handshake. {{name}} connects you to all of them: {{people}} so far."
+      },
+      "person": {
+        "title": "Who connects you",
+        "text": "Tap anyone to see the people who connect the two of you."
+      },
+      "events": {
+        "title": "Events",
+        "text": "New Needs appear here. You decide whether to take part each time."
+      },
+      "intention": {
+        "title": "My intention",
+        "text": "Set a default amount in your profile. You’re still free to decide each time."
+      },
+      "add": {
+        "title": "Add",
+        "text": "Tap “Add” to invite people you know. They’ll join the network through you."
+      }
+    }
   },
   "add": {
     "inPerson": "In person",
@@ -1688,7 +1733,6 @@
     "assistant": "Assistant",
     "assistantHint": "Ask in the chat",
     "how": "How it works",
-    "replayIntro": "Show the intro again",
     "community": "Community chat",
     "voice": "Voice"
   },

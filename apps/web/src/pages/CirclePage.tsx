@@ -38,6 +38,8 @@ import { WaitingCard, type WaitingPerson } from '../components/circle/WaitingCar
 import { JoinCard } from '../components/circle/JoinCard';
 import { firstConnectionCount } from '../components/circle/first-connection';
 import { GetAppCard } from '../components/app/GetApp';
+import { useGuide } from '../components/guide/store';
+import { useGuideSeen } from '../components/guide/seen';
 import { useCircleNetwork } from '../components/circle/network';
 import { IconAim, IconFit, IconMinus, IconPlus, IconShrink, IconUp } from '../components/circle/icons';
 import { ASK_MIN_DIRECT } from '@so/shared';
@@ -175,6 +177,9 @@ export function CirclePage() {
   const [pathOpen, setPathOpen] = useState(false);
   const [milestone, setMilestone] = useState<MilestoneKind | null>(null);
   const [hint, setHint] = useState(false);
+  // The in-app guide: while it runs, or is about to, the Circle keeps its own first-time hints to itself
+  const guideStep = useGuide((s) => s.run?.key);
+  const guideJoinedAhead = useGuideSeen()?.joined === false;
 
   /* ----- numbers ----- */
 
@@ -287,7 +292,7 @@ export function CirclePage() {
   // Gesture hint: once per session, three seconds, the first time the graph opens. Not while the connections
   // load: a restored ?graph=1 of an empty network must not use it up before the layer closes.
   useEffect(() => {
-    if (layer !== 'graph' || !connectionsReady) return;
+    if (layer !== 'graph' || !connectionsReady || guideStep) return;
     try {
       if (sessionStorage.getItem(HINT_KEY)) return;
       sessionStorage.setItem(HINT_KEY, '1');
@@ -301,7 +306,7 @@ export function CirclePage() {
       window.clearTimeout(timer);
       setHint(false);
     };
-  }, [layer, connectionsReady]);
+  }, [layer, connectionsReady, guideStep]);
 
   /* ----- selection, path, saved camera ----- */
 
@@ -365,10 +370,15 @@ export function CirclePage() {
   const onNodeTap = useCallback(
     (id: string) => {
       lastNodeTap.current = Date.now();
+      // The guide shows the whole graph first; people come two steps later
+      if (phone && (guideStep === 'first' || guideStep === 'open')) {
+        openLayer('graph');
+        return;
+      }
       if (id === net.myId) return;
       openLayer('person', id);
     },
-    [net.myId, openLayer],
+    [net.myId, openLayer, phone, guideStep],
   );
 
   /* ----- feed actions ----- */
@@ -457,14 +467,15 @@ export function CirclePage() {
   const firstConnectionPeople = firstConnectionCount(peopleCount, direct);
   const otherSheetOpen = acquaint != null || pathOpen;
   useEffect(() => {
-    if (autoMilestone.current || !firstMilestone || otherSheetOpen) return;
+    // For someone who has the guide's second route ahead, that route takes this sheet's place
+    if (autoMilestone.current || !firstMilestone || otherSheetOpen || guideJoinedAhead) return;
     const timer = window.setTimeout(() => {
       if (document.querySelector('[role="dialog"]')) return;
       autoMilestone.current = true;
       setMilestone('FIRST_CONNECTION');
     }, 600);
     return () => window.clearTimeout(timer);
-  }, [firstMilestone, otherSheetOpen]);
+  }, [firstMilestone, otherSheetOpen, guideJoinedAhead]);
 
   // Seen once its first screen is on a visible page, not only when closed with the button: leaving the screen
   // (Android back, another tab) used to keep it unseen, so the same "First handshake with …" came back on every
@@ -555,14 +566,16 @@ export function CirclePage() {
         <ReviewFeedRows />
         {/* Only rows that wait for an answer; nothing here (no skeleton, no quiet state) when none does */}
         {needsEvents.length > 0 ? (
-          <EventFeed
-            myId={myId}
-            events={needsEvents}
-            waitingCount={waitingCount}
-            loading={loading}
-            onOpen={openEvent}
-            onDismiss={dismissEvent}
-          />
+          <div data-guide="events">
+            <EventFeed
+              myId={myId}
+              events={needsEvents}
+              waitingCount={waitingCount}
+              loading={loading}
+              onOpen={openEvent}
+              onDismiss={dismissEvent}
+            />
+          </div>
         ) : null}
       </>
     ),
@@ -579,14 +592,16 @@ export function CirclePage() {
       <>
         {/* The other events; the loading rows and the quiet state show here, once, for the whole feed */}
         {otherEvents.length > 0 || needsEvents.length === 0 ? (
-          <EventFeed
-            myId={myId}
-            events={otherEvents}
-            waitingCount={waitingCount}
-            loading={loading}
-            onOpen={openEvent}
-            onDismiss={dismissEvent}
-          />
+          <div data-guide="events">
+            <EventFeed
+              myId={myId}
+              events={otherEvents}
+              waitingCount={waitingCount}
+              loading={loading}
+              onOpen={openEvent}
+              onDismiss={dismissEvent}
+            />
+          </div>
         ) : null}
         {/* Below the events: what waits for the person matters more than the install prompt */}
         <GetAppCard />
@@ -932,6 +947,16 @@ function PhoneCircle({
         }}
       >
         {graph}
+        {/* The free part of the scene, for the in-app guide: under the header's text (the box ends in a fade),
+            above the sheet or the counters. A very short screen has almost none, so it keeps a least height. */}
+        <div
+          data-guide={empty ? undefined : 'scene'}
+          aria-hidden
+          className="pointer-events-none absolute inset-x-3 min-h-10"
+          style={feedLayer
+            ? { top: Math.max(0, headerHeight - 20), bottom: `calc(${36 + chipsHeight}px + var(--sa-top))` }
+            : { top: `calc(${GRAPH_TOP_UI + 8}px + var(--sa-top))`, bottom: `calc(${graphRowTop + 12}px + var(--sa-top))` }}
+        />
       </div>
 
       {/* Header: brand and numbers; fades out when the graph opens. */}
@@ -1121,7 +1146,7 @@ function EmptyScene({ name, waitingFor }: { name: string; waitingFor: WaitingPer
   return (
     <div className="absolute inset-0 grid place-items-center" aria-hidden>
       <div className="relative grid h-56 w-56 place-items-center rounded-full border border-dashed border-node-2/35">
-        <div className="flex flex-col items-center gap-2">
+        <div data-guide="me" className="flex flex-col items-center gap-2">
           <BrandMark size={48} className="shadow-[0_0_40px_rgb(var(--so-care-scene)/0.35)]" />
           <span className="text-body-s font-extrabold text-node-1">{name}</span>
         </div>
@@ -1206,7 +1231,7 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
         }
       />
       <div className={cn('flex min-h-0 flex-1 gap-4 pb-4', sidebar ? 'px-7' : 'px-4')}>
-        <div ref={sceneRef} className={cn('relative min-w-0 flex-1 overflow-hidden rounded-xl', SCENE_BG)}>
+        <div ref={sceneRef} data-guide={empty ? undefined : 'scene'} className={cn('relative min-w-0 flex-1 overflow-hidden rounded-xl', SCENE_BG)}>
           {renderGraph(chipsHeight + 16 + LABEL_CLEARANCE, 0, exclusions)}
           {empty ? null : (
             <>

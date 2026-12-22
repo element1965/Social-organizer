@@ -31,7 +31,7 @@ export function HandshakeRows({ counts, hiddenRings, farLabel, className }: Hand
   const benchmarkId = useId();
 
   return (
-    <section className={className} aria-label={t('circle.rings.caption')}>
+    <section data-guide="rings" className={className} aria-label={t('circle.rings.caption')}>
       <div className="mb-1.5 flex items-baseline justify-between gap-3 px-1 text-label font-bold text-ink-muted">
         <h2 aria-hidden>{t('circle.rings.caption')}</h2>
         {/* 4th to 6th handshakes: one rounded count only, nobody there is named */}

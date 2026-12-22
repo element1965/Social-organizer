@@ -1511,23 +1511,6 @@
     "lonely_other": "{{names}} nu au adus încă pe nimeni. Când oamenii tăi îi aduc pe ai lor, mesajul ajunge la mai mulți."
   },
   "intro": {
-    "skip": "Treci peste",
-    "next": "Înainte",
-    "done": "Am înțeles",
-    "progress": "Cadrele intro",
-    "frame": "Cadrul {{n}} din {{total}}",
-    "s1": {
-      "title": "Ești în centrul rețelei tale",
-      "text": "În jurul tău sunt <b>oameni pe care îi cunoști personal</b>. Prin ei vezi oamenii pe care îi cunosc: a doua și a treia ta strângere de mână."
-    },
-    "s2": {
-      "title": "Mesajul merge pe strângeri de mână",
-      "text": "Când un participant anunță o nevoie, mai întâi află oamenii lui, apoi oamenii acestora. <b>Fiecare decide singur dacă participă.</b>"
-    },
-    "s3": {
-      "title": "Participanții se înțeleg direct",
-      "text": "Cine hotărăște să participe își indică suma și intră în chat. <b>Tot restul e între oameni, în afara Social Organizer.</b>"
-    },
     "figure": {
       "you": "Tu",
       "amount": "300 $",
@@ -1545,6 +1528,68 @@
       "nameTitle": "Numele tău"
     },
     "haveTelegramLink": "Ai folosit deja Social Organizer prin Telegram? Conectează-l"
+  },
+  "guide": {
+    "next": "Înainte",
+    "skip": "Treci peste",
+    "done": "Am înțeles",
+    "replay": "Arată din nou indicațiile",
+    "start": {
+      "me": {
+        "title": "Acesta ești tu",
+        "text": "Rețeaua ta începe aici. Oamenii pe care îi adaugi vor apărea în jurul tău."
+      },
+      "potential": {
+        "title": "Potențialul rețelei tale",
+        "text": "Mută cursorul și vezi cât de mare poate deveni rețeaua dacă fiecare adaugă atâția oameni."
+      },
+      "need": {
+        "title": "Nevoie",
+        "text": "Poți anunța o nevoie când rețeaua ta are 10 oameni, dintre care 5 pe care îi cunoști personal."
+      },
+      "invite": {
+        "title": "Prima ta invitație",
+        "text": "Atinge „Invită” ca să adaugi pe cineva pe care îl cunoști personal."
+      },
+      "link": {
+        "title": "Un link, o persoană",
+        "text": "Atinge „Distribuie”. După ce persoana acceptă, confirmă că vă cunoașteți."
+      },
+      "qr": {
+        "title": "Față în față",
+        "text": "Atinge „QR-ul meu”, arată codul persoanei de lângă tine, apoi confirmă cunoștința."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "prima strângere de mână",
+        "text": "Tu și {{name}} ați confirmat că vă cunoașteți personal."
+      },
+      "open": {
+        "title": "Toată rețeaua ta",
+        "text": "Atinge rețeaua ca să vezi pe toată lumea."
+      },
+      "rings": {
+        "title": "Primele trei strângeri de mână",
+        "text": "Oameni în fiecare strângere de mână. {{name}} te leagă de toți: {{people}} până acum."
+      },
+      "person": {
+        "title": "Cine vă leagă",
+        "text": "Atinge orice persoană ca să vezi cine vă leagă."
+      },
+      "events": {
+        "title": "Evenimente",
+        "text": "Aici apar nevoile noi. De fiecare dată tu decizi dacă participi."
+      },
+      "intention": {
+        "title": "Intenția mea",
+        "text": "Alege în profil o sumă care apare când participi. Rămâi liber să decizi de fiecare dată."
+      },
+      "add": {
+        "title": "Adaugă",
+        "text": "Atinge „Adaugă” ca să inviți oameni pe care îi cunoști. Vor intra în rețea prin tine."
+      }
+    }
   },
   "add": {
     "inPerson": "Față în față",
@@ -1711,7 +1756,6 @@
     "assistant": "Asistent",
     "assistantHint": "Întreabă în chat",
     "how": "Cum funcționează",
-    "replayIntro": "Arată intro-ul din nou",
     "community": "Chatul comunității",
     "voice": "Voce"
   },

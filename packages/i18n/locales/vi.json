@@ -1475,23 +1475,6 @@
     "lonely_other": "{{names}} chưa thêm ai. Khi người của bạn đưa người của họ vào, nhiều người hơn sẽ nhận được thông báo."
   },
   "intro": {
-    "skip": "Bỏ qua",
-    "next": "Tiếp",
-    "done": "Đã hiểu",
-    "progress": "Các khung giới thiệu",
-    "frame": "Khung {{n}} trong {{total}}",
-    "s1": {
-      "title": "Bạn ở trung tâm mạng lưới của mình",
-      "text": "Quanh bạn là <b>người bạn quen trực tiếp</b>. Qua họ, bạn thấy người họ quen: cái bắt tay thứ 2 và cái bắt tay thứ 3."
-    },
-    "s2": {
-      "title": "Thông báo đi theo các cái bắt tay",
-      "text": "Khi một người tham gia thông báo nhu cầu, trước tiên người của họ biết, rồi tới người của những người đó. <b>Mỗi người tự quyết định có tham gia hay không.</b>"
-    },
-    "s3": {
-      "title": "Những người tham gia thỏa thuận trực tiếp",
-      "text": "Ai quyết định tham gia thì nêu số tiền của mình và vào chat. <b>Mọi thứ còn lại là giữa mọi người với nhau, bên ngoài Social Organizer.</b>"
-    },
     "figure": {
       "you": "Bạn",
       "amount": "300 $",
@@ -1509,6 +1492,68 @@
       "nameTitle": "Tên của bạn"
     },
     "haveTelegramLink": "Đã dùng Social Organizer qua Telegram? Hãy kết nối"
+  },
+  "guide": {
+    "next": "Tiếp",
+    "skip": "Bỏ qua",
+    "done": "Đã hiểu",
+    "replay": "Xem lại các gợi ý",
+    "start": {
+      "me": {
+        "title": "Đây là bạn",
+        "text": "Mạng lưới của bạn bắt đầu từ đây. Những người bạn thêm sẽ xuất hiện quanh bạn."
+      },
+      "potential": {
+        "title": "Tiềm năng mạng lưới của bạn",
+        "text": "Kéo thanh trượt để xem mạng lưới có thể lớn đến đâu nếu ai cũng thêm chừng ấy người."
+      },
+      "need": {
+        "title": "Nhu cầu",
+        "text": "Bạn có thể thông báo nhu cầu khi mạng lưới có 10 người, trong đó có 5 người bạn quen trực tiếp."
+      },
+      "invite": {
+        "title": "Lời mời đầu tiên",
+        "text": "Chạm «Mời» để thêm một người bạn quen trực tiếp."
+      },
+      "link": {
+        "title": "Mỗi liên kết cho một người",
+        "text": "Chạm «Chia sẻ». Khi người đó chấp nhận, hãy xác nhận hai bạn quen nhau."
+      },
+      "qr": {
+        "title": "Khi gặp mặt",
+        "text": "Chạm «QR của tôi», đưa mã cho người bên cạnh xem, rồi xác nhận việc quen nhau."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "Cái bắt tay thứ 1",
+        "text": "Bạn và {{name}} đã xác nhận là quen nhau trực tiếp."
+      },
+      "open": {
+        "title": "Toàn bộ mạng lưới",
+        "text": "Chạm vào mạng lưới để xem tất cả mọi người."
+      },
+      "rings": {
+        "title": "Ba cái bắt tay đầu tiên",
+        "text": "Số người ở mỗi cái bắt tay. {{name}} kết nối bạn với tất cả: đến nay là {{people}}."
+      },
+      "person": {
+        "title": "Ai kết nối hai bạn",
+        "text": "Chạm vào bất kỳ ai để xem những người kết nối hai bạn."
+      },
+      "events": {
+        "title": "Sự kiện",
+        "text": "Nhu cầu mới xuất hiện ở đây. Mỗi lần, bạn tự quyết định có tham gia hay không."
+      },
+      "intention": {
+        "title": "Dự định của tôi",
+        "text": "Đặt trong hồ sơ số tiền hiện sẵn khi bạn tham gia. Mỗi lần bạn vẫn tự quyết định."
+      },
+      "add": {
+        "title": "Thêm",
+        "text": "Chạm «Thêm» để mời người bạn quen. Họ sẽ vào mạng lưới qua bạn."
+      }
+    }
   },
   "add": {
     "inPerson": "Khi gặp trực tiếp",
@@ -1665,7 +1710,6 @@
     "assistant": "Trợ lý",
     "assistantHint": "Hỏi trong chat",
     "how": "Cách hoạt động",
-    "replayIntro": "Xem lại phần giới thiệu",
     "community": "Chat cộng đồng",
     "voice": "Giọng nói"
   },

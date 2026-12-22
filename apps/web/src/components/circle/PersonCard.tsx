@@ -122,6 +122,7 @@ export function PersonCard({ person, variant, onClose, step }: Props) {
   return (
     <>
       <section
+        data-guide="person-card"
         className={cn(
           'rounded-xl bg-surface p-4 text-ink',
           variant === 'floating' ? 'so-sheet-in shadow-sheet' : 'shadow-card',

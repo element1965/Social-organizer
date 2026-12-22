@@ -96,6 +96,27 @@
 .so-stagger > *:nth-child(9) { animation-delay: 200ms; }
 .so-stagger > *:nth-child(n + 10) { animation-delay: 225ms; }
 
+/* The in-app guide: the edge of the lit element, and the pulse on what has to be tapped. The ring's size and the
+   pulse's reach (--so-pulse-*) are set by the overlay, so the wave leaves every side by the same few pixels. */
+.so-guide-ring {
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px rgb(var(--so-care-scene) / 0.75);
+  opacity: 0;
+}
+/* It comes in softly and goes at once: a slow exit would leave an outline where the light no longer is. */
+.so-guide-ring[data-on='true'] { opacity: 1; transition: opacity 160ms var(--so-ease); }
+.so-guide-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px rgb(var(--so-care-scene) / 0.8);
+  animation: so-guide-pulse 1700ms cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes so-guide-pulse {
+  0% { transform: none; opacity: 0.9; }
+  70%, 100% { transform: scale(var(--so-pulse-x, 1.05), var(--so-pulse-y, 1.05)); opacity: 0; }
+}
+
 /* Height-and-fade collapse for things that leave the flow (a dismissed card, a removed row). */
 .so-collapse {
   display: grid;
@@ -120,8 +141,10 @@
   .so-banner-out,
   .so-pop,
   .so-tab-bump,
+  .so-guide-pulse,
   .so-stagger > * {
     animation: none;
   }
+  .so-guide-ring[data-on='true'],
   .so-collapse { transition: none; }
 }

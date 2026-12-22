@@ -1511,23 +1511,6 @@
     "lonely_other": "{{names}} n’ont encore ajouté personne. Lorsque vos proches amènent les leurs, plus de personnes reçoivent le message."
   },
   "intro": {
-    "skip": "Passer",
-    "next": "Suivant",
-    "done": "Compris",
-    "progress": "Écrans d’introduction",
-    "frame": "Écran {{n}} sur {{total}}",
-    "s1": {
-      "title": "Vous êtes au centre de votre réseau",
-      "text": "Autour de vous, <b>des personnes que vous connaissez personnellement</b>. Par elles, vous voyez les personnes qu’elles connaissent : votre 2e et votre 3e poignée de main."
-    },
-    "s2": {
-      "title": "Le message circule par les poignées de main",
-      "text": "Quand un participant annonce un besoin, ses proches l’apprennent d’abord, puis les leurs. <b>Chacun décide lui-même de participer ou non.</b>"
-    },
-    "s3": {
-      "title": "Les participants s’accordent directement",
-      "text": "Celui qui décide de participer indique son montant et rejoint le chat. <b>Tout le reste se passe entre les personnes, en dehors de Social Organizer.</b>"
-    },
     "figure": {
       "you": "Vous",
       "amount": "300 $",
@@ -1545,6 +1528,68 @@
       "nameTitle": "Votre nom"
     },
     "haveTelegramLink": "Vous avez déjà utilisé Social Organizer via Telegram ? Connectez Telegram"
+  },
+  "guide": {
+    "next": "Suivant",
+    "skip": "Passer",
+    "done": "Compris",
+    "replay": "Revoir les conseils",
+    "start": {
+      "me": {
+        "title": "C’est vous",
+        "text": "Votre réseau commence ici. Les personnes que vous ajoutez apparaîtront autour de vous."
+      },
+      "potential": {
+        "title": "Le potentiel de votre réseau",
+        "text": "Déplacez le curseur pour voir la taille que votre réseau pourrait atteindre si chacun ajoutait autant de personnes."
+      },
+      "need": {
+        "title": "Besoin",
+        "text": "Vous pourrez annoncer un besoin quand votre réseau comptera 10 personnes, dont 5 que vous connaissez personnellement."
+      },
+      "invite": {
+        "title": "Votre première invitation",
+        "text": "Touchez « Inviter » pour ajouter une personne que vous connaissez personnellement."
+      },
+      "link": {
+        "title": "Un lien par personne",
+        "text": "Touchez « Partager ». Quand la personne aura accepté, confirmez que vous vous connaissez."
+      },
+      "qr": {
+        "title": "En face à face",
+        "text": "Touchez « Mon QR », montrez le code à la personne à côté de vous, puis confirmez que vous vous connaissez."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1re poignée de main",
+        "text": "{{name}} et vous avez confirmé que vous vous connaissez personnellement."
+      },
+      "open": {
+        "title": "Tout votre réseau",
+        "text": "Touchez le réseau pour voir toutes les personnes qui s’y trouvent."
+      },
+      "rings": {
+        "title": "Les trois premières poignées de main",
+        "text": "Personnes dans chaque poignée de main. {{name}} vous relie à toutes : {{people}} pour l’instant."
+      },
+      "person": {
+        "title": "Qui vous relie",
+        "text": "Touchez une personne pour voir qui vous relie l’un à l’autre."
+      },
+      "events": {
+        "title": "Événements",
+        "text": "Les nouveaux besoins apparaissent ici. Vous décidez à chaque fois de participer ou non."
+      },
+      "intention": {
+        "title": "Mon intention",
+        "text": "Choisissez dans votre profil un montant proposé quand vous participez. Vous restez libre à chaque fois."
+      },
+      "add": {
+        "title": "Ajouter",
+        "text": "Touchez « Ajouter » pour inviter des personnes que vous connaissez. Elles entreront dans le réseau grâce à vous."
+      }
+    }
   },
   "add": {
     "inPerson": "En personne",
@@ -1711,7 +1756,6 @@
     "assistant": "Assistant",
     "assistantHint": "Demander dans le chat",
     "how": "Fonctionnement",
-    "replayIntro": "Revoir l’introduction",
     "community": "Chat de la communauté",
     "voice": "Voix"
   },

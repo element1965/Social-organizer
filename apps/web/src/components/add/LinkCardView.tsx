@@ -33,7 +33,7 @@ export function LinkCardView({ shareText, urlFor, onMessengerOpen, onShare, shar
       <div className="mb-4 border-b border-line-soft pb-4">
         <p className="mb-2 text-label font-bold text-ink-muted">{t('add.inPerson')}</p>
         <div className="grid grid-cols-2 gap-2.5">
-          <Button className="w-full whitespace-normal" variant="secondary" size="md" icon={<IconQr />} onClick={onQr}>
+          <Button data-guide="my-qr" className="w-full whitespace-normal" variant="secondary" size="md" icon={<IconQr />} onClick={onQr}>
             {t('add.myQr')}
           </Button>
           <Button className="w-full whitespace-normal" variant="secondary" size="md" icon={<IconScan />} onClick={onScan}>
@@ -43,7 +43,7 @@ export function LinkCardView({ shareText, urlFor, onMessengerOpen, onShare, shar
       </div>
       <p className="text-label font-bold text-ink-muted">{t('add.oneTimeLabel')}</p>
       <p className="mt-2 text-body-s font-semibold text-ink">{t('add.oneTimeNote')}</p>
-      <Button className="mt-3 w-full" icon={<IconShare />} loading={shareBusy} onClick={onShare}>
+      <Button data-guide="share-link" className="mt-3 w-full" icon={<IconShare />} loading={shareBusy} onClick={onShare}>
         {copied ? t('common.copied') : t('add.share')}
       </Button>
       {failed ? (

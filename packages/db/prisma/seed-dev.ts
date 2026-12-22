@@ -112,6 +112,8 @@ async function main(db: Prisma.TransactionClient) {
         remainingBudget: p.budget,
         budgetUpdatedAt: p.budget != null ? new Date() : undefined,
         onboardingCompleted: p.key !== 'new',
+        guideStartSeenAt: p.key === 'new' ? undefined : new Date(),
+        guideJoinedSeenAt: p.key === 'new' ? undefined : new Date(),
         createdAt: ago(p.key === 'new' ? 0 : 60 - i),
         lastSeen: ago(i % 5),
         contacts: p.key === 'new' ? undefined : { create: [{ type: 'telegram', value: `${p.key}_test` }] },
@@ -232,6 +234,7 @@ async function seedBigNetwork(db: Prisma.TransactionClient) {
     data: {
       name: 'Boris Grand', email: 'big@test.local', emailVerifiedAt: ago(200), language: 'ru', city: 'Taipei',
       monthlyBudget: 100, remainingBudget: 100, budgetUpdatedAt: new Date(), onboardingCompleted: true,
+      guideStartSeenAt: ago(200), guideJoinedSeenAt: ago(200),
       createdAt: ago(200), lastSeen: ago(0), contacts: { create: [{ type: 'telegram', value: 'big_test' }] },
     },
   });
@@ -252,6 +255,8 @@ async function seedBigNetwork(db: Prisma.TransactionClient) {
         remainingBudget: budget || null,
         budgetUpdatedAt: budget ? new Date() : null,
         onboardingCompleted: true,
+        guideStartSeenAt: ago(190),
+        guideJoinedSeenAt: ago(190),
         createdAt: ago(190 - (i % 180)),
         lastSeen: ago(i % 30),
       };

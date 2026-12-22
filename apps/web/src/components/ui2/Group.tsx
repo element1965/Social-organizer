@@ -20,6 +20,8 @@ type RowProps = {
   trailing?: ReactNode;
   /** Long titles and subtitles wrap instead of ending in an ellipsis */
   wrap?: boolean;
+  /** Name for the in-app guide (`data-guide`) */
+  guide?: string;
 };
 
 /** stagger: the rows come in one after another when the group mounts (lists of people, history). */
@@ -57,6 +59,7 @@ export function Row({
   onClick,
   trailing,
   wrap = false,
+  guide,
 }: RowProps) {
   const descriptionId = useId();
   const fit = wrap ? 'break-words' : 'truncate';
@@ -95,7 +98,7 @@ export function Row({
 
   if (to) {
     return (
-      <Link to={to} state={state} className={pressable} onClick={onClick}>
+      <Link to={to} state={state} data-guide={guide} className={pressable} onClick={onClick}>
         {body}
       </Link>
     );

@@ -1511,23 +1511,6 @@
     "lonely_other": "{{names}} ainda não adicionaram ninguém. Quando as pessoas do seu círculo trouxerem as delas, mais gente recebe a mensagem."
   },
   "intro": {
-    "skip": "Pular",
-    "next": "Avançar",
-    "done": "Entendi",
-    "progress": "Quadros da introdução",
-    "frame": "Quadro {{n}} de {{total}}",
-    "s1": {
-      "title": "Você está no centro da sua rede",
-      "text": "Ao seu redor estão <b>pessoas que você conhece pessoalmente</b>. Por elas, você vê quem elas conhecem: seu 2.º e 3.º aperto de mão."
-    },
-    "s2": {
-      "title": "A mensagem percorre os apertos de mão",
-      "text": "Quando um participante informa uma necessidade, primeiro as pessoas dele ficam sabendo, depois as pessoas delas. <b>Cada um decide por si se vai participar.</b>"
-    },
-    "s3": {
-      "title": "Os participantes combinam diretamente",
-      "text": "Quem decide participar indica o próprio valor e entra no chat. <b>Todo o resto é entre as pessoas, fora do Social Organizer.</b>"
-    },
     "figure": {
       "you": "Você",
       "amount": "300 $",
@@ -1545,6 +1528,68 @@
       "nameTitle": "Seu nome"
     },
     "haveTelegramLink": "Já usou o Social Organizer pelo Telegram? Conecte o Telegram"
+  },
+  "guide": {
+    "next": "Avançar",
+    "skip": "Pular",
+    "done": "Entendi",
+    "replay": "Ver as dicas de novo",
+    "start": {
+      "me": {
+        "title": "Este é você",
+        "text": "Sua rede começa aqui. As pessoas que você adicionar vão aparecer ao seu redor."
+      },
+      "potential": {
+        "title": "O potencial da sua rede",
+        "text": "Mova o controle para ver o tamanho que sua rede pode ter se cada pessoa adicionar essa quantidade."
+      },
+      "need": {
+        "title": "Necessidade",
+        "text": "Você pode informar uma necessidade quando sua rede tiver 10 pessoas, incluindo 5 que você conhece pessoalmente."
+      },
+      "invite": {
+        "title": "Seu primeiro convite",
+        "text": "Toque em «Convidar» para adicionar alguém que você conhece pessoalmente."
+      },
+      "link": {
+        "title": "Um link por pessoa",
+        "text": "Toque em «Compartilhar». Quando a pessoa aceitar, confirme que vocês se conhecem."
+      },
+      "qr": {
+        "title": "Pessoalmente",
+        "text": "Toque em «Meu QR», mostre o código para quem está ao seu lado e confirme que vocês se conhecem."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1.º aperto de mão",
+        "text": "Você e {{name}} confirmaram que se conhecem pessoalmente."
+      },
+      "open": {
+        "title": "Sua rede inteira",
+        "text": "Toque na rede para ver todas as pessoas."
+      },
+      "rings": {
+        "title": "Os três primeiros apertos de mão",
+        "text": "Pessoas em cada aperto de mão. {{name}} conecta você a todas: {{people}} até agora."
+      },
+      "person": {
+        "title": "Quem conecta vocês",
+        "text": "Toque em qualquer pessoa para ver quem conecta vocês dois."
+      },
+      "events": {
+        "title": "Acontecimentos",
+        "text": "As novas necessidades aparecem aqui. Você decide a cada vez se quer participar."
+      },
+      "intention": {
+        "title": "Minha intenção",
+        "text": "Defina no perfil um valor que já aparece quando você participa. Você continua decidindo a cada vez."
+      },
+      "add": {
+        "title": "Adicionar",
+        "text": "Toque em «Adicionar» para convidar pessoas que você conhece. Elas entram na rede por meio de você."
+      }
+    }
   },
   "add": {
     "inPerson": "Presencialmente",
@@ -1711,7 +1756,6 @@
     "assistant": "Assistente",
     "assistantHint": "Pergunte no chat",
     "how": "Como funciona",
-    "replayIntro": "Ver a introdução de novo",
     "community": "Chat da comunidade",
     "voice": "Voz"
   },

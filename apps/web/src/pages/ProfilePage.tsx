@@ -198,6 +198,7 @@ export function ProfilePage() {
         />
         <Row
           title={t('profile.minimum')}
+          guide="intention"
           subtitle={t('circle.start.intentionSub')}
           wrap
           variant="value"

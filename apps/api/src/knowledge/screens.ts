@@ -44,7 +44,7 @@ PROFILE / ПРОФИЛЬ (/me)
 - Admins only: Broadcast (/me/broadcast), Statistics (/me/stats), Support inbox (/support), and the moderation queue.
 
 HELP (/me/help)
-FAQ (/me/help/faq), the assistant (/me/help/assistant), How it works (/how), replay the intro (/intro), and the community chat. A Need's "write to support" opens the assistant. The assistant is this chat, not a floating button.
+FAQ (/me/help/faq), the assistant (/me/help/assistant), How it works (/how), "Show the tips again" / «Показать подсказки ещё раз» (starts the guide on the home screen), and the community chat. A Need's "write to support" opens the assistant. The assistant is this chat, not a floating button.
 
 COMMUNITY MODERATION
 A participant can complain about a Need (a reason and a short comment). Three complaints open a review. The author's eligible direct connections vote for 48 hours: problem, ok, or unknown. If fewer than 3 can vote, admins take the case. Quorum is at least 3 votes and 30% of the eligible voters. The complaint is upheld when at least two votes say problem and problem beats ok: the Need is paused with a community hold. Ok winning at quorum dismisses it. No quorum, a tie, or only unknown is inconclusive: the complaints drop and nobody is penalised. Two dismissals where ok won at quorum stop that person complaining for 30 days. Open reviews also appear in the Network feed. Admins can pause or resume a Need with a reason (complaints, suspected fraud, rules, or the author's request).
@@ -57,8 +57,8 @@ Someone who cannot sign in writes to @${TELEGRAM_BOT_USERNAME} with the e-mail o
 LOGIN (/login)
 One screen for new and existing people: Google, Apple, Telegram (automatic inside the Mini App; on the site, the Telegram button or the bot), or an e-mail code (6 digits, resend after 60 seconds). No password. If the e-mail already belongs to an account, the screen asks for an e-mail code first.
 
-INTRO (/intro)
-First-run intro. It can be replayed from Help. /onboarding redirects here. A newcomer who came by a public Need link goes to the Need first and is offered the intro after taking part ("See how the network works").
+GUIDE (tips over the real screens)
+A newcomer's first visit to the home screen starts a short guide: the screen dims, one element is lit, and a small card explains it. "Next" moves on, some steps ask for a tap on the lit element, "Skip", Esc or Back ends it. With an empty network it shows you, the network's potential, Need, the first invitation, the one-time link and My QR. After the first confirmed acquaintance it shows the 1st handshake, the full network, the three handshakes, who connects you to a person, events, My intention and Add. Each part starts by itself once per account; Help → "Show the tips again" replays the one that fits the network now. /intro and /onboarding open the home screen with the guide. A new account without a name is asked for it first (/seed). A newcomer who came by a public Need link goes to the Need first and gets the guide on reaching the home screen.
 
 INVITE (/invite/:token)
 Opens from a one-time invite link in the sender's language, unless the visitor has chosen a language. A signed-in person taps Confirm, which sends a request; the sender confirms it within 24 hours. For a guest, the token waits through sign-in and is used after. A link someone else used shows "already used"; the person's own link after their request expired shows "this link has expired, ask for a new one". Each link is made for one person on Add.

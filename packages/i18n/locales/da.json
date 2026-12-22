@@ -1493,23 +1493,6 @@
     "lonely_other": "{{names}} har ikke tilføjet nogen endnu. Når dine personer tager deres med, modtager flere personer beskeden."
   },
   "intro": {
-    "skip": "Spring over",
-    "next": "Næste",
-    "done": "Forstået",
-    "progress": "Introframes",
-    "frame": "Ramme {{n}} af {{total}}",
-    "s1": {
-      "title": "Du står i midten af dit netværk",
-      "text": "Omkring dig er <b>personer, du kender personligt</b>. Gennem dem ser du de personer, de kender: dit 2. og 3. håndtryk."
-    },
-    "s2": {
-      "title": "En besked om et behov går via håndtryk",
-      "text": "Når en deltager melder et behov, hører deres personer det først, derefter deres personer. <b>Alle bestemmer selv, om de vil deltage.</b>"
-    },
-    "s3": {
-      "title": "Deltagerne aftaler direkte",
-      "text": "Den, der beslutter at deltage, angiver sit beløb og går ind i chatten. <b>Alt andet er mellem personerne, uden for Social Organizer.</b>"
-    },
     "figure": {
       "you": "Dig",
       "amount": "300 $",
@@ -1527,6 +1510,68 @@
       "nameTitle": "Dit navn"
     },
     "haveTelegramLink": "Har du allerede brugt Social Organizer via Telegram? Forbind Telegram"
+  },
+  "guide": {
+    "next": "Næste",
+    "skip": "Spring over",
+    "done": "Forstået",
+    "replay": "Vis tippene igen",
+    "start": {
+      "me": {
+        "title": "Det er dig",
+        "text": "Dit netværk starter her. De personer, du tilføjer, dukker op omkring dig."
+      },
+      "potential": {
+        "title": "Dit netværks potentiale",
+        "text": "Træk i skyderen og se, hvor stort dit netværk kan blive, hvis alle tilføjer så mange."
+      },
+      "need": {
+        "title": "Behov",
+        "text": "Du kan melde et behov, når der er 10 personer i dit netværk, heraf 5 du kender personligt."
+      },
+      "invite": {
+        "title": "Din første invitation",
+        "text": "Tryk på «Inviter» for at tilføje en, du kender personligt."
+      },
+      "link": {
+        "title": "Én person pr. link",
+        "text": "Tryk på «Del». Når personen har sagt ja, bekræfter du, at I kender hinanden."
+      },
+      "qr": {
+        "title": "Ansigt til ansigt",
+        "text": "Tryk på «Min QR», vis koden til personen ved siden af dig, og bekræft bekendtskabet."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1. håndtryk",
+        "text": "Du og {{name}} har bekræftet, at I kender hinanden personligt."
+      },
+      "open": {
+        "title": "Hele dit netværk",
+        "text": "Tryk på netværket for at se alle i det."
+      },
+      "rings": {
+        "title": "De første tre håndtryk",
+        "text": "Antal personer i hvert håndtryk. {{name}} forbinder dig med dem alle: {{people}} indtil nu."
+      },
+      "person": {
+        "title": "Hvem forbinder jer",
+        "text": "Tryk på en person for at se, hvem der forbinder jer to."
+      },
+      "events": {
+        "title": "Begivenheder",
+        "text": "Her ser du nye behov. Du bestemmer hver gang, om du vil deltage."
+      },
+      "intention": {
+        "title": "Min hensigt",
+        "text": "Vælg et beløb i din profil, som foreslås, når du deltager. Du bestemmer stadig selv hver gang."
+      },
+      "add": {
+        "title": "Tilføj",
+        "text": "Tryk på «Tilføj» for at invitere personer, du kender. De kommer med i netværket gennem dig."
+      }
+    }
   },
   "add": {
     "inPerson": "Ansigt til ansigt",
@@ -1688,7 +1733,6 @@
     "assistant": "Assistent",
     "assistantHint": "Spørg i chatten",
     "how": "Sådan fungerer det",
-    "replayIntro": "Vis introen igen",
     "community": "Fælleschat",
     "voice": "Stemme"
   },

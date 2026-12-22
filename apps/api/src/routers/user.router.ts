@@ -177,6 +177,19 @@ export const userRouter = router({
     return { success: true };
   }),
 
+  /** A route of the in-app guide was finished or skipped: it does not start by itself again, on any device. */
+  markGuideSeen: protectedProcedure
+    .input(z.object({ route: z.enum(['start', 'joined']) }))
+    .mutation(async ({ ctx, input }) => {
+      const column = input.route === 'start' ? 'guideStartSeenAt' : 'guideJoinedSeenAt';
+      // The first time stays: a replay from Help changes nothing
+      await ctx.db.user.updateMany({
+        where: { id: ctx.userId, [column]: null },
+        data: { [column]: new Date() },
+      });
+      return { success: true };
+    }),
+
   setPreferredCurrency: protectedProcedure
     .input(z.object({
       currency: z.string().refine((c) => CURRENCY_CODES.includes(c), 'Unsupported currency'),

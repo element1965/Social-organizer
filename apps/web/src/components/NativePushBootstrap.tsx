@@ -143,7 +143,7 @@ export function NativePushBootstrap() {
   // Still checking — show spinner to avoid flash (Android only)
   if (permStatus === 'checking') {
     return (
-      <div className="fixed inset-0 z-[200] grid place-items-center bg-canvas">
+      <div data-covers-app className="fixed inset-0 z-[200] grid place-items-center bg-canvas">
         <span className="so-spin h-8 w-8 rounded-full border-2 border-care/40 border-t-care" />
       </div>
     );
@@ -154,7 +154,7 @@ export function NativePushBootstrap() {
 
   // Offer push once (Android only)
   return (
-    <div className="fixed inset-0 z-[200] overflow-y-auto bg-canvas">
+    <div data-covers-app className="fixed inset-0 z-[200] overflow-y-auto bg-canvas">
       <OnboardingFrame
         centre
         foot={

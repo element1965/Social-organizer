@@ -1493,23 +1493,6 @@
     "lonely_other": "Von {{names}} noch niemand hinzugefügt. Wenn Ihre Leute ihre Leute mitbringen, erhalten mehr Menschen die Meldung."
   },
   "intro": {
-    "skip": "Überspringen",
-    "next": "Weiter",
-    "done": "Verstanden",
-    "progress": "Intro-Bilder",
-    "frame": "Bild {{n}} von {{total}}",
-    "s1": {
-      "title": "Sie stehen in der Mitte Ihres Netzwerks",
-      "text": "Um Sie herum sind <b>Menschen, die Sie persönlich kennen</b>. Über sie sehen Sie die Menschen, die sie kennen: Ihren 2. und 3. Handschlag."
-    },
-    "s2": {
-      "title": "Die Meldung eines Bedarfs geht über Handschläge",
-      "text": "Wenn eine Person einen Bedarf meldet, erfahren zuerst ihre Leute davon, dann deren Leute. <b>Jede Person entscheidet selbst, ob sie sich beteiligt.</b>"
-    },
-    "s3": {
-      "title": "Die Beteiligten vereinbaren direkt",
-      "text": "Wer sich beteiligen möchte, nennt den eigenen Betrag und tritt dem Chat bei. <b>Alles Weitere liegt zwischen den Menschen, außerhalb von Social Organizer.</b>"
-    },
     "figure": {
       "you": "Sie",
       "amount": "300 $",
@@ -1527,6 +1510,68 @@
       "nameTitle": "Ihr Name"
     },
     "haveTelegramLink": "Haben Sie Social Organizer schon über Telegram genutzt? Telegram verbinden"
+  },
+  "guide": {
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "done": "Verstanden",
+    "replay": "Hinweise noch einmal zeigen",
+    "start": {
+      "me": {
+        "title": "Das sind Sie",
+        "text": "Hier beginnt Ihr Netzwerk. Um Sie herum erscheinen die Menschen, die Sie hinzufügen."
+      },
+      "potential": {
+        "title": "Potenzial Ihres Netzwerks",
+        "text": "Bewegen Sie den Regler und sehen Sie, wie groß Ihr Netzwerk werden kann, wenn jeder so viele hinzufügt."
+      },
+      "need": {
+        "title": "Bedarf",
+        "text": "Einen Bedarf können Sie melden, sobald Ihr Netzwerk 10 Personen hat, davon 5, die Sie persönlich kennen."
+      },
+      "invite": {
+        "title": "Ihre erste Einladung",
+        "text": "Tippen Sie auf „Einladen“, um jemanden hinzuzufügen, den Sie persönlich kennen."
+      },
+      "link": {
+        "title": "Ein Link, eine Person",
+        "text": "Tippen Sie auf „Teilen“. Nimmt die Person an, bestätigen Sie, dass Sie sich kennen."
+      },
+      "qr": {
+        "title": "Beim Treffen",
+        "text": "Tippen Sie auf „Mein QR“ und zeigen Sie der Person neben Ihnen den Code. Bestätigen Sie dann die Bekanntschaft."
+      }
+    },
+    "joined": {
+      "first": {
+        "title": "1. Handschlag",
+        "text": "Sie und {{name}} haben bestätigt, dass Sie sich persönlich kennen."
+      },
+      "open": {
+        "title": "Ihr ganzes Netzwerk",
+        "text": "Tippen Sie auf das Netzwerk, um alle darin zu sehen."
+      },
+      "rings": {
+        "title": "Die ersten drei Handschläge",
+        "text": "Personen in jedem Handschlag. {{name}} verbindet Sie mit allen: bisher {{people}}."
+      },
+      "person": {
+        "title": "Wer Sie verbindet",
+        "text": "Tippen Sie auf eine Person, um zu sehen, über wen Sie beide verbunden sind."
+      },
+      "events": {
+        "title": "Ereignisse",
+        "text": "Hier sehen Sie neue Bedarfe. Sie entscheiden jedes Mal selbst, ob Sie sich beteiligen."
+      },
+      "intention": {
+        "title": "Meine Absicht",
+        "text": "Legen Sie im Profil einen Betrag fest, der bei der Beteiligung vorgeschlagen wird. Sie entscheiden jedes Mal neu."
+      },
+      "add": {
+        "title": "Hinzufügen",
+        "text": "Tippen Sie auf „Hinzufügen“, um Bekannte einzuladen. Sie kommen über Sie ins Netzwerk."
+      }
+    }
   },
   "add": {
     "inPerson": "Vor Ort",
@@ -1688,7 +1733,6 @@
     "assistant": "Assistent",
     "assistantHint": "Im Chat fragen",
     "how": "So funktioniert es",
-    "replayIntro": "Intro noch einmal zeigen",
     "community": "Community-Chat",
     "voice": "Stimme"
   },
