@@ -1127,6 +1127,9 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
     const parts = text.split(/\s+/);
     const param = parts[1]; // e.g. "invite_abc123..."
     const lang = pushLanguage(msg.from?.language_code);
+    // Kept as Telegram sent it: later messages to people without an account are machine-translated, also into
+    // languages the app does not have
+    const ownLang = msg.from?.language_code?.split('-')[0] || 'en';
     const name = [msg.from?.first_name, msg.from?.last_name].filter(Boolean).join(' ') || '';
     const loc = BOT_STRINGS[lang] ?? BOT_STRINGS.en!;
 
@@ -1155,7 +1158,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
       });
 
       // Track /start for reminder if user never opens the app
-      trackBotStart(String(chatId), name, lang, inviteToken, msg.from?.username).catch(() => {});
+      trackBotStart(String(chatId), name, ownLang, inviteToken, msg.from?.username).catch(() => {});
       return;
     }
 
@@ -1242,7 +1245,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
     });
 
     // Track /start for reminder if user never opens the app
-    trackBotStart(String(chatId), name, lang, undefined, msg.from?.username).catch(() => {});
+    trackBotStart(String(chatId), name, ownLang, undefined, msg.from?.username).catch(() => {});
     return;
   }
 
