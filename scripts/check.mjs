@@ -36,10 +36,11 @@ function run(name, args, env = {}) {
   });
 }
 
-const pnpmLint = JSON.parse(readFileSync(`${root}package.json`, 'utf8')).scripts.lint.split(' ').slice(1);
+// Errors only, with a cache of its own: a shared one would hide the warnings from `pnpm lint`.
+const lint = ['.', '--quiet', '--cache', '--cache-strategy', 'content', '--cache-location', 'node_modules/.cache/eslint-check/'];
 const results = await Promise.all([
   run('build and types', [turbo, 'run', 'build', 'typecheck', '--output-logs=errors-only']),
-  run('lint', ['node_modules/eslint/bin/eslint.js', ...pnpmLint, '--quiet']),
+  run('lint', ['node_modules/eslint/bin/eslint.js', ...lint]),
   run('translations', ['scripts/i18n-check.mjs']),
 ]);
 
