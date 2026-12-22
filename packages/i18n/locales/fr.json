@@ -809,7 +809,7 @@
     },
     "join": {
       "title": "Tout commence par une personne que vous connaissez",
-      "lead": "Le réseau ne grandit que par des personnes qui se connaissent : quelqu’un le rejoint par votre lien, et vous confirmez la connaissance.",
+      "lead": "Le réseau ne grandit que par des personnes qui se connaissent : quelqu’un le rejoint par votre lien, et vous confirmez que vous vous connaissez.",
       "says": [
         "Quelqu’un ouvre votre lien et se connecte. Vous recevez une notification push. <b>Aucun lien n’est encore établi.</b>",
         "Vous confirmez que vous vous connaissez personnellement. <b>Une seule poignée de main vous sépare désormais.</b>"
@@ -845,16 +845,16 @@
       "join": {
         "newcomerSub": [
           "via votre lien",
-          "1 poignée de main"
+          "1re poignée de main"
         ],
         "you": "Vous",
         "youSub": [
-          "a reçu un push",
-          "a confirmé"
+          "push reçu",
+          "confirmé"
         ],
         "link": [
           "lien",
-          "nous nous connaissons ✓"
+          "on se connaît ✓"
         ],
         "aria": "Une nouvelle personne"
       },
@@ -907,7 +907,7 @@
         ],
         [
           "Ce qui est promis",
-          "Un versement, comme une assurance",
+          "Un versement, comme avec une assurance",
           "Rien : la participation est volontaire"
         ],
         [
@@ -916,9 +916,9 @@
           "Seulement par une connaissance confirmée"
         ],
         [
-          "Qui apprend une demande",
+          "Qui est informé d’une demande",
           "Tous les membres de la plateforme",
-          "Autant de personnes que de dollars du besoin, les plus proches d’abord"
+          "Une personne par dollar indiqué, en commençant par les plus proches"
         ],
         [
           "Ce qui peut être fermé",
@@ -1364,7 +1364,7 @@
     "replay": "Revoir les conseils",
     "start": {
       "me": {
-        "title": "Vous êtes ici",
+        "title": "C’est vous",
         "text": "Votre réseau commence ici. Dans la communauté GoodWill Net, vous pouvez faire des projets avec vos connaissances."
       },
       "potential": {
@@ -1377,7 +1377,7 @@
       },
       "invite": {
         "title": "Votre première invitation",
-        "text": "Touchez « Inviter » pour ajouter une connaissance."
+        "text": "Touchez « Inviter » pour ajouter quelqu’un que vous connaissez personnellement."
       },
       "link": {
         "title": "Un lien par personne",
@@ -1398,8 +1398,8 @@
         "text": "Touchez le réseau pour voir tout le monde."
       },
       "rings": {
-        "title": "Les trois poignées de main",
-        "text": "Voici le nombre de personnes par poignée de main. {{name}} vous relie au reste du réseau. Total : {{people}}."
+        "title": "Les trois premières poignées de main",
+        "text": "Voici le nombre de personnes par poignée de main. {{name}} vous relie aux autres. Total dans votre réseau : {{people}}."
       },
       "person": {
         "title": "Qui vous relie ?",
@@ -1788,25 +1788,25 @@
     },
     "hero": {
       "title": "Vos connaissances et les leurs, réunies en réseau",
-      "lead": "Les gens qui se connaissent personnellement se parlent directement pour organiser leurs projets et s’entraident en cas d’urgence. La communauté n’appartient à personne.",
+      "lead": "Les gens qui se connaissent personnellement se parlent directement pour organiser leurs projets et se soutiennent en cas d’urgence. La communauté n’appartient à personne.",
       "ctaWeb": "Dans le navigateur"
     },
     "grow": {
-      "title": "Votre réseau grandit",
+      "title": "Comment grandit votre réseau",
       "b1": {
         "title": "Vous",
         "text": "Vous envoyez un lien d’invitation personnel à une connaissance."
       },
       "b2": {
-        "title": "1 poignée de main",
+        "title": "1re poignée de main",
         "text": "Quand vous avez confirmé de part et d’autre que vous vous connaissez personnellement, le lien est enregistré dans le réseau."
       },
       "b3": {
-        "title": "2 poignées de main",
+        "title": "2e poignée de main",
         "text": "Ce sont les personnes que vos connaissances ont invitées, autrement dit, les connaissances de vos connaissances."
       },
       "b4": {
-        "title": "3 poignées de main",
+        "title": "3e poignée de main",
         "text": "Ce sont les connaissances des personnes de la deuxième poignée de main, à un pas de plus de vous."
       },
       "note": "Ces chiffres supposent que chaque personne en ajoute 50 que personne n’a encore ajoutées."
@@ -1819,26 +1819,26 @@
       },
       "b2": {
         "title": "Vous vous mettez d’accord",
-        "text": "Vous pouvez déjà vous entraider en cas d’urgence. Nous aimerions aussi vous permettre de trouver des partenaires pour vos projets communs."
+        "text": "Vous pouvez déjà vous soutenir en cas d’urgence. Nous aimerions aussi vous permettre de trouver des partenaires pour vos projets communs."
       },
       "kinds": {
-        "support": "Entraide d’urgence",
+        "support": "Soutien d’urgence",
         "craft": "Artisan recommandé",
-        "project": "Équipe de projet",
+        "project": "Partenaires de projet",
         "initiative": "Esprits proches"
       },
       "now": "Déjà possible",
       "next": "Prévu"
     },
     "need": {
-      "title": "S’entraider en cas d’urgence",
+      "title": "Se soutenir en cas d’urgence",
       "b1": {
         "title": "Signalez un besoin",
         "text": "Indiquez la somme dont vous avez besoin et ajoutez un lien vers un chat dans la messagerie de votre choix."
       },
       "b2": {
         "title": "Vos connaissances d’abord",
-        "text": "Pour 300 $, jusqu’à 300 personnes reçoivent le message. D’abord celles de la première poignée de main, puis celles de la deuxième."
+        "text": "Si vous avez besoin de 300 $, jusqu’à 300 personnes reçoivent le message. D’abord celles de la première poignée de main, puis celles de la deuxième."
       },
       "b3": {
         "title": "Participation dès 1 $",
@@ -1872,6 +1872,11 @@
       "title": "Comment rejoindre le réseau",
       "text": "Ouvrez le lien envoyé par une connaissance. Si vous n’avez pas encore reçu d’invitation, créez votre propre réseau.",
       "qr": "Scannez le code pour ouvrir la boutique d’applications de votre téléphone"
+    },
+    "dock": {
+      "label": "Navigation rapide",
+      "top": "Retour en haut",
+      "end": "Liens vers l’application"
     }
   }
 }

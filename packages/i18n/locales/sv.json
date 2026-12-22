@@ -770,7 +770,7 @@
     },
     "hero": {
       "title": "Först nätverket, sedan signalerna",
-      "lead": "Social Organizer börjar med ett nätverk av människor du känner personligen. Två signaler färdas i det. Med ett <b>behov</b> (Need) säger en deltagare vad hen behöver. Med ett <b>deltagande</b> (Participation) säger en annan deltagare att hen deltar och anger ett belopp. Allt annat kommer människor överens om och gör själva, direkt."
+      "lead": "Social Organizer börjar med ett nätverk av människor du känner personligen. Två signaler färdas i det. Med ett <b>behov</b> säger en deltagare vad hen behöver. Med ett <b>deltagande</b> säger en annan deltagare att hen deltar och anger ett belopp. Allt annat kommer människor överens om och gör själva."
     },
     "orbit": {
       "title": "Hur långt ett meddelande når",
@@ -1386,7 +1386,7 @@
       },
       "rings": {
         "title": "De tre första handslagen",
-        "text": "Här ser du antalet personer per handslag. {{name}} är din kontakt med resten av nätverket. Totalt: {{people}}."
+        "text": "Här ser du antalet personer per handslag. {{name}} är din kontakt med de andra. Totalt i ditt nätverk: {{people}}."
       },
       "person": {
         "title": "Vem förbinder er?",
@@ -1769,7 +1769,7 @@
     },
     "hero": {
       "title": "En gemenskap för dina bekanta och deras bekanta",
-      "lead": "Människor som känner varandra personligen kommer direkt överens om vad de vill göra tillsammans och hjälper varandra i nödsituationer. Ingen äger gemenskapen.",
+      "lead": "Människor som känner varandra personligen kommer direkt överens om vad de vill göra tillsammans och stöttar varandra i nödsituationer. Ingen äger gemenskapen.",
       "ctaWeb": "Öppna i webbläsare"
     },
     "grow": {
@@ -1800,10 +1800,10 @@
       },
       "b2": {
         "title": "Ni kommer överens direkt",
-        "text": "Ni kan redan nu hjälpa varandra i nödsituationer. Vi vill framöver göra det möjligt att hitta partner till gemensamma projekt."
+        "text": "Ni kan redan nu stötta varandra i nödsituationer. Vi vill framöver göra det möjligt att hitta partner till gemensamma projekt."
       },
       "kinds": {
-        "support": "Hjälp i nödlägen",
+        "support": "Stöd i nödlägen",
         "craft": "Tips på hantverkare",
         "project": "Projektpartner",
         "initiative": "Likasinnade"
@@ -1812,14 +1812,14 @@
       "next": "Planerat"
     },
     "need": {
-      "title": "Hjälp varandra i nödsituationer",
+      "title": "Stötta varandra i nödsituationer",
       "b1": {
         "title": "Anmäl ett behov",
         "text": "Ange hur mycket du behöver och lägg till en länk till en chatt i valfri meddelandeapp."
       },
       "b2": {
         "title": "Dina bekanta får veta först",
-        "text": "För 300 $ får upp till 300 personer meddelandet. Först de i ditt första handslag, sedan de i ditt andra."
+        "text": "Om du behöver 300 $ får upp till 300 personer meddelandet. Först de i ditt första handslag, sedan de i ditt andra."
       },
       "b3": {
         "title": "Deltagande från 1 $",
@@ -1853,6 +1853,11 @@
       "title": "Så går du med i nätverket",
       "text": "Öppna länken från någon du känner. Om du inte fått någon inbjudan än kan du starta ett eget nätverk.",
       "qr": "Skanna koden för att öppna mobilens appbutik"
+    },
+    "dock": {
+      "label": "Snabbnavigering",
+      "top": "Till toppen",
+      "end": "Länkar till appen"
     }
   }
 }

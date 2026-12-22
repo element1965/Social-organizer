@@ -849,8 +849,8 @@
         ],
         "you": "Tu",
         "youSub": [
-          "hai ricevuto un push",
-          "hai confermato"
+          "push ricevuto",
+          "confermato"
         ],
         "link": [
           "link",
@@ -877,7 +877,7 @@
         ],
         "each": "ognuno versa una quota",
         "onTable": "quote sul tavolo",
-        "takes": "{{name}} prende",
+        "takes": "{{name}} prende tutto",
         "aria": "Tavolo hui"
       },
       "cast": {
@@ -886,10 +886,10 @@
         "newcomer": "Nuova persona"
       }
     },
-    "backToInvite": "Torna all'invito",
+    "backToInvite": "Torna all’invito",
     "compare": {
-      "title": "L'esempio più vicino: il mutuo aiuto online in Cina",
-      "lead": "Dal 2018 al 2021 le piattaforme cinesi di mutuo aiuto online hanno raccolto centinaia di milioni di membri: la più grande, Xianghubao, ne aveva più di 100 milioni. <b>I membri si dividevano il costo delle gravi malattie l'uno dell'altro, pochi dollari l'anno ciascuno.</b> Nel 2021 le autorità hanno chiuso l'intero settore, perché l'operatore di ogni piattaforma gestiva di fatto un'assicurazione.",
+      "title": "L’esempio più vicino: il mutuo aiuto online in Cina",
+      "lead": "Dal 2018 al 2021 le piattaforme cinesi di mutuo aiuto online hanno raccolto centinaia di milioni di membri: la più grande, Xianghubao, ne aveva più di 100 milioni. <b>I membri si dividevano il costo delle gravi malattie l’uno dell’altro, pochi dollari l’anno ciascuno.</b> Nel 2021 le autorità hanno chiuso l’intero settore, perché l’operatore di ogni piattaforma gestiva di fatto un’assicurazione.",
       "note": "Social Organizer conserva la loro idea: quando una persona è in difficoltà, molte si prendono ciascuna una piccola parte. Non ha operatore né cassa.",
       "caption": "Le piattaforme cinesi di mutuo aiuto online a confronto con Social Organizer",
       "them": "Piattaforme di mutuo aiuto online",
@@ -907,7 +907,7 @@
         ],
         [
           "Cosa viene promesso",
-          "Un rimborso, come un'assicurazione",
+          "Un rimborso, come con un’assicurazione",
           "Niente: la partecipazione è volontaria"
         ],
         [
@@ -923,7 +923,7 @@
         [
           "Cosa si può chiudere",
           "La piattaforma, e con essa tutto",
-          "Non c'è cassa né rimborsi da chiudere"
+          "Non c’è cassa né rimborsi da chiudere"
         ]
       ]
     },
@@ -1398,8 +1398,8 @@
         "text": "Tocca la rete per vedere chi ne fa parte."
       },
       "rings": {
-        "title": "Tre strette di mano",
-        "text": "Qui vedi quante persone ci sono per ogni stretta di mano. {{name}} ti collega al resto della rete. Totale: {{people}}."
+        "title": "Le prime tre strette di mano",
+        "text": "Qui vedi quante persone ci sono per ogni stretta di mano. {{name}} ti collega alle altre. Totale nella tua rete: {{people}}."
       },
       "person": {
         "title": "Chi vi collega",
@@ -1788,7 +1788,7 @@
     },
     "hero": {
       "title": "Una comunità di conoscenti e dei loro conoscenti",
-      "lead": "Chi si conosce di persona si accorda direttamente su cosa fare insieme. In caso di emergenza ci si aiuta a vicenda. La comunità non appartiene a nessuno.",
+      "lead": "Chi si conosce di persona si accorda direttamente su cosa fare insieme. In caso di emergenza ci si sostiene a vicenda. La comunità non appartiene a nessuno.",
       "ctaWeb": "Apri nel browser"
     },
     "grow": {
@@ -1819,10 +1819,10 @@
       },
       "b2": {
         "title": "Vi accordate direttamente",
-        "text": "Potete già aiutarvi in caso di emergenza. In futuro vorremmo permettervi di cercare persone con cui realizzare progetti comuni."
+        "text": "Potete già sostenervi in caso di emergenza. In futuro vorremmo permettervi di cercare persone con cui realizzare progetti comuni."
       },
       "kinds": {
-        "support": "Aiuto in emergenza",
+        "support": "Sostegno in emergenza",
         "craft": "Artigiano consigliato",
         "project": "Partner di progetto",
         "initiative": "Persone affini"
@@ -1831,14 +1831,14 @@
       "next": "Previsto"
     },
     "need": {
-      "title": "Aiuto reciproco in caso di emergenza",
+      "title": "Sostegno reciproco in caso di emergenza",
       "b1": {
         "title": "Segnala un bisogno",
         "text": "Indica quanto ti serve e aggiungi il link a una chat in un’app di messaggistica a tua scelta."
       },
       "b2": {
         "title": "Prima i tuoi conoscenti",
-        "text": "Per 300 $ ricevono il messaggio fino a 300 persone. Prima quelle della prima stretta di mano, poi quelle della seconda."
+        "text": "Se ti servono 300 $, il messaggio arriva a un massimo di 300 persone. Prima quelle della prima stretta di mano, poi quelle della seconda."
       },
       "b3": {
         "title": "Partecipazione da 1 $",
@@ -1872,6 +1872,11 @@
       "title": "Come entrare nella rete",
       "text": "Apri il link di una persona che conosci. Se non hai ancora ricevuto un invito, crea la tua rete.",
       "qr": "Inquadra il codice per aprire lo store delle app"
+    },
+    "dock": {
+      "label": "Navigazione rapida",
+      "top": "Torna in alto",
+      "end": "Link all’app"
     }
   }
 }

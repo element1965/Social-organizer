@@ -1385,8 +1385,8 @@
         "text": "Tippen Sie hier, um alle zu sehen."
       },
       "rings": {
-        "title": "Drei Handschläge",
-        "text": "Hier sehen Sie die Anzahl pro Handschlag. {{name}} verbindet Sie mit den anderen. Insgesamt sind es {{people}}."
+        "title": "Die ersten drei Handschläge",
+        "text": "Hier sehen Sie die Anzahl pro Handschlag. {{name}} verbindet Sie mit den anderen. Personen im gesamten Netzwerk: {{people}}."
       },
       "person": {
         "title": "Wer Sie verbindet",
@@ -1769,7 +1769,7 @@
     },
     "hero": {
       "title": "Ihre Bekannten und deren Bekannte als Gemeinschaft",
-      "lead": "Menschen, die sich persönlich kennen, besprechen gemeinsame Vorhaben direkt miteinander und helfen sich im Notfall. Die Gemeinschaft gehört niemandem.",
+      "lead": "Menschen, die sich persönlich kennen, besprechen gemeinsame Vorhaben direkt miteinander und unterstützen sich im Notfall. Die Gemeinschaft gehört niemandem.",
       "ctaWeb": "Im Browser öffnen"
     },
     "grow": {
@@ -1793,17 +1793,17 @@
       "note": "Diese Zahlen ergeben sich, wenn alle jeweils 50 Personen hinzufügen, die noch niemand hinzugefügt hat."
     },
     "together": {
-      "title": "Die Gemeinschaft im Detail",
+      "title": "So funktioniert die Gemeinschaft",
       "b1": {
         "title": "GoodWill Net",
         "text": "So heißt die Gemeinschaft aller, die über Social Organizer verbunden sind. Sie beruht auf persönlichen Bekanntschaften. Niemand besitzt oder leitet sie."
       },
       "b2": {
         "title": "Sie sprechen sich direkt ab",
-        "text": "Schon jetzt können Sie einander im Notfall helfen. Künftig sollen Sie im Netzwerk auch Partner für gemeinsame Projekte finden können."
+        "text": "Schon jetzt können Sie einander im Notfall unterstützen. Künftig sollen Sie im Netzwerk auch Partner für gemeinsame Projekte finden können."
       },
       "kinds": {
-        "support": "Hilfe im Notfall",
+        "support": "Rückhalt im Notfall",
         "craft": "Handwerk auf Empfehlung",
         "project": "Projektpartner",
         "initiative": "Gleichgesinnte"
@@ -1812,14 +1812,14 @@
       "next": "Geplant"
     },
     "need": {
-      "title": "Gegenseitige Hilfe im Notfall",
+      "title": "Gegenseitige Unterstützung im Notfall",
       "b1": {
         "title": "Bedarf melden",
         "text": "Geben Sie den benötigten Betrag an und fügen Sie einen Link zu einem Chat in einem Messenger Ihrer Wahl hinzu."
       },
       "b2": {
         "title": "Bekannte erfahren es zuerst",
-        "text": "Bei 300 $ erreicht die Nachricht bis zu 300 Personen. Zuerst die aus dem ersten Handschlag, dann die aus dem zweiten."
+        "text": "Wenn Sie 300 $ brauchen, erreicht die Nachricht bis zu 300 Personen. Zuerst die aus dem ersten Handschlag, dann die aus dem zweiten."
       },
       "b3": {
         "title": "Beteiligung ab 1 $",
@@ -1853,6 +1853,11 @@
       "title": "Dem Netzwerk beitreten",
       "text": "Öffnen Sie den Link einer Person, die Sie kennen. Falls Sie noch keine Einladung haben, starten Sie Ihr eigenes Netzwerk.",
       "qr": "Scannen Sie den Code, um den App-Store Ihres Smartphones zu öffnen"
+    },
+    "dock": {
+      "label": "Schnellnavigation",
+      "top": "Nach oben",
+      "end": "Links zur App"
     }
   }
 }

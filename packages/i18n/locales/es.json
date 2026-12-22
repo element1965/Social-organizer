@@ -784,7 +784,7 @@
     },
     "orbit": {
       "title": "Hasta dónde llega un mensaje",
-      "lead": "Sus conocidos conocen a los suyos, y el mensaje sobre una necesidad viaja por los apretones de manos. <b>Lo reciben quienes tienen un camino de conocidos hasta usted, y cada quien decide por sí mismo.</b>",
+      "lead": "Sus conocidos conocen a los suyos, y el mensaje sobre una necesidad viaja por los apretones de manos. <b>Lo reciben quienes tienen un camino de conocidos hasta usted, y cada uno decide por sí mismo.</b>",
       "ringsAria": "Profundidad de los apretones",
       "rings": [
         "1.er apretón",
@@ -809,7 +809,7 @@
     },
     "join": {
       "title": "Empieza con una persona que usted conoce",
-      "lead": "La red crece solo a través de personas que se conocen: alguien entra con su enlace y usted confirma el conocimiento.",
+      "lead": "La red crece solo a través de personas que se conocen: alguien entra con su enlace y usted confirma que se conocen.",
       "says": [
         "Alguien abre su enlace e inicia sesión. A usted le llega una notificación push. <b>Aún no hay conexión entre ustedes.</b>",
         "Usted confirma que se conocen en persona. <b>Ahora solo hay un apretón de manos entre ustedes.</b>"
@@ -875,7 +875,7 @@
           "Mayo",
           "Junio"
         ],
-        "each": "cada quien pone una parte",
+        "each": "cada uno pone una parte",
         "onTable": "partes sobre la mesa",
         "takes": "{{name}} se la lleva",
         "aria": "Mesa del hui"
@@ -913,7 +913,7 @@
         [
           "Quién puede unirse",
           "Cualquiera que pague",
-          "Solo a través de un conocimiento confirmado"
+          "Solo si una persona de la red confirma que se conocen"
         ],
         [
           "Quién se entera de una petición",
@@ -1398,8 +1398,8 @@
         "text": "Pulse para ver a todos en su red."
       },
       "rings": {
-        "title": "Tres apretones de manos",
-        "text": "Aquí ve cuántas personas hay en cada apretón de manos. {{name}} le conecta con el resto de la red. Total: {{people}}."
+        "title": "Los tres primeros apretones de manos",
+        "text": "Aquí ve cuántas personas hay en cada apretón. {{name}} le conecta con las demás. Total de personas en su red: {{people}}."
       },
       "person": {
         "title": "Quién les conecta",
@@ -1788,13 +1788,13 @@
     },
     "hero": {
       "title": "Sus conocidos y los de ellos en una comunidad",
-      "lead": "Quienes se conocen en la vida real acuerdan directamente qué hacer juntos y se ayudan en caso de emergencia. La comunidad no tiene dueño.",
+      "lead": "Quienes se conocen en la vida real acuerdan directamente qué hacer juntos y se apoyan en caso de emergencia. La comunidad no tiene dueño.",
       "ctaWeb": "Abrir en navegador"
     },
     "grow": {
       "title": "Cómo crece su red",
       "b1": {
-        "title": "Ud.",
+        "title": "Usted",
         "text": "Envía un enlace de invitación personal a alguien que conoce."
       },
       "b2": {
@@ -1819,10 +1819,10 @@
       },
       "b2": {
         "title": "Acuerdos directos",
-        "text": "Ya pueden ayudarse en caso de emergencia. Más adelante queremos que también puedan buscar socios para proyectos en común."
+        "text": "Ya pueden apoyarse en caso de emergencia. Más adelante queremos que también puedan buscar socios para proyectos en común."
       },
       "kinds": {
-        "support": "Ayuda en emergencias",
+        "support": "Apoyo en emergencias",
         "craft": "Profesional recomendado",
         "project": "Socios de proyecto",
         "initiative": "Personas afines"
@@ -1831,7 +1831,7 @@
       "next": "Previsto"
     },
     "need": {
-      "title": "Ayuda mutua en emergencias",
+      "title": "Apoyo mutuo en emergencias",
       "b1": {
         "title": "Comunique una necesidad",
         "text": "Indique cuánto necesita y añada un enlace a un chat de cualquier aplicación de mensajería."
@@ -1872,6 +1872,11 @@
       "title": "Cómo unirse a la red",
       "text": "Abra el enlace de alguien que conoce. Si aún no ha recibido una invitación, cree su propia red.",
       "qr": "Escanee el código para abrir la tienda de aplicaciones de su teléfono"
+    },
+    "dock": {
+      "label": "Navegación rápida",
+      "top": "Volver arriba",
+      "end": "Enlaces a la aplicación"
     }
   }
 }

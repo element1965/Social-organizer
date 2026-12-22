@@ -756,7 +756,7 @@
   "how": {
     "meta": {
       "title": "Cara kerja · Social Organizer",
-      "description": "Anda membangun jaringan orang yang Anda kenal. Kebutuhan menjangkau sebanyak dolar yang disebutkannya di dalam jaringan itu, dan para peserta berkoordinasi langsung. Halaman ini juga membandingkan Social Organizer dengan platform saling membantu online di Tiongkok."
+      "description": "Anda membangun jaringan orang yang Anda kenal. Jumlah penerima pesan sama dengan jumlah dolar yang dibutuhkan. Para peserta berbicara langsung untuk menyepakati rinciannya. Halaman ini juga membandingkan Social Organizer dengan platform saling membantu online di Tiongkok."
     },
     "hero": {
       "title": "Jaringan dulu, baru sinyal",
@@ -780,7 +780,7 @@
     },
     "chain": {
       "title": "Jalur lewat orang yang Anda kenal",
-      "lead": "Kebutuhan menjangkau sebanyak dolar yang disebutkannya, dimulai dari yang terdekat lewat jabat tangan. Anda hanya melihat kebutuhan yang punya jalur ke Anda lewat orang yang Anda kenal. Ketuk seseorang.",
+      "lead": "Jumlah orang yang menerima pesan tentang kebutuhan sama dengan jumlah dolar yang dibutuhkan. Pesan sampai lebih dulu ke orang terdekat berdasarkan jabat tangan. Anda hanya melihat kebutuhan dari orang yang terhubung dengan Anda lewat kenalan. Ketuk seseorang.",
       "says": [
         "<b>Orang yang tidak Anda kenal</b> menyampaikan kebutuhan.",
         "<b>Kenalan Anda</b> mengenal pengirim secara langsung, jadi pesan itu sampai kepadanya.",
@@ -798,7 +798,7 @@
     "cta": {
       "title": "Mulai dari orang yang sudah Anda kenal",
       "start": "Mulai",
-      "web": "Di browser"
+      "web": "Di peramban"
     },
     "figures": {
       "net": {
@@ -809,9 +809,9 @@
       "orbit": {
         "you": "Anda",
         "pills": [
-          "jabat tangan ke-1 · 6",
-          "jabat tangan ke-2 · 36",
-          "jabat tangan ke-3 · 216"
+          "ke-1 · 6",
+          "ke-2 · 36",
+          "ke-3 · 216"
         ],
         "aria": "Cincin jabat tangan"
       },
@@ -870,7 +870,7 @@
     "compare": {
       "title": "Contoh terdekat: saling membantu online di Tiongkok",
       "lead": "Pada 2018 hingga 2021 platform saling membantu online di Tiongkok menghimpun ratusan juta anggota: yang terbesar, Xianghubao, punya lebih dari 100 juta. <b>Anggota menanggung bersama biaya penyakit berat satu sama lain, beberapa dolar setahun per orang.</b> Pada 2021 regulator menutup seluruh sektor itu karena operator setiap platform pada dasarnya menjalankan asuransi.",
-      "note": "Social Organizer mempertahankan ide mereka: kalau satu orang sedang kesulitan, banyak orang masing-masing mengambil bagian kecil. Social Organizer tidak punya operator dan tidak punya dana.",
+      "note": "Social Organizer mempertahankan ide mereka: kalau satu orang sedang kesulitan, banyak orang masing-masing mengambil bagian kecil. Social Organizer tidak punya operator atau kas bersama.",
       "caption": "Platform saling membantu online di Tiongkok dibandingkan dengan Social Organizer",
       "them": "Platform saling membantu online",
       "us": "Social Organizer",
@@ -898,12 +898,12 @@
         [
           "Siapa yang tahu ada permintaan",
           "Semua orang di platform",
-          "Sebanyak dolar yang disebut kebutuhan, dimulai dari yang terdekat"
+          "Satu orang per dolar yang dibutuhkan, mulai dari yang terdekat"
         ],
         [
           "Apa yang bisa ditutup",
           "Platformnya, dan semuanya bersama itu",
-          "Tidak ada dana dan pembayaran yang bisa ditutup"
+          "Tidak ada kas bersama yang bisa ditutup atau pembayaran yang bisa dihentikan"
         ]
       ]
     },
@@ -1365,7 +1365,7 @@
     "joined": {
       "first": {
         "title": "Jabat tangan ke-1",
-        "text": "Anda dan {{name}} sudah mengonfirmasi bahwa Anda saling kenal. Kini Anda bisa bekerja sama di komunitas GoodWill Net."
+        "text": "Anda dan {{name}} sudah mengonfirmasi bahwa Anda saling kenal langsung. Kini Anda bisa bekerja sama di GoodWill Net."
       },
       "open": {
         "title": "Seluruh jaringan Anda",
@@ -1373,7 +1373,7 @@
       },
       "rings": {
         "title": "Tiga jabat tangan pertama",
-        "text": "Lihat jumlah orang di tiap jabat tangan. {{name}} menghubungkan Anda dengan yang lain. Total: {{people}} orang."
+        "text": "Lihat jumlah orang di tiap jabat tangan. {{name}} menghubungkan Anda dengan yang lain. Total di jaringan Anda: {{people}} orang."
       },
       "person": {
         "title": "Siapa yang menghubungkan?",
@@ -1750,11 +1750,11 @@
     },
     "hero": {
       "title": "Komunitas kenalan Anda dan kenalan mereka",
-      "lead": "Orang yang saling kenal secara langsung bisa bersepakat tentang kegiatan bersama dan saling membantu dalam keadaan darurat. Komunitas ini tidak punya pemilik.",
+      "lead": "Orang yang saling kenal secara langsung membicarakan sendiri apa yang ingin mereka lakukan bersama dan saling mendukung saat darurat. Komunitas ini tidak punya pemilik.",
       "ctaWeb": "Buka di peramban"
     },
     "grow": {
-      "title": "Jaringan Anda berkembang",
+      "title": "Cara jaringan Anda berkembang",
       "b1": {
         "title": "Anda",
         "text": "Anda mengirim tautan undangan pribadi kepada kenalan Anda."
@@ -1781,10 +1781,10 @@
       },
       "b2": {
         "title": "Anda bersepakat langsung",
-        "text": "Anda sudah bisa saling membantu dalam keadaan darurat. Kami juga berencana menambahkan fitur untuk mencari mitra proyek bersama."
+        "text": "Anda sudah bisa saling mendukung dalam keadaan darurat. Kami juga berencana menambahkan fitur untuk mencari mitra proyek bersama."
       },
       "kinds": {
-        "support": "Bantuan darurat",
+        "support": "Dukungan darurat",
         "craft": "Rekomendasi tukang",
         "project": "Mitra proyek",
         "initiative": "Orang yang sevisi"
@@ -1793,7 +1793,7 @@
       "next": "Rencana"
     },
     "need": {
-      "title": "Saling membantu saat darurat",
+      "title": "Saling mendukung saat darurat",
       "b1": {
         "title": "Sampaikan kebutuhan",
         "text": "Masukkan jumlah yang Anda perlukan dan tambahkan tautan ke chat di aplikasi pesan apa saja."
@@ -1834,6 +1834,11 @@
       "title": "Cara bergabung ke jaringan",
       "text": "Buka tautan dari kenalan Anda. Jika belum ada yang mengundang Anda, buat jaringan sendiri.",
       "qr": "Pindai kode dengan kamera untuk membuka toko aplikasi"
+    },
+    "dock": {
+      "label": "Navigasi cepat",
+      "top": "Kembali ke atas",
+      "end": "Tautan aplikasi"
     }
   }
 }

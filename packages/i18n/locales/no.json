@@ -766,15 +766,15 @@
   "how": {
     "meta": {
       "title": "Slik fungerer det · Social Organizer",
-      "description": "Du bygger et nettverk av folk du kjenner. Et behov når like mange av dem som beløpet i dollar, og deltakerne koordinerer direkte. Siden sammenligner også Social Organizer med Kinas nettbaserte gjensidige hjelpeplattformer."
+      "description": "Du bygger et nettverk av folk du kjenner. Et behov når like mange av dem som beløpet i dollar, og deltakerne avtaler detaljene direkte med hverandre. Siden sammenligner også Social Organizer med Kinas nettbaserte plattformer for gjensidig hjelp."
     },
     "hero": {
       "title": "Først nettverket, så signalene",
-      "lead": "Social Organizer begynner med et nettverk av folk du kjenner personlig. To signaler går gjennom det. Med et <b>behov</b> (Need) sier en deltaker hva vedkommende trenger. Med en <b>deltakelse</b> (Participation) sier en annen deltaker at vedkommende blir med, og oppgir et beløp. Alt annet avtaler og gjør folk selv, direkte."
+      "lead": "Social Organizer begynner med et nettverk av folk du kjenner personlig. To signaler går gjennom det. Med et <b>behov</b> sier en deltaker hva vedkommende trenger. Med en <b>deltakelse</b> sier en annen deltaker at vedkommende blir med, og oppgir et beløp. Alt annet avtaler og gjør folk selv."
     },
     "orbit": {
       "title": "Hvor langt en melding går",
-      "lead": "Vennene dine kjenner sine egne, og et behov går via håndtrykk. <b>Meldingen når dem som har en vei av bekjente, og alle bestemmer selv.</b>",
+      "lead": "Vennene dine kjenner sine egne, og et behov går via håndtrykk. <b>Meldingen når dem som har en vei til deg gjennom folk de kjenner, og alle bestemmer selv.</b>",
       "ringsAria": "Dybde i håndtrykk",
       "rings": [
         "1. håndtrykk",
@@ -844,7 +844,7 @@
         ],
         "link": [
           "lenke",
-          "vi kjenner ✓"
+          "kjenner hverandre ✓"
         ],
         "aria": "En ny person"
       },
@@ -879,10 +879,10 @@
     "backToInvite": "Tilbake til invitasjonen",
     "compare": {
       "title": "Det nærmeste eksemplet: Kinas nettbaserte gjensidige hjelp",
-      "lead": "Fra 2018 til 2021 samlet Kinas nettbaserte gjensidige hjelpeplattformer hundrevis av millioner medlemmer: den største, Xianghubao, hadde over 100 millioner. <b>Medlemmene delte kostnadene ved hverandres alvorlige sykdom, noen få dollar i året hver.</b> I 2021 stengte myndighetene hele sektoren, fordi operatøren av hver plattform i praksis drev en forsikring.",
+      "lead": "Fra 2018 til 2021 samlet Kinas nettbaserte plattformer for gjensidig hjelp hundrevis av millioner medlemmer: den største, Xianghubao, hadde over 100 millioner. <b>Medlemmene delte kostnadene ved hverandres alvorlige sykdom, noen få dollar i året hver.</b> I 2021 stengte myndighetene hele sektoren, fordi operatøren av hver plattform i praksis drev en forsikring.",
       "note": "Social Organizer beholder ideen deres: når én person har det vanskelig, tar mange hver en liten del. Det finnes ingen operatør og ingen pott.",
-      "caption": "Kinas nettbaserte gjensidige hjelpeplattformer sammenlignet med Social Organizer",
-      "them": "Nettbaserte gjensidige hjelpeplattformer",
+      "caption": "Kinas nettbaserte plattformer for gjensidig hjelp sammenlignet med Social Organizer",
+      "them": "Nettbaserte plattformer for gjensidig hjelp",
       "us": "Social Organizer",
       "rows": [
         [
@@ -1386,7 +1386,7 @@
       },
       "rings": {
         "title": "De tre første håndtrykkene",
-        "text": "Her ser du antall personer per håndtrykk. {{name}} knytter deg til resten av nettverket. Totalt: {{people}}."
+        "text": "Her ser du antall personer per håndtrykk. {{name}} knytter deg til de andre. Totalt i nettverket ditt: {{people}}."
       },
       "person": {
         "title": "Hvem knytter dere sammen?",
@@ -1769,7 +1769,7 @@
     },
     "hero": {
       "title": "Et fellesskap for folk du kjenner og deres kjente",
-      "lead": "Folk som kjenner hverandre personlig, avtaler direkte hva de skal gjøre sammen og hjelper hverandre i nød. Ingen eier fellesskapet.",
+      "lead": "Folk som kjenner hverandre personlig, avtaler direkte hva de skal gjøre sammen og støtter hverandre i nød. Ingen eier fellesskapet.",
       "ctaWeb": "Åpne i nettleser"
     },
     "grow": {
@@ -1800,10 +1800,10 @@
       },
       "b2": {
         "title": "Dere avtaler direkte",
-        "text": "Dere kan allerede hjelpe hverandre i nød. Vi vil også gjøre det mulig å finne samarbeidspartnere til felles prosjekter."
+        "text": "Dere kan allerede støtte hverandre i nød. Vi vil også gjøre det mulig å finne samarbeidspartnere til felles prosjekter."
       },
       "kinds": {
-        "support": "Hjelp i nød",
+        "support": "Støtte i nød",
         "craft": "Anbefalt håndverker",
         "project": "Prosjektpartnere",
         "initiative": "Likesinnede"
@@ -1812,14 +1812,14 @@
       "next": "Planlagt"
     },
     "need": {
-      "title": "Hjelp hverandre i en nødssituasjon",
+      "title": "Støtt hverandre i en nødssituasjon",
       "b1": {
         "title": "Meld et behov",
         "text": "Oppgi hvor mye du trenger, og legg ved en lenke til en chat i en valgfri meldingsapp."
       },
       "b2": {
         "title": "Bekjente får vite det først",
-        "text": "For 300 $ får opptil 300 personer meldingen. Først de i det første håndtrykket, så de i det andre."
+        "text": "Hvis du trenger 300 $, får opptil 300 personer meldingen. Først de i det første håndtrykket, så de i det andre."
       },
       "b3": {
         "title": "Deltakelse fra 1 $",
@@ -1853,6 +1853,11 @@
       "title": "Slik blir du med i nettverket",
       "text": "Åpne lenken fra en du kjenner. Har du ikke fått en invitasjon ennå, kan du starte ditt eget nettverk.",
       "qr": "Skann koden for å åpne appbutikken på telefonen"
+    },
+    "dock": {
+      "label": "Hurtignavigasjon",
+      "top": "Til toppen",
+      "end": "Lenker til appen"
     }
   }
 }

@@ -770,7 +770,7 @@
     },
     "hero": {
       "title": "Ensin verkosto, sitten signaalit",
-      "lead": "Social Organizer alkaa verkostosta ihmisistä, jotka tunnet henkilökohtaisesti. Kaksi signaalia kulkee sen läpi. <b>Tarpeella</b> osallistuja kertoo, mitä hän tarvitsee. <b>Osallistumisella</b> toinen osallistuja kertoo, että hän on mukana, ja nimeää summan. Kaiken muun ihmiset sopivat ja tekevät itse."
+      "lead": "Social Organizerissa verkostosi alkaa ihmisistä, jotka tunnet henkilökohtaisesti. Kaksi signaalia kulkee sen läpi. <b>Tarpeella</b> osallistuja kertoo, mitä hän tarvitsee. <b>Osallistumisella</b> toinen osallistuja kertoo, että hän on mukana, ja nimeää summan. Kaiken muun ihmiset sopivat ja tekevät itse."
     },
     "orbit": {
       "title": "Kuinka pitkälle viesti kulkee",
@@ -844,7 +844,7 @@
         ],
         "link": [
           "linkki",
-          "tunnemme ✓"
+          "tunnemme toisemme ✓"
         ],
         "aria": "Uusi henkilö"
       },
@@ -1378,15 +1378,15 @@
     "joined": {
       "first": {
         "title": "1. kädenpuristus",
-        "text": "Sinä ja {{name}} olette vahvistaneet, että tunnette toisenne. Nyt voitte toimia yhdessä GoodWill Net -yhteisössä."
+        "text": "Sinä ja {{name}} vahvistitte tuntevanne toisenne henkilökohtaisesti. Nyt voitte toimia yhdessä GoodWill Net -yhteisössä."
       },
       "open": {
         "title": "Koko verkostosi",
         "text": "Näet kaikki verkostosi ihmiset napauttamalla."
       },
       "rings": {
-        "title": "Kolme kädenpuristusta",
-        "text": "Luvut kertovat, montako ihmistä kuhunkin kädenpuristukseen kuuluu. {{name}} yhdistää sinut muihin. Yhteensä: {{people}}."
+        "title": "Kolme ensimmäistä kädenpuristusta",
+        "text": "Näet ihmisten määrän kussakin kädenpuristuksessa. {{name}} yhdistää sinut muihin. Koko verkoston henkilömäärä: {{people}}."
       },
       "person": {
         "title": "Kuka yhdistää teitä?",
@@ -1769,7 +1769,7 @@
     },
     "hero": {
       "title": "Tuttujesi ja heidän tuttujensa yhteisö",
-      "lead": "Toisensa henkilökohtaisesti tuntevat ihmiset sopivat yhteisistä tekemisistä suoraan keskenään ja auttavat toisiaan hädässä. Kukaan ei omista yhteisöä.",
+      "lead": "Toisensa henkilökohtaisesti tuntevat ihmiset sopivat yhteisistä tekemisistä suoraan keskenään ja tukevat toisiaan hädässä. Kukaan ei omista yhteisöä.",
       "ctaWeb": "Avaa selaimessa"
     },
     "grow": {
@@ -1800,19 +1800,19 @@
       },
       "b2": {
         "title": "Sovitte asioista suoraan",
-        "text": "Voitte jo nyt auttaa toisianne hädässä. Jatkossa haluamme tarjota mahdollisuuden etsiä kumppaneita yhteisiin hankkeisiin."
+        "text": "Voitte jo nyt tukea toisianne hädässä. Jatkossa haluamme tarjota mahdollisuuden etsiä kumppaneita yhteisiin hankkeisiin."
       },
       "kinds": {
-        "support": "Apua hädässä",
+        "support": "Tukea hädässä",
         "craft": "Suositeltu ammattilainen",
         "project": "Hankekumppanit",
         "initiative": "Samanhenkiset"
       },
       "now": "Jo käytössä",
-      "next": "Aikeissa"
+      "next": "Suunnitteilla"
     },
     "need": {
-      "title": "Keskinäinen apu hätätilanteessa",
+      "title": "Keskinäinen tuki hätätilanteessa",
       "b1": {
         "title": "Ilmoita tarpeesta",
         "text": "Kerro, paljonko tarvitset, ja lisää linkki keskusteluun missä tahansa viestisovelluksessa."
@@ -1826,7 +1826,7 @@
         "text": "Jokainen näkee, kuka teitä yhdistää, ja päättää itse, osallistuuko ja millä summalla."
       },
       "b4": {
-        "title": "Osallistujien chat",
+        "title": "Osallistujien keskustelu",
         "text": "Sovitte asioista keskustelussa, ja osallistujat siirtävät rahat suoraan sinulle sovelluksen ulkopuolella."
       }
     },
@@ -1853,6 +1853,11 @@
       "title": "Näin liityt verkostoon",
       "text": "Avaa tuttusi lähettämä linkki. Jos et ole vielä saanut kutsua, luo oma verkosto.",
       "qr": "Avaa sovelluskauppa osoittamalla kameralla koodia"
+    },
+    "dock": {
+      "label": "Pikanavigointi",
+      "top": "Takaisin alkuun",
+      "end": "Sovelluksen linkit"
     }
   }
 }

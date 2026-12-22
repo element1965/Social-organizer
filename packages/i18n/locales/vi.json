@@ -760,7 +760,7 @@
     },
     "hero": {
       "title": "Trước là mạng lưới, sau là các tín hiệu",
-      "lead": "Social Organizer bắt đầu từ mạng lưới những người bạn quen trực tiếp. Hai tín hiệu đi trong đó. Với <b>Nhu cầu</b> (Need), một người tham gia nói họ cần gì. Với <b>Sự tham gia</b> (Participation), một người tham gia khác nói họ sẽ tham gia và nêu một số tiền. Mọi thứ còn lại, mọi người tự thỏa thuận và tự làm, trực tiếp."
+      "lead": "Social Organizer bắt đầu từ mạng lưới những người bạn quen trực tiếp. Hai tín hiệu đi trong đó. Với <b>Nhu cầu</b>, một người tham gia nói họ cần gì. Với <b>Sự tham gia</b>, một người tham gia khác nói họ sẽ tham gia và nêu một số tiền. Mọi thứ còn lại, mọi người tự thỏa thuận và tự làm."
     },
     "orbit": {
       "title": "Thông báo đi xa đến đâu",
@@ -789,7 +789,7 @@
     },
     "join": {
       "title": "Bắt đầu từ một người bạn quen",
-      "lead": "Mạng lưới chỉ lớn lên qua những người quen nhau: ai đó vào bằng liên kết của bạn, và bạn xác nhận mối quen.",
+      "lead": "Mạng lưới chỉ lớn lên qua những người quen nhau: ai đó vào bằng liên kết của bạn, và bạn xác nhận hai người quen nhau.",
       "says": [
         "Có người mở liên kết của bạn và đăng nhập. Bạn nhận được thông báo đẩy. <b>Hai bên vẫn chưa kết nối.</b>",
         "Bạn xác nhận hai người quen nhau ngoài đời. <b>Giờ hai người chỉ cách nhau một cái bắt tay.</b>"
@@ -809,9 +809,9 @@
       "orbit": {
         "you": "Bạn",
         "pills": [
-          "Cái bắt tay thứ 1 · 6",
-          "Cái bắt tay thứ 2 · 36",
-          "Cái bắt tay thứ 3 · 216"
+          "Thứ 1 · 6",
+          "Thứ 2 · 36",
+          "Thứ 3 · 216"
         ],
         "aria": "Vành cái bắt tay"
       },
@@ -858,7 +858,7 @@
         "each": "mỗi người góp một phần",
         "onTable": "các phần trên bàn",
         "takes": "{{name}} nhận",
-        "aria": "Bàn hui"
+        "aria": "Bàn hụi"
       },
       "cast": {
         "author": "Người gửi",
@@ -870,7 +870,7 @@
     "compare": {
       "title": "Ví dụ gần nhất: tương trợ trực tuyến ở Trung Quốc",
       "lead": "Từ 2018 đến 2021, các nền tảng tương trợ trực tuyến của Trung Quốc thu hút hàng trăm triệu thành viên: lớn nhất là Xianghubao, với hơn 100 triệu. <b>Các thành viên chia nhau chi phí bệnh nặng của nhau, mỗi người vài đô la một năm.</b> Năm 2021, cơ quan quản lý đóng cả lĩnh vực, vì đơn vị vận hành của mỗi nền tảng thực chất đang làm bảo hiểm.",
-      "note": "Social Organizer giữ lại ý tưởng của họ: khi một người gặp khó khăn, nhiều người mỗi người nhận một phần nhỏ. Không có đơn vị vận hành và không có quỹ chung.",
+      "note": "Social Organizer giữ lại ý tưởng của họ: khi một người gặp khó khăn, nhiều người mỗi người nhận một phần nhỏ. Không có đơn vị vận hành và không có tiền góp chung.",
       "caption": "Các nền tảng tương trợ trực tuyến của Trung Quốc so với Social Organizer",
       "them": "Nền tảng tương trợ trực tuyến",
       "us": "Social Organizer",
@@ -893,7 +893,7 @@
         [
           "Ai có thể vào",
           "Bất kỳ ai đóng tiền",
-          "Chỉ qua một mối quen đã xác nhận"
+          "Chỉ qua một người quen đã xác nhận"
         ],
         [
           "Ai biết về một yêu cầu",
@@ -903,7 +903,7 @@
         [
           "Cái gì có thể bị đóng",
           "Nền tảng, và cùng với nó là tất cả",
-          "Không có quỹ và không có khoản chi trả nào để đóng"
+          "Không có tiền để chung hay khoản chi trả nào có thể bị đình chỉ"
         ]
       ]
     },
@@ -1342,7 +1342,7 @@
         "text": "Mạng lưới của bạn bắt đầu từ đây. Trong cộng đồng GoodWill Net, bạn có thể cùng người quen lên kế hoạch."
       },
       "potential": {
-        "title": "Mạng lưới của bạn",
+        "title": "Tiềm năng mạng lưới",
         "text": "Kéo thanh trượt để xem mạng lưới có thể lớn đến đâu nếu ai cũng thêm từng ấy người quen."
       },
       "need": {
@@ -1373,7 +1373,7 @@
       },
       "rings": {
         "title": "Ba cái bắt tay đầu tiên",
-        "text": "Đây là số người ở mỗi lần bắt tay. {{name}} kết nối bạn với những người còn lại. Tổng cộng có {{people}} người."
+        "text": "Đây là số người ở mỗi cái bắt tay. {{name}} kết nối bạn với những người còn lại. Cả mạng lưới có {{people}} người."
       },
       "person": {
         "title": "Ai kết nối hai người?",
@@ -1750,7 +1750,7 @@
     },
     "hero": {
       "title": "Cộng đồng người quen và người quen của họ",
-      "lead": "Những người quen nhau ngoài đời trực tiếp bàn bạc về việc muốn làm chung và giúp nhau lúc khẩn cấp. Cộng đồng không thuộc sở hữu của ai.",
+      "lead": "Những người quen nhau ngoài đời trực tiếp bàn bạc về việc muốn làm chung và hỗ trợ nhau lúc khẩn cấp. Cộng đồng không thuộc sở hữu của ai.",
       "ctaWeb": "Trên trình duyệt"
     },
     "grow": {
@@ -1781,10 +1781,10 @@
       },
       "b2": {
         "title": "Các bạn trực tiếp thỏa thuận",
-        "text": "Ngay bây giờ, các bạn đã có thể giúp nhau lúc khẩn cấp. Chúng tôi dự định bổ sung tính năng tìm cộng sự cho các dự án chung."
+        "text": "Ngay bây giờ, các bạn đã có thể hỗ trợ nhau lúc khẩn cấp. Chúng tôi dự định bổ sung tính năng tìm cộng sự cho các dự án chung."
       },
       "kinds": {
-        "support": "Giúp nhau lúc cần",
+        "support": "Hỗ trợ nhau lúc cần",
         "craft": "Thợ được giới thiệu",
         "project": "Cộng sự dự án",
         "initiative": "Cùng chí hướng"
@@ -1793,7 +1793,7 @@
       "next": "Dự kiến"
     },
     "need": {
-      "title": "Giúp nhau trong tình huống khẩn cấp",
+      "title": "Hỗ trợ nhau trong tình huống khẩn cấp",
       "b1": {
         "title": "Thông báo nhu cầu",
         "text": "Nhập số tiền bạn cần và thêm liên kết đến nhóm chat trên bất kỳ ứng dụng nhắn tin nào."
@@ -1807,7 +1807,7 @@
         "text": "Mỗi người đều thấy ai kết nối họ với bạn và tự quyết định có tham gia hay không, với số tiền bao nhiêu."
       },
       "b4": {
-        "title": "Chat người tham gia",
+        "title": "Chat của người tham gia",
         "text": "Các bạn thỏa thuận trong nhóm chat. Người tham gia chuyển tiền trực tiếp cho bạn bên ngoài ứng dụng."
       }
     },
@@ -1834,6 +1834,11 @@
       "title": "Cách tham gia mạng lưới",
       "text": "Mở liên kết do người quen gửi. Nếu chưa có ai mời, hãy tạo mạng lưới riêng.",
       "qr": "Hướng camera vào mã để mở cửa hàng ứng dụng"
+    },
+    "dock": {
+      "label": "Điều hướng nhanh",
+      "top": "Về đầu trang",
+      "end": "Liên kết ứng dụng"
     }
   }
 }

@@ -846,7 +846,7 @@
         "aria": "Okruhy podání ruky"
       },
       "chain": {
-        "askerSub": "potřeba {{amount}}",
+        "askerSub": "potřebuje {{amount}}",
         "mediatorSub": "zná vás oba",
         "you": "Vy",
         "youSub": "rozhodujete vy",
@@ -893,7 +893,7 @@
       "cast": {
         "author": "Odesílatel",
         "mediator": "Někdo ze známých",
-        "newcomer": "Nová osoba"
+        "newcomer": "Nový člověk"
       }
     },
     "backToInvite": "Zpět na pozvánku",
@@ -1412,7 +1412,7 @@
       },
       "rings": {
         "title": "První tři podání ruky",
-        "text": "Tady vidíte počty lidí podle podání ruky. S ostatními vás spojuje {{name}}. Celkem lidí: {{people}}."
+        "text": "Tady vidíte počet lidí v každém podání ruky. S ostatními vás spojuje {{name}}. Celkem lidí v síti: {{people}}."
       },
       "person": {
         "title": "Kdo vás spojuje",
@@ -1807,7 +1807,7 @@
     },
     "hero": {
       "title": "Komunita vašich známých a jejich známých",
-      "lead": "Lidé, kteří se osobně znají, se přímo domlouvají, co spolu podniknou, a v nouzi si pomáhají. Komunita nemá vlastníka.",
+      "lead": "Lidé, kteří se osobně znají, se přímo domlouvají, co spolu podniknou, a v nouzi se podporují. Komunita nemá vlastníka.",
       "ctaWeb": "V prohlížeči"
     },
     "grow": {
@@ -1838,10 +1838,10 @@
       },
       "b2": {
         "title": "Domluvíte se přímo",
-        "text": "Už teď si můžete v nouzi pomáhat. Časem chceme přidat možnost hledat partnery pro společné projekty."
+        "text": "Už teď se můžete v nouzi podpořit. Časem chceme přidat možnost hledat partnery pro společné projekty."
       },
       "kinds": {
-        "support": "Pomoc v nouzi",
+        "support": "Podpora v nouzi",
         "craft": "Řemeslník na doporučení",
         "project": "Partneři pro projekt",
         "initiative": "Podobně smýšlející"
@@ -1850,7 +1850,7 @@
       "next": "V plánu"
     },
     "need": {
-      "title": "Vzájemná pomoc v nouzi",
+      "title": "Vzájemná podpora v nouzi",
       "b1": {
         "title": "Oznamte potřebu",
         "text": "Uveďte, kolik potřebujete, a přidejte odkaz na chat v libovolné aplikaci pro zasílání zpráv."
@@ -1891,6 +1891,11 @@
       "title": "Jak se připojit k síti",
       "text": "Otevřete odkaz od někoho, koho znáte. Pokud vás zatím nikdo nepozval, vytvořte si vlastní síť.",
       "qr": "Namiřte fotoaparát na kód a otevře se obchod s aplikacemi"
+    },
+    "dock": {
+      "label": "Rychlá navigace",
+      "top": "Zpět nahoru",
+      "end": "Odkazy na aplikaci"
     }
   }
 }

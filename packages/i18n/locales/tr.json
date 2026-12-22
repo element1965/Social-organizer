@@ -766,15 +766,15 @@
   "how": {
     "meta": {
       "title": "Nasıl çalışır · Social Organizer",
-      "description": "Tanıdığınız insanlardan bir ağ kurarsınız. İhtiyaç, bu ağda belirttiği dolar kadar kişiye ulaşır ve katılımcılar doğrudan eşgüdüm kurar. Sayfa ayrıca Social Organizer'ı Çin'deki çevrimiçi karşılıklı yardım platformlarıyla karşılaştırır."
+      "description": "Tanıdığınız insanlardan bir ağ kurarsınız. İhtiyaç, bu ağda belirttiği dolar kadar kişiye ulaşır ve katılımcılar doğrudan anlaşır. Sayfa ayrıca Social Organizer'ı Çin'deki çevrimiçi karşılıklı yardım platformlarıyla karşılaştırır."
     },
     "hero": {
       "title": "Önce ağ, sonra sinyaller",
-      "lead": "Social Organizer, yüz yüze tanıdığınız insanların bir ağıyla başlar. Ağın içinde iki sinyal ilerler. <b>İhtiyaç</b> (Need) ile bir katılımcı neye ihtiyacı olduğunu söyler. <b>Katılım</b> (Participation) ile başka bir katılımcı katılacağını söyler ve bir tutar belirtir. Gerisini insanlar kendileri, doğrudan kararlaştırır ve yapar."
+      "lead": "Social Organizer, yüz yüze tanıdığınız insanların bir ağıyla başlar. Ağın içinde iki sinyal ilerler. <b>İhtiyaç</b> ile bir katılımcı neye ihtiyacı olduğunu söyler. <b>Katılım</b> ile başka bir katılımcı katılacağını söyler ve bir tutar belirtir. Gerisini insanlar kendileri kararlaştırır ve yapar."
     },
     "orbit": {
       "title": "Bildirim ne kadar uzağa gider",
-      "lead": "Tanıdıklarınız kendi tanıdıklarını bilir ve ihtiyaç bildirimi tokalaşmalarla ilerler. <b>Size tanıdık kişiler üzerinden yolu olanlar onu alır ve herkes kendisi karar verir.</b>",
+      "lead": "Tanıdıklarınızın da tanıdıkları var. İhtiyaç bildirimi tokalaşmalarla iletilir. <b>Bildirim, size tanıdıklar aracılığıyla bağlı olan kişilere ulaşır. Katılıp katılmamaya herkes kendisi karar verir.</b>",
       "ringsAria": "Tokalaşma derinliği",
       "rings": [
         "1. tokalaşma",
@@ -829,7 +829,7 @@
         "askerSub": "{{amount}} gerekiyor",
         "mediatorSub": "ikinizi de tanıyor",
         "you": "Siz",
-        "youSub": "siz karar verirsiniz",
+        "youSub": "karar sizin",
         "aria": "Bildirimin yolu"
       },
       "join": {
@@ -844,7 +844,7 @@
         ],
         "link": [
           "bağlantı",
-          "tanıyoruz ✓"
+          "tanışıyoruz ✓"
         ],
         "aria": "Yeni bir kişi"
       },
@@ -880,7 +880,7 @@
     "compare": {
       "title": "En yakın örnek: Çin'de çevrimiçi karşılıklı yardım",
       "lead": "2018'den 2021'e kadar Çin'deki çevrimiçi karşılıklı yardım platformları yüz milyonlarca üye topladı: en büyüğü Xianghubao'nun 100 milyondan fazla üyesi vardı. <b>Üyeler birbirlerinin ağır hastalık masraflarını paylaştı, kişi başı yılda birkaç dolar.</b> 2021'de düzenleyiciler tüm sektörü kapattı, çünkü her platformun işletmecisi fiilen sigorta işletiyordu.",
-      "note": "Social Organizer onların fikrini korur: biri zor durumda kaldığında birçok kişi küçük bir pay üstlenir. İşletmeci de yok, havuz da.",
+      "note": "Social Organizer onların fikrini korur: biri zor durumda kaldığında birçok kişi küçük bir pay üstlenir. İşletmeci de yok, ortak kasa da.",
       "caption": "Çin'deki çevrimiçi karşılıklı yardım platformları ve Social Organizer karşılaştırması",
       "them": "Çevrimiçi karşılıklı yardım platformları",
       "us": "Social Organizer",
@@ -913,7 +913,7 @@
         [
           "Ne kapatılabilir",
           "Platform ve onunla birlikte her şey",
-          "Kapatılacak havuz da ödeme de yok"
+          "Kapatılacak ortak kasa da ödeme de yok"
         ]
       ]
     },
@@ -1386,7 +1386,7 @@
       },
       "rings": {
         "title": "İlk üç tokalaşma",
-        "text": "Burada her tokalaşmadaki kişi sayısını görürsünüz. Diğer kişilerle bağlantınızı {{name}} sağlıyor. Toplam: {{people}}."
+        "text": "Her tokalaşmadaki kişi sayısı burada. Sizi diğer kişilere {{name}} bağlıyor. Ağınızdaki toplam kişi sayısı: {{people}}."
       },
       "person": {
         "title": "Sizi kim bağlıyor?",
@@ -1812,14 +1812,14 @@
       "next": "Planda"
     },
     "need": {
-      "title": "Acil durumlarda yardımlaşma",
+      "title": "Acil durumlarda karşılıklı destek",
       "b1": {
         "title": "İhtiyacınızı bildirin",
         "text": "Gereken tutarı yazın ve dilediğiniz mesajlaşma uygulamasından bir sohbet bağlantısı ekleyin."
       },
       "b2": {
         "title": "Önce tanıdıklarınız duyar",
-        "text": "300 $ için mesaj en fazla 300 kişiye ulaşır. Önce birinci tokalaşmadakilere, ardından ikinci tokalaşmadakilere gider."
+        "text": "300 $ gerekiyorsa mesaj en fazla 300 kişiye ulaşır. Önce birinci tokalaşmadakilere, ardından ikinci tokalaşmadakilere gider."
       },
       "b3": {
         "title": "En az 1 $ ile katılım",
@@ -1853,6 +1853,11 @@
       "title": "Ağa nasıl katılabilirsiniz?",
       "text": "Bir tanıdığınızın gönderdiği bağlantıyı açın. Henüz davet almadıysanız kendi ağınızı kurun.",
       "qr": "Uygulama mağazasını açmak için kameranızı koda tutun"
+    },
+    "dock": {
+      "label": "Hızlı gezinme",
+      "top": "Başa dön",
+      "end": "Uygulama bağlantıları"
     }
   }
 }

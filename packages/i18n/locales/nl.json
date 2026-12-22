@@ -770,7 +770,7 @@
     },
     "hero": {
       "title": "Eerst het netwerk, dan de signalen",
-      "lead": "Social Organizer begint bij een netwerk van mensen die je persoonlijk kent. Er gaan twee signalen doorheen. Met een <b>behoefte</b> (Need) zegt een deelnemer wat hij of zij nodig heeft. Met een <b>deelname</b> (Participation) zegt een andere deelnemer dat hij of zij meedoet en noemt een bedrag. Al het andere spreken mensen zelf af en doen ze zelf, rechtstreeks."
+      "lead": "Social Organizer begint bij een netwerk van mensen die je persoonlijk kent. Daar gaan twee signalen doorheen. Met een <b>behoefte</b> geeft iemand aan wat er nodig is. Met een <b>deelname</b> laat iemand anders weten mee te doen en voor welk bedrag. De rest regelen mensen onderling en doen ze zelf."
     },
     "orbit": {
       "title": "Hoe ver een bericht reikt",
@@ -783,7 +783,7 @@
       ],
       "says": [
         "<b>Zes mensen die je kent.</b> Dit is je 1e handdruk: mensen van wie je hebt bevestigd dat je ze kent.",
-        "Elk van de zes heeft eigen zes. <b>36 mensen</b> die jij niet kent, maar iemand van jouw mensen wel.",
+        "Die zes kennen ieder weer zes anderen. Dat zijn <b>36 mensen</b> die jij niet kent, maar een bekende van jou wel.",
         "Nog een stap en het zijn al <b>216 mensen</b>. Het bericht bereikt ook hen, via de mensen die jou kennen."
       ],
       "sumNote": "als iedereen {{share}} zou noemen. Een vereenvoudigd voorbeeld: in het echt hebben mensen veel gemeenschappelijke kennissen, en niemand hoeft mee te doen"
@@ -813,7 +813,7 @@
     "figures": {
       "net": {
         "you": "Jij",
-        "chatTitle": "Chat van de deelnemers",
+        "chatTitle": "Deelnemerschat",
         "aria": "Netwerkschema"
       },
       "orbit": {
@@ -897,7 +897,7 @@
         ],
         [
           "Wat er beloofd wordt",
-          "Een uitkering, zoals een verzekering",
+          "Een uitkering, zoals bij een verzekering",
           "Niets: deelname is vrijwillig"
         ],
         [
@@ -1378,7 +1378,7 @@
     "joined": {
       "first": {
         "title": "1e handdruk",
-        "text": "Jij en {{name}} hebben bevestigd dat jullie elkaar kennen. In GoodWill Net kunnen jullie nu samen iets ondernemen."
+        "text": "Jij en {{name}} hebben bevestigd dat jullie elkaar persoonlijk kennen. Nu kunnen jullie in GoodWill Net samenwerken."
       },
       "open": {
         "title": "Je hele netwerk",
@@ -1386,7 +1386,7 @@
       },
       "rings": {
         "title": "De eerste drie handdrukken",
-        "text": "Je ziet het aantal mensen per handdruk. {{name}} verbindt je met de rest van je netwerk. Totaal: {{people}}."
+        "text": "Je ziet het aantal mensen per handdruk. {{name}} verbindt je met de anderen. Totaal in je netwerk: {{people}}."
       },
       "person": {
         "title": "Wie jullie verbindt",
@@ -1769,7 +1769,7 @@
     },
     "hero": {
       "title": "Een gemeenschap van bekenden en hun bekenden",
-      "lead": "Mensen die elkaar persoonlijk kennen, spreken rechtstreeks af wat ze samen gaan doen en helpen elkaar in nood. De gemeenschap is van niemand.",
+      "lead": "Mensen die elkaar persoonlijk kennen, spreken rechtstreeks af wat ze samen gaan doen en steunen elkaar in nood. De gemeenschap is van niemand.",
       "ctaWeb": "Open in je browser"
     },
     "grow": {
@@ -1800,10 +1800,10 @@
       },
       "b2": {
         "title": "Je overlegt rechtstreeks",
-        "text": "Je kunt elkaar nu al helpen in nood. Straks willen we het ook mogelijk maken om partners voor gezamenlijke projecten te vinden."
+        "text": "Je kunt elkaar nu al steunen in nood. Straks willen we het ook mogelijk maken om partners voor gezamenlijke projecten te vinden."
       },
       "kinds": {
-        "support": "Hulp in nood",
+        "support": "Steun in nood",
         "craft": "Aanbevolen vakmensen",
         "project": "Projectpartners",
         "initiative": "Gelijkgestemden"
@@ -1812,18 +1812,18 @@
       "next": "Gepland"
     },
     "need": {
-      "title": "Elkaar helpen in nood",
+      "title": "Elkaar steunen in nood",
       "b1": {
         "title": "Meld een behoefte",
         "text": "Vul in hoeveel je nodig hebt en voeg een link toe naar een chat in een berichtenapp naar keuze."
       },
       "b2": {
         "title": "Bekenden horen het eerst",
-        "text": "Voor 300 $ krijgen maximaal 300 mensen bericht. Eerst de mensen uit je eerste handdruk, daarna die uit je tweede."
+        "text": "Als je 300 $ nodig hebt, krijgen maximaal 300 mensen bericht. Eerst de mensen uit je eerste handdruk, daarna die uit je tweede."
       },
       "b3": {
         "title": "Deelname vanaf 1 $",
-        "text": "Iedereen ziet wie jullie met elkaar verbindt. Of je meedoet en voor welk bedrag, bepaal je zelf."
+        "text": "Mensen zien via wie ze met jou verbonden zijn. Iedereen beslist zelf of en voor welk bedrag die meedoet."
       },
       "b4": {
         "title": "Deelnemerschat",
@@ -1853,6 +1853,11 @@
       "title": "Je aansluiten bij het netwerk",
       "text": "Open de link van iemand die je kent. Nog geen uitnodiging? Begin dan je eigen netwerk.",
       "qr": "Scan de code om de appwinkel op je telefoon te openen"
+    },
+    "dock": {
+      "label": "Snelle navigatie",
+      "top": "Terug naar boven",
+      "end": "Links naar de app"
     }
   }
 }

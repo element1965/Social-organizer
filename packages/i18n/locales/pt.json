@@ -780,7 +780,7 @@
     },
     "hero": {
       "title": "Primeiro a rede, depois os sinais",
-      "lead": "O Social Organizer começa por uma rede de pessoas que você conhece pessoalmente. Dois sinais percorrem essa rede. Com uma <b>necessidade</b> (Need), um participante diz do que precisa. Com uma <b>participação</b> (Participation), outro participante diz que vai participar e informa um valor. Todo o resto as pessoas combinam e fazem por conta própria, diretamente."
+      "lead": "O Social Organizer começa por uma rede de pessoas que você conhece pessoalmente. Dois sinais percorrem essa rede. Com uma <b>necessidade</b>, um participante diz do que precisa. Com uma <b>participação</b>, outro participante diz que vai participar e informa um valor. Todo o resto as pessoas combinam e fazem por conta própria."
     },
     "orbit": {
       "title": "Até onde a mensagem chega",
@@ -809,7 +809,7 @@
     },
     "join": {
       "title": "Tudo começa com uma pessoa que você conhece",
-      "lead": "A rede só cresce por meio de pessoas que se conhecem: alguém entra pelo seu link, e você confirma o conhecimento.",
+      "lead": "A rede só cresce por meio de pessoas que se conhecem: alguém entra pelo seu link, e você confirma que se conhecem.",
       "says": [
         "Alguém abre seu link e entra no aplicativo. Você recebe uma notificação push. <b>A conexão ainda não foi feita.</b>",
         "Você confirma que se conhecem pessoalmente. <b>Agora só um aperto de mão separa vocês.</b>"
@@ -854,7 +854,7 @@
         ],
         "link": [
           "link",
-          "conhecemo-nos ✓"
+          "nos conhecemos ✓"
         ],
         "aria": "Uma pessoa nova"
       },
@@ -890,7 +890,7 @@
     "compare": {
       "title": "O exemplo mais próximo: a ajuda mútua on-line da China",
       "lead": "De 2018 a 2021, as plataformas chinesas de ajuda mútua on-line reuniram centenas de milhões de membros: a maior, a Xianghubao, tinha mais de 100 milhões. <b>Os membros dividiam o custo da doença grave uns dos outros, alguns dólares por ano cada um.</b> Em 2021, os reguladores fecharam o setor inteiro, porque o operador de cada plataforma administrava, na prática, um seguro.",
-      "note": "O Social Organizer mantém a ideia deles: quando uma pessoa passa por um aperto, muita gente assume uma pequena parte cada uma. Não tem operador nem fundo comum.",
+      "note": "O Social Organizer mantém a ideia deles: quando uma pessoa passa por um aperto, muita gente assume uma pequena parte cada uma. Não tem operador nem caixa comum.",
       "caption": "As plataformas chinesas de ajuda mútua on-line comparadas ao Social Organizer",
       "them": "Plataformas de ajuda mútua on-line",
       "us": "Social Organizer",
@@ -907,13 +907,13 @@
         ],
         [
           "O que é prometido",
-          "Um pagamento, como um seguro",
+          "Um pagamento, como em um seguro",
           "Nada: a participação é voluntária"
         ],
         [
           "Quem pode entrar",
           "Qualquer pessoa que pague",
-          "Só por meio de um conhecimento confirmado"
+          "Só por meio de alguém que confirma conhecer você"
         ],
         [
           "Quem fica sabendo de um pedido",
@@ -923,7 +923,7 @@
         [
           "O que pode ser fechado",
           "A plataforma e, com ela, tudo",
-          "Não há fundo nem pagamentos para fechar"
+          "Não há caixa comum para fechar nem pagamentos para interromper"
         ]
       ]
     },
@@ -1398,8 +1398,8 @@
         "text": "Toque para ver todas as pessoas da sua rede."
       },
       "rings": {
-        "title": "Os três apertos de mão",
-        "text": "Aqui você vê quantas pessoas há em cada aperto de mão. {{name}} conecta você ao restante da rede. Total: {{people}}."
+        "title": "Os três primeiros apertos de mão",
+        "text": "Aqui você vê quantas pessoas há em cada aperto de mão. {{name}} conecta você às demais. Total na sua rede: {{people}}."
       },
       "person": {
         "title": "Quem conecta vocês",
@@ -1788,7 +1788,7 @@
     },
     "hero": {
       "title": "A comunidade dos seus conhecidos e dos deles",
-      "lead": "Pessoas que se conhecem pessoalmente combinam entre si o que fazer juntas e se ajudam em emergências. A comunidade não tem dono.",
+      "lead": "Pessoas que se conhecem pessoalmente combinam entre si o que fazer juntas e se apoiam em emergências. A comunidade não tem dono.",
       "ctaWeb": "Abrir no navegador"
     },
     "grow": {
@@ -1819,10 +1819,10 @@
       },
       "b2": {
         "title": "Vocês combinam diretamente",
-        "text": "Vocês já podem se ajudar em emergências. Também queremos incluir a opção de buscar parceiros para projetos em comum."
+        "text": "Vocês já podem se apoiar em emergências. Também queremos incluir a opção de buscar parceiros para projetos em comum."
       },
       "kinds": {
-        "support": "Ajuda em emergências",
+        "support": "Apoio em emergências",
         "craft": "Profissional indicado",
         "project": "Parceiros de projeto",
         "initiative": "Pessoas afins"
@@ -1831,7 +1831,7 @@
       "next": "Previsto"
     },
     "need": {
-      "title": "Ajuda mútua em emergências",
+      "title": "Apoio mútuo em emergências",
       "b1": {
         "title": "Informe uma necessidade",
         "text": "Diga quanto precisa e inclua um link para um chat em qualquer aplicativo de mensagens."
@@ -1845,7 +1845,7 @@
         "text": "Cada pessoa vê quem faz a ligação entre vocês e decide se vai participar e com qual valor."
       },
       "b4": {
-        "title": "Chat dos envolvidos",
+        "title": "Chat dos participantes",
         "text": "Vocês combinam os detalhes no chat e os participantes transferem o dinheiro diretamente para você, fora do aplicativo."
       }
     },
@@ -1872,6 +1872,11 @@
       "title": "Como entrar na rede",
       "text": "Abra o link de alguém que você conhece. Se ainda não recebeu um convite, crie sua própria rede.",
       "qr": "Aponte a câmera para o código para abrir a loja de aplicativos"
+    },
+    "dock": {
+      "label": "Navegação rápida",
+      "top": "Voltar ao topo",
+      "end": "Links do aplicativo"
     }
   }
 }

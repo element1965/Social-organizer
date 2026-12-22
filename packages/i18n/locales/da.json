@@ -766,7 +766,7 @@
   "how": {
     "meta": {
       "title": "Sådan fungerer det · Social Organizer",
-      "description": "Du bygger et netværk af mennesker, du kender. Et behov når lige så mange mennesker i det, som det nævner dollar, og deltagerne koordinerer direkte. Siden sammenligner også Social Organizer med Kinas onlineplatforme til gensidig hjælp."
+      "description": "Du bygger et netværk af mennesker, du kender. For hver dollar i et behov får én person besked. Deltagerne aftaler selv detaljerne direkte med hinanden. Siden sammenligner også Social Organizer med Kinas onlineplatforme til gensidig hjælp."
     },
     "hero": {
       "title": "Først netværket, så signalerne",
@@ -844,7 +844,7 @@
         ],
         "link": [
           "link",
-          "vi kender ✓"
+          "kender hinanden ✓"
         ],
         "aria": "En ny person"
       },
@@ -880,7 +880,7 @@
     "compare": {
       "title": "Det nærmeste eksempel: Kinas gensidige hjælp på nettet",
       "lead": "Fra 2018 til 2021 samlede Kinas onlineplatforme til gensidig hjælp hundredvis af millioner medlemmer: den største, Xianghubao, havde over 100 millioner. <b>Medlemmerne delte udgifterne til hinandens alvorlige sygdomme, nogle få dollar om året hver.</b> I 2021 lukkede myndighederne hele branchen, fordi hver platforms operatør i praksis drev en forsikring.",
-      "note": "Social Organizer beholder deres idé: når én har det svært, tager mange hver en lille del. Det har ingen operatør og ingen pulje.",
+      "note": "Social Organizer beholder deres idé: når én har det svært, tager mange hver en lille del. Det har ingen operatør og ingen fælles kasse.",
       "caption": "Kinas onlineplatforme til gensidig hjælp sammenlignet med Social Organizer",
       "them": "Onlineplatforme til gensidig hjælp",
       "us": "Social Organizer",
@@ -913,7 +913,7 @@
         [
           "Hvad der kan lukkes ned",
           "Platformen, og dermed alt",
-          "Der er ingen pulje og ingen udbetalinger at lukke ned"
+          "Der er ingen fælles kasse og ingen udbetalinger at lukke ned"
         ]
       ]
     },
@@ -1386,7 +1386,7 @@
       },
       "rings": {
         "title": "De første tre håndtryk",
-        "text": "Her ser du antallet af personer pr. håndtryk. {{name}} forbinder dig med resten af netværket. I alt: {{people}}."
+        "text": "Her ser du antallet af personer pr. håndtryk. {{name}} forbinder dig med de andre. I hele netværket: {{people}}."
       },
       "person": {
         "title": "Hvem forbinder jer?",
@@ -1769,7 +1769,7 @@
     },
     "hero": {
       "title": "Et fællesskab for dine bekendte og deres bekendte",
-      "lead": "Folk, der kender hinanden personligt, aftaler direkte med hinanden, hvad de vil lave sammen, og hjælper hinanden i nødsituationer. Ingen ejer fællesskabet.",
+      "lead": "Folk, der kender hinanden personligt, aftaler direkte med hinanden, hvad de vil lave sammen, og støtter hinanden i nødsituationer. Ingen ejer fællesskabet.",
       "ctaWeb": "Åbn i browser"
     },
     "grow": {
@@ -1800,10 +1800,10 @@
       },
       "b2": {
         "title": "I aftaler det direkte",
-        "text": "I kan allerede hjælpe hinanden i nødsituationer. Senere vil vi gøre det muligt at finde partnere til fælles projekter."
+        "text": "I kan allerede støtte hinanden i nødsituationer. Senere vil vi gøre det muligt at finde partnere til fælles projekter."
       },
       "kinds": {
-        "support": "Hjælp i nød",
+        "support": "Støtte i nød",
         "craft": "Anbefalet håndværker",
         "project": "Projektpartnere",
         "initiative": "Ligesindede"
@@ -1812,14 +1812,14 @@
       "next": "Planlagt"
     },
     "need": {
-      "title": "Hjælp hinanden i nødsituationer",
+      "title": "Støt hinanden i nødsituationer",
       "b1": {
         "title": "Meld et behov",
         "text": "Angiv, hvor meget du har brug for, og tilføj et link til en chat i en valgfri beskedapp."
       },
       "b2": {
         "title": "Først dine bekendte",
-        "text": "Ved 300 $ får op til 300 personer besked. Først dem i dit første håndtryk, så dem i dit andet."
+        "text": "Hvis du har brug for 300 $, får op til 300 personer besked. Først dem i dit første håndtryk, så dem i dit andet."
       },
       "b3": {
         "title": "Deltagelse fra 1 $",
@@ -1853,6 +1853,11 @@
       "title": "Bliv en del af netværket",
       "text": "Åbn linket fra en, du kender. Har du ikke fået en invitation endnu, kan du starte dit eget netværk.",
       "qr": "Scan koden for at åbne telefonens appbutik"
+    },
+    "dock": {
+      "label": "Hurtig navigation",
+      "top": "Til toppen",
+      "end": "Links til appen"
     }
   }
 }

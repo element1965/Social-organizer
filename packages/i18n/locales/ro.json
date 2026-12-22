@@ -780,20 +780,20 @@
     },
     "hero": {
       "title": "Mai întâi rețeaua, apoi semnalele",
-      "lead": "Social Organizer începe cu o rețea de oameni pe care îi cunoști personal. Prin ea circulă două semnale. Prin <b>Nevoie</b> (Need), un participant spune de ce are nevoie. Prin <b>Participare</b> (Participation), alt participant spune că participă și indică o sumă. Tot restul oamenii stabilesc și fac singuri, direct."
+      "lead": "Social Organizer începe cu o rețea de oameni pe care îi cunoști personal. Prin ea circulă două semnale. Prin <b>Nevoie</b>, un participant spune de ce are nevoie. Prin <b>Participare</b>, alt participant spune că participă și indică o sumă. În rest, oamenii se înțeleg între ei și fac singuri ce au stabilit."
     },
     "orbit": {
       "title": "Cât de departe merge mesajul",
       "lead": "Cunoscuții tăi îi cunosc pe ai lor, iar mesajul despre o nevoie merge pe strângeri de mână. <b>Îl primesc cei către care există un drum prin cunoscuți, și fiecare decide singur.</b>",
       "ringsAria": "Adâncimea strângerilor de mână",
       "rings": [
-        "prima strângere de mână",
-        "a doua strângere de mână",
-        "a treia strângere de mână"
+        "Prima strângere de mână",
+        "A doua strângere de mână",
+        "A treia strângere de mână"
       ],
       "says": [
-        "<b>Șase cunoscuți de-ai tăi.</b> Aceasta e prima strângere de mână: oamenii cu care ai confirmat cunoștința.",
-        "Fiecare dintre cei șase are proprii lui șase. <b>36 de oameni</b> pe care nu-i cunoști, dar îi cunoaște cineva de-al tău.",
+        "<b>Șase cunoscuți de-ai tăi.</b> Aceasta e prima strângere de mână: oamenii cu care ai confirmat că vă cunoașteți.",
+        "Fiecare dintre cele șase persoane cunoaște alte șase. <b>36 de oameni</b> pe care nu-i cunoști, dar îi cunoaște cineva de-al tău.",
         "Încă un pas și sunt deja <b>216 oameni</b>. Mesajul ajunge și la ei, prin cei care te cunosc."
       ],
       "sumNote": "dacă fiecare ar spune {{share}}. Un exemplu simplificat: în viață oamenii au mulți cunoscuți comuni și nimeni nu e obligat să participe"
@@ -809,7 +809,7 @@
     },
     "join": {
       "title": "Începe cu o persoană pe care o cunoști",
-      "lead": "Rețeaua crește doar prin oameni care se cunosc: cineva se alătură prin linkul tău, iar tu confirmi cunoștința.",
+      "lead": "Rețeaua crește doar prin oameni care se cunosc: cineva se alătură prin linkul tău, iar tu confirmi că vă cunoașteți.",
       "says": [
         "Cineva deschide linkul tău și se conectează. Primești o notificare push. <b>Încă nu există o legătură între voi.</b>",
         "Confirmi că vă cunoașteți personal. <b>Acum vă desparte o singură strângere de mână.</b>"
@@ -845,7 +845,7 @@
       "join": {
         "newcomerSub": [
           "prin link",
-          "prima strângere"
+          "prima strângere de mână"
         ],
         "you": "Tu",
         "youSub": [
@@ -890,7 +890,7 @@
     "compare": {
       "title": "Cel mai apropiat exemplu: ajutorul reciproc online din China",
       "lead": "Între 2018 și 2021, platformele chineze online de ajutor reciproc au adunat sute de milioane de membri: cea mai mare, Xianghubao, avea peste 100 de milioane. <b>Membrii își împărțeau costul bolii grave a celorlalți, câțiva dolari pe an fiecare.</b> În 2021, autoritățile de reglementare au închis întregul sector, pentru că operatorul fiecărei platforme administra, de fapt, o asigurare.",
-      "note": "Social Organizer păstrează ideea lor: când unui om îi e greu, mulți iau fiecare o parte mică. Nu are operator și nici fond comun.",
+      "note": "Social Organizer păstrează ideea lor: când unui om îi e greu, mulți iau fiecare o parte mică. Nu are operator și nici bani puși la comun.",
       "caption": "Platformele chineze online de ajutor reciproc comparate cu Social Organizer",
       "them": "Platforme online de ajutor reciproc",
       "us": "Social Organizer",
@@ -902,7 +902,7 @@
         ],
         [
           "Banii",
-          "Platforma le încasează de la membri",
+          "Platforma îi încasează de la membri",
           "Nu trec niciodată prin serviciu"
         ],
         [
@@ -923,7 +923,7 @@
         [
           "Ce poate fi închis",
           "Platforma, și odată cu ea totul",
-          "Nu există fond și nici plăți care să poată fi închise"
+          "Nu există bani puși la comun și nici plăți care să poată fi oprite"
         ]
       ]
     },
@@ -1377,20 +1377,20 @@
       },
       "invite": {
         "title": "Prima invitație",
-        "text": "Apasă pe «Invită» ca să adaugi o persoană cunoscută personal."
+        "text": "Apasă pe „Invită” ca să adaugi o persoană cunoscută personal."
       },
       "link": {
         "title": "Un link de persoană",
-        "text": "Apasă pe «Distribuie». Când cealaltă persoană acceptă invitația, confirmă că vă cunoașteți."
+        "text": "Apasă pe „Distribuie”. Când cealaltă persoană acceptă invitația, confirmă că vă cunoașteți."
       },
       "qr": {
         "title": "Când vă întâlniți",
-        "text": "Apasă pe «QR-ul meu» și arată codul celeilalte persoane. Apoi confirmă că vă cunoașteți."
+        "text": "Apasă pe „QR-ul meu” și arată codul celeilalte persoane. Apoi confirmă că vă cunoașteți."
       }
     },
     "joined": {
       "first": {
-        "title": "prima strângere de mână",
+        "title": "Prima strângere de mână",
         "text": "Tu și {{name}} ați confirmat că vă cunoașteți personal. Acum puteți lucra împreună în comunitatea GoodWill Net."
       },
       "open": {
@@ -1398,8 +1398,8 @@
         "text": "Apasă ca să vezi pe toată lumea din rețea."
       },
       "rings": {
-        "title": "Trei strângeri de mână",
-        "text": "Aici vezi câte persoane sunt la fiecare strângere de mână. {{name}} te leagă de restul rețelei. Total: {{people}}."
+        "title": "Primele trei strângeri de mână",
+        "text": "Aici vezi câte persoane sunt la fiecare strângere de mână. {{name}} te leagă de celelalte. Total în rețeaua ta: {{people}}."
       },
       "person": {
         "title": "Cine vă leagă",
@@ -1411,11 +1411,11 @@
       },
       "intention": {
         "title": "Intenția mea",
-        "text": "În «Profil», alege suma care va apărea în formularul de participare. Nu te obligă la nimic."
+        "text": "În „Profil”, alege suma care va apărea în formularul de participare. Nu te obligă la nimic."
       },
       "add": {
         "title": "Adaugă",
-        "text": "Apasă pe «Adaugă» ca să inviți persoane cunoscute. Vor intra în rețea prin tine."
+        "text": "Apasă pe „Adaugă” ca să inviți persoane cunoscute. Vor intra în rețea prin tine."
       }
     }
   },
@@ -1788,7 +1788,7 @@
     },
     "hero": {
       "title": "Comunitatea cunoscuților tăi și ai lor",
-      "lead": "Oamenii care se cunosc personal stabilesc direct între ei ce să facă împreună și se ajută în situații de urgență. Comunitatea nu are proprietar.",
+      "lead": "Oamenii care se cunosc personal stabilesc direct între ei ce să facă împreună și se sprijină în situații de urgență. Comunitatea nu are proprietar.",
       "ctaWeb": "În browser"
     },
     "grow": {
@@ -1798,31 +1798,31 @@
         "text": "Trimiți un link personal de invitație unei persoane pe care o cunoști."
       },
       "b2": {
-        "title": "Prima strângere",
-        "text": "Când ambele persoane confirmă că se cunosc personal, legătura se salvează în rețea. Aceasta este prima strângere de mână."
+        "title": "Prima strângere de mână",
+        "text": "Când ambele persoane confirmă că se cunosc personal, legătura se salvează în rețea."
       },
       "b3": {
-        "title": "A doua strângere",
+        "title": "A doua strângere de mână",
         "text": "A doua strângere de mână te leagă de cunoscuții cunoscuților tăi, adică de oamenii pe care i-au invitat ei."
       },
       "b4": {
-        "title": "A treia strângere",
+        "title": "A treia strângere de mână",
         "text": "Sunt cunoscuții celor de la a doua strângere de mână, cu încă un pas mai departe de tine."
       },
       "note": "Aceste cifre presupun că fiecare adaugă 50 de persoane pe care nu le-a mai adăugat nimeni."
     },
     "together": {
-      "title": "Despre comunitate",
+      "title": "Cum funcționează comunitatea",
       "b1": {
         "title": "GoodWill Net",
         "text": "Așa se numește comunitatea tuturor celor conectați prin Social Organizer. Se bazează pe relații personale. Nu are nici proprietar, nici conducător."
       },
       "b2": {
         "title": "Vă înțelegeți direct",
-        "text": "Vă puteți ajuta deja în caz de urgență. Pe viitor vrem să puteți căuta și parteneri pentru proiecte comune."
+        "text": "Vă puteți sprijini deja în caz de urgență. Pe viitor vrem să puteți căuta și parteneri pentru proiecte comune."
       },
       "kinds": {
-        "support": "Ajutor la nevoie",
+        "support": "Sprijin la nevoie",
         "craft": "Meseriaș recomandat",
         "project": "Parteneri de proiect",
         "initiative": "Cu idei similare"
@@ -1831,7 +1831,7 @@
       "next": "În plan"
     },
     "need": {
-      "title": "Ajutor reciproc în caz de urgență",
+      "title": "Sprijin reciproc în caz de urgență",
       "b1": {
         "title": "Anunță o nevoie",
         "text": "Spune de ce sumă ai nevoie și adaugă un link către un chat din orice aplicație de mesagerie."
@@ -1845,7 +1845,7 @@
         "text": "Fiecare vede cine vă leagă și decide dacă participă și cu ce sumă."
       },
       "b4": {
-        "title": "Chatul grupului",
+        "title": "Chatul participanților",
         "text": "Vă înțelegeți în chat, iar participanții îți trimit banii direct, în afara aplicației."
       }
     },
@@ -1872,6 +1872,11 @@
       "title": "Cum intri în rețea",
       "text": "Deschide linkul de la o persoană cunoscută. Dacă nu ai primit încă o invitație, creează-ți propria rețea.",
       "qr": "Îndreaptă camera spre cod pentru a deschide magazinul de aplicații"
+    },
+    "dock": {
+      "label": "Navigare rapidă",
+      "top": "Înapoi sus",
+      "end": "Linkuri către aplicație"
     }
   }
 }

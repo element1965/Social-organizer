@@ -844,7 +844,7 @@
         ],
         "link": [
           "link",
-          "we know ✓"
+          "we’ve met ✓"
         ],
         "aria": "A new person"
       },
@@ -1355,7 +1355,7 @@
         "text": "Your network starts here. GoodWill Net is a community where you and people you know can work together."
       },
       "potential": {
-        "title": "Your network's potential",
+        "title": "Your network’s potential",
         "text": "Drag the slider to see how large your network could grow if everyone added that many people."
       },
       "need": {
@@ -1386,7 +1386,7 @@
       },
       "rings": {
         "title": "The first three handshakes",
-        "text": "See how many people are in each handshake. {{name}} connects you to the rest of your network ({{people}} in all)."
+        "text": "See how many people are in each handshake. {{name}} connects you to the others. Total in your network: {{people}}."
       },
       "person": {
         "title": "Who connects you",
@@ -1768,7 +1768,7 @@
       "description": "Invite people you know in person. See how you’re connected to others in the network and talk to them directly about what you’d like to do together."
     },
     "hero": {
-      "title": "A community of friends and friends of friends",
+      "title": "A community of people you know and those they know",
       "lead": "People who know each other in person agree directly on what to do together and support each other in an emergency. No one owns the community.",
       "ctaWeb": "Open in browser"
     },
@@ -1784,7 +1784,7 @@
       },
       "b3": {
         "title": "2nd handshake",
-        "text": "Friends of your friends: the people they have added themselves."
+        "text": "People you know invite people they know. Those new connections make up your 2nd handshake."
       },
       "b4": {
         "title": "3rd handshake",
@@ -1804,7 +1804,7 @@
       },
       "kinds": {
         "support": "Emergency support",
-        "craft": "Recommended tradesperson",
+        "craft": "Recommended pros",
         "project": "Project partners",
         "initiative": "Like-minded people"
       },
@@ -1818,8 +1818,8 @@
         "text": "Enter how much you need and add a link to a chat in any messenger."
       },
       "b2": {
-        "title": "Friends hear first",
-        "text": "For 300 $, up to 300 people get the message: 1st handshake first, then 2nd."
+        "title": "People you know hear first",
+        "text": "If you need 300 $, up to 300 people get the message, starting with your 1st handshake, then your 2nd."
       },
       "b3": {
         "title": "Participation from 1 $",
@@ -1838,7 +1838,7 @@
       },
       "q2": {
         "q": "Can I find a tradesperson through my network yet?",
-        "a": "Not yet. We’d like you to be able to find a recommended tradesperson or people who want to join an initiative you start."
+        "a": "Not yet. We’d like you to be able to ask your network to recommend a tradesperson or find people who want to join an initiative you start."
       },
       "q3": {
         "q": "Does the money go through the app?",
@@ -1853,6 +1853,11 @@
       "title": "How to join the network",
       "text": "Open a link from someone you know. You can also start your own network without an invitation.",
       "qr": "Scan to open your phone’s app store"
+    },
+    "dock": {
+      "label": "Quick navigation",
+      "top": "Back to the top",
+      "end": "Links to the app"
     }
   }
 }
