@@ -14,6 +14,8 @@ The API serves the site icons, web manifest and robots.txt from the built web fi
 
 The production operator applies [the landing campaign migration](../packages/db/prisma/migrations/20261119120000_landing_campaign/migration.sql) before deploying the landing changes. It adds daily counters and optional signup attribution.
 
+Apply [the guide migration](../packages/db/prisma/migrations/20261222120000_guide_seen/migration.sql) before deploying the API that has `user.markGuideSeen`: `user.me` and every other full read of a user select its two columns. Everyone who has an account at that moment counts as having seen the in-app guide. The previous API and web ignore the columns, so it is safe to apply early.
+
 ### Landing campaign counters
 
 The first-party counter groups views and calls to action by UTC day, `utm_source`, `utm_medium`, `utm_campaign` and referring hostname. The counter stores aggregate counts without cookies, visitor identifiers, IP addresses or referring paths. It uses no banner. Use campaign slugs of up to 64 ASCII letters, digits, hyphens or underscores, starting with a letter or digit. Keep personal data out of campaign tags.

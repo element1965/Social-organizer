@@ -26,7 +26,10 @@ export type GuideStep = {
   /** A tap that keeps the person on this screen moves the guide on after this many ms. */
   afterTapMs?: number;
   phoneOnly?: true;
-  /** The words name the number of people: without a figure there is nothing to say. */
+  /**
+   * The words name the number of people, all reached through one person: without a figure there is nothing to say,
+   * and with a second acquaintance (a replay from Help) it would not be true.
+   */
   needsPeople?: true;
 };
 

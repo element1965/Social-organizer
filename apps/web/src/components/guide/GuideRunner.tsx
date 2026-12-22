@@ -82,7 +82,8 @@ export default function GuideRunner() {
   // The list is newest first: the guide speaks about the first acquaintance
   const first = connections.data?.[connections.data.length - 1];
   const name = first ? first.displayName || first.name : null;
-  const people = direct ? firstConnectionCount(figure?.people, direct) : null;
+  // "… connects you to all of them" holds only while there is one acquaintance
+  const people = direct === 1 ? firstConnectionCount(figure?.people, direct) : null;
   const route = direct == null || !seen ? null : pickRoute({ direct, seen, replay: asked });
 
   const plan = useMemo(() => (run ? planFor(run.route, { phone, people: people != null }) : []), [run, phone, people]);
@@ -93,8 +94,9 @@ export default function GuideRunner() {
 
   // Someone waits for an answer: that comes first, and the guide steps aside until it is given
   const asking = (incoming.data ?? []).filter((item) => !run?.known.includes(item.id));
-  // The new person's network is on the scene, so the first step has something to show
-  const sceneReady = route !== 'joined' || (first != null && (slice.data?.nodes.some((node) => node.id === first.userId) ?? false));
+  // The new person's network is on the scene, so the first step has something to show. A replay does not wait for
+  // them: in a large network the graph may leave the oldest acquaintance out.
+  const sceneReady = route !== 'joined' || asked || (first != null && (slice.data?.nodes.some((node) => node.id === first.userId) ?? false));
   const startPlan = useMemo(() => (route ? planFor(route, { phone, people: true }) : []), [route, phone]);
   const saved = route && !asked ? readProgress(loadProgress(userId), route) : null;
   const begin = route ? startIndex(route, startPlan, saved, here) : null;
