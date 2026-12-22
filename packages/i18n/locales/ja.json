@@ -1227,6 +1227,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "すべての人とそのつながりを一つの地図に表示",
+    "mine": "自分のネットワーク",
+    "networks": "ネットワーク",
+    "alone": "つながりなし",
+    "ties": "つながりが最も多い人：{{name}}さん（{{value}}人）",
+    "inNetwork": "ネットワーク：{{name}}さん",
+    "everything": "すべて表示",
+    "placing": "地図を描画中：{{percent}}%",
+    "scene": "すべてのネットワークの地図です。矢印キーで回転し、プラスキーとマイナスキーで拡大・縮小できます。",
+    "list": "一覧と検索"
+  },
   "support": {
     "title": "サポートチャット",
     "noConversations": "会話はありません",

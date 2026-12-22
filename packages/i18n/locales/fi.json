@@ -1237,6 +1237,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Kaikki ihmiset ja heidän yhteytensä samalla kartalla",
+    "mine": "Oma verkosto",
+    "networks": "Verkostot",
+    "alone": "Ei yhteyksiä",
+    "ties": "Eniten yhteyksiä: {{name}} ({{value}})",
+    "inNetwork": "Verkosto: {{name}}",
+    "everything": "Näytä kaikki",
+    "placing": "Piirretään karttaa: {{percent}}%",
+    "scene": "Kaikkien verkostojen kartta. Kierrä karttaa nuolinäppäimillä ja muuta mittakaavaa plus- ja miinusnäppäimillä.",
+    "list": "Luettelo ja haku"
+  },
   "support": {
     "title": "Tukichat",
     "noConversations": "Ei keskusteluja",

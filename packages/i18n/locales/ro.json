@@ -1247,6 +1247,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Toate persoanele și legăturile dintre ele pe o singură hartă",
+    "mine": "Rețeaua mea",
+    "networks": "Rețele",
+    "alone": "Fără legături",
+    "ties": "Cele mai multe legături: {{name}} ({{value}})",
+    "inNetwork": "Rețea: {{name}}",
+    "everything": "Arată tot",
+    "placing": "Se desenează harta: {{percent}}%",
+    "scene": "Harta tuturor rețelelor. Rotește harta cu săgețile și schimbă scara cu tastele plus și minus.",
+    "list": "Listă și căutare"
+  },
   "support": {
     "title": "Chat suport",
     "noConversations": "Nicio conversație",

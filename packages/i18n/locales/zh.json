@@ -1227,6 +1227,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "在一张地图上查看所有人和彼此的联系",
+    "mine": "我的网络",
+    "networks": "网络",
+    "alone": "暂无联系",
+    "ties": "联系人数最多：{{name}}（{{value}} 人）",
+    "inNetwork": "网络：{{name}}",
+    "everything": "显示全部",
+    "placing": "正在绘制地图：{{percent}}%",
+    "scene": "所有网络的地图。用方向键旋转地图，用加号键和减号键缩放。",
+    "list": "列表和搜索"
+  },
   "support": {
     "title": "支持聊天",
     "noConversations": "暂无对话",

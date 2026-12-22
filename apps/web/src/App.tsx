@@ -122,6 +122,7 @@ const HelpPage = lazyPage(() => import('./pages/HelpPage'), 'HelpPage');
 const loadPerson = () => import('./pages/PersonPage');
 const PersonPage = lazyPage(loadPerson, 'PersonPage');
 const AdminStatsPage = lazyPage(() => import('./pages/AdminStatsPage'), 'AdminStatsPage');
+const AllNetworksPage = lazyPage(() => import('./pages/AllNetworksPage'), 'AllNetworksPage');
 const AssistantPage = lazyPage(() => import('./pages/AssistantPage'), 'AssistantPage');
 const BroadcastScreen = lazyPage(() => import('./pages/BroadcastScreen'), 'BroadcastScreen');
 const FaqScreen = lazyPage(() => import('./pages/FaqScreen'), 'FaqScreen');
@@ -507,6 +508,7 @@ export function App() {
                 <Route path={WEB_ROUTES.ME_ASSISTANT} element={<AssistantPage />} />
                 <Route path={WEB_ROUTES.ME_BROADCAST} element={<BroadcastScreen />} />
                 <Route path={WEB_ROUTES.ME_STATS} element={<AdminStatsPage />} />
+                <Route path={WEB_ROUTES.ME_NETWORKS} element={<AllNetworksPage />} />
                 <Route path={WEB_ROUTES.ME_SETTINGS} element={<Navigate to="/me" replace />} />
                 <Route path={WEB_ROUTES.PEOPLE} element={<PeopleGate><PeoplePage /></PeopleGate>} />
                 <Route path={WEB_ROUTES.PEOPLE_RING} element={<PeopleGate><PeoplePage /></PeopleGate>} />

@@ -1247,6 +1247,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "כל האנשים והקשרים ביניהם במפה אחת",
+    "mine": "הרשת שלי",
+    "networks": "רשתות",
+    "alone": "ללא קשרים",
+    "ties": "הכי הרבה קשרים: {{name}} ({{value}})",
+    "inNetwork": "רשת: {{name}}",
+    "everything": "הצגת הכול",
+    "placing": "שרטוט המפה: {{percent}}%",
+    "scene": "מפת כל הרשתות. מקשי החצים מסובבים את המפה ומקשי הפלוס והמינוס משנים את קנה המידה.",
+    "list": "רשימה וחיפוש"
+  },
   "support": {
     "title": "צ'אט תמיכה",
     "noConversations": "אין שיחות",

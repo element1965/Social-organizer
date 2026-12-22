@@ -1237,6 +1237,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Alle personer og forbindelser på ett kart",
+    "mine": "Mitt nettverk",
+    "networks": "Nettverk",
+    "alone": "Uten forbindelser",
+    "ties": "Flest forbindelser: {{name}} ({{value}})",
+    "inNetwork": "Nettverk: {{name}}",
+    "everything": "Vis alt",
+    "placing": "Tegner kartet: {{percent}}%",
+    "scene": "Kart over alle nettverk. Drei kartet med piltastene og zoom inn og ut med pluss og minus.",
+    "list": "Liste og søk"
+  },
   "support": {
     "title": "Støttechat",
     "noConversations": "Ingen samtaler",

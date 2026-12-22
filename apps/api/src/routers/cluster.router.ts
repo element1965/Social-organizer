@@ -1,6 +1,7 @@
 import { TRPCError } from '@trpc/server';
 import { isAdmin } from '../admin.js';
 import { router, protectedProcedure } from '../trpc.js';
+import { readAllNetworks } from '../services/all-networks.service.js';
 import { findClusters } from '../services/cluster.service.js';
 import { remainingBudgets } from '../services/network.service.js';
 
@@ -60,5 +61,11 @@ export const clusterRouter = router({
       });
     }
     return result;
+  }),
+
+  /** Everybody on one picture: every network, the people without connections, all connections. */
+  map: protectedProcedure.query(({ ctx }) => {
+    assertAdmin(ctx.userId);
+    return readAllNetworks(ctx.db);
   }),
 });

@@ -206,7 +206,7 @@ export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(funct
  * A WebGL failure (no context, a lost GPU, a chunk that did not load) stays inside the scene: the Circle
  * sheet, the lists and the navigation keep working instead of the whole app falling to the reload screen.
  */
-class GraphErrorBoundary extends Component<PropsWithChildren, { failed: boolean; attempt: number }> {
+export class GraphErrorBoundary extends Component<PropsWithChildren, { failed: boolean; attempt: number }> {
   state = { failed: false, attempt: 0 };
 
   static getDerivedStateFromError(): Partial<{ failed: boolean }> {

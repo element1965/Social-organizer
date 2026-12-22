@@ -1237,6 +1237,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Iedereen en alle verbindingen op één kaart",
+    "mine": "Mijn netwerk",
+    "networks": "Netwerken",
+    "alone": "Geen verbindingen",
+    "ties": "Meeste verbindingen: {{name}} ({{value}})",
+    "inNetwork": "Netwerk: {{name}}",
+    "everything": "Alles tonen",
+    "placing": "Kaart tekenen: {{percent}}%",
+    "scene": "Kaart van alle netwerken. Draai met de pijltjestoetsen en zoom in en uit met plus en min.",
+    "list": "Lijst en zoeken"
+  },
   "support": {
     "title": "Ondersteuningschat",
     "noConversations": "Geen gesprekken",

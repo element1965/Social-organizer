@@ -1237,6 +1237,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Alle Personen und ihre Verbindungen auf einer Karte",
+    "mine": "Mein Netzwerk",
+    "networks": "Netzwerke",
+    "alone": "Ohne Verbindungen",
+    "ties": "Die meisten Verbindungen: {{name}} ({{value}})",
+    "inNetwork": "Netzwerk: {{name}}",
+    "everything": "Alles anzeigen",
+    "placing": "Karte wird gezeichnet: {{percent}}%",
+    "scene": "Karte aller Netzwerke. Mit den Pfeiltasten drehen Sie die Karte, mit Plus und Minus ändern Sie den Zoom.",
+    "list": "Liste und Suche"
+  },
   "support": {
     "title": "Support-Chat",
     "noConversations": "Keine Gespräche",

@@ -1227,6 +1227,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Semua orang dan hubungan mereka dalam satu peta",
+    "mine": "Jaringan saya",
+    "networks": "Jaringan",
+    "alone": "Tanpa koneksi",
+    "ties": "Koneksi terbanyak: {{name}} ({{value}})",
+    "inNetwork": "Jaringan: {{name}}",
+    "everything": "Tampilkan semua",
+    "placing": "Menggambar peta: {{percent}}%",
+    "scene": "Peta semua jaringan. Gunakan tombol panah untuk memutar serta tombol plus dan minus untuk mengubah skala.",
+    "list": "Daftar dan pencarian"
+  },
   "support": {
     "title": "Obrolan Dukungan",
     "noConversations": "Tidak ada percakapan",

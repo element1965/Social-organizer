@@ -42,6 +42,7 @@ export const WEB_ROUTES = {
   ME_ASSISTANT: '/me/help/assistant',
   ME_BROADCAST: '/me/broadcast',
   ME_STATS: '/me/stats',
+  ME_NETWORKS: '/me/networks',
   ME_SETTINGS: '/me/settings',
   PEOPLE: '/people',
   PEOPLE_RING: '/people/:ring',

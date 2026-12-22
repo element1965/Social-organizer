@@ -1227,6 +1227,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Tất cả mọi người và các kết nối trên cùng một bản đồ",
+    "mine": "Mạng lưới của tôi",
+    "networks": "Các mạng lưới",
+    "alone": "Chưa có kết nối",
+    "ties": "Nhiều kết nối nhất: {{name}} ({{value}})",
+    "inNetwork": "Mạng lưới: {{name}}",
+    "everything": "Hiện tất cả",
+    "placing": "Đang vẽ bản đồ: {{percent}}%",
+    "scene": "Bản đồ tất cả các mạng lưới. Dùng phím mũi tên để xoay, phím cộng và trừ để phóng to và thu nhỏ.",
+    "list": "Danh sách và tìm kiếm"
+  },
   "support": {
     "title": "Trò chuyện hỗ trợ",
     "noConversations": "Không có cuộc trò chuyện",

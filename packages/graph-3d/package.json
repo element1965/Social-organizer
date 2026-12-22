@@ -10,6 +10,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./networks": {
+      "types": "./dist/networks/data.d.ts",
+      "import": "./dist/networks/data.js"
     }
   },
   "scripts": {

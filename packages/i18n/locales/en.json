@@ -1237,6 +1237,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Everyone and their connections on one map",
+    "mine": "My network",
+    "networks": "Networks",
+    "alone": "No connections",
+    "ties": "Most connections: {{name}} ({{value}})",
+    "inNetwork": "Network: {{name}}",
+    "everything": "Show everything",
+    "placing": "Drawing the map: {{percent}}%",
+    "scene": "Map of all networks. Use the arrow keys to rotate and the plus and minus keys to zoom.",
+    "list": "List and search"
+  },
   "support": {
     "title": "Support Chat",
     "noConversations": "No conversations yet",

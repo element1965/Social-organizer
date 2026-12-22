@@ -1257,6 +1257,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "GoodWill Net",
+    "sub": "Všichni lidé a jejich spojení na jedné mapě",
+    "mine": "Moje síť",
+    "networks": "Sítě",
+    "alone": "Bez spojení",
+    "ties": "Nejvíc spojení: {{name}} ({{value}})",
+    "inNetwork": "Síť: {{name}}",
+    "everything": "Zobrazit vše",
+    "placing": "Vykreslování mapy: {{percent}}%",
+    "scene": "Mapa všech sítí. Šipkami mapu otočíte, klávesami plus a minus ji přiblížíte nebo oddálíte.",
+    "list": "Seznam a hledání"
+  },
   "support": {
     "title": "Chat podpory",
     "noConversations": "Žádné konverzace",
