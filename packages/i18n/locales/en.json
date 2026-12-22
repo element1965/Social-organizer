@@ -283,16 +283,20 @@
       "yours": "you: {{value}}",
       "simulation": "simulation",
       "networkBar": "Your network: {{people}} of {{goal}}",
-      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet. That is why your network is not growing.",
-      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet. That is why your network is not growing.",
-      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet. That is why your network is not growing.",
+      "quietPercent": "{{percent}}% of the people you know have not invited anyone yet.",
+      "quietWhy": "That is why your network is not growing.",
+      "quietCount_one": "{{count}} of {{total}} people you know has not invited anyone yet.",
+      "quietCount_other": "{{count}} of {{total}} people you know have not invited anyone yet.",
       "remind": "Remind them",
       "remindAgain": "You can remind them again on {{date}}",
-      "remindSent": "Reminder sent",
-      "remindDone": "They were already reminded in the last 7 days",
-      "empty": "Your network so far: just you. It grows when you add your people, and they add theirs.",
+      "remindSent_one": "Reminder sent to {{count}} person",
+      "remindSent_other": "Reminder sent to {{count}} people",
+      "remindNobody": "There is nobody to remind right now",
+      "empty": "For now your network is just you. It grows when you add your people, and they add theirs.",
       "firstTitle": "Your network: {{people}}",
-      "modelSecond": "first × 50 = {{value}}",
+      "modelSecond": "if everyone knew 50 people: {{value}}",
+      "modelCaption_one": "If everyone knew {{count}} person",
+      "modelCaption_other": "If everyone knew {{count}} people",
       "networkExplain": "Everyone in your network up to the 6th handshake: the people you know, the people they know, and further."
     }
   },
@@ -1874,7 +1878,8 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs."
+      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
+      "bodySmall": "The network grows when you add your people, and they add theirs."
     },
     "connectionInvited": {
       "title": "Invitation accepted",
