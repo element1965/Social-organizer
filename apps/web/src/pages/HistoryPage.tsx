@@ -135,7 +135,7 @@ export function HistoryPage() {
         />
       </div>
       {loading || failed || !me.data ? (
-        <QueryState isLoading={loading && !failed} isError={failed} onRetry={retry} />
+        <QueryState isLoading={loading && !failed} isError={failed} onRetry={retry} shape={['card', 'card']} />
       ) : tab === 'open' ? (
         openRows.length === 0 ? (
           // What will be here, and the step that puts something here (audit A8)

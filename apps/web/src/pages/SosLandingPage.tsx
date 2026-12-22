@@ -7,17 +7,16 @@ import { isTelegramWebApp } from '@so/tg-adapter';
 import { MIN_OBLIGATION_AMOUNT } from '@so/shared';
 import { asDate, firstName, formatDay, relativePast } from '../components/collection/text';
 import { isDefinitiveLoadError, NeedLoadError } from '../components/errors/ErrorState';
-import { Logo } from '../components/Logo';
-import { BackLink, LanguageCorner } from '../components/onboarding/OnboardingFrame';
+import { BackLink, BrandLine, GuestWait, OnboardingFrame, StepText } from '../components/onboarding/OnboardingFrame';
 import { SignInFlow } from '../components/onboarding/SignInFlow';
 import { Avatar } from '../components/ui2/Avatar';
 import { Button } from '../components/ui2/Button';
 import { formatMoney } from '../components/ui2/format';
-import { IconAdd } from '../components/ui2/icons';
 import { useAuth } from '../hooks/useAuth';
 import { firstOpenOf } from '../lib/inviteSrc';
 import { sosCollectionPath } from '../components/onboarding/flow';
 import { trpc } from '../lib/trpc';
+import { cn } from '../lib/utils';
 
 // /sos/preview: a sample Need for working on this page, in development builds only. In production the
 // address is an ordinary (unknown) id and gets the "not here" state; the sample is not even in the bundle.
@@ -105,82 +104,58 @@ export function SosLandingPage() {
     return (
       <SignInFlow
         top={<BackLink label={t('common.back')} to={`/sos/${encodeURIComponent(collectionId)}`} />}
-        centre
         redirect={sosCollectionPath(collectionId)}
         hero={
           <>
-            <Avatar name={collection.creator.name} src={collection.creator.photoUrl} size={64} className="mt-8" />
-            <h1 className="mt-4 text-h2 font-bold [text-wrap:balance]">
-              {t('sos.signInTitle')}
-            </h1>
+            <Avatar name={collection.creator.name} src={collection.creator.photoUrl} size={64} className="mb-5" />
+            <StepText title={t('sos.signInTitle')}>{t('sos.joinCircle', { name: firstName(collection.creator.name) })}</StepText>
             {hasGoal ? (
-              <p className="mt-2 text-body-s font-semibold tabular-nums text-ink-muted">
+              <p className="mt-3 text-body-s font-semibold tabular-nums text-ink">
                 {t('sos.reported', { amount: formatMoney(collection.currentAmount) })}
                 {' · '}
                 {t('sos.needed', { amount: formatMoney(collection.amount ?? 0) })}
               </p>
             ) : null}
-            <p className="mt-2.5 max-w-[32ch] text-body-s text-ink-muted">
-              {t('sos.joinCircle', { name: firstName(collection.creator.name) })}
-            </p>
           </>
         }
       />
     );
   }
 
+  if (loading) return <GuestWait />;
+  if (!collection) {
+    // Not there, no connection or a server failure: each says so, with the action that helps
+    return (
+      <OnboardingFrame top={<BrandLine />} language>
+        <NeedLoadError
+          error={fetched.error}
+          signedIn={isAuthenticated}
+          onRetry={() => void fetched.refetch()}
+          retrying={fetched.isFetching}
+        />
+      </OnboardingFrame>
+    );
+  }
   return (
-    <div
-      className="flex min-h-dvh justify-center bg-canvas text-ink"
-      style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
-    >
-      <div
-        className="flex w-full max-w-[460px] flex-col items-center px-5"
-        style={{ paddingTop: 'max(1.75rem, env(safe-area-inset-top))' }}
-      >
-        <div className="flex w-full items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2 text-body-s font-extrabold">
-            <Logo size={28} className="shrink-0 text-ink" />
-            <span className="truncate">{t('common.appName')}</span>
-          </div>
-          <LanguageCorner />
-        </div>
-
-        {loading ? (
-          <p className="mt-16 text-body-s font-semibold text-ink-muted">{t('common.loading')}</p>
-        ) : !collection ? (
-          // Not there, no connection or a server failure: each says so, with the action that helps
-          <div className="mt-6 w-full">
-            <NeedLoadError
-              error={fetched.error}
-              signedIn={isAuthenticated}
-              onRetry={() => void fetched.refetch()}
-              retrying={fetched.isFetching}
-            />
-          </div>
-        ) : (
-          <PublicBody
-            name={collection.creator.name}
-            photoUrl={collection.creator.photoUrl}
-            headline={t('sos.headline', { name: firstName(collection.creator.name) })}
-            typeLabel={collection.type === 'REGULAR' ? t('collection.monthly') : t('collection.oneTime')}
-            status={collection.status}
-            amount={collection.amount}
-            currentAmount={collection.currentAmount}
-            people={collection._count.obligations}
-            opened={asDate(collection.createdAt)}
-            closed={asDate(collection.closedAt)}
-            suspended={isSuspended(collection)}
-            language={language}
-            telegramUrl={!isPreview && collectionId && TELEGRAM_MINI_APP_BOT && !isTelegramWebApp()
-              ? `https://t.me/${TELEGRAM_MINI_APP_BOT}?startapp=sos_${collectionId}`
-              : null}
-            guest={!isAuthenticated && !isTelegramWebApp()}
-            onJoin={join}
-          />
-        )}
-      </div>
-    </div>
+    <PublicBody
+      name={collection.creator.name}
+      photoUrl={collection.creator.photoUrl}
+      headline={t('sos.headline', { name: firstName(collection.creator.name) })}
+      typeLabel={collection.type === 'REGULAR' ? t('collection.monthly') : t('collection.oneTime')}
+      status={collection.status}
+      amount={collection.amount}
+      currentAmount={collection.currentAmount}
+      people={collection._count.obligations}
+      opened={asDate(collection.createdAt)}
+      closed={asDate(collection.closedAt)}
+      suspended={isSuspended(collection)}
+      language={language}
+      telegramUrl={!isPreview && collectionId && TELEGRAM_MINI_APP_BOT && !isTelegramWebApp()
+        ? `https://t.me/${TELEGRAM_MINI_APP_BOT}?startapp=sos_${collectionId}`
+        : null}
+      guest={!isAuthenticated && !isTelegramWebApp()}
+      onJoin={join}
+    />
   );
 }
 
@@ -238,20 +213,60 @@ function PublicBody({
   else if (goalMet) footer = t('sos.fullLine');
 
   return (
-    <>
-      <Avatar name={name} src={photoUrl} size={88} className="mt-14" />
-      <h1 className="mt-3.5 text-center text-h2 font-extrabold">{headline}</h1>
-      <p className="mt-2 text-center text-body-s font-semibold text-ink-muted">{when}</p>
+    <OnboardingFrame
+      top={<BrandLine />}
+      language
+      aside={joinable ? (
+        // What taking part means: an amount named here, the chat, money only between people. On a phone it starts
+        // right under the button, so the button is on the first screen and the terms are read before signing in
+        <section className="guest-aside" aria-labelledby="sos-next">
+          <h2 id="sos-next">{t('sos.nextTitle')}</h2>
+          <ol>
+            {[
+              t('sos.next1', { amount: formatMoney(MIN_OBLIGATION_AMOUNT) }),
+              t('sos.next2'),
+              t('sos.next3'),
+            ].map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+      foot={
+        <>
+          {joinable ? (
+            <>
+              <Button className="w-full" aria-describedby="sos-connection" onClick={onJoin}>{t('sos.takePart')}</Button>
+              {telegramUrl ? (
+                <a href={telegramUrl} className="so-focus mt-1 flex min-h-11 items-center justify-center text-body-s font-bold text-care">
+                  {t('sos.openTelegram')}
+                </a>
+              ) : null}
+              {guest ? <p className="mt-2 text-center text-label font-semibold text-ink-muted">{t('sos.joinNext')}</p> : null}
+            </>
+          ) : (
+            <p className="text-body-s font-semibold text-ink">{footer}</p>
+          )}
+          {/* A guest who does not know the tool yet, or came to a Need that is over, has somewhere to go */}
+          <Link to="/how" className={cn('so-focus mt-1 flex min-h-11 items-center gap-1.5 text-body-s font-bold text-ink-muted', joinable && 'justify-center')}>
+            {t('invite.howItWorks')}
+            <span className="rtl:-scale-x-100" aria-hidden>→</span>
+          </Link>
+        </>
+      }
+    >
+      <Avatar name={name} src={photoUrl} size={64} className="mb-5" />
+      <h1>{headline}</h1>
+      <p className="mt-2.5 text-body-s font-semibold text-ink-muted">{when}</p>
 
-
-      <section className="mt-6 w-full rounded-xl bg-surface p-4 text-start shadow-card">
+      <div className="mt-6">
         {hasGoal ? (
           <>
-            <div className="flex items-baseline justify-between gap-3">
-              <b className="text-h2 font-extrabold tabular-nums">{t('sos.reported', { amount: formatMoney(currentAmount) })}</b>
-              <span className="text-end text-body-s font-semibold text-ink-muted">{t('sos.needed', { amount: formatMoney(amount) })}</span>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <b className="text-title font-bold tabular-nums">{t('sos.reported', { amount: formatMoney(currentAmount) })}</b>
+              <span className="text-body-s font-semibold tabular-nums text-ink-muted">{t('sos.needed', { amount: formatMoney(amount) })}</span>
             </div>
-            <div className="mt-2.5 h-2.5 overflow-hidden rounded-pill bg-canvas" aria-hidden="true">
+            <div className="mt-2.5 h-2.5 overflow-hidden rounded-pill bg-line" aria-hidden="true">
               <i className="block h-full rounded-pill bg-care" style={{ width: `${percent}%` }} />
             </div>
           </>
@@ -259,55 +274,8 @@ function PublicBody({
           <p className="text-body-s font-semibold text-ink-muted">{t('collection.noGoal')}</p>
         )}
         <p className="mt-2 text-label font-semibold text-ink-muted">{t('sos.peopleLine', { count: people })}</p>
-      </section>
-
-      {joinable ? (
-        // What taking part means, before anyone signs in: an amount named here, the chat, money only between people
-        <section className="mt-3 w-full rounded-xl bg-surface p-4 text-start shadow-card" aria-labelledby="sos-next">
-          <h2 id="sos-next" className="text-body-s font-extrabold">{t('sos.nextTitle')}</h2>
-          <ol className="mt-2 flex list-none flex-col gap-2 p-0">
-            {[
-              t('sos.next1', { amount: formatMoney(MIN_OBLIGATION_AMOUNT) }),
-              t('sos.next2'),
-              t('sos.next3'),
-            ].map((line, index) => (
-              <li key={line} className="grid grid-cols-[24px_1fr] items-start gap-2.5 text-caption font-semibold text-ink">
-                <i className="grid h-6 w-6 place-items-center rounded-full bg-care-soft text-micro font-extrabold not-italic text-care" aria-hidden>
-                  {index + 1}
-                </i>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
-
-      <div className="mt-auto w-full pb-2 pt-8">
-        {joinable ? (
-          <>
-            <div id="sos-connection" className="mb-3 flex w-full items-center gap-3 rounded-lg bg-care-soft p-3.5 text-start text-caption font-semibold">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-surface text-care">
-                <IconAdd className="h-5 w-5" />
-              </span>
-              <p>{t('sos.joinCircle', { name: firstName(name) })}</p>
-            </div>
-            <Button className="w-full" aria-describedby="sos-connection" onClick={onJoin}>{t('sos.takePart')}</Button>
-            {telegramUrl ? (
-              <a href={telegramUrl} className="mt-3 block text-center text-body-s font-extrabold text-care">
-                {t('sos.openTelegram')}
-              </a>
-            ) : null}
-            {guest ? <p className="mt-3 text-center text-label font-semibold text-ink-muted">{t('sos.joinNext')}</p> : null}
-          </>
-        ) : (
-          <p className="text-center text-body-s font-semibold text-ink-muted">{footer}</p>
-        )}
-        {/* A guest who does not know the tool yet, or came to a Need that is over, has somewhere to go */}
-        <Link to="/how" className="so-focus mt-4 flex min-h-11 items-center justify-center gap-1.5 text-body-s font-bold text-ink-muted">
-          {t('invite.howItWorks')}
-          <span className="rtl:-scale-x-100" aria-hidden>→</span>
-        </Link>
       </div>
-    </>
+      {joinable ? <p id="sos-connection" className="guest-text">{t('sos.joinCircle', { name: firstName(name) })}</p> : null}
+    </OnboardingFrame>
   );
 }

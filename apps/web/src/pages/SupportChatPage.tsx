@@ -7,6 +7,8 @@ import { Button } from '../components/ui2/Button';
 import { PersonRow } from '../components/ui2/PersonRow';
 import { Screen } from '../components/ui2/Screen';
 import { Group } from '../components/ui2/Group';
+import { EmptyState } from '../components/ui2/EmptyState';
+import { Skeleton } from '../components/ui2/Skeleton';
 import { useSmartBack } from '../components/profile/useSmartBack';
 import { cn } from '../lib/utils';
 
@@ -94,7 +96,7 @@ export function SupportChatPage() {
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const { data: adminData } = trpc.faq.isAdmin.useQuery();
+  const { data: adminData, isLoading: adminLoading } = trpc.faq.isAdmin.useQuery();
   const isAdmin = adminData?.isAdmin ?? false;
 
   const conversations = trpc.support.listConversations.useQuery(undefined, {
@@ -171,7 +173,8 @@ export function SupportChatPage() {
   if (!isAdmin) {
     return (
       <Screen title={t('support.title')} back={back} width="column">
-        <p className="py-16 text-center text-body-s text-ink-muted">{t('common.notFound')}</p>
+        {/* "Not found" only once the answer is in: never a flash of it while the role loads */}
+        {adminLoading ? <Skeleton variant="rows" className="mt-2" /> : <EmptyState variant="plain" title={t('common.notFound')} />}
       </Screen>
     );
   }
@@ -192,7 +195,7 @@ export function SupportChatPage() {
                 <span className="so-spin h-6 w-6 rounded-full border-2 border-ink-subtle/40 border-t-ink-subtle" />
               </div>
             ) : messages.data?.length === 0 ? (
-              <p className="py-8 text-center text-body-s text-ink-muted">{t('support.noMessages')}</p>
+              <EmptyState variant="plain" title={t('support.noMessages')} />
             ) : (
               messages.data?.map((msg) => (
                 <div
@@ -271,11 +274,15 @@ export function SupportChatPage() {
       ) : (
         <div>
           {conversations.isLoading ? (
-            <div className="flex justify-center py-12">
-              <span className="so-spin h-6 w-6 rounded-full border-2 border-ink-subtle/40 border-t-ink-subtle" />
-            </div>
+            <Skeleton variant="rows" className="mt-2" />
+          ) : conversations.isError ? (
+            <EmptyState
+              variant="plain"
+              title={t('errors.loadFailed')}
+              action={<Button variant="secondary" size="md" onClick={() => void conversations.refetch()}>{t('common.retry')}</Button>}
+            />
           ) : !conversations.data?.length ? (
-            <p className="py-12 text-center text-body-s text-ink-muted">{t('support.noConversations')}</p>
+            <EmptyState className="mt-2" title={t('support.noConversations')} />
           ) : (
             <Group>
               {conversations.data.map((conv) => (

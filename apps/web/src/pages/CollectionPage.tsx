@@ -16,6 +16,7 @@ import { Card } from '../components/ui2/Card';
 import { formatIsolatedMoney, formatMoney } from '../components/ui2/format';
 import { Input } from '../components/ui2/Input';
 import { Screen } from '../components/ui2/Screen';
+import { Skeleton } from '../components/ui2/Skeleton';
 import { Sheet } from '../components/ui2/Sheet';
 import { useShellMode } from '../components/ui2/shell-mode';
 import { useAuth } from '../hooks/useAuth';
@@ -226,7 +227,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   if (!id || collection.isLoading || (!collection.data && errorKind(collection.error) === 'aborted')) {
     return (
       <Screen width="column" back={originBack ?? circleBack}>
-        <p className="pt-6 text-body-s font-semibold text-ink-muted">{t('common.loading')}</p>
+        <Skeleton variant={['card', 'rows']} className="mt-2" />
       </Screen>
     );
   }

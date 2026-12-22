@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ErrorState } from '../components/errors/ErrorState';
-import { BrandLine, OnboardingFrame } from '../components/onboarding/OnboardingFrame';
-import { InfoGlyph, StateTile } from '../components/onboarding/states';
+import { BrandLine, OnboardingFrame, StepText } from '../components/onboarding/OnboardingFrame';
+import { InfoGlyph } from '../components/onboarding/states';
 import { ProtectedRoute } from '../components/ProtectedRoute';
 import { AppShell } from '../components/ui2/AppShell';
 import { Button } from '../components/ui2/Button';
@@ -53,20 +53,13 @@ function GuestNotFound() {
   return (
     <OnboardingFrame
       top={<BrandLine />}
-      centre
       foot={
         <Button className="w-full" onClick={() => navigate('/', { replace: true })}>
           {t('login.deletedHome')}
         </Button>
       }
     >
-      <div className="mt-16">
-        <StateTile>
-          <InfoGlyph />
-        </StateTile>
-      </div>
-      <h1 className="mt-6 text-h2 font-bold [text-wrap:balance]">{t('errors.pageGoneTitle')}</h1>
-      <p className="mt-2.5 max-w-[32ch] text-body-s text-ink-muted">{t('errors.pageGoneBody')}</p>
+      <StepText title={t('errors.pageGoneTitle')}>{t('errors.pageGoneBody')}</StepText>
     </OnboardingFrame>
   );
 }

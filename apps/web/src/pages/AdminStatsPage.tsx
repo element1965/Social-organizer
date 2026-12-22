@@ -5,6 +5,7 @@ import { WEB_ROUTES } from '@so/shared';
 import { trpc } from '../lib/trpc';
 import { IconNetworks, type NetworksOrigin } from '../components/admin/networks/NetworkSwitch';
 import { Avatar } from '../components/ui2/Avatar';
+import { EmptyState } from '../components/ui2/EmptyState';
 import { Group, Row } from '../components/ui2/Group';
 import { Input } from '../components/ui2/Input';
 import { Pill } from '../components/ui2/Pill';
@@ -37,7 +38,7 @@ export function AdminStatsPage() {
   if (admin.isLoading) {
     return (
       <Screen title={t('profile.statistics')} back={back} width="column">
-        <QueryState isLoading />
+        <QueryState isLoading className="mt-2" />
       </Screen>
     );
   }
@@ -64,7 +65,7 @@ export function AdminStatsPage() {
       />
       {tab === 'people' ? (
         users.isLoading || users.isError ? (
-          <QueryState isLoading={users.isLoading} isError={users.isError} onRetry={() => void users.refetch()} />
+          <QueryState isLoading={users.isLoading} isError={users.isError} error={users.error} onRetry={() => void users.refetch()} className="mt-4" />
         ) : (
           <>
             <div className="mt-4 grid grid-cols-3 gap-2">
@@ -77,7 +78,7 @@ export function AdminStatsPage() {
             </div>
             <div className="mt-3 overflow-hidden rounded-lg bg-surface shadow-card">
               {filtered.length === 0 ? (
-                <p className="py-6 text-center text-body-s font-semibold text-ink-muted">{t('adminStats.noResults')}</p>
+                <EmptyState variant="plain" title={t('adminStats.noResults')} />
               ) : (
                 filtered.map((user, index) => (
                   <Link
@@ -119,11 +120,11 @@ export function AdminStatsPage() {
           />
         </Group>
         {clusters.isLoading || clusters.isError ? (
-        <QueryState isLoading={clusters.isLoading} isError={clusters.isError} onRetry={() => void clusters.refetch()} />
+        <QueryState isLoading={clusters.isLoading} isError={clusters.isError} error={clusters.error} onRetry={() => void clusters.refetch()} avatar={false} className="" />
         ) : (
         <Group>
           {(clusters.data ?? []).length === 0 ? (
-            <p className="px-4 py-6 text-center text-body-s font-semibold text-ink-muted">{t('adminStats.noResults')}</p>
+            <EmptyState variant="plain" title={t('adminStats.noResults')} />
           ) : (
             (clusters.data ?? []).map((cluster) => (
               <Row

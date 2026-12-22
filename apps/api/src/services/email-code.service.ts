@@ -4,6 +4,7 @@ import { createUserWithReferralSlug } from './referral-slug.service.js';
 import crypto from 'node:crypto';
 import type { PrismaClient } from '@so/db';
 import { DEFAULT_INTENTION_AMOUNT } from '@so/shared';
+import { WEB_APP_URL } from '../deployment.js';
 import { sendMail } from './mail.service.js';
 import { pushLanguage } from './push-copy.js';
 import { isUniqueViolation } from './identity.service.js';
@@ -70,6 +71,22 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/**
+ * The letter in the look of the site: the logo and name, the code large, the rest small. Tables and inline styles
+ * only, and both colours set on every block, so a mail client in its dark mode keeps the text readable.
+ */
+export function codeLetter(text: string, code: string): string {
+  const [lead = '', ...rest] = escapeHtml(text).split('\n\n');
+  const font = "font-family:Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#eef3f1" style="background:#eef3f1"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:440px;background:#ffffff;border-radius:24px"><tr><td style="padding:28px 28px 32px;${font};color:#14211e">
+<img src="${WEB_APP_URL.replace(/\/+$/, '')}/icon-192.png" width="32" height="32" alt="" style="vertical-align:middle;border:0"><span style="padding-left:10px;font-size:16px;font-weight:700;vertical-align:middle">Social Organizer</span>
+<p style="margin:28px 0 12px;font-size:17px;line-height:1.45">${lead.replace(code, '').trim()}</p>
+<p style="margin:0;padding:18px 0;border-radius:16px;background:#e5f5f3;color:#07786a;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:8px;text-indent:8px;text-align:center">${code}</p>
+<p style="margin:20px 0 0;font-size:14px;line-height:1.5;color:#5c6d68">${rest.join('<br><br>').replace(/\n/g, '<br>')}</p>
+</td></tr></table></td></tr></table>`;
+}
+
 /** Sends a fresh code. Returns seconds until another code may be requested. */
 export async function requestEmailCode(db: PrismaClient, rawEmail: string, lang = 'en'): Promise<{ resendInSec: number }> {
   const email = normalizeEmail(rawEmail);
@@ -107,9 +124,7 @@ export async function requestEmailCode(db: PrismaClient, rawEmail: string, lang 
     to: email,
     subject: t.subject(code),
     text,
-    html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">${escapeHtml(text)
-      .replace(code, `<b style="font-size:22px;letter-spacing:3px">${code}</b>`)
-      .replace(/\n/g, '<br>')}</div>`,
+    html: codeLetter(text, code),
   });
   return { resendInSec: EMAIL_CODE_RESEND_MS / 1000 };
 }

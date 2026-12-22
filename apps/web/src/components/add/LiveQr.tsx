@@ -24,8 +24,8 @@ function formatLeft(ms: number): string {
 }
 
 /**
- * Fills the height its parent gives it (a `fill` Screen), buttons at the bottom. `children` go under the buttons,
- * so an extra action never pushes the screen past the viewport.
+ * Fills the height its parent gives it (a `fill` Screen), buttons at the bottom. `children` go with the buttons,
+ * above "Done", so an extra action never pushes the screen past the viewport and the closing step stays last.
  */
 export function LiveQr({ claimedIds, connected, onIssued, onScan, onDone, children }: {
   claimedIds: ReadonlySet<string>;
@@ -203,10 +203,10 @@ export function LiveQr({ claimedIds, connected, onIssued, onScan, onDone, childr
         <Button className="w-full" variant="secondary" icon={<IconScan />} onClick={onScan}>
           {t('add.scanOther')}
         </Button>
+        {children}
         <Button className="mt-2 w-full" variant="ghost" onClick={onDone}>
           {t('common.done')}
         </Button>
-        {children}
       </div>
     </div>
   );

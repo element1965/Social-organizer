@@ -62,7 +62,7 @@ export function HowPage() {
   const startHref = primary.id === 'play' ? links.play : primary.id === 'appstore' ? links.appstore : null;
 
   return (
-    <SitePage title={t('how.meta.title')} description={t('how.meta.description')} active="how" className="site-how">
+    <SitePage title={t('how.meta.title')} description={t('how.meta.description')} active="how" className="site-how" picture>
       <Reveal as="section" className="site-hero1" aria-labelledby="how-title">
         {backToInvite ? (
           <Link className="site-btn secondary md mb-6 self-start" to={backToInvite}>

@@ -54,7 +54,7 @@ const WEB_DIST = existsSync(resolve(__dirname, 'public'))
 
 const SITE_FILES = new Set([
   '/favicon.ico', '/apple-touch-icon.png', '/robots.txt', '/sitemap.xml', '/manifest.webmanifest',
-  '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/push-badge.png', '/og-image.png',
+  '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/push-badge.png', '/og-image.png', '/link-preview.png',
 ]);
 
 // Bounce the Apple Sign In result back to the client.

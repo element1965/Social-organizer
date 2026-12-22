@@ -3,6 +3,7 @@ import { isTelegramWebApp } from '@so/tg-adapter';
 import { useSavedCopy } from '../../hooks/useSavedCopy';
 import { Avatar } from '../ui2/Avatar';
 import { Screen } from '../ui2/Screen';
+import { Skeleton } from '../ui2/Skeleton';
 import { SocialIcon } from '../ui/social-icons';
 import { contactHref } from '../person/contactHref';
 import { OfflineNotice } from './OfflineNotice';
@@ -18,7 +19,7 @@ export function SavedPerson({ id }: { id: string }) {
   if (status === 'loading') {
     return (
       <Screen back={back} width="column">
-        <p className="py-8 text-center text-body font-semibold text-ink-muted">{t('common.loading')}</p>
+        <Skeleton variant={['card', 'rows']} className="mt-2" />
       </Screen>
     );
   }

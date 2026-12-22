@@ -7,6 +7,9 @@ import { Pill } from '../ui2/Pill';
 import { PersonRow } from '../ui2/PersonRow';
 import { Segmented } from '../ui2/Segmented';
 import { Sheet } from '../ui2/Sheet';
+import { Skeleton } from '../ui2/Skeleton';
+import { EmptyState } from '../ui2/EmptyState';
+import { Button } from '../ui2/Button';
 import { formatMoney } from '../ui2/format';
 import { formatLongDate } from '../profile/dates';
 import { kyivDayCount } from './adminDay';
@@ -91,9 +94,17 @@ export function AdminPersonPanel({ userId, createdAt, remainingBudget }: Props) 
       />
       <div className="mt-2 max-h-80 overflow-y-auto rounded-lg bg-surface shadow-card">
         {rows.length === 0 ? (
-          <p className="py-6 text-center text-body-s font-semibold text-ink-muted">
-            {history.isLoading ? t('common.loading') : history.isError ? t('common.error') : t('profile.noPast')}
-          </p>
+          history.isLoading ? (
+            <Skeleton variant="rows" count={2} bare />
+          ) : history.isError ? (
+            <EmptyState
+              variant="plain"
+              title={t('errors.loadFailed')}
+              action={<Button variant="secondary" size="md" onClick={() => void history.refetch()}>{t('common.retry')}</Button>}
+            />
+          ) : (
+            <EmptyState variant="plain" title={t('profile.noPast')} />
+          )
         ) : (
           <div className="divide-y divide-line-soft">
             {rows.map((row) => (

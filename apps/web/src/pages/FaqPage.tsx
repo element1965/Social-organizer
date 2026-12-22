@@ -8,6 +8,8 @@ import { currentNavigation, raiseActionError } from '../lib/errors';
 import { Button } from '../components/ui2/Button';
 import { Card } from '../components/ui2/Card';
 import { Group } from '../components/ui2/Group';
+import { Skeleton } from '../components/ui2/Skeleton';
+import { Svg } from '../components/ui2/Svg';
 import { Sheet } from '../components/ui2/Sheet';
 
 import { cn } from '../lib/utils';
@@ -188,7 +190,11 @@ export function FaqPage({ embedded = false }: { embedded?: boolean }) {
           <Button
             size="md"
             onClick={() => { setShowForm(true); setFormQuestion(''); setFormAnswer(''); setFormImageUrl(null); }}
-            icon={<span className="text-body-l leading-none">+</span>}
+            icon={(
+              <Svg strokeWidth={2.2} className="h-4 w-4">
+                <path d="M12 5v14M5 12h14" />
+              </Svg>
+            )}
           >
             {t('faq.addItem')}
           </Button>
@@ -321,7 +327,7 @@ export function FaqPage({ embedded = false }: { embedded?: boolean }) {
       )}
 
       {isLoading ? (
-        <p className="py-8 text-center text-body-s text-ink-muted">{t('common.loading')}</p>
+        <Skeleton variant="rows" count={5} avatar={false} />
       ) : displayItems.length === 0 ? (
         <EmptyState
           variant="plain"

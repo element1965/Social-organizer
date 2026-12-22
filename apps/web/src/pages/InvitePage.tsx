@@ -8,9 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { trpc } from '../lib/trpc';
 import { getLastLoginMethod, useAuth, type LoginMethod } from '../hooks/useAuth';
 import { Avatar, Button, Pill } from '../components/ui2';
-import { NetFigure } from '../components/figures';
-import { PathFigure } from '../components/ui2/PathFigure';
-import { BrandLine, LanguageCorner, OnboardingFrame, StepText } from '../components/onboarding/OnboardingFrame';
+import { BrandLine, GuestWait, OnboardingFrame, StepText } from '../components/onboarding/OnboardingFrame';
 import { SignInFlow } from '../components/onboarding/SignInFlow';
 import {
   homePath,
@@ -20,14 +18,12 @@ import {
   setPendingInvite as setPending,
   signedUpFromInvite,
 } from '../components/onboarding/flow';
-import { useNetLabels } from '../components/onboarding/figureLabels';
 import {
   CheckGlyph,
   ClockGlyph,
   Note,
   OfflineGlyph,
   ShareGlyph,
-  Spinner,
   StateTile,
   TextButton,
 } from '../components/onboarding/states';
@@ -220,15 +216,15 @@ export function InvitePage() {
 
   if (dead) return <DeadLink signedIn={isRealUser && !sessionDead} reason={deadReason(invite.error, usedByOther, requestExpired)} />;
   if (transient) return <RetryScreen onRetry={() => void invite.refetch()} busy={invite.isFetching} />;
-  if (invite.isLoading || (inviteLoaded && languageReadyFor !== token) || (isRealUser && me.isLoading)) return <Loading />;
+  if (invite.isLoading || (inviteLoaded && languageReadyFor !== token) || (isRealUser && me.isLoading)) return <GuestWait />;
   if (!invite.data) return <DeadLink signedIn={isRealUser} reason="notFound" />;
 
   const inviter = invite.data.inviter;
   const { networkCount, inPersonUntil } = invite.data;
-  const heroProps = { name: inviter.name, networkCount, inPersonUntil, token, addressee };
+  const heroProps = { name: inviter.name, photoUrl: inviter.photoUrl, networkCount, inPersonUntil, token, addressee };
 
   if (!isRealUser || sessionDead || !me.data) {
-    return <SignInFlow top={<BrandLine />} centre redirect={`/invite/${token}`} hero={<InviteHero {...heroProps} />} />;
+    return <SignInFlow top={<BrandLine />} redirect={`/invite/${token}`} hero={<InviteHero {...heroProps} />} />;
   }
 
   return (
@@ -251,6 +247,7 @@ export function InvitePage() {
 
 function InviteHero({
   name,
+  photoUrl = null,
   networkCount,
   inPersonUntil,
   token,
@@ -260,6 +257,7 @@ function InviteHero({
   pending = true,
 }: {
   name: string;
+  photoUrl?: string | null;
   networkCount: number;
   inPersonUntil: string | Date | null;
   /** For the way back from "How it works" */
@@ -286,32 +284,23 @@ function InviteHero({
   const isolatedName = `\u2068${firstName(name)}\u2069`;
   return (
     <>
-      <div className="relative mt-6 w-full overflow-hidden rounded-xl bg-scene px-4 pb-4 pt-8">
-        {networkCount > 0 && (
-          <svg aria-hidden viewBox="0 0 110 100" className="pointer-events-none absolute -top-3 start-[calc(25%_-_47px)] h-[100px] w-[110px]" fill="none">
-            <circle cx="55" cy="49" r="19" className="stroke-node-2/60" />
-            {networkCount > 5 && <circle cx="55" cy="49" r="33" className="stroke-node-2/40" />}
-            {networkCount > 20 && <circle cx="55" cy="49" r="48" className="stroke-node-2/25" />}
-          </svg>
-        )}
-        <PathFigure
-          names={[name, t('common.you')]}
-          scene
-          pending={pending}
-          lineLabel={pending ? t('invite.invitation') : undefined}
-        />
-        {networkCount > 0 && (
-          <p className="relative mt-2 text-label font-semibold tabular-nums text-node-2">
-            {t('invite.network', { count: networkCount, n: num(networkCount), name: firstName(name) })}
-          </p>
-        )}
+      {/* Who calls whom, before a word is read: a dashed line until the acquaintance is confirmed */}
+      <div className="guest-pair">
+        <Avatar name={name} src={photoUrl} size={64} />
+        <span className={pending ? 'line' : 'line known'}>{pending ? <em>{t('invite.invitation')}</em> : null}</span>
+        <b>{t('common.you')}</b>
       </div>
-      <h1 className="mt-4 max-w-full break-words text-h2 font-bold [text-wrap:balance]">
+      <h1>
         {addressee ? <><bdi>{addressee}</bdi>{', '}</> : null}
         {t('invite.calls', { name: `\u2068${name}\u2069` })}
       </h1>
+      {networkCount > 0 && (
+        <p className="guest-text tabular-nums">
+          {t('invite.network', { count: networkCount, n: num(networkCount), name: firstName(name) })}
+        </p>
+      )}
       {showInstruction && (signedIn || liveQr) ? (
-        <p className="mt-2.5 max-w-[36ch] text-body-s text-ink-muted">
+        <p className="guest-text">
           {t(message, { name: isolatedName, action: t('invite.known') })}
         </p>
       ) : null}
@@ -417,8 +406,7 @@ function AcceptView({
     return (
       <OnboardingFrame
         top={<BrandLine />}
-        corner={<LanguageCorner />}
-        centre
+        language
         foot={
           <>
             <Button className="w-full" icon={<ShareGlyph />} onClick={() => navigate('/add')}>
@@ -428,11 +416,11 @@ function AcceptView({
           </>
         }
       >
-        <Avatar name={inviterName} src={inviterPhotoUrl} size={88} className="mt-10" />
-        <StepText centre title={t('invite.ownTitle')}>{t('invite.ownText')}</StepText>
+        <Avatar name={inviterName} src={inviterPhotoUrl} size={64} className="mb-5" />
+        <StepText title={t('invite.ownTitle')}>{t('invite.ownText')}</StepText>
         {/* Only a one-time link is shown: an old reusable address (slug, id) is no longer handed out */}
         {/^[a-f0-9]{32}$/.test(token) ? (
-          <div className="mt-4 flex justify-center">
+          <div className="mt-4 flex">
             <Pill className="max-w-full truncate">{buildWebInviteUrl(token).replace(/^https?:\/\//, '')}</Pill>
           </div>
         ) : null}
@@ -486,7 +474,7 @@ function AcceptView({
     foot = (
       <>
         {errorText ? (
-          <p role="alert" className="mb-3 text-center text-caption font-semibold text-sos">
+          <p role="alert" className="mb-3 text-caption font-semibold text-sos">
             {errorText}
           </p>
         ) : null}
@@ -515,7 +503,7 @@ function AcceptView({
   }
 
   return (
-    <OnboardingFrame top={<BrandLine />} corner={<LanguageCorner />} centre foot={foot}>
+    <OnboardingFrame top={<BrandLine />} language foot={foot}>
       {hero(!done, !connected)}
     </OnboardingFrame>
   );
@@ -554,8 +542,7 @@ function InstallStep({ inviterName, token, onLater }: { inviterName: string; tok
   return (
     <OnboardingFrame
       top={<BrandLine />}
-      corner={<LanguageCorner />}
-      centre
+      language
       foot={
         <>
           {store}
@@ -569,15 +556,13 @@ function InstallStep({ inviterName, token, onLater }: { inviterName: string; tok
         </>
       }
     >
-      <div className="mt-10 flex justify-center">
-        <StateTile tone="care">
-          <CheckGlyph />
-        </StateTile>
-      </div>
-      <StepText centre title={t('invite.install.title')}>
+      <StateTile tone="care">
+        <CheckGlyph />
+      </StateTile>
+      <StepText title={t('invite.install.title')}>
         {t('invite.install.text', { name })}
       </StepText>
-      <ol className="mx-auto mt-4 w-full max-w-[34ch] space-y-2 text-start text-body-s">
+      <ol className="mt-5 w-full space-y-2 text-body-s">
         {method ? (
           <li className="flex items-start gap-2">
             <span aria-hidden className="font-bold text-care">✓</span>
@@ -596,7 +581,7 @@ function InstallStep({ inviterName, token, onLater }: { inviterName: string; tok
         </li>
       </ol>
       {device === 'desktop' ? (
-        <div className="mx-auto mt-5 flex w-full max-w-[34ch] items-center gap-3 text-start">
+        <div className="mt-6 flex w-full items-center gap-4">
           <QRCodeCanvas
             value={qrValue}
             size={112}
@@ -619,7 +604,6 @@ function DeadLink({ signedIn, reason }: { signedIn: boolean; reason: DeadReason 
   const userId = useAuth((s) => s.userId);
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const labels = useNetLabels();
   return (
     <OnboardingFrame
       top={<BrandLine />}
@@ -629,16 +613,13 @@ function DeadLink({ signedIn, reason }: { signedIn: boolean; reason: DeadReason 
             {t('invite.openApp')}
           </Button>
           {signedIn ? null : (
-            <Button variant="ghost" className="mt-2.5 w-full" onClick={() => navigate('/login')}>
+            <Button variant="secondary" className="mt-2.5 w-full" onClick={() => navigate('/login')}>
               {t('invite.signIn')}
             </Button>
           )}
         </>
       }
     >
-      <div className="mt-4 flex h-[240px] items-center justify-center">
-        <NetFigure step={0} labels={labels} className="h-full w-auto" />
-      </div>
       <StepText title={t(`invite.dead.${reason}Title`)}>{t(`invite.dead.${reason}Text`)}</StepText>
     </OnboardingFrame>
   );
@@ -657,18 +638,10 @@ function RetryScreen({ onRetry, busy }: { onRetry: () => void; busy: boolean }) 
       }
     >
       {/* An icon, not the circle picture, so it is not mistaken for a dead link */}
-      <StateTile slot>
+      <StateTile>
         <OfflineGlyph />
       </StateTile>
       <StepText title={t('invite.loadFailedTitle')}>{t('invite.loadFailedText')}</StepText>
     </OnboardingFrame>
-  );
-}
-
-function Loading() {
-  return (
-    <main className="grid min-h-[100dvh] place-items-center bg-canvas">
-      <Spinner label="…" />
-    </main>
   );
 }

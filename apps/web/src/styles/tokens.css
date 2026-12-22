@@ -49,6 +49,8 @@
   --so-warm-soft: 253 241 227;
   --so-warm-ink: 154 90 22;
 
+  /* The ground of every guest page: the light or dark scene of the landing. */
+  --so-ground: 238 243 241;
   --so-scene: 11 21 19;
   --so-scene-2: 19 36 32;
   --so-scene-3: 27 51 46;
@@ -120,13 +122,13 @@
   --dur-base: 0.26s;
   --dur-screen: 0.42s;
   --font: Manrope, "Noto Sans Arabic", "Noto Sans Hebrew", "Segoe UI", system-ui, sans-serif;
-  --site-display-size: clamp(52px, 7.4vw, 116px);
-  --site-headline-size: clamp(38px, 4.6vw, 70px);
-  --site-display-leading: .95;
-  --site-headline-leading: 1;
+  --site-display-size: clamp(36px, 5.7vw, 88px);
+  --site-headline-size: clamp(30px, 3.9vw, 60px);
+  --site-display-leading: 1;
+  --site-headline-leading: 1.05;
   --site-display-tracking: -.045em;
   --site-headline-tracking: -.035em;
-  --site-heading-weight: 400;
+  --site-heading-weight: 500;
 
   color-scheme: light;
 }
@@ -225,6 +227,8 @@ html.dark,
   --so-sos-hover: 232 164 158;
   --so-sos-soft: 74 33 30;
   --so-on-sos: 18 25 23;
+
+  --so-ground: 11 21 19;
 
   --so-warm-soft: 58 42 18;
   --so-warm-ink: 240 194 122;

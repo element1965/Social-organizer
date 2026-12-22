@@ -72,7 +72,7 @@ export function PressPage() {
   ];
 
   return (
-    <SitePage title={t('press.meta.title')} description={t('press.meta.description')} className="site-press">
+    <SitePage title={t('press.meta.title')} description={t('press.meta.description')} className="site-press" picture>
       <Reveal as="section" className="site-hero1" aria-labelledby="press-title">
         <h1 id="press-title">{t('press.hero.title')}</h1>
         <p className="lead">

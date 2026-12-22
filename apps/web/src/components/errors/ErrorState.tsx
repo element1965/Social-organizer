@@ -26,7 +26,7 @@ export function ErrorState({
   action: ReactNode;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-[420px] flex-col items-center pt-10 text-center">
+    <div className="so-error mx-auto flex w-full max-w-[420px] flex-col items-center pt-10 text-center">
       <StateTile tone={tone}>{glyph}</StateTile>
       <h1 className="mt-6 text-h2 font-bold [text-wrap:balance]">{title}</h1>
       <p className="mt-2.5 max-w-[32ch] text-body-s text-ink-muted">{body}</p>

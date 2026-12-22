@@ -288,6 +288,9 @@ export function AccountPage() {
         <QueryState
           isLoading={!failed}
           isError={failed}
+          error={me.error ?? settings.error ?? contacts.error}
+          shape="form"
+          className="mt-2"
           onRetry={() => {
             void me.refetch();
             void settings.refetch();

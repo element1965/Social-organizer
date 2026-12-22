@@ -2,11 +2,9 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { Capacitor } from '@capacitor/core';
-import { NetFigure } from '../components/figures';
 import { Button, Card, Input } from '../components/ui2';
-import { BackLink, BrandLine, OnboardingFrame, StepText, usePanelLayout } from '../components/onboarding/OnboardingFrame';
+import { BackLink, BrandLine, OnboardingFrame, StepText } from '../components/onboarding/OnboardingFrame';
 import { SignInFlow } from '../components/onboarding/SignInFlow';
-import { useNetLabels } from '../components/onboarding/figureLabels';
 import { CheckGlyph, StateTile, TextButton } from '../components/onboarding/states';
 import { getLastLoginMethod, type LoginMethod } from '../hooks/useAuth';
 import { inviteCodeFromInput, readPendingInvite } from '../components/onboarding/flow';
@@ -24,19 +22,9 @@ export function LoginPage() {
   const [params] = useSearchParams();
   const redirect = params.get('redirect');
   const expired = params.get('reason') === 'expired';
-  const labels = useNetLabels();
-  const panel = usePanelLayout();
   const last = getLastLoginMethod();
 
   if (params.get('deleted') === '1') return <AccountDeleted />;
-
-  // A plaque over the buttons shrinks the picture so the rhythm holds; on the desktop panel the expired state has none
-  const withNotice = !!params.get('error') && params.get('error') !== 'account_exists';
-  const picture = expired && panel ? null : (
-    <div className={withNotice || expired ? 'mt-4 flex h-[150px] items-center justify-center' : 'mt-4 flex h-[240px] items-center justify-center'}>
-      <NetFigure step={0} labels={labels} className="h-full w-auto" />
-    </div>
-  );
 
   const methodName = last && last !== 'email' ? METHOD_NAME[last] : null;
   const viaEmail = last === 'email';
@@ -55,7 +43,6 @@ export function LoginPage() {
       last={last}
       hero={
         <>
-          {picture}
           {expired ? (
             <StepText title={t('login.expiredTitle')}>
               {methodName ? (
@@ -103,11 +90,9 @@ function InviteCodeEntry() {
 
   if (!open) {
     return (
-      <div className="mt-3">
-        <TextButton tone="care" onClick={() => setOpen(true)}>
-          {t('login.inviteCode')}
-        </TextButton>
-      </div>
+      <TextButton start tone="care" onClick={() => setOpen(true)}>
+        {t('login.inviteCode')}
+      </TextButton>
     );
   }
   return (
@@ -152,7 +137,6 @@ function AccountDeleted() {
   return (
     <OnboardingFrame
       top={<BrandLine />}
-      centre
       foot={
         <>
           <Button
@@ -166,13 +150,10 @@ function AccountDeleted() {
         </>
       }
     >
-      <div className="mt-[72px]">
-        <StateTile>
-          <CheckGlyph />
-        </StateTile>
-      </div>
-      <h1 className="mt-4 text-h2 font-bold [text-wrap:balance]">{t('login.deletedTitle')}</h1>
-      <p className="mt-2.5 max-w-[30ch] text-body-s text-ink-muted">{t('login.deletedText')}</p>
+      <StateTile>
+        <CheckGlyph />
+      </StateTile>
+      <StepText title={t('login.deletedTitle')}>{t('login.deletedText')}</StepText>
     </OnboardingFrame>
   );
 }

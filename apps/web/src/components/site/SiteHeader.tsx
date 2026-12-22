@@ -85,7 +85,7 @@ export function SiteHeader({ active }: { active?: SiteSection }) {
       <div className="right">
         <LanguageSelect />
         <ThemeButton />
-        <Link to={loginHref} className="site-btn primary md">
+        <Link to={loginHref} className="site-btn secondary md">
           {t('landing.site.login')}
         </Link>
       </div>

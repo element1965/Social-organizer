@@ -9,6 +9,7 @@ import { ConfirmSheet } from '../components/add/ConfirmSheet';
 import { LinkCard } from '../components/add/LinkCard';
 import { SuggestList } from '../components/add/SuggestList';
 import { QueryState } from '../components/profile/QueryState';
+import { Skeleton } from '../components/ui2/Skeleton';
 import { ShakeHint } from '../components/shake/ShakeHint';
 import { PathCard } from '../components/circle/PathToRequest';
 import { trpc } from '../lib/trpc';
@@ -53,11 +54,11 @@ export function AddPage() {
         <LinkCard userId={me.data.id} name={me.data.name} />
       ) : me.isError ? (
         <Card className="mt-4">
-          <QueryState isError onRetry={() => { void me.refetch(); }} />
+          <QueryState isError error={me.error} onRetry={() => { void me.refetch(); }} />
         </Card>
       ) : (
         <Card className="mt-4" aria-busy="true">
-          <div className="h-40 animate-pulse rounded-lg bg-surface-2" />
+          <div className="h-40 animate-pulse rounded-lg bg-surface-2 motion-reduce:animate-none" />
         </Card>
       )}
       <ShakeHint className="mt-4" />
@@ -72,7 +73,7 @@ export function AddPage() {
           </Button>
         </div>
       ) : listLoading ? (
-        <p className="mt-4 px-1 text-label font-semibold text-ink-muted">{t('common.loading')}</p>
+        <Skeleton variant="rows" className="mt-4" />
       ) : total === 0 ? (
         <EmptyState className="mt-4" variant="plain" title={t('add.empty')} />
       ) : (

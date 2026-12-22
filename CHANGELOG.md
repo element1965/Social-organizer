@@ -12,6 +12,10 @@ All notable changes to Social Organizer are documented here. The format follows 
 ### Changed
 
 - A new landing: five screens over one live 3D network that looks like the app's own graph, with buttons to the first and the last screen, gentle settling on each step, a pause button, and light and dark themes. The network goes dim softly under the header, with no edge through the menu. The starlings, the photographs and the example people are gone from the landing and How it works.
+- Sign-in, the invite page, a public Need, the link that no longer works and "page not found" stand in the landing's look: the same ground, header and headings, with the network beside the step on a computer and above it on a phone. An invite shows the two people and the line between them; on a public Need the "Take part" button is on the first screen of a phone.
+- How it works, For groups, For press and the legal pages share the landing's header, ground, margins and headings.
+- The e-mail with the sign-in code has the logo and a large code, and a link to the site shows the network in messengers.
+- The language list opens with the languages that are likely needed: the current one, those of the device, those most used in the region (by the device's time zone, with no location request) and English. The others follow by name. A browser set to Norwegian now gets Norwegian by default instead of English.
 - The dark theme has a brighter teal for buttons and links, the greys of the graph lean towards teal in both themes, and the logo tile looks the same everywhere.
 - On Add, "Change link" sits in the address itself. The separate "Personal invitations" action is gone.
 

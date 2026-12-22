@@ -123,7 +123,7 @@ export function ProfilePage() {
   if (loading || failed || !me.data || !settings.data) {
     return (
       <Screen title={t('nav.profile')} width="column">
-        <QueryState isLoading={loading} isError={failed} onRetry={retry} />
+        <QueryState isLoading={loading} isError={failed} error={me.error ?? settings.error} onRetry={retry} shape={['card', 'rows']} className="mt-2" />
       </Screen>
     );
   }
@@ -237,6 +237,7 @@ export function ProfilePage() {
             title={t('profile.notifications')}
             variant="value"
             value={notesValue}
+            expanded={notesOpen}
             onClick={() => setNotesOpen((open) => !open)}
           />
           {notesOpen ? (

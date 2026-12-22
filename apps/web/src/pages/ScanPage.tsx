@@ -5,6 +5,7 @@ import { Capacitor } from '@capacitor/core';
 import { Button } from '../components/ui2/Button';
 import { Card } from '../components/ui2/Card';
 import { Screen } from '../components/ui2/Screen';
+import { Skeleton } from '../components/ui2/Skeleton';
 import { IconClose, IconFlash, IconQr } from '../components/add/icons';
 import { ResultSheet, type ScanResultPerson } from '../components/add/ResultSheet';
 import {
@@ -268,7 +269,8 @@ function ScannerChrome({
           {notice ? <p className="mx-auto w-fit rounded-lg bg-scene px-3 py-2">{notice}</p> : null}
         </div>
       </div>
-      <div className="absolute inset-x-4 bottom-[calc(16px+var(--sa-bottom))]">
+      {/* On a wide screen the button keeps a phone width, centred under the frame */}
+      <div className="absolute inset-x-4 bottom-[calc(16px+var(--sa-bottom))] mx-auto max-w-md">
         <Button
           className="w-full border-node-1/20 bg-node-1/10 text-node-1 hover:bg-node-1/15"
           variant="secondary"
@@ -472,7 +474,7 @@ export function ScanPage() {
   if (probe === 'checking') {
     return (
       <Screen title={t('nav.scan')} back={{ label: t('nav.add'), to: '/add' }} width="column">
-        <p className="mt-6 text-label font-semibold text-ink-muted">{t('common.loading')}</p>
+        <Skeleton variant="card" className="mt-2" />
       </Screen>
     );
   }

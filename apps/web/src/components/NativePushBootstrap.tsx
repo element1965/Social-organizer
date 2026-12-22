@@ -8,8 +8,7 @@ import { trpc } from '../lib/trpc';
 import { raiseActionError } from '../lib/errors';
 import { attachNativePush, confirmedNativeToken, detachNativePush, optInNativePush, refreshNativeToken } from '../lib/nativePush';
 import { Button } from './ui2/Button';
-import { BrandMark } from './ui2/BrandMark';
-import { OnboardingFrame, StepText } from './onboarding/OnboardingFrame';
+import { BrandLine, OnboardingFrame, StepText } from './onboarding/OnboardingFrame';
 
 // The person chose "Not now" or declined the system prompt: never ask again on start (SO-45)
 const GATE_SKIPPED_KEY = 'push_gate_skipped';
@@ -154,9 +153,9 @@ export function NativePushBootstrap() {
 
   // Offer push once (Android only)
   return (
-    <div data-covers-app className="fixed inset-0 z-[200] overflow-y-auto bg-canvas">
+    <div data-covers-app className="fixed inset-0 z-[200] overflow-y-auto bg-[rgb(var(--so-ground))] pt-safe">
       <OnboardingFrame
-        centre
+        top={<BrandLine />}
         foot={
           <div className="flex w-full flex-col items-center gap-2">
             <Button className="w-full" loading={requesting} onClick={() => void handleRequestPermission()}>
@@ -176,10 +175,7 @@ export function NativePushBootstrap() {
           </div>
         }
       >
-        <div className="mt-8 flex justify-center">
-          <BrandMark size={84} />
-        </div>
-        <StepText centre title={t('nativePush.promptTitle')}>
+        <StepText title={t('nativePush.promptTitle')}>
           {t('nativePush.promptBody')}
         </StepText>
       </OnboardingFrame>

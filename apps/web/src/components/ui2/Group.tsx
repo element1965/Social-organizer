@@ -22,6 +22,8 @@ type RowProps = {
   wrap?: boolean;
   /** Name for the in-app guide (`data-guide`) */
   guide?: string;
+  /** The row opens a part below it in place: the chevron points down or up and the state is announced */
+  expanded?: boolean;
 };
 
 /** stagger: the rows come in one after another when the group mounts (lists of people, history). */
@@ -60,6 +62,7 @@ export function Row({
   trailing,
   wrap = false,
   guide,
+  expanded,
 }: RowProps) {
   const descriptionId = useId();
   const fit = wrap ? 'break-words' : 'truncate';
@@ -73,7 +76,12 @@ export function Row({
       </span>
       {variant === 'value' && value ? <span className="shrink-0 text-label font-semibold text-ink-muted">{value}</span> : null}
       {trailing}
-      {showChevron ? <IconChevron className="h-[18px] w-[18px] shrink-0 text-ink-subtle" /> : null}
+      {showChevron ? (
+        <IconChevron
+          direction={expanded === undefined ? undefined : expanded ? 'up' : 'down'}
+          className="h-[18px] w-[18px] shrink-0 text-ink-subtle"
+        />
+      ) : null}
     </>
   );
 
@@ -106,7 +114,7 @@ export function Row({
 
   if (onClick || variant === 'danger' || variant === 'link') {
     return (
-      <button type="button" className={pressable} onClick={onClick}>
+      <button type="button" className={pressable} onClick={onClick} aria-expanded={expanded}>
         {body}
       </button>
     );

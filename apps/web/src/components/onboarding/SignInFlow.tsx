@@ -12,7 +12,7 @@ import { Button, Card, Input } from '../ui2';
 import { PENDING_METHOD_KEY, type LoginMethod } from '../../hooks/useAuth';
 import { AuthButtons } from './AuthButtons';
 import { CodeCells } from './CodeCells';
-import { BackLink, BrandLine, LanguageCorner, OnboardingFrame, StepText } from './OnboardingFrame';
+import { BackLink, BrandLine, OnboardingFrame, StepText } from './OnboardingFrame';
 import { MailMark, TelegramMark } from './brand';
 import { readPendingInvite, safeMasked } from './flow';
 import { AlertGlyph, InfoGlyph, Note, Spinner, StateTile, TextButton, UndoGlyph } from './states';
@@ -43,7 +43,6 @@ function pendingProvider(): Provider | null {
 export function SignInFlow({
   hero,
   top,
-  centre = false,
   redirect,
   last,
 }: {
@@ -51,7 +50,6 @@ export function SignInFlow({
   hero: ReactNode;
   /** Main step top row (brand line). */
   top?: ReactNode;
-  centre?: boolean;
   redirect?: string | null;
   /** The method used last time: ringed on its button. */
   last?: LoginMethod | null;
@@ -181,13 +179,13 @@ export function SignInFlow({
             >
               {t('login.linkByCode')}
             </Button>
-            <Button variant="ghost" className="mt-2.5 w-full" onClick={leave}>
+            <Button variant="secondary" className="mt-2.5 w-full" onClick={leave}>
               {t('login.otherWay')}
             </Button>
           </>
         }
       >
-        <StateTile tone="care" slot>
+        <StateTile tone="care">
           <MailMark />
         </StateTile>
         <StepText title={t('login.linkTitle')}>
@@ -221,7 +219,7 @@ export function SignInFlow({
           </>
         }
       >
-        <StateTile slot>
+        <StateTile>
           <TelegramMark />
         </StateTile>
         <StepText title={t('login.tgTitle')}>
@@ -241,10 +239,10 @@ export function SignInFlow({
     const cannotSend = code === 'TOO_MANY_CODES' || code === 'EMAIL_UNAVAILABLE' || code === 'NETWORK' || code === 'RATE_LIMITED';
     const fieldError = emailBad ? t('login.emailBad') : signIn.error || undefined;
     return (
-      <OnboardingFrame top={<BackLink label={t('common.back')} onClick={back} />}>
-        <h1 className="mt-2 text-h1 font-bold">{t('login.emailTitle')}</h1>
+      <OnboardingFrame picture={false} top={<BackLink label={t('common.back')} onClick={back} />}>
+        <h1>{t('login.emailTitle')}</h1>
         <form
-          className="mt-3.5"
+          className="mt-6"
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
@@ -304,9 +302,9 @@ export function SignInFlow({
     const dead = signIn.errorCode === 'TOO_MANY_ATTEMPTS' || signIn.errorCode === 'CODE_EXPIRED';
     const wait = Math.max(signIn.resendLeft, signIn.blockedLeft);
     return (
-      <OnboardingFrame top={<BackLink label={t('common.back')} onClick={back} />}>
-        <h1 className="mt-2 text-h1 font-bold">{t('login.codeTitle')}</h1>
-        <p className="mt-1 break-words text-caption text-ink-muted [&_b]:font-bold [&_b]:text-ink">
+      <OnboardingFrame picture={false} top={<BackLink label={t('common.back')} onClick={back} />}>
+        <h1>{t('login.codeTitle')}</h1>
+        <p className="guest-text break-words">
           <Trans i18nKey="login.codeSent" components={{ b: <b>{email.trim()}</b> }} />
         </p>
         <CodeCells
@@ -375,7 +373,7 @@ export function SignInFlow({
             {!timer && !signIn.verifying ? <p className="mt-1.5 text-label text-ink-muted">{t('login.noEmail')}</p> : null}
           </>
         )}
-        <TextButton onClick={back}>{t('login.changeEmail')}</TextButton>
+        <TextButton start onClick={back}>{t('login.changeEmail')}</TextButton>
       </OnboardingFrame>
     );
   }
@@ -383,61 +381,63 @@ export function SignInFlow({
   if (step === 'password') {
     // Sign-in only, for accounts created with a password before 2026; creating one was removed (2026-11-09)
     return (
-      <OnboardingFrame top={<BackLink label={t('common.back')} onClick={back} />}>
-        <h1 className="mt-2 text-h1 font-bold">{t('login.passwordTitle')}</h1>
+      <OnboardingFrame picture={false} top={<BackLink label={t('common.back')} onClick={back} />}>
+        <h1>{t('login.passwordTitle')}</h1>
         <form
-          className="mt-3.5"
+          className="mt-6"
           onSubmit={(event) => {
             event.preventDefault();
             signIn.loginWithPassword(email, password);
           }}
         >
-          <Card className="flex flex-col gap-3.5">
-            <Input
-              type="email"
-              autoComplete="email"
-              required
-              label={t('login.pwEmail')}
-              placeholder={t('login.emailPlaceholder')}
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-            <div>
-              <div className="relative">
-                <Input
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  required
-                  label={t('auth.password')}
-                  value={password}
-                  className="pe-24"
-                  onChange={(event) => {
-                    setPassword(event.target.value);
-                    if (signIn.error) signIn.setError('');
-                  }}
-                  error={signIn.error || undefined}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-pressed={showPassword}
-                  className="so-focus absolute end-2 top-[30px] grid h-11 place-items-center rounded-md px-2 text-caption font-bold text-care"
-                >
-                  {showPassword ? t('login.pwHide') : t('login.pwShow')}
-                </button>
+          <Card>
+            <div className="flex flex-col gap-3.5">
+              <Input
+                type="email"
+                autoComplete="email"
+                required
+                label={t('login.pwEmail')}
+                placeholder={t('login.emailPlaceholder')}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+              <div>
+                <div className="relative">
+                  <Input
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    required
+                    label={t('auth.password')}
+                    value={password}
+                    className="pe-24"
+                    onChange={(event) => {
+                      setPassword(event.target.value);
+                      if (signIn.error) signIn.setError('');
+                    }}
+                    error={signIn.error || undefined}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-pressed={showPassword}
+                    className="so-focus absolute end-2 top-[30px] grid h-11 place-items-center rounded-md px-2 text-caption font-bold text-care"
+                  >
+                    {showPassword ? t('login.pwHide') : t('login.pwShow')}
+                  </button>
+                </div>
               </div>
+              <Button type="submit" className="w-full" loading={signIn.busy} disabled={!email.trim() || !password}>
+                {t('auth.login')}
+              </Button>
             </div>
-            <Button type="submit" className="w-full" loading={signIn.busy} disabled={!email.trim() || !password}>
-              {t('auth.login')}
-            </Button>
           </Card>
         </form>
         {emailOff ? null : (
-          <TextButton tone="care" onClick={() => goTo('email')}>
+          <TextButton start tone="care" onClick={() => goTo('email')}>
             {t('login.pwUseCode')}
           </TextButton>
         )}
-        <p className="mt-1 text-center text-label text-ink-muted">{t('login.pwOnlyOld')}</p>
+        <p className="mt-1 text-label text-ink-muted">{t('login.pwOnlyOld')}</p>
       </OnboardingFrame>
     );
   }
@@ -477,8 +477,7 @@ export function SignInFlow({
   return (
     <OnboardingFrame
       top={top}
-      corner={<LanguageCorner />}
-      centre={centre}
+      language
       foot={
         <AuthButtons
           signIn={{ ...signIn, start }}

@@ -9,6 +9,7 @@ import { Chip } from '../components/ui2/Chip';
 import { Input } from '../components/ui2/Input';
 import { LiveNotice } from '../components/ui2/LiveNotice';
 import { Screen } from '../components/ui2/Screen';
+import { SkeletonBar } from '../components/ui2/Skeleton';
 import { formatMoney } from '../components/ui2/format';
 import { QueryState } from '../components/profile/QueryState';
 import { ActionError } from '../components/errors/ActionError';
@@ -60,7 +61,7 @@ export function StakePage() {
   return (
     <Screen title={t('nav.stake')} back={back} width="column">
       {me.isLoading || me.isError || !me.data ? (
-        <QueryState isLoading={me.isLoading} isError={me.isError || !me.data} onRetry={() => void me.refetch()} />
+        <QueryState isLoading={me.isLoading} isError={me.isError || !me.data} error={me.error} onRetry={() => void me.refetch()} shape={['form', 'card']} className="mt-2" />
       ) : (
         <>
           <div className="mt-2">
@@ -99,7 +100,15 @@ export function StakePage() {
 
           <Card className="mt-6" title={t('circle.stats.canHelp')} subtitle={t('profile.stakeNetworkExplain')}>
             <p className="text-h2 font-extrabold tabular-nums text-ink">
-              {canHelp == null ? t('common.loading') : <bdi dir="ltr">{formatMoney(canHelp)}</bdi>}
+              {canHelp == null ? (
+                // A bar where the sum will stand, at its height: the card does not grow when it arrives
+                <>
+                  <span className="sr-only">{t('common.loading')}</span>
+                  <SkeletonBar className="inline-block h-7 w-32 align-middle" />
+                </>
+              ) : (
+                <bdi dir="ltr">{formatMoney(canHelp)}</bdi>
+              )}
             </p>
             {/* The same pair as on the Circle, the Profile and the Need screen: the sum and the people behind it */}
             {figure ? (

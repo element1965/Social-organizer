@@ -42,7 +42,7 @@ export function EventRow({ icon, title, subtitle, wrapSubtitle, note, amount, ho
         ) : null}
         {note ? <span dir="auto" className="mt-0.5 line-clamp-2 block break-words text-label font-semibold text-ink">{note}</span> : null}
       </span>
-      {amount ? <bdi dir="ltr" className="text-body font-extrabold tabular-nums text-ink">{amount}</bdi> : null}
+      {amount ? <bdi dir="ltr" className="shrink-0 text-body font-extrabold tabular-nums text-ink">{amount}</bdi> : null}
       <IconChevron className="h-[18px] w-[18px] shrink-0 text-ink-subtle" />
     </>
   );
@@ -50,10 +50,10 @@ export function EventRow({ icon, title, subtitle, wrapSubtitle, note, amount, ho
   return (
     // Clips the row while it is swiped away; rounded like the card, otherwise the clipped shadow
     // shows as dark square corners
-    <div className="so-event-in overflow-hidden rounded-[20px]">
+    <div className="so-event-in overflow-hidden rounded-xl">
       <div
         className={cn(
-          'flex min-h-16 items-center gap-3 rounded-[20px] bg-surface px-2.5 py-2.5 shadow-card',
+          'flex min-h-16 items-center gap-3 rounded-xl bg-surface px-2.5 py-2.5 shadow-card',
           !dragging && 'transition-transform duration-base ease-so motion-reduce:transition-none',
           onClick && 'w-full text-start',
         )}

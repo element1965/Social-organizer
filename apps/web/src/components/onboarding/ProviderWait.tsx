@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BrandLine, OnboardingFrame } from './OnboardingFrame';
+import { BrandLine, OnboardingFrame, StepText } from './OnboardingFrame';
 import { AppleMark, GoogleMark, TelegramMark } from './brand';
 import { Spinner, StateTile, TextButton } from './states';
 import { Button } from '../ui2';
@@ -38,7 +38,7 @@ export function ProviderWait({
   if (bare) {
     // Mini App: only the mark, the spinner and one line; usually less than a second
     return (
-      <main className="flex min-h-[100dvh] flex-col items-center justify-center gap-5 bg-canvas text-ink" aria-busy>
+      <main className="site guest items-center justify-center gap-5" aria-busy>
         <BrandMark size={72} />
         <Spinner label={t('login.waitTitle', { provider: NAME[provider] })} />
         <p className="text-body-s font-semibold text-ink-muted">{t('login.waitTitle', { provider: NAME[provider] })}</p>
@@ -50,7 +50,6 @@ export function ProviderWait({
   return (
     <OnboardingFrame
       top={<BrandLine />}
-      centre
       foot={
         appLink ? (
           // Inside the system browser "back to sign-in" would open the site there, not the app
@@ -62,11 +61,8 @@ export function ProviderWait({
         ) : null
       }
     >
-      <div className="mt-[72px]">
-        <StateTile>{mark}</StateTile>
-      </div>
-      <h1 className="mt-4 text-h2 font-bold [text-wrap:balance]">{t('login.waitTitle', { provider: NAME[provider] })}</h1>
-      <p className="mt-2.5 max-w-[30ch] text-body-s text-ink-muted">{t('login.waitText', { provider: NAME[provider] })}</p>
+      <StateTile>{mark}</StateTile>
+      <StepText title={t('login.waitTitle', { provider: NAME[provider] })}>{t('login.waitText', { provider: NAME[provider] })}</StepText>
       <div className="mt-7" aria-live="polite">
         <Spinner />
       </div>

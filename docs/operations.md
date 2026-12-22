@@ -24,7 +24,7 @@ The device keeps the first tagged visit for up to 30 days. At registration, the 
 
 ### Site icons
 
-Run `node scripts/generate-site-icons.mjs` from the repository root after installing dependencies. It renders the `BrandMark` tile from `apps/web/public/logo.png` for the web, Android and iOS, and the Google Play icon. The generator also writes the native splash images on the light boot canvas, the transparent push badge, and the link preview with bundled Manrope. The iOS release script runs this same generator.
+Run `node scripts/generate-site-icons.mjs` from the repository root after installing dependencies. It renders the `BrandMark` tile from `apps/web/public/logo.png` for the web, Android and iOS, and the Google Play icon. The generator also writes the native splash images on the light boot canvas, the transparent push badge, the wide logo of the press kit, and the link preview (`link-preview.png`, the landing's network with the name in bundled Manrope; `node scripts/generate-site-icons.mjs link-preview` redraws only this one). The iOS release script runs this same generator.
 
 ### Railway service config (Infrastructure as Code)
 

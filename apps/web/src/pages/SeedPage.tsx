@@ -96,6 +96,7 @@ export function SeedPage() {
 
   return (
     <OnboardingFrame
+      picture={false}
       top={<BrandLine />}
       foot={
         <>
@@ -106,9 +107,7 @@ export function SeedPage() {
         </>
       }
     >
-      <div className="mt-1">
-        <StepText title={t('intro.seed.nameTitle')}>{t('intro.seed.nameHint')}</StepText>
-      </div>
+      <StepText title={t('intro.seed.nameTitle')}>{t('intro.seed.nameHint')}</StepText>
       <form
         noValidate
         onSubmit={(event) => {

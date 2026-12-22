@@ -14,7 +14,7 @@ export function BroadcastScreen() {
   if (admin.isLoading) {
     return (
       <Screen title={t('profile.broadcast')} back={back} width="column">
-        <QueryState isLoading />
+        <QueryState isLoading shape="form" className="mt-2" />
       </Screen>
     );
   }

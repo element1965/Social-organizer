@@ -42,7 +42,7 @@ export function AllNetworksPage() {
   if (!data) {
     return (
       <Screen title={t('adminNet.title')} back={{ label: t('common.back'), to: '/me' }} width="column">
-        <QueryState isLoading={admin.isLoading || map.isLoading} isError={map.isError} onRetry={() => void map.refetch()} />
+        <QueryState isLoading={admin.isLoading || map.isLoading} isError={map.isError} error={map.error} onRetry={() => void map.refetch()} shape="card" className="mt-2" />
       </Screen>
     );
   }

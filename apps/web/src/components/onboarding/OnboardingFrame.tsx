@@ -1,81 +1,112 @@
 /*
- * One vertical grid for every full-screen onboarding step (screens.md §12):
- * top row, a picture of a fixed height, 24 to the title, 10 to the text, at least 32 to the buttons,
- * buttons pinned to the bottom. On a phone it fills the screen; from 768 px (outside the native app and
- * Telegram) the same content sits in a 460 px Panel centred on the canvas, as on the website.
+ * One frame for every full-screen step outside the app shell: sign-in, an invite, a public Need, waits, a dead
+ * link, "not found". It stands on the landing's ground, so arriving from the landing is one continuous place.
+ * On a phone (also the native app and Telegram) the network fills whatever height the words and buttons leave,
+ * and the buttons stay at the bottom; from 768 px the step is a column beside the network, under the site header.
+ * The network is a still picture here, never WebGL: this is the first screen of someone on a cheap phone.
  */
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Panel, useShellMode } from '../ui2';
+import { useAuth } from '../../hooks/useAuth';
+import { cn } from '../../lib/utils';
+import { NetworkPicture } from '../site/NetworkPicture';
+import { LanguageSelect, SiteBrand, ThemeButton } from '../site/SiteHeader';
+import '../site/site.css';
+import { useShellMode } from '../ui2';
 import { BrandMark } from '../ui2/BrandMark';
 import { IconBack } from '../ui2/icons';
-import { cn } from '../../lib/utils';
-import { languageNames } from '@so/i18n/languages';
-import { LanguageSheet, useCurrentLanguage } from '../profile/LanguageSheet';
-import { IconGlobe } from '../site/icons';
+import { Spinner } from './states';
 
-/** True when the step is drawn inside the desktop panel rather than full screen. */
+/** True when the step is drawn beside the network under the site header rather than full screen. */
 export function usePanelLayout(): boolean {
   return useShellMode() !== 'tabs';
 }
 
 export function OnboardingFrame({
   top,
-  corner,
-  centre = false,
+  language = false,
+  picture = true,
+  aside,
   children,
   foot,
   className,
 }: {
   /** The top row: brand line or a back link. */
   top?: ReactNode;
-  /** Absolutely placed in the top-right corner: language or "Skip". */
-  corner?: ReactNode;
-  centre?: boolean;
+  /** The language picker in the top row of a phone (the site header has it on a wide screen). */
+  language?: boolean;
+  /** Off on a phone for steps with a field: the keyboard takes the place. A wide screen always has the picture. */
+  picture?: boolean;
+  /** More to read: beside the step in place of the picture, under the buttons on a phone. */
+  aside?: ReactNode;
   children: ReactNode;
   /** Bottom block: buttons. Pinned to the bottom on a phone. */
   foot?: ReactNode;
   className?: string;
 }) {
-  const panel = usePanelLayout();
-  const body = (
-    <>
-      {/* pe-20: the corner chip never covers the brand (320 px, long names, RTL) */}
-      {top ? <div className={cn('flex h-[26px] min-w-0 items-center', corner && 'pe-20')}>{top}</div> : null}
-      {corner ? <div className={cn('absolute end-4 z-10', panel ? 'end-6 top-6' : 'top-[18px]')}>{corner}</div> : null}
-      <div className={cn('flex flex-col', centre && 'items-center text-center')}>{children}</div>
-      {foot ? <div className="mt-auto w-full pt-8">{foot}</div> : null}
-    </>
-  );
+  const wide = usePanelLayout();
+  const signedIn = useAuth((s) => s.isAuthenticated);
 
-  if (panel) {
+  if (wide) {
     return (
-      <main className="grid min-h-[100dvh] place-items-center bg-canvas px-4 py-12 text-ink">
-        <Panel className={cn('relative flex flex-col', className)}>{body}</Panel>
-      </main>
+      <div className="site guest guest-wide">
+        <div className="site-wrap flex flex-1 flex-col">
+          {aside ? null : <NetworkPicture />}
+          <header className="site-top">
+            {signedIn ? <BrandLine always /> : <SiteBrand />}
+            <div className="right">
+              <LanguageSelect />
+              <ThemeButton />
+            </div>
+          </header>
+          <main className={cn(aside && 'with-aside')}>
+            <div className={cn('guest-step', className)}>
+              <div className="mb-3 empty:hidden">{top}</div>
+              {children}
+              {foot ? <div className="pt-8">{foot}</div> : null}
+            </div>
+            {aside}
+          </main>
+        </div>
+      </div>
     );
   }
   return (
-    <main
-      className={cn(
-        'relative flex min-h-[calc(100dvh-var(--sa-top))] flex-col bg-canvas px-5 pt-[26px] text-ink',
-        'pb-[calc(var(--sa-bottom)+28px)]',
-        className,
-      )}
-    >
-      {body}
+    <main className={cn('site guest guest-phone', className)}>
+      {top || language ? (
+        <div className="guest-bar">
+          {top}
+          {language ? <LanguageSelect /> : null}
+        </div>
+      ) : null}
+      {picture && !aside ? <NetworkPicture small /> : null}
+      <div>{children}</div>
+      {foot ? <div className={cn('w-full pt-7', !aside && !picture && 'mt-auto')}>{foot}</div> : null}
+      {aside}
     </main>
   );
 }
 
-/** Brand line: the mark and the name. */
-export function BrandLine() {
+/** The same ground while the first answer is on its way. */
+export function GuestWait() {
   const { t } = useTranslation();
   return (
-    <span className="flex min-w-0 items-center gap-2 text-body-s font-extrabold tracking-tight">
-      <BrandMark size={26} />
-      <span className="truncate">{t('common.appName')}</span>
+    <main className="site guest items-center justify-center" aria-busy>
+      <Spinner label={t('common.loading')} />
+    </main>
+  );
+}
+
+/** Brand line: the mark and the name. The site header carries it on a wide screen. */
+export function BrandLine({ always = false }: { always?: boolean }) {
+  const { t } = useTranslation();
+  const wide = usePanelLayout();
+  if (wide && !always) return null;
+  return (
+    <span className="site-brand min-w-0">
+      <BrandMark size={always ? 30 : 28} />
+      <span className="site-brand-name truncate">{t('common.appName')}</span>
     </span>
   );
 }
@@ -100,38 +131,12 @@ export function BackLink({ label, onClick, to }: { label: string; onClick?: () =
   );
 }
 
-/** Language switch in the corner: the "RU" chip opens the shared language sheet. */
-export function LanguageCorner() {
-  const { t } = useTranslation();
-  const current = useCurrentLanguage();
-  const [open, setOpen] = useState(false);
+/** Title and one sentence. The size and weight of the title come from `.guest h1` (site.css). */
+export function StepText({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        aria-label={`${t('login.language')}: ${languageNames[current]}`}
-        onClick={() => setOpen(true)}
-        className="so-focus inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 text-caption font-bold uppercase text-ink-muted transition-colors hover:text-ink"
-      >
-        <IconGlobe className="h-4 w-4" />
-        {current}
-      </button>
-      <LanguageSheet open={open} onClose={() => setOpen(false)} />
-    </>
-  );
-}
-
-/** Title and one sentence, on the shared rhythm (24 above the title, 10 to the text). */
-export function StepText({ title, children, centre = false }: { title: ReactNode; children?: ReactNode; centre?: boolean }) {
-  return (
-    <>
-      <h1 className="mt-6 text-h2 font-bold [text-wrap:balance]">{title}</h1>
-      {children ? (
-        <p className={cn('mt-2.5 max-w-[32ch] text-body-s text-ink-muted [&_b]:font-bold [&_b]:text-ink', centre && 'max-w-[30ch]')}>
-          {children}
-        </p>
-      ) : null}
+      <h1>{title}</h1>
+      {children ? <p className="guest-text">{children}</p> : null}
     </>
   );
 }

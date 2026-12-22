@@ -126,7 +126,7 @@ export function GroupsPage() {
   const count = (n: number, goal: number) => t('path.of', { count: n, goal });
 
   return (
-    <SitePage title={t('groups.meta.title')} description={t('groups.meta.description')} className="site-groups">
+    <SitePage title={t('groups.meta.title')} description={t('groups.meta.description')} className="site-groups" picture>
       <Reveal as="section" className="site-hero1" aria-labelledby="groups-title">
         <h1 id="groups-title">{t('groups.hero.title')}</h1>
         <p className="lead">{t('groups.hero.lead')}</p>

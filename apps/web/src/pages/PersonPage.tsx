@@ -157,7 +157,7 @@ function PersonScreen() {
   if (!id) {
     return (
       <Screen back={back} width="column">
-        <p className="py-8 text-center text-body font-semibold text-ink">{t('common.notFound')}</p>
+        <EmptyState variant="plain" title={t('common.notFound')} />
       </Screen>
     );
   }
@@ -169,11 +169,14 @@ function PersonScreen() {
     return (
       <Screen back={back} width="column">
         {missing ? (
-          <p className="py-8 text-center text-body font-semibold text-ink">{t('common.notFound')}</p>
+          <EmptyState variant="plain" title={t('common.notFound')} />
         ) : (
           <QueryState
             isLoading={loading && !user.isError && !pathQuery.isError}
             isError={user.isError || pathQuery.isError}
+            error={user.error ?? pathQuery.error}
+            shape={['card', 'rows']}
+            className="mt-2"
             onRetry={() => {
               void user.refetch();
               void pathQuery.refetch();

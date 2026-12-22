@@ -1,32 +1,53 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { errorKind } from '../../lib/errors';
 import { Button } from '../ui2/Button';
+import { EmptyState } from '../ui2/EmptyState';
+import { Skeleton, type SkeletonShape } from '../ui2/Skeleton';
 
 export function QueryState({
   isLoading,
   isError,
+  error,
   onRetry,
+  shape = 'rows',
+  count,
+  avatar,
+  className = 'mt-3',
   children,
 }: {
   isLoading?: boolean;
   isError?: boolean;
+  /** The failure, to say why (no connection, too many attempts, the server) */
+  error?: unknown;
   onRetry?: () => void;
+  /** What the placeholder looks like: the shape of the content that will come */
+  shape?: SkeletonShape | SkeletonShape[];
+  count?: number;
+  avatar?: boolean;
+  /** Spacing of the placeholder, the same as the content it stands for */
+  className?: string;
   children?: ReactNode;
 }) {
   const { t } = useTranslation();
   if (isLoading) {
-    return <p className="py-8 text-center text-body font-semibold text-ink-muted">{t('common.loading')}</p>;
+    return <Skeleton variant={shape} count={count} avatar={avatar} className={className} />;
   }
   if (isError) {
+    // Without the error object, the browser still knows whether it is offline
+    const kind = error ? errorKind(error) : typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'server';
+    const body = kind === 'offline' ? t('errors.offline') : kind === 'rateLimit' ? t('errors.rateLimit') : t('errors.server');
     return (
-      <div className="py-8 text-center">
-        <p className="text-body font-semibold text-ink">{t('common.error')}</p>
-        {onRetry ? (
-          <Button variant="secondary" size="md" className="mt-3" onClick={onRetry}>
+      <EmptyState
+        variant="plain"
+        title={t('errors.loadFailed')}
+        body={body}
+        action={onRetry ? (
+          <Button variant="secondary" size="md" onClick={onRetry}>
             {t('common.retry')}
           </Button>
-        ) : null}
-      </div>
+        ) : undefined}
+      />
     );
   }
   return children;

@@ -77,6 +77,14 @@ html:lang(he) {
   --site-headline-tracking: -.02em;
 }
 
+/* Marks above and below the letters need the room, as on the landing (home.css) */
+html:lang(hi), html:lang(th) {
+  --site-display-leading: 1.3;
+  --site-headline-leading: 1.3;
+  --site-display-tracking: normal;
+  --site-headline-tracking: normal;
+}
+
 body {
   font-family: inherit;
   font-weight: 600;

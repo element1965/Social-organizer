@@ -22,6 +22,8 @@ export { SceneAccent, SceneBox, SceneHint } from './Scene';
 export { Screen } from './Screen';
 export { Segmented } from './Segmented';
 export { Sheet } from './Sheet';
+export { Skeleton, SkeletonBar } from './Skeleton';
+export type { SkeletonShape } from './Skeleton';
 export { Panel, Prose, SiteFooter, SiteHeader, Stat, StoreButton } from './Site';
 export { StageRail } from './StageRail';
 export { Switch } from './Switch';

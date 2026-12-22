@@ -8,6 +8,7 @@ import { Button } from '../components/ui2/Button';
 import { Input } from '../components/ui2/Input';
 import { Meter } from '../components/ui2/Meter';
 import { Screen } from '../components/ui2/Screen';
+import { Skeleton } from '../components/ui2/Skeleton';
 import { Segmented } from '../components/ui2/Segmented';
 import { Sheet } from '../components/ui2/Sheet';
 import { useShellMode } from '../components/ui2/shell-mode';
@@ -106,7 +107,7 @@ function AskBody({ userId }: { userId: string | null }) {
 
   // Another tab switched accounts: this tab re-reads the session and the gate re-keys; never a generic error for it
   if (access.isLoading || isAccountChanged(access.error)) {
-    return <p className="mt-6 text-body-s font-semibold text-ink-muted">{t('common.loading')}</p>;
+    return <Skeleton variant="form" className="mt-4" />;
   }
   if (access.isError || !access.data) {
     return (
@@ -217,7 +218,7 @@ function AskBody({ userId }: { userId: string | null }) {
           <Button className="mt-3 w-full" onClick={() => mine.refetch()}>{t('common.retry')}</Button>
         </Card>
       ) : (
-        <p className="mt-3 text-body-s font-semibold text-ink-muted">{t('common.loading')}</p>
+        <Skeleton variant="form" className="mt-3" />
       ))}
       {mine.data && !canPrepareNeed && <p className="mt-3 text-body-s font-semibold text-ink-muted">{t('ask.bothTypesOpen')}</p>}
       {canPrepareNeed && <form onSubmit={onSubmit} className="mt-3 rounded-xl bg-surface p-4 shadow-card" noValidate>

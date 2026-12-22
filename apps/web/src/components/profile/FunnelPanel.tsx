@@ -18,7 +18,7 @@ export function FunnelPanel() {
   const funnel = trpc.stats.adminFunnel.useQuery(undefined, { staleTime: 60_000 });
 
   if (funnel.isLoading || funnel.isError || !funnel.data) {
-    return <QueryState isLoading={funnel.isLoading} isError={funnel.isError} onRetry={() => void funnel.refetch()} />;
+    return <QueryState isLoading={funnel.isLoading} isError={funnel.isError} error={funnel.error} onRetry={() => void funnel.refetch()} shape="card" className="mt-4" />;
   }
   const { weeks, sources, ratios } = funnel.data;
 

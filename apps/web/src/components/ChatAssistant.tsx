@@ -6,6 +6,7 @@ import { trpc } from '../lib/trpc';
 import { Button } from './ui2/Button';
 import { Chip } from './ui2/Chip';
 import { Segmented } from './ui2/Segmented';
+import { SkeletonBar } from './ui2/Skeleton';
 import { useBanner } from './ui2/Banner';
 
 interface Message {
@@ -265,9 +266,11 @@ export function ChatAssistant() {
           </div>
         ))}
         {isLoading && (
-          <div className="flex items-center gap-2 text-ink-muted" role="status">
-            <span className="so-spin h-4 w-4 rounded-full border-2 border-current/40 border-t-current" aria-hidden />
-            <span className="text-body-s">{t('common.loading')}</span>
+          // The answer's bubble, still empty: where the reply will appear
+          <div className="max-w-[85%] rounded-2xl rounded-es-md border border-line bg-surface p-3" role="status">
+            <span className="sr-only">{t('common.loading')}</span>
+            <SkeletonBar className="h-3 w-44 max-w-full" />
+            <SkeletonBar className="mt-2 h-3 w-28" />
           </div>
         )}
         <div ref={messagesEndRef} />

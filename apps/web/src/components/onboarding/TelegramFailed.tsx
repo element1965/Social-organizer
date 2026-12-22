@@ -23,7 +23,7 @@ export function TelegramFailed({ onRetry, onEmail }: { onRetry: () => void; onEm
         </>
       }
     >
-      <StateTile tone="sos" slot>
+      <StateTile tone="sos">
         <TelegramMark />
       </StateTile>
       <StepText title={t('login.tgFailedTitle')}>{t('login.tgFailedText')}</StepText>

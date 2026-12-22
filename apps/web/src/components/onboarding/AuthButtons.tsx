@@ -76,7 +76,7 @@ export function AuthButtons({
           const Mark = MARKS[provider];
           const telegram = provider === 'telegram';
           const tone = telegram
-            ? inTelegram ? 'bg-telegram text-on-telegram' : cn(OUTLINE, 'border-telegram')
+            ? inTelegram ? 'bg-telegram text-on-telegram' : OUTLINE
             : index === 0 ? PRIMARY : OUTLINE;
           return (
             <AuthButton

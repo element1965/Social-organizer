@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/utils';
 import { useDocumentTitle } from './hooks';
+import { NetworkPicture } from './NetworkPicture';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader, type SiteSection } from './SiteHeader';
 import './site.css';
@@ -11,6 +12,7 @@ export function SitePage({
   description,
   active,
   footer = true,
+  picture = false,
   className,
   children,
 }: {
@@ -20,6 +22,8 @@ export function SitePage({
   description?: string;
   active?: SiteSection;
   footer?: boolean;
+  /** The network beside the first heading on a wide screen. */
+  picture?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -27,6 +31,7 @@ export function SitePage({
   return (
     <div className={cn('site', className)}>
       <div className="site-wrap flex flex-1 flex-col">
+        {picture ? <NetworkPicture /> : null}
         <SiteHeader active={active} />
         <main id="main" className="flex flex-1 flex-col">
           {children}

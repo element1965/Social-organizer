@@ -77,25 +77,16 @@ const tileTone: Record<Tone, string> = {
   warm: 'bg-warm-soft text-warm-ink',
 };
 
-/**
- * A state picture: one glyph in a soft tile. `slot` puts the 120 px tile in the 240 px picture slot of a
- * left-aligned step; otherwise it is the 96 px tile of a centred step.
- */
-export function StateTile({ tone = 'neutral', slot = false, children }: { tone?: Tone; slot?: boolean; children: ReactNode }) {
-  const tile = (
+/** A state in one glyph, in a soft tile above the title of a step. */
+export function StateTile({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
+  return (
     <span
-      className={cn(
-        'grid shrink-0 place-items-center',
-        slot ? 'h-[120px] w-[120px] rounded-[36px] [&_svg]:h-[52px] [&_svg]:w-[52px]' : 'h-24 w-24 rounded-[30px] [&_svg]:h-11 [&_svg]:w-11',
-        tileTone[tone],
-      )}
+      className={cn('so-tile grid h-16 w-16 shrink-0 place-items-center rounded-xl [&_svg]:h-8 [&_svg]:w-8', tileTone[tone])}
       aria-hidden
     >
       {children}
     </span>
   );
-  if (!slot) return tile;
-  return <div className="mt-4 flex h-[240px] items-center justify-center">{tile}</div>;
 }
 
 const noteTone: Record<Tone, { box: string; icon: string }> = {
@@ -149,16 +140,18 @@ export function Spinner({ small = false, label }: { small?: boolean; label?: str
   );
 }
 
-/** Text-only button of the flow ("Change the address", "Not now"): 44 px tall, centred. */
+/** Text-only button of the flow ("Change the address", "Not now"): 44 px tall, centred under the buttons or, with `start`, in the text. */
 export function TextButton({
   children,
   onClick,
   tone = 'muted',
+  start = false,
   disabled,
 }: {
   children: ReactNode;
   onClick: () => void;
   tone?: 'muted' | 'care' | 'sos';
+  start?: boolean;
   disabled?: boolean;
 }) {
   return (
@@ -167,7 +160,8 @@ export function TextButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        'so-focus mt-2 block min-h-11 w-full text-center text-body-s font-bold disabled:opacity-[0.45]',
+        'so-focus mt-2 block min-h-11 text-body-s font-bold disabled:opacity-[0.45]',
+        start ? 'text-start' : 'w-full text-center',
         tone === 'care' ? 'text-care' : tone === 'sos' ? 'text-sos' : 'text-ink-muted',
       )}
     >

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '../ui2/EmptyState';
 import { EventRow } from '../ui2/EventRow';
+import { SkeletonBar } from '../ui2/Skeleton';
 import { Avatar } from '../ui2/Avatar';
 import { formatMoney } from '../ui2/format';
 import { cn } from '../../lib/utils';
@@ -115,9 +116,17 @@ export function EventFeed({ myId, events, waitingCount, loading, onOpen, onDismi
 
   if (loading && events.length === 0) {
     return (
-      <div className="flex flex-col gap-2" aria-busy>
+      // Rows in the shape of EventRow: the icon tile and two lines
+      <div className="flex flex-col gap-2" role="status">
+        <span className="sr-only">{t('common.loading')}</span>
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-16 animate-pulse rounded-[20px] bg-surface motion-reduce:animate-none" />
+          <div key={i} aria-hidden className="flex min-h-16 items-center gap-3 rounded-xl bg-surface px-2.5 py-2.5 shadow-card">
+            <SkeletonBar className="h-[38px] w-[38px] shrink-0 rounded-md" />
+            <span className="min-w-0 flex-1">
+              <SkeletonBar className={i === 1 ? 'h-3.5 w-2/5' : 'h-3.5 w-1/2'} />
+              <SkeletonBar className="mt-2 h-3 w-1/3" />
+            </span>
+          </div>
         ))}
       </div>
     );
@@ -265,7 +274,7 @@ function StackCard({ kind, events, expanded, onToggle }: { kind: FeedKind; event
       type="button"
       aria-expanded={expanded}
       onClick={onToggle}
-      className="so-event-in so-focus flex min-h-16 w-full items-center gap-3 rounded-[20px] bg-surface px-2.5 py-2.5 text-start shadow-card"
+      className="so-event-in so-focus flex min-h-16 w-full items-center gap-3 rounded-xl bg-surface px-2.5 py-2.5 text-start shadow-card"
     >
       <span className="flex shrink-0 items-center">
         {events.slice(0, 3).map((e, i) => (
@@ -281,7 +290,7 @@ function StackCard({ kind, events, expanded, onToggle }: { kind: FeedKind; event
         </span>
         <span className="mt-0.5 block truncate text-label font-semibold text-ink-muted">{who}</span>
       </span>
-      {total > 0 ? <span className="text-body font-extrabold tabular-nums text-ink">{formatMoney(total)}</span> : null}
+      {total > 0 ? <bdi dir="ltr" className="shrink-0 text-body font-extrabold tabular-nums text-ink">{formatMoney(total)}</bdi> : null}
       <IconChevron direction={expanded ? 'up' : 'down'} className="h-[18px] w-[18px] shrink-0 text-ink-subtle transition-transform motion-reduce:transition-none" />
     </button>
   );
