@@ -120,11 +120,16 @@ body {
   }
 }
 
-/* The network potential slider: a 28px thumb for touch, the track in surface tokens, the filled part in care. */
+/*
+ * The network potential slider (only NetworkPotential.tsx uses it): a 44px tall input for the finger with the track
+ * centred in it, a 28px thumb (THUMB in NetworkPotential.tsx, both engines), the track on `line` so it shows on the
+ * card in both themes, the part from the start to the thumb in care. WebKit draws no progress: the track carries a
+ * gradient up to --so-range-fill (the thumb's centre, set by the component), mirrored in RTL.
+ */
 .so-range {
   -webkit-appearance: none;
   appearance: none;
-  height: 28px;
+  height: 44px;
   background: transparent;
   touch-action: pan-y;
   cursor: pointer;
@@ -132,12 +137,15 @@ body {
 .so-range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 999px;
-  background: rgb(var(--so-surface-2));
+  background: linear-gradient(to right, rgb(var(--so-care)) var(--so-range-fill, 0px), rgb(var(--so-line) / 0.14) var(--so-range-fill, 0px));
+}
+[dir='rtl'] .so-range::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, rgb(var(--so-care)) var(--so-range-fill, 0px), rgb(var(--so-line) / 0.14) var(--so-range-fill, 0px));
 }
 .so-range::-moz-range-track {
   height: 6px;
   border-radius: 999px;
-  background: rgb(var(--so-surface-2));
+  background: rgb(var(--so-line) / 0.14);
 }
 .so-range::-moz-range-progress {
   height: 6px;
@@ -156,14 +164,21 @@ body {
   box-shadow: 0 1px 4px rgb(var(--so-ink) / 0.25);
 }
 .so-range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
   background: rgb(var(--so-care));
   border: 3px solid rgb(var(--so-surface));
+  box-shadow: 0 1px 4px rgb(var(--so-ink) / 0.25);
 }
+/* The focus ring goes round the thumb, not the whole 44px box */
 .so-range:focus-visible {
-  outline: 2px solid rgb(var(--so-care));
-  outline-offset: 4px;
-  border-radius: 999px;
+  outline: none;
+}
+.so-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px rgb(var(--so-surface)), 0 0 0 4px rgb(var(--so-care));
+}
+.so-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 2px rgb(var(--so-surface)), 0 0 0 4px rgb(var(--so-care));
 }
