@@ -37,14 +37,24 @@ export function networkShare(people: number, goal = NETWORK_GOAL): number {
 
 /**
  * The line under the bar: hidden when nobody is quiet; a count while the first handshake is small (under 10),
- * a percent from 10 people on.
+ * a percent from 10 people on. `why` adds «That is why your network is not growing» only when at least half of
+ * the first handshake is quiet, judged on the counts, not the rounded percent (19 of 39 is not half, 20 is).
  */
-export function quietLine(quiet: number, total: number): { kind: 'none' } | { kind: 'count'; count: number; total: number } | { kind: 'percent'; percent: number } {
+export function quietLine(
+  quiet: number,
+  total: number,
+): { kind: 'none' } | { kind: 'count'; count: number; total: number; why: boolean } | { kind: 'percent'; percent: number; why: boolean } {
   if (!(quiet > 0) || !(total > 0)) return { kind: 'none' };
-  if (total < PERCENT_FROM) return { kind: 'count', count: quiet, total };
+  const why = quiet * 2 >= total;
+  if (total < PERCENT_FROM) return { kind: 'count', count: quiet, total, why };
   // Never «0%» for someone quiet, nor «100%» while someone is not
   const raw = Math.round((quiet / total) * 100);
-  return { kind: 'percent', percent: quiet < total ? Math.min(99, Math.max(1, raw)) : 100 };
+  return { kind: 'percent', percent: quiet < total ? Math.min(99, Math.max(1, raw)) : 100, why };
+}
+
+/** Where the slider starts: at the real number, or at the checkpoint for an empty network (its dot stays at 0). */
+export function sliderStart(real: number): number {
+  return real > 0 ? clampScale(real) : CHECKPOINT;
 }
 
 /**
