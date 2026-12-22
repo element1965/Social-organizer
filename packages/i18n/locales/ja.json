@@ -1402,6 +1402,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "すべてのネットワーク",
+    "sub": "全員を1枚の図に。つながっていないネットワークも表示",
+    "mine": "自分のネットワーク",
+    "networks": "ネットワーク",
+    "alone": "つながりなし",
+    "ties": "つながりが最も多い人: {{name}}、{{value}}",
+    "inNetwork": "{{name}}のネットワーク",
+    "everything": "すべて表示",
+    "placing": "人を配置しています: {{percent}}%",
+    "scene": "すべてのネットワークの地図。矢印キーで回転、プラスとマイナスで拡大・縮小します。",
+    "list": "一覧と検索"
+  },
   "support": {
     "title": "サポートチャット",
     "noConversations": "会話はありません",

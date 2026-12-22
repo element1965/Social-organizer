@@ -1417,6 +1417,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Tüm ağlar",
+    "sub": "Herkes tek bir resimde, her ayrı ağ",
+    "mine": "Ağım",
+    "networks": "Ağlar",
+    "alone": "Bağlantısı yok",
+    "ties": "En çok bağlantı: {{name}}, {{value}}",
+    "inNetwork": "Ağ: {{name}}",
+    "everything": "Tümünü göster",
+    "placing": "Kişiler yerleştiriliyor: %{{percent}}",
+    "scene": "Tüm ağların haritası. Ok tuşları döndürür, artı ve eksi yakınlaştırıp uzaklaştırır.",
+    "list": "Liste ve arama"
+  },
   "support": {
     "title": "Destek Sohbeti",
     "noConversations": "Konuşma yok",

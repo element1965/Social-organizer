@@ -1402,6 +1402,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "所有网络",
+    "sub": "所有人在一张图上，每个独立的网络都在",
+    "mine": "我的网络",
+    "networks": "网络",
+    "alone": "没有联系",
+    "ties": "联系最多：{{name}}，{{value}}",
+    "inNetwork": "{{name}} 的网络",
+    "everything": "显示全部",
+    "placing": "正在排布人物：{{percent}}%",
+    "scene": "所有网络的地图。方向键旋转，加号和减号缩放。",
+    "list": "列表与搜索"
+  },
   "support": {
     "title": "支持聊天",
     "noConversations": "暂无对话",

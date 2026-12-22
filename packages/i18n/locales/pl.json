@@ -1447,6 +1447,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Wszystkie sieci",
+    "sub": "Wszyscy na jednym obrazie, każda osobna sieć",
+    "mine": "Moja sieć",
+    "networks": "Sieci",
+    "alone": "Bez połączeń",
+    "ties": "Najwięcej połączeń: {{name}}, {{value}}",
+    "inNetwork": "Sieć: {{name}}",
+    "everything": "Pokaż wszystko",
+    "placing": "Rozmieszczamy osoby: {{percent}}%",
+    "scene": "Mapa wszystkich sieci. Strzałki ją obracają, plus i minus zmieniają powiększenie.",
+    "list": "Lista i wyszukiwanie"
+  },
   "support": {
     "title": "Czat wsparcia",
     "noConversations": "Brak rozmów",

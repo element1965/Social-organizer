@@ -1417,6 +1417,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Alla nätverk",
+    "sub": "Alla på en bild, varje enskilt nätverk för sig",
+    "mine": "Mitt nätverk",
+    "networks": "Nätverk",
+    "alone": "Utan kontakter",
+    "ties": "Flest kontakter: {{name}}, {{value}}",
+    "inNetwork": "Nätverk: {{name}}",
+    "everything": "Visa allt",
+    "placing": "Placerar personer: {{percent}} %",
+    "scene": "Karta över alla nätverk. Piltangenterna vrider den, plus och minus zoomar.",
+    "list": "Lista och sökning"
+  },
   "support": {
     "title": "Supportchatt",
     "noConversations": "Inga samtal",

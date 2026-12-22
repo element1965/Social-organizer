@@ -1417,6 +1417,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Kaikki verkostot",
+    "sub": "Kaikki ihmiset yhdessä kuvassa, jokainen verkosto erikseen",
+    "mine": "Oma verkostoni",
+    "networks": "Verkostot",
+    "alone": "Ei yhteyksiä",
+    "ties": "Eniten yhteyksiä: {{name}}, {{value}}",
+    "inNetwork": "Verkosto: {{name}}",
+    "everything": "Näytä kaikki",
+    "placing": "Sijoitetaan ihmisiä: {{percent}} %",
+    "scene": "Kaikkien verkostojen kartta. Nuolinäppäimet kääntävät sitä, plus ja miinus zoomaavat.",
+    "list": "Luettelo ja haku"
+  },
   "support": {
     "title": "Tukichat",
     "noConversations": "Ei keskusteluja",

@@ -77,6 +77,21 @@ export function depthAlpha(sceneTheme: 'light' | 'dark', depth: number): number 
   return depth <= 1 ? table[0] : depth === 2 ? table[1] : table[2];
 }
 
+/**
+ * One colour per network on the admin map: the six largest get their own, all others share the neutral.
+ * More hues would repeat or look alike. Every pair here is told apart with full colour vision and with
+ * red-green colour blindness (OKLab distance 18 and 11 or more), and each is at least 3:1 on its scene.
+ * Found by a search over the whole set, so replace the set, not one colour of it.
+ */
+const NETWORK_COLORS_DARK = ['#5fd3c6', '#e7a13c', '#ce79fd', '#5a60e6', '#c3441f', '#c8e928'] as const;
+const NETWORK_COLORS_LIGHT = ['#087f71', '#dd410d', '#b45fe2', '#1442be', '#58245d', '#084b0f'] as const;
+
+/** `index`: the network's place by size, 0 is the largest. Past the sixth: the neutral. */
+export function networkColor(sceneTheme: 'light' | 'dark', index: number): string {
+  const own = (sceneTheme === 'light' ? NETWORK_COLORS_LIGHT : NETWORK_COLORS_DARK)[index];
+  return own ?? (sceneTheme === 'light' ? GRAPH_COLORS_LIGHT.node3 : GRAPH_COLORS.node2);
+}
+
 /** Tooltip card. `theme` changes only these. */
 export interface OverlayColors {
   surface: string;

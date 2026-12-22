@@ -1447,6 +1447,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Všechny sítě",
+    "sub": "Všichni lidé na jednom obrázku, každá samostatná síť",
+    "mine": "Moje síť",
+    "networks": "Sítě",
+    "alone": "Bez spojení",
+    "ties": "Nejvíce spojení: {{name}}, {{value}}",
+    "inNetwork": "Síť: {{name}}",
+    "everything": "Zobrazit vše",
+    "placing": "Rozmisťujeme lidi: {{percent}} %",
+    "scene": "Mapa všech sítí. Šipky ji otáčejí, plus a minus mění přiblížení.",
+    "list": "Seznam a hledání"
+  },
   "support": {
     "title": "Chat podpory",
     "noConversations": "Žádné konverzace",

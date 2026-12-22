@@ -1432,6 +1432,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Toate rețelele",
+    "sub": "Toți oamenii într-o singură imagine, fiecare rețea separată",
+    "mine": "Rețeaua mea",
+    "networks": "Rețele",
+    "alone": "Fără conexiuni",
+    "ties": "Cele mai multe conexiuni: {{name}}, {{value}}",
+    "inNetwork": "Rețeaua: {{name}}",
+    "everything": "Arată tot",
+    "placing": "Se așază oamenii: {{percent}}%",
+    "scene": "Harta tuturor rețelelor. Săgețile o rotesc, plus și minus schimbă mărirea.",
+    "list": "Listă și căutare"
+  },
   "support": {
     "title": "Chat suport",
     "noConversations": "Nicio conversație",

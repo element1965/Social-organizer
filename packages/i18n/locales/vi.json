@@ -1402,6 +1402,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Tất cả mạng lưới",
+    "sub": "Mọi người trong một bức tranh, từng mạng lưới riêng biệt",
+    "mine": "Mạng lưới của tôi",
+    "networks": "Mạng lưới",
+    "alone": "Chưa có kết nối",
+    "ties": "Nhiều kết nối nhất: {{name}}, {{value}}",
+    "inNetwork": "Mạng lưới của {{name}}",
+    "everything": "Hiện tất cả",
+    "placing": "Đang sắp xếp mọi người: {{percent}}%",
+    "scene": "Bản đồ tất cả mạng lưới. Phím mũi tên để xoay, phím cộng và trừ để thu phóng.",
+    "list": "Danh sách và tìm kiếm"
+  },
   "support": {
     "title": "Trò chuyện hỗ trợ",
     "noConversations": "Không có cuộc trò chuyện",

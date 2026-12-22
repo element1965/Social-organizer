@@ -1402,6 +1402,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Semua jaringan",
+    "sub": "Semua orang dalam satu gambar, setiap jaringan terpisah",
+    "mine": "Jaringan saya",
+    "networks": "Jaringan",
+    "alone": "Tanpa koneksi",
+    "ties": "Koneksi terbanyak: {{name}}, {{value}}",
+    "inNetwork": "Jaringan {{name}}",
+    "everything": "Tampilkan semua",
+    "placing": "Menempatkan orang: {{percent}}%",
+    "scene": "Peta semua jaringan. Tombol panah memutarnya, plus dan minus mengubah zoom.",
+    "list": "Daftar dan pencarian"
+  },
   "support": {
     "title": "Obrolan Dukungan",
     "noConversations": "Tidak ada percakapan",

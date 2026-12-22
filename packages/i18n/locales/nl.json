@@ -1417,6 +1417,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Alle netwerken",
+    "sub": "Iedereen op één beeld, elk afzonderlijk netwerk",
+    "mine": "Mijn netwerk",
+    "networks": "Netwerken",
+    "alone": "Zonder verbindingen",
+    "ties": "Meeste verbindingen: {{name}}, {{value}}",
+    "inNetwork": "Netwerk van {{name}}",
+    "everything": "Alles tonen",
+    "placing": "Mensen worden geplaatst: {{percent}}%",
+    "scene": "Kaart van alle netwerken. De pijltoetsen draaien de kaart, plus en min zoomen.",
+    "list": "Lijst en zoeken"
+  },
   "support": {
     "title": "Ondersteuningschat",
     "noConversations": "Geen gesprekken",

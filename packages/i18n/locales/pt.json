@@ -1432,6 +1432,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Todas as redes",
+    "sub": "Todas as pessoas em uma imagem, cada rede separada",
+    "mine": "Minha rede",
+    "networks": "Redes",
+    "alone": "Sem conexões",
+    "ties": "Mais conexões: {{name}}, {{value}}",
+    "inNetwork": "Rede de {{name}}",
+    "everything": "Mostrar tudo",
+    "placing": "Posicionando as pessoas: {{percent}}%",
+    "scene": "Mapa de todas as redes. As setas giram o mapa, mais e menos mudam o zoom.",
+    "list": "Lista e busca"
+  },
   "support": {
     "title": "Chat de suporte",
     "noConversations": "Sem conversas",

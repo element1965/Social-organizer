@@ -1432,6 +1432,19 @@
       "days": "{{count}} days"
     }
   },
+  "adminNet": {
+    "title": "Tous les réseaux",
+    "sub": "Tout le monde sur une seule image, chaque réseau séparé",
+    "mine": "Mon réseau",
+    "networks": "Réseaux",
+    "alone": "Sans connexion",
+    "ties": "Le plus de connexions : {{name}}, {{value}}",
+    "inNetwork": "Réseau de {{name}}",
+    "everything": "Tout afficher",
+    "placing": "Placement des personnes : {{percent}} %",
+    "scene": "Carte de tous les réseaux. Les flèches la font tourner, plus et moins changent le zoom.",
+    "list": "Liste et recherche"
+  },
   "support": {
     "title": "Chat d’assistance",
     "noConversations": "Aucune conversation",

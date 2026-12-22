@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { WEB_ROUTES } from '@so/shared';
 import { trpc } from '../lib/trpc';
+import { IconNetworks, type NetworksOrigin } from '../components/admin/networks/NetworkSwitch';
 import { Avatar } from '../components/ui2/Avatar';
 import { Group, Row } from '../components/ui2/Group';
 import { Input } from '../components/ui2/Input';
@@ -103,9 +105,22 @@ export function AdminStatsPage() {
         )
       ) : tab === 'funnel' ? (
         <FunnelPanel />
-      ) : clusters.isLoading || clusters.isError ? (
-        <QueryState isLoading={clusters.isLoading} isError={clusters.isError} onRetry={() => void clusters.refetch()} />
       ) : (
+        <>
+        <Group className="my-4">
+          <Row
+            icon={<IconNetworks className="h-6 w-6" />}
+            title={t('adminNet.title')}
+            subtitle={t('adminNet.sub')}
+            to={WEB_ROUTES.ME_NETWORKS}
+            state={{ networksFrom: 'stats' } satisfies NetworksOrigin}
+            variant="link"
+            wrap
+          />
+        </Group>
+        {clusters.isLoading || clusters.isError ? (
+        <QueryState isLoading={clusters.isLoading} isError={clusters.isError} onRetry={() => void clusters.refetch()} />
+        ) : (
         <Group>
           {(clusters.data ?? []).length === 0 ? (
             <p className="px-4 py-6 text-center text-body-s font-semibold text-ink-muted">{t('adminStats.noResults')}</p>
@@ -122,6 +137,8 @@ export function AdminStatsPage() {
             ))
           )}
         </Group>
+        )}
+        </>
       )}
     </Screen>
   );
