@@ -239,9 +239,9 @@ export function CirclePage() {
   );
 
   const closeCard = useCallback(() => {
-    if (phone) openLayer('graph');
-    else openLayer('feed');
-  }, [openLayer, phone]);
+    // An empty network has no graph layer to go back to
+    openLayer(phone && !empty ? 'graph' : 'feed');
+  }, [empty, openLayer, phone]);
 
   // Telegram BackButton closes the card, then the graph (phone layers only).
   useEffect(() => {

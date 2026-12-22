@@ -87,7 +87,8 @@ export function NetworkPotential({ real }: { real: number | null }) {
             aria-label={t('circle.growth.sliderLabel')}
             aria-valuetext={t('circle.growth.valueText', { value: nf.format(value) })}
             className="so-range absolute inset-x-0 -top-2 block w-full"
-            style={{ '--so-range-fill': trackPoint(scaleShare(value)) } as CSSProperties}
+            // No fill while the figure is unknown: it would show a value nobody has
+            style={{ '--so-range-fill': showFigures ? trackPoint(scaleShare(value)) : '0px' } as CSSProperties}
           />
         </div>
         {/* The real number: a ring drawn above the thumb, so it stays visible when the thumb sits on it */}

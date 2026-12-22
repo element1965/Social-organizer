@@ -88,10 +88,13 @@ describe('new people for the viewer', () => {
   });
 
   it('leaves deleted contacts out of my first handshake', async () => {
-    const id = await seed('gone', ['me', 'a', 'gone', 'x'], [['me', 'a'], ['me', 'gone'], ['gone', 'x']], ['gone']);
+    // gone2 knew only me: a deleted person is neither counted as quiet nor reminded
+    const id = await seed('gone', ['me', 'a', 'gone', 'gone2', 'x'], [
+      ['me', 'a'], ['me', 'gone'], ['me', 'gone2'], ['gone', 'x'],
+    ], ['gone', 'gone2']);
     const summary = await caller(id('me')).growth.firstHandshake();
     expect(summary.people.map((p) => p.userId)).toEqual([id('a')]);
-    expect(summary.quiet).toBe(1);
+    expect(summary).toMatchObject({ quiet: 1, remindable: 1 });
   });
 
   it('refuses an answer for another account', async () => {

@@ -20,7 +20,9 @@ type NetStatsProps = {
 
 /** The network totals: people only on the app screens; the landing demo ('scene') also shows the intentions figure. */
 export function NetStats({ people, canHelp, weekDelta, variant, className }: NetStatsProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // The plural form needs the plain number; the reader sees it grouped like the bar below ("12 345")
+  const peopleText = (count: number) => t('circle.stats.people', { count }).replace(String(count), new Intl.NumberFormat(i18n.language).format(count));
   const [open, setOpen] = useState(false);
   // No figure yet (loading, or nothing live or saved): a placeholder, so an empty network (0) stays distinguishable
   const waiting = people == null || (variant === 'scene' && canHelp == null);
@@ -37,7 +39,7 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
       <span className="block w-full text-start">
         <span className="flex items-end justify-between gap-3">
           <b className="block min-w-0 truncate text-[17px] font-extrabold tracking-tight text-node-1">
-            {waiting ? pending : t('circle.stats.people', { count: people ?? 0 })}
+            {waiting ? pending : peopleText(people ?? 0)}
           </b>
           <b className="block shrink-0 text-h3 font-extrabold tabular-nums text-node-1">{waiting ? pending : <bdi dir="ltr">{formatMoney(canHelp ?? 0)}</bdi>}</b>
         </span>
@@ -53,7 +55,7 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
       // The network screen shows no money: people only, the sheet says who they are
       <span className={cn('flex items-baseline gap-1.5 text-start text-body font-bold tabular-nums', variant === 'card' ? 'text-ink' : 'text-node-1')}>
         <span>
-          {people == null ? pending : t('circle.stats.people', { count: people })}
+          {people == null ? pending : peopleText(people)}
         </span>
         <IconInfo className="h-3.5 w-3.5 shrink-0 self-center" />
       </span>
