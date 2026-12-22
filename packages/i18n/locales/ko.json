@@ -283,7 +283,7 @@
       "remind": "알림 보내기",
       "remindAgain": "{{date}}에 다시 알릴 수 있어요",
       "remindSent_other": "{{count}}명에게 알림을 보냈어요",
-      "remindNobody": "지금은 알릴 사람이 없어요",
+      "remindNobody": "지금은 알림을 보낼 사람이 없어요",
       "empty": "지금 내 네트워크에는 나뿐이에요. 내가 아는 사람을 추가하고, 그들이 또 자기가 아는 사람을 추가하면 네트워크가 자라요.",
       "firstTitle": "내 네트워크: {{people}}",
       "modelSecond": "모두가 50명을 안다면: {{value}}",

@@ -290,7 +290,7 @@
       "remindAgain": "Du kan minne dem på det igjen {{date}}",
       "remindSent_one": "Påminnelse sendt til {{count}} person",
       "remindSent_other": "Påminnelse sendt til {{count}} personer",
-      "remindNobody": "Det er ingen å minne på det nå",
+      "remindNobody": "Det er ingen å minne på nå",
       "empty": "Foreløpig er det bare deg i nettverket ditt. Det vokser når du legger til dine folk, og de legger til sine.",
       "firstTitle": "Nettverket ditt: {{people}}",
       "modelSecond": "hvis alle kjente 50 personer: {{value}}",

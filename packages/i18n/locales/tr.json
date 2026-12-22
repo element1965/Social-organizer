@@ -286,7 +286,7 @@
       "quietWhy": "Bu yüzden ağınız büyümüyor.",
       "quietCount_one": "Tanıdığınız {{total}} kişiden {{count}} kişi henüz kimseyi davet etmedi.",
       "quietCount_other": "Tanıdığınız {{total}} kişiden {{count}} kişi henüz kimseyi davet etmedi.",
-      "remind": "Onlara hatırlat",
+      "remind": "Onlara hatırlatın",
       "remindAgain": "{{date}} tarihinde tekrar hatırlatabilirsiniz",
       "remindSent_one": "{{count}} kişiye hatırlatma gönderildi",
       "remindSent_other": "{{count}} kişiye hatırlatma gönderildi",

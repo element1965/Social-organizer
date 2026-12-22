@@ -298,7 +298,7 @@
       "remindSent_one": "Promemoria inviato a {{count}} persona",
       "remindSent_other": "Promemoria inviato a {{count}} persone",
       "remindNobody": "Al momento non c’è nessuno a cui ricordarlo",
-      "empty": "Per ora la tua rete sei solo tu. Cresce quando aggiungi le tue persone, e loro aggiungono le loro.",
+      "empty": "Per ora la tua rete sei solo tu. Cresce quando aggiungi i tuoi, e loro aggiungono i loro.",
       "firstTitle": "La tua rete: {{people}}",
       "modelSecond": "se ognuno conoscesse 50 persone: {{value}}",
       "modelCaption_many": "Se ognuno conoscesse {{count}} di persone",

@@ -295,14 +295,14 @@
       "remind": "Amintește-le",
       "remindAgain": "Le poți aminti din nou pe {{date}}",
       "remindSent_few": "Memento trimis către {{count}} oameni",
-      "remindSent_one": "Memento trimis către {{count}} om",
+      "remindSent_one": "Memento trimis către {{count}} persoană",
       "remindSent_other": "Memento trimis către {{count}} de oameni",
       "remindNobody": "Acum nu e nimeni căruia să-i amintești",
       "empty": "Deocamdată în rețeaua ta ești doar tu. Crește când tu îi adaugi pe ai tăi, iar ei pe ai lor.",
       "firstTitle": "Rețeaua ta: {{people}}",
       "modelSecond": "dacă fiecare ar cunoaște 50 de oameni: {{value}}",
       "modelCaption_few": "Dacă fiecare ar cunoaște {{count}} oameni",
-      "modelCaption_one": "Dacă fiecare ar cunoaște {{count}} om",
+      "modelCaption_one": "Dacă fiecare ar cunoaște {{count}} persoană",
       "modelCaption_other": "Dacă fiecare ar cunoaște {{count}} de oameni",
       "networkExplain": "Toți oamenii din rețeaua ta până la a 6-a strângere de mână: cunoscuții tăi, cunoscuții lor și mai departe."
     }

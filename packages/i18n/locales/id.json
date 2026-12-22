@@ -286,8 +286,8 @@
       "remindNobody": "Saat ini tidak ada yang bisa diingatkan",
       "empty": "Saat ini, di jaringan Anda baru ada Anda sendiri. Jaringan tumbuh saat Anda menambahkan orang-orang Anda, dan mereka menambahkan orang-orang mereka.",
       "firstTitle": "Jaringan Anda: {{people}}",
-      "modelSecond": "jika tiap orang kenal 50 orang: {{value}}",
-      "modelCaption_other": "Jika tiap orang kenal {{count}} orang",
+      "modelSecond": "jika semua kenal 50 orang: {{value}}",
+      "modelCaption_other": "Jika semua kenal {{count}} orang",
       "networkExplain": "Semua orang di jaringan Anda hingga jabat tangan ke-6: kenalan Anda, kenalan mereka, dan seterusnya."
     }
   },

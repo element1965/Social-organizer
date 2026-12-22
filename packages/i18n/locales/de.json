@@ -293,9 +293,9 @@
       "remindNobody": "Gerade gibt es niemanden zu erinnern",
       "empty": "Ihr Netzwerk besteht bisher nur aus Ihnen. Es wächst, wenn Sie Ihre Leute hinzufügen und diese ihre.",
       "firstTitle": "Ihr Netzwerk: {{people}}",
-      "modelSecond": "wenn jeder 50 Personen kennt: {{value}}",
+      "modelSecond": "wenn jeder 50 Leute kennt: {{value}}",
       "modelCaption_one": "Wenn jeder {{count}} Person kennt",
-      "modelCaption_other": "Wenn jeder {{count}} Personen kennt",
+      "modelCaption_other": "Wenn jeder {{count}} Leute kennt",
       "networkExplain": "Alle Personen in Ihrem Netzwerk bis zum 6. Handschlag: Ihre Bekannten, deren Bekannte und so weiter."
     }
   },

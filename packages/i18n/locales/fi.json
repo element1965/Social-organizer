@@ -291,7 +291,7 @@
       "remindSent_one": "Muistutus lähetetty {{count}} ihmiselle",
       "remindSent_other": "Muistutus lähetetty {{count}} ihmiselle",
       "remindNobody": "Nyt ei ole ketään muistutettavaa",
-      "empty": "Verkostossasi on toistaiseksi vain sinä. Se kasvaa, kun lisäät omasi ja he lisäävät omansa.",
+      "empty": "Verkostossasi olet toistaiseksi vain sinä. Se kasvaa, kun lisäät omasi ja he lisäävät omansa.",
       "firstTitle": "Verkostosi: {{people}}",
       "modelSecond": "jos jokainen tuntisi 50 ihmistä: {{value}}",
       "modelCaption_one": "Jos jokainen tuntisi {{count}} ihmisen",
