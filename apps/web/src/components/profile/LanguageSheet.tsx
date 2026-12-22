@@ -1,15 +1,14 @@
-import { useEffect, useRef } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { languageNames, type SupportedLanguage } from '@so/i18n/languages';
 import { useAuth } from '../../hooks/useAuth';
 import { trpc } from '../../lib/trpc';
 import { saveLanguage as saveOnDevice } from '../../lib/i18n';
+import { orderLanguages } from '../../lib/regionLanguages';
 import { saveDisplaySetting } from '../../lib/pendingSettings';
 import { cn } from '../../lib/utils';
 import { Sheet } from '../ui2/Sheet';
-
-const codes = Object.keys(languageNames) as SupportedLanguage[];
 
 /** The current UI language as one of ours (`en` for anything unknown). */
 export function useCurrentLanguage(): SupportedLanguage {
@@ -20,7 +19,8 @@ export function useCurrentLanguage(): SupportedLanguage {
 
 /**
  * Language picker for every surface (profile, public site, sign-in): a sheet on phones, a dialog on wide screens,
- * two columns of native names with the current one marked. Signed-in users also get the choice saved on the server.
+ * two columns of native names with the current one marked. The current language, the device's, those most used in
+ * the region (lib/regionLanguages.ts) and English come first; the others follow by name. Signed-in users also get the choice saved on the server.
  */
 export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, i18n } = useTranslation();
@@ -35,16 +35,12 @@ export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () =>
   const current = useCurrentLanguage();
   const location = useLocation();
   const navigate = useNavigate();
-  const listRef = useRef<HTMLDivElement>(null);
-
-  // The current language may be far down the list (Русский is last): bring it into view when the sheet opens.
-  useEffect(() => {
-    if (!open) return;
-    const raf = requestAnimationFrame(() => {
-      listRef.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [open]);
+  // Set when the sheet opens: the list must not jump while it closes after a pick
+  const order = useMemo(
+    () => orderLanguages(languageNames, current, navigator.languages ?? [navigator.language], Intl.DateTimeFormat().resolvedOptions().timeZone),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [open],
+  );
 
   const pick = (code: SupportedLanguage) => {
     onClose();
@@ -66,34 +62,44 @@ export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () =>
 
   return (
     <Sheet open={open} onClose={onClose} title={t('settings.language')} bodyClassName="max-h-[60dvh]">
-      <div ref={listRef} className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-1 pb-1">
-        {codes.map((code) => {
-          const selected = code === current;
-          return (
-            <button
-              key={code}
-              type="button"
-              lang={code}
-              aria-pressed={selected}
-              className={cn(
-                'so-focus flex min-h-12 items-center gap-2 rounded-md px-3 py-1.5 text-start text-body transition-colors',
-                selected ? 'bg-care-soft font-bold text-care' : 'font-semibold text-ink hover:bg-surface-2',
-              )}
-              onClick={() => pick(code)}
-            >
-              <span dir="auto" className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-                {languageNames[code]}
-              </span>
-              {selected ? (
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m5 12.5 4.5 4.5L19 7.5" />
-                </svg>
-              ) : (
-                <span className="flex-none text-caption font-bold uppercase text-ink-muted">{code}</span>
-              )}
-            </button>
-          );
-        })}
+      <div>
+        {[order.near, order.rest].map((codes, index) => (
+          <div
+            key={index}
+            className={cn(
+              'grid grid-cols-[repeat(auto-fill,minmax(min(100%,10rem),1fr))] gap-1 pb-1',
+              index === 1 && 'mt-2 border-t border-line pt-3',
+            )}
+          >
+            {codes.map((code) => {
+              const selected = code === current;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  lang={code}
+                  aria-pressed={selected}
+                  className={cn(
+                    'so-focus flex min-h-12 items-center gap-2 rounded-md px-3 py-1.5 text-start text-body transition-colors',
+                    selected ? 'bg-care-soft font-bold text-care' : 'font-semibold text-ink hover:bg-surface-2',
+                  )}
+                  onClick={() => pick(code)}
+                >
+                  <span dir="auto" className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                    {languageNames[code]}
+                  </span>
+                  {selected ? (
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m5 12.5 4.5 4.5L19 7.5" />
+                    </svg>
+                  ) : (
+                    <span className="flex-none text-caption font-bold uppercase text-ink-muted">{code}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </Sheet>
   );

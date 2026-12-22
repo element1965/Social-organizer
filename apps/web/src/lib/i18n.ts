@@ -1,6 +1,7 @@
 import i18n, { type BackendModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { linkLanguage, RTL_LANGUAGES } from '@so/i18n/languages';
+import { languageOfTag } from './regionLanguages';
 import { takeLinkLanguage, wasLinkLanguageApplied } from './linkLanguageOnce';
 
 /**
@@ -66,7 +67,7 @@ function detectLanguage(): string {
   const candidates = navigator.languages?.length ? navigator.languages : [navigator.language];
   for (const tag of candidates) {
     if (!tag) continue;
-    const short = tag.slice(0, 2).toLowerCase();
+    const short = languageOfTag(tag);
     if (localeLoaders[short]) return short;
   }
 
