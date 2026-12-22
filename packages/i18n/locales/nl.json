@@ -142,7 +142,6 @@
     "openGraph": "Graaf uitklappen",
     "graphFailed": "De graaf ging niet open op dit apparaat. Je mensen staan nog steeds in de lijsten.",
     "eventsPill": "Gebeurtenissen",
-    "startPill": "Start",
     "gestureHint": "Eén vinger draait, twee zoomen",
     "searchPeople": "Mensen zoeken",
     "zoomIn": "Inzoomen",
@@ -283,16 +282,20 @@
       "yours": "jij: {{value}}",
       "simulation": "simulatie",
       "networkBar": "Je netwerk: {{people}} van {{goal}}",
-      "quietPercent": "{{percent}}% van de mensen die je kent heeft nog niemand uitgenodigd. Daarom groeit je netwerk niet.",
-      "quietCount_one": "{{count}} van de {{total}} mensen die je kent heeft nog niemand uitgenodigd. Daarom groeit je netwerk niet.",
-      "quietCount_other": "{{count}} van de {{total}} mensen die je kent hebben nog niemand uitgenodigd. Daarom groeit je netwerk niet.",
+      "quietPercent": "{{percent}}% van de mensen die je kent heeft nog niemand uitgenodigd.",
+      "quietWhy": "Daarom groeit je netwerk niet.",
+      "quietCount_one": "{{count}} van de {{total}} mensen die je kent heeft nog niemand uitgenodigd.",
+      "quietCount_other": "{{count}} van de {{total}} mensen die je kent hebben nog niemand uitgenodigd.",
       "remind": "Herinner ze",
       "remindAgain": "Je kunt ze opnieuw herinneren op {{date}}",
-      "remindSent": "Herinnering verstuurd",
-      "remindDone": "Ze zijn de afgelopen 7 dagen al herinnerd",
-      "empty": "Je netwerk tot nu toe: alleen jij. Het groeit als jij je mensen toevoegt, en zij de hunne.",
+      "remindSent_one": "Herinnering verstuurd naar {{count}} persoon",
+      "remindSent_other": "Herinnering verstuurd naar {{count}} mensen",
+      "remindNobody": "Er is nu niemand om te herinneren",
+      "empty": "Voorlopig bestaat je netwerk alleen uit jou. Het groeit als jij je mensen toevoegt, en zij de hunne.",
       "firstTitle": "Je netwerk: {{people}}",
-      "modelSecond": "eerste × 50 = {{value}}",
+      "modelSecond": "als iedereen 50 mensen kende: {{value}}",
+      "modelCaption_one": "Als iedereen {{count}} persoon kende",
+      "modelCaption_other": "Als iedereen {{count}} mensen kende",
       "networkExplain": "Iedereen in je netwerk tot de 6e handdruk: de mensen die je kent, de mensen die zij kennen, en verder."
     }
   },
@@ -1874,7 +1877,8 @@
     "networkReminder": {
       "title": "{{name}}",
       "body_one": "Ons gedeelde netwerk telt {{count}} persoon: mijn vrienden en hun vrienden. Het netwerk groeit als jij je mensen toevoegt, en zij de hunne.",
-      "body_other": "Ons gedeelde netwerk telt {{count}} mensen: mijn vrienden en hun vrienden. Het netwerk groeit als jij je mensen toevoegt, en zij de hunne."
+      "body_other": "Ons gedeelde netwerk telt {{count}} mensen: mijn vrienden en hun vrienden. Het netwerk groeit als jij je mensen toevoegt, en zij de hunne.",
+      "bodySmall": "Het netwerk groeit als jij je mensen toevoegt, en zij de hunne."
     },
     "connectionInvited": {
       "title": "Uitnodiging geaccepteerd",

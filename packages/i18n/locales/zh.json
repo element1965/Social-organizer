@@ -142,7 +142,6 @@
     "openGraph": "展开图谱",
     "graphFailed": "此设备无法打开图谱。你的联系人仍在列表中。",
     "eventsPill": "事件",
-    "startPill": "开始",
     "gestureHint": "单指旋转，双指缩放",
     "searchPeople": "搜索人",
     "zoomIn": "放大",
@@ -278,15 +277,17 @@
       "yours": "你：{{value}}",
       "simulation": "模拟",
       "networkBar": "你的网络：{{people}} / {{goal}}",
-      "quietPercent": "你认识的人中有 {{percent}}% 还没有邀请任何人。所以你的网络没有扩大。",
-      "quietCount_other": "你认识的 {{total}} 人中，有 {{count}} 人还没有邀请任何人。所以你的网络没有扩大。",
+      "quietPercent": "你认识的人中有 {{percent}}% 还没有邀请任何人。",
+      "quietWhy": "所以你的网络没有扩大。",
+      "quietCount_other": "你认识的 {{total}} 人中，有 {{count}} 人还没有邀请任何人。",
       "remind": "提醒他们",
       "remindAgain": "{{date}} 可以再次提醒",
-      "remindSent": "提醒已发送",
-      "remindDone": "最近 7 天内已经提醒过他们",
+      "remindSent_other": "已提醒 {{count}} 人",
+      "remindNobody": "现在没有可提醒的人",
       "empty": "你的网络目前只有你自己。你添加你认识的人，他们再添加他们认识的人，网络就会扩大。",
       "firstTitle": "你的网络：{{people}}",
-      "modelSecond": "第1次 × 50 = {{value}}",
+      "modelSecond": "如果每个人都认识 50 人：{{value}}",
+      "modelCaption_other": "如果每个人都认识 {{count}} 人",
       "networkExplain": "你的网络中直到第6次握手的所有人：你认识的人、他们认识的人，以及更远的人。"
     }
   },
@@ -1852,7 +1853,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "我们共同的网络里有 {{count}} 人：我的朋友和他们的朋友。你添加你认识的人，他们再添加他们认识的人，网络就会扩大。"
+      "body_other": "我们共同的网络里有 {{count}} 人：我的朋友和他们的朋友。你添加你认识的人，他们再添加他们认识的人，网络就会扩大。",
+      "bodySmall": "你添加你认识的人，他们再添加他们认识的人，网络就会扩大。"
     },
     "connectionInvited": {
       "title": "邀请已接受",

@@ -142,7 +142,6 @@
     "openGraph": "Mở rộng sơ đồ",
     "graphFailed": "Không mở được sơ đồ trên thiết bị này. Những người của bạn vẫn có trong danh sách.",
     "eventsPill": "Sự kiện",
-    "startPill": "Bắt đầu",
     "gestureHint": "Một ngón xoay, hai ngón phóng to",
     "searchPeople": "Tìm người",
     "zoomIn": "Phóng to",
@@ -278,15 +277,17 @@
       "yours": "bạn: {{value}}",
       "simulation": "mô phỏng",
       "networkBar": "Mạng lưới của bạn: {{people}} / {{goal}}",
-      "quietPercent": "{{percent}}% người bạn quen chưa mời ai. Vì vậy mạng lưới của bạn không lớn lên.",
-      "quietCount_other": "{{count}} trong số {{total}} người bạn quen chưa mời ai. Vì vậy mạng lưới của bạn không lớn lên.",
+      "quietPercent": "{{percent}}% người bạn quen chưa mời ai.",
+      "quietWhy": "Vì vậy mạng lưới của bạn không lớn lên.",
+      "quietCount_other": "{{count}} trong số {{total}} người bạn quen chưa mời ai.",
       "remind": "Nhắc họ",
       "remindAgain": "Bạn có thể nhắc lại vào {{date}}",
-      "remindSent": "Đã gửi lời nhắc",
-      "remindDone": "Họ đã được nhắc trong 7 ngày qua",
-      "empty": "Mạng lưới của bạn hiện giờ: chỉ có bạn. Nó lớn lên khi bạn thêm người của mình, và họ thêm người của họ.",
+      "remindSent_other": "Đã nhắc {{count}} người",
+      "remindNobody": "Hiện không có ai để nhắc",
+      "empty": "Hiện giờ mạng lưới của bạn chỉ có bạn. Nó lớn lên khi bạn thêm người của mình, và họ thêm người của họ.",
       "firstTitle": "Mạng lưới của bạn: {{people}}",
-      "modelSecond": "thứ 1 × 50 = {{value}}",
+      "modelSecond": "nếu ai cũng quen 50 người: {{value}}",
+      "modelCaption_other": "Nếu ai cũng quen {{count}} người",
       "networkExplain": "Mọi người trong mạng lưới của bạn đến cái bắt tay thứ 6: những người bạn quen, những người họ quen, và xa hơn nữa."
     }
   },
@@ -1852,7 +1853,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "Mạng lưới chung của chúng mình có {{count}} người: bạn bè của mình và bạn bè của họ. Mạng lưới lớn lên khi bạn thêm người của bạn, và họ thêm người của họ."
+      "body_other": "Mạng lưới chung của chúng mình có {{count}} người: bạn bè của mình và bạn bè của họ. Mạng lưới lớn lên khi bạn thêm người của bạn, và họ thêm người của họ.",
+      "bodySmall": "Mạng lưới lớn lên khi bạn thêm người của bạn, và họ thêm người của họ."
     },
     "connectionInvited": {
       "title": "Lời mời đã được nhận",
