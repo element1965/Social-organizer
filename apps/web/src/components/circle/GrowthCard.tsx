@@ -40,7 +40,17 @@ export function GrowthCard({ people, first }: { people: number | null; first: nu
   return (
     <section className="rounded-xl bg-surface p-4 shadow-card" aria-label={t('circle.growth.potentialTitle')}>
       <NetworkPotential real={real} />
-      {people != null ? <NetworkBar people={people} className="mt-3" /> : null}
+      {people != null ? (
+        <NetworkBar people={people} className="mt-3" />
+      ) : (
+        // The bar's own two lines, so the card does not grow when the figure arrives
+        <div className="mt-3" aria-hidden>
+          <p className="text-body-s">
+            <span className="inline-block h-3.5 w-36 animate-pulse rounded-sm bg-line align-middle motion-reduce:animate-none" />
+          </p>
+          <div className="mt-1.5 h-2 rounded-sm bg-surface-2" />
+        </div>
+      )}
       {line.kind !== 'none' ? (
         <div className="mt-3">
           <p className="text-caption font-semibold text-ink-muted">

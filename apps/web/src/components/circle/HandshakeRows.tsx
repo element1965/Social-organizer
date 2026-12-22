@@ -1,4 +1,4 @@
-import { useId, useMemo, type CSSProperties, type Ref } from 'react';
+import { useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils';
@@ -10,82 +10,65 @@ const DOT: Record<Ring, string> = { 1: 'text-node-1', 2: 'text-node-2', 3: 'text
 const RINGS: Ring[] = [1, 2, 3];
 
 type HandshakeRowsProps = {
-  counts: Record<Ring, number>;
+  /** null while there is no figure (loading, nothing live or saved): placeholders, never 0 */
+  counts: Record<Ring, number> | null;
   /** Rings hidden on the graph (switched in People) keep a hollow dot. */
   hiddenRings: Ring[];
   /** "4th–6th: ~N" (useFarRings): the part of the people count beyond the 3rd handshake, beside the title */
   farLabel?: string;
-  /** sheet: a card on the feed or the side column; scene: over the graph */
-  tone?: 'sheet' | 'scene';
-  ref?: Ref<HTMLElement>;
   className?: string;
-  style?: CSSProperties;
-  inert?: boolean;
 };
 
 /**
  * The three handshakes as one block of full-width rows: the name of the handshake, its real count in large
  * digits and a chevron. A tap opens that handshake's list in People, where its ring is shown or hidden on the
  * graph. The 2nd row carries the reference "if everyone knew 50 people: N" in small type, marked as a simulation.
+ * A card of the feed and the side column; the expanded graph shows the same counts as one row (RingChips compact).
  */
-export function HandshakeRows({ counts, hiddenRings, farLabel, tone = 'sheet', ref, className, style, inert }: HandshakeRowsProps) {
+export function HandshakeRows({ counts, hiddenRings, farLabel, className }: HandshakeRowsProps) {
   const { t, i18n } = useTranslation();
   const nf = useMemo(() => new Intl.NumberFormat(i18n.language), [i18n.language]);
-  const scene = tone === 'scene';
   const benchmarkId = useId();
 
   return (
-    <section ref={ref} className={className} style={style} inert={inert} aria-label={t('circle.rings.caption')}>
-      <div className={cn('mb-1.5 flex items-baseline justify-between gap-3 px-1 text-label font-bold', scene ? 'text-node-2' : 'text-ink-muted')}>
+    <section className={className} aria-label={t('circle.rings.caption')}>
+      <div className="mb-1.5 flex items-baseline justify-between gap-3 px-1 text-label font-bold text-ink-muted">
         <h2 aria-hidden>{t('circle.rings.caption')}</h2>
         {/* 4th to 6th handshakes: one rounded count only, nobody there is named */}
         {farLabel ? <span className="min-w-0 truncate font-semibold">{farLabel}</span> : null}
       </div>
-      <ul
-        className={cn(
-          'overflow-hidden rounded-lg',
-          scene
-            ? 'divide-y divide-node-1/10 border border-node-1/15 bg-scene-2/[0.86] backdrop-blur-md'
-            : 'divide-y divide-line-soft bg-surface shadow-card',
-        )}
-      >
+      <ul className="divide-y divide-line-soft overflow-hidden rounded-lg bg-surface shadow-card">
         {RINGS.map((ring) => {
           const hidden = hiddenRings.includes(ring);
           const label = localDigits(t(`circle.rings.full${ring}`), nf);
-          const benchmark = ring === 2 && counts[1] > 0;
+          const benchmark = ring === 2 && counts && counts[1] > 0 ? counts[1] * CHECKPOINT : null;
           return (
             <li key={ring}>
               <Link
                 to={`/people/${ring}`}
-                aria-label={t('circle.rings.open', { ring: label, count: counts[ring] })}
-                aria-describedby={benchmark ? benchmarkId : undefined}
-                className={cn(
-                  'so-focus flex min-h-12 w-full items-center gap-3 py-1.5 pe-3 ps-4 text-start transition-colors duration-fast ease-so motion-reduce:transition-none',
-                  scene ? 'active:bg-scene-3' : 'active:bg-surface-2',
-                )}
+                aria-label={counts ? t('circle.rings.open', { ring: label, count: counts[ring] }) : label}
+                aria-describedby={benchmark != null ? benchmarkId : undefined}
+                className="so-focus flex min-h-12 w-full items-center gap-3 py-1.5 pe-3 ps-4 text-start transition-colors duration-fast ease-so active:bg-surface-2 motion-reduce:transition-none"
               >
                 <i className={cn('h-2.5 w-2.5 shrink-0 rounded-full', DOT[ring], hidden ? 'border-2 border-current' : 'bg-current')} aria-hidden />
                 <span className="min-w-0 flex-1" aria-hidden>
-                  <span className={cn('block break-words text-body-s font-bold', scene ? 'text-node-1' : 'text-ink')}>{label}</span>
+                  <span className="block break-words text-body-s font-bold text-ink">{label}</span>
                   {/* A reference beside the real 2nd handshake: what it would be if everyone knew 50 people */}
-                  {benchmark ? (
-                    <span id={benchmarkId} className={cn('mt-0.5 block break-words text-micro font-semibold', scene ? 'text-node-2' : 'text-ink-muted')}>
-                      {localDigits(t('circle.growth.modelSecond', { value: nf.format(counts[1] * CHECKPOINT) }), nf)}
+                  {benchmark != null ? (
+                    <span id={benchmarkId} className="mt-0.5 block break-words text-micro font-semibold text-ink-muted">
+                      {localDigits(t('circle.growth.modelSecond', { value: nf.format(benchmark) }), nf)}
                       {' '}
                       {/* The mark in its own colour, no separator: a wrapped line never starts with a lone dot */}
-                      <span className={cn('whitespace-nowrap font-bold', scene ? 'text-care-scene' : 'text-care')}>
+                      <span className="whitespace-nowrap font-bold text-care">
                         {t('circle.growth.simulation')}
                       </span>
                     </span>
                   ) : null}
                 </span>
-                <b
-                  className={cn('shrink-0 text-title font-extrabold tabular-nums', scene ? 'text-node-1' : 'text-ink')}
-                  aria-hidden
-                >
-                  {nf.format(counts[ring])}
+                <b className="shrink-0 text-title font-extrabold tabular-nums text-ink" aria-hidden>
+                  {counts ? nf.format(counts[ring]) : <span className="inline-block h-5 w-8 animate-pulse rounded-sm bg-line align-middle motion-reduce:animate-none" />}
                 </b>
-                <IconChevron className={cn('h-[18px] w-[18px] shrink-0', scene ? 'text-node-2' : 'text-ink-subtle')} />
+                <IconChevron className="h-[18px] w-[18px] shrink-0 text-ink-subtle" />
               </Link>
             </li>
           );

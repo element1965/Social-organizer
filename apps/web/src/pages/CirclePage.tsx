@@ -29,6 +29,7 @@ import { NetStats } from '../components/circle/NetStats';
 import { GrowStrip, PathToRequestSheet } from '../components/circle/PathToRequest';
 import { PersonCard, type CardPerson } from '../components/circle/PersonCard';
 import { HandshakeRows } from '../components/circle/HandshakeRows';
+import { RingChips } from '../components/circle/RingChips';
 import { useFarRings } from '../components/circle/far-rings';
 import { StartCard } from '../components/circle/StartCard';
 import { GrowthCard } from '../components/circle/GrowthCard';
@@ -58,6 +59,7 @@ const SCENE_BG =
 /** The drag handle and bottom padding sit outside the measured feed content. */
 const FEED_HANDLE_HEIGHT = 44;
 const SHEET_CHROME = FEED_HANDLE_HEIGHT + 16;
+/** Expanded graph: the row of counters and "Back to me", 16 px above the "Events" pill. */
 const GRAPH_CHIP_BOTTOM = 76;
 /** The back button's lower edge in the graph layer (0.5rem + 44 px), measured from under the status bar. */
 const GRAPH_TOP_UI = 56;
@@ -192,19 +194,32 @@ export function CirclePage() {
     }, { replace: true });
   }, [empty, graphParam, setParams]);
 
-  // Confirmations are highlighted until they have appeared in the feed.
+  // Confirmations are highlighted until their row has been on screen for a moment: it may sit below the potential
+  // card, out of view until the person scrolls to it.
   const unseenAccepted = events.some((e) => e.kind === 'accepted' && e.hot);
   const feedVisible = !phone || layer === 'feed';
   useEffect(() => {
     if (!unseenAccepted || !feedVisible) return;
-    const timer = window.setTimeout(() => {
-      if (document.visibilityState === 'visible') markAcceptedSeen();
-    }, 1500);
-    return () => window.clearTimeout(timer);
-  }, [unseenAccepted, feedVisible, markAcceptedSeen]);
+    const row = document.querySelector('[data-unseen-accepted]');
+    if (!row) return;
+    let timer: number | undefined;
+    const observer = new IntersectionObserver((entries) => {
+      window.clearTimeout(timer);
+      if (!entries[entries.length - 1]?.isIntersecting) return;
+      timer = window.setTimeout(() => {
+        if (document.visibilityState === 'visible') markAcceptedSeen();
+      }, 1500);
+    }, { threshold: 0.5 });
+    observer.observe(row);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [unseenAccepted, feedVisible, markAcceptedSeen, events, phone]);
   // The network figure (people up to the 6th handshake and their declared participation) with its chips, as one
   // value from one answer; it carries its own zeros (a person without connections gets 0 from the server)
-  const counts: Record<Ring, number> = figure?.rings ?? { 1: 0, 2: 0, 3: 0 };
+  // null while there is no figure: the handshakes show placeholders, like the header, never 0
+  const counts: Record<Ring, number> | null = figure?.rings ?? null;
   // Header people = 1st + 2nd + 3rd + the far chip (4th–6th, one rounded count, also drawn as anonymous dust)
   // null while there is no figure (loading, nothing live or saved): the header shows its placeholder, never 0
   const peopleCount = figure?.people ?? null;
@@ -281,7 +296,11 @@ export function CirclePage() {
     }
     setHint(true);
     const timer = window.setTimeout(() => setHint(false), 3000);
-    return () => window.clearTimeout(timer);
+    return () => {
+      // Leaving the graph sooner ends the hint too: it is shown once, nothing would hide it on the next visit
+      window.clearTimeout(timer);
+      setHint(false);
+    };
   }, [layer, connectionsReady]);
 
   /* ----- selection, path, saved camera ----- */
@@ -551,7 +570,7 @@ export function CirclePage() {
     growth: (
       // Its own gap to the events under it (a section heading has almost none above it)
       <div className="mb-3">
-        <GrowthCard people={peopleCount} first={figure ? counts[1] : null} />
+        <GrowthCard people={peopleCount} first={counts ? counts[1] : null} />
         {/* Not for someone already allowed to ask (authors, developers, admins): the ring and the sheet say "open" */}
         {connectionsReady && direct < ASK_MIN_DIRECT && gate.data?.allowed !== true ? <GrowStrip direct={direct} onOpen={() => setPathOpen(true)} /> : null}
       </div>
@@ -672,7 +691,7 @@ type PhoneProps = {
   renderGraph: RenderGraph;
   graphRef: React.RefObject<CircleGraphHandle | null>;
   empty: boolean;
-  counts: Record<Ring, number>;
+  counts: Record<Ring, number> | null;
   farLabel: string | undefined;
   hiddenRings: Ring[];
   stats: React.ReactNode;
@@ -723,23 +742,39 @@ function PhoneCircle({
   // Expanded feed: the sheet covers the scene, for reading a long feed. Not kept in the URL.
   const fullH = Math.max(sheetH, height - 8);
   const feedLayer = layer === 'feed';
-  const sceneBottom = feedLayer ? sheetH - 24 : 0;
-  const chipsBottom = feedLayer ? sheetH + 12 : GRAPH_CHIP_BOTTOM;
-  const labelTop = feedLayer ? headerHeight : safeTop + (hint && layer === 'graph' ? 80 : 56);
-  const labelBottom = layer === 'person' ? 0 : chipsBottom - sceneBottom + safeTop + chipsHeight + LABEL_CLEARANCE;
-  // Expanded graph: the picture is centred in the free area between the back button and the handshake block
-  // ("Back to me" included), not on the whole canvas, so "me" and the first handshake are not under the block.
+  const [expanded, setExpanded] = useState(false);
+  // The finger's way on the sheet. A pull that opens the graph keeps it until the layer has changed: dropped
+  // sooner, the scene springs back for a frame before it opens. It means nothing on the other layers.
+  const [dragged, setDrag] = useState<number | null>(null);
+  const drag = feedLayer ? dragged : null;
+  // The sheet pulled down toward the graph: the scene and "Back to me" follow its edge, so the graph opens under
+  // the finger instead of leaving an empty band (CircleGraph scales its picture until the size settles).
+  const slide = drag != null && !expanded && drag > 0 && !empty ? drag : 0;
+  const sceneBottom = feedLayer ? Math.max(0, sheetH - 24 - slide) : 0;
+  const chipsBottom = feedLayer ? Math.max(GRAPH_CHIP_BOTTOM, sheetH + 12 - slide) : GRAPH_CHIP_BOTTOM;
+  const labelTop = feedLayer ? headerHeight : safeTop + (hint && layer === 'graph' ? 92 : 56);
+  // Over the feed "Back to me" keeps its place above the scene's lower edge, also while the sheet is pulled
+  const labelBottom = layer === 'person' ? 0 : (feedLayer ? 36 : GRAPH_CHIP_BOTTOM) + safeTop + chipsHeight + LABEL_CLEARANCE;
+  // Expanded graph: the picture is centred in the free area between the back button and the row of counters,
+  // not on the whole canvas.
   // The scene reaches past the status bar at both ends, hence safeTop on both sides. Feed and person: none.
   const viewInset = layer === 'graph' && !empty
     ? { top: safeTop + GRAPH_TOP_UI, bottom: safeTop + chipsBottom + chipsHeight }
     : undefined;
-  const [expanded, setExpanded] = useState(false);
-  const [drag, setDrag] = useState<number | null>(null);
+  const viewTop = viewInset?.top;
+  const viewBottom = viewInset?.bottom;
+  // The same element while a finger drags the sheet or the pill: only what moves is rendered on each move
+  const graph = useMemo(
+    () => renderGraph(labelTop, labelBottom, exclusions, viewTop != null && viewBottom != null ? { top: viewTop, bottom: viewBottom } : undefined),
+    [renderGraph, labelTop, labelBottom, exclusions, viewTop, viewBottom],
+  );
   const dragStart = useRef<number | null>(null);
   const down = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    if (!feedLayer) setExpanded(false);
+    if (feedLayer) return;
+    setExpanded(false);
+    setDrag(null);
   }, [feedLayer]);
 
   // The scene runs up under the status bar (clock, battery), as in the mockup:
@@ -819,6 +854,10 @@ function PhoneCircle({
     if (dragStart.current == null) return;
     const dy = event.clientY - dragStart.current;
     dragStart.current = null;
+    if (!expanded && dy > 80 && !empty) {
+      onOpenGraph();
+      return;
+    }
     setDrag(null);
     if (Math.abs(dy) < 6) {
       setExpanded((value) => !value); // a tap on the handle toggles
@@ -826,14 +865,13 @@ function PhoneCircle({
       if (dy > 60) setExpanded(false);
     } else if (dy < -60) {
       setExpanded(true);
-    } else if (dy > 80 && !empty) {
-      onOpenGraph();
     }
   };
 
   // The collapsed "Events" pill can be pulled up like a sheet handle: the feed rises with the finger and opens past
   // a short pull; a tap still opens it through onClick.
   const [pull, setPull] = useState<number | null>(null);
+  const pullFade = Math.max(0, 1 + (pull ?? 0) / 120);
   const pullStart = useRef<number | null>(null);
   const pulledAt = useRef(0);
   const onPillDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
@@ -862,7 +900,6 @@ function PhoneCircle({
   const d = drag ?? 0;
   const baseH = expanded ? fullH : sheetH;
   const liveH = drag == null ? baseH : Math.min(fullH, Math.max(sheetH, baseH - d));
-  const slide = drag != null && !expanded && d > 0 && !empty ? d : 0;
 
   const ease = 'transition-[transform,opacity,bottom,height] duration-screen ease-so motion-reduce:transition-none';
 
@@ -879,7 +916,7 @@ function PhoneCircle({
           graph centre stays exactly where it is without the status bar strip. */}
       <div
         ref={sceneRef}
-        className={cn('absolute inset-x-0 top-0', ease)}
+        className={cn('absolute inset-x-0 top-0', drag == null && ease)}
         style={{ bottom: `calc(${sceneBottom}px - var(--sa-top))` }}
         onPointerDown={(event) => {
           down.current = { x: event.clientX, y: event.clientY };
@@ -891,7 +928,7 @@ function PhoneCircle({
           onSceneTap();
         }}
       >
-        {renderGraph(labelTop, labelBottom, exclusions, viewInset)}
+        {graph}
       </div>
 
       {/* Header: brand and numbers; fades out when the graph opens. */}
@@ -927,7 +964,7 @@ function PhoneCircle({
       </button>
       <p
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-[calc(3.5rem+var(--sa-top))] z-10 text-center text-micro font-semibold text-node-2',
+          'pointer-events-none absolute inset-x-4 top-[calc(3.75rem+var(--sa-top))] z-10 mx-auto w-fit rounded-md bg-scene-2/80 px-3 py-1 text-center text-micro font-semibold text-node-1 backdrop-blur-md',
           ease,
           hint && layer === 'graph' ? 'opacity-100' : 'opacity-0',
         )}
@@ -936,7 +973,7 @@ function PhoneCircle({
         {t('circle.gestureHint')}
       </p>
 
-      {/* Keeps the handshake block readable over the expanded graph. */}
+      {/* Keeps the row of counters readable over the expanded graph. */}
       {empty ? null : (
         <div
           aria-hidden
@@ -949,15 +986,14 @@ function PhoneCircle({
         />
       )}
 
-      {/* Over the scene: "Back to me" at its lower end corner; on the expanded graph also the handshake block,
-          which over the feed is the sheet's first card. */}
+      {/* "Back to me" at the scene's lower end corner: it follows the sheet's edge down to the row of counters. */}
       {empty ? null : (
         <div
           ref={chipsRef}
           inert={layer === 'person' || (feedLayer && expanded)}
           className={cn(
-            'pointer-events-none absolute inset-x-4 z-20 flex flex-col items-end gap-4',
-            ease,
+            'pointer-events-none absolute inset-x-4 z-20 flex justify-end',
+            drag == null && ease,
             (layer === 'person' || (feedLayer && expanded)) && 'translate-y-16 opacity-0',
           )}
           style={{ bottom: chipsBottom }}
@@ -972,10 +1008,24 @@ function PhoneCircle({
             <IconAim className="h-4 w-4" />
             <span className="max-sm:hidden">{t('circle.toSelf')}</span>
           </Chip>
-          {layer === 'graph' ? (
-            <HandshakeRows tone="scene" counts={counts} farLabel={farLabel} hiddenRings={hiddenRings} className="pointer-events-auto w-full" />
-          ) : null}
         </div>
+      )}
+
+      {/* Expanded graph: the sheet's handshake block folded into one row. It stands in its own place and rises with
+          the "Events" pill from under the leaving sheet; it never rides the sheet's edge over the graph. */}
+      {empty ? null : (
+        <RingChips
+          compact
+          counts={counts}
+          hiddenRings={hiddenRings}
+          inert={layer !== 'graph'}
+          className={cn(
+            'absolute start-4 z-20 max-w-[calc(100%-5.25rem)]',
+            pull == null && ease,
+            layer === 'graph' ? 'opacity-100' : 'pointer-events-none translate-y-20 opacity-0',
+          )}
+          style={{ bottom: GRAPH_CHIP_BOTTOM, ...(pull != null ? { opacity: pullFade } : null) }}
+        />
       )}
 
       {/* Feed sheet. */}
@@ -1044,7 +1094,7 @@ function PhoneCircle({
           pull == null && ease,
           layer === 'graph' ? 'opacity-100' : 'pointer-events-none translate-y-20 opacity-0',
         )}
-        style={pull != null ? { transform: `translate(-50%, ${pull}px)`, opacity: Math.max(0, 1 + pull / 120) } : undefined}
+        style={pull != null ? { transform: `translate(-50%, ${pull}px)`, opacity: pullFade } : undefined}
         inert={layer !== 'graph'}
       >
         {t('circle.eventsPill')}
@@ -1094,7 +1144,7 @@ type DesktopProps = {
   renderGraph: RenderGraph;
   graphRef: React.RefObject<CircleGraphHandle | null>;
   empty: boolean;
-  counts: Record<Ring, number>;
+  counts: Record<Ring, number> | null;
   farLabel: string | undefined;
   hiddenRings: Ring[];
   stats: React.ReactNode;
@@ -1109,8 +1159,8 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
   const [sceneRef, toolbarRef, exclusions] = useLabelExclusion(!empty, i18n.dir());
   // Expanded: the scene takes the whole width and the feed column steps aside (the desktop "open the graph").
   const [wide, setWide] = useState(false);
-  // The handshake block sits in the column; with the column hidden it moves over the scene
-  const [chipsRef, chipsHeight] = useBoxMetrics<HTMLElement>(!empty && wide);
+  // The handshake block sits in the column; with the column hidden its counts stay over the scene as one row
+  const [chipsRef, chipsHeight] = useBoxMetrics<HTMLDivElement>(!empty && wide);
   const toggleWide = () => {
     setWide((value) => !value);
     // Refit once the canvas has its new size.
@@ -1157,13 +1207,12 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
           {empty ? null : (
             <>
               {wide ? (
-                <HandshakeRows
+                <RingChips
                   ref={chipsRef}
-                  tone="scene"
+                  compact
                   counts={counts}
-                  farLabel={farLabel}
                   hiddenRings={hiddenRings}
-                  className="absolute start-4 top-4 z-10 w-80"
+                  className="so-fade-in absolute start-4 top-4 z-10 max-w-[calc(100%-5.5rem)]"
                 />
               ) : null}
               <div ref={toolbarRef} className="absolute end-4 top-4 z-10 flex flex-col gap-2">

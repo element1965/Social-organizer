@@ -444,6 +444,7 @@ export function PeoplePage() {
           <Group>
             <Row
               variant="toggle"
+              wrap
               title={t('people.showOnGraph', { count: total })}
               subtitle={t('people.showOnGraphHint')}
               checked={visible}

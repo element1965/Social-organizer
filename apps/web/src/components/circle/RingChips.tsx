@@ -10,11 +10,14 @@ import { CHECKPOINT, localDigits } from './growth';
 const DOT: Record<Ring, string> = { 1: 'text-node-1', 2: 'text-node-2', 3: 'text-node-3' };
 
 type RingChipsProps = {
-  counts: Record<Ring, number>;
+  /** null while there is no figure: placeholders, never 0 */
+  counts: Record<Ring, number> | null;
   /** Rings hidden on the graph (switched in People) are marked with a hollow dot. */
   hiddenRings: Ring[];
   /** The far chip ("4th–6th: ~N", useFarRings): the part of the header's people count beyond the 3rd ring */
   farLabel?: string;
+  /** The expanded graph: one row of counters, without the caption, the far count and the reference line. */
+  compact?: boolean;
   /** "Back to me" button at the end of the row. Omit to hide it. */
   onSelf?: () => void;
   ref?: Ref<HTMLDivElement>;
@@ -26,35 +29,54 @@ type RingChipsProps = {
 /**
  * Ring counters on the scene ("● 9 1st") and the "Back to me" button. A one-word caption above the
  * chips says what the rings are, so "1st / 2nd / 3rd" reads without the intro; aria-labels carry the full text.
- * A tap opens People for the ring, over the feed and on the expanded graph alike; the switch that shows or
- * hides a ring on the graph is in that list.
+ * A tap opens People for the ring; the switch that shows or hides a ring on the graph is in that list.
+ * `compact` is the handshake block (HandshakeRows) folded into one row, for the expanded graph.
  */
-export function RingChips({ counts, farLabel, hiddenRings, onSelf, ref, className, style, inert }: RingChipsProps) {
+export function RingChips({ counts, farLabel, hiddenRings, compact = false, onSelf, ref, className, style, inert }: RingChipsProps) {
   const { t, i18n } = useTranslation();
   const rings: Ring[] = [1, 2, 3];
   const nf = useMemo(() => new Intl.NumberFormat(i18n.language), [i18n.language]);
 
   return (
     <div ref={ref} className={className} style={style} inert={inert}>
-      <p className="mb-1 flex items-baseline justify-between gap-3 px-1 text-micro font-bold text-node-2">
-        <span aria-hidden>{t('circle.rings.caption')}</span>
-        {/* 4th to 6th rings: one rounded count only, nobody there is named */}
-        {farLabel ? <span className="truncate">{farLabel}</span> : null}
-      </p>
+      {compact ? null : (
+        <p className="mb-1 flex items-baseline justify-between gap-3 px-1 text-micro font-bold text-node-2">
+          <span aria-hidden>{t('circle.rings.caption')}</span>
+          {/* 4th to 6th rings: one rounded count only, nobody there is named */}
+          {farLabel ? <span className="truncate">{farLabel}</span> : null}
+        </p>
+      )}
       <div className="flex items-center gap-2">
         {rings.map((ring) => {
           const hidden = hiddenRings.includes(ring);
           const label = localDigits(t(`circle.rings.chip${ring}`), nf);
+          const dot = <i className={cn('h-2 w-2 shrink-0 rounded-full', DOT[ring], hidden ? 'border border-current' : 'bg-current')} aria-hidden />;
+          const number = (
+            <b className="shrink-0 text-caption font-extrabold tabular-nums tracking-tight text-node-1">
+              {counts ? nf.format(counts[ring]) : <span className="inline-block h-3 w-4 animate-pulse rounded-sm bg-node-1/20 align-middle motion-reduce:animate-none" />}
+            </b>
+          );
           return (
             <Link
               key={ring}
               to={`/people/${ring}`}
-              aria-label={t('circle.rings.open', { ring: t(`circle.rings.full${ring}`), count: counts[ring] })}
+              aria-label={counts ? t('circle.rings.open', { ring: t(`circle.rings.full${ring}`), count: counts[ring] }) : t(`circle.rings.full${ring}`)}
               className="so-focus relative inline-flex h-[34px] min-w-[46px] items-center justify-center gap-1 whitespace-nowrap rounded-md border border-node-1/15 bg-scene-2/[0.86] px-2.5 text-micro font-bold text-node-2 backdrop-blur-md before:absolute before:-inset-y-1.5 before:inset-x-0"
             >
-              <i className={cn('h-2 w-2 shrink-0 rounded-full', DOT[ring], hidden ? 'border border-current' : 'bg-current')} aria-hidden />
-              <b className="shrink-0 text-caption font-extrabold tabular-nums tracking-tight text-node-1">{nf.format(counts[ring])}</b>
-              <span className="min-w-0 truncate">{label}</span>
+              {compact ? (
+                // Where the ring's name does not fit beside a long number, it wraps under the clipped edge and goes
+                // whole, never as "1…"; the number always stays (the link's label names both)
+                <span className="flex h-5 min-w-0 flex-wrap items-center justify-center gap-x-1 overflow-hidden leading-5">
+                  <span className="flex items-center gap-1">{dot}{number}</span>
+                  <span>{label}</span>
+                </span>
+              ) : (
+                <>
+                  {dot}
+                  {number}
+                  <span className="min-w-0 truncate">{label}</span>
+                </>
+              )}
             </Link>
           );
         })}
@@ -73,7 +95,7 @@ export function RingChips({ counts, farLabel, hiddenRings, onSelf, ref, classNam
         ) : null}
       </div>
       {/* A reference beside the real 2nd handshake: what it would be if everyone knew 50 people (a simulation) */}
-      {counts[1] > 0 ? (
+      {!compact && counts && counts[1] > 0 ? (
         // Wraps instead of cutting the longer reference; the dot stays at the end of its line, never starts one
         <p className="mt-1 px-1 text-micro font-semibold text-node-2">
           <span className="whitespace-nowrap">

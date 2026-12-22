@@ -9,6 +9,11 @@ const LazyNetworkGraph = lazy(() => import('@so/graph-3d').then((m) => ({ defaul
 
 export type { GraphView };
 
+/** A growing canvas takes its new height once the box has kept it for this long (ms)… */
+const SETTLE_MS = 120;
+/** …or sooner, when the drawn picture is stretched more than this and starts to look soft. */
+const MAX_STRETCH = 1.3;
+
 export type CircleGraphHandle = Pick<NetworkGraphHandle, 'zoomIn' | 'zoomOut' | 'fit' | 'focusOnMe' | 'getView' | 'setView'>;
 
 type CircleGraphProps = {
@@ -56,6 +61,7 @@ export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(funct
   ref,
 ) {
   const boxRef = useRef<HTMLDivElement>(null);
+  const pictureRef = useRef<HTMLDivElement>(null);
   const graphRef = useRef<NetworkGraphHandle | null>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const saveView = useCircleStore((s) => s.saveView);
@@ -64,17 +70,49 @@ export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(funct
 
   useEffect(() => {
     const el = boxRef.current;
-    if (!el) return;
-    const measure = () => {
-      const rect = el.getBoundingClientRect();
-      const w = Math.round(rect.width);
-      const h = Math.round(rect.height);
+    const picture = pictureRef.current;
+    if (!el || !picture) return;
+    let width = 0;
+    let height = 0;
+    let timer: number | undefined;
+    let canvas: HTMLCanvasElement | null = null;
+    const apply = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      width = w;
+      height = h;
       setSize((prev) => (prev && prev.w === w && prev.h === h ? prev : w > 0 && h > 0 ? { w, h } : prev));
     };
-    measure();
+    // The height follows a finger or a transition, frame by frame. A new WebGL size on each frame is slow and the
+    // canvas takes it some frames late, so while the box grows the drawn picture is scaled: a taller canvas would
+    // show the same picture, larger in the same ratio. A shrinking box resizes the canvas at once: scaled down, the
+    // picture would not reach the sides.
+    const measure = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w === 0 || h === 0) return;
+      const drawn = picture.querySelector('canvas');
+      if (drawn && drawn !== canvas) {
+        if (canvas) observer.unobserve(canvas);
+        canvas = drawn;
+        observer.observe(canvas);
+      }
+      const stretch = drawn && drawn.clientHeight > 0 && w === width ? h / drawn.clientHeight : 1;
+      picture.style.transform = stretch > 1.002 ? `scale(${stretch})` : '';
+      window.clearTimeout(timer);
+      // The canvas has not taken the last size yet: one resize at a time
+      const pending = drawn != null && Math.abs(drawn.clientHeight - height) > 1;
+      if (stretch <= 1.002 || (stretch > MAX_STRETCH && !pending)) apply();
+      else timer = window.setTimeout(apply, SETTLE_MS);
+    };
+    // The canvas is observed too: the scale goes in the same frame in which the canvas gets its new size
     const observer = new ResizeObserver(measure);
     observer.observe(el);
-    return () => observer.disconnect();
+    measure();
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
   }, []);
 
   // A layout-effect cleanup runs before the child graph drops its imperative handle, so getView() still works.
@@ -123,41 +161,43 @@ export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(funct
       className="absolute inset-0 overflow-hidden"
       style={{ opacity: dimmed ? 0.55 : 1, transition: 'opacity 420ms cubic-bezier(0.22, 0.8, 0.24, 1)' }}
     >
-      {size && nodes.length > 0 ? (
-        <GraphErrorBoundary>
-        <Suspense fallback={<SceneSkeleton />}>
-          <LazyNetworkGraph
-            ref={graphRef}
-            nodes={nodes}
-            edges={treeEdges}
-            extraLinks={extraLinks}
-            width={size.w}
-            height={size.h}
-            onNodeTap={handleTap}
-            highlightPath={highlightPath}
-            impulses={impulses}
-            motionPaused={motionPaused}
-            hiddenRings={hiddenRings}
-            initialView={initialView}
-            resumeRotationOnRestore
-            focusId={focusId ?? null}
-            focusLift={focusLift}
-            farRings={farRings}
-            insetTop={insetTop}
-            labelInsetBottom={labelInsetBottom}
-            viewInsetTop={viewInsetTop}
-            viewInsetBottom={viewInsetBottom}
-            labelExclusions={labelExclusions}
-            constrainLabelsDuringMotion
-            showControls={false}
-            theme={dark ? 'dark' : 'light'}
-            sceneTheme={dark ? 'dark' : 'light'}
-          />
-        </Suspense>
-        </GraphErrorBoundary>
-      ) : (
-        <SceneSkeleton />
-      )}
+      <div ref={pictureRef} className="absolute inset-0 origin-top">
+        {size && nodes.length > 0 ? (
+          <GraphErrorBoundary>
+          <Suspense fallback={<SceneSkeleton />}>
+            <LazyNetworkGraph
+              ref={graphRef}
+              nodes={nodes}
+              edges={treeEdges}
+              extraLinks={extraLinks}
+              width={size.w}
+              height={size.h}
+              onNodeTap={handleTap}
+              highlightPath={highlightPath}
+              impulses={impulses}
+              motionPaused={motionPaused}
+              hiddenRings={hiddenRings}
+              initialView={initialView}
+              resumeRotationOnRestore
+              focusId={focusId ?? null}
+              focusLift={focusLift}
+              farRings={farRings}
+              insetTop={insetTop}
+              labelInsetBottom={labelInsetBottom}
+              viewInsetTop={viewInsetTop}
+              viewInsetBottom={viewInsetBottom}
+              labelExclusions={labelExclusions}
+              constrainLabelsDuringMotion
+              showControls={false}
+              theme={dark ? 'dark' : 'light'}
+              sceneTheme={dark ? 'dark' : 'light'}
+            />
+          </Suspense>
+          </GraphErrorBoundary>
+        ) : (
+          <SceneSkeleton />
+        )}
+      </div>
     </div>
   );
 });

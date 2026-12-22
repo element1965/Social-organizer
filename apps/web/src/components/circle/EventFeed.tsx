@@ -152,7 +152,7 @@ export function EventFeed({ myId, events, waitingCount, loading, onOpen, onDismi
               const expanded = open.has(item.key);
               const head =
                 item.type === 'stack' ? (
-                  <li key={item.key}>
+                  <li key={item.key} data-unseen-accepted={item.kind === 'accepted' && item.events.some((e) => e.hot) ? '' : undefined}>
                     <StackCard kind={item.kind} events={item.events} expanded={expanded} onToggle={() => toggle(item.key)} />
                   </li>
                 ) : (
@@ -205,6 +205,8 @@ export function EventFeed({ myId, events, waitingCount, loading, onOpen, onDismi
                   key={event.id}
                   className="so-collapse"
                   data-state={leaving.has(event.id) ? 'closed' : 'open'}
+                  // CirclePage marks confirmations seen once this row has been on screen
+                  data-unseen-accepted={event.kind === 'accepted' && event.hot ? '' : undefined}
                   onKeyDown={(e) => {
                     if (dismissable && (e.key === 'Delete' || e.key === 'Backspace')) remove();
                   }}
