@@ -4,6 +4,7 @@
 
 - **Railway:** Auto-deploy on `git push` to main
 - **URL:** https://www.orginizer.com
+- **Domain:** registered at GoDaddy, DNS at Cloudflare (Free plan) since 2026-12-22; records are edited only in Cloudflare. `www` is a CNAME to Railway with the proxy off (DNS only). The address without `www` is a proxied placeholder (`A @ 192.0.2.1`), and the Redirect Rule "Redirect from root to WWW" sends `http*://orginizer.com/*` to `https://www.orginizer.com/${2}` with 301, keeping the path and the query. GoDaddy's own forwarding answered 404 for every path, so do not go back to it.
 - **Healthcheck:** /health
 - **Services:** PostgreSQL 17, Redis 7, Fastify API
 - **Migrations:** Railway does not run them; apply them by hand before deploying code that needs them. First set `DATABASE_URL` to the production database's public URL from the Railway variables: export it in your shell. An exported variable wins over `packages/db/.env`. Then run `cd packages/db && npx prisma migrate deploy`.
