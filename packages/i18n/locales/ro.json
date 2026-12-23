@@ -211,7 +211,7 @@
       "newCount_one": "{{count}} noutate",
       "newCount_other": "{{count}} de noutăți",
       "milestoneUnlocked": "Poți anunța o nevoie",
-      "milestoneUnlockedSub": "Ai deja destule cunoștințe personale și destui oameni în rețea",
+      "milestoneUnlockedSub": "Ai destui oameni în prima strângere de mână și în rețeaua ta",
       "milestoneFirstNeed": "Prima nevoie",
       "milestoneFirstNeedSub": "Mesajul merge pe strângeri de mână",
       "milestoneFirstPart": "Prima participare",
@@ -253,7 +253,7 @@
       "firstTitle": "Prima strângere de mână",
       "firstBody": "Acum mesajul despre nevoia ta poate ajunge la prima persoană și, prin ea, mai departe.",
       "ok": "Grozav",
-      "unlockedBody": "Ai acum destule cunoștințe personale și destui oameni în rețea. Când ai nevoie, deschide fila „{{tab}}”: mesajul va merge din strângere de mână în strângere de mână.",
+      "unlockedBody": "Ai destui oameni în prima strângere de mână și în rețeaua ta. Când ai nevoie, deschide fila „{{tab}}”: mesajul va merge din strângere de mână în strângere de mână.",
       "firstNeedBody": "Mesajul despre nevoia ta merge pe strângeri de mână, de la cei mai apropiați la cei mai îndepărtați. Cine hotărăște să participe apare pe pagina nevoii și în chatul participanților.",
       "firstPartBody": "Ai anunțat participarea. Ce faci mai departe și cum, stabilești direct cu autorul, în chatul participanților.",
       "confirmedTitle": "Legătură confirmată.",
@@ -280,18 +280,14 @@
     },
     "invite": "Invită",
     "growth": {
-      "potentialTitle": "Potențialul rețelei tale",
+      "potentialTitle": "Exemplu",
       "potentialExplain": "Punctul arată câți oameni ai acum în prima strângere de mână. Mută cursorul: dacă fiecare din rețea cunoaște tot atâția oameni, atâția oameni vor fi până la a 3-a strângere de mână. E o simulare, nu o prognoză.",
       "sliderLabel": "Oameni în prima strângere de mână",
       "valueText": "{{value}} în prima strângere de mână",
       "yours": "tu: {{value}}",
       "simulation": "simulare",
-      "networkBar": "Rețeaua ta: {{people}} din {{goal}}",
-      "quietPercent": "{{percent}}% dintre cunoscuții tăi n-au invitat încă pe nimeni.",
-      "quietWhy": "De aceea rețeaua ta nu crește.",
-      "quietCount_few": "Dintre cunoscuții tăi, {{count}} din {{total}} n-au invitat încă pe nimeni.",
-      "quietCount_one": "Dintre cunoscuții tăi, {{count}} din {{total}} n-a invitat încă pe nimeni.",
-      "quietCount_other": "Dintre cunoscuții tăi, {{count}} din {{total}} n-au invitat încă pe nimeni.",
+      "quietLabel": "Cunoscuții tăi care încă n-au invitat pe nimeni",
+      "quietOf": "{{quiet}} din {{total}}",
       "remind": "Amintește-le",
       "remindAgain": "Le poți aminti din nou pe {{date}}",
       "remindSent_few": "Memento trimis către {{count}} oameni",
@@ -330,8 +326,8 @@
     "foundElsewhere": "Nimeni cu acest nume în această strângere de mână. Găsiți în altele:",
     "alsoElsewhere": "Și în alte strângeri de mână",
     "ringHint1": "vă cunoașteți personal",
-    "ringHint2": "cunoștințele personale ale cunoscuților tăi",
-    "ringHint3": "cunoștințele lor personale",
+    "ringHint2": "cunoscuții celor din prima ta strângere de mână",
+    "ringHint3": "cunoscuții celor din a doua ta strângere de mână",
     "empty1": "Oamenii pe care îi cunoști personal apar aici după ce cunoștința e confirmată.",
     "empty2": "Oamenii apar aici când cresc rețelele cunoscuților tăi.",
     "newForYou": "Noi pentru tine: {{count}}",
@@ -343,7 +339,7 @@
     "empty": "Deschide aplicația o dată online și oamenii tăi vor fi salvați aici.",
     "needsConnection": "Necesită conexiune",
     "contactsNotSaved": "Contactele acestei persoane nu sunt încă salvate pe acest dispozitiv. Se salvează când îi deschizi pagina online.",
-    "tapHint": "Contactele se salvează doar pentru conexiunile directe.",
+    "tapHint": "Se salvează doar datele de contact ale persoanelor din prima ta strângere de mână.",
     "unavailableTitle": "Fără conexiune",
     "unavailableBody": "Conectează-te la internet și încearcă din nou. Persoanele salvate pe acest dispozitiv rămân disponibile.",
     "showSaved": "Arată persoanele salvate"
@@ -565,7 +561,7 @@
     "contacts": "Contacte",
     "push": "Push",
     "hideContacts": "Ascunde contactele",
-    "hideContactsHint": "Când este activat, contactele tale le văd doar conexiunile directe și cei care primesc notificare dacă anunți o nevoie",
+    "hideContactsHint": "Dacă activezi opțiunea, doar persoanele din prima ta strângere de mână și cele care primesc o notificare când anunți o nevoie îți pot vedea datele de contact",
     "connectTelegram": "Conectează Telegram",
     "connectTelegramHint": "Intră prin Telegram în același cont. Nu se va crea un al doilea cont.",
     "telegramConnected": "Telegram este conectat la contul tău",
@@ -702,9 +698,9 @@
     "sayKnown": "Apasă „{{action}}” pentru a-i cere lui {{name}} să confirme.",
     "loadFailedTitle": "Nu am putut deschide invitația",
     "loadFailedText": "Pare că nu ai conexiune. Linkul e salvat; încearcă din nou.",
-    "network_few": "{{name}} are {{n}} legături directe",
-    "network_one": "{{name}} are {{n}} legătură directă",
-    "network_other": "{{name}} are {{n}} de legături directe",
+    "network_few": "{{name}} are {{n}} persoane în prima strângere de mână",
+    "network_one": "{{name}} are {{n}} persoană în prima strângere de mână",
+    "network_other": "{{name}} are {{n}} de persoane în prima strângere de mână",
     "invitation": "Invitație",
     "dead": {
       "deletedTitle": "Această persoană și-a șters contul",
@@ -936,7 +932,7 @@
     },
     "hero": {
       "title": "Veniți cu tot grupul",
-      "lead": "Grupul tău își sprijină deja oamenii. În Social Organizer, când cineva din grup anunță o nevoie, vestea ajunge întâi la persoanele care cunosc direct persoana care a anunțat nevoia, apoi la cunoscuții lor. Notificările pornesc de la legăturile cele mai apropiate din rețea. În fiecare rundă se notifică cel mult o persoană pentru fiecare dolar care mai lipsește."
+      "lead": "Grupul tău își sprijină deja oamenii. În Social Organizer, când cineva din grup anunță o nevoie, vestea ajunge întâi la cei din prima strângere de mână a persoanei care a anunțat nevoia, apoi la cunoscuții lor. Notificările pornesc de la legăturile cele mai apropiate din rețea. În fiecare rundă se notifică cel mult o persoană pentru fiecare dolar care mai lipsește."
     },
     "why": {
       "title": "De ce să începeți ca grup",
@@ -1326,7 +1322,7 @@
     "titleEmpty": "Poți anunța o nevoie când apar oameni în jurul tău",
     "titleOpen": "Poți anunța o nevoie",
     "lead": "Oamenii află despre o nevoie prin strângeri de mână, mai întâi cei mai apropiați. Doi pași pentru a anunța prima ta nevoie.",
-    "circle": "Cunoștințe personale",
+    "circle": "Prima strângere de mână",
     "network": "Rețea",
     "of": "{{count}} din {{goal}}",
     "circleNote": "Oameni pe care îi cunoști personal. Un link, sau QR când vă întâlniți.",
@@ -1368,12 +1364,12 @@
         "text": "Aici începe rețeaua ta. În comunitatea GoodWill Net poți face planuri împreună cu oamenii pe care îi cunoști."
       },
       "potential": {
-        "title": "Potențialul rețelei tale",
+        "title": "Exemplu",
         "text": "Mișcă glisorul ca să vezi cât ar crește rețeaua dacă fiecare ar adăuga atâtea cunoștințe."
       },
       "need": {
         "title": "Nevoie",
-        "text": "Poți anunța o nevoie când ai 10 persoane în rețea și cunoști personal cel puțin 5 dintre ele."
+        "text": "Poți anunța o nevoie când ai cel puțin 10 persoane în rețea, dintre care cel puțin 5 în prima strângere de mână."
       },
       "invite": {
         "title": "Prima invitație",
@@ -1573,8 +1569,8 @@
     "badgeIntention": "intenție",
     "intentionIs": "Intenție: {{amount}}",
     "noSharedBody": "Când unul dintre voi participă la o nevoie a celuilalt, participarea apare aici.",
-    "mute": "Nu mă notifica despre nevoile acestei persoane",
-    "muteHint": "Cunoștința rămâne. Notificările despre nevoile acestei persoane nu mai vin, le poți porni din nou tot aici.",
+    "mute": "Oprește notificările de la această persoană",
+    "muteHint": "Rămâneți în legătură, dar nu vei mai primi mementouri de la această persoană sau notificări despre nevoile ei. Le poți reactiva aici.",
     "requestDeclinedFinal": "Această persoană nu a confirmat cunoștința, așa că nu se poate trimite o cerere nouă.",
     "requestExpiredCooldown": "Cererea nu a fost confirmată în 24 de ore. Poți trimite alta după {{when}} sau mai devreme printr-un link nou de la această persoană.",
     "requestExpiredCooldownSoon": "Cererea nu a fost confirmată în 24 de ore. Poți trimite alta mai târziu sau printr-un link nou de la această persoană."
@@ -1647,7 +1643,7 @@
     "budget": "Intenție",
     "registered": "Înregistrare",
     "registeredValue": "{{date}} · ziua {{n}}",
-    "connections": "Conexiuni directe",
+    "connections": "Prima strângere de mână",
     "needsCreated": "Nevoi create",
     "needsOpen": "Deschise acum",
     "needsWithHelp": "Nevoi cu intenții",

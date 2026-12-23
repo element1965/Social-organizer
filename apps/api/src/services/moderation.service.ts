@@ -494,7 +494,7 @@ async function sendHackedNotice(db: PrismaClient, creatorId: string, reviewId: s
   const subject = ru ? 'Ваша потребность приостановлена' : 'Your Need was paused';
   const text = ru
     ? `Люди из вашего 1-го рукопожатия приостановили вашу потребность. В большинстве жалоб указано, что аккаунт могли взломать. Если аккаунтом воспользовался кто-то другой, напишите в поддержку. Мы отправили письмо на почту аккаунта, чтобы вы узнали об этом и без приложения.\n\n${link}`
-    : `Your direct connections paused your Need. Most reports said the account may have been taken over. If someone else used the account, contact support. This message went to the account email so you can read it without the app.\n\n${link}`;
+    : `People in your first handshake paused your Need. Most reports said the account may have been taken over. If someone else used the account, contact support. This message went to the account email so you can read it without the app.\n\n${link}`;
   await deliverWithRetry(reviewId, () => sendMail({
     to: email,
     subject,

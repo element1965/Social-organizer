@@ -33,7 +33,6 @@ import { RingChips } from '../components/circle/RingChips';
 import { useFarRings } from '../components/circle/far-rings';
 import { StartCard } from '../components/circle/StartCard';
 import { GrowthCard } from '../components/circle/GrowthCard';
-import { NetworkBar } from '../components/circle/NetworkBar';
 import { WaitingCard, type WaitingPerson } from '../components/circle/WaitingCard';
 import { JoinCard } from '../components/circle/JoinCard';
 import { firstConnectionCount } from '../components/circle/first-connection';
@@ -83,7 +82,7 @@ type RenderGraph = (
   view?: ViewInset,
 ) => React.ReactNode;
 /**
- * The feed in three parts: what waits for an answer, the network's potential, everything else. The side column
+ * The feed in three parts: what waits for an answer, the network's figures with the example, everything else. The side column
  * puts its one feed title above the first part that holds events.
  */
 type FeedParts = { top: React.ReactNode; growth: React.ReactNode; rest: React.ReactNode; titleFirst: boolean };
@@ -580,11 +579,11 @@ export function CirclePage() {
         ) : null}
       </>
     ),
-    // Right under the handshakes and what waits for an answer: the network's potential and its growth
+    // Right under the handshakes and what waits for an answer: the network's real figures, then the example
     growth: (
       // Its own gap to the events under it (a section heading has almost none above it)
       <div className="mb-3">
-        <GrowthCard people={peopleCount} first={counts ? counts[1] : null} />
+        <GrowthCard people={phone ? peopleCount : undefined} first={counts ? counts[1] : null} />
         {/* Not for someone already allowed to ask (authors, developers, admins): the ring and the sheet say "open" */}
         {connectionsReady && direct < ASK_MIN_DIRECT && gate.data?.allowed !== true ? <GrowStrip direct={direct} onOpen={() => setPathOpen(true)} /> : null}
       </div>
@@ -618,8 +617,8 @@ export function CirclePage() {
     </>
   );
 
-  // The first confirmed connection: one screen with the newcomer's network (essentially the inviter's), the bar
-  // to 10 000 and the invitation. Without a usable number the title says the connection is confirmed.
+  // The first confirmed connection: one screen with the newcomer's network (essentially the inviter's) and
+  // the invitation. Without a usable number the title says the connection is confirmed.
   const firstConnection = milestone === 'FIRST_CONNECTION';
   const milestoneTitle = firstConnection
     ? firstConnectionPeople !== null
@@ -646,10 +645,7 @@ export function CirclePage() {
         title={milestoneTitle}
         description={milestoneDescription}
         footer={milestoneAction}
-      >
-        {/* The title already says the number: the bar shows only the way to the goal */}
-        {firstConnection && firstConnectionPeople !== null ? <NetworkBar people={firstConnectionPeople} variant="goal" /> : null}
-      </Sheet>
+      />
     </>
   );
 
@@ -960,21 +956,19 @@ function PhoneCircle({
         />
       </div>
 
-      {/* Header: brand and numbers; fades out when the graph opens. */}
+      {/* Header: the mark without the app's name (Telegram writes it right above) and the number of people; fades out when the graph opens. */}
       <div
         ref={headerRef}
         inert={!feedLayer}
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-0 z-10 circle-header-scrim circle-app-header px-5 pb-[var(--circle-header-fade)] pt-[calc(0.5rem+var(--sa-top))]',
+          'pointer-events-none absolute inset-x-0 top-0 z-10 circle-header-scrim circle-app-header flex items-center gap-3 px-5 pb-[var(--circle-header-fade)] pt-[calc(0.5rem+var(--sa-top))]',
           ease,
           feedLayer ? 'opacity-100' : '-translate-y-4 opacity-0',
         )}
       >
-        <div className="mb-2.5 flex items-center gap-2 text-body-s font-extrabold tracking-tight text-node-1">
-          <BrandMark size={26} />
-          {t('common.appName')}
-        </div>
-        <div className={feedLayer ? 'pointer-events-auto' : undefined}>{stats}</div>
+        <BrandMark size={36} />
+        <span className="sr-only">{t('common.appName')}</span>
+        <div className={cn('min-w-0 flex-1', feedLayer && 'pointer-events-auto')}>{stats}</div>
       </div>
 
       {/* Back to the feed (graph and person layers). */}

@@ -81,7 +81,7 @@ export function assertAskAllowed(access: Pick<AskAccess, 'allowed'>): void {
   if (!access.allowed) {
     throw new TRPCError({
       code: 'FORBIDDEN',
-      message: `${ASK_ERRORS.locked}: Need at least ${ASK_MIN_DIRECT} direct connections and ${ASK_MIN_NETWORK} people in your network`,
+      message: `${ASK_ERRORS.locked}: Need at least ${ASK_MIN_DIRECT} people in the first handshake and ${ASK_MIN_NETWORK} people in your network`,
     });
   }
 }

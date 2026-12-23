@@ -3,9 +3,7 @@ export const SCALE_MIN = 1;
 export const SCALE_MAX = 150;
 /** The checkpoint on the scale and the reference factor for the 2nd handshake ("first × 50"). */
 export const CHECKPOINT = 50;
-/** The bar's goal: "Your network: N of 10 000". */
-export const NETWORK_GOAL = 10_000;
-/** Below this many people in the first handshake the quiet line names a count instead of a percent. */
+/** Below this many people in the first handshake the quiet figure is a count instead of a percent. */
 export const PERCENT_FROM = 10;
 
 /** The modelled network to the 3rd handshake when everyone knows `k` people: k, k², k³. */
@@ -29,27 +27,19 @@ export function scaleShare(value: number): number {
   return v <= SCALE_MIN ? 0 : (v - SCALE_MIN) / (SCALE_MAX - SCALE_MIN);
 }
 
-/** The share of the network bar (0–1). */
-export function networkShare(people: number, goal = NETWORK_GOAL): number {
-  if (!Number.isFinite(people) || people <= 0 || goal <= 0) return 0;
-  return Math.min(1, people / goal);
-}
-
 /**
- * The line under the bar: hidden when nobody is quiet; a count while the first handshake is small (under 10),
- * a percent from 10 people on. `why` adds «That is why your network is not growing» only when at least half of
- * the first handshake is quiet, judged on the counts, not the rounded percent (19 of 39 is not half, 20 is).
+ * How many of my people have invited nobody yet: hidden when nobody is quiet; a count while the first handshake
+ * is small (under 10), a percent from 10 people on.
  */
-export function quietLine(
+export function quietFigure(
   quiet: number,
   total: number,
-): { kind: 'none' } | { kind: 'count'; count: number; total: number; why: boolean } | { kind: 'percent'; percent: number; why: boolean } {
+): { kind: 'none' } | { kind: 'count'; count: number; total: number } | { kind: 'percent'; percent: number } {
   if (!(quiet > 0) || !(total > 0)) return { kind: 'none' };
-  const why = quiet * 2 >= total;
-  if (total < PERCENT_FROM) return { kind: 'count', count: quiet, total, why };
+  if (total < PERCENT_FROM) return { kind: 'count', count: quiet, total };
   // Never «0%» for someone quiet, nor «100%» while someone is not
   const raw = Math.round((quiet / total) * 100);
-  return { kind: 'percent', percent: quiet < total ? Math.min(99, Math.max(1, raw)) : 100, why };
+  return { kind: 'percent', percent: quiet < total ? Math.min(99, Math.max(1, raw)) : 100 };
 }
 
 /** Where the slider starts: at the real number, or at the checkpoint for an empty network (its dot stays at 0). */

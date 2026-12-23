@@ -20,8 +20,8 @@ type HandshakeRowsProps = {
 };
 
 /**
- * The three handshakes as one block of full-width rows: the name of the handshake, its real count in large
- * digits and a chevron. A tap opens that handshake's list in People, where its ring is shown or hidden on the
+ * The three handshakes as one block of full-width rows under the heading "Handshakes": "1st", its real count in
+ * large digits and a chevron. A tap opens that handshake's list in People, where its ring is shown or hidden on the
  * graph. The 2nd row carries the reference "if everyone knew 50 people: N" in small type, marked as a simulation.
  * A card of the feed and the side column; the expanded graph shows the same counts as one row (RingChips compact).
  */
@@ -32,8 +32,8 @@ export function HandshakeRows({ counts, hiddenRings, farLabel, className }: Hand
 
   return (
     <section data-guide="rings" className={className} aria-label={t('circle.rings.caption')}>
-      <div className="mb-1.5 flex items-baseline justify-between gap-3 px-1 text-label font-bold text-ink-muted">
-        <h2 aria-hidden>{t('circle.rings.caption')}</h2>
+      <div className="mb-2 flex items-baseline justify-between gap-3 px-1 text-label font-bold text-ink-muted">
+        <h2 className="text-title font-extrabold text-ink" aria-hidden>{t('circle.rings.caption')}</h2>
         {/* 4th to 6th handshakes: one rounded count only, nobody there is named */}
         {farLabel ? <span className="min-w-0 truncate font-semibold">{farLabel}</span> : null}
       </div>
@@ -48,14 +48,17 @@ export function HandshakeRows({ counts, hiddenRings, farLabel, className }: Hand
                 to={`/people/${ring}`}
                 aria-label={counts ? t('circle.rings.open', { ring: label, count: counts[ring] }) : label}
                 aria-describedby={benchmark != null ? benchmarkId : undefined}
-                className="so-focus flex min-h-12 w-full items-center gap-3 py-1.5 pe-3 ps-4 text-start transition-colors duration-fast ease-so active:bg-surface-2 motion-reduce:transition-none"
+                className="so-focus flex min-h-11 w-full items-center gap-3 py-1 pe-3 ps-4 text-start transition-colors duration-fast ease-so active:bg-surface-2 motion-reduce:transition-none"
               >
                 <i className={cn('h-2.5 w-2.5 shrink-0 rounded-full', DOT[ring], hidden ? 'border-2 border-current' : 'bg-current')} aria-hidden />
-                <span className="min-w-0 flex-1" aria-hidden>
-                  <span className="block break-words text-body-s font-bold text-ink">{label}</span>
-                  {/* A reference beside the real 2nd handshake: what it would be if everyone knew 50 people */}
+                <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3" aria-hidden>
+                  <span className="max-w-full shrink-0 break-words text-body font-bold text-ink">
+                    {localDigits(t(`circle.rings.short${ring}`), nf)}
+                  </span>
+                  {/* A reference beside the real 2nd handshake: what it would be if everyone knew 50 people. It goes under the
+                      name where there is less than basis-32 of room. */}
                   {benchmark != null ? (
-                    <span id={benchmarkId} className="mt-0.5 block break-words text-micro font-semibold text-ink-muted">
+                    <span id={benchmarkId} className="min-w-0 flex-1 basis-32 break-words text-micro font-semibold text-ink-muted">
                       {localDigits(t('circle.growth.modelSecond', { value: nf.format(benchmark) }), nf)}
                       {' '}
                       {/* The mark in its own colour, no separator: a wrapped line never starts with a lone dot */}

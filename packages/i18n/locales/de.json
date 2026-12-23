@@ -207,7 +207,7 @@
       "newCount_one": "{{count}} neu",
       "newCount_other": "{{count}} neue",
       "milestoneUnlocked": "Sie können einen Bedarf melden",
-      "milestoneUnlockedSub": "Sie haben genug direkte Bekannte und Personen im Netzwerk",
+      "milestoneUnlockedSub": "Sie haben genug Personen im ersten Handschlag und im Netzwerk",
       "milestoneFirstNeed": "Erster Bedarf",
       "milestoneFirstNeedSub": "Die Meldung geht über Handschläge",
       "milestoneFirstPart": "Erste Beteiligung",
@@ -249,7 +249,7 @@
       "firstTitle": "1. Handschlag",
       "firstBody": "Ihr Bedarf kann jetzt die erste Person erreichen und über sie weitergehen.",
       "ok": "Gut",
-      "unlockedBody": "Sie haben jetzt genug direkte Bekannte und genug Personen in Ihrem Netzwerk. Wenn Sie es brauchen, öffnen Sie den Tab „{{tab}}“: Die Nachricht geht über die Handschläge weiter.",
+      "unlockedBody": "Sie haben genug Personen im ersten Handschlag und im Netzwerk. Wenn Sie es brauchen, öffnen Sie den Tab „{{tab}}“: Die Nachricht geht über die Handschläge weiter.",
       "firstNeedBody": "Die Meldung über Ihren Bedarf geht über Handschläge, von den Nächsten zu den Entfernteren. Wer sich beteiligen möchte, erscheint auf der Seite des Bedarfs und im Chat der Beteiligten.",
       "firstPartBody": "Sie haben Ihre Beteiligung gemeldet. Was und wie es weitergeht, besprechen Sie direkt mit der Person, die den Bedarf gemeldet hat, im Chat der Beteiligten.",
       "confirmedTitle": "Verbindung bestätigt.",
@@ -275,17 +275,14 @@
     },
     "invite": "Einladen",
     "growth": {
-      "potentialTitle": "Potenzial Ihres Netzwerks",
+      "potentialTitle": "Beispiel",
       "potentialExplain": "Der Punkt zeigt, wie viele Personen Sie jetzt im ersten Handschlag haben. Bewegen Sie den Regler: Wenn jeder im Netzwerk so viele Menschen kennt, sind es so viele Personen bis zum 3. Handschlag. Das ist eine Simulation, keine Prognose.",
       "sliderLabel": "Personen im ersten Handschlag",
       "valueText": "{{value}} im ersten Handschlag",
       "yours": "Sie: {{value}}",
       "simulation": "Simulation",
-      "networkBar": "Ihr Netzwerk: {{people}} von {{goal}}",
-      "quietPercent": "{{percent}} % Ihrer Bekannten haben noch niemanden eingeladen.",
-      "quietWhy": "Deshalb wächst Ihr Netzwerk nicht.",
-      "quietCount_one": "{{count}} von {{total}} Ihrer Bekannten hat noch niemanden eingeladen.",
-      "quietCount_other": "{{count}} von {{total}} Ihrer Bekannten haben noch niemanden eingeladen.",
+      "quietLabel": "Ihre Bekannten, die noch niemanden eingeladen haben",
+      "quietOf": "{{quiet}} von {{total}}",
       "remind": "Erinnern",
       "remindAgain": "Erneut erinnern können Sie am {{date}}",
       "remindSent_one": "Erinnerung an {{count}} Person gesendet",
@@ -322,8 +319,8 @@
     "foundElsewhere": "Niemand mit diesem Namen in diesem Handschlag. Gefunden in anderen:",
     "alsoElsewhere": "Auch in anderen Handschlägen",
     "ringHint1": "Sie kennen sich persönlich",
-    "ringHint2": "persönliche Bekannte Ihrer Bekannten",
-    "ringHint3": "deren persönliche Bekannte",
+    "ringHint2": "Bekannte der Personen in Ihrem ersten Handschlag",
+    "ringHint3": "Bekannte der Personen in Ihrem zweiten Handschlag",
     "empty1": "Menschen, die Sie persönlich kennen, erscheinen hier, sobald die Bekanntschaft bestätigt ist.",
     "empty2": "Hier erscheinen Menschen, wenn die Netzwerke Ihrer Bekannten wachsen.",
     "newForYou": "Neu für Sie: {{count}}",
@@ -335,7 +332,7 @@
     "empty": "Öffne die App einmal mit Internet, dann werden deine Kontakte hier gespeichert.",
     "needsConnection": "Verbindung erforderlich",
     "contactsNotSaved": "Die Kontaktdaten dieser Person sind noch nicht auf diesem Gerät gespeichert. Sie werden gespeichert, wenn du ihre Seite online öffnest.",
-    "tapHint": "Kontaktdaten werden nur für direkte Verbindungen gespeichert.",
+    "tapHint": "Nur die Kontaktdaten von Personen in Ihrem ersten Handschlag werden gespeichert.",
     "unavailableTitle": "Keine Verbindung",
     "unavailableBody": "Verbinde dich mit dem Internet und versuche es erneut. Die auf diesem Gerät gespeicherten Personen bleiben verfügbar.",
     "showSaved": "Gespeicherte Personen anzeigen"
@@ -557,7 +554,7 @@
     "contacts": "Kontakte",
     "push": "Push",
     "hideContacts": "Kontakte verbergen",
-    "hideContactsHint": "Wenn aktiviert, können nur Ihre direkten Verbindungen und Personen, die benachrichtigt werden, wenn Sie einen Bedarf melden, Ihre Kontakte sehen",
+    "hideContactsHint": "Wenn Sie diese Option aktivieren, sehen nur Personen in Ihrem ersten Handschlag und alle, die über Ihren Bedarf benachrichtigt werden, Ihre Kontaktdaten",
     "connectTelegram": "Telegram verbinden",
     "connectTelegramHint": "Melden Sie sich über Telegram in demselben Konto an. Ein zweites Konto entsteht nicht.",
     "telegramConnected": "Telegram ist mit Ihrem Konto verbunden",
@@ -694,8 +691,8 @@
     "sayKnown": "Tippe auf „{{action}}“, um {{name}} um Bestätigung zu bitten.",
     "loadFailedTitle": "Die Einladung konnte nicht geöffnet werden",
     "loadFailedText": "Anscheinend gibt es keine Verbindung. Der Link ist gespeichert, versuchen Sie es erneut.",
-    "network_one": "{{name}} hat {{n}} direkte Verbindung",
-    "network_other": "{{name}} hat {{n}} direkte Verbindungen",
+    "network_one": "{{name}} hat {{n}} Person im ersten Handschlag",
+    "network_other": "{{name}} hat {{n}} Personen im ersten Handschlag",
     "invitation": "Einladung",
     "dead": {
       "deletedTitle": "Diese Person hat ihr Konto gelöscht",
@@ -926,7 +923,7 @@
     },
     "hero": {
       "title": "Kommen Sie als ganze Gruppe",
-      "lead": "Ihre Gruppe steht schon heute zu ihren Leuten. Wenn jemand aus Ihrer Gruppe in Social Organizer einen Bedarf meldet, werden zuerst Menschen aus dem direkten Bekanntenkreis dieser Person benachrichtigt, dann deren Bekannte. Die kürzesten Verbindungen im Netzwerk kommen zuerst an die Reihe. Pro Welle wird höchstens eine Person je noch fehlendem Dollar benachrichtigt."
+      "lead": "Ihre Gruppe steht schon heute zu ihren Leuten. Wenn jemand aus Ihrer Gruppe in Social Organizer einen Bedarf meldet, werden zuerst Menschen im ersten Handschlag dieser Person benachrichtigt, dann deren Bekannte. Die kürzesten Verbindungen im Netzwerk kommen zuerst an die Reihe. Pro Welle wird höchstens eine Person je noch fehlendem Dollar benachrichtigt."
     },
     "why": {
       "title": "Warum als Gruppe beginnen",
@@ -1314,7 +1311,7 @@
     "titleEmpty": "Einen Bedarf können Sie melden, sobald Menschen um Sie sind",
     "titleOpen": "Sie können einen Bedarf melden",
     "lead": "Menschen erfahren über Handschläge von einem Bedarf, die Nächsten zuerst. In zwei Schritten melden Sie Ihren ersten Bedarf.",
-    "circle": "Persönliche Bekannte",
+    "circle": "Erster Handschlag",
     "network": "Netzwerk",
     "of": "{{count}} von {{goal}}",
     "circleNote": "Menschen, die Sie persönlich kennen. Ein Link oder der QR, wenn Sie sich treffen.",
@@ -1355,12 +1352,12 @@
         "text": "Hier beginnt Ihr Netzwerk. In der Gemeinschaft GoodWill Net können Sie gemeinsam mit Bekannten etwas unternehmen."
       },
       "potential": {
-        "title": "Potenzial Ihres Netzwerks",
+        "title": "Beispiel",
         "text": "Bewegen Sie den Regler. So groß könnte Ihr Netzwerk werden, wenn alle so viele Bekannte hinzufügen."
       },
       "need": {
         "title": "Bedarf",
-        "text": "Für eine Bedarfsmeldung brauchen Sie 10 Personen im Netzwerk, davon 5 persönliche Bekannte."
+        "text": "Sie können einen Bedarf melden, sobald Sie mindestens 10 Personen im Netzwerk haben, davon mindestens 5 im ersten Handschlag."
       },
       "invite": {
         "title": "Ihre erste Einladung",
@@ -1555,8 +1552,8 @@
     "badgeIntention": "Absicht",
     "intentionIs": "Absicht: {{amount}}",
     "noSharedBody": "Wenn sich eine Person am Bedarf der anderen beteiligt, erscheint das hier.",
-    "mute": "Keine Benachrichtigungen über Bedarfe dieser Person",
-    "muteHint": "Die Bekanntschaft bleibt. Benachrichtigungen über Bedarfe dieser Person kommen nicht mehr, einschalten können Sie sie hier wieder.",
+    "mute": "Diese Person stummschalten",
+    "muteHint": "Ihre Bekanntschaft bleibt bestehen, aber Sie erhalten keine Erinnerungen von dieser Person und keine Benachrichtigungen über ihren Bedarf mehr. Beides können Sie hier wieder einschalten.",
     "requestDeclinedFinal": "Diese Person hat die Bekanntschaft nicht bestätigt, deshalb können Sie keine neue Anfrage senden.",
     "requestExpiredCooldown": "Die Anfrage wurde nicht innerhalb von 24 Stunden bestätigt. Eine neue ist ab {{when}} möglich oder früher über einen neuen Link dieser Person.",
     "requestExpiredCooldownSoon": "Die Anfrage wurde nicht innerhalb von 24 Stunden bestätigt. Eine neue ist später möglich oder über einen neuen Link dieser Person."
@@ -1629,7 +1626,7 @@
     "budget": "Absicht",
     "registered": "Registriert",
     "registeredValue": "{{date}} · Tag {{n}}",
-    "connections": "Direkte Verbindungen",
+    "connections": "Erster Handschlag",
     "needsCreated": "Erstellte Bedarfe",
     "needsOpen": "Jetzt offen",
     "needsWithHelp": "Bedarfe mit Absichten",

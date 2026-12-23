@@ -25,7 +25,7 @@ function Mark({ share, children, className }: { share: number; children: React.R
 }
 
 /**
- * "Your network's potential": a 1–150 scale of the first handshake. The dot is the real number of people in
+ * The "Example" card's body: a 1–150 scale of the first handshake. The dot is the real number of people in
  * my first handshake and does not move; the slider starts there (at 50 for an empty network, whose dot sits at
  * 0) and models the network to the 3rd handshake if everyone knew that many people (k, k², k³), marked as a
  * simulation. A checkpoint sits at 50. `real` is null while the figure is not known yet: no dot, no figures.

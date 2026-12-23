@@ -21,8 +21,19 @@ type NetStatsProps = {
 /** The network totals: people only on the app screens; the landing demo ('scene') also shows the intentions figure. */
 export function NetStats({ people, canHelp, weekDelta, variant, className }: NetStatsProps) {
   const { t, i18n } = useTranslation();
-  // The plural form needs the plain number; the reader sees it grouped like the bar below ("12 345")
+  // The plural form needs the plain number; the reader sees it grouped ("12 345")
   const peopleText = (count: number) => t('circle.stats.people', { count }).replace(String(count), new Intl.NumberFormat(i18n.language).format(count));
+  // The app screens write the number itself larger than the words around it, wherever the language puts it
+  const peopleLarge = (count: number) => {
+    const [before, ...after] = t('circle.stats.people', { count }).split(String(count));
+    return (
+      <>
+        {before}
+        <b className="me-1 text-h1 font-extrabold">{new Intl.NumberFormat(i18n.language).format(count)}</b>
+        {after.join(String(count))}
+      </>
+    );
+  };
   const [open, setOpen] = useState(false);
   // No figure yet (loading, or nothing live or saved): a placeholder, so an empty network (0) stays distinguishable
   const waiting = people == null || (variant === 'scene' && canHelp == null);
@@ -53,9 +64,9 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
       </span>
     ) : (
       // The network screen shows no money: people only, the sheet says who they are
-      <span className={cn('flex items-baseline gap-1.5 text-start text-body font-bold tabular-nums', variant === 'card' ? 'text-ink' : 'text-node-1')}>
+      <span className={cn('flex items-baseline gap-1.5 text-start text-body-l font-bold tabular-nums', variant === 'card' ? 'text-ink' : 'text-node-1')}>
         <span>
-          {people == null ? pending : peopleText(people)}
+          {people == null ? <span className="inline-block text-h1">{pending}</span> : peopleLarge(people)}
         </span>
         <IconInfo className="h-3.5 w-3.5 shrink-0 self-center" />
       </span>
@@ -71,8 +82,8 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
           'so-focus block w-full',
           variant === 'card' && 'rounded-xl bg-surface p-4 shadow-card',
           variant !== 'card' && 'rounded-md',
-          // The header line is 22px of text: a 44px hit area that adds no height (audit H5)
-          variant === 'header' && 'relative before:absolute before:inset-x-0 before:-inset-y-[11px]',
+          // The header line is 34px high: a 44px hit area that adds no height (audit H5)
+          variant === 'header' && 'relative before:absolute before:inset-x-0 before:-inset-y-[5px]',
           className,
         )}
       >

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CHECKPOINT, clampScale, localDigits, modelRings, networkShare, quietLine, scaleShare, sliderStart } from '../src/components/circle/growth.ts';
+import { CHECKPOINT, clampScale, localDigits, modelRings, quietFigure, scaleShare, sliderStart } from '../src/components/circle/growth.ts';
 
 test('models the network to the 3rd handshake as k, k², k³', () => {
   assert.deepEqual(modelRings(50), [50, 2_500, 125_000]);
@@ -26,30 +26,15 @@ test('starts the slider at the real number, at the checkpoint for an empty netwo
   assert.equal(sliderStart(400), 150);
 });
 
-test('fills the bar to 10 000 at most', () => {
-  assert.equal(networkShare(0), 0);
-  assert.equal(networkShare(2_500), 0.25);
-  assert.equal(networkShare(25_000), 1);
-});
-
 test('names a count under 10 people, a percent from 10, nothing when nobody is quiet', () => {
-  assert.deepEqual(quietLine(0, 5), { kind: 'none' });
-  assert.deepEqual(quietLine(2, 0), { kind: 'none' });
-  assert.deepEqual(quietLine(3, 9), { kind: 'count', count: 3, total: 9, why: false });
-  assert.deepEqual(quietLine(7, 10), { kind: 'percent', percent: 70, why: true });
-  assert.deepEqual(quietLine(1, 3), { kind: 'count', count: 1, total: 3, why: false });
-  assert.deepEqual(quietLine(1, 300), { kind: 'percent', percent: 1, why: false });
-  assert.deepEqual(quietLine(299, 300), { kind: 'percent', percent: 99, why: true });
-  assert.deepEqual(quietLine(12, 12), { kind: 'percent', percent: 100, why: true });
-});
-
-test('gives the reason only from half of the first handshake, on the counts, not the rounded percent', () => {
-  assert.equal(quietLine(1, 39).why, false);
-  assert.equal(quietLine(19, 39).why, false);
-  assert.equal(quietLine(20, 39).why, true);
-  assert.equal(quietLine(2, 9).why, false);
-  assert.equal(quietLine(5, 9).why, true);
-  assert.equal(quietLine(1, 2).why, true);
+  assert.deepEqual(quietFigure(0, 5), { kind: 'none' });
+  assert.deepEqual(quietFigure(2, 0), { kind: 'none' });
+  assert.deepEqual(quietFigure(3, 9), { kind: 'count', count: 3, total: 9 });
+  assert.deepEqual(quietFigure(7, 10), { kind: 'percent', percent: 70 });
+  assert.deepEqual(quietFigure(1, 3), { kind: 'count', count: 1, total: 3 });
+  assert.deepEqual(quietFigure(1, 300), { kind: 'percent', percent: 1 });
+  assert.deepEqual(quietFigure(299, 300), { kind: 'percent', percent: 99 });
+  assert.deepEqual(quietFigure(12, 12), { kind: 'percent', percent: 100 });
 });
 
 test('writes digits in labels with the card\'s number format, keeping formatted figures intact', () => {
