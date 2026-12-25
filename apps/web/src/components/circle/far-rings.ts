@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatUnbrokenNumber } from '@so/shared';
 
@@ -12,12 +13,15 @@ export type FarCount = { count: number; approx: boolean; few: boolean };
  */
 export function useFarRings(far: FarCount | null | undefined): { dots: number[] | undefined; label: string | undefined } {
   const { t, i18n } = useTranslation();
-  if (!far) return { dots: undefined, label: undefined };
+  const dot = far ? (far.few ? 3 : far.count) : undefined;
+  // The same array while the count is the same: the graph compares its props
+  const dots = useMemo(() => (dot === undefined ? undefined : [dot]), [dot]);
+  if (!far) return { dots, label: undefined };
   const label =
     far.count > 0
       ? t('circle.rings.farther', { value: formatUnbrokenNumber(new Intl.NumberFormat(i18n.language), far.count) })
       : far.few
         ? t('circle.rings.fartherFew')
         : undefined;
-  return { dots: [far.few ? 3 : far.count], label };
+  return { dots, label };
 }

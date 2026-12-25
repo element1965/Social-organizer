@@ -1,4 +1,4 @@
-import { Component, forwardRef, Fragment, lazy, Suspense, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
+import { Component, forwardRef, Fragment, lazy, memo, Suspense, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GraphImpulse, GraphLabelExclusion, GraphNode, GraphView, NetworkGraphHandle } from '@so/graph-3d';
 import { useCircleStore, type Ring } from './circle-store';
@@ -57,8 +57,10 @@ type CircleGraphProps = {
  *
  * Camera: the view is saved to the Circle store when the graph unmounts (navigation to Person, Collection,
  * People, or a phone/desktop layout switch) and handed back as `initialView`, which skips the intro fly.
+ *
+ * Memoised: most changes on the Circle page do not concern the graph. Keep the props stable there.
  */
-export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(function CircleGraph(
+export const CircleGraph = memo(forwardRef<CircleGraphHandle, CircleGraphProps>(function CircleGraph(
   { myId, people, edges, links, highlightPath, impulses, motionPaused, covered, hiddenRings, onNodeTap, dimmed, focusId, focusLift, farRings, insetTop, labelInsetBottom, viewInsetTop, viewInsetBottom, labelExclusions },
   ref,
 ) {
@@ -203,7 +205,7 @@ export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(funct
       </div>
     </div>
   );
-});
+}));
 
 /**
  * A WebGL failure (no context, a lost GPU, a chunk that did not load) stays inside the scene: the Circle

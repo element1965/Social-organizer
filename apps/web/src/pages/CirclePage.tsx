@@ -234,9 +234,9 @@ export function CirclePage() {
   const farRings = far.dots;
   // An empty circle waiting for my first request: who has to confirm it (the inviter, usually)
   const intro = trpc.pending.introStatus.useQuery(undefined, { enabled: empty, staleTime: 30_000, refetchInterval: empty ? 30_000 : false });
-  const waitingFor: WaitingPerson | null = empty && intro.data?.state === 'waiting' && intro.data.person
+  const waitingFor = useMemo<WaitingPerson | null>(() => empty && intro.data?.state === 'waiting' && intro.data.person
     ? { id: intro.data.person.id, name: intro.data.person.name, photoUrl: intro.data.person.photoUrl ?? null }
-    : null;
+    : null, [empty, intro.data]);
 
   /* ----- layers and URL (system Back closes the graph and the card) ----- */
 
@@ -340,9 +340,10 @@ export function CirclePage() {
     setHighlightPath(highlightPath);
   }, [selectedId, highlightPath, setSelected, setHighlightPath]);
 
+  const { people, edges, links, viaNames } = net;
   const cardPerson = useMemo<CardPerson | null>(() => {
     if (!selectedId) return null;
-    const p = net.people.get(selectedId);
+    const p = people.get(selectedId);
     if (!p) return null;
     const request = events.find((e) => e.kind === 'request' && e.personId === selectedId);
     return {
@@ -351,10 +352,10 @@ export function CirclePage() {
       accountName: p.accountName,
       photoUrl: p.photoUrl,
       depth: p.depth,
-      via: net.viaNames(p.id),
+      via: viaNames(p.id),
       collection: request?.collectionId ? { id: request.collectionId, amount: request.amountValue ?? null } : null,
     };
-  }, [selectedId, net, events]);
+  }, [selectedId, people, viaNames, events]);
 
   // The card steps through the people of the same handshake, ordered by name (the same order as the lists)
   const step = useMemo(() => {
@@ -510,22 +511,25 @@ export function CirclePage() {
 
   /* ----- pieces ----- */
 
-  const renderGraph: RenderGraph = (insetTop, labelInsetBottom, exclusions, view, covered) => empty ? (
-    <EmptyScene name={me.data?.name ?? ''} waitingFor={waitingFor} />
+  const myName = me.data?.name ?? '';
+  const dimmed = layer === 'person' && phone;
+  // The same function until something the graph shows has changed, so the page can change without drawing it again
+  const renderGraph = useCallback<RenderGraph>((insetTop, labelInsetBottom, exclusions, view, covered) => empty ? (
+    <EmptyScene name={myName} waitingFor={waitingFor} />
   ) : (
     <CircleGraph
       ref={graphRef}
       motionPaused={!graphAnimation}
       covered={covered}
-      myId={net.myId}
-      people={net.people}
-      edges={net.edges}
-      links={net.links}
+      myId={myId}
+      people={people}
+      edges={edges}
+      links={links}
       highlightPath={highlightPath}
       impulses={impulsePaths}
       hiddenRings={hiddenRings}
       onNodeTap={onNodeTap}
-      dimmed={layer === 'person' && phone}
+      dimmed={dimmed}
       focusId={selectedId}
       focusLift={phone ? 0.16 : 0}
       farRings={farRings}
@@ -535,8 +539,7 @@ export function CirclePage() {
       viewInsetBottom={view?.bottom}
       labelExclusions={exclusions}
     />
-  );
-
+  ), [empty, myName, waitingFor, graphAnimation, myId, people, edges, links, highlightPath, impulsePaths, hiddenRings, onNodeTap, dimmed, selectedId, phone, farRings]);
 
   // What waits for an answer (Needs to decide on, people asking to connect, renewals to confirm: the feed's
   // "needs" section, the one that carries the waiting count) stays above the potential card; the rest goes below

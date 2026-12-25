@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import ForceGraph3D from 'react-force-graph-3d';
 import SpriteText from 'three-spritetext';
 import * as THREE from 'three';
@@ -1329,7 +1329,7 @@ const NO_HINT = () => '';
 
 /* ---------- Component ---------- */
 
-export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(function NetworkGraph({
+export const NetworkGraph = memo(forwardRef<NetworkGraphHandle, NetworkGraphProps>(function NetworkGraph({
   nodes,
   edges,
   extraLinks,
@@ -1435,10 +1435,13 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
 
   // Structural signature — only a change in who is in the graph / how they look rebuilds it.
   // connectionCount / lastSeen change every refetch but are applied in place (see effect below).
-  const signature =
-    nodes.map((n) => `${n.id}:${n.depth ?? ''}:${n.isCenter ? 1 : 0}:${n.isDeleted ? 1 : 0}:${n.name}:${n.photoUrl ?? ''}`).join('|') +
-    '#' +
-    edges.map((e) => `${e.source}>${e.target}`).join(',');
+  const signature = useMemo(
+    () =>
+      nodes.map((n) => `${n.id}:${n.depth ?? ''}:${n.isCenter ? 1 : 0}:${n.isDeleted ? 1 : 0}:${n.name}:${n.photoUrl ?? ''}`).join('|') +
+      '#' +
+      edges.map((e) => `${e.source}>${e.target}`).join(','),
+    [nodes, edges],
+  );
 
   const graphData = useMemo(() => {
     const map = nodeMapRef.current;
@@ -3790,7 +3793,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
       />
     </div>
   );
-});
+}));
 
 /* ---------- Shared GPU resources ---------- */
 
