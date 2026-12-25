@@ -226,7 +226,8 @@ function enqueue(url: string) {
   pumpQueue();
 }
 
-export function createAvatarClient(): AvatarClient {
+/** `onReady` is called when a photo waits for `pump` (the graph may have stopped its frames). */
+export function createAvatarClient(onReady?: () => void): AvatarClient {
   const held = new Set<string>();
   const waiting = new Map<string, Set<string>>();
   const unsubs = new Map<string, () => void>();
@@ -246,6 +247,7 @@ export function createAvatarClient(): AvatarClient {
     if (readyKeys.has(key)) return;
     readyKeys.add(key);
     ready.push({ nodeId, tex, url });
+    onReady?.();
   };
 
   return {

@@ -80,6 +80,8 @@ type RenderGraph = (
   labelInsetBottom: number,
   exclusions?: readonly GraphLabelExclusion[],
   view?: ViewInset,
+  /** The opened feed hides the scene */
+  covered?: boolean,
 ) => React.ReactNode;
 /**
  * The feed in three parts: what waits for an answer, the network's figures with the example, everything else. The side column
@@ -508,12 +510,13 @@ export function CirclePage() {
 
   /* ----- pieces ----- */
 
-  const renderGraph: RenderGraph = (insetTop, labelInsetBottom, exclusions, view) => empty ? (
+  const renderGraph: RenderGraph = (insetTop, labelInsetBottom, exclusions, view, covered) => empty ? (
     <EmptyScene name={me.data?.name ?? ''} waitingFor={waitingFor} />
   ) : (
     <CircleGraph
       ref={graphRef}
       motionPaused={!graphAnimation}
+      covered={covered}
       myId={net.myId}
       people={net.people}
       edges={net.edges}
@@ -778,10 +781,11 @@ function PhoneCircle({
     : undefined;
   const viewTop = viewInset?.top;
   const viewBottom = viewInset?.bottom;
+  const covered = feedLayer && expanded && drag == null;
   // The same element while a finger drags the sheet or the pill: only what moves is rendered on each move
   const graph = useMemo(
-    () => renderGraph(labelTop, labelBottom, exclusions, viewTop != null && viewBottom != null ? { top: viewTop, bottom: viewBottom } : undefined),
-    [renderGraph, labelTop, labelBottom, exclusions, viewTop, viewBottom],
+    () => renderGraph(labelTop, labelBottom, exclusions, viewTop != null && viewBottom != null ? { top: viewTop, bottom: viewBottom } : undefined, covered),
+    [renderGraph, labelTop, labelBottom, exclusions, viewTop, viewBottom, covered],
   );
   const dragStart = useRef<number | null>(null);
   const down = useRef<{ x: number; y: number } | null>(null);

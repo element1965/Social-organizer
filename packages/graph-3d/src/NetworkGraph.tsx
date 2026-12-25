@@ -70,6 +70,8 @@ export interface NetworkGraphProps {
   impulses?: GraphImpulse[];
   /** Freeze automatic motion and keep direct camera controls available. */
   motionPaused?: boolean;
+  /** Other UI hides the whole canvas: drawing stops until it is uncovered. */
+  covered?: boolean;
   /** Ring depths to hide. The centre (depth 0) always stays. */
   hiddenRings?: number[];
   /** Scene palette. Defaults are the dark v2 tokens; the scene stays dark in both themes. */
@@ -317,6 +319,13 @@ const LABEL_FADE_MS = 180;       // name fade in / out
 const PATH_CURVE = 0.15;         // slight bend; 0 is a straight line
 const DIM_OPACITY = 0.35;
 const LABEL_IDLE_MS = 2000;
+// Drawing stops while nothing can move or be seen. After the last change it goes on for this long and for this many
+// frames: longer than every delayed step of the frame loop (photo dwell, name hold, placement passes, hover ease).
+const AWAKE_MS = 2500;
+const AWAKE_FRAMES = 40;
+// Asleep, a few frames are still drawn this often: a change that nothing announced shows late instead of never
+const LOOK_AGAIN_MS = 5000;
+const LOOK_AGAIN_FRAMES = 8;
 // Names are sized on screen, not in the world: close up they stop growing, far away they stop
 // shrinking. Height of one text line in CSS pixels (the centre name is a bit larger).
 const LABEL_MIN_PX = 9;
@@ -1327,6 +1336,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
   highlightPath,
   impulses,
   motionPaused = false,
+  covered = false,
   hiddenRings,
   colors: colorsProp,
   width,
@@ -1405,6 +1415,10 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
   labelExclusionsRef.current = labelExclusions;
   const constrainLabelsRef = useRef(constrainLabelsDuringMotion);
   constrainLabelsRef.current = constrainLabelsDuringMotion;
+  const coveredRef = useRef(covered);
+  coveredRef.current = covered;
+  /** Starts the drawing again, or keeps it going (see "Sleep" in the mount effect). Call it on any change of the picture. */
+  const wakeRef = useRef<() => void>(() => undefined);
 
   /* ----- Stable graph data: node objects survive re-renders, layout is kept ----- */
 
@@ -1691,6 +1705,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
   const flyPose = useCallback((pos: THREE.Vector3, look: THREE.Vector3, ms: number) => {
     const fg = fgRef.current;
     if (!fg) return;
+    wakeRef.current();
     flyRef.current.active = false;
     const cam = fg.camera() as THREE.PerspectiveCamera;
     if (reducedRef.current || ms <= 0) {
@@ -1793,6 +1808,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
   const flyTo = useCallback((dir: THREE.Vector3, dist: number, ms: number) => {
     const fg = fgRef.current;
     if (!fg) return;
+    wakeRef.current();
     viewFlyRef.current.active = false;
     const cam = fg.camera() as THREE.Camera;
     const aim = dir.clone().normalize();
@@ -2155,6 +2171,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
       resumeTimer = setTimeout(() => { rotTarget = AUTO_ROTATE_SPEED; }, delay);
     };
     const onReduce = () => {
+      wakeRef.current();
       reducedRef.current = paused || reduceMq.matches;
       if (!controls) return;
       if (reducedRef.current) {
@@ -2293,6 +2310,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
     let dprMq = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
     const onDpr = () => {
       applyDpr();
+      wakeRef.current();
       dprMq.removeEventListener('change', onDpr);
       dprMq = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
       dprMq.addEventListener('change', onDpr);
@@ -2300,6 +2318,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
     dprMq.addEventListener('change', onDpr);
     const resizeObserver = new ResizeObserver(() => {
       renderer.render(fg.scene(), fg.camera());
+      wakeRef.current();
     });
     resizeObserver.observe(renderer.domElement);
 
@@ -2325,6 +2344,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
       : new IntersectionObserver((entries) => {
         const last = entries[entries.length - 1];
         if (last) onScreen = last.isIntersecting;
+        wakeRef.current();
       });
     screenObserver?.observe(renderer.domElement);
     const dotList: NodeVis[] = [];
@@ -2563,11 +2583,66 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
       }
     }
 
+    // --- Sleep: both loops (the library's and ours) stop while the picture cannot change or cannot be seen ---
+    let asleep = false;
+    let awakeUntil = performance.now() + AWAKE_MS;
+    let awakeFrames = AWAKE_FRAMES;
+    let lookAgain: ReturnType<typeof setTimeout> | undefined;
+    const wake = (ms = AWAKE_MS, frames = AWAKE_FRAMES) => {
+      awakeUntil = Math.max(awakeUntil, performance.now() + ms);
+      awakeFrames = Math.max(awakeFrames, frames);
+      if (!asleep || raf) return;
+      clearTimeout(lookAgain);
+      raf = requestAnimationFrame(rise);
+    };
+    const rise = (now: number) => {
+      asleep = false;
+      // The time asleep is not a slow frame, and the scene must not turn by it at once (the library measures it too)
+      last = now - 16;
+      quality.slowSince = 0;
+      quality.fastSince = 0;
+      const speed = controls?.autoRotateSpeed;
+      if (controls) controls.autoRotateSpeed = 0;
+      fg.resumeAnimation();
+      if (controls) controls.autoRotateSpeed = speed;
+      frame(now);
+    };
+    const sleep = () => {
+      asleep = true;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      fg.pauseAnimation();
+      renderer.render(fg.scene(), fg.camera()); // what the last frame of ours still changed
+      if (!coveredRef.current) lookAgain = setTimeout(() => wake(0, LOOK_AGAIN_FRAMES), LOOK_AGAIN_MS);
+    };
+    /** Camera position, direction and projection (zoom, shape, view offset) of the last frame */
+    const pose = new Float64Array(11);
+    const cameraMoved = (cam: THREE.PerspectiveCamera) => {
+      const { position: p, quaternion: q, projectionMatrix: { elements: m } } = cam;
+      const next = [p.x, p.y, p.z, q.x, q.y, q.z, q.w, m[0]!, m[5]!, m[8]!, m[9]!];
+      let moved = false;
+      for (let i = 0; i < next.length; i++) {
+        // Far below a pixel: the orbit damping and the lift only approach their ends
+        if (Math.abs(next[i]! - pose[i]!) > (i < 3 ? 1e-3 : 1e-6)) moved = true;
+        pose[i] = next[i]!;
+      }
+      return moved;
+    };
+    const mayRest = (now: number) => {
+      if (simRef.current || awakeFrames > 0 || now < awakeUntil) return false;
+      if (!onScreen || coveredRef.current) return true;
+      // With motion on, people float and the scene turns all the time. A lowered resolution first climbs back.
+      return reducedRef.current && !(quality.scale < 1 && quality.fastSince > 0);
+    };
+
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const t0 = debug ? performance.now() : 0;
       frameBody(now);
       if (debug) debug.frameMs = (debug.frameMs ?? 0) * 0.9 + (performance.now() - t0) * 0.1;
+      if (awakeFrames > 0) awakeFrames--;
+      if (cameraMoved(fg.camera() as THREE.PerspectiveCamera) && onScreen && !coveredRef.current) wake();
+      if (mayRest(now)) sleep();
     };
     const frameBody = (now: number) => {
       const dt = Math.min(100, now - last);
@@ -3037,9 +3112,25 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
         v.realAvatar = true;
         paintNode(v);
         if (v.level >= 0) applyLevel(v, v.level);
+        wake();
       }, PHOTOS_PER_FRAME);
     };
     raf = requestAnimationFrame(frame);
+
+    // What can change the picture from outside React. The hover search behind a tap runs inside the library's loop,
+    // so a press starts it before the release reads what is under the finger.
+    const onWake = () => wake();
+    wakeRef.current = onWake;
+    res.onChange(onWake);
+    const canvasBox = renderer.domElement.parentElement ?? renderer.domElement;
+    const inputs = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'wheel', 'touchstart', 'touchmove', 'touchend', 'keydown'];
+    for (const name of inputs) canvasBox.addEventListener(name, onWake, { capture: true, passive: true });
+    // Back from another tab or app: the browser may have dropped the drawn picture
+    const returns = ['visibilitychange', 'resume'];
+    for (const name of returns) document.addEventListener(name, onWake);
+    window.addEventListener('pageshow', onWake);
+    window.addEventListener('focus', onWake);
+    renderer.domElement.addEventListener('webglcontextrestored', onWake);
 
     // --- Camera intro: fly in while the graph blooms. A restored view and reduced motion skip the fly. ---
     const timers: Array<ReturnType<typeof setTimeout>> = [];
@@ -3067,6 +3158,14 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(lookAgain);
+      wakeRef.current = () => undefined;
+      res.onChange(null);
+      for (const name of inputs) canvasBox.removeEventListener(name, onWake, { capture: true });
+      for (const name of returns) document.removeEventListener(name, onWake);
+      window.removeEventListener('pageshow', onWake);
+      window.removeEventListener('focus', onWake);
+      renderer.domElement.removeEventListener('webglcontextrestored', onWake);
       timers.forEach(clearTimeout);
       if (resumeTimer) clearTimeout(resumeTimer);
       reduceMq.removeEventListener('change', onReduce);
@@ -3435,6 +3534,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
   }, []);
 
   const handleNodeHover = useCallback((node: { id?: string | number } | null) => {
+    wakeRef.current();
     lifeRef.current.hoverId = node?.id != null ? String(node.id) : null;
   }, []);
 
@@ -3540,6 +3640,7 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
       const nums = [view.position.x, view.position.y, view.position.z, view.target.x, view.target.y, view.target.z];
       if (!nums.every((n) => typeof n === 'number' && Number.isFinite(n))) return;
       lifeRef.current.userTouched = true;
+      wakeRef.current();
       flyRef.current.active = false;
       const cam = fg.camera() as THREE.PerspectiveCamera;
       const controls = fg.controls() as { target?: THREE.Vector3 } | undefined;
@@ -3574,9 +3675,15 @@ export const NetworkGraph = forwardRef<NetworkGraphHandle, NetworkGraphProps>(fu
     Promise.all([fonts.load('700 64px Manrope'), fonts.load('800 64px Manrope')]).then(() => {
       if (cancel) return;
       for (const v of visRef.current.values()) restyleLabel(v);
+      wakeRef.current();
     }).catch(() => { /* font stays on the fallback */ });
     return () => { cancel = true; };
   }, [restyleLabel]);
+
+  // Every commit may have changed what is drawn: the data, the palette, the selection, the size, the insets
+  useEffect(() => {
+    wakeRef.current();
+  });
 
   const btnStyle = {
     position: 'absolute' as const,
@@ -3808,7 +3915,9 @@ function createResources() {
   });
 
   const materials = new Map<string, THREE.SpriteMaterial>();
-  const avatars = createAvatarClient();
+  /** Told when a photo or the logo has arrived: they load outside the frame loop */
+  let changed: (() => void) | null = null;
+  const avatars = createAvatarClient(() => changed?.());
   let disposed = false;
   let colors: GraphColors = { ...resolveColors(null) };
   let markKey = '';
@@ -3908,6 +4017,9 @@ function createResources() {
     rimDimMaterial,
     impulseMaterial,
 
+    onChange(listener: (() => void) | null) {
+      changed = listener;
+    },
     setColors(next: GraphColors) {
       colors = next;
       tintImpulse(next.care);
@@ -3930,12 +4042,14 @@ function createResources() {
         logoImg = img;
         logoState = 'ok';
         redrawMark();
+        changed?.();
       };
       img.onerror = () => {
         if (logoUrl !== next) return;
         logoImg = null;
         logoState = 'fail';
         redrawMark();
+        changed?.();
       };
       img.src = next;
     },

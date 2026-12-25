@@ -26,6 +26,8 @@ type CircleGraphProps = {
   /** Active incoming Needs, nearest first: ids from the asker to me. The graph runs a pulse along each. */
   impulses?: GraphImpulse[];
   motionPaused?: boolean;
+  /** The opened feed hides the scene: the graph stops drawing. */
+  covered?: boolean;
   hiddenRings: Ring[];
   onNodeTap: (id: string) => void;
   /** Dim the scene while the person card is open. */
@@ -57,7 +59,7 @@ type CircleGraphProps = {
  * People, or a phone/desktop layout switch) and handed back as `initialView`, which skips the intro fly.
  */
 export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(function CircleGraph(
-  { myId, people, edges, links, highlightPath, impulses, motionPaused, hiddenRings, onNodeTap, dimmed, focusId, focusLift, farRings, insetTop, labelInsetBottom, viewInsetTop, viewInsetBottom, labelExclusions },
+  { myId, people, edges, links, highlightPath, impulses, motionPaused, covered, hiddenRings, onNodeTap, dimmed, focusId, focusLift, farRings, insetTop, labelInsetBottom, viewInsetTop, viewInsetBottom, labelExclusions },
   ref,
 ) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -176,6 +178,7 @@ export const CircleGraph = forwardRef<CircleGraphHandle, CircleGraphProps>(funct
               highlightPath={highlightPath}
               impulses={impulses}
               motionPaused={motionPaused}
+              covered={covered}
               hiddenRings={hiddenRings}
               initialView={initialView}
               resumeRotationOnRestore
