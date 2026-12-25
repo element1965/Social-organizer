@@ -119,6 +119,8 @@ export function GroupsPage() {
   const copy = async (id: TextId) => {
     setCopyFailed(null);
     try {
+      // The load on opening the page may have failed; without English the text would name keys, not buttons
+      if (lang !== 'page' && !i18n.hasResourceBundle('en', 'translation')) await loadEnglishFallback();
       await copyToClipboard(textFor(id));
       setCopied(id);
       window.setTimeout(() => setCopied((c) => (c === id ? null : c)), 2000);

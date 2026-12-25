@@ -66,5 +66,19 @@ export function clientIp(req: Pick<IncomingMessage, 'headers' | 'socket'>): stri
   return peer || 'unknown';
 }
 
+/**
+ * The limit an HTTP request counts against, per address and minute; null for none. Many people share one address
+ * (the Wi-Fi of a meeting, a mobile operator) and a first visit asks for about a hundred files of the build, so
+ * files and photos never use up the limit of pages and API calls.
+ */
+export function requestLimit(url: string): { key: string; max: number } | null {
+  // Uploaded photos are small, cached for good and come hundreds at a time when a large circle opens
+  if (url.startsWith('/api/avatar/')) return null;
+  // The same for photos from Telegram and Google
+  if (url.startsWith('/api/image-proxy')) return { key: 'photo', max: 1200 };
+  if (/^\/(?:assets|fonts|landing)\//.test(url)) return { key: 'file', max: 3000 };
+  return { key: 'all', max: 600 };
+}
+
 export const MINUTE = 60_000;
 export const HOUR = 60 * MINUTE;

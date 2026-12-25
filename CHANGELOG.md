@@ -31,6 +31,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 - Mailings and clean-up no longer remove a person who blocked the bot but can sign in another way.
 - A support message is not lost when Telegram does not answer. A scheduled post with a photo or video continues after a restart from where it stopped, and nobody gets it twice.
 - Empty or cut-off translations of circle messages are no longer saved. Messages to the circle are translated without the names in them.
+- People who open the site from one address (the Wi-Fi of a meeting, a mobile operator) no longer run out of requests while the app's files load. The files have a limit of their own; the limit on pages and data is the same as before.
 - A Need is published even if its first round of notices fails; the round is tried once more after a minute.
 - Two people who press "connect" at the same moment get one connection and no leftover request.
 

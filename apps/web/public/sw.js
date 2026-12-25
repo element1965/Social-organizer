@@ -27,7 +27,8 @@ const REVALIDATED_STATIC = new Set([
 
 self.addEventListener('install', (event) => {
   // A failed precache must never block the install: the worker still works, it just caches as pages load.
-  event.waitUntil(precacheShell().catch(() => undefined));
+  // The logo of the start-up loader is the one file the shell shows that is not hashed.
+  event.waitUntil(Promise.allSettled([precacheShell(), caches.open(ASSET_CACHE).then((cache) => cache.add('/logo.webp'))]));
   self.skipWaiting();
 });
 

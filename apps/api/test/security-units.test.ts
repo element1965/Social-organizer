@@ -4,7 +4,7 @@ vi.hoisted(() => {
   process.env.JWT_SECRET = 'local-security-units-test-key';
 });
 
-const { clientIp } = await import('../src/services/rate-limit.service.js');
+const { clientIp, requestLimit } = await import('../src/services/rate-limit.service.js');
 const { needAudience, chatLinkFor } = await import('../src/services/collection-view.js');
 const { feedbackTelegramText } = await import('../src/routers/chat.router.js');
 const { fetchAvatarImage, imageTypeOf, MAX_AVATAR_BYTES } = await import('../src/services/image-proxy.service.js');
@@ -25,6 +25,19 @@ describe('client IP', () => {
   it('ignores forwarding headers on a direct connection', () => {
     expect(clientIp(req('198.51.100.4', { 'x-real-ip': '1.2.3.4', 'x-forwarded-for': '5.6.7.8' }))).toBe('198.51.100.4');
     expect(clientIp(req('100.128.0.1', { 'x-real-ip': '1.2.3.4' }))).toBe('100.128.0.1');
+  });
+});
+
+describe('request limits', () => {
+  it('counts the files of the build apart from pages and API calls', () => {
+    for (const file of ['/assets/index-abc.js', '/fonts/manrope-latin.woff2', '/landing/app/network-light-s.webp']) {
+      expect(requestLimit(file)?.key).toBe('file');
+    }
+    for (const call of ['/', '/trpc/user.me', '/invite/abc', '/api/landing/event', '/assets', '/api/upload?x=/assets/a.js']) {
+      expect(requestLimit(call)).toEqual({ key: 'all', max: 600 });
+    }
+    expect(requestLimit('/api/image-proxy?url=x')?.key).toBe('photo');
+    expect(requestLimit('/api/avatar/u1/h')).toBeNull();
   });
 });
 

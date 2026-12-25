@@ -3,7 +3,7 @@ import { startDirectNeedNoticeDrain } from './services/notice-delivery.js';
 import { linkLanguage, SUPPORTED_LANGUAGES, type SupportedLanguage } from '@so/i18n';
 import { campaignFrom, isProductionWebRoute, type Campaign, publicPagePath, renderPublicSitemap, WEB_ROUTES } from '@so/shared';
 import { WEB_APP_URL, WEB_APP_ALT_URL, ANDROID_APP_PACKAGE, APPLE_TEAM_ID, APPLE_BUNDLE_ID, NATIVE_AUTH_SCHEME } from './deployment.js';
-import { hit, clientIp, MINUTE } from './services/rate-limit.service.js';
+import { hit, clientIp, MINUTE, requestLimit } from './services/rate-limit.service.js';
 import { startGunRelay } from './gun-relay.js';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -165,16 +165,8 @@ async function start() {
       reply.header('Referrer-Policy', 'strict-origin-when-cross-origin');
     });
     app.addHook('onRequest', async (req, reply) => {
-      const ip = clientIp(req.raw);
-      // Profile photos are small, cached for good and come hundreds at a time when a large circle opens
-      if (req.url.startsWith('/api/avatar/')) return;
-      // The same for photos from Telegram and Google, with a limit of their own: a large circle must not use up
-      // the one for everything else
-      if (req.url.startsWith('/api/image-proxy')) {
-        if (!hit(`photo:${ip}`, 1200, MINUTE)) return reply.status(429).send({ error: 'Too many requests' });
-        return;
-      }
-      if (!hit(`all:${ip}`, 600, MINUTE)) {
+      const limit = requestLimit(req.url);
+      if (limit && !hit(`${limit.key}:${clientIp(req.raw)}`, limit.max, MINUTE)) {
         return reply.status(429).send({ error: 'Too many requests' });
       }
     });

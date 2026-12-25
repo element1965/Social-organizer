@@ -167,6 +167,8 @@ export function AccountPage() {
         ]);
         return true;
       } catch (error) {
+        // The name may be saved and only the contacts refused: the other screens must not keep the old name
+        void utils.user.me.invalidate();
         setFormError(t(actionErrorKey(errorKind(error))));
         return false;
       }
@@ -222,6 +224,7 @@ export function AccountPage() {
       ]);
       return !dropped;
     } catch (error) {
+      void utils.user.me.invalidate();
       // The save on the way out failed after the person left: tell them once, on the screen they are on now
       raiseActionError(error);
       return false;
