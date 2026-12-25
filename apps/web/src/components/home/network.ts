@@ -7,7 +7,7 @@
  * The page tells it where the story is (`story`, 0..11, see SHOTS) and it eases there; labels are plain HTML that
  * follow a person on the canvas.
  */
-import { FIRST, NEED_SUM, NODE_META, NODE_PLACE, OUTER_STRIDE, SECOND, buildDust, buildInner, buildOuter } from './layout';
+import { FIRST, NEED_SUM, NODE_META, NODE_PLACE, OUTER_STRIDE, SECOND, buildDust, buildInner, buildOuter, type Inner } from './layout';
 
 interface Shot {
   /** How many handshakes have joined, 0..3. */
@@ -393,6 +393,8 @@ export interface NetworkOptions {
   frame: (story: number) => Frame;
   /** Eased story position, every drawn frame. */
   onStory?: (story: number, wave: number) => void;
+  /** Everyone has a place, so labels can be set; `false`: the driver refused the scene and the canvas stays empty. */
+  onReady?: (ready: boolean) => void;
 }
 
 export interface Network {
@@ -408,7 +410,8 @@ export interface Network {
   readonly chain: { near: number; far: number };
 }
 
-function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
+/** Hands the shaders to the driver without waiting for them; `program` reads the result. */
+function compile(gl: WebGL2RenderingContext, vs: string, fs: string): WebGLProgram {
   const p = gl.createProgram()!;
   for (const [type, source] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const) {
     const s = gl.createShader(type)!;
@@ -417,6 +420,10 @@ function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
     gl.attachShader(p, s);
   }
   gl.linkProgram(p);
+  return p;
+}
+
+function program(gl: WebGL2RenderingContext, p: WebGLProgram) {
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
     const log = gl.getAttachedShaders(p)?.map((s) => gl.getShaderInfoLog(s)).join('\n');
     throw new Error(`Home network shader: ${gl.getProgramInfoLog(p) ?? ''}\n${log ?? ''}`);
@@ -429,12 +436,21 @@ function program(gl: WebGL2RenderingContext, vs: string, fs: string) {
   return { p, loc };
 }
 
-/** Returns null when the browser has no WebGL2; the page then keeps its still picture. */
-export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions): Network | null {
+/** Lets the page breathe between two pieces of work. */
+const pause = () => new Promise<void>((done) => {
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(() => done(), { timeout: 120 });
+  else window.setTimeout(done, 12);
+});
+
+/**
+ * Returns null when the browser has no WebGL2; the page then keeps its still picture.
+ * The scene is prepared in pieces, so the page never freezes; until it is ready only the words follow the story.
+ */
+export function createNetwork({ canvas, root, frame, onStory, onReady }: NetworkOptions): Network | null {
   const context = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!context) return null;
   const gl = context;
-  const inner = buildInner();
+  let inner: Inner;
   let points: ReturnType<typeof program>;
   let lines: ReturnType<typeof program>;
   let comets: ReturnType<typeof program>;
@@ -453,6 +469,10 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
   let outerCount = 0;
   let outerShare = 1;
   let gone = false;
+  let ready = false;
+  /** Counts the preparations: a context that was lost and restored starts a new one. */
+  let runs = 0;
+  const stale = (run: number) => gone || run !== runs || gl.isContextLost();
 
   const attribute = (index: number, size: number, stride: number, offset: number, divisor: number) => {
     gl.enableVertexAttribArray(index);
@@ -486,11 +506,9 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
     return vao;
   };
   const uploadOuter = async () => {
-    const outer = await buildOuter(inner, () => new Promise((done) => {
-      if (typeof requestIdleCallback === 'function') requestIdleCallback(() => done(), { timeout: 120 });
-      else window.setTimeout(done, 12);
-    }));
-    if (gone || gl.isContextLost()) return;
+    const run = runs;
+    const outer = await buildOuter(inner, pause);
+    if (stale(run)) return;
     const vao = gl.createVertexArray()!;
     gl.bindVertexArray(vao);
     buffer(outer.data);
@@ -515,17 +533,40 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
   const away = new Float32Array(LINES + 1);
   const mark = new Image();
   const paintLogo = () => {
-    if (gone || gl.isContextLost()) return;
+    if (gone || !logo || gl.isContextLost()) return;
     gl.bindTexture(gl.TEXTURE_2D, logo);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mark);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   };
-  const setup = () => {
-    points = program(gl, POINT_VS, POINT_FS);
-    lines = program(gl, LINE_VS, LINE_FS);
-    comets = program(gl, COMET_VS, COMET_FS);
-    tile = program(gl, TILE_VS, TILE_FS);
+  const setup = async () => {
+    const run = ++runs;
+    ready = false;
+    logo = null;
+    await pause();
+    if (stale(run)) return;
+    // All four shaders at once: the driver can work on them side by side while the page goes on.
+    const compiled = ([[POINT_VS, POINT_FS], [LINE_VS, LINE_FS], [COMET_VS, COMET_FS], [TILE_VS, TILE_FS]] as const)
+      .map(([vs, fs]) => compile(gl, vs, fs));
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    if (!inner) {
+      await pause();
+      if (gone) return;
+      inner = buildInner();
+      chainAngle = Math.atan2(inner.place[inner.chain.far * NODE_PLACE + 2]!, inner.place[inner.chain.far * NODE_PLACE]!);
+      onReady?.(true);
+    }
+    const linked: ReturnType<typeof program>[] = [];
+    for (const p of compiled) {
+      do {
+        await pause();
+        if (stale(run)) return;
+      } while (parallel && !gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR));
+      linked.push(program(gl, p));
+    }
+    [points, lines, comets, tile] = linked as [typeof points, typeof lines, typeof comets, typeof tile];
+    await pause();
+    if (stale(run)) return;
     innerVao = nodes(0);
     order = gl.createBuffer();
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, order);
@@ -549,8 +590,10 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    ready = true;
+    wake();
+    later();
   };
-  setup();
 
   // ---------- colours ----------
   type Rgb = [number, number, number];
@@ -607,10 +650,7 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
   let slow = 0;
   let measured = 0;
   const now: Shot = { ...SHOTS[0]! };
-  const chainAngle = (() => {
-    const at = inner.chain.far * NODE_PLACE;
-    return Math.atan2(inner.place[at + 2]!, inner.place[at]!);
-  })();
+  let chainAngle = 0;
 
   const wake = () => {
     dirty = true;
@@ -855,7 +895,7 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
     const raw = last ? (time - last) / 1000 : 0.016;
     const dt = Math.min(raw, 0.05);
     last = time;
-    if (playing) adapt(raw);
+    if (playing && ready) adapt(raw);
 
     const before = story;
     story += (target - story) * (1 - Math.exp(-dt * 9));
@@ -868,6 +908,13 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
 
     // The message leaves once the camera has stepped back: up close every person who lights up would be a big ball
     if (i === 7) now.wave = Math.min(1, Math.max(0, (part - 0.4) / 0.6));
+
+    if (!ready) {
+      onStory?.(story, now.wave);
+      if (story !== before || story !== target) handle = requestAnimationFrame(tick);
+      else last = 0;
+      return;
+    }
 
     let turning = false;
     let pace = playing ? 0.085 * (1 - now.hold) : 0;
@@ -900,21 +947,28 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
   resize();
 
   let idle = 0;
-  const later = () => void uploadOuter().then(wake);
-  if (typeof requestIdleCallback === 'function') idle = requestIdleCallback(later, { timeout: 2500 });
-  else idle = window.setTimeout(later, 600);
+  const crowdIn = () => void uploadOuter().then(wake);
+  function later() {
+    if (typeof requestIdleCallback === 'function') idle = requestIdleCallback(crowdIn, { timeout: 2500 });
+    else idle = window.setTimeout(crowdIn, 600);
+  }
+  const prepare = () => void setup().catch((error) => {
+    if (gone || gl.isContextLost()) return;
+    console.warn(error);
+    onReady?.(false);
+  });
+  prepare();
 
-  const lost = (event: Event) => { event.preventDefault(); cancelAnimationFrame(handle); handle = 0; };
-  const restored = () => { setup(); wake(); later(); };
+  const lost = (event: Event) => { event.preventDefault(); ready = false; cancelAnimationFrame(handle); handle = 0; };
   canvas.addEventListener('webglcontextlost', lost);
-  canvas.addEventListener('webglcontextrestored', restored);
+  canvas.addEventListener('webglcontextrestored', prepare);
   const theme = new MutationObserver(recolor);
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
   return {
-    taking: inner.taking,
-    groups: inner.groups,
-    chain: inner.chain,
+    get taking() { return inner.taking; },
+    get groups() { return inner.groups; },
+    get chain() { return inner.chain; },
     go(next, jump) {
       target = Math.max(0, Math.min(SHOTS.length - 1, next));
       if (jump) story = target;
@@ -946,7 +1000,7 @@ export function createNetwork({ canvas, root, frame, onStory }: NetworkOptions):
       else clearTimeout(idle);
       theme.disconnect();
       canvas.removeEventListener('webglcontextlost', lost);
-      canvas.removeEventListener('webglcontextrestored', restored);
+      canvas.removeEventListener('webglcontextrestored', prepare);
     },
   };
 }

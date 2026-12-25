@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { createNetwork, type Frame, type Label, type Network } from './network';
 
 /** Same breakpoint as home.css: the words stand under the network instead of beside it. */
@@ -57,6 +57,20 @@ function storyAt(y: number, screen: number, stretches: Stretch[], facts: number)
   return y < facts ? from : LAST;
 }
 
+/** True once the words are on the screen: starting WebGL can hold a cold browser for a while, and they should not wait. */
+function usePainted(): boolean {
+  const [painted, setPainted] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const frame = requestAnimationFrame(() => { timer = window.setTimeout(() => setPainted(true)); });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, []);
+  return painted;
+}
+
 /**
  * Runs the network behind the page: maps scroll to the story, frames it beside the words, follows theme and size.
  * `still` (reduced motion) jumps between states and draws only when something changes.
@@ -72,6 +86,7 @@ export function useNetwork(
   },
 ) {
   const network = useRef<Network | null>(null);
+  const painted = usePainted();
   const calls = useRef({ onReady, onStory });
   calls.current = { onReady, onStory };
   const motion = useRef({ playing, still });
@@ -80,7 +95,7 @@ export function useNetwork(
   useEffect(() => {
     const canvas = parts.canvas.current;
     const root = parts.root.current;
-    if (!canvas || !root) return;
+    if (!painted || !canvas || !root) return;
     const stackedQuery = window.matchMedia(STACKED);
     let screen = window.innerHeight;
     let wide = window.innerWidth;
@@ -149,18 +164,17 @@ export function useNetwork(
         : { x, y, room, towards: 'right', fade: [clear, full], area, dock };
     };
 
-    const net = (() => {
-      try {
-        return createNetwork({ canvas, root, frame, onStory: (story, wave) => calls.current.onStory(story, wave) });
-      } catch (error) {
-        // A driver that refuses a shader must not take the page with it: the still picture stands in.
-        console.warn(error);
-        return null;
-      }
-    })();
+    const net = createNetwork({
+      canvas, root, frame,
+      onStory: (story, wave) => calls.current.onStory(story, wave),
+      // A driver that refuses a shader must not take the page with it: the still picture stands in.
+      onReady: (ready) => calls.current.onReady(ready ? net : null),
+    });
     network.current = net;
-    calls.current.onReady(net);
-    if (!net) return;
+    if (!net) {
+      calls.current.onReady(null);
+      return;
+    }
 
     let covered = false;
     let before = 0;
@@ -344,9 +358,9 @@ export function useNetwork(
     };
     // The refs are stable; the network is rebuilt only when the page flips side.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rtl]);
+  }, [rtl, painted]);
 
-  useEffect(() => { network.current?.setPlaying(playing); }, [playing, rtl]);
+  useEffect(() => { network.current?.setPlaying(playing); }, [playing, rtl, painted]);
 }
 
 export type { Label, Network };

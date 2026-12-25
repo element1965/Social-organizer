@@ -161,17 +161,20 @@ export function buildInner(): Inner {
 
   // Not only through you: people of different branches know each other too, and some of them do things together.
   const span = (a: number, b: number) => {
-    const p = spot(a);
-    const q = spot(b);
-    return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+    const p = a * NODE_PLACE + 6;
+    const q = b * NODE_PLACE + 6;
+    return Math.hypot(place[p]! - place[q]!, place[p + 1]! - place[q + 1]!, place[p + 2]! - place[q + 2]!);
   };
   const pairs: [number, number, number][] = [];
   while (pairs.length < 1300) {
     const a = 1 + Math.floor(rnd() * (count - 1));
     let best = -1;
+    let least = Infinity;
     for (let tries = 0; tries < 40; tries++) {
       const b = 1 + Math.floor(rnd() * (count - 1));
-      if (parent[a] !== parent[b] && span(a, b) > 0.22 && (best < 0 || span(a, b) < span(a, best))) best = b;
+      if (parent[a] === parent[b]) continue;
+      const far = span(a, b);
+      if (far > 0.22 && far < least) { best = b; least = far; }
     }
     if (best > 0) pairs.push([a, best, 0]);
   }
