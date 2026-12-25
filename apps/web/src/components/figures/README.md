@@ -15,10 +15,8 @@ function OrbitExample() {
 }
 ```
 
-- `NetFigure step={0|1|2}`: rings, request path with the amount tag, chat. viewBox 320x300.
 - `OrbitFigure depth={0|1|2}`: handshake rings. viewBox 440x440.
 - `ChainFigure step={0|1|2}`, `JoinFigure step={0|1}`: optional `onSelect` makes people tappable. viewBox 400x110.
-- `HuiFigure`: `month`/`defaultMonth`/`onMonthChange`, `playKey` (change to replay), `static`+`stage`, `size` (320 on phones).
 - Every figure takes `labels` (partial); defaults are Russian (`*_LABELS_RU`). Wire i18n by passing translated strings.
 
 Note: figures depend on the v2 token semantics (`--so-line` is the ink base color; hairlines are `rgb(var(--so-line) / .14|.24)`).

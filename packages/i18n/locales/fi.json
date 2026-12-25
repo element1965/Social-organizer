@@ -38,8 +38,7 @@
     "errRateLimit": "Liian monta kirjautumisyritystä. Yritä myöhemmin uudelleen",
     "errTooSoon": "Uuden koodin voi pyytää {{sec}} s kuluttua",
     "errUnavailable": "Sähköpostia ei voi nyt lähettää. Valitse toinen tapa",
-    "errNetwork": "Lähetys epäonnistui. Tarkista yhteys ja yritä uudelleen",
-    "errFailed": "Kirjautuminen epäonnistui. Yritä uudelleen tai valitse toinen tapa"
+    "errNetwork": "Lähetys epäonnistui. Tarkista yhteys ja yritä uudelleen"
   },
   "login": {
     "title": "Kirjaudu tai luo tili",
@@ -49,7 +48,6 @@
     "telegram": "Jatka Telegramilla",
     "email": "Kirjaudu sähköpostilla",
     "legal": "Jatkamalla hyväksyt <terms>käyttöehdot</terms> ja <privacy>tietosuojakäytännön</privacy>.",
-    "language": "Kieli",
     "emailTitle": "Sähköposti",
     "emailLabel": "Sähköpostisi",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Hae ihmisiä",
     "zoomIn": "Lähennä",
     "zoomOut": "Loitonna",
-    "fit": "Sovita verkosto",
     "stats": {
       "canHelp": "Verkoston aikomukset",
       "peopleLabel": "Ihmisiä verkostossasi",
@@ -156,9 +153,7 @@
       "people_other": "{{count}} henkilöä verkostossasi",
       "peopleShort_one": "{{count}} henkilö",
       "peopleShort_other": "{{count}} henkilöä",
-      "empty": "Aloita verkostosi rakentaminen kutsumalla tuttavia ja ystäviä. Verkosto kasvaa, kun jokainen tekee samoin.",
-      "summary_one": "Verkostosi: {{people}} jäsen, aikomukset {{amount}}",
-      "summary_other": "Verkostosi: {{people}} jäsentä, aikomukset {{amount}}"
+      "empty": "Aloita verkostosi rakentaminen kutsumalla tuttavia ja ystäviä. Verkosto kasvaa, kun jokainen tekee samoin."
     },
     "rings": {
       "short1": "1.",
@@ -177,8 +172,6 @@
     },
     "feed": {
       "title": "Syöte",
-      "today": "Tänään",
-      "earlier": "Aiemmin",
       "groupNeeds": "Odottavat sinua",
       "groupMine": "Tarpeesi",
       "groupHelping": "Tarpeet, joihin osallistut",
@@ -226,14 +219,8 @@
       "consentSent": "Suostumus lähetetty. {{name}} vahvistaa tuttavuuden pian."
     },
     "start": {
-      "lead": "Verkostosi alkaa sinusta.",
-      "body": "Viesti tarpeesta kulkee vahvistettuja kädenpuristuksia pitkin: kun lähellä ei ole ketään, signaalilla ei ole minne mennä.",
-      "step2": "Ensimmäinen henkilö",
-      "step2Sub": "Lähetä linkkisi tai näytä QR",
       "step2Waiting": "Pyyntö lähetetty, odotetaan vahvistusta",
-      "intention": "Aikomukseni",
-      "intentionSub": "Summa, jonka olet valmis kertomaan, kun joku tuttusi ilmoittaa tarpeesta.",
-      "setIntention": "Aseta summa"
+      "intentionSub": "Summa, jonka olet valmis kertomaan, kun joku tuttusi ilmoittaa tarpeesta."
     },
     "acquaint": {
       "sub": "Pyytää sinua vahvistamaan, että tunnette toisenne",
@@ -246,19 +233,12 @@
       "errExpired": "Pyyntö on vanhentunut: se oli voimassa 24 tuntia."
     },
     "milestone": {
-      "firstTitle": "Ensimmäinen kädenpuristus",
       "firstBody": "Viesti tarpeestasi voi nyt tavoittaa ensimmäisen henkilön ja kulkea hänen kauttaan eteenpäin.",
       "ok": "Hienoa",
       "unlockedBody": "Ensimmäisessä kädenpuristuksessasi ja verkostossasi on jo tarpeeksi ihmisiä. Kun tarvitset, avaa välilehti ”{{tab}}”: viesti kulkee kädenpuristuksia pitkin.",
       "firstNeedBody": "Viesti tarpeestasi kulkee kädenpuristuksia pitkin, lähimmistä kauempiin. Kuka tahansa osallistumisen päättävä näkyy tarpeen sivulla ja osallistujien keskustelussa.",
       "firstPartBody": "Olet ilmoittanut osallistumisesta. Mitä tehdä seuraavaksi ja miten, sovit suoraan tarpeen ilmoittajan kanssa osallistujien keskustelussa.",
-      "confirmedTitle": "Yhteys vahvistettu.",
-      "seeNetwork": "Katso verkostoa",
-      "inviteTitle": "Verkosto kasvaa ihmisten kautta, jotka tunnet henkilökohtaisesti.",
-      "inviteBody": "Lähetä kutsu niille, joista välität.",
-      "confirmedBody_one": "Nyt sinulla on oma verkosto, ja olet sen keskellä. Siinä on jo {{count}} ihminen.",
-      "confirmedBody_other": "Nyt sinulla on oma verkosto, ja olet sen keskellä. Siinä on jo {{count}} ihmistä.",
-      "confirmedBodyNoCount": "Nyt sinulla on oma verkosto, ja olet sen keskellä."
+      "confirmedTitle": "Yhteys vahvistettu."
     },
     "feedExpand": "Laajenna syöte",
     "feedCollapse": "Pienennä syöte",
@@ -306,15 +286,12 @@
     "all": "Kaikki · {{count}}",
     "confirm": "Vahvista, että tunnette toisenne",
     "inCircle": "{{count}} tämän ihmisen verkostossa",
-    "noneYet": "Hänen verkostossaan on toistaiseksi vain sinä",
-    "brought": "Hänen verkostossaan vielä {{count}}",
     "via": "{{path}} kautta",
     "empty": "Ei vielä ketään",
     "notFound": "Ketään ei löytynyt",
     "sort": "Järjestys",
     "sortRecent": "Uusimmat",
     "sortName": "Nimi",
-    "sortIntention": "Aikomus",
     "sortBrought": "Uudet sinulle",
     "foundElsewhere": "Tässä kädenpuristuksessa ei ole ketään tällä nimellä. Löytyi muista:",
     "alsoElsewhere": "Myös muissa kädenpuristuksissa",
@@ -403,9 +380,6 @@
     "publicWarning": "Tarpeen sivu on julkinen: nimi, summa ja aikomusten yhteismäärä näkyvät kaikille. Linkin avaaja voi lähettää sinulle yhteyspyynnön.",
     "closeTitle": "Suljetaanko tarve?",
     "closeBody": "Ilmoitettu {{current}} / {{goal}}.",
-    "payTitle": "Merkitäänkö, että sait rahaa henkilöltä {{name}}?",
-    "payYes": "Merkitse",
-    "payUndoTitle": "Poistetaanko saantimerkintä henkilöltä {{name}}?",
     "suspended": "Tarve keskeytetty",
     "suspendedReason": "Syy: {{reason}}",
     "writeSupport": "Kirjoita tukeen",
@@ -423,10 +397,6 @@
     "goalReached": "Aikomukset ovat saavuttaneet tarvittavan summan",
     "pastCrumb": "Toiminta",
     "chatLabel": "Osallistujien keskustelu",
-    "openTitle": "Avoimet",
-    "openEmpty": "Ei avoimia tarpeita",
-    "roleYours": "Sinun tarpeesi",
-    "roleJoined": "Olet mukana",
     "stageAmount": "Summa",
     "stageAmountNamed": "Summa ilmoitettu",
     "stageChat": "Keskustelu",
@@ -446,7 +416,6 @@
     "unmarkedOne": "Merkintä poistettu: {{name}}",
     "markedMany": "Saantoja merkitty: {{n}}",
     "undo": "Kumoa",
-    "markError": "Merkintää ei tallennettu. Yritä uudelleen.",
     "paidToggle": "Saatu henkilöltä {{name}}",
     "allReceived": "Kaikki saatu · {{sum}}",
     "shareNext": "Välitä tämä tarve muille, jotka tuntevat sen ilmoittajan.",
@@ -587,7 +556,6 @@
     "linkTextPlaceholder": "Linkin teksti",
     "insert": "Lisää",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Lataus epäonnistui",
     "emptyBody": "Kysy sillä välin avustajalta kädenpuristuksista, tarpeista ja osallistumisesta.",
     "askAssistant": "Kysy avustajalta"
   },
@@ -681,8 +649,6 @@
     "toCircle": "Verkostoon",
     "connected": "Sinä ja {{name}} tunnette toisenne.",
     "failed": "Pyyntöä ei voitu lähettää. Yritä uudelleen.",
-    "deadTitle": "Tämä linkki ei enää toimi",
-    "deadText": "Kutsu on käytetty tai henkilö poisti tilinsä. Pyydä uusi linkki tai näytä QR, kun tapaatte.",
     "openApp": "Avaa sovellus",
     "signIn": "Kirjaudu",
     "ownTitle": "Tämä on sinun linkkisi",
@@ -808,11 +774,6 @@
       "web": "Selaimessa"
     },
     "figures": {
-      "net": {
-        "you": "Sinä",
-        "chatTitle": "Osallistujien keskustelu",
-        "aria": "Verkoston kaavio"
-      },
       "orbit": {
         "you": "Sinä",
         "pills": [
@@ -861,11 +822,7 @@
           "Huhtikuu",
           "Toukokuu",
           "Kesäkuu"
-        ],
-        "each": "jokainen laittaa osuuden",
-        "onTable": "osuudet pöydällä",
-        "takes": "{{name}} ottaa sen",
-        "aria": "Hui-pöytä"
+        ]
       },
       "cast": {
         "author": "Lähettäjä",
@@ -1192,7 +1149,6 @@
   },
   "sos": {
     "headline": "{{name}} ilmoittaa tarpeesta",
-    "ofGoal": "/ {{amount}}",
     "reported": "{{amount}} ilmoitettu",
     "needed": "{{amount}} tarvitaan",
     "peopleLine": "Osallistujia: {{count}} · raha luovutetaan suoraan, ei palvelun kautta",
@@ -1323,12 +1279,6 @@
     "lonely_other": "{{names}} eivät ole vielä lisänneet ketään. Kun ihmisesi tuovat omansa, useampi saa viestin."
   },
   "intro": {
-    "figure": {
-      "you": "Sinä",
-      "amount": "300 $",
-      "chatTitle": "Osallistujien keskustelu",
-      "aria": "Verkoston kaavio"
-    },
     "seed": {
       "failed": "Tallennus ei onnistunut. Tarkista yhteys ja yritä uudelleen.",
       "connected": "{{name}} on 1. kädenpuristuksesi.",

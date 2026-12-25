@@ -5,9 +5,6 @@ import { useEffect, useState } from 'react';
  * Both must reach 1 before the request tab leaves its quiet state.
  * AskProgressSync (mounted in the signed-in shell) feeds it from collection.askAccess.
  */
-export const ASK_CIRCLE_GOAL = 5;
-export const ASK_NETWORK_GOAL = 10;
-
 export type AskProgress = { circle: number; network: number };
 
 /**

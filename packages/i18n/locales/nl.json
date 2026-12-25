@@ -38,8 +38,7 @@
     "errRateLimit": "Te veel inlogpogingen. Probeer het later opnieuw",
     "errTooSoon": "Nieuwe code over {{sec}} s",
     "errUnavailable": "E-mails kunnen nu niet worden verstuurd. Kies een andere manier",
-    "errNetwork": "Versturen mislukt. Controleer je verbinding en probeer opnieuw",
-    "errFailed": "Inloggen mislukt. Probeer opnieuw of kies een andere manier"
+    "errNetwork": "Versturen mislukt. Controleer je verbinding en probeer opnieuw"
   },
   "login": {
     "title": "Log in of maak een account",
@@ -49,7 +48,6 @@
     "telegram": "Doorgaan met Telegram",
     "email": "Inloggen met e-mail",
     "legal": "Door verder te gaan, accepteer je de <terms>voorwaarden</terms> en het <privacy>privacybeleid</privacy>.",
-    "language": "Taal",
     "emailTitle": "E-mail",
     "emailLabel": "Je e-mail",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Mensen zoeken",
     "zoomIn": "Inzoomen",
     "zoomOut": "Uitzoomen",
-    "fit": "Netwerk in beeld",
     "stats": {
       "canHelp": "Intenties van het netwerk",
       "peopleLabel": "Mensen in je netwerk",
@@ -156,9 +153,7 @@
       "people_other": "{{count}} personen in je netwerk",
       "peopleShort_one": "{{count}} persoon",
       "peopleShort_other": "{{count}} personen",
-      "empty": "Begin je netwerk op te bouwen door kennissen en vrienden uit te nodigen. Het netwerk groeit als iedereen hetzelfde doet.",
-      "summary_one": "Je netwerk: {{people}} deelnemer, intenties {{amount}}",
-      "summary_other": "Je netwerk: {{people}} deelnemers, intenties {{amount}}"
+      "empty": "Begin je netwerk op te bouwen door kennissen en vrienden uit te nodigen. Het netwerk groeit als iedereen hetzelfde doet."
     },
     "rings": {
       "short1": "1e",
@@ -177,8 +172,6 @@
     },
     "feed": {
       "title": "Feed",
-      "today": "Vandaag",
-      "earlier": "Eerder",
       "groupNeeds": "Wacht op jou",
       "groupMine": "Je behoeften",
       "groupHelping": "Behoeften waaraan je deelneemt",
@@ -226,14 +219,8 @@
       "consentSent": "Toestemming verstuurd. {{name}} bevestigt de kennismaking binnenkort."
     },
     "start": {
-      "lead": "Je netwerk begint bij jou.",
-      "body": "Een bericht over een behoefte gaat langs bevestigde handdrukken: zolang er niemand in de buurt is, kan het signaal nergens heen.",
-      "step2": "Eerste persoon",
-      "step2Sub": "Stuur je link of toon de QR",
       "step2Waiting": "Verzoek verstuurd, wachten op bevestiging",
-      "intention": "Mijn intentie",
-      "intentionSub": "Het bedrag dat je wilt noemen als iemand die je kent een behoefte meldt.",
-      "setIntention": "Bedrag instellen"
+      "intentionSub": "Het bedrag dat je wilt noemen als iemand die je kent een behoefte meldt."
     },
     "acquaint": {
       "sub": "Vraagt je te bevestigen dat jullie elkaar kennen",
@@ -246,19 +233,12 @@
       "errExpired": "Dit verzoek is verlopen: het stond 24 uur open."
     },
     "milestone": {
-      "firstTitle": "Eerste handdruk",
       "firstBody": "Je behoefte kan nu de eerste persoon bereiken, en via die persoon verder gaan.",
       "ok": "Top",
       "unlockedBody": "Je hebt genoeg mensen in je eerste handdruk en in je netwerk. Als het nodig is, open je het tabblad “{{tab}}” om een bericht via handdrukken te sturen.",
       "firstNeedBody": "Het bericht over je behoefte gaat via handdrukken, eerst naar de dichtstbijzijnden. Wie besluit deel te nemen, verschijnt op de behoeftepagina en in de chat van de deelnemers.",
       "firstPartBody": "Je hebt je deelname gemeld. Wat je daarna doet en hoe, spreek je rechtstreeks af met de indiener, in de chat van de deelnemers.",
-      "confirmedTitle": "Verbinding bevestigd.",
-      "seeNetwork": "Bekijk het netwerk",
-      "inviteTitle": "Het netwerk groeit via mensen die je persoonlijk kent.",
-      "inviteBody": "Stuur een uitnodiging naar de mensen om wie je geeft.",
-      "confirmedBody_one": "Nu heb je je eigen netwerk, en jij staat in het midden. Er zit al {{count}} persoon in.",
-      "confirmedBody_other": "Nu heb je je eigen netwerk, en jij staat in het midden. Er zitten al {{count}} mensen in.",
-      "confirmedBodyNoCount": "Nu heb je je eigen netwerk, en jij staat in het midden."
+      "confirmedTitle": "Verbinding bevestigd."
     },
     "feedExpand": "Feed uitklappen",
     "feedCollapse": "Feed inklappen",
@@ -306,15 +286,12 @@
     "all": "Alles · {{count}}",
     "confirm": "Bevestig dat jullie elkaar kennen",
     "inCircle": "{{count}} in het netwerk van deze persoon",
-    "noneYet": "Alleen jij in het netwerk van deze persoon, voorlopig",
-    "brought": "Nog {{count}} in het netwerk van deze persoon",
     "via": "via {{path}}",
     "empty": "Nog niemand",
     "notFound": "Niemand gevonden",
     "sort": "Volgorde",
     "sortRecent": "Nieuwste",
     "sortName": "Naam",
-    "sortIntention": "Intentie",
     "sortBrought": "Nieuw voor jou",
     "foundElsewhere": "Niemand met die naam in deze handdruk. Gevonden in andere:",
     "alsoElsewhere": "Ook in andere handdrukken",
@@ -403,9 +380,6 @@
     "publicWarning": "De pagina van de behoefte is openbaar: de naam, het bedrag en het totaal van de intenties zijn voor iedereen zichtbaar. Wie de link opent, kan je een verbindingsverzoek sturen.",
     "closeTitle": "De behoefte sluiten?",
     "closeBody": "{{current}} van {{goal}} genoemd.",
-    "payTitle": "Markeren dat je geld van {{name}} hebt ontvangen?",
-    "payYes": "Markeren",
-    "payUndoTitle": "De markering van ontvangst van {{name}} weghalen?",
     "suspended": "Behoefte gepauzeerd",
     "suspendedReason": "Reden: {{reason}}",
     "writeSupport": "Naar support schrijven",
@@ -423,10 +397,6 @@
     "goalReached": "De intenties hebben het benodigde bedrag bereikt",
     "pastCrumb": "Activiteit",
     "chatLabel": "Chat van de deelnemers",
-    "openTitle": "Open",
-    "openEmpty": "Geen open behoeften",
-    "roleYours": "Je behoefte",
-    "roleJoined": "Je doet mee",
     "stageAmount": "Bedrag",
     "stageAmountNamed": "Bedrag genoemd",
     "stageChat": "Chat",
@@ -446,7 +416,6 @@
     "unmarkedOne": "Markering voor {{name}} verwijderd",
     "markedMany": "Ontvangsten gemarkeerd: {{n}}",
     "undo": "Ongedaan maken",
-    "markError": "Markering niet opgeslagen. Probeer het opnieuw.",
     "paidToggle": "Ontvangen van {{name}}",
     "allReceived": "Alles ontvangen · {{sum}}",
     "shareNext": "Geef deze behoefte door aan anderen die de melder kennen.",
@@ -587,7 +556,6 @@
     "linkTextPlaceholder": "Linktekst",
     "insert": "Invoegen",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Uploaden mislukt",
     "emptyBody": "Vraag in de tussentijd de assistent naar handdrukken, behoeften en deelname.",
     "askAssistant": "Vraag de assistent"
   },
@@ -681,8 +649,6 @@
     "toCircle": "Naar het netwerk",
     "connected": "Jij en {{name}} kennen elkaar.",
     "failed": "Het verzoek kon niet worden verstuurd. Probeer het opnieuw.",
-    "deadTitle": "Deze link werkt niet meer",
-    "deadText": "De uitnodiging is gebruikt of de persoon heeft het account verwijderd. Vraag om een nieuwe link of toon je QR als je elkaar ziet.",
     "openApp": "App openen",
     "signIn": "Inloggen",
     "ownTitle": "Dit is je link",
@@ -808,11 +774,6 @@
       "web": "In de browser"
     },
     "figures": {
-      "net": {
-        "you": "Jij",
-        "chatTitle": "Deelnemerschat",
-        "aria": "Netwerkschema"
-      },
       "orbit": {
         "you": "Jij",
         "pills": [
@@ -861,11 +822,7 @@
           "April",
           "Mei",
           "Juni"
-        ],
-        "each": "iedereen legt een deel in",
-        "onTable": "delen op tafel",
-        "takes": "{{name}} neemt het",
-        "aria": "Hui-tafel"
+        ]
       },
       "cast": {
         "author": "Afzender",
@@ -1192,7 +1149,6 @@
   },
   "sos": {
     "headline": "{{name}} meldt een behoefte",
-    "ofGoal": "van {{amount}}",
     "reported": "{{amount}} genoemd",
     "needed": "{{amount}} nodig",
     "peopleLine": "Deelnemers: {{count}} · geld wordt rechtstreeks overgedragen, niet via de dienst",
@@ -1323,12 +1279,6 @@
     "lonely_other": "{{names}} hebben nog niemand toegevoegd. Als jouw mensen hun mensen meenemen, ontvangen meer mensen het bericht."
   },
   "intro": {
-    "figure": {
-      "you": "Jij",
-      "amount": "300 $",
-      "chatTitle": "Chat van de deelnemers",
-      "aria": "Netwerkschema"
-    },
     "seed": {
       "failed": "Opslaan mislukt. Controleer je verbinding en probeer opnieuw.",
       "connected": "{{name}} is je 1e handdruk.",

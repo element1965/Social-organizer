@@ -63,50 +63,6 @@ html.scene-under-bar body::before {
   padding-top: var(--sa-top);
 }
 
-.pb-safe {
-  padding-bottom: var(--sa-bottom);
-}
-
-.flip-container {
-  perspective: 1000px;
-}
-
-.flip-inner {
-  transition: transform 0.6s ease;
-  transform-style: preserve-3d;
-}
-
-.flip-inner.flipped {
-  transform: rotateY(180deg);
-}
-
-.flip-front,
-.flip-back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.flip-back {
-  transform: rotateY(180deg);
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.25s ease-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner,
-  .animate-fade-in {
-    animation: none;
-    transition: none;
-  }
-}
-
 /* Graph hover card: the graph draws its own card (NetworkGraph nodeLabel), so the tooltip library's
    default dark box around it must not show as a second, offset shadow. */
 .float-tooltip-kap {

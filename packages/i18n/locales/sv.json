@@ -38,8 +38,7 @@
     "errRateLimit": "För många inloggningsförsök. Försök igen senare",
     "errTooSoon": "Ny kod om {{sec}} s",
     "errUnavailable": "E-post kan inte skickas just nu. Välj ett annat sätt",
-    "errNetwork": "Kunde inte skicka. Kontrollera anslutningen och försök igen",
-    "errFailed": "Kunde inte logga in. Försök igen eller välj ett annat sätt"
+    "errNetwork": "Kunde inte skicka. Kontrollera anslutningen och försök igen"
   },
   "login": {
     "title": "Logga in eller skapa ett konto",
@@ -49,7 +48,6 @@
     "telegram": "Fortsätt med Telegram",
     "email": "Logga in med e-post",
     "legal": "Genom att fortsätta godkänner du <terms>villkoren</terms> och <privacy>integritetspolicyn</privacy>.",
-    "language": "Språk",
     "emailTitle": "E-post",
     "emailLabel": "Din e-post",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Sök personer",
     "zoomIn": "Zooma in",
     "zoomOut": "Zooma ut",
-    "fit": "Anpassa nätverket",
     "stats": {
       "canHelp": "Nätverkets avsikter",
       "peopleLabel": "Personer i ditt nätverk",
@@ -156,9 +153,7 @@
       "people_other": "{{count}} personer i ditt nätverk",
       "peopleShort_one": "{{count}} person",
       "peopleShort_other": "{{count}} personer",
-      "empty": "Börja bygga ditt nätverk genom att bjuda in bekanta och vänner. Nätverket växer när alla gör likadant.",
-      "summary_one": "Ditt nätverk: {{people}} medlem, avsikter {{amount}}",
-      "summary_other": "Ditt nätverk: {{people}} medlemmar, avsikter {{amount}}"
+      "empty": "Börja bygga ditt nätverk genom att bjuda in bekanta och vänner. Nätverket växer när alla gör likadant."
     },
     "rings": {
       "short1": "1:a",
@@ -177,8 +172,6 @@
     },
     "feed": {
       "title": "Flöde",
-      "today": "I dag",
-      "earlier": "Tidigare",
       "groupNeeds": "Väntar på dig",
       "groupMine": "Dina behov",
       "groupHelping": "Behov du deltar i",
@@ -226,14 +219,8 @@
       "consentSent": "Samtycket är skickat. {{name}} bekräftar bekantskapen snart."
     },
     "start": {
-      "lead": "Ditt nätverk börjar med dig.",
-      "body": "Ett behov går längs bekräftade handslag: när ingen finns nära har signalen ingenstans att ta vägen.",
-      "step2": "Första personen",
-      "step2Sub": "Skicka din länk eller visa QR-koden",
       "step2Waiting": "Förfrågan skickad, väntar på bekräftelse",
-      "intention": "Min avsikt",
-      "intentionSub": "Beloppet du är beredd att ange när någon du känner anmäler ett behov.",
-      "setIntention": "Ange belopp"
+      "intentionSub": "Beloppet du är beredd att ange när någon du känner anmäler ett behov."
     },
     "acquaint": {
       "sub": "Ber dig bekräfta att ni känner varandra",
@@ -246,19 +233,12 @@
       "errExpired": "Förfrågan har gått ut: den var öppen i 24 timmar."
     },
     "milestone": {
-      "firstTitle": "Första handslaget",
       "firstBody": "Ditt behov kan nu nå den första personen och gå vidare genom hen.",
       "ok": "Toppen",
       "unlockedBody": "Du har tillräckligt många personer i ditt första handslag och i ditt nätverk. När du behöver det öppnar du fliken ”{{tab}}” för att skicka ett meddelande genom handslag.",
       "firstNeedBody": "Meddelandet om ditt behov går via handslag, de närmaste först. Den som bestämmer sig för att delta dyker upp på behovssidan och i deltagarnas chatt.",
       "firstPartBody": "Du har anmält ditt deltagande. Vad som ska göras härnäst och hur avtalar du direkt med den som anmälde behovet, i deltagarnas chatt.",
-      "confirmedTitle": "Kontakten är bekräftad.",
-      "seeNetwork": "Visa nätverket",
-      "inviteTitle": "Nätverket växer genom personer du känner personligen.",
-      "inviteBody": "Skicka en inbjudan till dem du bryr dig om.",
-      "confirmedBody_one": "Nu har du ett eget nätverk, och du står i mitten. Det har redan {{count}} person.",
-      "confirmedBody_other": "Nu har du ett eget nätverk, och du står i mitten. Det har redan {{count}} personer.",
-      "confirmedBodyNoCount": "Nu har du ett eget nätverk, och du står i mitten."
+      "confirmedTitle": "Kontakten är bekräftad."
     },
     "feedExpand": "Fäll ut flödet",
     "feedCollapse": "Fäll ihop flödet",
@@ -306,15 +286,12 @@
     "all": "Alla · {{count}}",
     "confirm": "Bekräfta att ni känner varandra",
     "inCircle": "{{count}} i den här personens nätverk",
-    "noneYet": "Än så länge bara du i den här personens nätverk",
-    "brought": "{{count}} till i den här personens nätverk",
     "via": "via {{path}}",
     "empty": "Ingen ännu",
     "notFound": "Ingen hittades",
     "sort": "Sortera",
     "sortRecent": "Nyaste",
     "sortName": "Namn",
-    "sortIntention": "Avsikt",
     "sortBrought": "Nya för dig",
     "foundElsewhere": "Ingen med det namnet i detta handslag. Hittades i andra:",
     "alsoElsewhere": "Även i andra handslag",
@@ -403,9 +380,6 @@
     "publicWarning": "Behovets sida är offentlig: namnet, beloppet och summan av avsikter syns för alla. Den som öppnar länken kan skicka en anslutningsförfrågan till dig.",
     "closeTitle": "Stänga behovet?",
     "closeBody": "{{current}} av {{goal}} angivet.",
-    "payTitle": "Markera att du har tagit emot pengar från {{name}}?",
-    "payYes": "Markera",
-    "payUndoTitle": "Ta bort markeringen om mottagande från {{name}}?",
     "suspended": "Behovet är pausat",
     "suspendedReason": "Orsak: {{reason}}",
     "writeSupport": "Skriv till supporten",
@@ -423,10 +397,6 @@
     "goalReached": "Avsikterna har nått beloppet som behövs",
     "pastCrumb": "Aktivitet",
     "chatLabel": "Deltagarnas chatt",
-    "openTitle": "Öppna",
-    "openEmpty": "Inga öppna behov",
-    "roleYours": "Ditt behov",
-    "roleJoined": "Du är med",
     "stageAmount": "Belopp",
     "stageAmountNamed": "Belopp angivet",
     "stageChat": "Chatt",
@@ -446,7 +416,6 @@
     "unmarkedOne": "Markeringen för {{name}} är borttagen",
     "markedMany": "Markerat som mottaget: {{n}}",
     "undo": "Ångra",
-    "markError": "Markeringen sparades inte. Försök igen.",
     "paidToggle": "Mottaget från {{name}}",
     "allReceived": "Allt mottaget · {{sum}}",
     "shareNext": "Skicka detta behov vidare till andra som känner personen bakom det.",
@@ -587,7 +556,6 @@
     "linkTextPlaceholder": "Länktext",
     "insert": "Infoga",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Uppladdningen misslyckades",
     "emptyBody": "Fråga under tiden assistenten om handslag, behov och deltagande.",
     "askAssistant": "Fråga assistenten"
   },
@@ -681,8 +649,6 @@
     "toCircle": "Till nätverket",
     "connected": "Du och {{name}} känner varandra.",
     "failed": "Det gick inte att skicka förfrågan. Försök igen.",
-    "deadTitle": "Den här länken fungerar inte längre",
-    "deadText": "Inbjudan är använd eller personen har raderat sitt konto. Be om en ny länk eller visa din QR-kod när ni ses.",
     "openApp": "Öppna appen",
     "signIn": "Logga in",
     "ownTitle": "Det här är din länk",
@@ -808,11 +774,6 @@
       "web": "I webbläsaren"
     },
     "figures": {
-      "net": {
-        "you": "Du",
-        "chatTitle": "Deltagarnas chatt",
-        "aria": "Nätverksdiagram"
-      },
       "orbit": {
         "you": "Du",
         "pills": [
@@ -861,11 +822,7 @@
           "April",
           "Maj",
           "Juni"
-        ],
-        "each": "alla lägger in en andel",
-        "onTable": "andelar på bordet",
-        "takes": "{{name}} tar dem",
-        "aria": "Hui-bordet"
+        ]
       },
       "cast": {
         "author": "Avsändare",
@@ -1192,7 +1149,6 @@
   },
   "sos": {
     "headline": "{{name}} anmäler ett behov",
-    "ofGoal": "av {{amount}}",
     "reported": "{{amount}} angivet",
     "needed": "{{amount}} behövs",
     "peopleLine": "Deltagare: {{count}} · pengar lämnas över direkt, inte via tjänsten",
@@ -1323,12 +1279,6 @@
     "lonely_other": "{{names}} har inte tagit med några egna personer ännu. När dina personer tar med sina får fler meddelandet."
   },
   "intro": {
-    "figure": {
-      "you": "Du",
-      "amount": "300 $",
-      "chatTitle": "Deltagarnas chatt",
-      "aria": "Nätverksdiagram"
-    },
     "seed": {
       "failed": "Det gick inte att spara. Kontrollera anslutningen och försök igen.",
       "connected": "{{name}} är ditt 1:a handslag.",

@@ -38,8 +38,7 @@
     "errRateLimit": "Zbyt wiele prób logowania. Spróbuj ponownie później",
     "errTooSoon": "Nowy kod możesz otrzymać za {{sec}} s",
     "errUnavailable": "Wiadomości nie są teraz wysyłane. Wybierz inny sposób logowania",
-    "errNetwork": "Nie udało się wysłać. Sprawdź internet i spróbuj ponownie",
-    "errFailed": "Nie udało się zalogować. Spróbuj ponownie lub wybierz inny sposób"
+    "errNetwork": "Nie udało się wysłać. Sprawdź internet i spróbuj ponownie"
   },
   "login": {
     "title": "Zaloguj się lub załóż konto",
@@ -49,7 +48,6 @@
     "telegram": "Kontynuuj z Telegramem",
     "email": "Zaloguj się e-mailem",
     "legal": "Kontynuując, akceptujesz <terms>regulamin</terms> i <privacy>politykę prywatności</privacy>.",
-    "language": "Język",
     "emailTitle": "E-mail",
     "emailLabel": "Twój e-mail",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Szukaj osób",
     "zoomIn": "Przybliż",
     "zoomOut": "Oddal",
-    "fit": "Wpasuj sieć",
     "stats": {
       "canHelp": "Zamiary sieci",
       "peopleLabel": "Osoby w Twojej sieci",
@@ -160,11 +157,7 @@
       "peopleShort_many": "{{count}} osób",
       "peopleShort_one": "{{count}} osoba",
       "peopleShort_other": "{{count}} osoby",
-      "empty": "Zacznij budować swoją sieć, zapraszając znajomych i przyjaciół. Sieć rośnie, gdy każdy robi to samo.",
-      "summary_few": "Twoja sieć: {{people}} uczestników, zamiary {{amount}}",
-      "summary_many": "Twoja sieć: {{people}} uczestników, zamiary {{amount}}",
-      "summary_one": "Twoja sieć: {{people}} uczestnik, zamiary {{amount}}",
-      "summary_other": "Twoja sieć: {{people}} uczestnika, zamiary {{amount}}"
+      "empty": "Zacznij budować swoją sieć, zapraszając znajomych i przyjaciół. Sieć rośnie, gdy każdy robi to samo."
     },
     "rings": {
       "short1": "1.",
@@ -183,8 +176,6 @@
     },
     "feed": {
       "title": "Kanał",
-      "today": "Dzisiaj",
-      "earlier": "Wcześniej",
       "groupNeeds": "Czekają na Ciebie",
       "groupMine": "Twoje potrzeby",
       "groupHelping": "Potrzeby, w których bierzesz udział",
@@ -234,14 +225,8 @@
       "consentSent": "Zgoda wysłana. {{name}} wkrótce potwierdzi znajomość."
     },
     "start": {
-      "lead": "Twoja sieć zaczyna się od Ciebie.",
-      "body": "Wiadomość o potrzebie idzie po potwierdzonych uściskach dłoni: gdy nikogo obok nie ma, sygnał nie ma dokąd iść.",
-      "step2": "Pierwsza osoba",
-      "step2Sub": "Wyślij link albo pokaż kod QR",
       "step2Waiting": "Zgłoszenie wysłane, czekamy na potwierdzenie",
-      "intention": "Mój zamiar",
-      "intentionSub": "Kwota, którą możesz podać, gdy ktoś ze znajomych zgłosi potrzebę.",
-      "setIntention": "Ustaw kwotę"
+      "intentionSub": "Kwota, którą możesz podać, gdy ktoś ze znajomych zgłosi potrzebę."
     },
     "acquaint": {
       "sub": "Prosi, żeby potwierdzić, że się znacie",
@@ -254,21 +239,12 @@
       "errExpired": "To zgłoszenie wygasło: było ważne 24 godziny."
     },
     "milestone": {
-      "firstTitle": "1. uścisk dłoni",
       "firstBody": "Teraz wiadomość o Twojej potrzebie może dotrzeć do pierwszej osoby, a przez nią — dalej.",
       "ok": "Super",
       "unlockedBody": "Masz już wystarczająco dużo osób w pierwszym uścisku dłoni i w sieci. Gdy zajdzie potrzeba, otwórz kartę „{{tab}}”: wiadomość pójdzie przez uściski dłoni.",
       "firstNeedBody": "Wiadomość o Twojej potrzebie idzie po uściskach dłoni, od najbliższych do dalszych. Kto zdecyduje się wziąć udział, pojawi się na stronie potrzeby i w czacie uczestników.",
       "firstPartBody": "Zgłosiłeś udział. Co i jak robić dalej, ustalasz bezpośrednio z autorem potrzeby, w czacie uczestników.",
-      "confirmedTitle": "Połączenie potwierdzone.",
-      "seeNetwork": "Zobacz sieć",
-      "inviteTitle": "Sieć rośnie dzięki osobom, które znasz osobiście.",
-      "inviteBody": "Wyślij zaproszenie tym, na których Ci zależy.",
-      "confirmedBody_few": "Teraz masz własną sieć, a Ty jesteś w jej centrum. Są w niej już {{count}} osoby.",
-      "confirmedBody_many": "Teraz masz własną sieć, a Ty jesteś w jej centrum. Jest w niej już {{count}} osób.",
-      "confirmedBody_one": "Teraz masz własną sieć, a Ty jesteś w jej centrum. Jest w niej już {{count}} osoba.",
-      "confirmedBody_other": "Teraz masz własną sieć, a Ty jesteś w jej centrum. Jest w niej już {{count}} osoby.",
-      "confirmedBodyNoCount": "Teraz masz własną sieć, a Ty jesteś w jej centrum."
+      "confirmedTitle": "Połączenie potwierdzone."
     },
     "feedExpand": "Rozwiń kanał",
     "feedCollapse": "Zwiń kanał",
@@ -320,15 +296,12 @@
     "all": "Wszyscy · {{count}}",
     "confirm": "Potwierdź, że się znacie",
     "inCircle": "{{count}} w sieci tej osoby",
-    "noneYet": "W sieci tej osoby na razie tylko Ty",
-    "brought": "Jeszcze {{count}} w sieci tej osoby",
     "via": "przez {{path}}",
     "empty": "Na razie nikogo",
     "notFound": "Nikogo nie znaleziono",
     "sort": "Kolejność",
     "sortRecent": "Najnowsi",
     "sortName": "Imię",
-    "sortIntention": "Zamiar",
     "sortBrought": "Nowi dla Ciebie",
     "foundElsewhere": "Nikt o tym imieniu w tym uścisku dłoni. Znaleziono w innych:",
     "alsoElsewhere": "Także w innych uściskach dłoni",
@@ -417,9 +390,6 @@
     "publicWarning": "Strona potrzeby jest publiczna: imię, kwota i suma zamiarów są widoczne dla wszystkich. Kto otworzy link, może wysłać Ci zgłoszenie znajomości.",
     "closeTitle": "Zamknąć potrzebę?",
     "closeBody": "Zgłoszono {{current}} z {{goal}}.",
-    "payTitle": "Zaznaczyć, że otrzymałeś pieniądze od {{name}}?",
-    "payYes": "Zaznacz",
-    "payUndoTitle": "Zdjąć zaznaczenie otrzymania od {{name}}?",
     "suspended": "Potrzeba wstrzymana",
     "suspendedReason": "Powód: {{reason}}",
     "writeSupport": "Napisz do wsparcia",
@@ -437,10 +407,6 @@
     "goalReached": "Zamiary osiągnęły potrzebną kwotę",
     "pastCrumb": "Aktywność",
     "chatLabel": "Czat uczestników",
-    "openTitle": "Otwarte",
-    "openEmpty": "Nie ma otwartych potrzeb",
-    "roleYours": "Twoja potrzeba",
-    "roleJoined": "Bierzesz udział",
     "stageAmount": "Kwota",
     "stageAmountNamed": "Kwota podana",
     "stageChat": "Czat",
@@ -460,7 +426,6 @@
     "unmarkedOne": "Zaznaczenie dla {{name}} usunięte",
     "markedMany": "Zaznaczono jako otrzymane: {{n}}",
     "undo": "Cofnij",
-    "markError": "Nie udało się zapisać. Spróbuj ponownie.",
     "paidToggle": "Otrzymano od {{name}}",
     "allReceived": "Wszystko otrzymane · {{sum}}",
     "shareNext": "Przekaż tę potrzebę innym, którzy znają jej autora.",
@@ -601,7 +566,6 @@
     "linkTextPlaceholder": "Tekst linku",
     "insert": "Wstaw",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Nie udało się wgrać",
     "emptyBody": "Na razie zapytaj asystenta o uściski dłoni, potrzeby i udział.",
     "askAssistant": "Zapytaj asystenta"
   },
@@ -695,8 +659,6 @@
     "toCircle": "Do sieci",
     "connected": "Ty i {{name}} się znacie.",
     "failed": "Nie udało się wysłać zgłoszenia. Spróbuj jeszcze raz.",
-    "deadTitle": "Ten link już nie działa",
-    "deadText": "Zaproszenie zostało użyte albo ta osoba usunęła konto. Poproś o nowy link albo pokaż swój kod QR przy spotkaniu.",
     "openApp": "Otwórz aplikację",
     "signIn": "Zaloguj się",
     "ownTitle": "To Twój link",
@@ -826,11 +788,6 @@
       "web": "W przeglądarce"
     },
     "figures": {
-      "net": {
-        "you": "Ty",
-        "chatTitle": "Czat uczestników",
-        "aria": "Schemat sieci"
-      },
       "orbit": {
         "you": "Ty",
         "pills": [
@@ -879,11 +836,7 @@
           "Kwiecień",
           "Maj",
           "Czerwiec"
-        ],
-        "each": "każdy wkłada udział",
-        "onTable": "udziały na stole",
-        "takes": "zabiera {{name}}",
-        "aria": "Stół hui"
+        ]
       },
       "cast": {
         "author": "Nadawca",
@@ -1210,7 +1163,6 @@
   },
   "sos": {
     "headline": "{{name}} zgłasza potrzebę",
-    "ofGoal": "z {{amount}}",
     "reported": "Zgłoszono {{amount}}",
     "needed": "Potrzeba {{amount}}",
     "peopleLine": "Uczestnicy: {{count}} · pieniądze przekazuje się bezpośrednio, nie przez serwis",
@@ -1347,12 +1299,6 @@
     "lonely_other": "Na razie nikt nie doszedł od: {{names}}. Gdy Twoi ludzie przyprowadzą swoich, wiadomość dostanie więcej osób."
   },
   "intro": {
-    "figure": {
-      "you": "Ty",
-      "amount": "300 $",
-      "chatTitle": "Czat uczestników",
-      "aria": "Schemat sieci"
-    },
     "seed": {
       "failed": "Nie udało się zapisać. Sprawdź internet i spróbuj jeszcze raz.",
       "connected": "{{name}} jest Twoim 1. uściskiem dłoni.",

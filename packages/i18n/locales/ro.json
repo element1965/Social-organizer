@@ -38,8 +38,7 @@
     "errRateLimit": "Prea multe încercări de conectare. Încearcă din nou mai târziu",
     "errTooSoon": "Poți cere un cod nou în {{sec}} s",
     "errUnavailable": "Acum nu se pot trimite e-mailuri. Alege altă metodă",
-    "errNetwork": "Trimiterea a eșuat. Verifică conexiunea și încearcă din nou",
-    "errFailed": "Conectarea a eșuat. Încearcă din nou sau alege altă metodă"
+    "errNetwork": "Trimiterea a eșuat. Verifică conexiunea și încearcă din nou"
   },
   "login": {
     "title": "Conectează-te sau creează un cont",
@@ -49,7 +48,6 @@
     "telegram": "Continuă cu Telegram",
     "email": "Conectează-te cu e-mail",
     "legal": "Continuând, accepți <terms>condițiile</terms> și <privacy>politica de confidențialitate</privacy>.",
-    "language": "Limbă",
     "emailTitle": "E-mail",
     "emailLabel": "E-mailul tău",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Caută oameni",
     "zoomIn": "Mărește",
     "zoomOut": "Micșorează",
-    "fit": "Încadrează rețeaua",
     "stats": {
       "canHelp": "Intențiile rețelei",
       "peopleLabel": "Persoane din rețeaua ta",
@@ -158,10 +155,7 @@
       "peopleShort_few": "{{count}} persoane",
       "peopleShort_one": "{{count}} persoană",
       "peopleShort_other": "{{count}} de persoane",
-      "empty": "Începe să-ți construiești rețeaua invitându-ți cunoscuții și prietenii. Rețeaua crește când fiecare face la fel.",
-      "summary_few": "Rețeaua ta: {{people}} participanți, intenții {{amount}}",
-      "summary_one": "Rețeaua ta: {{people}} participant, intenții {{amount}}",
-      "summary_other": "Rețeaua ta: {{people}} de participanți, intenții {{amount}}"
+      "empty": "Începe să-ți construiești rețeaua invitându-ți cunoscuții și prietenii. Rețeaua crește când fiecare face la fel."
     },
     "rings": {
       "short1": "prima",
@@ -180,8 +174,6 @@
     },
     "feed": {
       "title": "Flux",
-      "today": "Astăzi",
-      "earlier": "Mai devreme",
       "groupNeeds": "Te așteaptă",
       "groupMine": "Nevoile tale",
       "groupHelping": "Nevoi la care participi",
@@ -230,14 +222,8 @@
       "consentSent": "Acordul a fost trimis. {{name}} va confirma în curând cunoștința."
     },
     "start": {
-      "lead": "Rețeaua ta începe cu tine.",
-      "body": "Mesajul despre o nevoie merge pe strângerile de mână confirmate: dacă nu e nimeni aproape, semnalul nu are unde să ajungă.",
-      "step2": "Prima persoană",
-      "step2Sub": "Trimite linkul sau arată codul QR",
       "step2Waiting": "Cerere trimisă, se așteaptă confirmarea",
-      "intention": "Intenția mea",
-      "intentionSub": "Suma pe care ești gata să o spui când cineva cunoscut anunță o nevoie.",
-      "setIntention": "Setează suma"
+      "intentionSub": "Suma pe care ești gata să o spui când cineva cunoscut anunță o nevoie."
     },
     "acquaint": {
       "sub": "Îți cere să confirmi că vă cunoașteți",
@@ -250,20 +236,12 @@
       "errExpired": "Cererea a expirat: a fost valabilă 24 de ore."
     },
     "milestone": {
-      "firstTitle": "Prima strângere de mână",
       "firstBody": "Acum mesajul despre nevoia ta poate ajunge la prima persoană și, prin ea, mai departe.",
       "ok": "Grozav",
       "unlockedBody": "Ai destui oameni în prima strângere de mână și în rețeaua ta. Când ai nevoie, deschide fila „{{tab}}”: mesajul va merge din strângere de mână în strângere de mână.",
       "firstNeedBody": "Mesajul despre nevoia ta merge pe strângeri de mână, de la cei mai apropiați la cei mai îndepărtați. Cine hotărăște să participe apare pe pagina nevoii și în chatul participanților.",
       "firstPartBody": "Ai anunțat participarea. Ce faci mai departe și cum, stabilești direct cu autorul, în chatul participanților.",
-      "confirmedTitle": "Legătură confirmată.",
-      "seeNetwork": "Vezi rețeaua",
-      "inviteTitle": "Rețeaua crește prin oamenii pe care îi cunoști personal.",
-      "inviteBody": "Trimite o invitație celor la care ții.",
-      "confirmedBody_few": "Acum ai propria rețea, iar tu ești în centrul ei. Are deja {{count}} oameni.",
-      "confirmedBody_one": "Acum ai propria rețea, iar tu ești în centrul ei. Are deja {{count}} om.",
-      "confirmedBody_other": "Acum ai propria rețea, iar tu ești în centrul ei. Are deja {{count}} de oameni.",
-      "confirmedBodyNoCount": "Acum ai propria rețea, iar tu ești în centrul ei."
+      "confirmedTitle": "Legătură confirmată."
     },
     "feedExpand": "Extinde fluxul",
     "feedCollapse": "Restrânge fluxul",
@@ -313,15 +291,12 @@
     "all": "Toți · {{count}}",
     "confirm": "Confirmă că vă cunoașteți",
     "inCircle": "{{count}} în rețeaua acestei persoane",
-    "noneYet": "În rețeaua acestei persoane deocamdată ești doar tu",
-    "brought": "Încă {{count}} în rețeaua acestei persoane",
     "via": "prin {{path}}",
     "empty": "Nimeni încă",
     "notFound": "Nu am găsit pe nimeni",
     "sort": "Ordine",
     "sortRecent": "Recenți",
     "sortName": "Nume",
-    "sortIntention": "Intenție",
     "sortBrought": "Noi pentru tine",
     "foundElsewhere": "Nimeni cu acest nume în această strângere de mână. Găsiți în altele:",
     "alsoElsewhere": "Și în alte strângeri de mână",
@@ -410,9 +385,6 @@
     "publicWarning": "Pagina nevoii e publică: numele, suma și totalul intențiilor sunt vizibile pentru toți. Cine deschide linkul îți poate trimite o cerere de conexiune.",
     "closeTitle": "Închizi nevoia?",
     "closeBody": "Declarat {{current}} din {{goal}}.",
-    "payTitle": "Marchezi că ai primit bani de la {{name}}?",
-    "payYes": "Marchează",
-    "payUndoTitle": "Scoți marcajul de primire pentru {{name}}?",
     "suspended": "Nevoie în pauză",
     "suspendedReason": "Motiv: {{reason}}",
     "writeSupport": "Scrie la suport",
@@ -430,10 +402,6 @@
     "goalReached": "Intențiile au atins suma necesară",
     "pastCrumb": "Activitate",
     "chatLabel": "Chatul participanților",
-    "openTitle": "Deschise",
-    "openEmpty": "Nicio nevoie deschisă",
-    "roleYours": "Nevoia ta",
-    "roleJoined": "Participi",
     "stageAmount": "Sumă",
     "stageAmountNamed": "Sumă indicată",
     "stageChat": "Chat",
@@ -453,7 +421,6 @@
     "unmarkedOne": "Marcaj eliminat pentru {{name}}",
     "markedMany": "Marcate ca primite: {{n}}",
     "undo": "Anulează",
-    "markError": "Marcajul nu a fost salvat. Încearcă din nou.",
     "paidToggle": "Primit de la {{name}}",
     "allReceived": "Totul primit · {{sum}}",
     "shareNext": "Trimite această nevoie și altora care îl cunosc pe autor.",
@@ -594,7 +561,6 @@
     "linkTextPlaceholder": "Textul linkului",
     "insert": "Inserează",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Încărcarea a eșuat",
     "emptyBody": "Între timp, întreabă asistentul despre strângeri de mână, nevoi și participare.",
     "askAssistant": "Întreabă asistentul"
   },
@@ -688,8 +654,6 @@
     "toCircle": "În rețea",
     "connected": "Tu și {{name}} vă cunoașteți.",
     "failed": "Nu am putut trimite cererea. Încearcă din nou.",
-    "deadTitle": "Linkul acesta nu mai funcționează",
-    "deadText": "Invitația a fost folosită sau persoana și-a șters contul. Cere un link nou sau arată-ți QR-ul când vă întâlniți.",
     "openApp": "Deschide aplicația",
     "signIn": "Conectează-te",
     "ownTitle": "Acesta e linkul tău",
@@ -817,11 +781,6 @@
       "web": "În browser"
     },
     "figures": {
-      "net": {
-        "you": "Tu",
-        "chatTitle": "Chatul participanților",
-        "aria": "Schema rețelei"
-      },
       "orbit": {
         "you": "Tu",
         "pills": [
@@ -870,11 +829,7 @@
           "Aprilie",
           "Mai",
           "Iunie"
-        ],
-        "each": "fiecare pune o parte",
-        "onTable": "părțile de pe masă",
-        "takes": "le ia {{name}}",
-        "aria": "Masa hui"
+        ]
       },
       "cast": {
         "author": "Expeditor",
@@ -1201,7 +1156,6 @@
   },
   "sos": {
     "headline": "{{name}} anunță o nevoie",
-    "ofGoal": "din {{amount}}",
     "reported": "{{amount}} declarat",
     "needed": "{{amount}} necesar",
     "peopleLine": "Participanți: {{count}} · banii se predau direct, nu prin serviciu",
@@ -1335,12 +1289,6 @@
     "lonely_other": "{{names}} nu au adus încă pe nimeni. Când oamenii tăi îi aduc pe ai lor, mesajul ajunge la mai mulți."
   },
   "intro": {
-    "figure": {
-      "you": "Tu",
-      "amount": "300 $",
-      "chatTitle": "Chatul participanților",
-      "aria": "Schema rețelei"
-    },
     "seed": {
       "failed": "Nu s-a putut salva. Verifică conexiunea și încearcă din nou.",
       "connected": "{{name}} e prima ta strângere de mână.",
