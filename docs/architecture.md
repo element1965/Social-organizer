@@ -154,7 +154,7 @@ The [router registry](../apps/api/src/routers/index.ts) mounts 21 routers.
 
 ## BullMQ Workers
 
-The jobs that run on a clock share one queue, `scheduled-jobs`, and one worker (`SCHEDULED_JOBS` in `workers/index.ts`, up to four different jobs side by side, a job never overlaps itself). Two more workers take work on event: `telegram-broadcast` and `response-digest`. Each worker keeps a Redis connection that asks for work all day, so a queue per job cost most of the Redis traffic. On start the server removes the queues the jobs had to themselves before.
+The jobs that run on a clock share one queue, `scheduled-jobs`, and one worker (`SCHEDULED_JOBS` in `workers/index.ts`; different jobs run side by side, a job never overlaps itself). Two more workers take work on event: `telegram-broadcast` and `response-digest`. Each worker keeps a Redis connection that asks for work all day, so a queue per job cost most of the Redis traffic. Schedules are created 3 minutes after the start, when the process of the previous deploy is surely gone, and the queues the jobs had to themselves before are removed after 10 minutes, when the start has proved healthy.
 
 | Worker | Description | Schedule |
 |--------|-------------|----------|
@@ -165,7 +165,7 @@ The jobs that run on a clock share one queue, `scheduled-jobs`, and one worker (
 | `cycle-renewal-reminder` | Send `CYCLE_RENEWAL_REMINDER` to subscribers 3 days before next cycle (in-app + TG + push) | Every hour |
 | `expire-notifications` | Expired notifications (24h) → EXPIRED; old ones are deleted after 7 days, except request entries of a Need that is still open (they are the record of who was already told). The same job deletes sign-in codes older than a day | Every hour |
 | `tg-broadcast` | Send Telegram bot messages in rate-limited batches (25/sec) | On event |
-| `scheduled-post` | Send scheduled broadcast posts at their planned time | Every minute |
+| `scheduled-post` | Send scheduled broadcast posts at their planned time. A photo or video post cut off by a restart goes on after 10 quiet minutes with the people who did not get it | Every minute |
 | `auto-chain` | Drip campaign: send chain messages based on user registration date + day offset. Skills reminders (sortOrder ≥ 100) and messages whose button leads to `/matches`, `/skills`, `/needs` are skipped in the MVP; scheduled posts with such a button are cancelled | Every 30 min |
 | `cleanup-blocked-pending` | Remove users who blocked the bot from pending connections via TG getChat API | Every hour |
 | `inactive-account-cleanup` | Accounts with no authenticated activity for 2 years (`lastSeen`, else `createdAt`; admins, AUTHOR/DEVELOPER and deleted users excluded) get notices 30 and 7 days ahead (Telegram, push, e-mail; stage in `users.inactivityStage`), then are deleted with the same logic as `user.delete` (`services/account-deletion.service.ts`). Any activity (authenticated request, sign-in/refresh/link code, bot interaction — `services/activity.service.ts` `touchUser`) resets the stage. Deletion always comes ≥ 7 days after the second notice; undelivered notices do not block it (counted in the log). Also exempt: `CLUSTER_ROOT_OVERRIDE` accounts and authors of an ACTIVE/BLOCKED collection with another person's pledge. Max 300 users per stage per run. Without Redis it runs on an in-process timer (first run 5 min after start, then every 24 h); a Postgres advisory lock keeps it to one run at a time. Check: `pnpm --filter @so/api exec tsx scripts/check-inactive-cleanup.ts` (local DB only) | Daily |

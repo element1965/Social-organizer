@@ -14,14 +14,20 @@ import { tgEscape } from '../services/tg-html.js';
 
 /** A post interrupted longer ago than this is not continued: late news is worse than none. */
 const RESUME_MS = 24 * 60 * 60 * 1000;
+/** Kept in `errorMessage` while a photo or video post is going out. Only a post that carries it can be continued. */
+const SENDING = 'sending';
+/** The sender touches the post this often, and a post nobody touched for the longer time has lost its sender. */
+const TOUCH_MS = 30 * 1000;
+const SENDER_LOST_MS = 10 * 60 * 1000;
 
 /**
  * Every minute: find PENDING ScheduledPosts where scheduledAt <= now,
  * atomically set status=SENT, broadcast to all TG users with translation.
  *
  * A photo or video post goes out one by one and each person is written down right after their message. If the
- * server restarts in the middle, the post is SENT with no `sentCount` yet: the next run goes on with the people
- * who are not written down. Text posts are not resumed: their messages may already wait in the queue.
+ * server restarts in the middle, the post keeps its SENDING mark: ten quiet minutes later a run goes on with the
+ * people who are not written down. Two processes can overlap during a deploy, so a post somebody may still be
+ * sending is left alone. Text posts are not resumed: their messages may already wait in the queue.
  */
 export async function processScheduledPost(_job: Job): Promise<void> {
   const db = getDb();
@@ -32,7 +38,10 @@ export async function processScheduledPost(_job: Job): Promise<void> {
     where: {
       OR: [
         { status: 'PENDING', scheduledAt: { lte: now } },
-        { status: 'SENT', sentCount: null, mediaType: { not: 'text' }, sentAt: { gte: new Date(now.getTime() - RESUME_MS) } },
+        {
+          status: 'SENT', errorMessage: SENDING, sentAt: { gte: new Date(now.getTime() - RESUME_MS) },
+          updatedAt: { lt: new Date(now.getTime() - SENDER_LOST_MS) },
+        },
       ],
     },
   });
@@ -49,14 +58,25 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       continue;
     }
 
-    // Atomically claim the post (prevent double-send)
-    if (!resumed) {
-      const updated = await db.scheduledPost.updateMany({
-        where: { id: post.id, status: 'PENDING' },
-        data: { status: 'SENT', sentAt: now },
-      });
-      if (updated.count === 0) continue; // Already claimed by another instance
-    }
+    // Atomically claim the post (prevent double-send). Every write moves `updatedAt`, so of two runs that saw the
+    // same lost post only one continues it
+    const claimed = resumed
+      ? await db.scheduledPost.updateMany({
+          where: { id: post.id, status: 'SENT', errorMessage: SENDING, updatedAt: post.updatedAt },
+          data: { errorMessage: SENDING },
+        })
+      : await db.scheduledPost.updateMany({
+          where: { id: post.id, status: 'PENDING' },
+          data: { status: 'SENT', sentAt: now, errorMessage: post.mediaType === 'text' ? null : SENDING },
+        });
+    if (claimed.count === 0) continue; // Already claimed by another instance
+
+    let touchedAt = Date.now();
+    const touch = async () => {
+      if (post.mediaType === 'text' || Date.now() - touchedAt < TOUCH_MS) return;
+      touchedAt = Date.now();
+      await db.scheduledPost.update({ where: { id: post.id }, data: { errorMessage: SENDING } });
+    };
 
     try {
       // Get all TG users
@@ -72,7 +92,7 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       if (tgAccounts.length === 0) {
         await db.scheduledPost.update({
           where: { id: post.id },
-          data: { sentCount: 0 },
+          data: { sentCount: 0, errorMessage: null },
         });
         continue;
       }
@@ -88,6 +108,7 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       const translatedTexts = new Map<string, string>();
       const translatedButtons = new Map<string, string>();
       for (const lang of byLang.keys()) {
+        await touch();
         try {
           translatedTexts.set(lang, await translateWithCache(post.text, lang));
         } catch {
@@ -135,6 +156,7 @@ export async function processScheduledPost(_job: Job): Promise<void> {
         sent = served.size;
         const waiting = tgAccounts.filter((acc) => !served.has(acc.userId));
         for (const [i, acc] of waiting.entries()) {
+          await touch();
           const lang = acc.user?.language || 'en';
           const outcome = await sendTelegramPostOutcome(
             acc.platformId,
@@ -152,7 +174,7 @@ export async function processScheduledPost(_job: Job): Promise<void> {
 
       await db.scheduledPost.update({
         where: { id: post.id },
-        data: { sentCount: sent },
+        data: { sentCount: sent, errorMessage: null },
       });
 
       const blocked = blockedCounter.count;

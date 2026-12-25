@@ -73,7 +73,7 @@ export async function removeBlockedUser(chatId: string | number): Promise<Remove
         // No invitees — full delete with no traces, by the same steps as the person's own deletion: Needs they
         // took part in are locked and their goals recounted
         const { deleteUserAccount } = await import('./account-deletion.service.js');
-        if (!(await deleteUserAccount(db, userId))) return null;
+        if (!(await deleteUserAccount(db, userId, { quiet: true }))) return null;
         console.log(`[TG Bot] Hard-deleted blocked user ${platformId} (${user?.name}, userId: ${userId})`);
       }
 

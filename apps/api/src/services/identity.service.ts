@@ -3,7 +3,7 @@ import type { SupportedLanguage } from '@so/i18n';
 import { createUserWithReferralSlug } from './referral-slug.service.js';
 import { Prisma, type PrismaClient } from '@so/db';
 import { DEFAULT_INTENTION_AMOUNT } from '@so/shared';
-import { returnToAccount } from './account-restore.service.js';
+import { isDeletedByOwner, returnToAccount } from './account-restore.service.js';
 import { isUploadedAvatar } from './avatar.service.js';
 import { markEmailProvenFirstTime } from './email-proof.service.js';
 import { sessionClockDate } from './session-clock.js';
@@ -73,12 +73,15 @@ async function resolveOnce(db: PrismaClient, id: ExternalIdentity): Promise<{ us
   // 2. Same e-mail already has an account
   if (email) {
     const existing = await db.user.findUnique({ where: { email }, omit: { passwordHash: false } });
+    // Attach only when the existing account's e-mail is proven too
+    // (or it never had a password, i.e. it came from a verified provider).
+    // An e-mail typed at password sign-up was never checked: the person signs in
+    // the old way (e-mail code) and links the methods in Settings. Checked first, so that
+    // somebody else's sign-in cannot wake and rename a muted account.
+    if (existing && !existing.emailVerifiedAt && existing.passwordHash && !(await isDeletedByOwner(db, existing))) {
+      throw new AccountExistsError(email);
+    }
     if (existing && (await returnToAccount(db, existing.id, { name: id.name, photoUrl: id.photoUrl })) !== 'released') {
-      // Attach only when the existing account's e-mail is proven too
-      // (or it never had a password, i.e. it came from a verified provider).
-      // An e-mail typed at password sign-up was never checked: the person signs in
-      // the old way (e-mail code) and links the methods in Settings.
-      if (!existing.emailVerifiedAt && existing.passwordHash) throw new AccountExistsError(email);
       await db.platformAccount.create({
         data: { userId: existing.id, platform: id.platform, platformId: id.platformId, accessToken: id.accessToken ?? null },
       });

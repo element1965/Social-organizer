@@ -261,14 +261,15 @@ async function start() {
       try {
         const url = await getTelegramFileUrl(fileId);
         if (!url) return reply.status(404).send({ error: 'File not found' });
-        const response = await fetch(url, { signal: AbortSignal.timeout(10 * MINUTE) });
+        // Without compression, so that the size below is the size of what is passed on
+        const response = await fetch(url, { headers: { 'Accept-Encoding': 'identity' }, signal: AbortSignal.timeout(10 * MINUTE) });
         const size = Number(response.headers.get('content-length')) || 0;
         if (!response.ok || !response.body || size > MAX_MEDIA_BYTES) {
           await response.body?.cancel().catch(() => {});
           return reply.status(response.ok ? 413 : response.status).send({ error: 'Upstream error' });
         }
         reply.header('Content-Type', response.headers.get('content-type') || 'application/octet-stream');
-        if (size > 0) reply.header('Content-Length', size);
+        if (size > 0 && !response.headers.get('content-encoding')) reply.header('Content-Length', size);
         reply.header('Cache-Control', 'public, max-age=604800'); // 7 days
         // Passed on as it arrives: a whole file in memory for each viewer could fill the process
         return reply.send(Readable.fromWeb(response.body as import('node:stream/web').ReadableStream));

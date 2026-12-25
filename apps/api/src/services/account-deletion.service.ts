@@ -36,11 +36,12 @@ export async function clearSignInData(tx: Prisma.TransactionClient, userId: stri
  *
  * `guard` runs before any deletion writes, under the user row lock, so a final
  * eligibility check cannot race with a concurrent sign-in. The user-initiated path passes none.
+ * `quiet` tells the inviter nothing: they hear about people who left, not about the bot's clean-up.
  */
 export async function deleteUserAccount(
   db: PrismaClient,
   userId: string,
-  opts: { guard?: (tx: Prisma.TransactionClient) => Promise<boolean> } = {},
+  opts: { guard?: (tx: Prisma.TransactionClient) => Promise<boolean>; quiet?: boolean } = {},
 ): Promise<{ mode: 'hard' | 'soft' } | null> {
   // Capture user info before deletion
   const deletingUser = await db.user.findUnique({
@@ -180,7 +181,7 @@ export async function deleteUserAccount(
   }
 
   // Notify inviter that user from their first circle has been deleted
-  if (inviteLink?.inviterId && deletingUser.name) {
+  if (!opts.quiet && inviteLink?.inviterId && deletingUser.name) {
     sendUserDeletedNotification(db, inviteLink.inviterId, deletingUser.name, userId)
       .catch((err) => console.error('[UserDelete] Failed to notify inviter:', err));
   }

@@ -3,6 +3,13 @@ import { countConnections } from './connection-request.service.js';
 import { invalidateGraph } from './graph-cache.service.js';
 import { clearSignInData } from './account-deletion.service.js';
 
+interface DeletedAccount { id: string; deletedAt: Date | null; monthlyBudget: number | null }
+
+/** True for an account its owner deleted, false for a working one and for one the bot muted (see below). */
+export async function isDeletedByOwner(db: PrismaClient, user: DeletedAccount): Promise<boolean> {
+  return !!user.deletedAt && !user.monthlyBudget && (await countConnections(db, user.id)) === 0;
+}
+
 /**
  * Bring back an account the Telegram bot muted.
  *
@@ -20,9 +27,8 @@ export async function restoreMutedAccount(
   userId: string,
   profile: { name?: string | null; photoUrl?: string | null } = {},
 ): Promise<boolean> {
-  const user = await db.user.findUnique({ where: { id: userId }, select: { deletedAt: true, name: true, photoUrl: true, monthlyBudget: true } });
-  if (!user?.deletedAt) return false;
-  if (!user.monthlyBudget && (await countConnections(db, userId)) === 0) return false;
+  const user = await db.user.findUnique({ where: { id: userId }, select: { id: true, deletedAt: true, name: true, photoUrl: true, monthlyBudget: true } });
+  if (!user?.deletedAt || (await isDeletedByOwner(db, user))) return false;
 
   const name = profile.name?.trim() || (user.name && user.name !== 'Deleted user' ? user.name : 'User');
   await db.user.update({

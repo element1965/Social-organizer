@@ -132,6 +132,31 @@ describe('a person who blocked the bot', () => {
     expect(await signInTelegramUser(db, { id: 9103, first_name: 'Inviter' } as never, 'token')).toEqual({ userId: inviter, isNew: false });
     expect(await db.user.findUniqueOrThrow({ where: { id: inviter } })).toMatchObject({ deletedAt: null, name: 'Inviter' });
   });
+
+  it('is removed without telling the inviter that they deleted their account', async () => {
+    const inviter = await person('blk-host');
+    const guest = await person('blk-quiet');
+    await db.inviteLink.create({ data: { token: 'blk-quiet', inviterId: inviter, usedById: guest, usedAt: new Date() } });
+    await telegramOf(inviter, '9104');
+    await telegramOf(guest, '9105');
+    await removeBlockedUser('9105');
+    expect(await db.user.count({ where: { id: guest } })).toBe(0);
+    // The person's own deletion still tells the inviter
+    const leaving = await person('blk-leaving');
+    await db.inviteLink.create({ data: { token: 'blk-leaving', inviterId: inviter, usedById: leaving, usedAt: new Date() } });
+    await deleteUserAccount(db, leaving);
+    await vi.waitFor(() => expect(sentTo('9104')).toHaveLength(1));
+    expect(sentTo('9104')[0]!.text).toContain('blk-leaving');
+  });
+
+  it('is not woken or renamed by a stranger who owns the unproven e-mail', async () => {
+    const muted = await person('blk-unproven', { email: 'unproven@test.local', passwordHash: 'x', deletedAt: new Date(), name: 'Deleted user' });
+    await expect(resolveExternalIdentity(db, { platform: 'GOOGLE', platformId: 'unproven-g', verifiedEmail: 'unproven@test.local', name: 'Stranger' }))
+      .rejects.toThrow();
+    const row = await db.user.findUniqueOrThrow({ where: { id: muted } });
+    expect(row.name).toBe('Deleted user');
+    expect(row.deletedAt).not.toBeNull();
+  });
 });
 
 describe('profile photo', () => {
@@ -216,18 +241,30 @@ describe('mailings', () => {
     await telegramOf(done, '9301');
     await telegramOf(waiting, '9302');
     await telegramOf(deleted, '9303');
-    const post = await db.scheduledPost.create({
-      data: { text: 'Hello', mediaType: 'photo', mediaFileId: 'file', scheduledAt: new Date(), status: 'SENT', sentAt: new Date(), createdById: done },
-    });
+    const interrupted = { text: 'Hello', mediaType: 'photo', mediaFileId: 'file', scheduledAt: new Date(), status: 'SENT' as const, sentAt: new Date(), createdById: done };
+    const post = await db.scheduledPost.create({ data: { ...interrupted, errorMessage: 'sending' } });
     await db.scheduledPostDelivery.create({ data: { postId: post.id, userId: done } });
+    // Cut off by a version that wrote nobody down until the end: it cannot be continued without second copies
+    const old = await db.scheduledPost.create({ data: interrupted });
+    const quietFor = (minutes: number) => db.$executeRaw`
+      UPDATE scheduled_posts SET "updatedAt" = "updatedAt" - make_interval(mins => ${minutes}::int) WHERE "id" IN (${post.id}, ${old.id})`;
 
+    // Somebody touched it two minutes ago: another process may still be sending
+    await quietFor(2);
+    await processScheduledPost({} as Job);
+    expect(telegram).not.toHaveBeenCalled();
+
+    await quietFor(20);
     await processScheduledPost({} as Job);
     expect(sentTo('9301')).toHaveLength(0);
     expect(sentTo('9302')).toHaveLength(1);
     expect(sentTo('9303')).toHaveLength(0);
-    expect((await db.scheduledPost.findUniqueOrThrow({ where: { id: post.id } })).sentCount).toBeGreaterThanOrEqual(2);
+    const finished = await db.scheduledPost.findUniqueOrThrow({ where: { id: post.id } });
+    expect(finished.sentCount).toBeGreaterThanOrEqual(2);
+    expect(finished.errorMessage).toBeNull();
 
     telegram.mockClear();
+    await quietFor(20);
     await processScheduledPost({} as Job);
     expect(sentTo('9302')).toHaveLength(0);
   }, 20_000);

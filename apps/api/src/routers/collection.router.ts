@@ -167,7 +167,10 @@ export const collectionRouter = router({
         await notify().catch((err) => {
           console.error('[collection.create] first wave failed, one more try in a minute:', err);
           setTimeout(() => {
-            notify().catch((again) => console.error('[collection.create] first wave failed twice:', again));
+            // Only when nobody was told: a wave cut off half-way must not spend its whole budget again
+            ctx.db.collection.count({ where: { id: collection.id, status: 'ACTIVE', notifications: { none: {} } } })
+              .then((untold) => (untold ? notify() : undefined))
+              .catch((again) => console.error('[collection.create] first wave failed twice:', again));
           }, 60_000).unref();
         });
       }

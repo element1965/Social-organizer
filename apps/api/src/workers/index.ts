@@ -75,8 +75,13 @@ export const SCHEDULED_JOBS: Record<string, { every: number; run: (job: Job) => 
 };
 
 const SCHEDULED_QUEUE = 'scheduled-jobs';
-/** Different jobs may run side by side: a long mailing must not hold back the others. */
-const SCHEDULED_CONCURRENCY = 4;
+/**
+ * A new schedule fires at once. On the first start it waits until the process of the previous deploy is surely gone,
+ * so the two never run the same job together; schedules that already exist keep their time.
+ */
+const FIRST_SCHEDULE_DELAY = 3 * MINUTE;
+/** The old queues go only when this start has proved healthy: after a failed deploy the previous one still needs them. */
+const RETIRE_DELAY = 10 * MINUTE;
 /** An idle worker asks Redis again after this many seconds; a new job wakes it at once. */
 const IDLE_BLOCK_SECONDS = 30;
 
@@ -124,17 +129,22 @@ export function setupQueues(): void {
   redis.on('connect', () => console.log('[Redis] Connected'));
   redis.on('error', (err) => console.error('[Redis] Error:', err.message));
 
-  startWorker(SCHEDULED_QUEUE, runScheduledJob, SCHEDULED_CONCURRENCY);
-  const scheduled = getQueue(SCHEDULED_QUEUE);
-  for (const [name, { every }] of Object.entries(SCHEDULED_JOBS)) {
-    scheduled.upsertJobScheduler(name, { every }, { name }).catch((err) => console.error(`[Jobs] ${name} was not scheduled:`, err));
-  }
+  // A slot for every job: all hourly ones fall due together, and a long mailing must not hold back the others
+  startWorker(SCHEDULED_QUEUE, runScheduledJob, Object.keys(SCHEDULED_JOBS).length);
+  setTimeout(() => {
+    const scheduled = getQueue(SCHEDULED_QUEUE);
+    for (const [name, { every }] of Object.entries(SCHEDULED_JOBS)) {
+      scheduled.upsertJobScheduler(name, { every }, { name }).catch((err) => console.error(`[Jobs] ${name} was not scheduled:`, err));
+    }
+  }, FIRST_SCHEDULE_DELAY);
 
   // Event-driven: Telegram messages, and responses to a collection grouped into one message (SO-45)
   startWorker('telegram-broadcast', processTgBroadcast);
   startWorker('response-digest', processResponseDigest);
 
-  removeRetiredQueues(redis).catch((err) => console.error('[Jobs] Retired queues were not removed:', err));
+  setTimeout(() => {
+    removeRetiredQueues(redis).catch((err) => console.error('[Jobs] Retired queues were not removed:', err));
+  }, RETIRE_DELAY);
 
   console.log('BullMQ: all queues and workers initialized');
 }
