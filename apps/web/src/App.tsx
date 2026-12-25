@@ -1,6 +1,6 @@
 import { WEB_ROUTES, DEV_WEB_ROUTES, SOS_PREVIEW_PATH } from '@so/shared';
 import { NATIVE_AUTH_SCHEME, WEB_APP_HOSTS } from './lib/deployment';
-import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -11,7 +11,6 @@ import { trpc } from './lib/trpc';
 import { queryClient, trpcClient } from './lib/queryClient';
 import { TelegramBootstrap } from './components/TelegramBootstrap';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { ShakeProvider } from './components/shake/ShakeProvider';
 import { NativePushBootstrap } from './components/NativePushBootstrap';
 import { AppLoader } from './components/ui2/AppLoader';
 import { ProfileRedirect } from './components/ui2/stubs';
@@ -24,6 +23,8 @@ import { authLinkUsed, markAuthLinkUsed } from './lib/usedAuthLinks';
 import { ActionErrorHost } from './components/errors/ActionErrorHost';
 import { applyLinkLanguage } from './lib/i18n';
 import { rememberCampaign } from './lib/campaign';
+import { whenIdle } from './lib/whenIdle';
+import { quietly } from './lib/quietly';
 
 /** Named-export pages, each its own chunk. */
 function lazyPage<M, K extends keyof M>(load: () => Promise<M>, name: K) {
@@ -82,6 +83,33 @@ function PrefetchCircle() {
     return () => window.clearTimeout(timer);
   }, [isAuthenticated]);
   return null;
+}
+
+/**
+ * Shaking phones to connect is not part of any first screen, so its code comes when the start is over. Kept in
+ * state, not in Suspense: a fallback here would hold back the screen that is about to appear.
+ */
+function ShakeWhenIdle() {
+  const isAuthenticated = useAuth((s) => s.isAuthenticated);
+  const [Shake, setShake] = useState<ComponentType | null>(null);
+  const [failed, setFailed] = useState(0);
+  useEffect(() => {
+    if (!isAuthenticated || Shake) return;
+    let wanted = true;
+    const callOff = whenIdle(() => {
+      quietly(() => import('./components/shake/ShakeProvider').then(({ ShakeProvider }) => {
+        if (wanted) setShake(() => ShakeProvider);
+      })).catch(() => {
+        if (wanted) setFailed((times) => times + 1);
+      });
+      // 2 seconds after the start; when the file did not come, again in 8, 32…
+    }, 2000 * 4 ** failed);
+    return () => {
+      wanted = false;
+      callOff();
+    };
+  }, [isAuthenticated, Shake, failed]);
+  return Shake ? <Shake /> : null;
 }
 
 function hasStoredSession(): boolean {
@@ -360,7 +388,7 @@ export function App() {
           <GoogleAuthDeepLinkHandler />
           <CampaignAndLanguage />
           <PrefetchCircle />
-          <ShakeProvider />
+          <ShakeWhenIdle />
           <Routes>
             <Route path={WEB_ROUTES.WELCOME} element={<RedirectHome />} />
             <Route path={WEB_ROUTES.ARVUT} element={<RedirectHome />} />

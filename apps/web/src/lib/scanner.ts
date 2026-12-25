@@ -2,6 +2,7 @@ import { WEB_APP_HOSTS, TELEGRAM_BOT_USERNAME } from './deployment';
 import { RESERVED_REFERRAL_SLUGS } from '@so/shared';
 import { Capacitor } from '@capacitor/core';
 import { detectDevice } from './device';
+import { scannerStarted } from './scannerActive';
 
 export type ScanTarget =
   | { kind: 'invite'; token: string }
@@ -386,23 +387,12 @@ export function openWebScanner(options: StartOptions): Promise<ScanSession> {
   return startWeb(options).then(trackSession);
 }
 
-let liveScanners = 0;
-
-/** True while a camera scan session is live; the shake detector stays quiet then. */
-export function isScannerActive(): boolean {
-  return liveScanners > 0;
-}
-
 function trackSession<T extends ScanSession | null>(session: T): T {
   if (!session || session.phase !== 'live') return session;
-  liveScanners += 1;
-  let released = false;
+  const ended = scannerStarted();
   const stop = session.stop;
   session.stop = () => {
-    if (!released) {
-      released = true;
-      liveScanners = Math.max(0, liveScanners - 1);
-    }
+    ended();
     stop();
   };
   return session;
