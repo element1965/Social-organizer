@@ -20,7 +20,8 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
-- On a slow connection a tap on a section answers at once: the tab lights up and grey shapes hold the place until the screen's code arrives. Before, the old screen stayed and the app looked frozen. The main sections also load in the background a few seconds after the start.
+- On a slow connection a tap on a section answers at once: the tab lights up and a placeholder shows until the screen's code arrives. Before, the old screen stayed and the app looked frozen. The code of the other screens also loads in the background a few seconds after the start.
+- A screen whose code cannot load without a connection shows the saved people or an explanation, as intended, instead of "Reload the page".
 - After deleting an account, the person can register again with the same Google, Apple, Telegram or e-mail.
 - Mailings and clean-up no longer remove a person who blocked the bot but can sign in another way.
 - A support message is not lost when Telegram does not answer. A scheduled post with a photo or video continues after a restart from where it stopped, and nobody gets it twice.
@@ -51,6 +52,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- Two first sign-ins with the same Telegram account at the same moment give one account and both succeed. Before, the second one failed, and in rare timing it could remove the account just created.
 - About shows the real version with the build's date and commit instead of a fixed 0.1.0.
 - Signing out of the iOS app works after a sign-in with Telegram or Google. Before, the app used the old sign-in link again and signed the person straight back in.
 - "Continue with Telegram" in the Android and iOS apps returns to the app after the sign-in. Before, it opened the outside browser and the app stayed signed out.
