@@ -70,18 +70,20 @@ Old paths `/dashboard`, `/network`, `/notifications`, `/matches`, `/skills`, `/n
 
 The first script of `index.html` guesses what the visit opens (the landing, an invite or the signed-in Circle, by the same rule as `lib/firstScreen.ts`) and preloads that screen's hashed files, the visitor's language and its font together with the entry. The build writes the file names into the script (`build/start-files.ts`). `main.tsx` renders once the language and the first screen's code are there (3 s at most); a stored session also asks for the Circle's data before React mounts (`lib/startData.ts`), and the screens take over those answers. English loads after the first screen for visitors in other languages (`lib/englishFallback.ts`), or in place of a language file that did not come. The landing scene uses its own small WebGL2 renderer, starts in pieces after the first paint and does not load Three.js. Requests to signed-in screens and other public pages share the entry and skip the landing code and CSS.
 
-| Chunk | Raw | Gzip | When |
+| Chunk | Raw | Sent (Brotli) | When |
 |-------|-----|------|------|
-| index (entry) | 577 KB | 184 KB | Always |
-| shared CSS | 65 KB | 14 KB | Always |
-| LandingPage with its scene, and its CSS | 56 KB | 20 KB | Guest landing |
-| three (Three.js core) | 525 KB | 134 KB | When the Circle graph loads |
-| CirclePage | 59 KB | 19 KB | After sign-in (prefetched) |
-| graph3d (force-graph + Three.js addons) | 254 KB | 74 KB | When the Circle graph loads |
-| gun | 43 KB | 17 KB | Signed-in shell |
-| jsQR | 131 KB | 47 KB | Scan screen |
+| index (entry) | 639 KB | 175 KB | Always |
+| shared CSS | 87 KB | 15 KB | Always |
+| English texts | 74 KB | 21 KB | With the first screen in English, after it in other languages |
+| LandingPage with its scene, and its CSS | 65 KB | 22 KB | Guest landing |
+| AppShell | 12 KB | 4 KB | Signed in |
+| CirclePage | 56 KB | 15 KB | Signed in, with the entry on `/` |
+| three (Three.js core) | 525 KB | 109 KB | When the Circle graph loads |
+| graph3d (force-graph + Three.js addons) | 254 KB | 61 KB | When the Circle graph loads |
+| gun | 43 KB | 16 KB | Signed-in shell |
+| jsQR | 131 KB | 27 KB | Scan screen |
 
-On 22 November the shared entry, CSS and English locale totalled about 223 KB gzip, down from 253 KB in the launch build. The table uses decimal KB from the Vite build.
+Measured on 25 December 2026, decimal KB from the Vite build.
 
 ## Key Features
 
