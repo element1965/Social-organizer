@@ -4,6 +4,8 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
 ### Added
 
 - A guide on the real screens for newcomers, in all 28 languages: the screen dims, one element stays lit, and a short card explains it. One route is for an empty network, another for the first confirmed acquaintance. It takes the place of the three intro pictures; Help → "Show the tips again" replays it. **Needs the `20261222120000_guide_seen` migration before the API is deployed.**
@@ -21,6 +23,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- About shows the real version with the build's date and commit instead of a fixed 0.1.0.
 - Signing out of the iOS app works after a sign-in with Telegram or Google. Before, the app used the old sign-in link again and signed the person straight back in.
 - "Continue with Telegram" in the Android and iOS apps returns to the app after the sign-in. Before, it opened the outside browser and the app stayed signed out.
 - When Chrome does not open the Android app by itself after a Google sign-in, the page keeps an "open the app" button instead of showing the website.

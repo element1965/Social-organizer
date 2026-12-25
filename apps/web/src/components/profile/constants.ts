@@ -1,7 +1,5 @@
 import { WEB_APP_URL } from '../../lib/deployment';
 import { DEFAULT_WEB_APP_URL } from '@so/shared';
-/** Shown in About. The web package version is 0.1.0; there is no build number to display. */
-export const APP_VERSION = '0.1.0';
 
 export const COMMUNITY_URL = 'https://t.me/+729vJwVZ5ltlMWRk';
 export const GITHUB_URL = 'https://github.com/element1965/Social-organizer';

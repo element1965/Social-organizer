@@ -3,6 +3,7 @@
 ## Deployment
 
 - **Railway:** Auto-deploy on `git push` to main
+- **Version in About:** `version` in `apps/web/package.json` (keep the root `package.json` equal and give the release a section in `CHANGELOG.md`). A Railway build adds its date (UTC) and commit from `RAILWAY_GIT_COMMIT_SHA`: "1.1.0 (20261225.d6f9c24)". A local build shows the version alone. The store apps have versions of their own, below.
 - **URL:** https://www.orginizer.com
 - **Domain:** registered at GoDaddy, DNS at Cloudflare (Free plan) since 2026-12-22; records are edited only in Cloudflare. `www` is a CNAME to Railway with the proxy off (DNS only). The address without `www` is a proxied placeholder (`A @ 192.0.2.1`), and the Redirect Rule "Redirect from root to WWW" sends `http*://orginizer.com/*` to `https://www.orginizer.com/${2}` with 301, keeping the path and the query. GoDaddy's own forwarding answered 404 for every path, so do not go back to it.
 - **Healthcheck:** /health
@@ -54,7 +55,7 @@ Output: `apps/web/android/app/build/outputs/bundle/release/app-release.aab`
 
 - **Package:** `com.socialorganizer.app`
 - **Keystore:** `keystore/release.jks`
-- **Version:** bump `versionCode` and `versionName` in `apps/web/android/app/build.gradle`
+- **Version of the store app:** bump `versionCode` and `versionName` in `apps/web/android/app/build.gradle`
 - **Upload:** From the repository root, run [the Android release script](../scripts/deploy-android.mjs) with `node scripts/deploy-android.mjs --track internal` (or `alpha`, `beta`, `production`). It builds the web app, syncs Capacitor, builds the signed bundle and uploads it to Google Play. Set `GOOGLE_PLAY_SERVICE_ACCOUNT` to the service account JSON or provide the ignored credentials file described in the script.
 
 #### Staging test app (on a real phone)
