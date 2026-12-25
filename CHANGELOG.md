@@ -23,6 +23,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- Two first sign-ins with the same Telegram account at the same moment give one account and both succeed. Before, the second one failed, and in rare timing it could remove the account just created.
 - About shows the real version with the build's date and commit instead of a fixed 0.1.0.
 - Signing out of the iOS app works after a sign-in with Telegram or Google. Before, the app used the old sign-in link again and signed the person straight back in.
 - "Continue with Telegram" in the Android and iOS apps returns to the app after the sign-in. Before, it opened the outside browser and the app stayed signed out.
