@@ -23,6 +23,14 @@ function getOpenAI(): OpenAI {
   return openai;
 }
 
+/** The whole answer of a model, or null when it is empty or was cut at the token limit. */
+function completeText(choice: OpenAI.Chat.Completions.ChatCompletion.Choice | undefined): string | null {
+  if (choice?.finish_reason === 'length') return null;
+  return choice?.message?.content?.trim() || null;
+}
+
+const PLACEHOLDER = /\{\w+\}/g;
+
 async function callLLM(systemPrompt: string, userPrompt: string): Promise<string> {
   const messages: { role: 'system' | 'user'; content: string }[] = [
     { role: 'system', content: systemPrompt },
@@ -35,8 +43,8 @@ async function callLLM(systemPrompt: string, userPrompt: string): Promise<string
       max_tokens: 2000,
       messages,
     });
-    const text = res.choices[0]?.message?.content;
-    if (text) return text.trim();
+    const text = completeText(res.choices[0]);
+    if (text) return text;
   } catch (err) {
     console.error('[Translate] Grok failed, falling back to OpenAI:', err);
   }
@@ -46,7 +54,10 @@ async function callLLM(systemPrompt: string, userPrompt: string): Promise<string
     max_tokens: 2000,
     messages,
   });
-  return res.choices[0]?.message?.content?.trim() || '';
+  const text = completeText(res.choices[0]);
+  // Callers fall back to the original text; an empty or cut-off one must never be kept as a translation
+  if (!text) throw new Error('The translation is empty or cut off');
+  return text;
 }
 
 export async function translateText(text: string, fromLang: string, toLang: string): Promise<string> {
@@ -76,8 +87,11 @@ export async function translateFaqItem(
 }
 
 export async function translateBroadcastMessage(text: string, toLang: string): Promise<string> {
-  const systemPrompt = `You are a professional translator. Translate the following message to ${toLang}. Only return the translation, nothing else. Preserve any HTML tags.`;
-  return callLLM(systemPrompt, text);
+  const systemPrompt = `You are a professional translator. Translate the following message to ${toLang}. Only return the translation, nothing else. Preserve any HTML tags and any {placeholder} in curly braces exactly as written.`;
+  const translated = await callLLM(systemPrompt, text);
+  const lost = text.match(PLACEHOLDER)?.find((name) => !translated.includes(name));
+  if (lost) throw new Error(`The translation lost ${lost}`);
+  return translated;
 }
 
 /**
@@ -95,7 +109,7 @@ export async function translateWithCache(text: string, toLang: string): Promise<
   const cached = await db.translationCache.findUnique({
     where: { sourceHash_language: { sourceHash, language: toLang } },
   });
-  if (cached) return cached.translated;
+  if (cached?.translated) return cached.translated;
 
   // Cache miss — call LLM
   const translated = await translateBroadcastMessage(text, toLang);

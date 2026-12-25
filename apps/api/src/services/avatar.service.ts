@@ -13,8 +13,13 @@ import type { PrismaClient } from '@so/db';
 const DATA_URL = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/;
 const MAX_AVATAR_BYTES = 150 * 1024;
 
-export function isDataUrl(value: string | null | undefined): value is string {
+export function isDataUrl(value: string | null | undefined): value is `data:${string}` {
   return !!value && value.startsWith('data:');
+}
+
+/** The person's own upload (avatarPath below): a photo from a sign-in provider never replaces it. */
+export function isUploadedAvatar(photoUrl: string | null | undefined): boolean {
+  return !!photoUrl?.startsWith('/api/avatar/');
 }
 
 export function avatarPath(userId: string, hash: string): string {

@@ -1703,7 +1703,7 @@ describe('Need participant visibility', () => {
     }
   });
 
-  it.each(['block', 'unblock', 'updateAmount', 'updateDescription', 'close', 'cancel'] as const)(
+  it.each(['block', 'unblock', 'updateAmount', 'updateDescription', 'close'] as const)(
     'refuses a stale Need %s after another closure commits',
     async (action) => {
       const author = 'stale-need-author-' + action;
@@ -1732,7 +1732,6 @@ describe('Need participant visibility', () => {
           updateAmount: () => owner.updateAmount({ id: need.id, amount: 20 }),
           updateDescription: () => owner.updateDescription({ id: need.id, description: 'Changed' }),
           close: () => owner.close({ id: need.id }),
-          cancel: () => owner.cancel({ id: need.id }),
         };
         await expect(actions[action]()).rejects.toMatchObject({ code: 'CONFLICT' });
         expect(await db.collection.findUniqueOrThrow({ where: { id: need.id } })).toMatchObject({

@@ -20,6 +20,9 @@ const AUTH_PROCEDURES = new Set([
   'auth.verifyEmailCode',
 ]);
 
+/** The app's largest batch is about 30 calls; the request limit per IP counts requests, not calls. */
+const MAX_CALLS_PER_REQUEST = 100;
+
 /** Procedure names of a tRPC request, decoded the way Fastify decodes the route parameter tRPC reads. */
 function trpcProcedures(url: string): string[] {
   const raw = url.slice('/trpc/'.length).split('?')[0] ?? '';
@@ -34,7 +37,11 @@ function trpcProcedures(url: string): string[] {
 export async function registerTrpcApi(app: FastifyInstance, context: typeof createContext = createContext): Promise<void> {
   app.addHook('onRequest', async (req, reply) => {
     if (!req.url.startsWith('/trpc/')) return;
-    const authCalls = trpcProcedures(req.url).filter((p) => AUTH_PROCEDURES.has(p)).length;
+    const procedures = trpcProcedures(req.url);
+    if (procedures.length > MAX_CALLS_PER_REQUEST) {
+      return reply.status(400).send({ error: 'Too many calls in one request' });
+    }
+    const authCalls = procedures.filter((p) => AUTH_PROCEDURES.has(p)).length;
     if (authCalls > MAX_AUTH_CALLS_PER_REQUEST) {
       return reply.status(400).send({ error: 'Too many sign-in calls in one request' });
     }

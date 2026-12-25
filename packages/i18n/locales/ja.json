@@ -38,8 +38,7 @@
     "errRateLimit": "サインインの試行回数が多すぎます。しばらくしてからもう一度お試しください",
     "errTooSoon": "{{sec}}秒後に新しいコードを依頼できます",
     "errUnavailable": "現在メールを送信できません。別の方法でログインしてください",
-    "errNetwork": "送信できませんでした。接続を確認してもう一度お試しください",
-    "errFailed": "ログインできませんでした。もう一度試すか別の方法を選んでください"
+    "errNetwork": "送信できませんでした。接続を確認してもう一度お試しください"
   },
   "login": {
     "title": "ログインするか、アカウントを作成してください",
@@ -49,7 +48,6 @@
     "telegram": "Telegramで続ける",
     "email": "メールでログイン",
     "legal": "続けると、<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意したことになります。",
-    "language": "言語",
     "emailTitle": "メール",
     "emailLabel": "あなたのメール",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "人を検索",
     "zoomIn": "拡大",
     "zoomOut": "縮小",
-    "fit": "ネットワークを収める",
     "stats": {
       "canHelp": "ネットワークの意向",
       "peopleLabel": "あなたのネットワークの人数",
@@ -154,8 +151,7 @@
       "weekDelta": "今週 +{{amount}}",
       "people_other": "あなたのネットワークに{{count}}人",
       "peopleShort_other": "{{count}}人",
-      "empty": "知り合いや友人を招待して、ネットワークを作り始めましょう。みんなが同じことをすると、ネットワークは広がります。",
-      "summary_other": "あなたのネットワーク：{{people}}人、意向 {{amount}}"
+      "empty": "知り合いや友人を招待して、ネットワークを作り始めましょう。みんなが同じことをすると、ネットワークは広がります。"
     },
     "rings": {
       "short1": "1次",
@@ -174,8 +170,6 @@
     },
     "feed": {
       "title": "フィード",
-      "today": "今日",
-      "earlier": "それ以前",
       "groupNeeds": "あなたの返事待ち",
       "groupMine": "あなたのニーズ",
       "groupHelping": "参加したニーズ",
@@ -222,14 +216,8 @@
       "consentSent": "同意を送りました。{{name}}さんがまもなく知り合いであることを確認します。"
     },
     "start": {
-      "lead": "あなたのネットワークは、あなたから始まります。",
-      "body": "ニーズの知らせは、確認された握手に沿って進みます。近くに誰もいないと、知らせの行き先がありません。",
-      "step2": "最初の人",
-      "step2Sub": "リンクを送るか、QRを見せてください",
       "step2Waiting": "申請を送りました。確認を待っています",
-      "intention": "自分の意向",
-      "intentionSub": "知り合いがニーズを知らせたときに伝えるつもりの金額。",
-      "setIntention": "金額を設定"
+      "intentionSub": "知り合いがニーズを知らせたときに伝えるつもりの金額。"
     },
     "acquaint": {
       "sub": "お互いに知り合いだと確認してほしいと言われています",
@@ -242,18 +230,12 @@
       "errExpired": "リクエストの有効期限が切れました。有効期間は24時間でした。"
     },
     "milestone": {
-      "firstTitle": "最初の握手",
       "firstBody": "あなたのニーズの知らせは、最初の人に届き、その人を通ってさらに先へ進めます。",
       "ok": "よかったです",
       "unlockedBody": "1次の握手とネットワークの両方で必要な人数に達しました。必要なときは「{{tab}}」タブを開いてください。メッセージは握手をたどって届きます。",
       "firstNeedBody": "あなたのニーズの知らせは、握手に沿って、近い人から遠い人へ進みます。参加すると決めた人は、ニーズのページと参加者のチャットに表示されます。",
       "firstPartBody": "参加を知らせました。このあと何をどうするかは、ニーズを知らせた人と参加者のチャットで直接決めます。",
-      "confirmedTitle": "つながりが確認されました。",
-      "seeNetwork": "ネットワークを見る",
-      "inviteTitle": "ネットワークは、あなたが直接知っている人を通じて広がります。",
-      "inviteBody": "大切に思う人たちに招待を送りましょう。",
-      "confirmedBody_other": "これで、あなたを中心とした自分のネットワークができました。すでに{{count}}人がいます。",
-      "confirmedBodyNoCount": "これで、あなたを中心とした自分のネットワークができました。"
+      "confirmedTitle": "つながりが確認されました。"
     },
     "feedExpand": "フィードを広げる",
     "feedCollapse": "フィードをたたむ",
@@ -299,15 +281,12 @@
     "all": "すべて · {{count}}",
     "confirm": "知り合いであることを確認してください",
     "inCircle": "この人のネットワークに{{count}}人",
-    "noneYet": "その人のネットワークには、今のところあなただけです",
-    "brought": "その人のネットワークにさらに{{count}}人",
     "via": "{{path}}経由",
     "empty": "まだ誰もいません",
     "notFound": "見つかりませんでした",
     "sort": "並び順",
     "sortRecent": "新しい順",
     "sortName": "名前",
-    "sortIntention": "意向",
     "sortBrought": "あなたにとって新しい人",
     "foundElsewhere": "この握手には該当する名前の人がいません。他の握手で見つかりました:",
     "alsoElsewhere": "他の握手にも",
@@ -396,9 +375,6 @@
     "publicWarning": "ニーズのページは公開されています。名前、金額、意向の合計は誰でも見られます。このリンクを開いた人は、あなたにつながりの申請を送れます。",
     "closeTitle": "ニーズを閉じますか？",
     "closeBody": "{{goal}}のうち{{current}}が表明されました。",
-    "payTitle": "{{name}}からお金を受け取ったと記録しますか？",
-    "payYes": "記録する",
-    "payUndoTitle": "{{name}}からの受け取りの記録を外しますか？",
     "suspended": "ニーズは一時停止中です",
     "suspendedReason": "理由：{{reason}}",
     "writeSupport": "サポートに連絡",
@@ -416,10 +392,6 @@
     "goalReached": "意向が必要な金額に達しました",
     "pastCrumb": "活動",
     "chatLabel": "参加者のチャット",
-    "openTitle": "開いているもの",
-    "openEmpty": "開いているニーズはありません",
-    "roleYours": "あなたのニーズ",
-    "roleJoined": "参加中です",
     "stageAmount": "金額",
     "stageAmountNamed": "金額を提示済み",
     "stageChat": "チャット",
@@ -439,7 +411,6 @@
     "unmarkedOne": "{{name}}さんの記録を外しました",
     "markedMany": "受け取りを記録した件数: {{n}}",
     "undo": "元に戻す",
-    "markError": "保存できませんでした。もう一度お試しください。",
     "paidToggle": "{{name}}さんから受け取り",
     "allReceived": "すべて受け取り済み · {{sum}}",
     "shareNext": "このニーズを、発信者を知っているほかの人にも伝えてください。",
@@ -580,7 +551,6 @@
     "linkTextPlaceholder": "リンクのテキスト",
     "insert": "挿入",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "アップロードできませんでした",
     "emptyBody": "その間、握手、ニーズ、参加についてアシスタントに聞いてみてください。",
     "askAssistant": "アシスタントに聞く"
   },
@@ -674,8 +644,6 @@
     "toCircle": "ネットワークへ",
     "connected": "あなたと{{name}}は知り合いです。",
     "failed": "申請を送れませんでした。もう一度お試しください。",
-    "deadTitle": "このリンクはもう使えません",
-    "deadText": "招待は使用済みか、相手がアカウントを削除しました。新しいリンクを頼むか、会ったときに自分のQRを見せてください。",
     "openApp": "アプリを開く",
     "signIn": "ログイン",
     "ownTitle": "これはあなたのリンクです",
@@ -799,11 +767,6 @@
       "web": "ブラウザで"
     },
     "figures": {
-      "net": {
-        "you": "あなた",
-        "chatTitle": "参加者のチャット",
-        "aria": "ネットワークの図"
-      },
       "orbit": {
         "you": "あなた",
         "pills": [
@@ -852,11 +815,7 @@
           "4月",
           "5月",
           "6月"
-        ],
-        "each": "一人ずつ自分の分を出す",
-        "onTable": "卓上に集まった金額",
-        "takes": "{{name}}が受け取ります",
-        "aria": "hui のテーブル"
+        ]
       },
       "cast": {
         "author": "送り主",
@@ -1183,7 +1142,6 @@
   },
   "sos": {
     "headline": "{{name}}さんがニーズを知らせています",
-    "ofGoal": "{{amount}}のうち",
     "reported": "{{amount}}を表明",
     "needed": "{{amount}}が必要",
     "peopleLine": "参加者：{{count}} · お金はサービスを通さず、直接手渡します",
@@ -1311,12 +1269,6 @@
     "lonely_other": "{{names}}は、まだ自分の知り合いを加えていません。あなたのサークルの人が自分の知り合いを連れてくると、知らせを受け取る人が増えます。"
   },
   "intro": {
-    "figure": {
-      "you": "あなた",
-      "amount": "300 $",
-      "chatTitle": "参加者のチャット",
-      "aria": "ネットワークの図"
-    },
     "seed": {
       "failed": "保存できませんでした。接続を確認して、もう一度お試しください。",
       "connected": "{{name}}は、あなたの1次の握手です。",

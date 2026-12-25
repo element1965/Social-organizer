@@ -135,16 +135,21 @@ function OfflineFallback({ people, home }: { people: boolean; home: boolean }) {
 }
 
 /**
+ * One key per screen, not per address: switching handshakes (/people/1 → /people/2) keeps the People screen
+ * mounted, so its tabs and list animate instead of the whole screen being rebuilt.
+ */
+export function screenKey(pathname: string): string {
+  return pathname.startsWith('/people') ? '/people' : pathname;
+}
+
+/**
  * A lazy screen whose chunk cannot load while offline gets the saved people (Circle, People) or a calm
  * explanation instead of the reload screen.
  */
 export function OfflineRouteBoundary({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  // One key per screen, not per address: switching handshakes (/people/1 → /people/2) keeps the People screen
-  // mounted, so its tabs and list animate instead of the whole screen being rebuilt
-  const screenKey = pathname.startsWith('/people') ? '/people' : pathname;
   return (
-    <Boundary key={screenKey} pathname={pathname}>
+    <Boundary key={screenKey(pathname)} pathname={pathname}>
       {children}
     </Boundary>
   );

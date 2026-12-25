@@ -8,8 +8,6 @@ import { useState } from 'react';
 
 export type Device = 'android' | 'ios' | 'desktop';
 
-export const DEVICE_LABEL: Record<Device, string> = { android: 'Android', ios: 'iPhone', desktop: 'Компьютер' };
-
 type NavLike = Pick<Navigator, 'userAgent' | 'platform' | 'maxTouchPoints'>;
 
 /** Detect the device by User-Agent (iPadOS reports itself as a Mac with touch). */

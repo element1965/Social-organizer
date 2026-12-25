@@ -10,6 +10,7 @@ import { registerServiceWorkerOnLoad } from './lib/serviceWorker';
 import { isOffline } from './lib/connectivity';
 import { sweepSavedCopy } from './lib/savedCopy';
 import { rememberCampaign } from './lib/campaign';
+import { unlessQuiet } from './lib/quietly';
 import './index.css';
 
 if (!useAuth.getState().isAuthenticated) rememberCampaign(window.location.search);
@@ -22,6 +23,10 @@ window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault();
   // No connection: a reload cannot fetch the missing file; the route boundary explains it instead
   if (isOffline()) return;
+  unlessQuiet(reloadOnce);
+});
+
+function reloadOnce() {
   let recent = false;
   try {
     const previous = Number(sessionStorage.getItem(PRELOAD_RELOAD_KEY) || '0');
@@ -32,7 +37,7 @@ window.addEventListener('vite:preloadError', (event) => {
     return;
   }
   if (!recent) window.location.reload();
-});
+}
 
 function reloadLabel(): string {
   const fallback = 'Reload the page';

@@ -38,8 +38,7 @@
     "errRateLimit": "Terlalu banyak percobaan masuk. Coba lagi nanti",
     "errTooSoon": "Kode baru bisa diminta dalam {{sec}} dtk",
     "errUnavailable": "E-mail tidak bisa dikirim saat ini. Pilih cara masuk lain",
-    "errNetwork": "Gagal mengirim. Periksa koneksi dan coba lagi",
-    "errFailed": "Gagal masuk. Coba lagi atau pilih cara lain"
+    "errNetwork": "Gagal mengirim. Periksa koneksi dan coba lagi"
   },
   "login": {
     "title": "Masuk atau buat akun",
@@ -49,7 +48,6 @@
     "telegram": "Lanjutkan dengan Telegram",
     "email": "Masuk dengan email",
     "legal": "Dengan melanjutkan, Anda menerima <terms>ketentuan</terms> dan <privacy>kebijakan privasi</privacy>.",
-    "language": "Bahasa",
     "emailTitle": "Email",
     "emailLabel": "Email Anda",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Cari orang",
     "zoomIn": "Perbesar",
     "zoomOut": "Perkecil",
-    "fit": "Paskan jaringan",
     "stats": {
       "canHelp": "Niat jaringan",
       "peopleLabel": "Orang di jaringan Anda",
@@ -154,8 +151,7 @@
       "weekDelta": "+{{amount}} minggu ini",
       "people_other": "{{count}} orang di jaringan Anda",
       "peopleShort_other": "{{count}} orang",
-      "empty": "Mulailah membangun jaringan Anda dengan mengundang kenalan dan teman. Jaringan tumbuh saat setiap orang melakukan hal yang sama.",
-      "summary_other": "Jaringan Anda: {{people}} anggota, niat {{amount}}"
+      "empty": "Mulailah membangun jaringan Anda dengan mengundang kenalan dan teman. Jaringan tumbuh saat setiap orang melakukan hal yang sama."
     },
     "rings": {
       "short1": "ke-1",
@@ -174,8 +170,6 @@
     },
     "feed": {
       "title": "Umpan",
-      "today": "Hari ini",
-      "earlier": "Sebelumnya",
       "groupNeeds": "Menunggu Anda",
       "groupMine": "Kebutuhan Anda",
       "groupHelping": "Kebutuhan yang Anda ikuti",
@@ -222,14 +216,8 @@
       "consentSent": "Persetujuan terkirim. {{name}} akan segera mengonfirmasi perkenalan."
     },
     "start": {
-      "lead": "Jaringan Anda dimulai dari Anda.",
-      "body": "Pesan tentang kebutuhan berjalan lewat jabat tangan yang dikonfirmasi: jika belum ada orang di dekat Anda, sinyal tidak punya tujuan.",
-      "step2": "Orang pertama",
-      "step2Sub": "Kirim tautan Anda atau tunjukkan QR",
       "step2Waiting": "Permintaan terkirim, menunggu konfirmasi",
-      "intention": "Niat saya",
-      "intentionSub": "Jumlah yang siap Anda sebutkan saat seseorang yang Anda kenal menyampaikan kebutuhan.",
-      "setIntention": "Tentukan jumlah"
+      "intentionSub": "Jumlah yang siap Anda sebutkan saat seseorang yang Anda kenal menyampaikan kebutuhan."
     },
     "acquaint": {
       "sub": "Meminta Anda mengonfirmasi bahwa Anda saling mengenal",
@@ -242,18 +230,12 @@
       "errExpired": "Permintaan sudah kedaluwarsa: berlaku 24 jam."
     },
     "milestone": {
-      "firstTitle": "Jabat tangan ke-1",
       "firstBody": "Kini pesan tentang kebutuhan Anda bisa sampai ke orang pertama, dan melalui mereka berjalan lebih jauh.",
       "ok": "Bagus",
       "unlockedBody": "Jumlah orang di jabat tangan pertama dan jaringan Anda sudah cukup. Saat diperlukan, buka tab “{{tab}}”: pesan akan berjalan lewat jabat tangan.",
       "firstNeedBody": "Pesan tentang kebutuhan Anda berjalan lewat jabat tangan, dari yang terdekat ke yang lebih jauh. Siapa pun yang memutuskan ikut serta akan muncul di halaman kebutuhan dan di chat peserta.",
       "firstPartBody": "Anda telah menyampaikan partisipasi. Apa dan bagaimana langkah selanjutnya, Anda sepakati langsung dengan penyampai kebutuhan, di chat peserta.",
-      "confirmedTitle": "Hubungan dikonfirmasi.",
-      "seeNetwork": "Lihat jaringan",
-      "inviteTitle": "Jaringan tumbuh lewat orang-orang yang Anda kenal secara pribadi.",
-      "inviteBody": "Kirim undangan kepada orang-orang yang Anda pedulikan.",
-      "confirmedBody_other": "Kini Anda punya jaringan sendiri, dan Anda ada di pusatnya. Di dalamnya sudah ada {{count}} orang.",
-      "confirmedBodyNoCount": "Kini Anda punya jaringan sendiri, dan Anda ada di pusatnya."
+      "confirmedTitle": "Hubungan dikonfirmasi."
     },
     "feedExpand": "Luaskan umpan",
     "feedCollapse": "Ciutkan umpan",
@@ -299,15 +281,12 @@
     "all": "Semua · {{count}}",
     "confirm": "Konfirmasi bahwa Anda saling mengenal",
     "inCircle": "{{count}} di jaringan orang ini",
-    "noneYet": "Untuk saat ini di jaringannya hanya ada Anda",
-    "brought": "{{count}} lagi di jaringannya",
     "via": "lewat {{path}}",
     "empty": "Belum ada siapa pun",
     "notFound": "Tidak ada yang ditemukan",
     "sort": "Urutan",
     "sortRecent": "Terbaru",
     "sortName": "Nama",
-    "sortIntention": "Niat",
     "sortBrought": "Baru bagi Anda",
     "foundElsewhere": "Tidak ada yang bernama itu di jabat tangan ini. Ditemukan di yang lain:",
     "alsoElsewhere": "Juga di jabat tangan lain",
@@ -396,9 +375,6 @@
     "publicWarning": "Halaman kebutuhan bersifat publik: nama, jumlah, dan total niat terlihat oleh semua orang. Siapa pun yang membuka tautan ini bisa mengirimi Anda permintaan koneksi.",
     "closeTitle": "Tutup kebutuhan?",
     "closeBody": "{{current}} dari {{goal}} dinyatakan.",
-    "payTitle": "Tandai bahwa Anda menerima uang dari {{name}}?",
-    "payYes": "Tandai",
-    "payUndoTitle": "Hapus tanda penerimaan dari {{name}}?",
     "suspended": "Kebutuhan dijeda",
     "suspendedReason": "Alasan: {{reason}}",
     "writeSupport": "Tulis ke dukungan",
@@ -416,10 +392,6 @@
     "goalReached": "Niat sudah mencapai jumlah yang dibutuhkan",
     "pastCrumb": "Aktivitas",
     "chatLabel": "Chat peserta",
-    "openTitle": "Terbuka",
-    "openEmpty": "Tidak ada kebutuhan terbuka",
-    "roleYours": "Kebutuhan Anda",
-    "roleJoined": "Anda ikut",
     "stageAmount": "Jumlah",
     "stageAmountNamed": "Jumlah disebutkan",
     "stageChat": "Chat",
@@ -439,7 +411,6 @@
     "unmarkedOne": "Tanda untuk {{name}} dihapus",
     "markedMany": "Penerimaan ditandai: {{n}}",
     "undo": "Urungkan",
-    "markError": "Tanda gagal disimpan. Coba lagi.",
     "paidToggle": "Diterima dari {{name}}",
     "allReceived": "Semua diterima · {{sum}}",
     "shareNext": "Teruskan kebutuhan ini kepada orang lain yang mengenal penulisnya.",
@@ -580,7 +551,6 @@
     "linkTextPlaceholder": "Teks tautan",
     "insert": "Sisipkan",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Gagal mengunggah",
     "emptyBody": "Sementara itu, tanyakan kepada asisten tentang jabat tangan, kebutuhan, dan partisipasi.",
     "askAssistant": "Tanya asisten"
   },
@@ -674,8 +644,6 @@
     "toCircle": "Ke jaringan",
     "connected": "Anda dan {{name}} saling mengenal.",
     "failed": "Tidak dapat mengirim permintaan. Silakan coba lagi.",
-    "deadTitle": "Tautan ini tidak lagi berfungsi",
-    "deadText": "Undangan sudah dipakai atau orang tersebut menghapus akunnya. Minta tautan baru atau tunjukkan QR Anda saat bertemu.",
     "openApp": "Buka aplikasi",
     "signIn": "Masuk",
     "ownTitle": "Ini tautan Anda",
@@ -799,11 +767,6 @@
       "web": "Di peramban"
     },
     "figures": {
-      "net": {
-        "you": "Anda",
-        "chatTitle": "Chat peserta",
-        "aria": "Diagram jaringan"
-      },
       "orbit": {
         "you": "Anda",
         "pills": [
@@ -852,11 +815,7 @@
           "April",
           "Mei",
           "Juni"
-        ],
-        "each": "setiap orang menyetor bagian",
-        "onTable": "bagian di meja",
-        "takes": "{{name}} mengambilnya",
-        "aria": "Meja hui"
+        ]
       },
       "cast": {
         "author": "Pengirim",
@@ -1183,7 +1142,6 @@
   },
   "sos": {
     "headline": "{{name}} menyampaikan kebutuhan",
-    "ofGoal": "dari {{amount}}",
     "reported": "{{amount}} dinyatakan",
     "needed": "{{amount}} dibutuhkan",
     "peopleLine": "Peserta: {{count}} · uang diserahkan langsung, bukan lewat layanan",
@@ -1311,12 +1269,6 @@
     "lonely_other": "{{names}} belum menambahkan siapa pun. Saat orang Anda membawa orang mereka, lebih banyak orang menerima pesan."
   },
   "intro": {
-    "figure": {
-      "you": "Anda",
-      "amount": "300 $",
-      "chatTitle": "Chat peserta",
-      "aria": "Diagram jaringan"
-    },
     "seed": {
       "failed": "Tidak dapat menyimpan. Periksa koneksi dan coba lagi.",
       "connected": "{{name}} adalah jabat tangan ke-1 Anda.",

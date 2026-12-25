@@ -15,16 +15,20 @@ import { validateTelegramInitData, validateTelegramWidget, isTelegramWidgetEnabl
 import { applyBotStartInvite } from '../services/invite-fallback.service.js';
 import { claimLinkingCode, LinkCodeRateLimitError } from '../services/link-code.service.js';
 import type { Context } from '../context.js';
-import { isEmptyAccount, linkTelegramByCode, mergeEmptyAccountInto, type TelegramLinkResult } from '../services/telegram-link.service.js';
+import { linkTelegramByCode, type TelegramLinkResult } from '../services/telegram-link.service.js';
 import { verifyGoogleIdToken } from '../services/google.service.js';
-import { resolveExternalIdentity, AccountExistsError } from '../services/identity.service.js';
+import { resolveExternalIdentity, AccountExistsError, isUniqueViolation } from '../services/identity.service.js';
 import { requestEmailCode, verifyEmailCode, EmailCodeError } from '../services/email-code.service.js';
 import { isMailConfigured, MailUnavailableError } from '../services/mail.service.js';
 import { campaignFrom, type Campaign, DEFAULT_INTENTION_AMOUNT, LINKING_CODE_TTL_MINUTES } from '@so/shared';
 import { SUPPORTED_LANGUAGES } from '@so/i18n';
-import { restoreMutedAccount } from '../services/account-restore.service.js';
-import { invalidateGraph } from '../services/graph-cache.service.js';
+import { returnToAccount } from '../services/account-restore.service.js';
+import { isUploadedAvatar } from '../services/avatar.service.js';
+import { hit, HOUR } from '../services/rate-limit.service.js';
 import { pushLanguage } from '../services/push-copy.js';
+
+/** Six digits are few: without a limit one account could hold a large part of them, and a typed code could be theirs. */
+const LINK_CODES_PER_HOUR = 20;
 
 /**
  * Link-code redemption for tRPC callers: limited per IP, 429 when over the limit (SO-14). The code is spent
@@ -45,8 +49,24 @@ async function linkCodeOrThrow(ctx: { db: Context['db']; ip: string }, code: str
  * Find or create the user behind a verified Telegram identity (Mini App initData or the
  * web Login Widget) and refresh the profile photo and @username contact. Returns the userId and whether the
  * account was created just now (the client starts the first run for a new one, as for the other sign-ins).
+ * A parallel first sign-in (two tabs, two devices) loses the unique-constraint race and then reads the
+ * account the other request created, as resolveExternalIdentity does for Google and Apple.
  */
 export async function signInTelegramUser(
+  db: Context['db'],
+  tgUser: TelegramUserData,
+  platformToken: string,
+  campaign?: Campaign,
+): Promise<{ userId: string; isNew: boolean }> {
+  try {
+    return await signInTelegramOnce(db, tgUser, platformToken, campaign);
+  } catch (err) {
+    if (!isUniqueViolation(err)) throw err;
+    return { ...(await signInTelegramOnce(db, tgUser, platformToken, campaign)), isNew: false };
+  }
+}
+
+async function signInTelegramOnce(
   db: Context['db'],
   tgUser: TelegramUserData,
   platformToken: string,
@@ -66,34 +86,26 @@ export async function signInTelegramUser(
   let userId: string;
   let isNew = false;
 
+  if (platformAccount?.user.deletedAt) {
+    // Muted by the bot: signing in again brings the account back. Deleted by its owner: this is a new start.
+    const tgName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
+    if (await returnToAccount(db, platformAccount.userId, { name: tgName, photoUrl: tgUser.photo_url }) === 'released') {
+      platformAccount = null;
+    } else {
+      platformAccount.user.photoUrl = null;
+    }
+  }
+
   if (platformAccount) {
     userId = platformAccount.userId;
-    if (platformAccount.user.deletedAt) {
-      // Muted by the bot (it kept the connections): signing in again brings the account back
-      const tgName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
-      if (await restoreMutedAccount(db, userId, { name: tgName, photoUrl: tgUser.photo_url })) {
-        platformAccount.user.photoUrl = null;
-      }
-    }
-    // Update user photo if changed
-    if (tgUser.photo_url && platformAccount.user.photoUrl !== tgUser.photo_url) {
+    // Update user photo if changed, unless the person uploaded their own
+    if (tgUser.photo_url && platformAccount.user.photoUrl !== tgUser.photo_url && !isUploadedAvatar(platformAccount.user.photoUrl)) {
       await db.user.update({
         where: { id: userId },
         data: { photoUrl: tgUser.photo_url },
       });
     }
   } else {
-    // Clean up any old soft-deleted users that had this telegram ID
-    // (from before hard-delete was implemented in removeBlockedUser)
-    const orphanedAccounts = await db.platformAccount.findMany({
-      where: { platform: 'TELEGRAM', platformId },
-      select: { userId: true },
-    });
-    for (const oa of orphanedAccounts) {
-      await db.user.delete({ where: { id: oa.userId } }).catch(() => {});
-    }
-    if (orphanedAccounts.length > 0) invalidateGraph(orphanedAccounts.map((oa) => oa.userId));
-
     const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || `User_${platformId}`;
     // One of our languages, as for push copy: `fil` (Filipino) must not become `fi` (Finnish)
     const lang = pushLanguage(tgUser.language_code);
@@ -225,44 +237,12 @@ export const authRouter = router({
     .input(z.object({
       idToken: z.string().min(1),
       campaign: z.unknown().optional(),
-      linkCode: z.string().length(6).optional(),
       language: z.enum(SUPPORTED_LANGUAGES).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const googleUser = await verifyGoogleIdToken(input.idToken);
       if (!googleUser) {
         throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Invalid Google token' });
-      }
-
-      // 0. If linkCode provided — attach Google to the TG user from that code
-      if (input.linkCode) {
-        const linkingCode = await linkCodeOrThrow(ctx, input.linkCode);
-        if (!linkingCode) {
-          throw new TRPCError({ code: 'NOT_FOUND', message: 'Invalid or expired link code' });
-        }
-        const user = await ctx.db.user.findUnique({ where: { id: linkingCode.userId } });
-        if (!user || user.deletedAt) {
-          throw new TRPCError({ code: 'NOT_FOUND', message: 'User not found' });
-        }
-        // This Google already made its own empty account: fold it in, so the person keeps one account
-        const googleAccount = await ctx.db.platformAccount.findUnique({
-          where: { platform_platformId: { platform: 'GOOGLE', platformId: googleUser.sub } },
-          select: { userId: true },
-        });
-        if (googleAccount && googleAccount.userId !== user.id && await isEmptyAccount(ctx.db, googleAccount.userId)) {
-          await mergeEmptyAccountInto(ctx.db, googleAccount.userId, user.id);
-        }
-        // Attach Google platform account (upsert in case already linked)
-        await ctx.db.platformAccount.upsert({
-          where: { platform_platformId: { platform: 'GOOGLE', platformId: googleUser.sub } },
-          create: { userId: user.id, platform: 'GOOGLE', platformId: googleUser.sub, accessToken: input.idToken },
-          update: { userId: user.id, accessToken: input.idToken },
-        });
-        if (googleUser.picture && !user.photoUrl) {
-          await ctx.db.user.update({ where: { id: user.id }, data: { photoUrl: googleUser.picture } });
-        }
-        const { accessToken, refreshToken } = await issueSignInTokens(ctx.db, user.id);
-        return { accessToken, refreshToken, userId: user.id, isNew: false };
       }
 
       // 1–3. Known Google account, same proven e-mail, or a new person (SO-21)
@@ -370,11 +350,16 @@ export const authRouter = router({
 
   generateLinkCode: protectedProcedure
     .mutation(async ({ ctx }) => {
+      if (!hit(`link-code-new:${ctx.userId}`, LINK_CODES_PER_HOUR, HOUR)) {
+        throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'Too many codes, try again later' });
+      }
       const code = generateLinkingCode();
       const expiresAt = new Date(Date.now() + LINKING_CODE_TTL_MINUTES * 60 * 1000);
-      await ctx.db.linkingCode.create({
-        data: { userId: ctx.userId, code, expiresAt },
-      });
+      // Only the latest code of a person works
+      await ctx.db.$transaction([
+        ctx.db.linkingCode.deleteMany({ where: { userId: ctx.userId } }),
+        ctx.db.linkingCode.create({ data: { userId: ctx.userId, code, expiresAt } }),
+      ]);
       console.log(`[link-code] issued for user ${ctx.userId} from ip:${ctx.ip}`);
       return { code, expiresAt };
     }),

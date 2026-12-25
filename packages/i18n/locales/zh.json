@@ -38,8 +38,7 @@
     "errRateLimit": "登录尝试次数过多，请稍后再试",
     "errTooSoon": "{{sec}} 秒后可获取新验证码",
     "errUnavailable": "暂时无法发送邮件，请选择其他登录方式",
-    "errNetwork": "发送失败，请检查网络后重试",
-    "errFailed": "登录失败，请重试或选择其他方式"
+    "errNetwork": "发送失败，请检查网络后重试"
   },
   "login": {
     "title": "登录或创建账号",
@@ -49,7 +48,6 @@
     "telegram": "使用 Telegram 继续",
     "email": "用邮箱登录",
     "legal": "继续即表示你接受<terms>条款</terms>和<privacy>隐私政策</privacy>。",
-    "language": "语言",
     "emailTitle": "邮箱",
     "emailLabel": "你的邮箱",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "搜索人",
     "zoomIn": "放大",
     "zoomOut": "缩小",
-    "fit": "适配网络",
     "stats": {
       "canHelp": "网络的意向",
       "peopleLabel": "你的网络人数",
@@ -154,8 +151,7 @@
       "weekDelta": "本周 +{{amount}}",
       "people_other": "你的网络里有 {{count}} 人",
       "peopleShort_other": "{{count}} 人",
-      "empty": "邀请熟人和朋友，开始建立你的网络。每个人都这样做，网络就会扩大。",
-      "summary_other": "你的网络：{{people}} 位成员，意向 {{amount}}"
+      "empty": "邀请熟人和朋友，开始建立你的网络。每个人都这样做，网络就会扩大。"
     },
     "rings": {
       "short1": "第1次",
@@ -174,8 +170,6 @@
     },
     "feed": {
       "title": "动态",
-      "today": "今天",
-      "earlier": "更早",
       "groupNeeds": "等你回复",
       "groupMine": "你的需求",
       "groupHelping": "你参与的需求",
@@ -222,14 +216,8 @@
       "consentSent": "同意已发送。{{name}} 很快会确认相识。"
     },
     "start": {
-      "lead": "你的网络从你开始。",
-      "body": "需求消息沿已确认的握手传递：附近还没有人，信号就无处可去。",
-      "step2": "第一个人",
-      "step2Sub": "发送链接或出示二维码",
       "step2Waiting": "申请已发送，等待确认",
-      "intention": "我的意向",
-      "intentionSub": "熟人告知需求时你准备说出的金额。",
-      "setIntention": "设置金额"
+      "intentionSub": "熟人告知需求时你准备说出的金额。"
     },
     "acquaint": {
       "sub": "请你确认你们认识",
@@ -242,18 +230,12 @@
       "errExpired": "这个申请已过期：有效期为 24 小时。"
     },
     "milestone": {
-      "firstTitle": "第1次握手",
       "firstBody": "现在你的需求消息可以到达第一个人，并经他们继续传递。",
       "ok": "好",
       "unlockedBody": "你的第1次握手和网络里的人数都已达标。需要时，打开“{{tab}}”标签页，消息会沿着握手传出去。",
       "firstNeedBody": "关于你需求的消息沿握手传递，由近及远。决定参与的人会出现在需求页面和参与者聊天中。",
       "firstPartBody": "你已告知参与。接下来做什么、怎么做，请在参与者聊天中直接与需求发起人商定。",
-      "confirmedTitle": "联系已确认。",
-      "seeNetwork": "查看网络",
-      "inviteTitle": "网络通过你亲自认识的人扩大。",
-      "inviteBody": "把邀请发给你在乎的人。",
-      "confirmedBody_other": "现在你有了自己的网络，你就在它的中心。网络中已经有 {{count}} 人。",
-      "confirmedBodyNoCount": "现在你有了自己的网络，你就在它的中心。"
+      "confirmedTitle": "联系已确认。"
     },
     "feedExpand": "展开动态",
     "feedCollapse": "收起动态",
@@ -299,15 +281,12 @@
     "all": "全部 · {{count}}",
     "confirm": "确认你们认识",
     "inCircle": "此人的网络中有 {{count}} 人",
-    "noneYet": "此人的网络中暂时只有你",
-    "brought": "此人的网络中还有 {{count}} 人",
     "via": "经由 {{path}}",
     "empty": "还没有人",
     "notFound": "没有找到",
     "sort": "排序",
     "sortRecent": "最新",
     "sortName": "姓名",
-    "sortIntention": "意向",
     "sortBrought": "对你来说是新人",
     "foundElsewhere": "这次握手中没有这个名字。在其他握手中找到:",
     "alsoElsewhere": "其他握手中也有",
@@ -396,9 +375,6 @@
     "publicWarning": "需求页面是公开的：名字、金额和意向总额所有人都能看到。打开链接的人可以向你发送连接申请。",
     "closeTitle": "关闭这个需求？",
     "closeBody": "需要 {{goal}}，已表明 {{current}}。",
-    "payTitle": "标记已收到 {{name}} 的钱？",
-    "payYes": "标记",
-    "payUndoTitle": "取消 {{name}} 的已收到标记？",
     "suspended": "需求已暂停",
     "suspendedReason": "原因：{{reason}}",
     "writeSupport": "联系支持",
@@ -416,10 +392,6 @@
     "goalReached": "意向已达到所需金额",
     "pastCrumb": "活动",
     "chatLabel": "参与者聊天",
-    "openTitle": "进行中",
-    "openEmpty": "没有进行中的需求",
-    "roleYours": "你的需求",
-    "roleJoined": "你已参与",
     "stageAmount": "金额",
     "stageAmountNamed": "已注明金额",
     "stageChat": "聊天",
@@ -439,7 +411,6 @@
     "unmarkedOne": "已取消 {{name}} 的标记",
     "markedMany": "已标记为已收到：{{n}}",
     "undo": "撤销",
-    "markError": "标记未能保存，请重试。",
     "paidToggle": "已收到 {{name}} 的",
     "allReceived": "全部已收到 · {{sum}}",
     "shareNext": "把这个需求转给其他认识发起人的人。",
@@ -580,7 +551,6 @@
     "linkTextPlaceholder": "链接文字",
     "insert": "插入",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "上传失败",
     "emptyBody": "你可以先向助手询问握手、需求和参与。",
     "askAssistant": "问助手"
   },
@@ -674,8 +644,6 @@
     "toCircle": "进入网络",
     "connected": "你和 {{name}} 认识。",
     "failed": "申请没能发出。请重试。",
-    "deadTitle": "这个链接已失效",
-    "deadText": "邀请已使用，或对方删除了账号。请要一个新链接，或见面时出示你的二维码。",
     "openApp": "打开应用",
     "signIn": "登录",
     "ownTitle": "这是你的链接",
@@ -799,11 +767,6 @@
       "web": "在浏览器中"
     },
     "figures": {
-      "net": {
-        "you": "你",
-        "chatTitle": "参与者聊天",
-        "aria": "网络示意图"
-      },
       "orbit": {
         "you": "你",
         "pills": [
@@ -852,11 +815,7 @@
           "四月",
           "五月",
           "六月"
-        ],
-        "each": "每人放入一份",
-        "onTable": "桌上的份额",
-        "takes": "{{name}} 拿走",
-        "aria": "合会的桌子"
+        ]
       },
       "cast": {
         "author": "发布者",
@@ -1183,7 +1142,6 @@
   },
   "sos": {
     "headline": "{{name}} 告知了一个需求",
-    "ofGoal": "/ {{amount}}",
     "reported": "已表明 {{amount}}",
     "needed": "需要 {{amount}}",
     "peopleLine": "参与者：{{count}} · 钱款由参与者直接交付，不经过本服务",
@@ -1311,12 +1269,6 @@
     "lonely_other": "{{names}} 还没有带来自己的人。你的人带来他们的人后，更多人会收到消息。"
   },
   "intro": {
-    "figure": {
-      "you": "你",
-      "amount": "300 $",
-      "chatTitle": "参与者聊天",
-      "aria": "网络示意图"
-    },
     "seed": {
       "failed": "无法保存。请检查网络后重试。",
       "connected": "{{name}} 是你的第1次握手。",

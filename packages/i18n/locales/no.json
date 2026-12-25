@@ -38,8 +38,7 @@
     "errRateLimit": "For mange påloggingsforsøk. Prøv igjen senere",
     "errTooSoon": "Ny kode om {{sec}} s",
     "errUnavailable": "E-post kan ikke sendes nå. Velg en annen måte",
-    "errNetwork": "Kunne ikke sende. Sjekk tilkoblingen og prøv igjen",
-    "errFailed": "Kunne ikke logge inn. Prøv igjen eller velg en annen måte"
+    "errNetwork": "Kunne ikke sende. Sjekk tilkoblingen og prøv igjen"
   },
   "login": {
     "title": "Logg inn eller opprett en konto",
@@ -49,7 +48,6 @@
     "telegram": "Fortsett med Telegram",
     "email": "Logg inn med e-post",
     "legal": "Ved å fortsette godtar du <terms>vilkårene</terms> og <privacy>personvernerklæringen</privacy>.",
-    "language": "Språk",
     "emailTitle": "E-post",
     "emailLabel": "E-posten din",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Søk etter personer",
     "zoomIn": "Zoom inn",
     "zoomOut": "Zoom ut",
-    "fit": "Tilpass nettverket",
     "stats": {
       "canHelp": "Nettverkets intensjoner",
       "peopleLabel": "Personer i nettverket ditt",
@@ -156,9 +153,7 @@
       "people_other": "{{count}} personer i nettverket ditt",
       "peopleShort_one": "{{count}} person",
       "peopleShort_other": "{{count}} personer",
-      "empty": "Begynn å bygge nettverket ditt ved å invitere bekjente og venner. Nettverket vokser når alle gjør det samme.",
-      "summary_one": "Nettverket ditt: {{people}} medlem, intensjoner {{amount}}",
-      "summary_other": "Nettverket ditt: {{people}} medlemmer, intensjoner {{amount}}"
+      "empty": "Begynn å bygge nettverket ditt ved å invitere bekjente og venner. Nettverket vokser når alle gjør det samme."
     },
     "rings": {
       "short1": "1.",
@@ -177,8 +172,6 @@
     },
     "feed": {
       "title": "Strøm",
-      "today": "I dag",
-      "earlier": "Tidligere",
       "groupNeeds": "Venter på deg",
       "groupMine": "Behovene dine",
       "groupHelping": "Behov du deltar i",
@@ -226,14 +219,8 @@
       "consentSent": "Samtykket er sendt. {{name}} bekrefter bekjentskapet snart."
     },
     "start": {
-      "lead": "Nettverket ditt begynner med deg.",
-      "body": "Et behov går langs bekreftede håndtrykk: når ingen er i nærheten, har signalet ingen steder å gå.",
-      "step2": "Første person",
-      "step2Sub": "Send lenken din eller vis QR-koden",
       "step2Waiting": "Forespørselen er sendt, venter på bekreftelse",
-      "intention": "Min intensjon",
-      "intentionSub": "Beløpet du er klar til å oppgi når noen du kjenner melder et behov.",
-      "setIntention": "Angi beløp"
+      "intentionSub": "Beløpet du er klar til å oppgi når noen du kjenner melder et behov."
     },
     "acquaint": {
       "sub": "Ber deg bekrefte at dere kjenner hverandre",
@@ -246,19 +233,12 @@
       "errExpired": "Forespørselen har utløpt: den var åpen i 24 timer."
     },
     "milestone": {
-      "firstTitle": "Første håndtrykk",
       "firstBody": "Nå kan meldingen om behovet ditt nå frem til den første personen, og gå videre gjennom vedkommende.",
       "ok": "Flott",
       "unlockedBody": "Du har nok folk i det første håndtrykket og i nettverket ditt. Når du trenger det, åpner du fanen «{{tab}}» for å sende en melding gjennom håndtrykk.",
       "firstNeedBody": "Meldingen om behovet ditt går via håndtrykk, de nærmeste først. De som bestemmer seg for å delta, dukker opp på behovssiden og i deltakernes chat.",
       "firstPartBody": "Du har meldt om deltakelse. Hva som skal gjøres videre og hvordan, avtaler du direkte med den som meldte behovet, i deltakernes chat.",
-      "confirmedTitle": "Forbindelsen er bekreftet.",
-      "seeNetwork": "Se nettverket",
-      "inviteTitle": "Nettverket vokser gjennom folk du kjenner personlig.",
-      "inviteBody": "Send en invitasjon til dem du bryr deg om.",
-      "confirmedBody_one": "Nå har du ditt eget nettverk, og du står i midten av det. Det har allerede {{count}} person.",
-      "confirmedBody_other": "Nå har du ditt eget nettverk, og du står i midten av det. Det har allerede {{count}} personer.",
-      "confirmedBodyNoCount": "Nå har du ditt eget nettverk, og du står i midten av det."
+      "confirmedTitle": "Forbindelsen er bekreftet."
     },
     "feedExpand": "Utvid feeden",
     "feedCollapse": "Skjul feeden",
@@ -306,15 +286,12 @@
     "all": "Alle · {{count}}",
     "confirm": "Bekreft at dere kjenner hverandre",
     "inCircle": "{{count}} i nettverket til denne personen",
-    "noneYet": "Foreløpig bare du i nettverket til denne personen",
-    "brought": "{{count}} til i nettverket til denne personen",
     "via": "via {{path}}",
     "empty": "Ingen ennå",
     "notFound": "Ingen funnet",
     "sort": "Sorter",
     "sortRecent": "Nyeste",
     "sortName": "Navn",
-    "sortIntention": "Intensjon",
     "sortBrought": "Nye for deg",
     "foundElsewhere": "Ingen med det navnet i dette håndtrykket. Funnet i andre:",
     "alsoElsewhere": "Også i andre håndtrykk",
@@ -403,9 +380,6 @@
     "publicWarning": "Siden for behovet er offentlig: navnet, beløpet og summen av intensjoner er synlige for alle. Den som åpner lenken, kan sende deg en tilkoblingsforespørsel.",
     "closeTitle": "Lukke behovet?",
     "closeBody": "Oppgitt {{current}} av {{goal}}.",
-    "payTitle": "Merke at du har mottatt penger fra {{name}}?",
-    "payYes": "Merk",
-    "payUndoTitle": "Fjerne merket om mottak fra {{name}}?",
     "suspended": "Behovet er satt på pause",
     "suspendedReason": "Årsak: {{reason}}",
     "writeSupport": "Skriv til brukerstøtte",
@@ -423,10 +397,6 @@
     "goalReached": "Intensjonene har nådd beløpet som trengs",
     "pastCrumb": "Aktivitet",
     "chatLabel": "Deltakernes chat",
-    "openTitle": "Åpne",
-    "openEmpty": "Ingen åpne behov",
-    "roleYours": "Behovet ditt",
-    "roleJoined": "Du er med",
     "stageAmount": "Beløp",
     "stageAmountNamed": "Beløp oppgitt",
     "stageChat": "Chat",
@@ -446,7 +416,6 @@
     "unmarkedOne": "Merket for {{name}} er fjernet",
     "markedMany": "Merket som mottatt: {{n}}",
     "undo": "Angre",
-    "markError": "Merkingen ble ikke lagret. Prøv igjen.",
     "paidToggle": "Mottatt fra {{name}}",
     "allReceived": "Alt mottatt · {{sum}}",
     "shareNext": "Send dette behovet videre til andre som kjenner personen bak det.",
@@ -587,7 +556,6 @@
     "linkTextPlaceholder": "Lenketekst",
     "insert": "Sett inn",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Opplastingen mislyktes",
     "emptyBody": "Spør assistenten om håndtrykk, behov og deltakelse i mellomtiden.",
     "askAssistant": "Spør assistenten"
   },
@@ -681,8 +649,6 @@
     "toCircle": "Til nettverket",
     "connected": "Du og {{name}} kjenner hverandre.",
     "failed": "Kunne ikke sende forespørselen. Prøv igjen.",
-    "deadTitle": "Denne lenken virker ikke lenger",
-    "deadText": "Invitasjonen er brukt, eller personen har slettet kontoen. Be om en ny lenke, eller vis QR-koden din når dere møtes.",
     "openApp": "Åpne appen",
     "signIn": "Logg inn",
     "ownTitle": "Dette er lenken din",
@@ -808,11 +774,6 @@
       "web": "I nettleseren"
     },
     "figures": {
-      "net": {
-        "you": "Du",
-        "chatTitle": "Deltakernes chat",
-        "aria": "Nettverksdiagram"
-      },
       "orbit": {
         "you": "Du",
         "pills": [
@@ -861,11 +822,7 @@
           "april",
           "mai",
           "juni"
-        ],
-        "each": "alle legger inn en andel",
-        "onTable": "andeler på bordet",
-        "takes": "{{name}} tar dem",
-        "aria": "Hui-bord"
+        ]
       },
       "cast": {
         "author": "Avsender",
@@ -1192,7 +1149,6 @@
   },
   "sos": {
     "headline": "{{name}} melder om et behov",
-    "ofGoal": "av {{amount}}",
     "reported": "{{amount}} oppgitt",
     "needed": "{{amount}} trengs",
     "peopleLine": "Deltakere: {{count}} · penger overleveres direkte, ikke via tjenesten",
@@ -1323,12 +1279,6 @@
     "lonely_other": "{{names}} har ikke lagt til noen ennå. Når personene dine tar med sine, får flere personer meldingen."
   },
   "intro": {
-    "figure": {
-      "you": "Du",
-      "amount": "300 $",
-      "chatTitle": "Deltakernes chat",
-      "aria": "Nettverksdiagram"
-    },
     "seed": {
       "failed": "Kunne ikke lagre. Sjekk tilkoblingen og prøv igjen.",
       "connected": "{{name}} er ditt 1. håndtrykk.",

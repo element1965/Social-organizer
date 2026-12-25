@@ -1,5 +1,6 @@
 import type { Job } from 'bullmq';
 import { getDb } from '@so/db';
+import { tgEscape } from '../services/tg-html.js';
 import { livePendingWhere } from '../services/connection-request.service.js';
 import {
   checkChatExists,
@@ -90,7 +91,7 @@ export async function processCleanupBlockedPending(_job: Job): Promise<void> {
     if (removedUsers.length > 0) {
       const details = removedUsers.map((u) => {
         const contacts = u.contacts.map((c) => `${c.type}: ${c.value}`).join(', ');
-        return `• ${u.name} (TG: ${u.platformId}${contacts ? `, ${contacts}` : ''})`;
+        return `• ${tgEscape(u.name)} (TG: ${u.platformId}${contacts ? `, ${tgEscape(contacts)}` : ''})`;
       }).join('\n');
       await sendTelegramMessage(
         SUPPORT_CHAT_ID,

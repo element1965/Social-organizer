@@ -1,7 +1,6 @@
 import type { Campaign } from '@so/shared';
 import type { SupportedLanguage } from '@so/i18n';
 import { APPLE_BUNDLE_ID } from '../deployment.js';
-import { claimLinkingCode } from './link-code.service.js';
 import { resolveExternalIdentity } from './identity.service.js';
 import crypto from 'node:crypto';
 import type { PrismaClient } from '@so/db';
@@ -125,36 +124,20 @@ function verifyWithJwk(
 
 /**
  * Find or create a user for an Apple identity. Mirrors the Google flow:
- * 1. linkCode → attach Apple account to an existing user
- * 2. existing PlatformAccount(APPLE, sub) → that user
- * 3. verified email → link to user with same email, else create
- * 4. otherwise → create a new user without email
+ * 1. existing PlatformAccount(APPLE, sub) → that user
+ * 2. verified email → link to user with same email, else create
+ * 3. otherwise → create a new user without email
+ * Never attaches by a link code: the code came in the `state`, which anyone who builds the link can choose, so a
+ * crafted link moved the Apple ID of whoever opened it to another account (SEC-5).
  */
 export async function findOrCreateAppleUser(
   db: PrismaClient,
   apple: AppleUserData,
   displayName: string | null,
-  linkCode?: string,
-  callerKeys: string[] = [],
   campaign?: Campaign,
   language?: SupportedLanguage,
 ): Promise<{ accessToken: string; refreshToken: string; userId: string; isNew: boolean }> {
   const name = displayName || (apple.email ? apple.email.split('@')[0] : '') || `User_${apple.sub.slice(0, 8)}`;
-
-  // 0. Link to existing user via 6-digit code
-  if (linkCode) {
-    // Spent before anything is written (SEC-4): a second redemption running at once gets null
-    const linkingCode = await claimLinkingCode(db, linkCode, [...callerKeys, `apple:${apple.sub}`]);
-    if (!linkingCode) throw new Error('Invalid or expired link code');
-    const user = await db.user.findUnique({ where: { id: linkingCode.userId } });
-    if (!user || user.deletedAt) throw new Error('User not found');
-    await db.platformAccount.upsert({
-      where: { platform_platformId: { platform: 'APPLE', platformId: apple.sub } },
-      create: { userId: user.id, platform: 'APPLE', platformId: apple.sub },
-      update: { userId: user.id },
-    });
-    return { ...(await issueSignInTokens(db, user.id)), userId: user.id, isNew: false };
-  }
 
   // 1–3. Known Apple account, same proven e-mail, or a new person (SO-21).
   // AccountExistsError propagates: the caller tells the person to sign in the old way.

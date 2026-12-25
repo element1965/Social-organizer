@@ -42,24 +42,6 @@ export function useShellMode(): ShellMode {
   return 'tabs';
 }
 
-const TAB_ROOTS = new Set(['/', '/ask', '/add', '/me']);
-
-/** Push screens hide the tab bar. Tab roots and the desktop nav stay put. */
-export function isPushPath(pathname: string): boolean {
-  if (TAB_ROOTS.has(pathname)) return false;
-  return (
-    pathname.startsWith('/people') ||
-    pathname.startsWith('/person') ||
-    pathname.startsWith('/collection') ||
-    pathname.startsWith('/me/') ||
-    pathname.startsWith('/add/') ||
-    pathname.startsWith('/support') ||
-    pathname.startsWith('/matches') ||
-    pathname.startsWith('/skills') ||
-    pathname.startsWith('/needs')
-  );
-}
-
 /**
  * Phone screens that keep the whole height for themselves: chats with a composer at the bottom and
  * the camera / live QR. Every other screen, pushed ones included, keeps the tab bar, so the way to the

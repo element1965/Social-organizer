@@ -19,7 +19,8 @@ import { setupQueues } from './workers/index.js';
 import { expirePendingRequests } from './services/connection-request.service.js';
 import { handleTelegramUpdate, setTelegramWebhook, uploadMediaToTelegram, getTelegramFileUrl } from './services/telegram-bot.service.js';
 import { registerTelegramWebhook } from './services/telegram-webhook.js';
-import { fetchAvatarImage } from './services/image-proxy.service.js';
+import { Readable } from 'node:stream';
+import { getAvatarImage, isLastingAnswer } from './services/avatar-cache.service.js';
 import { activeAdminFromAuthHeader } from './services/admin-session.js';
 import { verifyAppleIdToken, findOrCreateAppleUser } from './services/apple.service.js';
 import { AccountExistsError } from './services/identity.service.js';
@@ -40,7 +41,7 @@ function activeAdminFromRequest(req: FastifyRequest): Promise<{ userId: string }
   return activeAdminFromAuthHeader(getDb(), req.headers.authorization);
 }
 
-const app = Fastify({ logger: true, maxParamLength: 5000 });
+const app = Fastify({ logger: true, routerOptions: { maxParamLength: 5000 } });
 
 const PORT = Number(process.env.PORT) || 3001;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -113,6 +114,11 @@ function appleHtmlRedirect(reply: FastifyReply, target: string) {
   );
 }
 
+/** Telegram gives a bot files up to 20 MB. */
+const MAX_MEDIA_BYTES = 25 * 1024 * 1024;
+const MAX_MEDIA_DOWNLOADS = 20;
+let mediaDownloads = 0;
+
 async function start() {
   try {
     // CORS
@@ -152,10 +158,22 @@ async function start() {
     app.addHook('onRequest', async () => {
       countRequest();
     });
+    // No X-Frame-Options and no frame-ancestors: Telegram Web opens the app in a frame
+    app.addHook('onRequest', async (_req, reply) => {
+      reply.header('Strict-Transport-Security', 'max-age=31536000');
+      reply.header('X-Content-Type-Options', 'nosniff');
+      reply.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+    });
     app.addHook('onRequest', async (req, reply) => {
       const ip = clientIp(req.raw);
       // Profile photos are small, cached for good and come hundreds at a time when a large circle opens
       if (req.url.startsWith('/api/avatar/')) return;
+      // The same for photos from Telegram and Google, with a limit of their own: a large circle must not use up
+      // the one for everything else
+      if (req.url.startsWith('/api/image-proxy')) {
+        if (!hit(`photo:${ip}`, 1200, MINUTE)) return reply.status(429).send({ error: 'Too many requests' });
+        return;
+      }
       if (!hit(`all:${ip}`, 600, MINUTE)) {
         return reply.status(429).send({ error: 'Too many requests' });
       }
@@ -237,18 +255,24 @@ async function start() {
       const { fileId } = req.params as { fileId: string };
       if (!fileId) return reply.status(400).send({ error: 'Missing fileId' });
 
-      const url = await getTelegramFileUrl(fileId);
-      if (!url) return reply.status(404).send({ error: 'File not found' });
-
+      if (mediaDownloads >= MAX_MEDIA_DOWNLOADS) return reply.status(503).header('Retry-After', '5').send({ error: 'Busy' });
+      mediaDownloads++;
+      reply.raw.once('close', () => { mediaDownloads--; });
       try {
-        const response = await fetch(url);
-        if (!response.ok) return reply.status(response.status).send({ error: 'Upstream error' });
-        const contentType = response.headers.get('content-type') || 'application/octet-stream';
-        const buffer = Buffer.from(await response.arrayBuffer());
-        reply.header('Content-Type', contentType);
-        reply.header('X-Content-Type-Options', 'nosniff');
+        const url = await getTelegramFileUrl(fileId);
+        if (!url) return reply.status(404).send({ error: 'File not found' });
+        // Without compression, so that the size below is the size of what is passed on
+        const response = await fetch(url, { headers: { 'Accept-Encoding': 'identity' }, signal: AbortSignal.timeout(10 * MINUTE) });
+        const size = Number(response.headers.get('content-length')) || 0;
+        if (!response.ok || !response.body || size > MAX_MEDIA_BYTES) {
+          await response.body?.cancel().catch(() => {});
+          return reply.status(response.ok ? 413 : response.status).send({ error: 'Upstream error' });
+        }
+        reply.header('Content-Type', response.headers.get('content-type') || 'application/octet-stream');
+        if (size > 0 && !response.headers.get('content-encoding')) reply.header('Content-Length', size);
         reply.header('Cache-Control', 'public, max-age=604800'); // 7 days
-        return reply.send(buffer);
+        // Passed on as it arrives: a whole file in memory for each viewer could fill the process
+        return reply.send(Readable.fromWeb(response.body as import('node:stream/web').ReadableStream));
       } catch {
         return reply.status(502).send({ error: 'Failed to fetch file' });
       }
@@ -258,10 +282,13 @@ async function start() {
     // Only known avatar hosts (every redirect hop too), only images, size-capped — not an open proxy (SO-14).
     app.get('/api/image-proxy', async (req, reply) => {
       try {
-        const result = await fetchAvatarImage((req.query as Record<string, string>).url);
-        if (!result.ok) return reply.status(result.status).send({ error: result.error });
+        const result = await getAvatarImage((req.query as Record<string, string>).url);
+        if (!result.ok) {
+          // "No photo here" is worth remembering in the browser too: the app then draws the person's letter
+          if (isLastingAnswer(result)) reply.header('Cache-Control', 'public, max-age=86400');
+          return reply.status(result.status).send({ error: result.error });
+        }
         reply.header('Content-Type', result.contentType);
-        reply.header('X-Content-Type-Options', 'nosniff');
         reply.header('Cache-Control', 'public, max-age=86400');
         return reply.send(result.body);
       } catch {
@@ -284,17 +311,6 @@ async function start() {
       } catch {
         return reply.status(404).send({ error: 'Not found' });
       }
-    });
-
-    // Deep link trampoline — opens Instagram app to the correct profile
-    // on Android (bypasses App Links interception that loses the path)
-    app.get('/api/open/instagram/:username', async (req, reply) => {
-      const username = (req.params as Record<string, string>).username?.replace(/[^a-zA-Z0-9._]/g, '');
-      if (!username) return reply.status(400).send('Bad username');
-      reply.header('Content-Type', 'text/html; charset=utf-8');
-      reply.header('Cache-Control', 'no-store');
-      const intentUri = `intent://user?username=${username}#Intent;scheme=instagram;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Finstagram.com%2F${username};end`;
-      return reply.send(`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Opening Instagram...</title></head><body style="background:#000;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:system-ui"><p>Opening @${username}...</p><script>var u=navigator.userAgent;if(/android/i.test(u)){window.location.href='${intentUri}'}else if(/iPhone|iPad/i.test(u)){window.location.href='instagram://user?username=${username}';setTimeout(function(){window.location.href='https://instagram.com/${username}'},1500)}else{window.location.href='https://instagram.com/${username}'}</script><noscript><a href="https://instagram.com/${username}">Open profile</a></noscript></body></html>`);
     });
 
     // Android App Links: lets Android open /invite/ links (camera, Lens, messengers) straight in the app.
@@ -358,14 +374,12 @@ async function start() {
       const idToken = body.id_token;
 
       let platform = 'web';
-      let linkCode: string | undefined;
       let invite: string | undefined;
       let campaign: Campaign | undefined;
       let language: SupportedLanguage | undefined;
       try {
         const s = JSON.parse(body.state || '{}');
         platform = s.p || 'web';
-        linkCode = s.lc || undefined;
         invite = s.inv || undefined;
         campaign = campaignFrom(s.campaign);
         language = linkLanguage(s.language);
@@ -395,7 +409,7 @@ async function start() {
       if (!apple) return sendBack(null);
 
       try {
-        const result = await findOrCreateAppleUser(getDb(), apple, displayName, linkCode, [`ip:${clientIp(req.raw)}`], campaign, language);
+        const result = await findOrCreateAppleUser(getDb(), apple, displayName, campaign, language);
         return sendBack(result);
       } catch (err) {
         if (err instanceof AccountExistsError) return sendBack(null, 'account_exists', err.maskedEmail);
@@ -420,16 +434,17 @@ async function start() {
         root: WEB_DIST,
         prefix: '/',
         wildcard: false,
-        globIgnore: ['sitemap.xml'],
+        // The web build stores .br and .gz copies beside the files in assets/: they are sent as they are
+        preCompressed: true,
+        globIgnore: ['sitemap.xml', 'assets/**/*.br', 'assets/**/*.gz'],
         index: false,
         setHeaders(reply, filePath) {
           if (filePath.endsWith('.html')) {
             reply.header('Cache-Control', 'no-cache, no-store, must-revalidate');
           } else if (/[\\/]assets[\\/]/.test(filePath)) {
             reply.header('Cache-Control', 'public, max-age=31536000, immutable');
-          } else if (/[\\/]videos[\\/]/.test(filePath)) {
-            // Instruction videos: not content-hashed, versioned by ?v= in the client
-            reply.header('Cache-Control', 'public, max-age=2592000');
+          } else if (/[\\/](?:fonts|landing)[\\/]/.test(filePath)) {
+            reply.header('Cache-Control', 'public, max-age=604800');
           }
         },
       });

@@ -38,8 +38,7 @@
     "errRateLimit": "로그인 시도가 너무 많아요. 잠시 후 다시 시도해 주세요",
     "errTooSoon": "{{sec}}초 후에 새 코드를 받을 수 있어요",
     "errUnavailable": "지금은 메일을 보낼 수 없어요. 다른 로그인 방법을 선택해 주세요",
-    "errNetwork": "보내지 못했어요. 연결을 확인하고 다시 시도해 주세요",
-    "errFailed": "로그인하지 못했어요. 다시 시도하거나 다른 방법을 선택해 주세요"
+    "errNetwork": "보내지 못했어요. 연결을 확인하고 다시 시도해 주세요"
   },
   "login": {
     "title": "로그인하거나 계정을 만들어요",
@@ -49,7 +48,6 @@
     "telegram": "Telegram으로 계속",
     "email": "이메일로 로그인",
     "legal": "계속하면 <terms>이용약관</terms>과 <privacy>개인정보 처리방침</privacy>에 동의하는 것이에요.",
-    "language": "언어",
     "emailTitle": "이메일",
     "emailLabel": "내 이메일",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "사람 검색",
     "zoomIn": "확대",
     "zoomOut": "축소",
-    "fit": "네트워크 맞추기",
     "stats": {
       "canHelp": "네트워크의 의향",
       "peopleLabel": "내 네트워크의 사람들",
@@ -154,8 +151,7 @@
       "weekDelta": "이번 주 +{{amount}}",
       "people_other": "내 네트워크에 {{count}}명",
       "peopleShort_other": "{{count}}명",
-      "empty": "아는 사람과 친구를 초대해서 내 네트워크를 만들어 보세요. 모두가 똑같이 하면 네트워크가 자라요.",
-      "summary_other": "내 네트워크: {{people}}명, 의향 {{amount}}"
+      "empty": "아는 사람과 친구를 초대해서 내 네트워크를 만들어 보세요. 모두가 똑같이 하면 네트워크가 자라요."
     },
     "rings": {
       "short1": "1차",
@@ -174,8 +170,6 @@
     },
     "feed": {
       "title": "피드",
-      "today": "오늘",
-      "earlier": "이전",
       "groupNeeds": "답변을 기다려요",
       "groupMine": "내 필요",
       "groupHelping": "내가 참여한 필요",
@@ -222,14 +216,8 @@
       "consentSent": "동의를 보냈어요. {{name}} 님이 곧 아는 사이를 확인할 거예요."
     },
     "start": {
-      "lead": "내 네트워크는 나에게서 시작돼요.",
-      "body": "필요 알림은 확인된 악수를 따라 이동해요. 주변에 아무도 없으면 신호가 갈 곳이 없어요.",
-      "step2": "첫 사람",
-      "step2Sub": "링크를 보내거나 QR을 보여 주세요",
       "step2Waiting": "신청을 보냈어요. 확인을 기다리는 중이에요",
-      "intention": "내 의향",
-      "intentionSub": "아는 사람이 필요를 알릴 때 내가 밝힐 금액이에요.",
-      "setIntention": "금액 설정"
+      "intentionSub": "아는 사람이 필요를 알릴 때 내가 밝힐 금액이에요."
     },
     "acquaint": {
       "sub": "아는 사이인지 확인해 달래요",
@@ -242,18 +230,12 @@
       "errExpired": "이 신청은 만료됐어요. 24시간 동안 유효했어요."
     },
     "milestone": {
-      "firstTitle": "1차 악수",
       "firstBody": "이제 내 필요가 첫 사람에게 닿고, 그 사람을 통해 더 멀리 갈 수 있어요.",
       "ok": "좋아요",
       "unlockedBody": "1차 악수와 내 네트워크에 모두 충분한 인원이 모였어요. 필요할 때 “{{tab}}” 탭을 열면 메시지가 악수를 따라 전해져요.",
       "firstNeedBody": "내 필요에 대한 알림이 가까운 사람부터 악수를 따라 이동해요. 참여하기로 한 사람은 필요 페이지와 참여자 채팅에 나타나요.",
       "firstPartBody": "참여를 알렸어요. 이후에 무엇을 어떻게 할지는 참여자 채팅에서 필요를 올린 사람과 직접 정하면 돼요.",
-      "confirmedTitle": "연결이 확인됐어요.",
-      "seeNetwork": "네트워크 보기",
-      "inviteTitle": "네트워크는 직접 아는 사람들을 통해 자라요.",
-      "inviteBody": "마음이 쓰이는 사람들에게 초대를 보내세요.",
-      "confirmedBody_other": "이제 나만의 네트워크가 생겼고, 내가 그 중심에 있어요. 벌써 {{count}}명이 있어요.",
-      "confirmedBodyNoCount": "이제 나만의 네트워크가 생겼고, 내가 그 중심에 있어요."
+      "confirmedTitle": "연결이 확인됐어요."
     },
     "feedExpand": "피드 펼치기",
     "feedCollapse": "피드 접기",
@@ -299,15 +281,12 @@
     "all": "전체 · {{count}}",
     "confirm": "아는 사이인지 확인",
     "inCircle": "이 사람의 네트워크에 {{count}}명",
-    "noneYet": "아직 이 사람의 네트워크에는 나뿐이에요",
-    "brought": "이 사람의 네트워크에 {{count}}명 더",
     "via": "{{path}} 경유",
     "empty": "아직 아무도 없어요",
     "notFound": "아무도 찾지 못했어요",
     "sort": "정렬",
     "sortRecent": "최신",
     "sortName": "이름",
-    "sortIntention": "의향",
     "sortBrought": "나에게 새로운 사람",
     "foundElsewhere": "이 악수에는 해당 이름이 없습니다. 다른 악수에서 찾았습니다:",
     "alsoElsewhere": "다른 악수에도",
@@ -396,9 +375,6 @@
     "publicWarning": "필요 페이지는 공개돼요. 이름, 금액, 의향 합계를 누구나 볼 수 있어요. 링크를 연 사람은 나에게 연결 신청을 보낼 수 있어요.",
     "closeTitle": "필요를 닫을까요?",
     "closeBody": "{{goal}} 중 {{current}} 밝혔어요.",
-    "payTitle": "{{name}}님에게 돈을 받았다고 표시할까요?",
-    "payYes": "표시",
-    "payUndoTitle": "{{name}}님에게 받은 표시를 지울까요?",
     "suspended": "필요가 일시정지됐어요",
     "suspendedReason": "이유: {{reason}}",
     "writeSupport": "지원팀에 쓰기",
@@ -416,10 +392,6 @@
     "goalReached": "의향이 필요한 금액에 도달했어요",
     "pastCrumb": "활동",
     "chatLabel": "참여자 채팅",
-    "openTitle": "열린 필요",
-    "openEmpty": "열린 필요가 없어요",
-    "roleYours": "내 필요",
-    "roleJoined": "참여 중",
     "stageAmount": "금액",
     "stageAmountNamed": "금액 명시됨",
     "stageChat": "채팅",
@@ -439,7 +411,6 @@
     "unmarkedOne": "{{name}}님 표시를 해제했어요",
     "markedMany": "받았다고 표시한 수: {{n}}",
     "undo": "실행 취소",
-    "markError": "저장하지 못했어요. 다시 시도하세요.",
     "paidToggle": "{{name}}님에게 받음",
     "allReceived": "모두 받음 · {{sum}}",
     "shareNext": "이 필요를 작성자를 아는 다른 사람들에게도 전해 주세요.",
@@ -580,7 +551,6 @@
     "linkTextPlaceholder": "링크 텍스트",
     "insert": "넣기",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "업로드하지 못했어요",
     "emptyBody": "그동안 어시스턴트에게 악수, 필요, 참여에 대해 물어보세요.",
     "askAssistant": "어시스턴트에게 묻기"
   },
@@ -674,8 +644,6 @@
     "toCircle": "네트워크로",
     "connected": "{{name}}님과 우리는 아는 사이입니다.",
     "failed": "신청을 보내지 못했어요. 다시 시도해 주세요.",
-    "deadTitle": "이 링크는 더 이상 쓸 수 없어요",
-    "deadText": "초대를 이미 썼거나, 그 사람이 계정을 삭제했어요. 새 링크를 부탁하거나 만났을 때 QR을 보여 주세요.",
     "openApp": "앱 열기",
     "signIn": "로그인",
     "ownTitle": "내 링크예요",
@@ -799,11 +767,6 @@
       "web": "브라우저에서"
     },
     "figures": {
-      "net": {
-        "you": "나",
-        "chatTitle": "참여자 채팅",
-        "aria": "네트워크 도식"
-      },
       "orbit": {
         "you": "나",
         "pills": [
@@ -852,11 +815,7 @@
           "4월",
           "5월",
           "6월"
-        ],
-        "each": "모두가 몫을 내요",
-        "onTable": "탁자 위의 몫",
-        "takes": "{{name}}님이 가져가요",
-        "aria": "hui 탁자"
+        ]
       },
       "cast": {
         "author": "보낸 사람",
@@ -1183,7 +1142,6 @@
   },
   "sos": {
     "headline": "{{name}} 님이 필요를 알렸어요",
-    "ofGoal": "{{amount}} 중",
     "reported": "{{amount}} 밝힘",
     "needed": "{{amount}} 필요",
     "peopleLine": "참여자 {{count}}명 · 돈은 서비스를 거치지 않고 직접 건네요",
@@ -1311,12 +1269,6 @@
     "lonely_other": "아직 자신의 사람이 없어요: {{names}}. 내 사람이 자신의 사람을 데려오면 알림을 받는 사람이 더 많아져요."
   },
   "intro": {
-    "figure": {
-      "you": "나",
-      "amount": "300 $",
-      "chatTitle": "참여자 채팅",
-      "aria": "네트워크 도식"
-    },
     "seed": {
       "failed": "저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.",
       "connected": "{{name}}님은 1차 악수예요.",

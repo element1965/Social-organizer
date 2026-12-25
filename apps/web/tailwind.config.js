@@ -109,13 +109,10 @@ export default {
         node: { 1: token('node-1'), 2: token('node-2'), 3: token('node-3') },
         telegram: token('telegram'),
         'on-telegram': token('on-telegram'),
-        success: token('care'),
-        warning: token('warm'),
       },
       // Text uses care-text: in dark it is lighter than the care fill. Deep-merges with colors.care.
       textColor: {
         care: { DEFAULT: token('care-text'), 'on-ink': token('care-on-ink') },
-        success: token('care-text'),
       },
       // Named scale, not `r-*`. `rounded-r-lg` is Tailwind's right-side utility.
       borderRadius: {
@@ -126,18 +123,15 @@ export default {
         xl: 'var(--r-xl)',
         '2xl': 'var(--r-2xl)',
         pill: 'var(--r-pill)',
-        card: 'var(--r-xl)',
       },
       height: {
         primary: 'var(--h-primary)',
         secondary: 'var(--h-secondary)',
         small: 'var(--h-small)',
         chip: 'var(--h-chip)',
-        icon: 'var(--h-icon)',
       },
       minHeight: {
         row: 'var(--h-row)',
-        primary: 'var(--h-primary)',
       },
       boxShadow: {
         card: 'var(--shadow-card)',

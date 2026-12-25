@@ -29,11 +29,6 @@ export const REMIND_RECIPIENT_KEY = 'netremind';
 /** On the sender, written before anything is sent */
 export const REMIND_SENDER_KEY = 'netremind-sent';
 
-export interface FirstHandshakeGrowth {
-  /** userId → people new for the viewer that this person brings */
-  newForViewer: Map<string, number>;
-}
-
 /**
  * One synchronous pass over the graph: mark me and my live first handshake, then count, for each of them,
  * the live neighbours that are not marked. 150 contacts with a few hundred connections each is a few
@@ -76,11 +71,6 @@ export function quietPeople(graph: Graph, viewerId: string): string[] {
     if (!other) out.push(graph.ids[person]!);
   });
   return out;
-}
-
-export async function firstHandshakeGrowth(db: PrismaClient, viewerId: string): Promise<Map<string, number>> {
-  const graph = await getGraph(db);
-  return newPeopleForViewer(graph, viewerId);
 }
 
 /** People who got a reminder less than 7 days ago (from anyone), among `userIds`. */

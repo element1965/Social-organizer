@@ -2,8 +2,7 @@ import type { Job } from 'bullmq';
 import { getDb } from '@so/db';
 import {
   sendTelegramMessage,
-  sendTelegramPhoto,
-  sendTelegramVideo,
+  sendTelegramPostOutcome,
   sendTgMessages,
   SUPPORT_CHAT_ID,
   blockedCounter,
@@ -11,10 +10,24 @@ import {
 } from '../services/telegram-bot.service.js';
 import { translateWithCache } from '../services/translate.service.js';
 import { isRetiredUrl } from '../services/mvp-scope.js';
+import { tgEscape } from '../services/tg-html.js';
+
+/** A post interrupted longer ago than this is not continued: late news is worse than none. */
+const RESUME_MS = 24 * 60 * 60 * 1000;
+/** Kept in `errorMessage` while a photo or video post is going out. Only a post that carries it can be continued. */
+const SENDING = 'sending';
+/** The sender touches the post this often, and a post nobody touched for the longer time has lost its sender. */
+const TOUCH_MS = 30 * 1000;
+const SENDER_LOST_MS = 10 * 60 * 1000;
 
 /**
  * Every minute: find PENDING ScheduledPosts where scheduledAt <= now,
  * atomically set status=SENT, broadcast to all TG users with translation.
+ *
+ * A photo or video post goes out one by one and each person is written down right after their message. If the
+ * server restarts in the middle, the post keeps its SENDING mark: ten quiet minutes later a run goes on with the
+ * people who are not written down. Two processes can overlap during a deploy, so a post somebody may still be
+ * sending is left alone. Text posts are not resumed: their messages may already wait in the queue.
  */
 export async function processScheduledPost(_job: Job): Promise<void> {
   const db = getDb();
@@ -23,14 +36,20 @@ export async function processScheduledPost(_job: Job): Promise<void> {
   // Find all posts due for sending
   const pendingPosts = await db.scheduledPost.findMany({
     where: {
-      status: 'PENDING',
-      scheduledAt: { lte: now },
+      OR: [
+        { status: 'PENDING', scheduledAt: { lte: now } },
+        {
+          status: 'SENT', errorMessage: SENDING, sentAt: { gte: new Date(now.getTime() - RESUME_MS) },
+          updatedAt: { lt: new Date(now.getTime() - SENDER_LOST_MS) },
+        },
+      ],
     },
   });
 
   for (const post of pendingPosts) {
+    const resumed = post.status === 'SENT';
     // Posts leading into retired (non-MVP) screens are cancelled, not sent
-    if (isRetiredUrl(post.buttonUrl)) {
+    if (!resumed && isRetiredUrl(post.buttonUrl)) {
       await db.scheduledPost.updateMany({
         where: { id: post.id, status: 'PENDING' },
         data: { status: 'CANCELLED', errorMessage: 'Links to a screen outside the MVP' },
@@ -39,17 +58,30 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       continue;
     }
 
-    // Atomically claim the post (prevent double-send)
-    const updated = await db.scheduledPost.updateMany({
-      where: { id: post.id, status: 'PENDING' },
-      data: { status: 'SENT', sentAt: now },
-    });
-    if (updated.count === 0) continue; // Already claimed by another instance
+    // Atomically claim the post (prevent double-send). Every write moves `updatedAt`, so of two runs that saw the
+    // same lost post only one continues it
+    const claimed = resumed
+      ? await db.scheduledPost.updateMany({
+          where: { id: post.id, status: 'SENT', errorMessage: SENDING, updatedAt: post.updatedAt },
+          data: { errorMessage: SENDING },
+        })
+      : await db.scheduledPost.updateMany({
+          where: { id: post.id, status: 'PENDING' },
+          data: { status: 'SENT', sentAt: now, errorMessage: post.mediaType === 'text' ? null : SENDING },
+        });
+    if (claimed.count === 0) continue; // Already claimed by another instance
+
+    let touchedAt = Date.now();
+    const touch = async () => {
+      if (post.mediaType === 'text' || Date.now() - touchedAt < TOUCH_MS) return;
+      touchedAt = Date.now();
+      await db.scheduledPost.update({ where: { id: post.id }, data: { errorMessage: SENDING } });
+    };
 
     try {
       // Get all TG users
       const tgAccounts = await db.platformAccount.findMany({
-        where: { platform: 'TELEGRAM' },
+        where: { platform: 'TELEGRAM', user: { deletedAt: null } },
         select: {
           platformId: true,
           userId: true,
@@ -60,7 +92,7 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       if (tgAccounts.length === 0) {
         await db.scheduledPost.update({
           where: { id: post.id },
-          data: { sentCount: 0 },
+          data: { sentCount: 0, errorMessage: null },
         });
         continue;
       }
@@ -76,6 +108,7 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       const translatedTexts = new Map<string, string>();
       const translatedButtons = new Map<string, string>();
       for (const lang of byLang.keys()) {
+        await touch();
         try {
           translatedTexts.set(lang, await translateWithCache(post.text, lang));
         } catch {
@@ -99,6 +132,9 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       const mediaSource = post.mediaFileId || post.mediaUrl;
       let sent = 0;
       blockedCounter.reset();
+      const served = resumed
+        ? new Set((await db.scheduledPostDelivery.findMany({ where: { postId: post.id }, select: { userId: true } })).map((d) => d.userId))
+        : new Set<string>();
 
       if (post.mediaType === 'text') {
         const messages = tgAccounts.map((acc) => {
@@ -111,46 +147,40 @@ export async function processScheduledPost(_job: Job): Promise<void> {
         });
         await sendTgMessages(messages, 'bulk');
         sent = messages.length;
+        // Record deliveries for open tracking
+        await db.scheduledPostDelivery.createMany({
+          data: tgAccounts.map((acc) => ({ postId: post.id, userId: acc.userId })),
+          skipDuplicates: true,
+        });
       } else {
-        for (let i = 0; i < tgAccounts.length; i++) {
-          const acc = tgAccounts[i]!;
-          try {
-            const lang = acc.user?.language || 'en';
-            const translatedText = translatedTexts.get(lang) || post.text;
-            const markup = buildMarkup(lang);
-            let ok = false;
-            if (post.mediaType === 'photo' && mediaSource) {
-              ok = await sendTelegramPhoto(acc.platformId, mediaSource, translatedText, markup);
-            } else if (post.mediaType === 'video' && mediaSource) {
-              ok = await sendTelegramVideo(acc.platformId, mediaSource, translatedText, markup);
-            }
-            if (ok) sent++;
-          } catch { /* continue */ }
+        sent = served.size;
+        const waiting = tgAccounts.filter((acc) => !served.has(acc.userId));
+        for (const [i, acc] of waiting.entries()) {
+          await touch();
+          const lang = acc.user?.language || 'en';
+          const outcome = await sendTelegramPostOutcome(
+            acc.platformId,
+            { text: translatedTexts.get(lang) || post.text, mediaType: post.mediaType, media: mediaSource },
+            buildMarkup(lang),
+          ).catch(() => 'retry' as const);
+          if (outcome === 'sent') {
+            sent++;
+            // Written right away: also what the "opened" statistics count
+            await db.scheduledPostDelivery.createMany({ data: [{ postId: post.id, userId: acc.userId }], skipDuplicates: true });
+          }
           if ((i + 1) % 25 === 0) await new Promise((r) => setTimeout(r, 1100));
         }
       }
 
-      // Record deliveries for open tracking
-      const deliveryData = tgAccounts.map((acc) => ({
-        postId: post.id,
-        userId: acc.userId,
-      }));
-      if (deliveryData.length > 0) {
-        await db.scheduledPostDelivery.createMany({
-          data: deliveryData,
-          skipDuplicates: true,
-        });
-      }
-
       await db.scheduledPost.update({
         where: { id: post.id },
-        data: { sentCount: sent },
+        data: { sentCount: sent, errorMessage: null },
       });
 
       const blocked = blockedCounter.count;
       await sendTelegramMessage(
         SUPPORT_CHAT_ID,
-        `📢 <b>Отложенная рассылка</b>\n\nПолучатели: ${tgAccounts.length}\nДоставлено: ${sent}\nМедиа: ${post.mediaType}${blocked > 0 ? `\n🚫 Удалено: ${blocked} (заблокировали бота)` : ''}\n\n${post.text.slice(0, 200)}`,
+        `📢 <b>Отложенная рассылка</b>\n\nПолучатели: ${tgAccounts.length}\nДоставлено: ${sent}\nМедиа: ${post.mediaType}${blocked > 0 ? `\n🚫 Удалено: ${blocked} (заблокировали бота)` : ''}\n\n${tgEscape(post.text.slice(0, 200))}`,
       );
 
       console.log(`[Scheduled Post] ${post.id}: sent=${sent}/${tgAccounts.length}`);

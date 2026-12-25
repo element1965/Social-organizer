@@ -38,8 +38,7 @@
     "errRateLimit": "Too many sign-in attempts. Try again later",
     "errTooSoon": "You can request a new code in {{sec}} s",
     "errUnavailable": "E-mails can't be sent right now. Choose another way to sign in",
-    "errNetwork": "Couldn't send. Check your connection and try again",
-    "errFailed": "Couldn't sign in. Try again or choose another way"
+    "errNetwork": "Couldn't send. Check your connection and try again"
   },
   "login": {
     "title": "Sign in or create an account",
@@ -49,7 +48,6 @@
     "telegram": "Continue with Telegram",
     "email": "Sign in with e-mail",
     "legal": "By continuing, you accept the <terms>terms</terms> and the <privacy>privacy policy</privacy>.",
-    "language": "Language",
     "emailTitle": "E-mail",
     "emailLabel": "Your e-mail",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Search people",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
-    "fit": "Fit the network",
     "stats": {
       "people_one": "{{count}} person in your network",
       "people_other": "{{count}} people in your network",
@@ -156,9 +153,7 @@
       "peopleLabel": "People in your network",
       "explain": "The sum of intentions of people in your network up to the 6th handshake. A Need goes out in waves, nearest first, up to the 6th handshake. This is a reference figure, not a promise: everyone decides for themselves whether to take part.",
       "weekDelta": "+{{amount}} this week",
-      "empty": "Start building your network by inviting acquaintances and friends. The network grows when everyone does the same.",
-      "summary_one": "Your network: {{people}} member, intentions {{amount}}",
-      "summary_other": "Your network: {{people}} members, intentions {{amount}}"
+      "empty": "Start building your network by inviting acquaintances and friends. The network grows when everyone does the same."
     },
     "rings": {
       "short1": "1st",
@@ -177,8 +172,6 @@
     },
     "feed": {
       "title": "Feed",
-      "today": "Today",
-      "earlier": "Earlier",
       "groupNeeds": "Waiting for you",
       "groupMine": "Your Needs",
       "groupHelping": "Needs you joined",
@@ -226,14 +219,8 @@
       "consentSent": "Consent sent. {{name}} will confirm the acquaintance soon."
     },
     "start": {
-      "lead": "Your network starts with you.",
-      "body": "A Need travels along confirmed handshakes: with nobody nearby, the signal has nowhere to go.",
-      "step2": "First person",
-      "step2Sub": "Send your link or show the QR",
       "step2Waiting": "Request sent, waiting for confirmation",
-      "intention": "My intention",
-      "intentionSub": "The amount you are ready to name when someone you know reports a Need.",
-      "setIntention": "Set amount"
+      "intentionSub": "The amount you are ready to name when someone you know reports a Need."
     },
     "acquaint": {
       "sub": "Asks you to confirm you know each other",
@@ -246,19 +233,12 @@
       "errExpired": "This request has expired: it was open for 24 hours."
     },
     "milestone": {
-      "firstTitle": "First handshake",
       "firstBody": "Your Need can now reach the first person, and through them go further.",
       "ok": "Great",
       "unlockedBody": "You have enough people in your first handshake and in your network. When you need it, open the “{{tab}}” tab to send a message through handshakes.",
       "firstNeedBody": "The message about your Need travels by handshakes, nearest first. Whoever decides to take part will appear on the Need page and in the participants’ chat.",
       "firstPartBody": "You have reported Participation. What to do next and how, you agree directly with the author, in the participants’ chat.",
-      "confirmedTitle": "Connection confirmed.",
-      "seeNetwork": "See the network",
-      "inviteTitle": "The network grows through people you know personally.",
-      "inviteBody": "Send an invitation to those you care about.",
-      "confirmedBody_one": "Now you have your own network, and you are at its centre. It already has {{count}} person.",
-      "confirmedBody_other": "Now you have your own network, and you are at its centre. It already has {{count}} people.",
-      "confirmedBodyNoCount": "Now you have your own network, and you are at its centre."
+      "confirmedTitle": "Connection confirmed."
     },
     "feedExpand": "Expand the feed",
     "feedCollapse": "Collapse the feed",
@@ -306,15 +286,12 @@
     "all": "All · {{count}}",
     "confirm": "Confirm you know each other",
     "inCircle": "{{count}} in their network",
-    "noneYet": "Only you in their network so far",
-    "brought": "{{count}} more in their network",
     "via": "through {{path}}",
     "empty": "Nobody yet",
     "notFound": "Nobody found",
     "sort": "Sort",
     "sortRecent": "Newest",
     "sortName": "Name",
-    "sortIntention": "Intention",
     "sortBrought": "New for you",
     "foundElsewhere": "Nobody by that name in this handshake. Found in others:",
     "alsoElsewhere": "Also in other handshakes",
@@ -406,9 +383,6 @@
     "publicWarning": "The Need page is public: the name, the amount and the total of intentions are visible to everyone. Whoever opens the link can send you a connection request.",
     "closeTitle": "Close the Need?",
     "closeBody": "{{current}} of {{goal}} reported.",
-    "payTitle": "Mark that you received money from {{name}}?",
-    "payYes": "Mark",
-    "payUndoTitle": "Remove the received mark for {{name}}?",
     "suspended": "Need paused",
     "suspendedReason": "Reason: {{reason}}",
     "writeSupport": "Write to support",
@@ -426,10 +400,6 @@
     "goalReached": "Intentions have reached the amount needed",
     "pastCrumb": "Activity",
     "chatLabel": "Participants’ chat",
-    "openTitle": "Open",
-    "openEmpty": "No open Needs",
-    "roleYours": "Your Need",
-    "roleJoined": "You are in",
     "stageAmount": "Amount",
     "stageAmountNamed": "Amount named",
     "stageChat": "Chat",
@@ -449,7 +419,6 @@
     "unmarkedOne": "Mark removed for {{name}}",
     "markedMany": "Marked as received: {{n}}",
     "undo": "Undo",
-    "markError": "Could not save the mark. Try again.",
     "paidToggle": "Received from {{name}}",
     "allReceived": "All received · {{sum}}",
     "shareNext": "Pass this Need on to others who know its author.",
@@ -587,7 +556,6 @@
     "linkTextPlaceholder": "Link text",
     "insert": "Insert",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Upload failed",
     "emptyBody": "Meanwhile, ask the assistant about handshakes, Needs and Participation.",
     "askAssistant": "Ask the assistant"
   },
@@ -684,8 +652,6 @@
     "toCircle": "To the network",
     "connected": "You and {{name}} know each other.",
     "failed": "Could not send the request. Please try again.",
-    "deadTitle": "This link no longer works",
-    "deadText": "The invite was used or the person deleted their account. Ask for a new link or show your QR when you meet.",
     "openApp": "Open the app",
     "signIn": "Sign in",
     "ownTitle": "This is your link",
@@ -808,11 +774,6 @@
       "web": "In the browser"
     },
     "figures": {
-      "net": {
-        "you": "You",
-        "chatTitle": "Participants’ chat",
-        "aria": "Network diagram"
-      },
       "orbit": {
         "you": "You",
         "pills": [
@@ -861,11 +822,7 @@
           "April",
           "May",
           "June"
-        ],
-        "each": "everyone puts in a share",
-        "onTable": "shares on the table",
-        "takes": "{{name}} takes it",
-        "aria": "Hui table"
+        ]
       },
       "cast": {
         "author": "Sender",
@@ -1192,7 +1149,6 @@
   },
   "sos": {
     "headline": "{{name}} reports a Need",
-    "ofGoal": "of {{amount}}",
     "reported": "{{amount}} reported",
     "needed": "{{amount}} needed",
     "peopleLine": "Participants: {{count}} · money is handed over directly, not through the service",
@@ -1323,12 +1279,6 @@
     "later": "Later"
   },
   "intro": {
-    "figure": {
-      "you": "You",
-      "amount": "300 $",
-      "chatTitle": "Participants’ chat",
-      "aria": "Network diagram"
-    },
     "seed": {
       "failed": "Could not save. Check your connection and try again.",
       "connected": "{{name}} is your 1st handshake.",

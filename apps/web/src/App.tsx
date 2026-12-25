@@ -1,8 +1,8 @@
 import { WEB_ROUTES, DEV_WEB_ROUTES, SOS_PREVIEW_PATH } from '@so/shared';
 import { NATIVE_AUTH_SCHEME, WEB_APP_HOSTS } from './lib/deployment';
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { App as CapApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
@@ -17,7 +17,7 @@ import { ProfileRedirect } from './components/ui2/stubs';
 import { useAuth } from './hooks/useAuth';
 import { afterSignInPath, safeInviteToken, safeMasked, safePath, setPendingInvite, takeSignInRedirect } from './components/onboarding/flow';
 import { GetRedirect, RedirectHome, SlugRedirect } from './components/site/redirects';
-import { HomeGate, OfflineRouteBoundary, PeopleGate, PersonGate } from './components/offline/gates';
+import { HomeGate, OfflineRouteBoundary, PeopleGate, PersonGate, screenKey } from './components/offline/gates';
 import { onRecovery } from './lib/connectivity';
 import { authLinkUsed, markAuthLinkUsed } from './lib/usedAuthLinks';
 import { currentNavigation, errorCode, isAborted, raiseActionError, wantsNotice } from './lib/errors';
@@ -25,40 +25,69 @@ import { ActionErrorHost } from './components/errors/ActionErrorHost';
 import { applyLinkLanguage } from './lib/i18n';
 import { rememberCampaign } from './lib/campaign';
 import { isCircleListKey } from './lib/circleLists';
+import { preparedLazy } from './lib/preparedLazy';
+import { quietly } from './lib/quietly';
+import { Skeleton, SkeletonBar } from './components/ui2/Skeleton';
 
 /** Named-export pages, each its own chunk. */
 function lazyPage<M, K extends keyof M>(load: () => Promise<M>, name: K) {
-  return lazy(() =>
+  return preparedLazy(() =>
     load()
       .catch(() => load())
-      .then((module) => ({ default: module[name] as ComponentType })),
+      .then((module: M | undefined) => {
+        // main.tsx cancels Vite's own error for a missing file, and the import then resolves to nothing. The name
+        // is the one OfflineRouteBoundary recognises.
+        if (!module) throw Object.assign(new Error(`The code of ${String(name)} did not load`), { name: 'ChunkLoadError' });
+        return module[name] as ComponentType;
+      }),
   );
 }
 
-/** Light stand-in while a route chunk loads. The shell stays put; public pages cover the viewport. */
-function RouteFallback({ full = false }: { full?: boolean }) {
+/**
+ * Light stand-in while a route chunk loads. The shell stays put and the screen's place holds grey shapes, the same
+ * ones the screens show while their data loads (the Circle: a spinner); public pages cover the viewport.
+ */
+function RouteFallback({ full = false, home = false }: { full?: boolean; home?: boolean }) {
   const { t } = useTranslation();
   // The full-page fallback is the start-up loader, the same picture as the one in index.html
   if (full) return <AppLoader />;
+  // The Circle is a graph, not a list: grey cards would promise another screen
+  if (home) {
+    return (
+      <div className="grid min-h-[40vh] place-items-center" role="status">
+        <span className="sr-only">{t('common.loading')}</span>
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-line border-t-care" aria-hidden />
+      </div>
+    );
+  }
   return (
-    <div className="grid min-h-[40vh] place-items-center" role="status">
-      <span className="sr-only">{t('common.loading')}</span>
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-line border-t-care" aria-hidden />
+    <div className="px-4 pb-6">
+      <div className="flex h-12 items-center justify-center lg:h-16 lg:justify-start" aria-hidden>
+        <SkeletonBar className="h-5 w-32" />
+      </div>
+      <Skeleton variant={['card', 'rows']} className="lg:mx-auto lg:max-w-[680px]" />
     </div>
   );
 }
 
+/*
+ * The router changes screens inside a React transition, and a transition keeps the old screen, tab bar included,
+ * until the code of the new one arrives: on a slow connection a tap seemed to do nothing. A boundary with a key of
+ * its own per screen is new to React each time, so its fallback shows at once.
+ */
 function PublicRoutes() {
+  const { pathname } = useLocation();
   return (
-    <Suspense fallback={<RouteFallback full />}>
+    <Suspense key={pathname} fallback={<RouteFallback full />}>
       <Outlet />
     </Suspense>
   );
 }
 
 function ShellRoutes() {
+  const { pathname } = useLocation();
   return (
-    <Suspense fallback={<RouteFallback />}>
+    <Suspense key={screenKey(pathname)} fallback={<RouteFallback home={pathname === '/'} />}>
       <OfflineRouteBoundary>
         <Outlet />
       </OfflineRouteBoundary>
@@ -67,20 +96,35 @@ function ShellRoutes() {
 }
 
 /**
- * Warm the Circle chunk as soon as a session exists, so the signed-in home is ready. The People list and the
- * Person screen follow a little later: once fetched, the service worker keeps them, so they open without a
- * connection too.
+ * Warm the Circle chunk as soon as a session exists, so the signed-in home is ready. The other screens (about
+ * 70 KB together, gzipped) follow a little later, the tabs first, so they open without waiting for their code: a
+ * screen that has to wait shows its placeholder for 300 ms at least. One at a time, so they hardly slow down what is
+ * on screen, and quietly: a file that does not come must not reload the page. Once fetched, the service worker keeps
+ * them, so they open without a connection too. A guest gets the sign-in and the pages the footer links to.
  */
-function PrefetchCircle() {
+function PrefetchScreens() {
   const isAuthenticated = useAuth((s) => s.isAuthenticated);
   useEffect(() => {
-    if (!isAuthenticated) return;
-    void loadCircle();
+    let wanted = true;
+    if (isAuthenticated) void quietly(CirclePage.prepare).catch(() => undefined);
+    const pages = isAuthenticated
+      ? [AskPage, AddPage, ProfilePage, PeoplePage, PersonPage, CollectionPage, AccountPage, StakePage, HistoryPage,
+        HelpPage, FaqScreen, AssistantPage, SupportChatPage, QrPage, ScanPage]
+      : [LoginPage, HowPage, TermsPage, PrivacyPage];
+    const prepareInTurn = async () => {
+      for (const page of pages) {
+        if (!wanted) return;
+        await quietly(page.prepare).catch(() => undefined);
+      }
+    };
     const timer = window.setTimeout(() => {
-      void loadPeople().catch(() => undefined);
-      void loadPerson().catch(() => undefined);
+      const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+      if (!connection?.saveData) void prepareInTurn();
     }, 4000);
-    return () => window.clearTimeout(timer);
+    return () => {
+      wanted = false;
+      window.clearTimeout(timer);
+    };
   }, [isAuthenticated]);
   return null;
 }
@@ -107,10 +151,9 @@ const LandingPage = lazyPage(() => {
   return pending ?? loadLanding();
 }, 'LandingPage');
 
-const loadCircle = () => import('./pages/CirclePage');
 const AppShell = lazyPage(() => import('./components/ui2/AppShell'), 'AppShell');
 const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'), 'NotFoundPage');
-const CirclePage = lazyPage(loadCircle, 'CirclePage');
+const CirclePage = lazyPage(() => import('./pages/CirclePage'), 'CirclePage');
 const LoginPage = lazyPage(() => import('./pages/LoginPage'), 'LoginPage');
 const AskPage = lazyPage(() => import('./pages/AskPage'), 'AskPage');
 const CollectionPage = lazyPage(() => import('./pages/CollectionPage'), 'CollectionPage');
@@ -120,8 +163,7 @@ const AccountPage = lazyPage(() => import('./pages/AccountPage'), 'AccountPage')
 const StakePage = lazyPage(() => import('./pages/StakePage'), 'StakePage');
 const HistoryPage = lazyPage(() => import('./pages/HistoryPage'), 'HistoryPage');
 const HelpPage = lazyPage(() => import('./pages/HelpPage'), 'HelpPage');
-const loadPerson = () => import('./pages/PersonPage');
-const PersonPage = lazyPage(loadPerson, 'PersonPage');
+const PersonPage = lazyPage(() => import('./pages/PersonPage'), 'PersonPage');
 const AdminStatsPage = lazyPage(() => import('./pages/AdminStatsPage'), 'AdminStatsPage');
 const AllNetworksPage = lazyPage(() => import('./pages/AllNetworksPage'), 'AllNetworksPage');
 const AssistantPage = lazyPage(() => import('./pages/AssistantPage'), 'AssistantPage');
@@ -140,8 +182,7 @@ const PressPage = lazyPage(() => import('./pages/PressPage'), 'PressPage');
 const GoogleCallbackPage = lazyPage(() => import('./pages/GoogleCallbackPage'), 'GoogleCallbackPage');
 const AppleCallbackPage = lazyPage(() => import('./pages/AppleCallbackPage'), 'AppleCallbackPage');
 const TelegramCallbackPage = lazyPage(() => import('./pages/TelegramCallbackPage'), 'TelegramCallbackPage');
-const loadPeople = () => import('./pages/PeoplePage');
-const PeoplePage = lazyPage(loadPeople, 'PeoplePage');
+const PeoplePage = lazyPage(() => import('./pages/PeoplePage'), 'PeoplePage');
 const AddPage = lazyPage(() => import('./pages/AddPage'), 'AddPage');
 const QrPage = lazyPage(() => import('./pages/QrPage'), 'QrPage');
 const ScanPage = lazyPage(() => import('./pages/ScanPage'), 'ScanPage');
@@ -438,7 +479,7 @@ export function App() {
           <NativePushBootstrap />
           <GoogleAuthDeepLinkHandler />
           <CampaignAndLanguage />
-          <PrefetchCircle />
+          <PrefetchScreens />
           <ShakeProvider />
           <Routes>
             <Route path={WEB_ROUTES.WELCOME} element={<RedirectHome />} />

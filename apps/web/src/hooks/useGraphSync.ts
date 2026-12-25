@@ -7,8 +7,10 @@ import { useAuth } from './useAuth';
 
 let gunInitialized = false;
 
-/** Direct connections whose contacts are refreshed per sync cycle (one batched HTTP request, two calls each). */
-const CONTACTS_PER_CYCLE = 15;
+/** Direct connections whose contacts are refreshed per sync cycle (one call). */
+const CONTACTS_PER_CYCLE = 50;
+/** The copy can wait: it must not compete with the first screen. */
+const CONTACTS_DELAY_MS = 12_000;
 /** The saved copy is rewritten at least this often even when nothing changed, so "saved <time>" stays honest. */
 const RESAVE_MS = 60 * 60 * 1000;
 
@@ -108,34 +110,28 @@ export function useGraphSync() {
       });
   }, [graphData, connections, connectionsFailed, userId]);
 
-  // Keep the contacts of direct connections. There is no list endpoint for contacts, so each person is read with
-  // the same two calls the person page makes (the server applies the same visibility rules); the calls of one
-  // cycle travel in one batched request, a few people per cycle, only those missing or older than three days.
+  // Keep the contacts of direct connections: a few people per cycle, only those missing or older than three days.
   // Person pages also save what they load (pages/PersonPage.tsx).
   useEffect(() => {
     if (!userId || !connections || isOffline()) return;
     let cancelled = false;
     const direct = connections.map((c) => c.userId);
-    void (async () => {
+    const start = async () => {
       await retainContacts(userId, direct);
       const saved = await readContacts(userId);
       const due = direct.filter((id) => isStaleContact(saved[id])).slice(0, CONTACTS_PER_CYCLE);
-      await Promise.all(
-        due.map(async (id) => {
-          try {
-            const [person, contacts] = await Promise.all([
-              utils.client.user.getById.query({ userId: id }),
-              utils.client.user.getContacts.query({ userId: id }),
-            ]);
-            if (!cancelled) await saveContacts(userId, id, toSavedContacts(person.phone, contacts));
-          } catch {
-            /* the next cycle tries again */
-          }
-        }),
-      );
-    })().catch(() => undefined);
+      if (cancelled || due.length === 0) return;
+      const people = await utils.client.connection.contactsForBackup.query({ userIds: due });
+      for (const person of people) {
+        if (cancelled) return;
+        await saveContacts(userId, person.userId, toSavedContacts(person.phone, person.contacts));
+      }
+    };
+    // On an error the next cycle tries again
+    const timer = setTimeout(() => void start().catch(() => undefined), CONTACTS_DELAY_MS);
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
     // connectionsAt: once per fetch of the list (every 5 minutes), not on every render
     // eslint-disable-next-line react-hooks/exhaustive-deps

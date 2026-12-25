@@ -20,10 +20,9 @@ const AMONG = 2.05;
 
 /** Per node: the place, the place of the person who brought them in, then both places in the community without a centre. */
 export const NODE_PLACE = 12;
-/** Per node: level, own random, place in the notification order (-1: not notified), role. */
+/** Per node: level, own random, place in the notification order (-1: not notified), role (1 takes part, .5 connects you with someone
+ * who takes part, 0 everyone else). */
 export const NODE_META = 4;
-/** Role: 1 takes part, .5 connects you with someone who takes part, 0 everyone else. */
-export type Role = 0 | 0.5 | 1;
 
 export interface Inner {
   count: number;

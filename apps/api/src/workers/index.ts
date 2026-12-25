@@ -1,11 +1,10 @@
 import { REQUEST_BATCH_SIZE, type NeedRequestMessage } from '../services/delivery.service.js';
 import { createHash } from 'node:crypto';
-import { Queue, Worker, type JobsOptions } from 'bullmq';
+import { Queue, Worker, type Job, type JobsOptions } from 'bullmq';
 import IORedis from 'ioredis';
 import { processCycleClose } from './cycle-close.worker.js';
 import { processCycleRenewalReminder } from './cycle-renewal-reminder.worker.js';
 import { processExpireNotifications } from './expire-notifications.worker.js';
-import { processCheckBlock } from './check-block.worker.js';
 import { isNeedRequestMessage, processTgBroadcast, type TgBroadcastMessage } from './tg-broadcast.worker.js';
 import { processScheduledPost } from './scheduled-post.worker.js';
 import { processAutoChain } from './auto-chain.worker.js';
@@ -38,106 +37,114 @@ function getRedisConnection(): IORedis {
   return connection;
 }
 
+const queues = new Map<string, Queue>();
+
+/** One Queue object per name: each new one adds listeners to the shared connection and is never freed. */
+function getQueue(name: string): Queue {
+  let queue = queues.get(name);
+  if (!queue) {
+    queue = new Queue(name, queueOpts(getRedisConnection()));
+    queues.set(name, queue);
+  }
+  return queue;
+}
+
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
+
+/** Jobs that run on a clock. `retired`: the queue the job had to itself before they shared one, and its scheduler. */
+export const SCHEDULED_JOBS: Record<string, { every: number; run: (job: Job) => Promise<void>; retired: [queue: string, scheduler: string] }> = {
+  'cycle-close': { every: HOUR, run: processCycleClose, retired: ['collection-cycle-close', 'cycle-close-scheduler'] },
+  // 3 days before the next cycle
+  'cycle-renewal-reminder': { every: HOUR, run: processCycleRenewalReminder, retired: ['collection-cycle-renewal-reminder', 'cycle-renewal-reminder-scheduler'] },
+  'expire-notifications': { every: HOUR, run: processExpireNotifications, retired: ['notification-expire', 'expire-scheduler'] },
+  'scheduled-post': { every: MINUTE, run: processScheduledPost, retired: ['broadcast-scheduled-post', 'scheduled-post-scheduler'] },
+  'auto-chain': { every: 30 * MINUTE, run: processAutoChain, retired: ['broadcast-auto-chain', 'auto-chain-scheduler'] },
+  'cleanup-blocked-pending': { every: HOUR, run: processCleanupBlockedPending, retired: ['cleanup-blocked-pending', 'cleanup-blocked-pending-scheduler'] },
+  // Unconfirmed connection requests past 24 hours
+  'pending-expire': { every: 15 * MINUTE, run: processPendingExpire, retired: ['pending-expire', 'pending-expire-scheduler'] },
+  'onboarding-reminder': { every: HOUR, run: processOnboardingReminder, retired: ['onboarding-reminder', 'onboarding-reminder-scheduler'] },
+  // Without Redis, reads and votes close due reviews
+  'review-close': { every: 15 * MINUTE, run: processReviewClose, retired: ['collection-review-close', 'review-close-scheduler'] },
+  // Accounts with no sign-in for 2 years
+  'inactive-account-cleanup': { every: 24 * HOUR, run: processInactiveCleanup, retired: ['inactive-account-cleanup', 'inactive-account-cleanup-scheduler'] },
+  // Repeat waves for emergency collections: the 12-hour gate is per collection
+  're-notify': { every: HOUR, run: processReNotify, retired: ['collection-re-notify', 're-notify-scheduler'] },
+  // Author/Developer collections told to people who already helped
+  'special-notify': { every: HOUR, run: processSpecialNotify, retired: ['special-notify', 'special-notify-scheduler'] },
+};
+
+const SCHEDULED_QUEUE = 'scheduled-jobs';
+/**
+ * A new schedule fires at once. On the first start it waits until the process of the previous deploy is surely gone,
+ * so the two never run the same job together; schedules that already exist keep their time.
+ */
+const FIRST_SCHEDULE_DELAY = 3 * MINUTE;
+/** The old queues go only when this start has proved healthy: after a failed deploy the previous one still needs them. */
+const RETIRE_DELAY = 10 * MINUTE;
+/** An idle worker asks Redis again after this many seconds; a new job wakes it at once. */
+const IDLE_BLOCK_SECONDS = 30;
+
+const running = new Set<string>();
+
+/** Runs one tick. A job still busy with its previous tick skips this one: two runs of it never overlap. */
+export async function runScheduledJob(job: Job, jobs = SCHEDULED_JOBS): Promise<void> {
+  const scheduled = jobs[job.name];
+  if (!scheduled) return;
+  if (running.has(job.name)) {
+    console.warn(`[Jobs] ${job.name} is still running, this tick is skipped`);
+    return;
+  }
+  running.add(job.name);
+  try {
+    await scheduled.run(job);
+  } finally {
+    running.delete(job.name);
+  }
+}
+
+/**
+ * Every scheduled job used to have a queue and a worker of its own, and each worker keeps a connection that
+ * asks Redis for work all day. The old queues hold nothing but clock ticks: they are removed once.
+ */
+async function removeRetiredQueues(redis: IORedis): Promise<void> {
+  const retired = [...Object.values(SCHEDULED_JOBS).map((job) => job.retired), ['collection-check-block', null] as const];
+  for (const [name, scheduler] of retired) {
+    if (!(await redis.exists(`bull:${name}:meta`))) continue;
+    const queue = new Queue(name, { connection: redis });
+    if (scheduler) await queue.removeJobScheduler(scheduler);
+    await queue.obliterate({ force: true });
+    await queue.close();
+    console.log(`[Jobs] Removed the retired queue ${name}`);
+  }
+}
+
+function startWorker<T>(name: string, run: (job: Job<T>) => Promise<void>, concurrency = 1): void {
+  const worker = new Worker<T>(name, run, { connection: getRedisConnection(), concurrency, drainDelay: IDLE_BLOCK_SECONDS });
+  worker.on('failed', (job, err) => console.error(`[Jobs] ${name}/${job?.name ?? '?'} failed:`, err.message));
+}
+
 export function setupQueues(): void {
   const redis = getRedisConnection();
   redis.on('connect', () => console.log('[Redis] Connected'));
   redis.on('error', (err) => console.error('[Redis] Error:', err.message));
 
-  // --- Cycle close: every hour ---
-  const cycleCloseQueue = new Queue('collection-cycle-close', queueOpts(redis));
-  new Worker('collection-cycle-close', processCycleClose, { connection: redis });
-  cycleCloseQueue.upsertJobScheduler('cycle-close-scheduler', {
-    every: 60 * 60 * 1000, // 1 hour
-  }, { name: 'cycle-close' });
+  // A slot for every job: all hourly ones fall due together, and a long mailing must not hold back the others
+  startWorker(SCHEDULED_QUEUE, runScheduledJob, Object.keys(SCHEDULED_JOBS).length);
+  setTimeout(() => {
+    const scheduled = getQueue(SCHEDULED_QUEUE);
+    for (const [name, { every }] of Object.entries(SCHEDULED_JOBS)) {
+      scheduled.upsertJobScheduler(name, { every }, { name }).catch((err) => console.error(`[Jobs] ${name} was not scheduled:`, err));
+    }
+  }, FIRST_SCHEDULE_DELAY);
 
-  // --- Cycle renewal reminder (3 days before next cycle): every hour ---
-  const cycleRenewalQueue = new Queue('collection-cycle-renewal-reminder', queueOpts(redis));
-  new Worker('collection-cycle-renewal-reminder', processCycleRenewalReminder, { connection: redis });
-  cycleRenewalQueue.upsertJobScheduler('cycle-renewal-reminder-scheduler', {
-    every: 60 * 60 * 1000, // 1 hour
-  }, { name: 'cycle-renewal-reminder' });
+  // Event-driven: Telegram messages, and responses to a collection grouped into one message (SO-45)
+  startWorker('telegram-broadcast', processTgBroadcast);
+  startWorker('response-digest', processResponseDigest);
 
-  // --- Expire notifications: every hour ---
-  const expireQueue = new Queue('notification-expire', queueOpts(redis));
-  new Worker('notification-expire', processExpireNotifications, { connection: redis });
-  expireQueue.upsertJobScheduler('expire-scheduler', {
-    every: 60 * 60 * 1000,
-  }, { name: 'expire-notifications' });
-
-  // --- Check block: event-driven, no schedule ---
-  new Queue('collection-check-block', queueOpts(redis));
-  new Worker('collection-check-block', processCheckBlock, { connection: redis });
-
-  // --- Telegram broadcast: event-driven, no schedule ---
-  new Queue('telegram-broadcast', queueOpts(redis));
-  new Worker('telegram-broadcast', processTgBroadcast, { connection: redis });
-
-  // --- Scheduled posts: every minute ---
-  const scheduledPostQueue = new Queue('broadcast-scheduled-post', queueOpts(redis));
-  new Worker('broadcast-scheduled-post', processScheduledPost, { connection: redis });
-  scheduledPostQueue.upsertJobScheduler('scheduled-post-scheduler', {
-    every: 60 * 1000, // 1 minute
-  }, { name: 'scheduled-post' });
-
-  // --- Auto-chain: every 30 minutes ---
-  const autoChainQueue = new Queue('broadcast-auto-chain', queueOpts(redis));
-  new Worker('broadcast-auto-chain', processAutoChain, { connection: redis });
-  autoChainQueue.upsertJobScheduler('auto-chain-scheduler', {
-    every: 30 * 60 * 1000, // 30 minutes
-  }, { name: 'auto-chain' });
-
-  // --- Cleanup blocked pending: every hour ---
-  const cleanupBlockedQueue = new Queue('cleanup-blocked-pending', queueOpts(redis));
-  new Worker('cleanup-blocked-pending', processCleanupBlockedPending, { connection: redis });
-  cleanupBlockedQueue.upsertJobScheduler('cleanup-blocked-pending-scheduler', {
-    every: 60 * 60 * 1000, // 1 hour
-  }, { name: 'cleanup-blocked-pending' });
-
-  // --- Unconfirmed connection requests past 24 hours: every 15 minutes ---
-  const pendingExpireQueue = new Queue('pending-expire', queueOpts(redis));
-  new Worker('pending-expire', processPendingExpire, { connection: redis });
-  pendingExpireQueue.upsertJobScheduler('pending-expire-scheduler', {
-    every: 15 * 60 * 1000,
-  }, { name: 'pending-expire' });
-
-  // --- Onboarding reminder: every hour ---
-  const onboardingReminderQueue = new Queue('onboarding-reminder', queueOpts(redis));
-  new Worker('onboarding-reminder', processOnboardingReminder, { connection: redis });
-  onboardingReminderQueue.upsertJobScheduler('onboarding-reminder-scheduler', {
-    every: 60 * 60 * 1000, // 1 hour
-  }, { name: 'onboarding-reminder' });
-
-  // --- Circle review close: every 15 minutes. Without Redis, reads and votes close due reviews. ---
-  const reviewCloseQueue = new Queue('collection-review-close', queueOpts(redis));
-  new Worker('collection-review-close', processReviewClose, { connection: redis });
-  reviewCloseQueue.upsertJobScheduler('review-close-scheduler', {
-    every: 15 * 60 * 1000,
-  }, { name: 'review-close' });
-
-  // --- Inactive account cleanup (2 years without sign-ins): daily ---
-  const inactiveCleanupQueue = new Queue('inactive-account-cleanup', queueOpts(redis));
-  new Worker('inactive-account-cleanup', processInactiveCleanup, { connection: redis });
-  inactiveCleanupQueue.upsertJobScheduler('inactive-account-cleanup-scheduler', {
-    every: 24 * 60 * 60 * 1000, // 24 hours
-  }, { name: 'inactive-account-cleanup' });
-
-  // --- Repeat waves for emergency collections: hourly run, the 12-hour gate is per collection ---
-  const reNotifyQueue = new Queue('collection-re-notify', queueOpts(redis));
-  new Worker('collection-re-notify', processReNotify, { connection: redis });
-  reNotifyQueue.upsertJobScheduler('re-notify-scheduler', {
-    every: 60 * 60 * 1000, // 1 hour
-  }, { name: 're-notify' });
-
-  // --- Author/Developer collections told to people who already helped: every hour ---
-  const specialNotifyQueue = new Queue('special-notify', queueOpts(redis));
-  new Worker('special-notify', processSpecialNotify, { connection: redis });
-  specialNotifyQueue.upsertJobScheduler('special-notify-scheduler', {
-    every: 60 * 60 * 1000, // 1 hour
-  }, { name: 'special-notify' });
-
-  // --- Responses to a collection, grouped into one message (SO-45): event-driven, delayed ---
-  new Queue('response-digest', queueOpts(redis));
-  new Worker('response-digest', processResponseDigest, { connection: redis });
+  setTimeout(() => {
+    removeRetiredQueues(redis).catch((err) => console.error('[Jobs] Retired queues were not removed:', err));
+  }, RETIRE_DELAY);
 
   console.log('BullMQ: all queues and workers initialized');
 }
@@ -153,9 +160,7 @@ export const TG_PRIORITY = { wave: 1, bulk: 10 } as const;
  */
 export async function enqueueTgBroadcast(messages: TgBroadcastMessage[], kind: keyof typeof TG_PRIORITY = 'wave'): Promise<void> {
   if (messages.length === 0) return;
-  const redis = getRedisConnection();
-  const queue = new Queue('telegram-broadcast', queueOpts(redis));
-  await queue.addBulk(tgJobs(messages, kind));
+  await getQueue('telegram-broadcast').addBulk(tgJobs(messages, kind));
 }
 
 /** Build stable Need jobs and keep request batches in recipient order. */
@@ -196,16 +201,13 @@ export function tgJobs(messages: TgBroadcastMessage[], kind: keyof typeof TG_PRI
   return jobs;
 }
 
-let responseDigestQueue: Queue | null = null;
-
 /**
  * Plans the grouped "new responses" message for a collection (SO-45). One delayed job per collection and
  * time window (job id), so all intentions in the window become one message. Returns false without Redis.
  */
 export async function enqueueResponseDigest(collectionId: string, delayMs: number): Promise<boolean> {
   if (!process.env.REDIS_URL) return false;
-  if (!responseDigestQueue) responseDigestQueue = new Queue('response-digest', queueOpts(getRedisConnection()));
   const windowId = Math.floor(Date.now() / delayMs);
-  await responseDigestQueue.add('response-digest', { collectionId }, { jobId: `resp-${collectionId}-${windowId}`, delay: delayMs });
+  await getQueue('response-digest').add('response-digest', { collectionId }, { jobId: `resp-${collectionId}-${windowId}`, delay: delayMs });
   return true;
 }

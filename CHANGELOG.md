@@ -4,6 +4,37 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ## [Unreleased]
 
+### Changed
+
+- The server needs about 29% less memory under load and asks Redis for work about 70% less often when nobody is using the app. All clock jobs share one queue; the old queues are removed on the first start.
+- The home screen, the network screen and the 20-second refresh ask the database for each fact once per request. The home screen makes 5 to 6 fewer queries.
+- Profile photos from Telegram and Google are kept in the server's memory for 6 hours, and the browser remembers for a day that a person has no photo. Showing a circle no longer waits for Telegram each time.
+- Files from the bot are passed on as they arrive instead of being read into memory whole.
+- The offline copy of the circle's contacts is read in groups of 50 people with one request instead of one request per person.
+
+### Security
+
+- A sign-in link prepared by someone else can no longer attach a person's Google or Apple account to the account that made it.
+- Site photos and names are checked and escaped in bot messages, direct connection requests and sign-in link codes have hourly limits, and only the newest link code works.
+- Every answer carries `Strict-Transport-Security`, `nosniff` and a referrer policy.
+
+### Fixed
+
+- On a slow connection a tap on a section answers at once: the tab lights up and a placeholder shows until the screen's code arrives. Before, the old screen stayed and the app looked frozen. The code of the other screens also loads in the background a few seconds after the start.
+- A screen whose code cannot load without a connection shows the saved people or an explanation, as intended, instead of "Reload the page".
+- After deleting an account, the person can register again with the same Google, Apple, Telegram or e-mail.
+- Mailings and clean-up no longer remove a person who blocked the bot but can sign in another way.
+- A support message is not lost when Telegram does not answer. A scheduled post with a photo or video continues after a restart from where it stopped, and nobody gets it twice.
+- Empty or cut-off translations of circle messages are no longer saved. Messages to the circle are translated without the names in them.
+- A Need is published even if its first round of notices fails; the round is tried once more after a minute.
+- Two people who press "connect" at the same moment get one connection and no leftover request.
+
+### Removed
+
+- Server procedures and services that neither the app nor older app versions call: currency conversion, seven statistics procedures and eleven others.
+
+## [1.1.0] - 2026-12-25
+
 ### Added
 
 - A guide on the real screens for newcomers, in all 28 languages: the screen dims, one element stays lit, and a short card explains it. One route is for an empty network, another for the first confirmed acquaintance. It takes the place of the three intro pictures; Help → "Show the tips again" replays it. **Needs the `20261222120000_guide_seen` migration before the API is deployed.**
@@ -21,6 +52,8 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- Two first sign-ins with the same Telegram account at the same moment give one account and both succeed. Before, the second one failed, and in rare timing it could remove the account just created.
+- About shows the real version with the build's date and commit instead of a fixed 0.1.0.
 - Signing out of the iOS app works after a sign-in with Telegram or Google. Before, the app used the old sign-in link again and signed the person straight back in.
 - "Continue with Telegram" in the Android and iOS apps returns to the app after the sign-in. Before, it opened the outside browser and the app stayed signed out.
 - When Chrome does not open the Android app by itself after a Google sign-in, the page keeps an "open the app" button instead of showing the website.

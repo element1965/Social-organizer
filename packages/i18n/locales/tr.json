@@ -38,8 +38,7 @@
     "errRateLimit": "Çok fazla giriş denemesi. Daha sonra yeniden deneyin",
     "errTooSoon": "{{sec}} sn sonra yeni kod isteyebilirsiniz",
     "errUnavailable": "Şu anda e-posta gönderilemiyor. Başka bir yol seçin",
-    "errNetwork": "Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin",
-    "errFailed": "Giriş yapılamadı. Tekrar deneyin veya başka bir yol seçin"
+    "errNetwork": "Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin"
   },
   "login": {
     "title": "Giriş yapın veya hesap oluşturun",
@@ -49,7 +48,6 @@
     "telegram": "Telegram ile devam et",
     "email": "E-posta ile giriş yap",
     "legal": "Devam ederek <terms>koşulları</terms> ve <privacy>gizlilik politikasını</privacy> kabul etmiş olursunuz.",
-    "language": "Dil",
     "emailTitle": "E-posta",
     "emailLabel": "E-postanız",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Kişilerde ara",
     "zoomIn": "Yakınlaştır",
     "zoomOut": "Uzaklaştır",
-    "fit": "Ağı sığdır",
     "stats": {
       "canHelp": "Ağın niyetleri",
       "peopleLabel": "Ağınızdaki kişiler",
@@ -156,9 +153,7 @@
       "people_other": "Ağınızda {{count}} kişi",
       "peopleShort_one": "{{count}} kişi",
       "peopleShort_other": "{{count}} kişi",
-      "empty": "Tanıdıklarınızı ve arkadaşlarınızı davet ederek ağınızı kurmaya başlayın. Herkes aynısını yaptıkça ağ büyür.",
-      "summary_one": "Ağınız: {{people}} üye, niyetler {{amount}}",
-      "summary_other": "Ağınız: {{people}} üye, niyetler {{amount}}"
+      "empty": "Tanıdıklarınızı ve arkadaşlarınızı davet ederek ağınızı kurmaya başlayın. Herkes aynısını yaptıkça ağ büyür."
     },
     "rings": {
       "short1": "1.",
@@ -177,8 +172,6 @@
     },
     "feed": {
       "title": "Akış",
-      "today": "Bugün",
-      "earlier": "Daha önce",
       "groupNeeds": "Sizi bekliyor",
       "groupMine": "İhtiyaçlarınız",
       "groupHelping": "Katıldığınız İhtiyaçlar",
@@ -226,14 +219,8 @@
       "consentSent": "Kabulünüz gönderildi. {{name}} tanışıklığı yakında onaylayacak."
     },
     "start": {
-      "lead": "Ağınız sizinle başlar.",
-      "body": "İhtiyaç bildirimi onaylanmış tokalaşmalar boyunca ilerler: yakınınızda kimse yokken sinyalin gidecek yeri yoktur.",
-      "step2": "İlk kişi",
-      "step2Sub": "Bağlantınızı gönderin veya QR gösterin",
       "step2Waiting": "İstek gönderildi, onay bekleniyor",
-      "intention": "Niyetim",
-      "intentionSub": "Tanıdığınız biri ihtiyaç bildirdiğinde söylemeye hazır olduğunuz tutar.",
-      "setIntention": "Tutarı belirle"
+      "intentionSub": "Tanıdığınız biri ihtiyaç bildirdiğinde söylemeye hazır olduğunuz tutar."
     },
     "acquaint": {
       "sub": "Birbirinizi tanıdığınızı onaylamanızı istiyor",
@@ -246,19 +233,12 @@
       "errExpired": "Bu isteğin süresi doldu: 24 saat geçerliydi."
     },
     "milestone": {
-      "firstTitle": "İlk tokalaşma",
       "firstBody": "İhtiyaç bildiriminiz artık ilk kişiye ulaşabilir ve onun üzerinden daha ileri gidebilir.",
       "ok": "Harika",
       "unlockedBody": "İlk tokalaşmanızda ve ağınızda artık yeterli sayıda kişi var. Gerektiğinde «{{tab}}» sekmesini açın: mesaj tokalaşmalar üzerinden iletilir.",
       "firstNeedBody": "İhtiyaç bildiriminiz tokalaşmalarla, en yakından uzağa doğru ilerler. Katılmaya karar eden kişi ihtiyaç sayfasında ve katılımcı sohbetinde görünür.",
       "firstPartBody": "Katılımınızı bildirdiniz. Bundan sonra ne yapılacağını ve nasıl yapılacağını, katılımcı sohbetinde ihtiyacı bildiren kişiyle doğrudan kararlaştırırsınız.",
-      "confirmedTitle": "Bağlantı onaylandı.",
-      "seeNetwork": "Ağı görün",
-      "inviteTitle": "Ağ, şahsen tanıdığınız kişiler sayesinde büyür.",
-      "inviteBody": "Değer verdiğiniz kişilere davet gönderin.",
-      "confirmedBody_one": "Artık kendi ağınız var ve siz onun merkezindesiniz. Ağınızda şimdiden {{count}} kişi var.",
-      "confirmedBody_other": "Artık kendi ağınız var ve siz onun merkezindesiniz. Ağınızda şimdiden {{count}} kişi var.",
-      "confirmedBodyNoCount": "Artık kendi ağınız var ve siz onun merkezindesiniz."
+      "confirmedTitle": "Bağlantı onaylandı."
     },
     "feedExpand": "Akışı genişlet",
     "feedCollapse": "Akışı daralt",
@@ -306,15 +286,12 @@
     "all": "Tümü · {{count}}",
     "confirm": "Birbirinizi tanıdığınızı onaylayın",
     "inCircle": "Bu kişinin ağında {{count}}",
-    "noneYet": "Bu kişinin ağında şimdilik yalnızca siz varsınız",
-    "brought": "Bu kişinin ağında {{count}} kişi daha",
     "via": "{{path}} üzerinden",
     "empty": "Henüz kimse yok",
     "notFound": "Kimse bulunamadı",
     "sort": "Sıra",
     "sortRecent": "En yeni",
     "sortName": "Ad",
-    "sortIntention": "Niyet",
     "sortBrought": "Sizin için yeni",
     "foundElsewhere": "Bu tokalaşmada bu isimde kimse yok. Diğerlerinde bulundu:",
     "alsoElsewhere": "Diğer tokalaşmalarda da",
@@ -403,9 +380,6 @@
     "publicWarning": "İhtiyaç sayfası herkese açıktır: ad, tutar ve niyetlerin toplamı herkese görünür. Bağlantıyı açan kişi size bağlantı isteği gönderebilir.",
     "closeTitle": "İhtiyaç kapatılsın mı?",
     "closeBody": "{{goal}} içinden {{current}} belirtildi.",
-    "payTitle": "{{name}} kişisinden para aldığınız işaretlensin mi?",
-    "payYes": "İşaretle",
-    "payUndoTitle": "{{name}} kişisinden alındı işareti kaldırılsın mı?",
     "suspended": "İhtiyaç duraklatıldı",
     "suspendedReason": "Gerekçe: {{reason}}",
     "writeSupport": "Desteğe yazın",
@@ -423,10 +397,6 @@
     "goalReached": "Niyetler gereken tutara ulaştı",
     "pastCrumb": "Etkinlik",
     "chatLabel": "Katılımcı sohbeti",
-    "openTitle": "Açık",
-    "openEmpty": "Açık ihtiyaç yok",
-    "roleYours": "İhtiyacınız",
-    "roleJoined": "Katılıyorsunuz",
     "stageAmount": "Tutar",
     "stageAmountNamed": "Tutar belirtildi",
     "stageChat": "Sohbet",
@@ -446,7 +416,6 @@
     "unmarkedOne": "{{name}} için işaret kaldırıldı",
     "markedMany": "Alındı olarak işaretlenen: {{n}}",
     "undo": "Geri al",
-    "markError": "İşaret kaydedilemedi. Tekrar deneyin.",
     "paidToggle": "{{name}} kişisinden alındı",
     "allReceived": "Hepsi alındı · {{sum}}",
     "shareNext": "Bu ihtiyacı, sahibini tanıyan başka kişilere de iletin.",
@@ -587,7 +556,6 @@
     "linkTextPlaceholder": "Bağlantı metni",
     "insert": "Ekle",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Yükleme başarısız",
     "emptyBody": "Bu arada asistana tokalaşmaları, ihtiyaçları ve katılımı sorun.",
     "askAssistant": "Asistana sor"
   },
@@ -681,8 +649,6 @@
     "toCircle": "Ağa",
     "connected": "Siz ve {{name}} birbirinizi tanıyorsunuz.",
     "failed": "İstek gönderilemedi. Lütfen yeniden deneyin.",
-    "deadTitle": "Bu bağlantı artık çalışmıyor",
-    "deadText": "Davet kullanılmış veya kişi hesabını silmiş. Yeni bir bağlantı isteyin ya da karşılaştığınızda QR'ınızı gösterin.",
     "openApp": "Uygulamayı aç",
     "signIn": "Giriş yap",
     "ownTitle": "Bu sizin bağlantınız",
@@ -808,11 +774,6 @@
       "web": "Tarayıcıda"
     },
     "figures": {
-      "net": {
-        "you": "Siz",
-        "chatTitle": "Katılımcı sohbeti",
-        "aria": "Ağ şeması"
-      },
       "orbit": {
         "you": "Siz",
         "pills": [
@@ -861,11 +822,7 @@
           "Nisan",
           "Mayıs",
           "Haziran"
-        ],
-        "each": "herkes bir pay koyar",
-        "onTable": "masadaki paylar",
-        "takes": "{{name}} alır",
-        "aria": "Hui masası"
+        ]
       },
       "cast": {
         "author": "Gönderen",
@@ -1192,7 +1149,6 @@
   },
   "sos": {
     "headline": "{{name}} bir ihtiyaç bildiriyor",
-    "ofGoal": "{{amount}} içinden",
     "reported": "{{amount}} belirtildi",
     "needed": "{{amount}} gerekli",
     "peopleLine": "Katılımcılar: {{count}} · para doğrudan devredilir, hizmet üzerinden değil",
@@ -1323,12 +1279,6 @@
     "lonely_other": "{{names}} henüz kimseyi eklemedi. Kişileriniz kendilerininkini getirdiğinde bildirimi daha çok kişi alır."
   },
   "intro": {
-    "figure": {
-      "you": "Siz",
-      "amount": "300 $",
-      "chatTitle": "Katılımcı sohbeti",
-      "aria": "Ağ şeması"
-    },
     "seed": {
       "failed": "Kaydedilemedi. Bağlantınızı kontrol edip yeniden deneyin.",
       "connected": "{{name}}, 1. tokalaşmanız.",

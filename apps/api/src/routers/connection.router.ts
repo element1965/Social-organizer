@@ -28,6 +28,29 @@ async function connectionCounts(db: Parameters<typeof getGraph>[0], userIds: str
 }
 
 /**
+ * A person's confirmed acquaintances with live accounts, newest first, each with their own number of
+ * connections. Only the other side of every pair is read, in one query for all of them.
+ */
+async function liveAcquaintances(db: Parameters<typeof getGraph>[0], userId: string) {
+  const connections = await db.connection.findMany({
+    where: liveConnectionsWhere(userId),
+    select: { id: true, userAId: true, userBId: true, nicknameByA: true, nicknameByB: true, createdAt: true },
+    orderBy: { createdAt: 'desc' },
+  });
+  const otherId = (c: (typeof connections)[number]) => (c.userAId === userId ? c.userBId : c.userAId);
+  const ids = connections.map(otherId);
+  const [users, counts] = await Promise.all([
+    db.user.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, photoUrl: true, remainingBudget: true } }),
+    connectionCounts(db, ids),
+  ]);
+  const people = new Map(users.map((u) => [u.id, u]));
+  return connections.flatMap((connection) => {
+    const person = people.get(otherId(connection));
+    return person ? [{ connection, person, connectionCount: counts.get(person.id) ?? 0 }] : [];
+  });
+}
+
+/**
  * Whose network the person's network screens show: their own, or, while they have no connection yet,
  * the network of the person they asked to connect with (pending request).
  */
@@ -47,31 +70,13 @@ async function networkRoot(db: Parameters<typeof getGraph>[0], userId: string): 
 
 export const connectionRouter = router({
   list: protectedProcedure.query(async ({ ctx }) => {
-    const connections = await ctx.db.connection.findMany({
-      where: liveConnectionsWhere(ctx.userId),
-      include: {
-        userA: { select: { id: true, name: true, photoUrl: true, remainingBudget: true } },
-        userB: { select: { id: true, name: true, photoUrl: true, remainingBudget: true } },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-
-    // Get all other user IDs
-    const otherUserIds = connections.map((c) =>
-      c.userAId === ctx.userId ? c.userBId : c.userAId
-    );
-
-    // How many connections each of them has: from the graph in memory, no query
-    const countMap = await connectionCounts(ctx.db, otherUserIds);
-
-    return connections.map((c) => {
-      const isA = c.userAId === ctx.userId;
-      const other = isA ? c.userB : c.userA;
-      const nickname = isA ? c.nicknameByA : c.nicknameByB;
+    const acquaintances = await liveAcquaintances(ctx.db, ctx.userId);
+    return acquaintances.map(({ connection: c, person: other, connectionCount }) => {
+      const nickname = c.userAId === ctx.userId ? c.nicknameByA : c.nicknameByB;
       return {
         id: c.id, userId: other.id, name: other.name,
         photoUrl: other.photoUrl, createdAt: c.createdAt,
-        connectionCount: countMap.get(other.id) || 0,
+        connectionCount,
         remainingBudget: other.remainingBudget,
         nickname: nickname || null,
         displayName: nickname || other.name,
@@ -86,32 +91,14 @@ export const connectionRouter = router({
       const canView = isAdmin(ctx.userId) || (await canViewContacts(ctx.db, ctx.userId, input.userId));
       if (!canView) return [];
 
-      const connections = await ctx.db.connection.findMany({
-        where: liveConnectionsWhere(input.userId),
-        include: {
-          userA: { select: { id: true, name: true, photoUrl: true, remainingBudget: true } },
-          userB: { select: { id: true, name: true, photoUrl: true, remainingBudget: true } },
-        },
-        orderBy: { createdAt: 'desc' },
-      });
-
-      const otherUserIds = connections.map((c) =>
-        c.userAId === input.userId ? c.userBId : c.userAId
-      );
-
-      const countMap = await connectionCounts(ctx.db, otherUserIds);
-
-      return connections.map((c) => {
-        const isA = c.userAId === input.userId;
-        const other = isA ? c.userB : c.userA;
-        return {
-          userId: other.id,
-          name: other.name,
-          photoUrl: other.photoUrl,
-          connectionCount: countMap.get(other.id) || 0,
-          remainingBudget: other.remainingBudget,
-        };
-      });
+      const acquaintances = await liveAcquaintances(ctx.db, input.userId);
+      return acquaintances.map(({ person: other, connectionCount }) => ({
+        userId: other.id,
+        name: other.name,
+        photoUrl: other.photoUrl,
+        connectionCount,
+        remainingBudget: other.remainingBudget,
+      }));
     }),
 
   // No `add`: a connection is created only when the other person confirms it (pending request,
@@ -119,6 +106,29 @@ export const connectionRouter = router({
 
   /** "You may know each other": people at the 2nd handshake who share acquaintances with the person. */
   suggestions: protectedProcedure.query(({ ctx }) => suggestAcquaintances(ctx.db, ctx.userId)),
+
+  /**
+   * Phone and contacts of direct connections, for the copy the app keeps on the device. The same people and fields
+   * as user.getById and user.getContacts give for a direct connection (they are always visible to each other); an id
+   * that is not one, or a deleted account, is left out.
+   */
+  contactsForBackup: protectedProcedure
+    .input(z.object({ userIds: z.array(z.string()).max(50) }))
+    .query(async ({ ctx, input }) => {
+      if (input.userIds.length === 0) return [];
+      const people = await ctx.db.user.findMany({
+        where: {
+          id: { in: input.userIds },
+          deletedAt: null,
+          OR: [
+            { connectionsFrom: { some: { userBId: ctx.userId } } },
+            { connectionsTo: { some: { userAId: ctx.userId } } },
+          ],
+        },
+        select: { id: true, phone: true, contacts: { select: { type: true, value: true } } },
+      });
+      return people.map(({ id, phone, contacts }) => ({ userId: id, phone, contacts }));
+    }),
 
   getCount: protectedProcedure.query(async ({ ctx }) => {
     // Confirmed acquaintances with live accounts: the number the 1st-handshake list and the graph show.
@@ -304,46 +314,4 @@ export const connectionRouter = router({
       });
       return { success: true, nickname: value };
     }),
-
-  // No "remove connection": a confirmed acquaintance stays (owner decision 2026-12-17). People mute instead
-  // (settings.addIgnore), also a Need author about someone who came by the Need link. Only account deletion
-  // still deletes rows.
-
-  growthHistory: protectedProcedure.query(async ({ ctx }) => {
-    // Get user's registration date to show full history from day 1
-    const user = await ctx.db.user.findUnique({
-      where: { id: ctx.userId },
-      select: { createdAt: true },
-    });
-    const since = user?.createdAt ?? new Date(Date.now() - 28 * 24 * 60 * 60 * 1000);
-    const now = new Date();
-    const totalDays = Math.max(1, Math.ceil((now.getTime() - since.getTime()) / (24 * 60 * 60 * 1000)));
-
-    const rows = await ctx.db.$queryRaw<Array<{ day: Date; count: bigint }>>`
-      SELECT DATE_TRUNC('day', c."createdAt") AS day, COUNT(*)::bigint AS count
-      FROM connections c
-      WHERE (c."userAId" = ${ctx.userId} OR c."userBId" = ${ctx.userId})
-        AND c."createdAt" >= ${since}
-      GROUP BY DATE_TRUNC('day', c."createdAt")
-      ORDER BY day
-    `;
-
-    const countByDay = new Map(rows.map(r => [
-      new Date(r.day).toISOString().slice(0, 10),
-      Number(r.count),
-    ]));
-
-    // Cumulative chart from registration date to today
-    const result: Array<{ date: string; count: number }> = [];
-    let cumulative = 0;
-
-    for (let i = 0; i <= totalDays; i++) {
-      const d = new Date(since.getTime() + i * 24 * 60 * 60 * 1000);
-      const key = d.toISOString().slice(0, 10);
-      cumulative += countByDay.get(key) ?? 0;
-      result.push({ date: key, count: cumulative });
-    }
-
-    return result;
-  }),
 });
