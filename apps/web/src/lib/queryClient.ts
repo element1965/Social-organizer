@@ -8,17 +8,29 @@ import { getTrpcClient } from './trpc';
 const ACCOUNT_STALE_MS = 60_000;
 
 /**
+ * The start asks for these before the screens mount (lib/startData.ts); the answer is new enough for them. After
+ * the start every screen asks again, as for any query without a freshness of its own.
+ */
+const START_MS = 15_000;
+const freshAtStart = () => (performance.now() < START_MS ? START_MS : 0);
+
+/**
  * How long the answers that many screens share are reused, as tRPC procedure paths. Every mutation that changes one
  * of them invalidates it. An imperative `fetch()` or `prefetch()` follows these defaults too: a caller that needs
  * the server's answer of this moment passes `staleTime: 0`.
  */
-const STALE_TIMES: Array<[path: string[], staleTime: number]> = [
+const STALE_TIMES: Array<[path: string[], staleTime: number | (() => number)]> = [
   // Decided by the server's configuration; another account clears the whole cache
   [['faq', 'isAdmin'], Infinity],
   [['user', 'me'], ACCOUNT_STALE_MS],
   [['settings', 'get'], ACCOUNT_STALE_MS],
   [['connection', 'list'], NETWORK_STALE_MS],
   [['connection', 'graphSlice'], NETWORK_STALE_MS],
+  [['connection', 'getCount'], freshAtStart],
+  [['collection', 'askAccess'], freshAtStart],
+  [['pending', 'acceptedRecent'], freshAtStart],
+  [['moderation', 'myOpenReviews'], freshAtStart],
+  [['notification', 'pulse'], freshAtStart],
 ];
 
 /** The session check ProtectedRoute runs ([['user','me']] in tRPC's query-key shape). */

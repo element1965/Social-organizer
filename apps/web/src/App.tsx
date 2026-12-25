@@ -19,13 +19,14 @@ import { useAuth } from './hooks/useAuth';
 import { afterSignInPath, safeInviteToken, safeMasked, safePath, setPendingInvite, takeSignInRedirect } from './components/onboarding/flow';
 import { GetRedirect, RedirectHome, SlugRedirect } from './components/site/redirects';
 import { HomeGate, OfflineRouteBoundary, PeopleGate, PersonGate } from './components/offline/gates';
-import { onRecovery } from './lib/connectivity';
+import { isOffline, onRecovery } from './lib/connectivity';
 import { authLinkUsed, markAuthLinkUsed } from './lib/usedAuthLinks';
 import { ActionErrorHost } from './components/errors/ActionErrorHost';
 import { applyLinkLanguage } from './lib/i18n';
 import { rememberCampaign } from './lib/campaign';
 import { firstScreen } from './lib/firstScreen';
 import { preparedLazy } from './lib/preparedLazy';
+import { prefetchCircle } from './lib/startData';
 import { whenIdle } from './lib/whenIdle';
 import { quietly } from './lib/quietly';
 import { LazyNetworkGraph } from './components/circle/graph-part';
@@ -167,7 +168,8 @@ function hasStored(key: string): boolean {
 }
 
 /**
- * Starts loading the code of the screen this visit opens. Resolves once the screen can be drawn without a fallback; never rejects: what did not load is loaded again by the screen itself, with the
+ * Starts loading the code, and for the Circle the data, of the screen this visit opens. Resolves once the screen
+ * can be drawn without a fallback; never rejects: what did not load is loaded again by the screen itself, with the
  * usual recovery.
  */
 export function prepareFirstScreen(): Promise<unknown> {
@@ -184,6 +186,8 @@ export function prepareFirstScreen(): Promise<unknown> {
   if (screen === 'landing') parts.push(LandingPage.prepare());
   if (screen === 'invite') parts.push(InvitePage.prepare());
   if (screen === 'app') {
+    // The Mini App signs in again first and may end up in another account, so it asks for no data here
+    if (!telegram && !isOffline()) prefetchCircle();
     parts.push(AppShell.prepare(), CirclePage.prepare());
     // The graph is the largest part and the screen can be shown without it
     void LazyNetworkGraph.prepare().catch(() => undefined);
