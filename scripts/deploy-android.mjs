@@ -32,20 +32,21 @@ const TRACK = trackArg !== -1 ? process.argv[trackArg + 1] : 'internal';
 const JAVA_HOME = process.env.JAVA_HOME || 'C:\\Program Files\\Android\\Android Studio\\jbr';
 const isWindows = process.platform === 'win32';
 
-function run(cmd, cwd = ROOT) {
+function run(cmd, cwd = ROOT, env = {}) {
   const winCmd = isWindows ? cmd.replace(/^npx /, 'npx.cmd ') : cmd;
   console.log(`\n▶ ${winCmd}`);
   execSync(winCmd, {
     cwd,
     stdio: 'inherit',
-    env: { ...process.env, JAVA_HOME },
+    env: { ...process.env, JAVA_HOME, ...env },
     shell: isWindows ? 'cmd.exe' : undefined,
   });
 }
 
 // ── 1. Build web ──────────────────────────────────────────────────────────────
 console.log('\n━━━ 1/4  Building web app ━━━');
-run('pnpm --filter @so/web build');
+// SO_NATIVE_BUILD: no .br/.gz copies of the assets in the package (apps/web/build/precompress.ts)
+run('pnpm --filter @so/web build', ROOT, { SO_NATIVE_BUILD: '1' });
 // The wrapper loads the production URL, so large static media (served by the web app) stays out of the bundle.
 rmSync(resolve(WEB_DIR, 'dist/videos'), { recursive: true, force: true });
 

@@ -51,7 +51,10 @@ function isHtml(response) {
   return (response.headers.get('content-type') || '').includes('text/html');
 }
 
-/** Hashed files the shell asks for: the entry script, its preloads and the stylesheet. */
+/**
+ * Hashed files the shell asks for: the entry script and the stylesheet, plus English (a <meta data-href>, see
+ * build/start-files.ts). The other files its first script preloads are not entry files and are cached as they load.
+ */
 function assetUrlsOf(html) {
   const urls = new Set();
   for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) urls.add(match[1]);
@@ -84,11 +87,13 @@ function pathOf(url) {
 async function storeShellNow(response) {
   // A redirected response cannot be served to a navigation later
   if (response.redirected) return;
+  const assets = await caches.open(ASSET_CACHE);
+  // What was kept before this page asked for anything: the clean-up below leaves alone what the page is loading now
+  const keptBefore = await assets.keys();
   const html = await response.clone().text();
   // Other HTML answers (a domain verification page, an error page) are not the app.
   if (!html.includes('id="root"')) return;
   const shells = await caches.open(SHELL_CACHE);
-  const assets = await caches.open(ASSET_CACHE);
   const previous = await shells.match(SHELL_URL);
   const previousUrls = previous ? assetUrlsOf(await previous.text()) : [];
   const urls = assetUrlsOf(html);
@@ -109,7 +114,7 @@ async function storeShellNow(response) {
   //    tab that is still open on it keeps working.
   if (previousUrls.join('|') !== urls.join('|')) {
     const keep = new Set([...urls, ...previousUrls]);
-    for (const request of await assets.keys()) {
+    for (const request of keptBefore) {
       const path = pathOf(request.url);
       if (path.startsWith('/assets/') && !keep.has(path)) await assets.delete(request);
     }

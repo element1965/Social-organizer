@@ -1,16 +1,17 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { useAuth } from './hooks/useAuth';
-import { App } from './App';
+import { App, prepareFirstScreen } from './App';
 import { BrandMark } from './components/ui2/BrandMark';
 import { captureBootPhase } from './components/ui2/AppLoader';
 import { applyStoredFontScale } from './components/profile/fontScale';
-import i18n, { i18nReady } from './lib/i18n';
+import i18n, { i18nReady, loadEnglishFallback } from './lib/i18n';
 import { registerServiceWorkerOnLoad } from './lib/serviceWorker';
 import { isOffline } from './lib/connectivity';
 import { sweepSavedCopy } from './lib/savedCopy';
 import { rememberCampaign } from './lib/campaign';
-import { unlessQuiet } from './lib/quietly';
+import { whenIdle } from './lib/whenIdle';
+import { quietly, unlessQuiet } from './lib/quietly';
 import './index.css';
 
 if (!useAuth.getState().isAuthenticated) rememberCampaign(window.location.search);
@@ -110,6 +111,17 @@ function render() {
   );
 }
 
-// Render after the user's locale (and the English fallback) arrive; if loading fails, render anyway with keys
-// falling back to English or the key itself rather than a blank page.
-i18nReady.then(render, render);
+/** The first screen's code is waited for this long; the loader of index.html stays meanwhile, as it would anyway. */
+const FIRST_SCREEN_WAIT_MS = 3000;
+const firstScreenReady = Promise.race([
+  prepareFirstScreen(),
+  new Promise((resolve) => window.setTimeout(resolve, FIRST_SCREEN_WAIT_MS)),
+]);
+
+// Render after the user's locale arrives (English in its place when it cannot be loaded); if both fail, render
+// anyway with the keys themselves rather than a blank page.
+void Promise.allSettled([i18nReady, firstScreenReady]).then(() => {
+  render();
+  // Not needed by the first screen: every locale has every key (scripts/i18n-check.mjs)
+  whenIdle(() => void quietly(loadEnglishFallback).catch(() => undefined), 3000);
+});

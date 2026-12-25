@@ -44,7 +44,7 @@ export async function announceJoin(utils: Utils, person?: JoinedPerson, sliceBef
   let who = person ?? null;
   if (!who) {
     try {
-      const list = await utils.connection.list.fetch();
+      const list = await utils.connection.list.fetch(undefined, { staleTime: 0 });
       const newest = list[0];
       if (newest) who = { id: newest.userId, name: newest.displayName, photoUrl: newest.photoUrl ?? null };
     } catch {
@@ -56,6 +56,7 @@ export async function announceJoin(utils: Utils, person?: JoinedPerson, sliceBef
   if (!person && who.id === lastAnnounced) return;
   lastAnnounced = who.id;
   useJoining.getState().set(who, before);
-  void utils.connection.graphSlice.prefetch().catch(() => undefined);
-  void utils.connection.list.prefetch().catch(() => undefined);
+  // A copy read before the join does not count, however fresh it is
+  void utils.connection.graphSlice.prefetch(undefined, { staleTime: 0 }).catch(() => undefined);
+  void utils.connection.list.prefetch(undefined, { staleTime: 0 }).catch(() => undefined);
 }

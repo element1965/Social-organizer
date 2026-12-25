@@ -44,6 +44,9 @@ export function usePushNotifications() {
     [utils],
   );
 
+  // The settings carry whether the account has push and the channel events go to
+  const refreshSettings = useCallback(() => void utils.settings.get.invalidate(), [utils]);
+
   // --- Native (Capacitor) ---
   useEffect(() => {
     if (!isNative) return;
@@ -77,6 +80,7 @@ export function usePushNotifications() {
         // Counts only once the server has the token; a failure (also a refused native register()) is told
         try {
           await optInNativePush(registerNative);
+          refreshSettings();
         } catch (error) {
           console.error('[Push] Native opt-in failed:', error);
           raiseActionError(error);
@@ -109,13 +113,14 @@ export function usePushNotifications() {
         });
 
         setWebSubscribed(true);
+        refreshSettings();
       }
     } catch (err) {
       console.error('[Push] Subscribe failed:', err);
     } finally {
       setLoading(false);
     }
-  }, [isNative, vapid?.key, loading, subscribeMutation, registerNative]);
+  }, [isNative, vapid?.key, loading, subscribeMutation, registerNative, refreshSettings]);
 
   const unsubscribe = useCallback(async () => {
     if (loading) return;
@@ -123,11 +128,13 @@ export function usePushNotifications() {
     try {
       if (isNative) {
         await optOutNativePush((token) => unregisterNativeMutation.mutateAsync({ token }));
+        refreshSettings();
       } else {
         const reg = await navigator.serviceWorker.ready;
         const sub = await reg.pushManager.getSubscription();
         if (sub) {
           await unsubscribeMutation.mutateAsync({ endpoint: sub.endpoint });
+          refreshSettings();
           await sub.unsubscribe();
         }
         setWebSubscribed(false);
@@ -137,7 +144,7 @@ export function usePushNotifications() {
     } finally {
       setLoading(false);
     }
-  }, [isNative, loading, unsubscribeMutation, unregisterNativeMutation]);
+  }, [isNative, loading, unsubscribeMutation, unregisterNativeMutation, refreshSettings]);
 
   return { isSupported, isSubscribed, subscribe, unsubscribe, loading };
 }

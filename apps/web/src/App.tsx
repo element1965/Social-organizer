@@ -3,14 +3,15 @@ import { NATIVE_AUTH_SCHEME, WEB_APP_HOSTS } from './lib/deployment';
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { App as CapApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
-import { trpc, getTrpcClient } from './lib/trpc';
+import { isTelegramWebApp } from '@so/tg-adapter';
+import { trpc } from './lib/trpc';
+import { queryClient, trpcClient } from './lib/queryClient';
 import { TelegramBootstrap } from './components/TelegramBootstrap';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { ShakeProvider } from './components/shake/ShakeProvider';
 import { NativePushBootstrap } from './components/NativePushBootstrap';
 import { AppLoader } from './components/ui2/AppLoader';
 import { ProfileRedirect } from './components/ui2/stubs';
@@ -18,15 +19,17 @@ import { useAuth } from './hooks/useAuth';
 import { afterSignInPath, safeInviteToken, safeMasked, safePath, setPendingInvite, takeSignInRedirect } from './components/onboarding/flow';
 import { GetRedirect, RedirectHome, SlugRedirect } from './components/site/redirects';
 import { HomeGate, OfflineRouteBoundary, PeopleGate, PersonGate, screenKey } from './components/offline/gates';
-import { onRecovery } from './lib/connectivity';
+import { isOffline, onRecovery } from './lib/connectivity';
 import { authLinkUsed, markAuthLinkUsed } from './lib/usedAuthLinks';
-import { currentNavigation, errorCode, isAborted, raiseActionError, wantsNotice } from './lib/errors';
 import { ActionErrorHost } from './components/errors/ActionErrorHost';
 import { applyLinkLanguage } from './lib/i18n';
 import { rememberCampaign } from './lib/campaign';
-import { isCircleListKey } from './lib/circleLists';
+import { firstScreen } from './lib/firstScreen';
 import { preparedLazy } from './lib/preparedLazy';
+import { prefetchCircle } from './lib/startData';
+import { whenIdle } from './lib/whenIdle';
 import { quietly } from './lib/quietly';
+import { LazyNetworkGraph } from './components/circle/graph-part';
 import { Skeleton, SkeletonBar } from './components/ui2/Skeleton';
 
 /** Named-export pages, each its own chunk. */
@@ -112,6 +115,8 @@ function PrefetchScreens() {
         HelpPage, FaqScreen, AssistantPage, SupportChatPage, QrPage, ScanPage]
       : [LoginPage, HowPage, TermsPage, PrivacyPage];
     const prepareInTurn = async () => {
+      // On a slow connection the first screen may still be waiting for its own code
+      await firstScreenCode;
       for (const page of pages) {
         if (!wanted) return;
         await quietly(page.prepare).catch(() => undefined);
@@ -129,28 +134,34 @@ function PrefetchScreens() {
   return null;
 }
 
-function hasStoredSession(): boolean {
-  try {
-    return !!localStorage.getItem('accessToken');
-  } catch {
-    return false;
-  }
+/**
+ * Shaking phones to connect is not part of any first screen, so its code comes when the start is over. Kept in
+ * state, not in Suspense: a fallback here would hold back the screen that is about to appear.
+ */
+function ShakeWhenIdle() {
+  const isAuthenticated = useAuth((s) => s.isAuthenticated);
+  const [Shake, setShake] = useState<ComponentType | null>(null);
+  const [failed, setFailed] = useState(0);
+  useEffect(() => {
+    if (!isAuthenticated || Shake) return;
+    let wanted = true;
+    const callOff = whenIdle(() => {
+      quietly(() => import('./components/shake/ShakeProvider').then(({ ShakeProvider }) => {
+        if (wanted) setShake(() => ShakeProvider);
+      })).catch(() => {
+        if (wanted) setFailed((times) => times + 1);
+      });
+      // 2 seconds after the start; when the file did not come, again in 8, 32…
+    }, 2000 * 4 ** failed);
+    return () => {
+      wanted = false;
+      callOff();
+    };
+  }, [isAuthenticated, Shake, failed]);
+  return Shake ? <Shake /> : null;
 }
 
-/** Start the guest home alongside the locale on a direct visit. */
-const loadLanding = () => import('./pages/LandingPage');
-const directGuestHome = window.location.pathname === WEB_ROUTES.HOME
-  && !Capacitor.isNativePlatform()
-  && !hasStoredSession()
-  && !safeInviteToken(new URLSearchParams(window.location.search).get('invite'));
-let landingPrefetch = directGuestHome ? loadLanding() : null;
-void landingPrefetch?.catch(() => undefined);
-const LandingPage = lazyPage(() => {
-  const pending = landingPrefetch;
-  landingPrefetch = null;
-  return pending ?? loadLanding();
-}, 'LandingPage');
-
+const LandingPage = lazyPage(() => import('./pages/LandingPage'), 'LandingPage');
 const AppShell = lazyPage(() => import('./components/ui2/AppShell'), 'AppShell');
 const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'), 'NotFoundPage');
 const CirclePage = lazyPage(() => import('./pages/CirclePage'), 'CirclePage');
@@ -188,6 +199,49 @@ const QrPage = lazyPage(() => import('./pages/QrPage'), 'QrPage');
 const ScanPage = lazyPage(() => import('./pages/ScanPage'), 'ScanPage');
 
 const isNativeApp = Capacitor.isNativePlatform();
+
+/** Settles when the code of the first screen, the graph included, has come or failed. */
+let firstScreenCode: Promise<unknown> = Promise.resolve();
+
+function hasStored(key: string): boolean {
+  try {
+    return !!localStorage.getItem(key);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Starts loading the code, and for the Circle the data, of the screen this visit opens. Resolves once the screen
+ * can be drawn without a fallback; never rejects: what did not load is loaded again by the screen itself, with the
+ * usual recovery.
+ */
+export function prepareFirstScreen(): Promise<unknown> {
+  const telegram = isTelegramWebApp();
+  const screen = firstScreen({
+    pathname: window.location.pathname,
+    search: window.location.search,
+    session: hasStored('accessToken'),
+    pendingInvite: hasStored('pendingInviteToken'),
+    native: isNativeApp,
+    telegram,
+  });
+  const parts: Array<Promise<void>> = [];
+  let graph: Promise<void> | undefined;
+  if (screen === 'landing') parts.push(LandingPage.prepare());
+  if (screen === 'invite') parts.push(InvitePage.prepare());
+  if (screen === 'app') {
+    // The Mini App signs in again first and may end up in another account, so it asks for no data here
+    if (!telegram && !isOffline()) prefetchCircle();
+    parts.push(AppShell.prepare(), CirclePage.prepare());
+    // The graph is the largest part and the screen can be shown without it
+    graph = LazyNetworkGraph.prepare();
+  }
+  const loaded = Promise.allSettled(parts);
+  firstScreenCode = Promise.allSettled([loaded, graph]);
+  // The Mini App's sign-in starts with the first render: nothing may delay it
+  return telegram ? Promise.resolve() : loaded;
+}
 
 const DevUI = import.meta.env.DEV
   ? lazy(() => import('./components/ui2/DevUIPage').then((module) => ({ default: module.DevUIPage })))
@@ -386,90 +440,12 @@ function ShellGate() {
   );
 }
 
-/** The session check ProtectedRoute runs ([['user','me']] in tRPC's query-key shape). */
-const ME_KEY = [['user', 'me']];
-
-/**
- * A request was refused because the session ended. An UNAUTHORIZED result only gets this far when the
- * renewal in lib/trpc.ts (sessionLink, one renewal for all callers) was itself refused; a renewal that failed
- * for want of a connection arrives as a network error instead and keeps the session. Let the existing session
- * path decide: refetching `user.me` makes ProtectedRoute see the 401 and send the person to sign in again,
- * back to the same screen afterwards. One check at a time: a refetch already running is joined, not restarted.
- */
-function recheckSession(client: QueryClient, error: unknown) {
-  if (errorCode(error) !== 'UNAUTHORIZED') return;
-  void client.invalidateQueries({ queryKey: ME_KEY }, { cancelRefetch: false });
-}
-
-/** The navigation each running mutation started on, so a failure that arrives after the person navigated is not shown. */
-const mutationOrigin = new WeakMap<object, number>();
-
-function isMeQuery(key: readonly unknown[]): boolean {
-  const path = key[0];
-  return Array.isArray(path) && path.join('.') === 'user.me';
-}
-
-function createQueryClient(): QueryClient {
-  // Mark Circle lists for the next mount without refetching them. Do this before any hook-level success refresh.
-  const markCircleListsStale = () => {
-    void client.invalidateQueries({ predicate: (query) => isCircleListKey(query.queryKey), refetchType: 'none' });
-  };
-  const client: QueryClient = new QueryClient({
-    queryCache: new QueryCache({
-      // user.me itself is ProtectedRoute's own signal
-      onError: (error, query) => {
-        if (!isMeQuery(query.queryKey)) recheckSession(client, error);
-      },
-    }),
-    // The safety net for actions: every failed mutation says "Not saved" at the top of the screen, unless its
-    // call site tells the person itself (meta.notifyOnError, lib/errors.ts). A cancelled request is never told.
-    // Nothing is refetched here: the message asks the person to refresh, and a call site that knows which data
-    // went stale refetches exactly that (the Need page does).
-    mutationCache: new MutationCache({
-      onMutate: (_variables, mutation) => {
-        mutationOrigin.set(mutation, currentNavigation());
-      },
-      onSuccess: markCircleListsStale,
-      onError: (error, _variables, _context, mutation) => {
-        markCircleListsStale();
-        if (isAborted(error)) return;
-        recheckSession(client, error);
-        if (!wantsNotice(mutation.meta, error)) return;
-        // The screen it was started on is gone: the failure belongs to that screen, not to this one
-        raiseActionError(error, mutationOrigin.get(mutation));
-      },
-    }),
-    // networkMode 'always': a request without a network fails at once and says so (the offline screens react to it)
-    // instead of waiting paused; a mutation then fails visibly rather than firing later on its own.
-    defaultOptions: {
-      queries: {
-        retry: 1,
-        // The one retry waits 1–3 s, spread at random, so clients do not all return in the same second
-        retryDelay: () => 1000 + Math.random() * 2000,
-        refetchOnWindowFocus: false,
-        networkMode: 'always',
-      },
-      mutations: { networkMode: 'always' },
-    },
-  });
-  return client;
-}
-
 export function App() {
-  const [queryClient] = useState(createQueryClient);
-  const [trpcClient] = useState(() => getTrpcClient());
-
-  // Another account signed in, signed out, or a session switched in another tab: nothing the previous account
-  // read may stay in memory under the new one (lists such as the connections are not keyed by account)
-  useEffect(() => useAuth.subscribe((state, previous) => {
-    if (state.userId !== previous.userId) queryClient.clear();
-  }), [queryClient]);
-
   // The connection came back (the browser says so, or the server answers again): refresh what is on screen
   // (spread over a few seconds: after an outage every open app comes back at the same moment)
   useEffect(() => onRecovery(() => {
     window.setTimeout(() => void queryClient.invalidateQueries(), Math.random() * 4000);
-  }), [queryClient]);
+  }), []);
 
   return (
     <trpc.Provider client={trpcClient} queryClient={queryClient}>
@@ -480,7 +456,7 @@ export function App() {
           <GoogleAuthDeepLinkHandler />
           <CampaignAndLanguage />
           <PrefetchScreens />
-          <ShakeProvider />
+          <ShakeWhenIdle />
           <Routes>
             <Route path={WEB_ROUTES.WELCOME} element={<RedirectHome />} />
             <Route path={WEB_ROUTES.ARVUT} element={<RedirectHome />} />

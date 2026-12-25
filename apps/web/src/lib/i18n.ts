@@ -1,12 +1,14 @@
 import i18n, { type BackendModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { linkLanguage, RTL_LANGUAGES } from '@so/i18n/languages';
+import { englishFallback } from './englishFallback';
 import { languageOfTag } from './regionLanguages';
 import { takeLinkLanguage, wasLinkLanguageApplied } from './linkLanguageOnce';
 
 /**
  * Locales are loaded on demand: each `locales/<lang>.json` becomes its own chunk, and the app downloads only the
- * user's language plus English (the fallback). Adding a language = adding one JSON file; nothing else to register.
+ * user's language before the first screen, English (the fallback) after it. Adding a language = adding one JSON file;
+ * nothing else to register.
  */
 const loaders = import.meta.glob<{ default: Record<string, unknown> }>('../../../../packages/i18n/locales/*.json');
 
@@ -98,19 +100,35 @@ function applyDirection(language: string) {
 
 i18n.on('languageChanged', applyDirection);
 
-/** Resolves once the user's language and the English fallback are loaded. Await it before the first render. */
+const firstLanguage = detectLanguage();
+
+/** Loads English under the current language (lib/englishFallback.ts). The start does it once the first screen is up. */
+export const loadEnglishFallback = englishFallback(i18n, () => localeLoaders.en!());
+
+// A language whose file did not come is shown in English
+i18n.on('failedLoading', (language) => {
+  if (language === 'en' || i18n.options.fallbackLng) return;
+  void loadEnglishFallback().then(() => i18n.changeLanguage(i18n.language), () => undefined);
+});
+
+/** Resolves once the user's language is loaded, or English in its place. Await it before the first render. */
 export const i18nReady = i18n
   .use(lazyLocales)
   .use(initReactI18next)
   .init({
-    lng: detectLanguage(),
-    fallbackLng: 'en',
+    lng: firstLanguage,
+    // For other languages English comes later (loadEnglishFallback): named here, it would be waited for
+    fallbackLng: firstLanguage === 'en' ? 'en' : false,
     supportedLngs: availableLanguages,
     load: 'languageOnly',
     interpolation: { escapeValue: false },
     // Screens render after `i18nReady`; a language switch keeps the old texts until the new chunk arrives.
     react: { useSuspense: false },
   })
-  .then(() => undefined);
+  .then(async () => {
+    if (i18n.hasResourceBundle(firstLanguage, 'translation')) return;
+    await loadEnglishFallback();
+    await i18n.changeLanguage(firstLanguage);
+  });
 
 export default i18n;

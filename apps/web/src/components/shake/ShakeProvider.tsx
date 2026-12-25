@@ -8,7 +8,7 @@ import { Button } from '../ui2/Button';
 import { Sheet } from '../ui2/Sheet';
 import { useAuth } from '../../hooks/useAuth';
 import { useShakeDetector } from '../../hooks/useShakeDetector';
-import { isScannerActive } from '../../lib/scanner';
+import { isScannerActive } from '../../lib/scannerActive';
 import { refreshNetwork } from '../../lib/refreshNetwork';
 import { announceJoin } from '../circle/joining';
 import { trpc } from '../../lib/trpc';

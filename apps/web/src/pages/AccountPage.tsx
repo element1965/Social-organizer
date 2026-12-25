@@ -267,10 +267,10 @@ export function AccountPage() {
       const sx = (img.width - min) / 2;
       const sy = (img.height - min) / 2;
       ctx.drawImage(img, sx, sy, min, min, 0, 0, size, size);
-      updateUser.mutate(
-        { photoUrl: canvas.toDataURL('image/jpeg', 0.8) },
-        { onSuccess: () => utils.user.me.invalidate() },
-      );
+      // Through the promise, so the new photo is read again even if the person has left this screen by then
+      void updateUser.mutateAsync({ photoUrl: canvas.toDataURL('image/jpeg', 0.8) })
+        .then(() => utils.user.me.invalidate())
+        .catch(() => undefined);
     };
     img.src = url;
   };

@@ -110,8 +110,11 @@ export function saveDisplaySetting<K extends Key>(
   pump(client, userId, key);
 }
 
-/** Send what is waiting for this account (the app started signed in). */
-export function flushPendingSettings(client: SettingsClient, userId: string | null) {
+/** Send what is waiting for this account (the app started signed in). `onSaved` runs for each acknowledged setting. */
+export function flushPendingSettings(client: SettingsClient, userId: string | null, onSaved?: () => void) {
   if (!userId) return;
-  for (const key of Object.keys(read(userId)) as Key[]) pump(client, userId, key);
+  for (const key of Object.keys(read(userId)) as Key[]) {
+    if (onSaved) afterSave.set(`${userId}:${key}`, onSaved);
+    pump(client, userId, key);
+  }
 }
