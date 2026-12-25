@@ -21,6 +21,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- Signing out of the iOS app works after a sign-in with Telegram or Google. Before, the app used the old sign-in link again and signed the person straight back in.
 - "Continue with Telegram" in the Android and iOS apps returns to the app after the sign-in. Before, it opened the outside browser and the app stayed signed out.
 - When Chrome does not open the Android app by itself after a Google sign-in, the page keeps an "open the app" button instead of showing the website.
 - The live server no longer puts stack traces into its error answers on deployments where `NODE_ENV` is missing.

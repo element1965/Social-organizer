@@ -19,6 +19,7 @@ import { afterSignInPath, safeInviteToken, safeMasked, safePath, setPendingInvit
 import { GetRedirect, RedirectHome, SlugRedirect } from './components/site/redirects';
 import { HomeGate, OfflineRouteBoundary, PeopleGate, PersonGate } from './components/offline/gates';
 import { onRecovery } from './lib/connectivity';
+import { authLinkUsed, markAuthLinkUsed } from './lib/usedAuthLinks';
 import { currentNavigation, errorCode, isAborted, raiseActionError, wantsNotice } from './lib/errors';
 import { ActionErrorHost } from './components/errors/ActionErrorHost';
 import { applyLinkLanguage } from './lib/i18n';
@@ -199,6 +200,7 @@ function GoogleAuthDeepLinkHandler() {
       if (!url.startsWith(`${NATIVE_AUTH_SCHEME}://auth-`)) return;
       if (processedRef.current.has(url)) return;
       processedRef.current.add(url);
+      markAuthLinkUsed(url);
 
       Browser.close().catch(() => {});
 
@@ -231,7 +233,8 @@ function GoogleAuthDeepLinkHandler() {
     };
 
     CapApp.getLaunchUrl().then((result) => {
-      if (result?.url) handleUrl({ url: result.url });
+      // The launch link outlives a page reload: one already used must not undo a sign-out
+      if (result?.url && !authLinkUsed(result.url)) handleUrl({ url: result.url });
     }).catch(() => {});
 
     const listenerPromise = CapApp.addListener('appUrlOpen', handleUrl);
