@@ -41,7 +41,7 @@
 
         // Names of hashed files, without their folder (build/start-files.ts). Empty in development.
         var files = /* start files, written by the build */ {};
-        function preload(names, low) {
+        function preload(names) {
           (names || []).forEach(function (name) {
             var link = document.createElement('link');
             if (/\.css$/.test(name)) {
@@ -51,7 +51,6 @@
               link.rel = 'modulepreload';
             }
             link.crossOrigin = '';
-            if (low) link.setAttribute('fetchpriority', 'low');
             link.href = '/assets/' + name;
             document.head.appendChild(link);
           });
@@ -75,7 +74,6 @@
             if (!native && location.hash.indexOf('tgWebApp') === -1) preload(files.landing);
           } else if (!read('pendingInviteToken')) {
             preload(files.app);
-            preload(files.graph, true);
           }
         }
       })();

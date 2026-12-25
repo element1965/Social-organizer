@@ -238,11 +238,12 @@ export function prepareFirstScreen(): Promise<unknown> {
     // The Mini App signs in again first and may end up in another account, so it asks for no data here
     if (!telegram && !isOffline()) prefetchCircle();
     parts.push(AppShell.prepare(), CirclePage.prepare());
-    // The graph is the largest part and the screen can be shown without it (an empty circle has none), so a
-    // failed file must not reload the page: a screen that does show it asks for the file again
-    graph = quietly(LazyNetworkGraph.prepare);
   }
   const loaded = Promise.allSettled(parts);
+  // The graph is four times the rest of the Circle and the screen can be shown without it, so on a slow connection
+  // it must not share the line with what the screen waits for. Quietly: an empty circle has no graph, and a circle
+  // that shows one asks for the file again
+  if (screen === 'app') graph = loaded.then(() => quietly(LazyNetworkGraph.prepare));
   firstScreenCode = Promise.allSettled([loaded, graph]);
   // The Mini App's sign-in starts with the first render: nothing may delay it
   return telegram ? Promise.resolve() : loaded;

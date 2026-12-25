@@ -7,7 +7,6 @@ const HOW_TO_FIX = 'The first script of index.html preloads these files; see bui
 /** The pages the inline script of index.html can preload: their modules, by the end of the path. */
 const PARTS = {
   app: ['/src/components/ui2/AppShell.tsx', '/src/pages/CirclePage.tsx'],
-  graph: ['/packages/graph-3d/dist/index.js'],
   landing: ['/src/pages/LandingPage.tsx'],
   invite: ['/src/pages/InvitePage.tsx'],
 };
@@ -32,7 +31,7 @@ export function startFiles(): Plugin {
         if (html.split(PLACEHOLDER).length !== 2) throw new Error(`index.html must hold "${PLACEHOLDER}" once. ${HOW_TO_FIX}`);
         const files = collect(bundle);
         return {
-          html: html.replace(PLACEHOLDER, () => JSON.stringify(files)),
+          html: showLoaderFirst(html.replace(PLACEHOLDER, () => JSON.stringify(files))),
           tags: [
             {
               tag: 'link',
@@ -47,6 +46,17 @@ export function startFiles(): Plugin {
       },
     },
   };
+}
+
+/**
+ * The loader of index.html has its own styles, so the app's stylesheet need not hold back the first paint: a print
+ * stylesheet does not, and it becomes the page's own once loaded. The first render waits for it (src/main.tsx).
+ */
+function showLoaderFirst(html: string): string {
+  const links = html.match(/<link rel="stylesheet"[^>]*>/g) ?? [];
+  if (links.length !== 1) throw new Error(`index.html must have one stylesheet, found ${links.length}. ${HOW_TO_FIX}`);
+  const apply = "this.media='all'";
+  return html.replace(links[0]!, (link) => link.replace(/>$/, ` media="print" fetchpriority="high" onload="${apply}" onerror="${apply}">`));
 }
 
 function collect(bundle: Rollup.OutputBundle): StartFiles {
@@ -90,10 +100,8 @@ function collect(bundle: Rollup.OutputBundle): StartFiles {
   }
   if (!locales.en) throw new Error(`No chunk for the English locale. ${HOW_TO_FIX}`);
 
-  const app = part(PARTS.app);
   return {
-    app,
-    graph: part(PARTS.graph).filter((name) => !app.includes(name)),
+    app: part(PARTS.app),
     landing: part(PARTS.landing),
     invite: part(PARTS.invite),
     locales,

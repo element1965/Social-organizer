@@ -7,7 +7,7 @@ import { languageOfTag } from '../src/lib/regionLanguages.ts';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const FILES = {
-  app: ['app.js', 'app.css'], graph: ['graph.js'], landing: ['landing.js'], invite: ['invite.js'],
+  app: ['app.js', 'app.css'], landing: ['landing.js'], invite: ['invite.js'],
   locales: Object.fromEntries(['en', 'ru', 'no', 'he', 'id', 'fi', 'vi'].map((code) => [code, `${code}.js`])),
 };
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
@@ -42,7 +42,7 @@ const names = (visit) => links(visit).filter((link) => link.href.startsWith('/as
 const locale = (visit) => names(visit).filter((name) => /^[a-z]{2}\.js$/.test(name));
 
 test('the preloads and the app agree on the first screen', () => {
-  const parts = { app: ['app.js', 'app.css', 'graph.js'], landing: ['landing.js'], invite: ['invite.js'], null: [] };
+  const parts = { app: ['app.js', 'app.css'], landing: ['landing.js'], invite: ['invite.js'], null: [] };
   const token = { accessToken: 'x' };
   const visits = [
     ['/', {}], ['/', token], ['/', { ...token, pendingInviteToken: 'abc' }], ['/?invite=abc', {}], ['/?invite=abc', token],
@@ -59,7 +59,7 @@ test('the preloads and the app agree on the first screen', () => {
 });
 
 test('a guest never asks for the signed-in screens, and the Mini App never for the guest home', () => {
-  assert.ok(!names().some((name) => /app|graph/.test(name)));
+  assert.ok(!names().some((name) => /app/.test(name)));
   assert.deepEqual(names({ url: '/#tgWebAppData=1' }), ['en.js']);
   assert.equal(firstScreen({ pathname: '/', search: '', session: false, pendingInvite: false, native: false, telegram: true }), null);
 });
@@ -91,10 +91,8 @@ test('blocked storage does not stop the start', () => {
   assert.deepEqual(names({ blocked: true, languages: ['ru'] }), ['ru.js', 'landing.js']);
 });
 
-test('the graph comes last and with low priority, styles as styles', () => {
+test('styles are preloaded as styles, scripts as modules', () => {
   const added = links({ stored: { accessToken: 'x' } });
-  assert.equal(added.at(-1).href, '/assets/graph.js');
-  assert.equal(added.at(-1).fetchpriority, 'low');
   const css = added.find((link) => link.href.endsWith('.css'));
   assert.deepEqual([css.rel, css.as], ['preload', 'style']);
   assert.ok(added.filter((link) => link.href.endsWith('.js')).every((link) => link.rel === 'modulepreload' && link.crossOrigin === ''));

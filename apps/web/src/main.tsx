@@ -118,9 +118,17 @@ const firstScreenReady = Promise.race([
   new Promise((resolve) => window.setTimeout(resolve, FIRST_SCREEN_WAIT_MS)),
 ]);
 
+/** The stylesheet does not hold back the loader (build/start-files.ts, showLoaderFirst), only the first render. */
+const stylesReady = new Promise<void>((resolve) => {
+  const waiting = document.querySelector('link[rel="stylesheet"][media="print"]');
+  if (!waiting) return resolve();
+  waiting.addEventListener('load', () => resolve());
+  waiting.addEventListener('error', () => resolve());
+});
+
 // Render after the user's locale arrives (English in its place when it cannot be loaded); if both fail, render
 // anyway with the keys themselves rather than a blank page.
-void Promise.allSettled([i18nReady, firstScreenReady]).then(() => {
+void Promise.allSettled([i18nReady, firstScreenReady, stylesReady]).then(() => {
   render();
   // Not needed by the first screen: every locale has every key (scripts/i18n-check.mjs)
   whenIdle(() => void quietly(loadEnglishFallback).catch(() => undefined), 3000);
