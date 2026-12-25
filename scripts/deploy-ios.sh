@@ -36,7 +36,8 @@ node scripts/generate-site-icons.mjs
 
 # 5. Build web app
 echo "[5/6] Building web app..."
-pnpm --filter '@so/web...' build
+# SO_NATIVE_BUILD: no .br/.gz copies of the assets in the package (apps/web/build/precompress.ts)
+SO_NATIVE_BUILD=1 pnpm --filter '@so/web...' build
 # The wrapper loads the production URL, so large static media (served by the web app) stays out of the bundle.
 rm -rf "$WEB_DIR/dist/videos"
 

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv, normalizePath, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { precompress } from './build/precompress';
 import { startFiles } from './build/start-files';
 import { SUPPORTED_LANGUAGES } from '../../packages/i18n/src/languages';
 import { renderPublicSitemap } from '../../packages/shared/src/web-routes';
@@ -88,7 +89,7 @@ export default defineConfig(({ mode }) => {
   const apiTarget = env.DEV_API_TARGET || 'http://localhost:3001';
   const siteUrl = (env.VITE_WEB_APP_URL || DEFAULT_WEB_APP_URL).replace(/\/$/, '');
   return {
-    plugins: [react(), siteMetadata(siteUrl), startFiles()],
+    plugins: [react(), siteMetadata(siteUrl), startFiles(), precompress()],
     resolve: {
       alias: [{
         find: /^three\/webgpu$/,

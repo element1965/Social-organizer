@@ -4,6 +4,7 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["SO_NATIVE_BUILD"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
     "dev": {

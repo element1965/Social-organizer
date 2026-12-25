@@ -56,21 +56,25 @@ const SDK =
   (isWindows ? resolve(process.env.LOCALAPPDATA || '', 'Android/Sdk') : resolve(process.env.HOME || '', 'Android/Sdk'));
 const ADB = resolve(SDK, 'platform-tools', isWindows ? 'adb.exe' : 'adb');
 
-function run(cmd, cwd = ROOT) {
+function run(cmd, cwd = ROOT, env = {}) {
   const winCmd = isWindows ? cmd.replace(/^npx /, 'npx.cmd ') : cmd;
   console.log(`\n▶ ${winCmd}`);
   execSync(winCmd, {
     cwd,
     stdio: 'inherit',
-    env: { ...process.env, JAVA_HOME, JAVA_TOOL_OPTIONS, ANDROID_HOME: SDK },
+    env: { ...process.env, JAVA_HOME, JAVA_TOOL_OPTIONS, ANDROID_HOME: SDK, ...env },
     shell: isWindows ? 'cmd.exe' : undefined,
   });
 }
 
 if (!flag('--no-web') || !existsSync(resolve(WEB_DIR, 'dist/index.html'))) {
   console.log('\n━━━ Building web app ━━━');
-  run('pnpm --filter @so/web build');
+  // SO_NATIVE_BUILD: no .br/.gz copies of the assets in the package (apps/web/build/precompress.ts)
+  run('pnpm --filter @so/web build', ROOT, { SO_NATIVE_BUILD: '1' });
 }
+// --no-web takes the dist that is there, and an ordinary build leaves the copies in it
+const ASSETS_DIR = resolve(WEB_DIR, 'dist/assets');
+for (const name of readdirSync(ASSETS_DIR)) if (/\.(?:br|gz)$/.test(name)) rmSync(resolve(ASSETS_DIR, name));
 // The wrapper loads the remote URL, so large static media stays out of the APK.
 rmSync(resolve(WEB_DIR, 'dist/videos'), { recursive: true, force: true });
 
