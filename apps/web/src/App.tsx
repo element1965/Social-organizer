@@ -138,6 +138,7 @@ const GroupsPage = lazyPage(() => import('./pages/GroupsPage'), 'GroupsPage');
 const PressPage = lazyPage(() => import('./pages/PressPage'), 'PressPage');
 const GoogleCallbackPage = lazyPage(() => import('./pages/GoogleCallbackPage'), 'GoogleCallbackPage');
 const AppleCallbackPage = lazyPage(() => import('./pages/AppleCallbackPage'), 'AppleCallbackPage');
+const TelegramCallbackPage = lazyPage(() => import('./pages/TelegramCallbackPage'), 'TelegramCallbackPage');
 const loadPeople = () => import('./pages/PeoplePage');
 const PeoplePage = lazyPage(loadPeople, 'PeoplePage');
 const AddPage = lazyPage(() => import('./pages/AddPage'), 'AddPage');
@@ -458,6 +459,7 @@ export function App() {
               <Route path={WEB_ROUTES.LOGIN} element={<LoginPage />} />
               <Route path={WEB_ROUTES.GOOGLE_CALLBACK} element={<GoogleCallbackPage />} />
               <Route path={WEB_ROUTES.APPLE_DONE} element={<AppleCallbackPage />} />
+              <Route path={WEB_ROUTES.TELEGRAM_CALLBACK} element={<TelegramCallbackPage />} />
               <Route path={WEB_ROUTES.PRIVACY} element={<PrivacyPage />} />
               <Route path={WEB_ROUTES.TERMS} element={<TermsPage />} />
               <Route path={WEB_ROUTES.DELETE_ACCOUNT} element={<DeleteAccountPage />} />

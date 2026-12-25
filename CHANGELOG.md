@@ -21,6 +21,8 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- "Continue with Telegram" in the Android and iOS apps returns to the app after the sign-in. Before, it opened the outside browser and the app stayed signed out.
+- When Chrome does not open the Android app by itself after a Google sign-in, the page keeps an "open the app" button instead of showing the website.
 - The live server no longer puts stack traces into its error answers on deployments where `NODE_ENV` is missing.
 - "Continue with Google" on a computer opens Google's account chooser on the first click. Before, the button was replaced by Google's own button, which had to be clicked again.
 - The Telegram bot no longer invites people to their own network when they open their own invite link; it says it is their link, as the app does.

@@ -1,11 +1,12 @@
 import { firstTouchCampaign } from '../../lib/campaign';
 import { useCurrentLanguage } from '../profile/LanguageSheet';
 import { TELEGRAM_BOT_USERNAME, APPLE_RETURN_URL, GOOGLE_RETURN_URL } from '../../lib/deployment';
+import { telegramAuthUrl } from '../../lib/telegramReturn';
 /*
  * Every sign-in path of the app in one hook, shared by the Login and Invite screens.
  * Ported from the previous LoginPage: Google (full-page redirect in every browser, system browser + deep link
  * in the native app), Apple (form_post via the backend, deep link in the app),
- * Telegram (mini-app initData, Login Widget on the website, otherwise the bot), e-mail code and the
+ * Telegram (mini-app initData, Login Widget on the website, its page + deep link in the app, otherwise the bot), e-mail code and the
  * legacy password form. The UI moved; since 2026-11-20 Google on a computer also uses the full-page redirect.
  */
 import { useCallback, useEffect, useState } from 'react';
@@ -228,7 +229,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
    */
   const widgetBotId = !inTelegram && methods?.telegramWidget ? (methods.telegramBotId ?? null) : null;
   useEffect(() => {
-    if (widgetBotId) loadTelegramLogin();
+    if (widgetBotId && !Capacitor.isNativePlatform()) loadTelegramLogin();
   }, [widgetBotId]);
 
   const handleTelegram = () => {
@@ -237,6 +238,15 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
     if (initData) {
       setLoading(true);
       telegramLoginMutation.mutate({ initData, campaign: firstTouchCampaign() }, { onSettled: () => setLoading(false) });
+      return;
+    }
+    // Native app: the popup would open in the outside browser with no way back, so Telegram's page opens like
+    // Google's (Custom Tab / SFSafariViewController) and TelegramCallbackPage returns the result to the app
+    if (widgetBotId && Capacitor.isNativePlatform()) {
+      savePendingSos(sosId);
+      saveSignInRedirect(explicitRedirect);
+      markLoginMethod('telegram');
+      Browser.open({ url: telegramAuthUrl(widgetBotId, Capacitor.getPlatform(), i18n.language) });
       return;
     }
     const login = widgetBotId ? telegramLogin() : null;

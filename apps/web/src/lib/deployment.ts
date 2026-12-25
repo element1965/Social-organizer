@@ -20,6 +20,7 @@ export const IOS_STORE_ID = import.meta.env.VITE_IOS_STORE_ID || DEFAULT_IOS_STO
 export const NATIVE_AUTH_SCHEME = import.meta.env.VITE_NATIVE_AUTH_SCHEME || DEFAULT_NATIVE_AUTH_SCHEME;
 export const GOOGLE_RETURN_URL = import.meta.env.VITE_GOOGLE_RETURN_URL || WEB_APP_URL + '/auth/google/callback';
 export const APPLE_RETURN_URL = import.meta.env.VITE_APPLE_RETURN_URL || WEB_APP_URL + '/api/auth/apple/callback';
+export const TELEGRAM_RETURN_URL = WEB_APP_URL + '/auth/telegram/callback';
 export const WEB_APP_HOSTS = [WEB_APP_URL, WEB_APP_ALT_URL].flatMap((url) => {
   try { return [new URL(url).hostname.toLowerCase()]; }
   catch { return []; }

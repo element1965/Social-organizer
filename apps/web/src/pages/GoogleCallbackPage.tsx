@@ -1,7 +1,6 @@
 import { campaignFrom } from '@so/shared';
 import { linkLanguage, type SupportedLanguage } from '@so/i18n/languages';
 import { firstTouchCampaign } from '../lib/campaign';
-import { WEB_APP_URL } from '../lib/deployment';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { trpc } from '../lib/trpc';
@@ -85,7 +84,7 @@ export function GoogleCallbackPage() {
     const goError = (reason: 'failed' | 'account_exists' | 'cancelled' = 'failed', masked?: string | null) => {
       const extra = masked ? `&m=${encodeURIComponent(masked)}` : '';
       if (isNativeCallback) {
-        toApp(nativeAuthUrl(platform, 'auth-error', `reason=${reason}${extra}`, `${WEB_APP_URL}/login?error=${reason}${extra}`));
+        toApp(nativeAuthUrl(platform, 'auth-error', `reason=${reason}${extra}`));
       } else {
         // The return path survives a cancel or a failure, so the next attempt still lands there
         const back = redirect ? `&redirect=${encodeURIComponent(redirect)}` : '';
@@ -123,7 +122,7 @@ export function GoogleCallbackPage() {
             });
             // Android: intent:// closes the Custom Tab (socialorganizer:// would leave it open with a blank page).
             // iOS: socialorganizer://, since Safari cannot open intent://; the app closes the browser itself.
-            toApp(nativeAuthUrl(platform, 'auth-success', p.toString(), WEB_APP_URL));
+            toApp(nativeAuthUrl(platform, 'auth-success', p.toString()));
           } else {
             // Old accounts that never finished onboarding get the first run too
             const isNew = !!data.isNew || !(await isOnboarded(data.accessToken));

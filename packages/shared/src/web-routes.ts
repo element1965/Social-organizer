@@ -18,6 +18,7 @@ export const WEB_ROUTES = {
   LOGIN: '/login',
   GOOGLE_CALLBACK: '/auth/google/callback',
   APPLE_DONE: '/auth/apple/done',
+  TELEGRAM_CALLBACK: '/auth/telegram/callback',
   PRIVACY: '/privacy',
   TERMS: '/terms',
   DELETE_ACCOUNT: '/delete-account',
