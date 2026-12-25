@@ -129,7 +129,7 @@ export function InvitePage() {
     const chosen = linkedLanguage ?? readSavedLanguage();
     const language = chosen ?? inviterLanguage;
     const own = i18n.language;
-    // Decided before the switch: a locale already loaded (English always is) changes the language at once
+    // Decided before the switch: a locale already loaded changes the language at once
     if (!chosen && language && language !== own) {
       borrowedLanguage.current = { own: borrowedLanguage.current?.own ?? own, borrowed: language };
     }

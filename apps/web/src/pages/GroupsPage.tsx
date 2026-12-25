@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { ASK_MIN_DIRECT, ASK_MIN_NETWORK, MIN_OBLIGATION_AMOUNT } from '@so/shared';
 import { TELEGRAM_BOT_URL, TELEGRAM_BOT_USERNAME } from '../lib/deployment';
 import { heroCta, useDevice } from '../lib/device';
+import { loadEnglishFallback } from '../lib/i18n';
+import { quietly } from '../lib/quietly';
 import { useStoreLinks } from '../components/site/DeviceEntry';
 import { Reveal } from '../components/site/hooks';
 import { useLoginHref } from '../components/site/SiteHeader';
@@ -91,6 +93,11 @@ export function GroupsPage() {
   const device = useDevice();
   const links = useStoreLinks();
   const loginHref = useLoginHref();
+  // The texts in other languages quote the English buttons, and English is not loaded yet for every visitor
+  const [, setEnglishReady] = useState(false);
+  useEffect(() => {
+    quietly(loadEnglishFallback).then(() => setEnglishReady(true), () => undefined);
+  }, []);
   // Personal links are one-time now (one person each): a group text never carries one. People paste a fresh
   // link from Add for each person, so the texts keep the placeholder.
   const ownLink: string | null = null;
