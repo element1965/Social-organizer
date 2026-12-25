@@ -15,6 +15,9 @@ import { useIsDark } from '../hooks/useIsDark';
 import { firstTouchCampaign, recordLandingEvent } from '../lib/campaign';
 import { SITE_ORIGIN, storeLinks, useDevice } from '../lib/device';
 import { usePrefersReducedMotion } from '../lib/scrollPlay';
+import appStoreIcon from '../components/home/icons/apple.svg?inline';
+import playIcon from '../components/home/icons/google-play-icon.svg?inline';
+import telegramIcon from '../components/home/icons/telegram.svg?inline';
 import '../components/site/site.css';
 import '../components/home/home.css';
 
@@ -46,8 +49,8 @@ function storedPause(): boolean {
 
 function EntryIcon({ entry }: { entry: Entry }) {
   if (entry === 'web') return <IconGlobe />;
-  const file = { play: 'google-play-icon', appstore: 'apple', telegram: 'telegram' }[entry];
-  return <img className={entry === 'appstore' ? 'mono' : undefined} src={`/landing/icons/${file}.svg`} alt="" width={20} height={20} />;
+  const icon = { play: playIcon, appstore: appStoreIcon, telegram: telegramIcon }[entry];
+  return <img className={entry === 'appstore' ? 'mono' : undefined} src={icon} alt="" width={20} height={20} />;
 }
 
 const beatsOf = (id: StoryId) => Array.from({ length: STORIES[id].beats }, (_, i) => i + 1);

@@ -194,6 +194,7 @@ export const CircleGraph = memo(forwardRef<CircleGraphHandle, CircleGraphProps>(
               labelExclusions={labelExclusions}
               constrainLabelsDuringMotion
               showControls={false}
+              logoUrl="/logo.webp"
               theme={dark ? 'dark' : 'light'}
               sceneTheme={dark ? 'dark' : 'light'}
             />

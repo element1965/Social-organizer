@@ -942,7 +942,7 @@ export function createNetwork({ canvas, root, frame, onStory, onReady }: Network
   }
 
   mark.onload = () => { paintLogo(); wake(); };
-  mark.src = '/logo.png';
+  mark.src = '/logo.webp';
   recolor();
   resize();
 
