@@ -99,7 +99,7 @@ function useScanConsume() {
         let first = false;
         if (!pending && !already) {
           try {
-            const circle = await utils.connection.list.fetch();
+            const circle = await utils.connection.list.fetch(undefined, { staleTime: 0 });
             first = circle.length <= 1;
           } catch {
             first = false;

@@ -1,13 +1,14 @@
 import { WEB_ROUTES, DEV_WEB_ROUTES, SOS_PREVIEW_PATH } from '@so/shared';
 import { NATIVE_AUTH_SCHEME, WEB_APP_HOSTS } from './lib/deployment';
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { App as CapApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
-import { trpc, getTrpcClient } from './lib/trpc';
+import { trpc } from './lib/trpc';
+import { queryClient, trpcClient } from './lib/queryClient';
 import { TelegramBootstrap } from './components/TelegramBootstrap';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { ShakeProvider } from './components/shake/ShakeProvider';
@@ -20,11 +21,9 @@ import { GetRedirect, RedirectHome, SlugRedirect } from './components/site/redir
 import { HomeGate, OfflineRouteBoundary, PeopleGate, PersonGate } from './components/offline/gates';
 import { onRecovery } from './lib/connectivity';
 import { authLinkUsed, markAuthLinkUsed } from './lib/usedAuthLinks';
-import { currentNavigation, errorCode, isAborted, raiseActionError, wantsNotice } from './lib/errors';
 import { ActionErrorHost } from './components/errors/ActionErrorHost';
 import { applyLinkLanguage } from './lib/i18n';
 import { rememberCampaign } from './lib/campaign';
-import { isCircleListKey } from './lib/circleLists';
 
 /** Named-export pages, each its own chunk. */
 function lazyPage<M, K extends keyof M>(load: () => Promise<M>, name: K) {
@@ -345,90 +344,12 @@ function ShellGate() {
   );
 }
 
-/** The session check ProtectedRoute runs ([['user','me']] in tRPC's query-key shape). */
-const ME_KEY = [['user', 'me']];
-
-/**
- * A request was refused because the session ended. An UNAUTHORIZED result only gets this far when the
- * renewal in lib/trpc.ts (sessionLink, one renewal for all callers) was itself refused; a renewal that failed
- * for want of a connection arrives as a network error instead and keeps the session. Let the existing session
- * path decide: refetching `user.me` makes ProtectedRoute see the 401 and send the person to sign in again,
- * back to the same screen afterwards. One check at a time: a refetch already running is joined, not restarted.
- */
-function recheckSession(client: QueryClient, error: unknown) {
-  if (errorCode(error) !== 'UNAUTHORIZED') return;
-  void client.invalidateQueries({ queryKey: ME_KEY }, { cancelRefetch: false });
-}
-
-/** The navigation each running mutation started on, so a failure that arrives after the person navigated is not shown. */
-const mutationOrigin = new WeakMap<object, number>();
-
-function isMeQuery(key: readonly unknown[]): boolean {
-  const path = key[0];
-  return Array.isArray(path) && path.join('.') === 'user.me';
-}
-
-function createQueryClient(): QueryClient {
-  // Mark Circle lists for the next mount without refetching them. Do this before any hook-level success refresh.
-  const markCircleListsStale = () => {
-    void client.invalidateQueries({ predicate: (query) => isCircleListKey(query.queryKey), refetchType: 'none' });
-  };
-  const client: QueryClient = new QueryClient({
-    queryCache: new QueryCache({
-      // user.me itself is ProtectedRoute's own signal
-      onError: (error, query) => {
-        if (!isMeQuery(query.queryKey)) recheckSession(client, error);
-      },
-    }),
-    // The safety net for actions: every failed mutation says "Not saved" at the top of the screen, unless its
-    // call site tells the person itself (meta.notifyOnError, lib/errors.ts). A cancelled request is never told.
-    // Nothing is refetched here: the message asks the person to refresh, and a call site that knows which data
-    // went stale refetches exactly that (the Need page does).
-    mutationCache: new MutationCache({
-      onMutate: (_variables, mutation) => {
-        mutationOrigin.set(mutation, currentNavigation());
-      },
-      onSuccess: markCircleListsStale,
-      onError: (error, _variables, _context, mutation) => {
-        markCircleListsStale();
-        if (isAborted(error)) return;
-        recheckSession(client, error);
-        if (!wantsNotice(mutation.meta, error)) return;
-        // The screen it was started on is gone: the failure belongs to that screen, not to this one
-        raiseActionError(error, mutationOrigin.get(mutation));
-      },
-    }),
-    // networkMode 'always': a request without a network fails at once and says so (the offline screens react to it)
-    // instead of waiting paused; a mutation then fails visibly rather than firing later on its own.
-    defaultOptions: {
-      queries: {
-        retry: 1,
-        // The one retry waits 1–3 s, spread at random, so clients do not all return in the same second
-        retryDelay: () => 1000 + Math.random() * 2000,
-        refetchOnWindowFocus: false,
-        networkMode: 'always',
-      },
-      mutations: { networkMode: 'always' },
-    },
-  });
-  return client;
-}
-
 export function App() {
-  const [queryClient] = useState(createQueryClient);
-  const [trpcClient] = useState(() => getTrpcClient());
-
-  // Another account signed in, signed out, or a session switched in another tab: nothing the previous account
-  // read may stay in memory under the new one (lists such as the connections are not keyed by account)
-  useEffect(() => useAuth.subscribe((state, previous) => {
-    if (state.userId !== previous.userId) queryClient.clear();
-  }), [queryClient]);
-
   // The connection came back (the browser says so, or the server answers again): refresh what is on screen
   // (spread over a few seconds: after an outage every open app comes back at the same moment)
   useEffect(() => onRecovery(() => {
     window.setTimeout(() => void queryClient.invalidateQueries(), Math.random() * 4000);
-  }), [queryClient]);
+  }), []);
 
   return (
     <trpc.Provider client={trpcClient} queryClient={queryClient}>

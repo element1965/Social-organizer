@@ -24,9 +24,7 @@ type SliceNode = {
   lastSeen: string | Date | null;
 };
 
-/** How often the heavy network queries are re-read on a timer, and how long a fresh answer is reused. */
-export const NETWORK_POLL_MS = 5 * 60_000;
-export const NETWORK_STALE_MS = 60_000;
+export { NETWORK_POLL_MS, NETWORK_STALE_MS } from '../../lib/circleLists';
 
 /**
  * Graph slice (3 rings) with nicknames applied and a parent for every node, so the UI can say
@@ -35,11 +33,12 @@ export const NETWORK_STALE_MS = 60_000;
 export function useCircleNetwork() {
   const myId = useAuth((s) => s.userId);
   const utils = trpc.useUtils();
-  // The lists of people are heavy, so they are re-read every 5 minutes; the cheap count of the person's own
+  // The lists of people are heavy, so the shell re-reads them every 5 minutes (hooks/useGraphSync.ts) and a fresh
+  // answer is reused (lib/queryClient.ts); the cheap count of the person's own
   // connections is re-read whenever the app-wide pulse (hooks/usePulse.ts) sees it change, and a change in it
   // is how a join made on the other phone shows up here: it refreshes the heavy lists at once.
-  const slice = trpc.connection.graphSlice.useQuery(undefined, { refetchInterval: NETWORK_POLL_MS, staleTime: NETWORK_STALE_MS });
-  const connections = trpc.connection.list.useQuery(undefined, { refetchInterval: NETWORK_POLL_MS, staleTime: NETWORK_STALE_MS });
+  const slice = trpc.connection.graphSlice.useQuery();
+  const connections = trpc.connection.list.useQuery();
   const count = trpc.connection.getCount.useQuery();
   const lastCount = useRef<number | null>(null);
   useEffect(() => {

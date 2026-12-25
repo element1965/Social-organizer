@@ -31,7 +31,11 @@ export function ResultSheet({ person, onClose }: ResultSheetProps) {
   const { t } = useTranslation();
   const [nickname, setNickname] = useState(person?.nickname ?? '');
   const [error, setError] = useState(false);
-  const setName = trpc.connection.setNickname.useMutation({ meta: { notifyOnError: false } });
+  const utils = trpc.useUtils();
+  const setName = trpc.connection.setNickname.useMutation({
+    meta: { notifyOnError: false },
+    onSuccess: () => void utils.connection.list.invalidate(),
+  });
   const personId = person?.userId;
   const initial = person?.nickname ?? '';
 

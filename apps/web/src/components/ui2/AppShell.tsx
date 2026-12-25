@@ -291,7 +291,8 @@ function usePendingSettingsSync() {
   const userId = useAuth((s) => s.userId);
   const utils = trpc.useUtils();
   useEffect(() => {
-    void flushPendingSettings(utils.client, userId);
+    // The account copy read before the save has the old values: read it again, or Profile would apply them
+    flushPendingSettings(utils.client, userId, () => void utils.settings.get.invalidate());
   }, [utils, userId]);
 }
 

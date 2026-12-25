@@ -10,6 +10,10 @@
  */
 export const CIRCLE_STALE_MS = 30_000;
 
+/** How often the heavy network queries are re-read on a timer, and how long a fresh answer is reused. */
+export const NETWORK_POLL_MS = 5 * 60_000;
+export const NETWORK_STALE_MS = 60_000;
+
 /** tRPC procedure paths, as they appear in the first element of a tRPC query key. */
 export const CIRCLE_LIST_PATHS: ReadonlySet<string> = new Set([
   'notification.unreadCount',

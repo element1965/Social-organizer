@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { initGunBackup, readContacts, retainContacts, saveContacts, syncToLocal } from '@so/gun-backup';
 import { trpc } from '../lib/trpc';
+import { NETWORK_POLL_MS } from '../lib/circleLists';
 import { isOffline } from '../lib/connectivity';
 import { isStaleContact, toSavedContacts } from '../lib/savedCopy';
 import { useAuth } from './useAuth';
@@ -54,14 +55,15 @@ export function useGraphSync() {
   const savingRef = useRef<string | null>(null);
   const utils = trpc.useUtils();
 
-  // Fetch full graph (3 levels depth) every 5 minutes
+  // Fetch full graph (3 levels depth) every 5 minutes. This hook lives in the shell, so its two timers serve every
+  // screen that shows the graph or the list
   const { data: graphData } = trpc.connection.graphSlice.useQuery(undefined, {
-    refetchInterval: 300_000,
+    refetchInterval: NETWORK_POLL_MS,
     enabled: !!userId,
   });
   // Direct connections: nicknames for the saved copy and the list of people whose contacts are kept
   const { data: connections, dataUpdatedAt: connectionsAt, isError: connectionsFailed } = trpc.connection.list.useQuery(undefined, {
-    refetchInterval: 300_000,
+    refetchInterval: NETWORK_POLL_MS,
     enabled: !!userId,
   });
 
