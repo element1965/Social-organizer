@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { trpc } from '../lib/trpc';
+import { useOffline } from '../lib/connectivity';
 import { useAuth } from './useAuth';
 import { refreshNetwork } from '../lib/refreshNetwork';
 
@@ -8,7 +9,7 @@ export const PULSE_MS = 20_000;
 /**
  * A safety net: every list is re-read this often whatever the pulse says. It catches what no stamp stands
  * for (a milestone reached through other people's connections, a changed name or photo in a list) and
- * keeps the lists alive if the pulse itself keeps failing.
+ * keeps the lists alive if the pulse itself keeps failing. In a hidden tab it waits until the person comes back.
  */
 export const SAFETY_MS = 5 * 60_000;
 
@@ -60,12 +61,18 @@ const DEPENDENTS: Record<string, List[]> = {
  * The first answer only seeds the memory; after that every group that differs from the previous answer re-reads
  * exactly the lists that depend on it (each list once). The lists still load on mount and after mutations as
  * before. A failed poll changes nothing here: connectivity is judged by the shared fetch (lib/trpc.ts) as for
- * any query, and the next tick simply tries again.
+ * any query, and the next tick simply tries again. Offline it rests: the connectivity check asks the server
+ * itself, and everything is re-read when the connection is back (onRecovery in App.tsx).
  */
 export function usePulse() {
   const userId = useAuth((s) => s.userId);
   const utils = trpc.useUtils();
-  const pulse = trpc.notification.pulse.useQuery(undefined, { enabled: !!userId, refetchInterval: PULSE_MS, retry: false });
+  const offline = useOffline();
+  const pulse = trpc.notification.pulse.useQuery(undefined, {
+    enabled: !!userId,
+    refetchInterval: offline ? false : PULSE_MS,
+    retry: false,
+  });
   const last = useRef<{ userId: string; groups: Record<string, string> } | null>(null);
 
   useEffect(() => {
@@ -89,9 +96,20 @@ export function usePulse() {
 
   useEffect(() => {
     if (!userId) return;
-    const timer = window.setInterval(() => {
+    let missed = false;
+    const refresh = () => {
+      missed = document.visibilityState === 'hidden';
+      if (missed) return;
       for (const list of Object.keys(LISTS) as List[]) if (list !== 'network') void LISTS[list](utils);
-    }, SAFETY_MS);
-    return () => window.clearInterval(timer);
+    };
+    const onReturn = () => {
+      if (missed) refresh();
+    };
+    const timer = window.setInterval(refresh, SAFETY_MS);
+    document.addEventListener('visibilitychange', onReturn);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onReturn);
+    };
   }, [userId, utils]);
 }
