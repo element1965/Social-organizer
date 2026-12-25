@@ -20,6 +20,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- On a slow connection a tap on a section answers at once: the tab lights up and grey shapes hold the place until the screen's code arrives. Before, the old screen stayed and the app looked frozen. The main sections also load in the background a few seconds after the start.
 - After deleting an account, the person can register again with the same Google, Apple, Telegram or e-mail.
 - Mailings and clean-up no longer remove a person who blocked the bot but can sign in another way.
 - A support message is not lost when Telegram does not answer. A scheduled post with a photo or video continues after a restart from where it stopped, and nobody gets it twice.
