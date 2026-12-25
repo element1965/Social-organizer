@@ -164,11 +164,18 @@ export function useNetwork(
         : { x, y, room, towards: 'right', fade: [clear, full], area, dock };
     };
 
+    let stop = () => {};
     const net = createNetwork({
       canvas, root, frame,
       onStory: (story, wave) => calls.current.onStory(story, wave),
-      // A driver that refuses a shader must not take the page with it: the still picture stands in.
-      onReady: (ready) => calls.current.onReady(ready ? net : null),
+      onReady: (ready) => {
+        // A driver that refuses a shader must not take the page with it: the still picture stands in.
+        if (!ready) {
+          stop();
+          for (const mark of ['data-at', 'data-reading', 'data-passing']) root.removeAttribute(mark);
+        }
+        calls.current.onReady(ready ? net : null);
+      },
     });
     network.current = net;
     if (!net) {
@@ -344,7 +351,7 @@ export function useNetwork(
     for (const ref of [...IDS.map((id) => parts.stories[id]), parts.facts, parts.start]) if (ref.current) sizes.observe(ref.current);
     const visible = () => { if (document.visibilityState === 'visible') update(true); };
     document.addEventListener('visibilitychange', visible);
-    return () => {
+    stop = () => {
       clearTimeout(idle);
       stopGlide();
       for (const name of inputs) window.removeEventListener(name, onInput);
@@ -356,6 +363,7 @@ export function useNetwork(
       net.destroy();
       network.current = null;
     };
+    return () => stop();
     // The refs are stable; the network is rebuilt only when the page flips side.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rtl, painted]);

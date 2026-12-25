@@ -127,7 +127,12 @@ export function LandingPage() {
   const onReady = useCallback((network: Network | null) => {
     setDrawn(!!network);
     const box = labels.current;
-    if (!network || !box) return;
+    if (!network) {
+      // The words stand on the first step of each story, as on a page without the network
+      root.current?.querySelectorAll('[data-beat]').forEach((el) => el.classList.toggle('on', !el.previousElementSibling));
+      return;
+    }
+    if (!box) return;
     const node: Record<string, number> = { you: 0, asked: 0, near: network.chain.near, far: network.chain.far };
     const seats = network.taking;
     const list: Label[] = [...box.querySelectorAll<HTMLElement>('[data-label]')].map((el) => {
