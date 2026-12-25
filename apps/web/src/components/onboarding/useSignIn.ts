@@ -1,7 +1,7 @@
 import { firstTouchCampaign } from '../../lib/campaign';
 import { useCurrentLanguage } from '../profile/LanguageSheet';
 import { TELEGRAM_BOT_USERNAME, APPLE_RETURN_URL, GOOGLE_RETURN_URL } from '../../lib/deployment';
-import { telegramAuthUrl } from '../../lib/telegramReturn';
+import { telegramStartUrl } from '../../lib/telegramReturn';
 /*
  * Every sign-in path of the app in one hook, shared by the Login and Invite screens.
  * Ported from the previous LoginPage: Google (full-page redirect in every browser, system browser + deep link
@@ -246,7 +246,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
       savePendingSos(sosId);
       saveSignInRedirect(explicitRedirect);
       markLoginMethod('telegram');
-      Browser.open({ url: telegramAuthUrl(widgetBotId, Capacitor.getPlatform(), i18n.language) });
+      Browser.open({ url: telegramStartUrl(widgetBotId, Capacitor.getPlatform(), i18n.language) });
       return;
     }
     const login = widgetBotId ? telegramLogin() : null;
