@@ -6,6 +6,11 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
+- The app starts sooner: the browser asks for the first screen's code, the language and the data at the same time instead of one after another. Visitors in other languages no longer wait for English first.
+- The graph stops drawing while nothing on it moves or while it is covered, and changes elsewhere on the home screen no longer redraw it. A phone's processor and battery rest. Photos come nearest first, twelve at a time.
+- The landing's network appears in small steps after the text, so the page does not freeze at the start.
+- A hidden tab and an app without a connection stop asking the server for news and catch up on return.
+- Scripts and styles are sent in a smaller, better compressed form.
 - The server needs about 29% less memory under load and asks Redis for work about 70% less often when nobody is using the app. All clock jobs share one queue; the old queues are removed on the first start.
 - The home screen, the network screen and the 20-second refresh ask the database for each fact once per request. The home screen makes 5 to 6 fewer queries.
 - Profile photos from Telegram and Google are kept in the server's memory for 6 hours, and the browser remembers for a day that a person has no photo. Showing a circle no longer waits for Telegram each time.
@@ -31,6 +36,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Removed
 
+- Unused web code: two explainer figures, a text field, style rules and 68 translation keys in all languages.
 - Server procedures and services that neither the app nor older app versions call: currency conversion, seven statistics procedures and eleven others.
 
 ## [1.1.0] - 2026-12-25

@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["RAILWAY_GIT_COMMIT_SHA"]
+      "env": ["RAILWAY_GIT_COMMIT_SHA", "SO_NATIVE_BUILD"]
     }
   }
 }
