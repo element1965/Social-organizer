@@ -72,7 +72,7 @@ The first script of `index.html` guesses what the visit opens (the landing, an i
 
 | Chunk | Raw | Sent (Brotli) | When |
 |-------|-----|------|------|
-| index (entry) | 639 KB | 175 KB | Always |
+| index (entry) | 565 KB | 154 KB | Always |
 | shared CSS | 87 KB | 15 KB | Always |
 | English texts | 74 KB | 21 KB | With the first screen in English, after it in other languages |
 | LandingPage with its scene, and its CSS | 65 KB | 22 KB | Guest landing |
