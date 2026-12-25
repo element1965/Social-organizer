@@ -7,7 +7,7 @@ import * as THREE from 'three';
 
 const AVATAR_CACHE_MAX = 150;
 const PHOTO_FAIL_MS = 10 * 60 * 1000;
-const PHOTO_CONCURRENCY = 6;
+const PHOTO_CONCURRENCY = 12;
 const PHOTO_SIZE = 128;
 
 interface AvatarEntry {
@@ -21,14 +21,16 @@ const avatarPins = new Map<string, number>();
 const avatarFailed = new Map<string, number>();
 const avatarListeners = new Map<string, Set<(tex: THREE.Texture) => void>>();
 const avatarQueue: string[] = [];
-const avatarQueued = new Set<string>();
+/** Queued photos and how large their faces are on screen: the largest loads first. */
+const avatarQueued = new Map<string, number>();
 const avatarInflight = new Set<string>();
 let avatarActive = 0;
 
 export interface AvatarClient {
   hold(url: string): void;
   peek(url: string): THREE.Texture | null;
-  request(url: string, nodeId: string): void;
+  /** `size` is how large the face is on screen (0: not known yet or out of view). */
+  request(url: string, nodeId: string, size?: number): void;
   /** Hands at most `max` ready photos to `apply` (the rest wait for the next frame). */
   pump(apply: (nodeId: string, tex: THREE.Texture, url: string) => void, max?: number): void;
   release(): void;
@@ -181,9 +183,18 @@ async function loadCircleTexture(src: string): Promise<THREE.CanvasTexture> {
   }
 }
 
+/** Takes the largest face out of the queue; equal ones go in the order they came. */
+function nextPhoto(): string | undefined {
+  let best = 0;
+  for (let i = 1; i < avatarQueue.length; i++) {
+    if (avatarQueued.get(avatarQueue[i]!)! > avatarQueued.get(avatarQueue[best]!)!) best = i;
+  }
+  return avatarQueue.splice(best, 1)[0];
+}
+
 function pumpQueue() {
   while (avatarActive < PHOTO_CONCURRENCY && avatarQueue.length > 0) {
-    const url = avatarQueue.shift();
+    const url = nextPhoto();
     if (!url) break;
     avatarQueued.delete(url);
     const hit = avatarCache.get(url);
@@ -213,15 +224,17 @@ function pumpQueue() {
   }
 }
 
-function enqueue(url: string) {
+function enqueue(url: string, size: number) {
   const hit = avatarCache.get(url);
   if (hit) {
     publish(url, hit.tex);
     return;
   }
-  if (avatarInflight.has(url) || avatarQueued.has(url) || failFresh(url)) return;
+  if (avatarInflight.has(url) || failFresh(url)) return;
+  const queued = avatarQueued.has(url);
+  avatarQueued.set(url, size);
+  if (queued) return;
   avatarFailed.delete(url);
-  avatarQueued.add(url);
   avatarQueue.push(url);
   pumpQueue();
 }
@@ -255,7 +268,7 @@ export function createAvatarClient(onReady?: () => void): AvatarClient {
     peek(url: string) {
       return touch(url);
     },
-    request(url: string, nodeId: string) {
+    request(url: string, nodeId: string, size = 0) {
       if (released || !url) return;
       const hit = touch(url);
       if (hit) {
@@ -281,7 +294,7 @@ export function createAvatarClient(onReady?: () => void): AvatarClient {
       }
       if (!ids.has(nodeId)) ids.add(nodeId);
       // Already waiting: still kick the queue so a failure older than 10 minutes can retry once.
-      enqueue(url);
+      enqueue(url, size);
     },
     pump(apply, max = Infinity) {
       if (released) return;

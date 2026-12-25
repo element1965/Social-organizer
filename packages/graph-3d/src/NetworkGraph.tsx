@@ -2851,7 +2851,12 @@ export const NetworkGraph = memo(forwardRef<NetworkGraphHandle, NetworkGraphProp
         photoAllowed.clear();
         for (let i = 0; i < ranked.length; i++) {
           const { v, px } = ranked[i]!;
-          if (i < PHOTO_PRELOAD_MAX && !v.realAvatar) res.requestPhoto(v.node.photoUrl!, v.node.id);
+          if (i < PHOTO_PRELOAD_MAX && !v.realAvatar) {
+            // Faces in view load first, the largest before the others
+            projV.copy(v.outer.position).project(cam);
+            const inView = Math.abs(projV.x) < 1.1 && Math.abs(projV.y) < 1.1 && projV.z < 1;
+            res.requestPhoto(v.node.photoUrl!, v.node.id, inView ? px : 0);
+          }
           // A shown photo keeps its place down to the lower size (margin); a new one needs the higher
           if (photoAllowed.size < PHOTO_MAX && px >= (v.photoWant ? PHOTO_HIDE_PX : PHOTO_SHOW_PX)) photoAllowed.add(v.node.id);
         }
@@ -4095,9 +4100,9 @@ function createResources() {
       avatars.hold(url);
     },
     /** Shared module cache. Same-origin and data URLs load directly; other hosts go through the image proxy. */
-    requestPhoto(url: string, nodeId: string) {
+    requestPhoto(url: string, nodeId: string, size?: number) {
       if (disposed) return;
-      avatars.request(url, nodeId);
+      avatars.request(url, nodeId, size);
     },
     pumpPhotos(apply: (nodeId: string, tex: THREE.Texture, url: string) => void, max?: number) {
       if (disposed) return;
