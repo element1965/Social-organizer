@@ -28,7 +28,12 @@ type EarnedMilestone = Pick<Fact, 'relatedUserId' | 'obligationId'> & { kind: Mi
 /** A milestone found while catching up is announced only if it happened within this time. */
 const FRESH_MS = 24 * 60 * 60 * 1000;
 
-async function findFact(db: PrismaClient, userId: string, kind: MilestoneKind): Promise<Fact | null> {
+async function findFact(
+  db: PrismaClient,
+  userId: string,
+  kind: MilestoneKind,
+  directCount?: Promise<number>,
+): Promise<Fact | null> {
   switch (kind) {
     case 'FIRST_CONNECTION': {
       const first = await db.connection.findFirst({
@@ -40,7 +45,7 @@ async function findFact(db: PrismaClient, userId: string, kind: MilestoneKind): 
       return { at: first.createdAt, relatedUserId: first.userAId === userId ? first.userBId : first.userAId };
     }
     case 'NEED_UNLOCKED': {
-      const access = await getAskAccess(db, userId, { quick: true });
+      const access = await getAskAccess(db, userId, { quick: true, directCount });
       if (!access.allowed) return null;
       // The moment the thresholds were crossed is not stored anywhere, so the fact is dated when it is first seen.
       // Somebody who has already reported a Need could do it by then at the latest: dated by that Need, recorded,
@@ -86,14 +91,27 @@ export async function syncMilestones(
   opts: { restored?: boolean; silent?: boolean } = {},
 ): Promise<EarnedMilestone[]> {
   const existing = await db.userMilestone.findMany({ where: { userId }, select: { kind: true } });
+  return (await recordMissing(db, userId, existing, opts)).created;
+}
+
+/**
+ * The same for a caller that has already read the person's milestones. `found`: a missing milestone turned out
+ * to be reached, so the rows the caller holds are out of date (this call or a parallel one stored it).
+ */
+export async function recordMissing(
+  db: PrismaClient,
+  userId: string,
+  existing: Array<{ kind: string }>,
+  opts: { restored?: boolean; silent?: boolean; directCount?: Promise<number> } = {},
+): Promise<{ created: EarnedMilestone[]; found: boolean }> {
   const have = new Set<string>(existing.map((m) => m.kind));
   const missing = MILESTONES.filter((kind) => !have.has(kind));
-  if (missing.length === 0) return [];
+  const facts = await Promise.all(missing.map((kind) => findFact(db, userId, kind, opts.directCount)));
 
   const now = Date.now();
   const created: EarnedMilestone[] = [];
-  for (const kind of missing) {
-    const fact = await findFact(db, userId, kind);
+  for (const [i, kind] of missing.entries()) {
+    const fact = facts[i];
     if (!fact) continue;
     const old = now - fact.at.getTime() > FRESH_MS;
     const seen = opts.silent || fact.knownBefore || (opts.restored && old);
@@ -109,7 +127,7 @@ export async function syncMilestones(
     });
     if (res.count > 0) created.push({ kind, relatedUserId: fact.relatedUserId, obligationId: fact.obligationId });
   }
-  return created;
+  return { created, found: facts.some((fact) => fact !== null) };
 }
 
 /** Call right after a connection between two users is created. Never throws. */

@@ -108,9 +108,9 @@ describe('sign-up language', () => {
 
   it('uses the Apple sign-up language on creation only', async () => {
     const apple = { sub: 'signup-language-apple', email: null, email_verified: false };
-    const created = await findOrCreateAppleUser(db, apple, 'Apple User', undefined, [], undefined, 'pl');
+    const created = await findOrCreateAppleUser(db, apple, 'Apple User', undefined, 'pl');
     expect(created.isNew).toBe(true);
-    const signedIn = await findOrCreateAppleUser(db, apple, 'Apple User', undefined, [], undefined, 'ru');
+    const signedIn = await findOrCreateAppleUser(db, apple, 'Apple User', undefined, 'ru');
     expect(signedIn).toMatchObject({ isNew: false, userId: created.userId });
     expect(await savedLanguage(created.userId)).toBe('pl');
   });
@@ -385,12 +385,6 @@ describe('sign-in limits and retired procedures', () => {
     await db.linkingCode.create({ data: { userId: owner.id, code: '424242', expiresAt } });
     const logins = await Promise.all([1, 2].map(() => codeOf(caller().auth.loginWithLinkCode({ code: '424242' }))));
     expect(logins.sort()).toEqual(['Invalid or expired code', 'OK']);
-
-    await db.linkingCode.create({ data: { userId: owner.id, code: '434343', expiresAt } });
-    const apple = await Promise.all(['apple-1', 'apple-2'].map((sub) =>
-      codeOf(findOrCreateAppleUser(db, { sub, email: null, email_verified: false }, 'A', '434343', [`ip:203.0.113.${++ipSeq}`]))));
-    expect(apple.sort()).toEqual(['Invalid or expired link code', 'OK']);
-    expect(await db.platformAccount.count({ where: { userId: owner.id, platform: 'APPLE' } })).toBe(1);
 
     await db.linkingCode.create({ data: { userId: owner.id, code: '454545', expiresAt } });
     const telegram = await Promise.all(['7001', '7002'].map((tgId) =>

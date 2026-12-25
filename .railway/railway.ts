@@ -29,7 +29,8 @@ export default defineRailway(() => {
       buildCommand:
         "pnpm install && pnpm db:generate && pnpm build && cp -r apps/web/dist apps/api/dist/public",
     },
-    start: "node apps/api/dist/index.js",
+    // Both settings keep unused memory from staying with the process: see docs/operations.md.
+    start: "env MALLOC_ARENA_MAX=2 node --max-semi-space-size=4 apps/api/dist/index.js",
     healthcheck: "/health",
     deploy: { restartPolicyType: "ON_FAILURE", restartPolicyMaxRetries: 10 },
     replicas: { "us-west2": 1 },

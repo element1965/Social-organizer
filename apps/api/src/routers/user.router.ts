@@ -2,12 +2,12 @@ import { noteBudgetChanged } from '../services/network.service.js';
 import { z } from 'zod';
 import { router, protectedProcedure } from '../trpc.js';
 import { isDataUrl, storeAvatar } from '../services/avatar.service.js';
+import { parseAvatarUrl } from '../services/image-proxy.service.js';
 import { TRPCError } from '@trpc/server';
-import { CONTACT_TYPES, CONTACT_TYPE_IDS, MAX_CONTACT_VALUE_LENGTH, hasForeignScheme, CURRENCY_CODES, MIN_INTENTION_AMOUNT, MIN_OBLIGATION_AMOUNT, contactValueAllowed, isValidReferralSlug } from '@so/shared';
+import { CONTACT_TYPES, CONTACT_TYPE_IDS, MAX_CONTACT_VALUE_LENGTH, hasForeignScheme, MIN_INTENTION_AMOUNT, MIN_OBLIGATION_AMOUNT, contactValueAllowed, isValidReferralSlug } from '@so/shared';
 import { canViewContacts } from '../services/visibility.service.js';
 import { deleteUserAccount } from '../services/account-deletion.service.js';
 import { ensureReferralSlug, isReferralSlugConflict } from '../services/referral-slug.service.js';
-import { liveConnectionsWhere } from '../services/connection-request.service.js';
 
 export const userRouter = router({
   me: protectedProcedure.query(async ({ ctx }) => {
@@ -42,6 +42,9 @@ export const userRouter = router({
         const stored = await storeAvatar(ctx.db, ctx.userId, data.photoUrl);
         if (!stored) throw new TRPCError({ code: 'BAD_REQUEST', message: 'Unsupported photo' });
         data.photoUrl = stored;
+      } else if (data.photoUrl && !data.photoUrl.startsWith(`/api/avatar/${ctx.userId}/`) && !parseAvatarUrl(data.photoUrl)) {
+        // Every viewer's browser loads this address: only our own copy or the sign-in providers' photo hosts
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Unsupported photo' });
       }
       return ctx.db.user.update({
         where: { id: ctx.userId },
@@ -71,18 +74,6 @@ export const userRouter = router({
         return { ...user, phone: null };
       }
       return user;
-    }),
-
-  getStats: protectedProcedure
-    .input(z.object({ userId: z.string() }))
-    .query(async ({ ctx, input }) => {
-      const [connectionsCount, collectionsCount, obligationsCount] = await Promise.all([
-        // Same as every count shown beside the 150 limit: deleted accounts are left out
-        ctx.db.connection.count({ where: liveConnectionsWhere(input.userId) }),
-        ctx.db.collection.count({ where: { creatorId: input.userId } }),
-        ctx.db.obligation.count({ where: { userId: input.userId } }),
-      ]);
-      return { connectionsCount, collectionsCount, obligationsCount };
     }),
 
   getContacts: protectedProcedure
@@ -190,18 +181,6 @@ export const userRouter = router({
       return { success: true };
     }),
 
-  setPreferredCurrency: protectedProcedure
-    .input(z.object({
-      currency: z.string().refine((c) => CURRENCY_CODES.includes(c), 'Unsupported currency'),
-    }))
-    .mutation(async ({ ctx, input }) => {
-      return ctx.db.user.update({
-        where: { id: ctx.userId },
-        data: { preferredCurrency: input.currency },
-        select: { preferredCurrency: true },
-      });
-    }),
-
   setMonthlyBudget: protectedProcedure
     .input(z.object({
       amount: z.number().int().min(MIN_INTENTION_AMOUNT), // whole $ only: 1 $ = 1 unit
@@ -252,18 +231,6 @@ export const userRouter = router({
         throw error;
       }
     }),
-
-  checkRequiredInfo: protectedProcedure.query(async ({ ctx }) => {
-    // Telegram counts as a contact
-    const relevantTypes = ['telegram', 'whatsapp', 'facebook', 'instagram', 'twitter', 'tiktok'];
-    const contacts = await ctx.db.userContact.findMany({
-      where: { userId: ctx.userId, type: { in: relevantTypes } },
-    });
-    const contactCount = contacts.filter(c => c.value.trim()).length;
-    const needsContacts = contactCount < 2;
-
-    return { needsContacts, contactCount };
-  }),
 
   delete: protectedProcedure.mutation(async ({ ctx }) => {
     await deleteUserAccount(ctx.db, ctx.userId);

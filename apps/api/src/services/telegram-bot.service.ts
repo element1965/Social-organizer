@@ -1,7 +1,7 @@
 import { WEB_APP_URL, SUPPORT_CHAT_ID } from '../deployment.js';
 import { webhookSecretFor } from './telegram-webhook.js';
 import { tgEscape } from './tg-html.js';
-import { getDb } from '@so/db';
+import { getDb, type PrismaClient } from '@so/db';
 import { groupNumber } from '@so/shared';
 import { SUPPORTED_LANGUAGES, resources } from '@so/i18n';
 import { translateWithCache } from './translate.service.js';
@@ -28,7 +28,8 @@ export interface RemovedUserInfo {
   contacts: Array<{ type: string; value: string }>;
 }
 
-/** Remove a user who blocked the bot.
+/** Remove a user who blocked the bot, unless the bot is not their only way in.
+ *  Someone who can sign in with Google, Apple or a proven e-mail, or gets app push, only stops getting messages.
  *  If the user has confirmed connections or invitees — soft delete (mute) to keep their network intact (SO-15).
  *  Otherwise — hard delete with full cleanup (no traces left).
  *  Returns info about the removed user (for logging purposes). */
@@ -42,6 +43,7 @@ export async function removeBlockedUser(chatId: string | number): Promise<Remove
     });
     if (account?.userId) {
       const userId = account.userId;
+      if (await hasAnotherWayIn(db, userId)) return null;
       const { countConnections } = await import('./connection-request.service.js');
       // Fetch user info before deletion for logging
       const [user, contacts, usedInviteCount, connectionCount] = await Promise.all([
@@ -68,13 +70,10 @@ export async function removeBlockedUser(chatId: string | number): Promise<Remove
         });
         console.log(`[TG Bot] Soft-deleted (muted) user ${platformId} (${user?.name}, userId: ${userId}) — ${connectionCount} connections, ${usedInviteCount} invitees`);
       } else {
-        // No invitees — full delete with no traces
-        await db.inviteLink.updateMany({
-          where: { usedById: userId },
-          data: { usedById: null, usedAt: null },
-        });
-        await db.botStart.deleteMany({ where: { chatId: platformId } });
-        await db.user.delete({ where: { id: userId } });
+        // No invitees — full delete with no traces, by the same steps as the person's own deletion: Needs they
+        // took part in are locked and their goals recounted
+        const { deleteUserAccount } = await import('./account-deletion.service.js');
+        if (!(await deleteUserAccount(db, userId, { quiet: true }))) return null;
         console.log(`[TG Bot] Hard-deleted blocked user ${platformId} (${user?.name}, userId: ${userId})`);
       }
 
@@ -104,6 +103,20 @@ export async function removeBlockedUser(chatId: string | number): Promise<Remove
     console.error(`[TG Bot] Failed to remove blocked user ${platformId}:`, err);
     return null;
   }
+}
+
+async function hasAnotherWayIn(db: PrismaClient, userId: string): Promise<boolean> {
+  const person = await db.user.findUnique({
+    where: { id: userId },
+    select: {
+      emailVerifiedAt: true,
+      platformAccounts: { where: { platform: { not: 'TELEGRAM' } }, select: { id: true }, take: 1 },
+      _count: { select: { pushSubscriptions: true, nativePushTokens: true } },
+    },
+  });
+  if (!person) return false;
+  return !!person.emailVerifiedAt || person.platformAccounts.length > 0
+    || person._count.pushSubscriptions + person._count.nativePushTokens > 0;
 }
 
 /** Check if the bot can reach a chat (user hasn't blocked the bot).
@@ -419,6 +432,54 @@ async function forwardTelegramMessage(
   }
 }
 
+/**
+ * Sends a photo, a video or a document by file_id or URL. As for text, a 429 is waited out once, and a person who
+ * blocked the bot is handed to removeBlockedUser.
+ */
+async function sendTelegramMediaOutcome(
+  kind: 'photo' | 'video' | 'document',
+  chatId: string | number,
+  media: string,
+  caption?: string,
+  replyMarkup?: TgReplyMarkup,
+): Promise<ProviderOutcome> {
+  if (!TELEGRAM_BOT_TOKEN) return 'retired';
+
+  const method = { photo: 'sendPhoto', video: 'sendVideo', document: 'sendDocument' }[kind];
+  const body = JSON.stringify({
+    chat_id: chatId,
+    [kind]: media,
+    parse_mode: 'HTML',
+    ...(kind === 'video' ? { supports_streaming: true } : {}),
+    ...(caption ? { caption } : {}),
+    ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+  });
+  const post = async () => {
+    const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+      // Telegram may first download the file from its address
+      signal: AbortSignal.timeout(120_000),
+    });
+    return { status: res.status, json: (await res.json()) as TgApiResponse };
+  };
+
+  let { status, json } = await post();
+  if (!json.ok && status === 429 && json.parameters?.retry_after) {
+    console.warn(`[TG Bot] 429 rate limited, waiting ${json.parameters.retry_after}s`);
+    await new Promise((r) => setTimeout(r, json.parameters!.retry_after! * 1000));
+    ({ status, json } = await post());
+  }
+
+  if (json.ok) return 'sent';
+  if (status === 403 || status === 400) logSendFailure(chatId, status, json.description);
+  if (isBlockedError(status, json.description)) await removeBlockedUser(chatId);
+  if (status >= 400 && status < 500 && status !== 408 && status !== 429) return 'retired';
+  console.error(`[TG Bot] ${method} failed: ${json.description}`);
+  return 'retry';
+}
+
 /** Send a photo via Telegram Bot API */
 export async function sendTelegramPhoto(
   chatId: string | number,
@@ -426,48 +487,7 @@ export async function sendTelegramPhoto(
   caption?: string,
   replyMarkup?: TgReplyMarkup,
 ): Promise<boolean> {
-  if (!TELEGRAM_BOT_TOKEN) return false;
-
-  const body: Record<string, unknown> = {
-    chat_id: chatId,
-    photo: photoUrl,
-    parse_mode: 'HTML',
-  };
-  if (caption) body.caption = caption;
-  if (replyMarkup) body.reply_markup = replyMarkup;
-
-  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const json = (await res.json()) as TgApiResponse;
-
-  if (json.ok) return true;
-
-  if (!json.ok && (res.status === 403 || res.status === 400)) logSendFailure(chatId, res.status, json.description);
-
-  if (isBlockedError(res.status, json.description)) {
-    await removeBlockedUser(chatId);
-    return false;
-  }
-
-  // Handle rate-limit
-  if (res.status === 429 && json.parameters?.retry_after) {
-    const waitMs = json.parameters.retry_after * 1000;
-    console.warn(`[TG Bot] 429 rate limited, waiting ${json.parameters.retry_after}s`);
-    await new Promise((r) => setTimeout(r, waitMs));
-    const retryRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    const retryJson = (await retryRes.json()) as TgApiResponse;
-    return retryJson.ok;
-  }
-
-  console.error(`[TG Bot] sendPhoto failed: ${json.description}`);
-  return false;
+  return (await sendTelegramMediaOutcome('photo', chatId, photoUrl, caption, replyMarkup)) === 'sent';
 }
 
 /** Check if URL is a video hosting page (YouTube, Vimeo, etc.) rather than a direct video file */
@@ -492,56 +512,7 @@ export async function sendTelegramVideo(
   caption?: string,
   replyMarkup?: TgReplyMarkup,
 ): Promise<boolean> {
-  if (!TELEGRAM_BOT_TOKEN) return false;
-
-  // Video hosting URLs don't work with sendVideo (it expects a direct file).
-  // Use sendMessage instead — Telegram auto-generates a rich video preview.
-  if (isVideoHostingUrl(videoUrl)) {
-    const text = caption ? `${caption}\n\n${videoUrl}` : videoUrl;
-    return sendTelegramMessage(chatId, text, replyMarkup);
-  }
-
-  const body: Record<string, unknown> = {
-    chat_id: chatId,
-    video: videoUrl,
-    parse_mode: 'HTML',
-    supports_streaming: true,
-  };
-  if (caption) body.caption = caption;
-  if (replyMarkup) body.reply_markup = replyMarkup;
-
-  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const json = (await res.json()) as TgApiResponse;
-
-  if (json.ok) return true;
-
-  if (!json.ok && (res.status === 403 || res.status === 400)) logSendFailure(chatId, res.status, json.description);
-
-  if (isBlockedError(res.status, json.description)) {
-    await removeBlockedUser(chatId);
-    return false;
-  }
-
-  // Handle rate-limit
-  if (res.status === 429 && json.parameters?.retry_after) {
-    const waitMs = json.parameters.retry_after * 1000;
-    console.warn(`[TG Bot] 429 rate limited, waiting ${json.parameters.retry_after}s`);
-    await new Promise((r) => setTimeout(r, waitMs));
-    const retryRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-    const retryJson = (await retryRes.json()) as TgApiResponse;
-    return retryJson.ok;
-  }
-
-  console.error(`[TG Bot] sendVideo failed: ${json.description}`);
-  return false;
+  return (await sendTelegramPostOutcome(chatId, { text: caption ?? '', mediaType: 'video', media: videoUrl }, replyMarkup)) === 'sent';
 }
 
 /** Send a document/file via Telegram Bot API using file_id or URL */
@@ -551,30 +522,36 @@ export async function sendTelegramDocument(
   caption?: string,
   replyMarkup?: TgReplyMarkup,
 ): Promise<boolean> {
-  if (!TELEGRAM_BOT_TOKEN) return false;
+  return (await sendTelegramMediaOutcome('document', chatId, document, caption, replyMarkup)) === 'sent';
+}
 
-  const body: Record<string, unknown> = {
-    chat_id: chatId,
-    document,
-    parse_mode: 'HTML',
-  };
-  if (caption) body.caption = caption;
-  if (replyMarkup) body.reply_markup = replyMarkup;
-
-  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const json = (await res.json()) as TgApiResponse;
-  if (json.ok) return true;
-  if (!json.ok && (res.status === 403 || res.status === 400)) logSendFailure(chatId, res.status, json.description);
-  if (isBlockedError(res.status, json.description)) {
-    await removeBlockedUser(chatId);
-    return false;
+/** One message of a mailing or a chain: text, or a photo or video with the text as its caption. */
+export async function sendTelegramPostOutcome(
+  chatId: string | number,
+  { text, mediaType, media }: { text: string; mediaType: string; media?: string | null },
+  replyMarkup?: TgReplyMarkup,
+): Promise<ProviderOutcome> {
+  if (mediaType === 'photo' && media) return sendTelegramMediaOutcome('photo', chatId, media, text, replyMarkup);
+  if (mediaType === 'video' && media) {
+    // sendVideo expects a file: for a page of a video site Telegram draws a rich preview of the link instead
+    if (!isVideoHostingUrl(media)) return sendTelegramMediaOutcome('video', chatId, media, text, replyMarkup);
+    return sendTelegramMessageOutcome({ telegramId: chatId, text: text ? `${text}\n\n${media}` : media, replyMarkup });
   }
-  console.error(`[TG Bot] sendDocument failed: ${json.description}`);
-  return false;
+  return sendTelegramMessageOutcome({ telegramId: chatId, text, replyMarkup });
+}
+
+/** An answer of the team. Admins may use Telegram's HTML; text that is not valid HTML ("I <3 this") goes as it is. */
+export async function sendSupportReply(
+  chatId: string | number,
+  text: string,
+  media?: { kind: 'photo' | 'video' | 'document'; fileId: string },
+): Promise<boolean> {
+  const send = (body: string) => media
+    ? sendTelegramMediaOutcome(media.kind, chatId, media.fileId, body || undefined)
+    : sendTelegramMessageOutcome({ telegramId: chatId, text: `📩 ${body}` });
+  const outcome = await send(text);
+  if (outcome !== 'retired' || tgEscape(text) === text) return outcome === 'sent';
+  return (await send(tgEscape(text))) === 'sent';
 }
 
 // Bot /start message translations for all 27 supported languages
@@ -1175,7 +1152,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
         select: { creatorId: true, amount: true, creator: { select: { name: true } } },
       }).catch(() => null);
 
-      const creatorName = collection?.creator?.name || 'Someone';
+      const creatorName = tgEscape(collection?.creator?.name || 'Someone');
       const amountStr = collection?.amount ? ` ($${groupNumber(collection.amount)})` : '';
 
       const SOS_BTN: Record<string, string> = {
@@ -1209,7 +1186,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
       };
       const btnText = SOS_BTN[lang] ?? SOS_BTN.en!;
 
-      const greeting = name ? `${name}, ` : '';
+      const greeting = name ? `${tgEscape(name)}, ` : '';
       const SOS_MSG: Record<string, (g: string, c: string, a: string) => string> = {
         en: (g, c, a) => `🆘 ${g}<b>${c}</b> reports a Need to the network${a}.\n\nTap the button to see it. If you know each other in person, you can send a request there, and <b>${c}</b> confirms the acquaintance.`,
         ru: (g, c, a) => `🆘 ${g}<b>${c}</b> сообщает сети о потребности${a}.\n\nНажмите кнопку, чтобы её открыть. Если вы знакомы лично, там можно отправить заявку, и <b>${c}</b> подтвердит знакомство.`,
@@ -1269,19 +1246,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
     return;
   }
 
-  // Send user info header first
-  const landingTag = fromLanding ? ` · с лендинга · ${TEAM_TOPIC_RU[contact!.topic]}` : '';
-  await sendTelegramMessage(
-    SUPPORT_CHAT_ID,
-    `💬 <b>Сообщение от пользователя</b>${landingTag}\n\n👤 ${userName}${userTag}${tgUserId}${!hasMedia && text ? `\n\n${text}` : ''}\n\n<i>Заглушить: /mute ${platformId}</i>`,
-  );
-
-  // Forward the original message (preserves photos, videos, documents, etc.)
-  if (hasMedia && msg.message_id) {
-    await forwardTelegramMessage(chatId, SUPPORT_CHAT_ID, msg.message_id);
-  }
-
-  // Save to in-app support DB — find linked app user if any
+  // Saved to the in-app support inbox before anything is sent: a Telegram error must not lose the message
   const db = getDb();
   const appAccount = await db.platformAccount.findFirst({
     where: { platform: 'TELEGRAM', platformId },
@@ -1300,7 +1265,7 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
   const mediaName = msg.document?.file_name ?? null;
 
   if (text || mediaFileId) {
-    db.supportMessage.create({
+    await db.supportMessage.create({
       data: {
         userId: appAccount?.userId ?? null,
         platformId,
@@ -1312,6 +1277,16 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
         mediaName,
       },
     }).catch((err) => console.error('[Support] Failed to save TG message:', err));
+  }
+
+  // The copy for the support chat: who wrote, then the original message (keeps photos, videos, documents)
+  const landingTag = fromLanding ? ` · с лендинга · ${TEAM_TOPIC_RU[contact!.topic]}` : '';
+  await sendTelegramMessage(
+    SUPPORT_CHAT_ID,
+    `💬 <b>Сообщение от пользователя</b>${landingTag}\n\n👤 ${tgEscape(userName)}${userTag}${tgUserId}${!hasMedia && text ? `\n\n${tgEscape(text)}` : ''}\n\n<i>Заглушить: /mute ${platformId}</i>`,
+  ).catch((err) => console.error('[Support] Failed to copy a message to the support chat:', err));
+  if (hasMedia && msg.message_id) {
+    await forwardTelegramMessage(chatId, SUPPORT_CHAT_ID, msg.message_id);
   }
 
   // Reply to user: a landing contact gets a short thanks in their language, without the app button
@@ -1416,6 +1391,7 @@ export async function getTelegramFileUrl(fileId: string): Promise<string | null>
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ file_id: fileId }),
+    signal: AbortSignal.timeout(15_000),
   });
   const json = (await res.json()) as { ok: boolean; result?: { file_path?: string } };
   if (!json.ok || !json.result?.file_path) return null;

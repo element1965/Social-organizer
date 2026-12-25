@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { router, protectedProcedure, publicProcedure } from '../trpc.js';
+import { router, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { translateFaqItem } from '../services/translate.service.js';
 import { ADMIN_IDS } from '../admin.js';
@@ -15,14 +15,6 @@ function assertAdmin(userId: string) {
 
 export const faqRouter = router({
   list: protectedProcedure
-    .input(z.object({ language: z.string().default('en') }))
-    .query(({ ctx, input }) => readFaq(ctx.db, input.language)),
-
-  top: publicProcedure
-    .input(z.object({ language: z.string().default('en'), limit: z.number().min(1).max(20).default(5) }))
-    .query(({ ctx, input }) => readFaq(ctx.db, input.language, input.limit)),
-
-  all: publicProcedure
     .input(z.object({ language: z.string().default('en') }))
     .query(({ ctx, input }) => readFaq(ctx.db, input.language)),
 

@@ -8,6 +8,7 @@ import { enqueueNeedNotice } from '../services/need-delivery-state.js';
 import { isAdmin } from '../admin.js';
 import { recordOpened } from '../services/notify-routing.service.js';
 import { waitingNeedRequests } from '../services/need-attention.js';
+import { directConnectionCount } from '../lib/request-memo.js';
 import { getAskAccess, assertAskAllowed, isSpecialAsker } from '../services/ask-access.service.js';
 import { accountScope, assertAccount } from '../services/account-scope.js';
 import { ADMIN_BLOCK_REASONS } from '../config/ask.js';
@@ -42,8 +43,10 @@ export const collectionRouter = router({
   /** Whether the user may create a request, with the numbers the "path to request" card renders. */
   askAccess: protectedProcedure.input(accountScope).query(async ({ ctx, input }) => {
     assertAccount(ctx.userId, input);
-    const access = await getAskAccess(ctx.db, ctx.userId);
-    const special = await isSpecialAsker(ctx.db, ctx.userId);
+    const [access, special] = await Promise.all([
+      getAskAccess(ctx.db, ctx.userId, { directCount: directConnectionCount(ctx) }),
+      isSpecialAsker(ctx.db, ctx.userId),
+    ]);
     return special ? { ...access, allowed: true } : access;
   }),
 
@@ -159,7 +162,17 @@ export const collectionRouter = router({
       // who already helped someone about Author/Developer collections.
       if (amountUSD != null) {
         const maxRecipients = Math.ceil(amountUSD / NOTIFICATION_RATIO);
-        await sendCollectionNotifications(ctx.db, collection.id, ctx.userId, 'NEW_COLLECTION', 1, maxRecipients);
+        // The Need is stored: a failure of its notices is not a failure of the Need
+        const notify = () => sendCollectionNotifications(ctx.db, collection.id, ctx.userId, 'NEW_COLLECTION', 1, maxRecipients);
+        await notify().catch((err) => {
+          console.error('[collection.create] first wave failed, one more try in a minute:', err);
+          setTimeout(() => {
+            // Only when nobody was told: a wave cut off half-way must not spend its whole budget again
+            ctx.db.collection.count({ where: { id: collection.id, status: 'ACTIVE', notifications: { none: {} } } })
+              .then((untold) => (untold ? notify() : undefined))
+              .catch((again) => console.error('[collection.create] first wave failed twice:', again));
+          }, 60_000).unref();
+        });
       }
 
       return collection;
@@ -185,7 +198,7 @@ export const collectionRouter = router({
       if (owner) {
         // Raw SQL on purpose: an ORM update would also move "updatedAt", which other people's apps watch
         // (notification.pulse) — the author keeping the page open would make every notified person refetch
-        ctx.db.$executeRaw`UPDATE collections SET "creatorViewedAt" = NOW() WHERE id = ${collection.id}`
+        ctx.db.$executeRaw`UPDATE collections SET "creatorViewedAt" = NOW() AT TIME ZONE 'UTC' WHERE id = ${collection.id}`
           .catch(() => {});
       }
 
@@ -384,29 +397,6 @@ export const collectionRouter = router({
       return updated;
     }),
 
-  cancel: protectedProcedure
-    .input(z.object({ id: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      const collection = await ctx.db.collection.findUnique({ where: { id: input.id } });
-      if (!collection) throw new TRPCError({ code: 'NOT_FOUND' });
-      if (collection.creatorId !== ctx.userId) throw new TRPCError({ code: 'FORBIDDEN' });
-      if (collection.status !== 'ACTIVE') {
-        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Can only cancel active collections' });
-      }
-      return ctx.db.$transaction(async (tx) => {
-        const cancelled = requireUpdated(await tx.collection.updateManyAndReturn({
-          where: { id: input.id, status: 'ACTIVE' },
-          data: { status: 'CANCELLED' },
-        }));
-        await tx.notification.updateMany({
-          where: { collectionId: input.id, type: { in: ['NEW_COLLECTION', 'RE_NOTIFY'] }, status: 'UNREAD' },
-          // Keep the request in history without treating this system read as a recipient reaction.
-          data: { status: 'READ', updatedAt: cancelled.updatedAt },
-        });
-        return cancelled;
-      });
-    }),
-
   myActive: protectedProcedure.query(async ({ ctx }) => {
     const collections = await ctx.db.collection.findMany({
       where: { creatorId: ctx.userId, status: { in: ['ACTIVE', 'BLOCKED'] } },
@@ -464,7 +454,7 @@ export const collectionRouter = router({
       where: { creatorId: ctx.userId, status: { in: ['CLOSED', 'CANCELLED'] } },
       include: {
         _count: { select: { obligations: true } },
-        obligations: { select: { amount: true } },
+        obligations: { where: { unsubscribedAt: null }, select: { amount: true } },
       },
       orderBy: { closedAt: 'desc' },
       take: 50,

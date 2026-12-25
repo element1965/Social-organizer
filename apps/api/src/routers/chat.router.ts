@@ -182,7 +182,7 @@ export const chatRouter = router({
   send: protectedProcedure
     .input(z.object({
       message: z.string().min(1).max(1000),
-      language: z.string().default('en'),
+      language: z.string().max(10).default('en'),
     }))
     .mutation(async ({ ctx, input }) => {
       const { message, language } = input;

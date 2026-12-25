@@ -38,8 +38,7 @@
     "errRateLimit": "Đăng nhập quá nhiều lần. Hãy thử lại sau",
     "errTooSoon": "Có thể yêu cầu mã mới sau {{sec}} giây",
     "errUnavailable": "Hiện không gửi được e-mail. Hãy chọn cách đăng nhập khác",
-    "errNetwork": "Không gửi được. Kiểm tra kết nối và thử lại",
-    "errFailed": "Không đăng nhập được. Thử lại hoặc chọn cách khác"
+    "errNetwork": "Không gửi được. Kiểm tra kết nối và thử lại"
   },
   "login": {
     "title": "Đăng nhập hoặc tạo tài khoản",
@@ -49,7 +48,6 @@
     "telegram": "Tiếp tục với Telegram",
     "email": "Đăng nhập bằng email",
     "legal": "Khi tiếp tục, bạn chấp nhận <terms>điều khoản</terms> và <privacy>chính sách quyền riêng tư</privacy>.",
-    "language": "Ngôn ngữ",
     "emailTitle": "Email",
     "emailLabel": "Email của bạn",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Tìm người",
     "zoomIn": "Phóng to",
     "zoomOut": "Thu nhỏ",
-    "fit": "Vừa khít mạng lưới",
     "stats": {
       "canHelp": "Dự định của mạng lưới",
       "peopleLabel": "Người trong mạng lưới của bạn",
@@ -154,8 +151,7 @@
       "weekDelta": "+{{amount}} tuần này",
       "people_other": "{{count}} người trong mạng lưới của bạn",
       "peopleShort_other": "{{count}} người",
-      "empty": "Hãy bắt đầu xây dựng mạng lưới bằng cách mời người quen và bạn bè. Mạng lưới lớn lên khi ai cũng làm như vậy.",
-      "summary_other": "Mạng lưới của bạn: {{people}} thành viên, dự định {{amount}}"
+      "empty": "Hãy bắt đầu xây dựng mạng lưới bằng cách mời người quen và bạn bè. Mạng lưới lớn lên khi ai cũng làm như vậy."
     },
     "rings": {
       "short1": "Thứ 1",
@@ -174,8 +170,6 @@
     },
     "feed": {
       "title": "Bảng tin",
-      "today": "Hôm nay",
-      "earlier": "Trước đó",
       "groupNeeds": "Đang chờ bạn",
       "groupMine": "Các nhu cầu của bạn",
       "groupHelping": "Nhu cầu bạn đã tham gia",
@@ -222,14 +216,8 @@
       "consentSent": "Đã gửi sự đồng ý. {{name}} sẽ sớm xác nhận việc quen nhau."
     },
     "start": {
-      "lead": "Mạng lưới của bạn bắt đầu từ bạn.",
-      "body": "Thông báo về nhu cầu đi theo các cái bắt tay đã xác nhận: khi chưa có ai gần, tín hiệu không có chỗ để đi.",
-      "step2": "Người đầu tiên",
-      "step2Sub": "Gửi liên kết hoặc hiện QR",
       "step2Waiting": "Đã gửi yêu cầu, đang chờ xác nhận",
-      "intention": "Dự định của tôi",
-      "intentionSub": "Số tiền bạn sẵn sàng nêu khi một người quen thông báo nhu cầu.",
-      "setIntention": "Đặt số tiền"
+      "intentionSub": "Số tiền bạn sẵn sàng nêu khi một người quen thông báo nhu cầu."
     },
     "acquaint": {
       "sub": "Nhờ bạn xác nhận là quen nhau",
@@ -242,18 +230,12 @@
       "errExpired": "Yêu cầu này đã hết hạn: nó chỉ mở trong 24 giờ."
     },
     "milestone": {
-      "firstTitle": "Cái bắt tay thứ 1",
       "firstBody": "Giờ thông báo về nhu cầu của bạn có thể tới người đầu tiên, và qua họ đi xa hơn.",
       "ok": "Tuyệt",
       "unlockedBody": "Bạn đã có đủ người ở cái bắt tay thứ nhất và trong mạng lưới. Khi cần, hãy mở thẻ «{{tab}}» để gửi tin nhắn qua các cái bắt tay.",
       "firstNeedBody": "Thông báo về nhu cầu của bạn đi theo các cái bắt tay, từ người gần nhất đến người xa hơn. Ai quyết định tham gia sẽ xuất hiện trên trang nhu cầu và trong chat của người tham gia.",
       "firstPartBody": "Bạn đã thông báo tham gia. Việc tiếp theo là gì và làm thế nào, bạn trao đổi trực tiếp với người đăng nhu cầu, trong chat của người tham gia.",
-      "confirmedTitle": "Đã xác nhận kết nối.",
-      "seeNetwork": "Xem mạng lưới",
-      "inviteTitle": "Mạng lưới lớn lên qua những người bạn quen biết trực tiếp.",
-      "inviteBody": "Gửi lời mời đến những người bạn quan tâm.",
-      "confirmedBody_other": "Giờ bạn đã có mạng lưới của riêng mình, và bạn ở trung tâm của nó. Mạng lưới đã có {{count}} người.",
-      "confirmedBodyNoCount": "Giờ bạn đã có mạng lưới của riêng mình, và bạn ở trung tâm của nó."
+      "confirmedTitle": "Đã xác nhận kết nối."
     },
     "feedExpand": "Mở rộng bảng tin",
     "feedCollapse": "Thu gọn bảng tin",
@@ -299,15 +281,12 @@
     "all": "Tất cả · {{count}}",
     "confirm": "Xác nhận là quen nhau",
     "inCircle": "{{count}} người trong mạng lưới của người này",
-    "noneYet": "Hiện mạng lưới của người này chỉ có bạn",
-    "brought": "Thêm {{count}} người trong mạng lưới của người này",
     "via": "qua {{path}}",
     "empty": "Chưa có ai",
     "notFound": "Không tìm thấy ai",
     "sort": "Sắp xếp",
     "sortRecent": "Mới nhất",
     "sortName": "Tên",
-    "sortIntention": "Dự định",
     "sortBrought": "Mới với bạn",
     "foundElsewhere": "Không có ai tên đó trong cái bắt tay này. Tìm thấy ở những cái khác:",
     "alsoElsewhere": "Cũng có ở các cái bắt tay khác",
@@ -396,9 +375,6 @@
     "publicWarning": "Trang nhu cầu là công khai: tên, số tiền và tổng dự định đều hiển thị với mọi người. Ai mở liên kết đều có thể gửi cho bạn yêu cầu kết nối.",
     "closeTitle": "Đóng nhu cầu?",
     "closeBody": "Đã nêu {{current}} trên {{goal}}.",
-    "payTitle": "Đánh dấu rằng bạn đã nhận tiền từ {{name}}?",
-    "payYes": "Đánh dấu",
-    "payUndoTitle": "Bỏ dấu đã nhận từ {{name}}?",
     "suspended": "Nhu cầu tạm dừng",
     "suspendedReason": "Lý do: {{reason}}",
     "writeSupport": "Viết cho bộ phận hỗ trợ",
@@ -416,10 +392,6 @@
     "goalReached": "Các dự định đã đạt số tiền cần",
     "pastCrumb": "Hoạt động",
     "chatLabel": "Chat của người tham gia",
-    "openTitle": "Đang mở",
-    "openEmpty": "Không có nhu cầu đang mở",
-    "roleYours": "Nhu cầu của bạn",
-    "roleJoined": "Bạn đang tham gia",
     "stageAmount": "Số tiền",
     "stageAmountNamed": "Đã nêu số tiền",
     "stageChat": "Chat",
@@ -439,7 +411,6 @@
     "unmarkedOne": "Đã bỏ dấu cho {{name}}",
     "markedMany": "Đã đánh dấu đã nhận: {{n}}",
     "undo": "Hoàn tác",
-    "markError": "Không lưu được. Hãy thử lại.",
     "paidToggle": "Đã nhận từ {{name}}",
     "allReceived": "Đã nhận đủ · {{sum}}",
     "shareNext": "Chuyển nhu cầu này tới những người khác cũng quen người đăng.",
@@ -580,7 +551,6 @@
     "linkTextPlaceholder": "Văn bản liên kết",
     "insert": "Chèn",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Tải lên thất bại",
     "emptyBody": "Trong lúc chờ, hãy hỏi trợ lý về cái bắt tay, nhu cầu và việc tham gia.",
     "askAssistant": "Hỏi trợ lý"
   },
@@ -674,8 +644,6 @@
     "toCircle": "Vào mạng lưới",
     "connected": "Bạn và {{name}} quen nhau.",
     "failed": "Không gửi được yêu cầu. Vui lòng thử lại.",
-    "deadTitle": "Liên kết này không còn dùng được",
-    "deadText": "Lời mời đã được dùng hoặc người đó đã xóa tài khoản. Hãy xin liên kết mới hoặc hiện QR khi gặp.",
     "openApp": "Mở ứng dụng",
     "signIn": "Đăng nhập",
     "ownTitle": "Đây là liên kết của bạn",
@@ -799,11 +767,6 @@
       "web": "Trên trình duyệt"
     },
     "figures": {
-      "net": {
-        "you": "Bạn",
-        "chatTitle": "Chat của người tham gia",
-        "aria": "Sơ đồ mạng lưới"
-      },
       "orbit": {
         "you": "Bạn",
         "pills": [
@@ -852,11 +815,7 @@
           "Tháng Tư",
           "Tháng Năm",
           "Tháng Sáu"
-        ],
-        "each": "mỗi người góp một phần",
-        "onTable": "các phần trên bàn",
-        "takes": "{{name}} nhận",
-        "aria": "Bàn hụi"
+        ]
       },
       "cast": {
         "author": "Người gửi",
@@ -1183,7 +1142,6 @@
   },
   "sos": {
     "headline": "{{name}} thông báo một nhu cầu",
-    "ofGoal": "trên {{amount}}",
     "reported": "Đã nêu {{amount}}",
     "needed": "Cần {{amount}}",
     "peopleLine": "Người tham gia: {{count}} · tiền được chuyển trực tiếp, không qua dịch vụ",
@@ -1311,12 +1269,6 @@
     "lonely_other": "{{names}} chưa thêm ai. Khi người của bạn đưa người của họ vào, nhiều người hơn sẽ nhận được thông báo."
   },
   "intro": {
-    "figure": {
-      "you": "Bạn",
-      "amount": "300 $",
-      "chatTitle": "Chat của người tham gia",
-      "aria": "Sơ đồ mạng lưới"
-    },
     "seed": {
       "failed": "Không lưu được. Hãy kiểm tra kết nối và thử lại.",
       "connected": "{{name}} là cái bắt tay thứ 1 của bạn.",

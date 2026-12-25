@@ -59,9 +59,21 @@ const apiProxy = (target: string, extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 
+/**
+ * The product version from package.json and, on a Railway deployment, the build: its date (UTC) and commit.
+ * It goes into index.html and not into the scripts, so a new build alone does not change their file names.
+ */
+function appVersion(): string {
+  const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+  const commit = process.env.RAILWAY_GIT_COMMIT_SHA?.slice(0, 7);
+  if (!commit) return version;
+  return `${version} (${new Date().toISOString().slice(0, 10).replaceAll('-', '')}.${commit})`;
+}
+
 function siteMetadata(siteUrl: string): Plugin {
   const render = (template: string) => template
     .replaceAll('%WEB_APP_URL%', () => siteUrl)
+    .replaceAll('%APP_VERSION%', appVersion)
     .replaceAll('%SUPPORTED_LANGUAGES%', SUPPORTED_LANGUAGES.join(' '));
   const files = ['robots.txt', 'sitemap.xml'];
   const content = (name: string) => name === 'sitemap.xml'

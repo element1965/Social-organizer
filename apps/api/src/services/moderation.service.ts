@@ -546,6 +546,7 @@ export async function listMyOpenReviews(db: PrismaClient, userId: string): Promi
     where: { status: 'OPEN', audienceIds: { has: userId } },
     select: { id: true },
   });
+  if (mine.length === 0) return [];
   for (const row of mine) await closeReviewIfReady(db, row.id);
 
   const reviews = await db.collectionReview.findMany({

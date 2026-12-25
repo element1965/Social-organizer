@@ -41,11 +41,16 @@ export async function isSpecialAsker(db: Db, userId: string): Promise<boolean> {
  * (publicFigure over networkReach), so the Need tab cannot show other numbers. Never the network of someone
  * else: a person with no connection yet gets zeros. With `quick`, the walk stops as soon as the network threshold is
  * reached (enough for the allow decision; networkCount is then the capped exact count and the rest is null).
+ * `directCount`: countConnections of the same person, when the caller has already asked for it.
  */
-export async function getAskAccess(db: Db, userId: string, opts: { quick?: boolean } = {}): Promise<AskAccess> {
+export async function getAskAccess(
+  db: Db,
+  userId: string,
+  opts: { quick?: boolean; directCount?: Promise<number> } = {},
+): Promise<AskAccess> {
   if (opts.quick) {
     const [directCount, members] = await Promise.all([
-      countConnections(db, userId),
+      opts.directCount ?? countConnections(db, userId),
       bfsNetwork(db, userId, ASK_MIN_NETWORK, NETWORK_MAX_DEPTH),
     ]);
     return {
@@ -60,7 +65,7 @@ export async function getAskAccess(db: Db, userId: string, opts: { quick?: boole
     };
   }
 
-  const [directCount, reach] = await Promise.all([countConnections(db, userId), networkReach(db, userId)]);
+  const [directCount, reach] = await Promise.all([opts.directCount ?? countConnections(db, userId), networkReach(db, userId)]);
   const figure = publicFigure(reach);
   const directMet = directCount >= ASK_MIN_DIRECT;
   const networkMet = reach.exact >= ASK_MIN_NETWORK;

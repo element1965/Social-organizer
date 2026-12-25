@@ -38,8 +38,7 @@
     "errRateLimit": "Zu viele Anmeldeversuche. Versuchen Sie es später erneut",
     "errTooSoon": "Neuen Code in {{sec}} s anfordern",
     "errUnavailable": "E-Mails können gerade nicht gesendet werden. Wählen Sie eine andere Anmeldung",
-    "errNetwork": "Senden fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut",
-    "errFailed": "Anmeldung fehlgeschlagen. Erneut versuchen oder anderen Weg wählen"
+    "errNetwork": "Senden fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut"
   },
   "login": {
     "title": "Anmelden oder ein Konto erstellen",
@@ -49,7 +48,6 @@
     "telegram": "Weiter mit Telegram",
     "email": "Mit E-Mail anmelden",
     "legal": "Wenn Sie fortfahren, akzeptieren Sie die <terms>Nutzungsbedingungen</terms> und die <privacy>Datenschutzerklärung</privacy>.",
-    "language": "Sprache",
     "emailTitle": "E-Mail",
     "emailLabel": "Ihre E-Mail",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Personen suchen",
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
-    "fit": "Netzwerk einpassen",
     "stats": {
       "canHelp": "Absichten im Netzwerk",
       "peopleLabel": "Personen in Ihrem Netzwerk",
@@ -156,9 +153,7 @@
       "people_other": "{{count}} Personen in Ihrem Netzwerk",
       "peopleShort_one": "{{count}} Person",
       "peopleShort_other": "{{count}} Personen",
-      "empty": "Bauen Sie Ihr Netzwerk auf, indem Sie Bekannte und Freunde einladen. Das Netzwerk wächst, wenn alle dasselbe tun.",
-      "summary_one": "Ihr Netzwerk: {{people}} Mitglied, Absichten {{amount}}",
-      "summary_other": "Ihr Netzwerk: {{people}} Mitglieder, Absichten {{amount}}"
+      "empty": "Bauen Sie Ihr Netzwerk auf, indem Sie Bekannte und Freunde einladen. Das Netzwerk wächst, wenn alle dasselbe tun."
     },
     "rings": {
       "short1": "1.",
@@ -177,8 +172,6 @@
     },
     "feed": {
       "title": "Feed",
-      "today": "Heute",
-      "earlier": "Früher",
       "groupNeeds": "Warten auf Sie",
       "groupMine": "Ihre Bedarfe",
       "groupHelping": "Bedarfe, an denen Sie sich beteiligen",
@@ -226,14 +219,8 @@
       "consentSent": "Zustimmung gesendet. {{name}} bestätigt die Bekanntschaft bald."
     },
     "start": {
-      "lead": "Ihr Netzwerk beginnt bei Ihnen.",
-      "body": "Die Meldung eines Bedarfs geht über bestätigte Handschläge: Wenn niemand in der Nähe ist, hat das Signal keinen Weg.",
-      "step2": "Erste Person",
-      "step2Sub": "Senden Sie Ihren Link oder zeigen Sie den QR",
       "step2Waiting": "Anfrage gesendet, wir warten auf die Bestätigung",
-      "intention": "Meine Absicht",
-      "intentionSub": "Der Betrag, den Sie nennen möchten, wenn jemand, den Sie kennen, einen Bedarf meldet.",
-      "setIntention": "Betrag festlegen"
+      "intentionSub": "Der Betrag, den Sie nennen möchten, wenn jemand, den Sie kennen, einen Bedarf meldet."
     },
     "acquaint": {
       "sub": "Bittet Sie zu bestätigen, dass Sie sich kennen",
@@ -246,19 +233,12 @@
       "errExpired": "Die Anfrage ist abgelaufen: Sie galt 24 Stunden."
     },
     "milestone": {
-      "firstTitle": "1. Handschlag",
       "firstBody": "Ihr Bedarf kann jetzt die erste Person erreichen und über sie weitergehen.",
       "ok": "Gut",
       "unlockedBody": "Sie haben genug Personen im ersten Handschlag und im Netzwerk. Wenn Sie es brauchen, öffnen Sie den Tab „{{tab}}“: Die Nachricht geht über die Handschläge weiter.",
       "firstNeedBody": "Die Meldung über Ihren Bedarf geht über Handschläge, von den Nächsten zu den Entfernteren. Wer sich beteiligen möchte, erscheint auf der Seite des Bedarfs und im Chat der Beteiligten.",
       "firstPartBody": "Sie haben Ihre Beteiligung gemeldet. Was und wie es weitergeht, besprechen Sie direkt mit der Person, die den Bedarf gemeldet hat, im Chat der Beteiligten.",
-      "confirmedTitle": "Verbindung bestätigt.",
-      "seeNetwork": "Netzwerk ansehen",
-      "inviteTitle": "Das Netzwerk wächst über Menschen, die Sie persönlich kennen.",
-      "inviteBody": "Senden Sie eine Einladung an Menschen, die Ihnen nicht gleichgültig sind.",
-      "confirmedBody_one": "Jetzt haben Sie Ihr eigenes Netzwerk, und Sie stehen in seiner Mitte. Es umfasst schon {{count}} Person.",
-      "confirmedBody_other": "Jetzt haben Sie Ihr eigenes Netzwerk, und Sie stehen in seiner Mitte. Es umfasst schon {{count}} Personen.",
-      "confirmedBodyNoCount": "Jetzt haben Sie Ihr eigenes Netzwerk, und Sie stehen in seiner Mitte."
+      "confirmedTitle": "Verbindung bestätigt."
     },
     "feedExpand": "Feed aufklappen",
     "feedCollapse": "Feed zuklappen",
@@ -306,15 +286,12 @@
     "all": "Alle · {{count}}",
     "confirm": "Bestätigen Sie, dass Sie sich kennen",
     "inCircle": "{{count}} im Netzwerk dieser Person",
-    "noneYet": "Im Netzwerk dieser Person sind bisher nur Sie",
-    "brought": "Noch {{count}} in deren Netzwerk",
     "via": "über {{path}}",
     "empty": "Noch niemand",
     "notFound": "Niemand gefunden",
     "sort": "Sortierung",
     "sortRecent": "Neueste",
     "sortName": "Name",
-    "sortIntention": "Absicht",
     "sortBrought": "Neu für Sie",
     "foundElsewhere": "Niemand mit diesem Namen in diesem Handschlag. Gefunden in anderen:",
     "alsoElsewhere": "Auch in anderen Handschlägen",
@@ -403,9 +380,6 @@
     "publicWarning": "Die Seite des Bedarfs ist öffentlich: Name, Betrag und Summe der Absichten sind für alle sichtbar. Wer den Link öffnet, kann Ihnen eine Verbindungsanfrage senden.",
     "closeTitle": "Bedarf schließen?",
     "closeBody": "{{current}} von {{goal}} angegeben.",
-    "payTitle": "Markieren, dass Sie Geld von {{name}} erhalten haben?",
-    "payYes": "Markieren",
-    "payUndoTitle": "Markierung des Erhalts von {{name}} entfernen?",
     "suspended": "Bedarf pausiert",
     "suspendedReason": "Grund: {{reason}}",
     "writeSupport": "An den Support schreiben",
@@ -423,10 +397,6 @@
     "goalReached": "Die Absichten haben den nötigen Betrag erreicht",
     "pastCrumb": "Aktivität",
     "chatLabel": "Chat der Beteiligten",
-    "openTitle": "Offen",
-    "openEmpty": "Keine offenen Bedarfe",
-    "roleYours": "Ihr Bedarf",
-    "roleJoined": "Sie sind dabei",
     "stageAmount": "Betrag",
     "stageAmountNamed": "Betrag angegeben",
     "stageChat": "Chat",
@@ -446,7 +416,6 @@
     "unmarkedOne": "Markierung für {{name}} entfernt",
     "markedMany": "Als erhalten markiert: {{n}}",
     "undo": "Rückgängig",
-    "markError": "Markierung nicht gespeichert. Versuch es noch einmal.",
     "paidToggle": "Erhalten von {{name}}",
     "allReceived": "Alles erhalten · {{sum}}",
     "shareNext": "Geben Sie diesen Bedarf an andere weiter, die die Person kennen, die ihn gemeldet hat.",
@@ -587,7 +556,6 @@
     "linkTextPlaceholder": "Linktext",
     "insert": "Einfügen",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Hochladen fehlgeschlagen",
     "emptyBody": "Fragen Sie bis dahin den Assistenten nach Handschlägen, Bedarfen und Beteiligung.",
     "askAssistant": "Assistenten fragen"
   },
@@ -681,8 +649,6 @@
     "toCircle": "Zum Netzwerk",
     "connected": "Sie und {{name}} kennen sich.",
     "failed": "Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut.",
-    "deadTitle": "Dieser Link funktioniert nicht mehr",
-    "deadText": "Die Einladung wurde verwendet oder die Person hat das Konto gelöscht. Bitten Sie um einen neuen Link oder zeigen Sie beim Treffen Ihren QR.",
     "openApp": "App öffnen",
     "signIn": "Anmelden",
     "ownTitle": "Das ist Ihr Link",
@@ -808,11 +774,6 @@
       "web": "Im Browser"
     },
     "figures": {
-      "net": {
-        "you": "Sie",
-        "chatTitle": "Chat der Beteiligten",
-        "aria": "Schema des Netzwerks"
-      },
       "orbit": {
         "you": "Sie",
         "pills": [
@@ -861,11 +822,7 @@
           "April",
           "Mai",
           "Juni"
-        ],
-        "each": "jede Person legt einen Anteil ein",
-        "onTable": "Anteile auf dem Tisch",
-        "takes": "{{name}} nimmt sie",
-        "aria": "Hui-Tisch"
+        ]
       },
       "cast": {
         "author": "Absender",
@@ -1192,7 +1149,6 @@
   },
   "sos": {
     "headline": "{{name}} meldet einen Bedarf",
-    "ofGoal": "von {{amount}}",
     "reported": "{{amount}} angegeben",
     "needed": "{{amount}} benötigt",
     "peopleLine": "Beteiligte: {{count}} · Geld wird direkt übergeben, nicht über den Dienst",
@@ -1323,12 +1279,6 @@
     "lonely_other": "Von {{names}} noch niemand hinzugefügt. Wenn Ihre Leute ihre Leute mitbringen, erhalten mehr Menschen die Meldung."
   },
   "intro": {
-    "figure": {
-      "you": "Sie",
-      "amount": "300 $",
-      "chatTitle": "Chat der Beteiligten",
-      "aria": "Schema des Netzwerks"
-    },
     "seed": {
       "failed": "Speichern fehlgeschlagen. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
       "connected": "{{name}} ist Ihr 1. Handschlag.",

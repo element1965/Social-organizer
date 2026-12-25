@@ -2,6 +2,7 @@ import { initTRPC, TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import type { Context } from './context.js';
 import { IS_PRODUCTION } from './deployment.js';
+import { oncePerRequest } from './lib/request-memo.js';
 import { SKILLS_FEATURE_ENABLED } from './services/mvp-scope.js';
 import { touchUser } from './services/activity.service.js';
 import { hit, MINUTE } from './services/rate-limit.service.js';
@@ -41,15 +42,17 @@ export const publicProcedure = t.procedure;
 export const middleware = t.middleware;
 
 // Auth middleware — ensures user is authenticated and not deleted
-const isAuthed = middleware(async ({ ctx, next }) => {
-  if (!ctx.userId) {
+const isAuthed = middleware(async ({ ctx, next, type }) => {
+  const { userId } = ctx;
+  if (!userId) {
     throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Not authenticated' });
   }
   // Check: deleted users cannot perform actions
-  const user = await ctx.db.user.findUnique({
-    where: { id: ctx.userId },
+  const readAccount = () => ctx.db.user.findUnique({
+    where: { id: userId },
     select: { deletedAt: true, emailVerifiedAt: true },
   });
+  const user = await (type === 'query' ? oncePerRequest(ctx, 'account', readAccount) : readAccount());
   // A valid token for an account that no longer exists (hard-deleted, auto-deleted, or a reset local database):
   // UNAUTHORIZED makes every client sign out instead of retrying forever on NOT_FOUND.
   if (!user) {
@@ -64,8 +67,8 @@ const isAuthed = middleware(async ({ ctx, next }) => {
     throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Session ended' });
   }
   // Activity heartbeat (lastSeen + inactivity stage reset), throttled and fire-and-forget
-  touchUser(ctx.db, ctx.userId);
-  return next({ ctx: { ...ctx, userId: ctx.userId } });
+  touchUser(ctx.db, userId);
+  return next({ ctx: { ...ctx, userId } });
 });
 
 export const protectedProcedure = t.procedure.use(isAuthed);

@@ -2,12 +2,7 @@ import { z } from 'zod';
 import { router, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { isAdmin } from '../admin.js';
-import {
-  sendTelegramMessage,
-  sendTelegramPhoto,
-  sendTelegramVideo,
-  sendTelegramDocument,
-} from '../services/telegram-bot.service.js';
+import { sendSupportReply } from '../services/telegram-bot.service.js';
 
 function assertAdmin(userId: string) {
   if (!isAdmin(userId)) throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin only' });
@@ -109,22 +104,12 @@ export const supportRouter = router({
 
       // Send via Telegram bot (fire-and-forget)
       if (platformId) {
-        const caption = input.message || undefined;
-        if (input.mediaFileId && input.mediaType === 'photo') {
-          sendTelegramPhoto(platformId, input.mediaFileId, caption).catch((err) =>
-            console.error('[Support] TG photo reply failed:', err),
-          );
-        } else if (input.mediaFileId && input.mediaType === 'video') {
-          sendTelegramVideo(platformId, input.mediaFileId, caption).catch((err) =>
-            console.error('[Support] TG video reply failed:', err),
-          );
-        } else if (input.mediaFileId && input.mediaType === 'document') {
-          sendTelegramDocument(platformId, input.mediaFileId, caption).catch((err) =>
-            console.error('[Support] TG document reply failed:', err),
-          );
-        } else if (input.message) {
-          sendTelegramMessage(platformId, `📩 ${input.message}`).catch((err) =>
-            console.error('[Support] TG reply failed:', err),
+        const kind = (['photo', 'video', 'document'] as const).find((k) => k === input.mediaType);
+        const media = input.mediaFileId && kind ? { kind, fileId: input.mediaFileId } : undefined;
+        if (media || input.message) {
+          sendSupportReply(platformId, input.message, media).then(
+            (sent) => { if (!sent) console.error(`[Support] Telegram did not take the reply ${msg.id}`); },
+            (err) => console.error('[Support] TG reply failed:', err),
           );
         }
       }

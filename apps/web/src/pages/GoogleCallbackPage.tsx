@@ -46,7 +46,6 @@ export function GoogleCallbackPage() {
     // fragment (#), including state — NOT in the query string.
     let isNativeCallback = false;
     let platform: NativePlatform = 'android';
-    let linkCode: string | undefined;
     /** Web: where the sign-in started from (?redirect= of the login page), re-checked as a same-origin path. */
     let redirect: string | null = null;
     /** Web: the random value the sign-in tab stored before leaving for Google. */
@@ -59,7 +58,6 @@ export function GoogleCallbackPage() {
       isNativeCallback = stateObj.native === '1';
       // p: the app's platform (since 2026-11-19); older states fall back to this browser's device
       if (isNativeCallback) platform = nativePlatform(stateObj.p);
-      linkCode = stateObj.lc || undefined;
       language = linkLanguage(stateObj.language);
       if (isNativeCallback) campaign = campaignFrom(stateObj.campaign);
       else {
@@ -109,7 +107,7 @@ export function GoogleCallbackPage() {
     }
 
     mutateRef.current(
-      { idToken, linkCode, campaign, language },
+      { idToken, campaign, language },
       {
         async onSuccess(data) {
           if (!data?.accessToken) { goError(); return; }

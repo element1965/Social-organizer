@@ -8,6 +8,7 @@ import { getPulse } from '../services/pulse.service.js';
 import { getDirectConnectionCounts } from '../services/direct-connection-counts.js';
 import { chatLinkFor, confirmedRenewals } from '../services/collection-view.js';
 import { waitingNeedRequests, waitingNeedRenewals } from '../services/need-attention.js';
+import { oncePerRequest } from '../lib/request-memo.js';
 
 export const notificationRouter = router({
   list: protectedProcedure
@@ -48,7 +49,7 @@ export const notificationRouter = router({
               include,
               orderBy: [{ expiresAt: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }],
             }),
-            waitingNeedRenewals(ctx.db, ctx.userId),
+            oncePerRequest(ctx, 'waitingRenewals', () => waitingNeedRenewals(ctx.db, ctx.userId)),
           ])
         : [[], []];
       const allNotices = [...notifications, ...waiting];
@@ -162,15 +163,6 @@ export const notificationRouter = router({
       return { count };
     }),
 
-  dismissAll: protectedProcedure
-    .mutation(async ({ ctx }) => {
-      const result = await ctx.db.notification.updateMany({
-        where: { userId: ctx.userId, status: { in: ['UNREAD', 'READ'] } },
-        data: { status: 'DISMISSED' },
-      });
-      return { count: result.count };
-    }),
-
   /** Same count for the Circle tab badge and the "Waiting for you" section. */
   attention: protectedProcedure.query(async ({ ctx }) => {
     const [needRows, renewals, incoming] = await Promise.all([
@@ -181,7 +173,7 @@ export const notificationRouter = router({
         distinct: ['collectionId'],
         select: { collectionId: true },
       }),
-      waitingNeedRenewals(ctx.db, ctx.userId),
+      oncePerRequest(ctx, 'waitingRenewals', () => waitingNeedRenewals(ctx.db, ctx.userId)),
       ctx.db.pendingConnection.count({ where: livePendingWhere({ toUserId: ctx.userId }) }),
     ]);
     return { needs: needRows.length + renewals.length, incoming };

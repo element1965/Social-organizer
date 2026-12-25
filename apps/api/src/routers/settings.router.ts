@@ -66,16 +66,6 @@ export const settingsRouter = router({
       return ctx.db.user.update({ where: { id: ctx.userId }, data: { hideContacts: input.hideContacts }, select: { hideContacts: true } });
     }),
 
-  updateNotifyRenewalReminder: protectedProcedure
-    .input(z.object({ enabled: z.boolean() }))
-    .mutation(async ({ ctx, input }) => {
-      return ctx.db.user.update({
-        where: { id: ctx.userId },
-        data: { notifyRenewalReminder: input.enabled },
-        select: { notifyRenewalReminder: true },
-      });
-    }),
-
   /** Both cycle notices (the reminder and the start) in one write: the app shows them as one switch */
   updateNotifyCycles: protectedProcedure
     .input(z.object({ enabled: z.boolean() }))
@@ -84,16 +74,6 @@ export const settingsRouter = router({
         where: { id: ctx.userId },
         data: { notifyRenewalReminder: input.enabled, notifyRenewalStart: input.enabled },
         select: { notifyRenewalReminder: true, notifyRenewalStart: true },
-      });
-    }),
-
-  updateNotifyRenewalStart: protectedProcedure
-    .input(z.object({ enabled: z.boolean() }))
-    .mutation(async ({ ctx, input }) => {
-      return ctx.db.user.update({
-        where: { id: ctx.userId },
-        data: { notifyRenewalStart: input.enabled },
-        select: { notifyRenewalStart: true },
       });
     }),
 
@@ -150,13 +130,6 @@ export const settingsRouter = router({
       });
       return { muted: !!row };
     }),
-
-  ignoreList: protectedProcedure.query(async ({ ctx }) => {
-    return ctx.db.ignoreEntry.findMany({
-      where: { fromUserId: ctx.userId },
-      include: { toUser: { select: { id: true, name: true, photoUrl: true } } },
-    });
-  }),
 
   addIgnore: protectedProcedure
     .input(z.object({ userId: z.string() }))

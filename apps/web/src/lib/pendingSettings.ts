@@ -47,12 +47,6 @@ export function hasPendingSetting(userId: string | null, key: Key): boolean {
   return !!userId && read(userId)[key] !== undefined;
 }
 
-/** The value waiting to be saved, if any. */
-export function pendingSettingValue<K extends Key>(userId: string | null, key: K): DisplaySettings[K] | undefined {
-  if (!userId) return undefined;
-  return (read(userId)[key] as Intent<K> | undefined)?.value;
-}
-
 type Mutate<I> = { mutate: (input: I, opts?: { context?: Record<string, unknown> }) => Promise<unknown> };
 export type SettingsClient = {
   settings: {

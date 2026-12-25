@@ -267,6 +267,11 @@ export async function respondToConnectionRequest(
         // A request from a Need page: the Need is recorded on the connection the author confirms
         viaCollectionId: pending.viaCollectionId ?? undefined,
       });
+      // Both pressed "connect" at once: the crossed request is answered by the same connection
+      await tx.pendingConnection.updateMany({
+        where: { fromUserId: pending.toUserId, toUserId: pending.fromUserId, status: 'PENDING' },
+        data: { status: 'ACCEPTED', resolvedAt: new Date() },
+      });
     }
     return true;
   });
@@ -280,7 +285,7 @@ export async function respondToConnectionRequest(
   if (action === 'accept') await syncMilestonesForPair(db, pending.fromUserId, pending.toUserId);
 
   const actor = await db.user.findUnique({ where: { id: actorId }, select: { name: true } });
-  sendPendingNotification(db, pending.fromUserId, action === 'accept' ? 'accepted' : 'rejected', actor?.name || '').catch(() => {});
+  sendPendingNotification(db, pending.fromUserId, action === 'accept' ? 'accepted' : 'rejected', actor?.name || '', undefined, pending.id).catch(() => {});
 
   return { ...base, outcome: action === 'accept' ? 'accepted' : 'rejected' };
 }

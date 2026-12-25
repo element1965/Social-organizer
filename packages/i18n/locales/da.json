@@ -38,8 +38,7 @@
     "errRateLimit": "For mange loginforsøg. Prøv igen senere",
     "errTooSoon": "Ny kode om {{sec}} s",
     "errUnavailable": "E-mails kan ikke sendes lige nu. Vælg en anden måde",
-    "errNetwork": "Kunne ikke sende. Tjek forbindelsen og prøv igen",
-    "errFailed": "Kunne ikke logge ind. Prøv igen eller vælg en anden måde"
+    "errNetwork": "Kunne ikke sende. Tjek forbindelsen og prøv igen"
   },
   "login": {
     "title": "Log ind, eller opret en konto",
@@ -49,7 +48,6 @@
     "telegram": "Fortsæt med Telegram",
     "email": "Log ind med e-mail",
     "legal": "Ved at fortsætte accepterer du <terms>vilkårene</terms> og <privacy>privatlivspolitikken</privacy>.",
-    "language": "Sprog",
     "emailTitle": "E-mail",
     "emailLabel": "Din e-mail",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Søg efter personer",
     "zoomIn": "Zoom ind",
     "zoomOut": "Zoom ud",
-    "fit": "Tilpas netværket",
     "stats": {
       "canHelp": "Netværkets hensigter",
       "peopleLabel": "Personer i dit netværk",
@@ -156,9 +153,7 @@
       "people_other": "{{count}} personer i dit netværk",
       "peopleShort_one": "{{count}} person",
       "peopleShort_other": "{{count}} personer",
-      "empty": "Begynd at bygge dit netværk ved at invitere bekendte og venner. Netværket vokser, når alle gør det samme.",
-      "summary_one": "Dit netværk: {{people}} medlem, hensigter {{amount}}",
-      "summary_other": "Dit netværk: {{people}} medlemmer, hensigter {{amount}}"
+      "empty": "Begynd at bygge dit netværk ved at invitere bekendte og venner. Netværket vokser, når alle gør det samme."
     },
     "rings": {
       "short1": "1.",
@@ -177,8 +172,6 @@
     },
     "feed": {
       "title": "Feed",
-      "today": "I dag",
-      "earlier": "Tidligere",
       "groupNeeds": "Venter på dig",
       "groupMine": "Dine behov",
       "groupHelping": "Behov, du deltager i",
@@ -226,14 +219,8 @@
       "consentSent": "Samtykke sendt. {{name}} bekræfter snart bekendtskabet."
     },
     "start": {
-      "lead": "Dit netværk begynder med dig.",
-      "body": "En besked om et behov går via bekræftede håndtryk: når der ikke er nogen i nærheden, har signalet ingen steder at gå hen.",
-      "step2": "Første person",
-      "step2Sub": "Send dit link, eller vis QR-koden",
       "step2Waiting": "Anmodning sendt, venter på bekræftelse",
-      "intention": "Min hensigt",
-      "intentionSub": "Det beløb, du er klar til at nævne, når en du kender melder et behov.",
-      "setIntention": "Angiv beløb"
+      "intentionSub": "Det beløb, du er klar til at nævne, når en du kender melder et behov."
     },
     "acquaint": {
       "sub": "Beder dig bekræfte, at I kender hinanden",
@@ -246,19 +233,12 @@
       "errExpired": "Anmodningen er udløbet: den gjaldt i 24 timer."
     },
     "milestone": {
-      "firstTitle": "Første håndtryk",
       "firstBody": "Din besked om et behov kan nu nå den første person og gå videre gennem vedkommende.",
       "ok": "Godt",
       "unlockedBody": "Du har nok personer i dit første håndtryk og i dit netværk. Når du får brug for det, så åbn fanen »{{tab}}«: beskeden går videre gennem håndtrykkene.",
       "firstNeedBody": "Beskeden om dit behov går via håndtryk, fra de nærmeste til de fjernere. Den, der vælger at deltage, dukker op på behovets side og i deltagernes chat.",
       "firstPartBody": "Du har meldt din deltagelse. Hvad og hvordan der skal ske herefter, aftaler du direkte med den, der har meldt behovet, i deltagernes chat.",
-      "confirmedTitle": "Forbindelse bekræftet.",
-      "seeNetwork": "Se netværket",
-      "inviteTitle": "Netværket vokser gennem folk, du kender personligt.",
-      "inviteBody": "Send en invitation til dem, du holder af.",
-      "confirmedBody_one": "Nu har du dit eget netværk, og du står i midten af det. Der er allerede {{count}} person i det.",
-      "confirmedBody_other": "Nu har du dit eget netværk, og du står i midten af det. Der er allerede {{count}} personer i det.",
-      "confirmedBodyNoCount": "Nu har du dit eget netværk, og du står i midten af det."
+      "confirmedTitle": "Forbindelse bekræftet."
     },
     "feedExpand": "Fold feedet ud",
     "feedCollapse": "Fold feedet sammen",
@@ -306,15 +286,12 @@
     "all": "Alle · {{count}}",
     "confirm": "Bekræft, at I kender hinanden",
     "inCircle": "{{count}} i denne persons netværk",
-    "noneYet": "Indtil videre er kun du i deres netværk",
-    "brought": "{{count}} mere i deres netværk",
     "via": "via {{path}}",
     "empty": "Ingen endnu",
     "notFound": "Ingen fundet",
     "sort": "Sortér",
     "sortRecent": "Nyeste",
     "sortName": "Navn",
-    "sortIntention": "Hensigt",
     "sortBrought": "Nye for dig",
     "foundElsewhere": "Ingen med det navn i dette håndtryk. Fundet i andre:",
     "alsoElsewhere": "Også i andre håndtryk",
@@ -403,9 +380,6 @@
     "publicWarning": "Behovets side er offentlig: navnet, beløbet og summen af hensigter kan ses af alle. Den, der åbner linket, kan sende dig en forbindelsesanmodning.",
     "closeTitle": "Lukke behovet?",
     "closeBody": "{{current}} af {{goal}} angivet.",
-    "payTitle": "Markér, at du har modtaget penge fra {{name}}?",
-    "payYes": "Markér",
-    "payUndoTitle": "Fjerne markeringen om modtagelse fra {{name}}?",
     "suspended": "Behov sat på pause",
     "suspendedReason": "Årsag: {{reason}}",
     "writeSupport": "Skriv til support",
@@ -423,10 +397,6 @@
     "goalReached": "Hensigterne har nået det nødvendige beløb",
     "pastCrumb": "Aktivitet",
     "chatLabel": "Deltagernes chat",
-    "openTitle": "Åbne",
-    "openEmpty": "Ingen åbne behov",
-    "roleYours": "Dit behov",
-    "roleJoined": "Du er med",
     "stageAmount": "Beløb",
     "stageAmountNamed": "Beløb angivet",
     "stageChat": "Chat",
@@ -446,7 +416,6 @@
     "unmarkedOne": "Markering fjernet for {{name}}",
     "markedMany": "Markeret som modtaget: {{n}}",
     "undo": "Fortryd",
-    "markError": "Markeringen blev ikke gemt. Prøv igen.",
     "paidToggle": "Modtaget fra {{name}}",
     "allReceived": "Alt modtaget · {{sum}}",
     "shareNext": "Send dette behov videre til andre, der kender personen bag det.",
@@ -587,7 +556,6 @@
     "linkTextPlaceholder": "Linktekst",
     "insert": "Indsæt",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Upload mislykkedes",
     "emptyBody": "Spørg imens assistenten om håndtryk, behov og deltagelse.",
     "askAssistant": "Spørg assistenten"
   },
@@ -681,8 +649,6 @@
     "toCircle": "Til netværket",
     "connected": "Du og {{name}} kender hinanden.",
     "failed": "Kunne ikke sende anmodningen. Prøv igen.",
-    "deadTitle": "Dette link virker ikke længere",
-    "deadText": "Invitationen er brugt, eller personen har slettet sin konto. Bed om et nyt link, eller vis din QR, når I mødes.",
     "openApp": "Åbn appen",
     "signIn": "Log ind",
     "ownTitle": "Dette er dit link",
@@ -808,11 +774,6 @@
       "web": "I browseren"
     },
     "figures": {
-      "net": {
-        "you": "Dig",
-        "chatTitle": "Deltagernes chat",
-        "aria": "Diagram over netværket"
-      },
       "orbit": {
         "you": "Dig",
         "pills": [
@@ -861,11 +822,7 @@
           "April",
           "Maj",
           "Juni"
-        ],
-        "each": "alle lægger en andel",
-        "onTable": "andele på bordet",
-        "takes": "{{name}} tager dem",
-        "aria": "Hui-bord"
+        ]
       },
       "cast": {
         "author": "Afsender",
@@ -1192,7 +1149,6 @@
   },
   "sos": {
     "headline": "{{name}} melder et behov",
-    "ofGoal": "af {{amount}}",
     "reported": "{{amount}} angivet",
     "needed": "{{amount}} nødvendigt",
     "peopleLine": "Deltagere: {{count}} · penge gives direkte videre, ikke gennem tjenesten",
@@ -1323,12 +1279,6 @@
     "lonely_other": "{{names}} har ikke tilføjet nogen endnu. Når dine personer tager deres med, modtager flere personer beskeden."
   },
   "intro": {
-    "figure": {
-      "you": "Dig",
-      "amount": "300 $",
-      "chatTitle": "Deltagernes chat",
-      "aria": "Diagram over netværket"
-    },
     "seed": {
       "failed": "Kunne ikke gemme. Tjek forbindelsen, og prøv igen.",
       "connected": "{{name}} er dit 1. håndtryk.",

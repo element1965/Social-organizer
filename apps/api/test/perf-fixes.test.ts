@@ -1,6 +1,4 @@
 import * as database from '@so/db';
-import type { Job } from 'bullmq';
-import { processCheckBlock } from '../src/workers/check-block.worker.js';
 import type { PrismaClient } from '@so/db';
 import { NOTIFICATION_TTL_HOURS } from '@so/shared';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -148,9 +146,8 @@ describe('goal reached notices (PERF-1)', () => {
     }
   });
 
-  it('keeps a Need closed when the goal worker overlaps its closure', async () => {
+  it('keeps a Need closed when the goal sync overlaps its closure', async () => {
     const { need, id } = await seedGoal('hold-worker-race');
-    const job = { data: { collectionId: need.id } } as Job<{ collectionId: string }>;
     const author = appRouter.createCaller({ db, userId: id('author'), ip: '127.0.0.1' });
     const getDb = vi.spyOn(database, 'getDb').mockReturnValue(db);
     const gate = pauseAfterLockedRead(db, need.id);
@@ -161,7 +158,7 @@ describe('goal reached notices (PERF-1)', () => {
       drains.push(pending);
       return pending;
     });
-    const worker = processCheckBlock(job);
+    const worker = syncCollectionGoal(db, need.id);
     let closing: ReturnType<typeof author.collection.close> | undefined;
     try {
       const pid = await Promise.race([gate.read, worker.then(() => { throw new Error('Worker finished before reading the Need'); })]);
@@ -186,7 +183,7 @@ describe('goal reached notices (PERF-1)', () => {
     await db.obligation.updateMany({ where: { collectionId: need.id, userId: id('pledger') }, data: { amount: 6 } });
     const getDb = vi.spyOn(database, 'getDb').mockReturnValue(db);
     try {
-      await processCheckBlock({ data: { collectionId: need.id } } as Job<{ collectionId: string }>);
+      await syncCollectionGoal(db, need.id);
       expect(await db.collection.findUniqueOrThrow({ where: { id: need.id } })).toMatchObject({ status: 'ACTIVE' });
     } finally {
       getDb.mockRestore();

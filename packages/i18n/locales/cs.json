@@ -38,8 +38,7 @@
     "errRateLimit": "Příliš mnoho pokusů o přihlášení. Zkuste to později",
     "errTooSoon": "Nový kód lze vyžádat za {{sec}} s",
     "errUnavailable": "E-maily teď nelze odesílat. Zvolte jiný způsob přihlášení",
-    "errNetwork": "Nepodařilo se odeslat. Zkontrolujte připojení a zkuste to znovu",
-    "errFailed": "Přihlášení se nezdařilo. Zkuste to znovu nebo zvolte jiný způsob"
+    "errNetwork": "Nepodařilo se odeslat. Zkontrolujte připojení a zkuste to znovu"
   },
   "login": {
     "title": "Přihlaste se, nebo si vytvořte účet",
@@ -49,7 +48,6 @@
     "telegram": "Pokračovat přes Telegram",
     "email": "Přihlásit se e-mailem",
     "legal": "Pokračováním přijímáte <terms>podmínky</terms> a <privacy>zásady ochrany soukromí</privacy>.",
-    "language": "Jazyk",
     "emailTitle": "E-mail",
     "emailLabel": "Váš e-mail",
     "emailPlaceholder": "name@example.com",
@@ -146,7 +144,6 @@
     "searchPeople": "Hledat lidi",
     "zoomIn": "Přiblížit",
     "zoomOut": "Oddálit",
-    "fit": "Vejít síť",
     "stats": {
       "canHelp": "Záměry sítě",
       "peopleLabel": "Lidé ve vaší síti",
@@ -160,11 +157,7 @@
       "peopleShort_many": "{{count}} člověka",
       "peopleShort_one": "{{count}} člověk",
       "peopleShort_other": "{{count}} lidí",
-      "empty": "Začněte budovat svou síť: pozvěte známé a přátele. Síť roste, když každý udělá totéž.",
-      "summary_few": "Vaše síť: {{people}} členové, záměry {{amount}}",
-      "summary_many": "Vaše síť: {{people}} člena, záměry {{amount}}",
-      "summary_one": "Vaše síť: {{people}} člen, záměry {{amount}}",
-      "summary_other": "Vaše síť: {{people}} členů, záměry {{amount}}"
+      "empty": "Začněte budovat svou síť: pozvěte známé a přátele. Síť roste, když každý udělá totéž."
     },
     "rings": {
       "short1": "1.",
@@ -183,8 +176,6 @@
     },
     "feed": {
       "title": "Přehled",
-      "today": "Dnes",
-      "earlier": "Dříve",
       "groupNeeds": "Čeká na vás",
       "groupMine": "Vaše potřeby",
       "groupHelping": "Potřeby, do kterých jste se zapojili",
@@ -234,14 +225,8 @@
       "consentSent": "Souhlas odeslán. Známost brzy potvrdí {{name}}."
     },
     "start": {
-      "lead": "Vaše síť začíná u vás.",
-      "body": "Oznámení o potřebě putuje po potvrzených podáních ruky: dokud nikdo není nablízku, signál nemá kam jít.",
-      "step2": "První člověk",
-      "step2Sub": "Pošlete odkaz, nebo ukažte QR",
       "step2Waiting": "Žádost odeslána, čekáme na potvrzení",
-      "intention": "Můj záměr",
-      "intentionSub": "Částka, kterou jste ochotni uvést, když někdo ze známých oznámí potřebu.",
-      "setIntention": "Nastavit částku"
+      "intentionSub": "Částka, kterou jste ochotni uvést, když někdo ze známých oznámí potřebu."
     },
     "acquaint": {
       "sub": "Žádá vás, abyste potvrdili, že se znáte",
@@ -254,21 +239,12 @@
       "errExpired": "Platnost žádosti vypršela: platila 24 hodin."
     },
     "milestone": {
-      "firstTitle": "První podání ruky",
       "firstBody": "Oznámení o vaší potřebě teď může dojít k prvnímu člověku a přes něj dál.",
       "ok": "Skvělé",
       "unlockedBody": "V prvním podání ruky i v síti už máte dost lidí. Až to budete potřebovat, otevřete kartu „{{tab}}“: zpráva půjde po podáních ruky.",
       "firstNeedBody": "Oznámení o vaší potřebě putuje po podáních ruky, od nejbližších k vzdálenějším. Kdo se rozhodne zúčastnit, objeví se na stránce potřeby a v chatu účastníků.",
       "firstPartBody": "Oznámili jste účast. Co a jak udělat dál, domluvíte přímo s autorem potřeby v chatu účastníků.",
-      "confirmedTitle": "Spojení potvrzeno.",
-      "seeNetwork": "Zobrazit síť",
-      "inviteTitle": "Síť roste přes lidi, které znáte osobně.",
-      "inviteBody": "Pošlete pozvánku těm, kdo vám nejsou lhostejní.",
-      "confirmedBody_few": "Teď máte vlastní síť a jste v jejím středu. Jsou v ní už {{count}} lidé.",
-      "confirmedBody_many": "Teď máte vlastní síť a jste v jejím středu. Je v ní už {{count}} člověka.",
-      "confirmedBody_one": "Teď máte vlastní síť a jste v jejím středu. Je v ní už {{count}} člověk.",
-      "confirmedBody_other": "Teď máte vlastní síť a jste v jejím středu. Je v ní už {{count}} lidí.",
-      "confirmedBodyNoCount": "Teď máte vlastní síť a jste v jejím středu."
+      "confirmedTitle": "Spojení potvrzeno."
     },
     "feedExpand": "Rozbalit přehled",
     "feedCollapse": "Sbalit přehled",
@@ -320,15 +296,12 @@
     "all": "Všichni · {{count}}",
     "confirm": "Potvrďte, že se znáte",
     "inCircle": "{{count}} v síti tohoto člověka",
-    "noneYet": "V síti tohoto člověka jste zatím jen vy",
-    "brought": "V síti ještě {{count}}",
     "via": "přes {{path}}",
     "empty": "Zatím nikdo",
     "notFound": "Nikdo nenalezen",
     "sort": "Řazení",
     "sortRecent": "Nejnovější",
     "sortName": "Jméno",
-    "sortIntention": "Záměr",
     "sortBrought": "Noví pro vás",
     "foundElsewhere": "V tomto podání ruky nikdo s tímto jménem není. Nalezeni v jiných:",
     "alsoElsewhere": "Také v jiných podáních ruky",
@@ -417,9 +390,6 @@
     "publicWarning": "Stránka potřeby je veřejná: jméno, částku a součet záměrů vidí všichni. Kdo otevře odkaz, může vám poslat žádost o připojení.",
     "closeTitle": "Uzavřít potřebu?",
     "closeBody": "Uvedeno {{current}} z {{goal}}.",
-    "payTitle": "Označit, že jste od {{name}} přijali peníze?",
-    "payYes": "Označit",
-    "payUndoTitle": "Zrušit značku přijetí od {{name}}?",
     "suspended": "Potřeba pozastavena",
     "suspendedReason": "Důvod: {{reason}}",
     "writeSupport": "Napsat podpoře",
@@ -437,10 +407,6 @@
     "goalReached": "Záměry dosáhly potřebné částky",
     "pastCrumb": "Aktivita",
     "chatLabel": "Chat účastníků",
-    "openTitle": "Otevřené",
-    "openEmpty": "Žádné otevřené potřeby",
-    "roleYours": "Vaše potřeba",
-    "roleJoined": "Účastníte se",
     "stageAmount": "Částka",
     "stageAmountNamed": "Částka uvedena",
     "stageChat": "Chat",
@@ -460,7 +426,6 @@
     "unmarkedOne": "Značka pro {{name}} zrušena",
     "markedMany": "Označeno přijetí: {{n}}",
     "undo": "Zpět",
-    "markError": "Označení se nepodařilo uložit. Zkuste to znovu.",
     "paidToggle": "Přijato od {{name}}",
     "allReceived": "Vše přijato · {{sum}}",
     "shareNext": "Předejte tuto potřebu dalším, kdo znají jejího autora.",
@@ -601,7 +566,6 @@
     "linkTextPlaceholder": "Text odkazu",
     "insert": "Vložit",
     "urlPlaceholder": "https://...",
-    "uploadFailed": "Nahrání se nezdařilo",
     "emptyBody": "Zatím se zeptejte asistenta na podání ruky, potřeby a účast.",
     "askAssistant": "Zeptat se asistenta"
   },
@@ -695,8 +659,6 @@
     "toCircle": "Do sítě",
     "connected": "Vy a {{name}} se znáte.",
     "failed": "Žádost se nepodařilo odeslat. Zkuste to znovu.",
-    "deadTitle": "Tento odkaz už nefunguje",
-    "deadText": "Pozvánka byla použitá, nebo si člověk smazal účet. Požádejte o nový odkaz, nebo při setkání ukažte svůj QR.",
     "openApp": "Otevřít aplikaci",
     "signIn": "Přihlásit se",
     "ownTitle": "Tohle je váš odkaz",
@@ -826,11 +788,6 @@
       "web": "V prohlížeči"
     },
     "figures": {
-      "net": {
-        "you": "Vy",
-        "chatTitle": "Chat účastníků",
-        "aria": "Schéma sítě"
-      },
       "orbit": {
         "you": "Vy",
         "pills": [
@@ -879,11 +836,7 @@
           "Duben",
           "Květen",
           "Červen"
-        ],
-        "each": "každý dá podíl",
-        "onTable": "podíly na stole",
-        "takes": "bere si to {{name}}",
-        "aria": "Stůl hui"
+        ]
       },
       "cast": {
         "author": "Odesílatel",
@@ -1210,7 +1163,6 @@
   },
   "sos": {
     "headline": "{{name}} oznamuje potřebu",
-    "ofGoal": "z {{amount}}",
     "reported": "Uvedeno {{amount}}",
     "needed": "Potřeba {{amount}}",
     "peopleLine": "Účastníci: {{count}} · peníze se předávají přímo, ne přes službu",
@@ -1347,12 +1299,6 @@
     "lonely_other": "{{names}} zatím nikoho nepřidali. Až vaši lidé přivedou své, oznámení dostane víc lidí."
   },
   "intro": {
-    "figure": {
-      "you": "Vy",
-      "amount": "300 $",
-      "chatTitle": "Chat účastníků",
-      "aria": "Schéma sítě"
-    },
     "seed": {
       "failed": "Nepodařilo se uložit. Zkontrolujte připojení a zkuste to znovu.",
       "connected": "{{name}} je vaše 1. podání ruky.",

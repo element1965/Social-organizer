@@ -3,7 +3,7 @@ import { getDb } from '@so/db';
 import { pruneDeliveries } from '../services/delivery.service.js';
 
 /**
- * Every hour: mark expired notifications as EXPIRED and delete old ones.
+ * Every hour: mark expired notifications as EXPIRED, delete old ones and used-up sign-in codes.
  */
 export async function processExpireNotifications(_job: Job): Promise<void> {
   const db = getDb();
@@ -20,7 +20,7 @@ export async function processExpireNotifications(_job: Job): Promise<void> {
     data: { status: 'EXPIRED' },
   });
 
-  // Delete notifications older than 7 days (already expired/dismissed/read).
+  // Delete notifications older than 7 days (already expired, dismissed or answered).
   // Request entries of a collection that is still open are kept: they are the only record of who
   // has already been told, and the repeat waves (re-notify, special-notify) must not tell anyone twice.
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
@@ -38,6 +38,8 @@ export async function processExpireNotifications(_job: Job): Promise<void> {
     console.log(`[Expire] Cleaned up ${deleted.count} old notifications`);
   }
 
-  // VACUUM notifications table to reclaim disk space
-  await db.$executeRawUnsafe('VACUUM notifications').catch(() => {});
+  // Sign-in and link codes work for minutes; the limits look back an hour. Old rows only keep addresses.
+  const codesBefore = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  await db.emailLoginCode.deleteMany({ where: { expiresAt: { lte: codesBefore } } });
+  await db.linkingCode.deleteMany({ where: { expiresAt: { lte: codesBefore } } });
 }

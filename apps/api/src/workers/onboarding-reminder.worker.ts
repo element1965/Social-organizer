@@ -2,7 +2,7 @@ import { WEB_APP_URL } from '../deployment.js';
 import type { Job } from 'bullmq';
 import { getDb } from '@so/db';
 import {
-  sendTelegramMessage,
+  sendTelegramMessageOutcome,
   ONBOARDING_REMINDERS,
   BOT_START_REMINDERS,
   INVITER_NOTIFY_MESSAGES,
@@ -10,7 +10,15 @@ import {
   type TgReplyMarkup,
 } from '../services/telegram-bot.service.js';
 import { translateWithCache } from '../services/translate.service.js';
+import { tgEscape } from '../services/tg-html.js';
 
+/**
+ * Puts names into a translated template. They go in after the translation: people's names are not sent to the
+ * translation service or kept in its cache, and one template is translated once per language.
+ */
+function fill(template: string, values: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (all, key: string) => (key in values ? tgEscape(values[key]) : all));
+}
 
 /** Timing thresholds (in milliseconds) for each reminder level */
 const TIMING_MS = [
@@ -33,6 +41,8 @@ const INVITER_TIMING_MS = [
  * 2. Users — opened the app but didn't complete onboarding (onboardingCompleted: false)
  */
 export async function processOnboardingReminder(_job: Job): Promise<void> {
+  // Without the bot nothing is sent, and nothing may be counted as sent
+  if (!process.env.TELEGRAM_BOT_TOKEN) return;
   console.log('[Onboarding Reminder] Worker started');
   const db = getDb();
   const now = new Date();
@@ -47,7 +57,6 @@ export async function processOnboardingReminder(_job: Job): Promise<void> {
 
     let botStartSent = 0;
     let botStartCleaned = 0;
-    const botStartByLevel: Record<number, string[]> = { 0: [], 1: [], 2: [] };
 
     for (const bs of botStarts) {
       // Check if user has since created an account — if so, clean up
@@ -83,12 +92,12 @@ export async function processOnboardingReminder(_job: Job): Promise<void> {
         }
       }
 
-      const baseText = reminder.text.replace('{inviterName}', inviterName || 'Social Organizer');
       const userLang = bs.language || 'en';
-      const [text, buttonText] = await Promise.all([
-        translateWithCache(baseText, userLang).catch(() => baseText),
+      const [template, buttonText] = await Promise.all([
+        translateWithCache(reminder.text, userLang).catch(() => reminder.text as string),
         translateWithCache(reminder.buttonText, userLang).catch(() => reminder.buttonText as string),
       ]);
+      const text = fill(template, { inviterName: inviterName || 'Social Organizer' });
 
       // Build web_app URL — include invite token if available
       const appUrl = bs.inviteToken
@@ -99,15 +108,15 @@ export async function processOnboardingReminder(_job: Job): Promise<void> {
         inline_keyboard: [[{ text: `📱 ${buttonText}`, web_app: { url: appUrl } }]],
       };
 
-      const ok = await sendTelegramMessage(bs.chatId, text, markup);
+      const outcome = await sendTelegramMessageOutcome({ telegramId: bs.chatId, text, replyMarkup: markup });
 
-      if (ok) {
-        await db.botStart.update({
+      // A final refusal moves on too, or the same reminder would be tried every hour for ever
+      if (outcome !== 'retry') {
+        await db.botStart.updateMany({
           where: { id: bs.id },
           data: { reminderSent: level + 1 },
         });
-        botStartByLevel[level]?.push(bs.chatId);
-        botStartSent++;
+        if (outcome === 'sent') botStartSent++;
         totalSent++;
       }
 
@@ -138,7 +147,6 @@ export async function processOnboardingReminder(_job: Job): Promise<void> {
     });
 
     let onboardingSent = 0;
-    const onboardingByLevel: Record<number, string[]> = { 0: [], 1: [], 2: [] };
 
     for (const user of users) {
       const tgAccount = user.platformAccounts[0];
@@ -175,26 +183,25 @@ export async function processOnboardingReminder(_job: Job): Promise<void> {
         }
       }
 
-      const baseText = reminder.text.replace('{inviterName}', inviterName || 'Social Organizer');
       const userLang = user.language || 'en';
-      const [text, buttonText] = await Promise.all([
-        translateWithCache(baseText, userLang).catch(() => baseText),
+      const [template, buttonText] = await Promise.all([
+        translateWithCache(reminder.text, userLang).catch(() => reminder.text as string),
         translateWithCache(reminder.buttonText, userLang).catch(() => reminder.buttonText as string),
       ]);
+      const text = fill(template, { inviterName: inviterName || 'Social Organizer' });
 
       const markup: TgReplyMarkup = {
         inline_keyboard: [[{ text: `📱 ${buttonText}`, web_app: { url: WEB_APP_URL } }]],
       };
 
-      const ok = await sendTelegramMessage(tgAccount.platformId, text, markup);
+      const outcome = await sendTelegramMessageOutcome({ telegramId: tgAccount.platformId, text, replyMarkup: markup });
 
-      if (ok) {
-        await db.user.update({
+      if (outcome !== 'retry') {
+        await db.user.updateMany({
           where: { id: user.id },
           data: { onboardingReminderSent: level + 1 },
         });
-        onboardingByLevel[level]?.push(user.name);
-        onboardingSent++;
+        if (outcome === 'sent') onboardingSent++;
         totalSent++;
       }
 
@@ -243,7 +250,6 @@ export async function processOnboardingReminder(_job: Job): Promise<void> {
 
       const inviteeName = bs.name || '???';
       const inviteeContact = bs.username ? ` (@${bs.username})` : '';
-      const baseText = message.text.replace('{inviteeName}', inviteeName).replace('{inviteeContact}', inviteeContact);
 
       // Translate to inviter's language
       const inviterLang = await db.user.findFirst({
@@ -251,16 +257,17 @@ export async function processOnboardingReminder(_job: Job): Promise<void> {
         select: { language: true },
       });
       const lang = inviterLang?.language || 'ru';
-      const text = await translateWithCache(baseText, lang).catch(() => baseText);
+      const template = await translateWithCache(message.text, lang).catch(() => message.text as string);
+      const text = fill(template, { inviteeName, inviteeContact });
 
-      const ok = await sendTelegramMessage(inviter.chatId, text);
+      const outcome = await sendTelegramMessageOutcome({ telegramId: inviter.chatId, text });
 
-      if (ok) {
-        await db.botStart.update({
+      if (outcome !== 'retry') {
+        await db.botStart.updateMany({
           where: { id: bs.id },
           data: { inviterNotified: level + 1 },
         });
-        inviterNotifySent++;
+        if (outcome === 'sent') inviterNotifySent++;
         totalSent++;
       }
 

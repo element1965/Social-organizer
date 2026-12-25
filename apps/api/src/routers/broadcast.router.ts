@@ -12,6 +12,7 @@ import {
   type TgReplyMarkup,
 } from '../services/telegram-bot.service.js';
 import { translateWithCache } from '../services/translate.service.js';
+import { tgEscape } from '../services/tg-html.js';
 import { sendWebPush } from '../services/web-push.service.js';
 import { ADMIN_IDS } from '../admin.js';
 
@@ -36,7 +37,7 @@ export const broadcastRouter = router({
 
       // Get all users with TG accounts + their language
       const tgAccounts = await ctx.db.platformAccount.findMany({
-        where: { platform: 'TELEGRAM' },
+        where: { platform: 'TELEGRAM', user: { deletedAt: null } },
         select: {
           platformId: true,
           user: { select: { language: true, name: true } },
@@ -129,7 +130,7 @@ export const broadcastRouter = router({
       const blocked = blockedCounter.count;
       await sendTelegramMessage(
         SUPPORT_CHAT_ID,
-        `📢 <b>Рассылка отправлена</b>\n\nПолучатели: ${tgAccounts.length}\nДоставлено: ${sent}\nМедиа: ${input.mediaType}${blocked > 0 ? `\n🚫 Удалено: ${blocked} (заблокировали бота)` : ''}\n\n${input.text.slice(0, 200)}`,
+        `📢 <b>Рассылка отправлена</b>\n\nПолучатели: ${tgAccounts.length}\nДоставлено: ${sent}\nМедиа: ${input.mediaType}${blocked > 0 ? `\n🚫 Удалено: ${blocked} (заблокировали бота)` : ''}\n\n${tgEscape(input.text.slice(0, 200))}`,
       );
 
       return { sent };
@@ -197,7 +198,7 @@ export const broadcastRouter = router({
       // Duplicate to support chat
       await sendTelegramMessage(
         SUPPORT_CHAT_ID,
-        `📨 <b>Ответ для ${userName} [${input.telegramId}]</b>\n\n${translatedText}`,
+        `📨 <b>Ответ для ${tgEscape(userName)} [${input.telegramId}]</b>\n\n${translatedText}`,
       );
 
       return { success: ok };
@@ -269,37 +270,13 @@ export const broadcastRouter = router({
         throw new TRPCError({ code: 'BAD_REQUEST', message: 'Can only cancel PENDING posts' });
       }
 
-      return ctx.db.scheduledPost.update({
-        where: { id: input.id },
+      // The worker may claim the post between the two statements: only a post still waiting is cancelled
+      const cancelled = await ctx.db.scheduledPost.updateMany({
+        where: { id: input.id, status: 'PENDING' },
         data: { status: 'CANCELLED' },
       });
-    }),
-
-  scheduledStats: protectedProcedure
-    .input(z.object({ id: z.string() }))
-    .query(async ({ ctx, input }) => {
-      assertAdmin(ctx.userId!);
-
-      const post = await ctx.db.scheduledPost.findUnique({
-        where: { id: input.id },
-        include: {
-          _count: { select: { deliveries: true } },
-        },
-      });
-      if (!post) throw new TRPCError({ code: 'NOT_FOUND' });
-
-      const readCount = await ctx.db.scheduledPostDelivery.count({
-        where: { postId: input.id, readAt: { not: null } },
-      });
-
-      return {
-        sentCount: post.sentCount ?? 0,
-        deliveredCount: post._count.deliveries,
-        readCount,
-        openRate: post._count.deliveries > 0
-          ? Math.round((readCount / post._count.deliveries) * 100)
-          : 0,
-      };
+      if (cancelled.count === 0) throw new TRPCError({ code: 'BAD_REQUEST', message: 'Can only cancel PENDING posts' });
+      return { ...post, status: 'CANCELLED' as const };
     }),
 
   // --- Auto-Chain Messages ---

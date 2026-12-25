@@ -1,3 +1,4 @@
+import { TRPCError } from '@trpc/server';
 import type { PrismaClient } from '@so/db';
 import { sendPendingNotification } from './notification.service.js';
 import { liveInvitationAt, livePendingWhere, lockConnectionPair, openConnectionRequest } from './connection-request.service.js';
@@ -39,7 +40,8 @@ async function resolveInviterId(
  *
  * Called on every Telegram login: if a tracked invite token exists for this chat,
  * create the same PENDING connection the normal invite flow creates, then consume
- * the token. Idempotent — safe to race with InvitePage's invite.accept.
+ * the token. Idempotent — safe to race with InvitePage's invite.accept. A database error
+ * leaves the token for the next sign-in.
  */
 export async function applyBotStartInvite(
   db: PrismaClient,
@@ -50,9 +52,14 @@ export async function applyBotStartInvite(
   const token = botStart?.inviteToken;
   if (!token) return;
 
+  await requestByToken(db, userId, token);
+  // Consumed so it is not re-applied on every login (a newer token from another /start stays)
+  await db.botStart.updateMany({ where: { chatId, inviteToken: token }, data: { inviteToken: null } });
+}
+
+/** The request to the inviter of this token, unless one is not due. Throws only on an error worth another try. */
+async function requestByToken(db: PrismaClient, userId: string, token: string): Promise<void> {
   const resolved = await resolveInviterId(db, token);
-  // Consume the token so it is not re-applied on every login
-  await db.botStart.update({ where: { chatId }, data: { inviteToken: null } }).catch(() => {});
   if (!resolved || resolved.inviterId === userId) return;
   const { inviterId, inviteId, invitedAt } = resolved;
 
@@ -91,7 +98,11 @@ export async function applyBotStartInvite(
     // The inviter's own unused one-time link is their new invitation (an earlier expired or declined request does
     // not block it); an old reusable link is a direct path
     return openConnectionRequest(tx, userId, inviterId, 'bot', { ownerInvitedAt: invitedAt ?? null });
-  }).catch(() => null);
+  }).catch((err) => {
+    // The rules refused the request: final
+    if (err instanceof TRPCError) return null;
+    throw err;
+  });
   if (!created) return;
 
   console.log('[invite-fallback] pending connection created from botStart:', userId, '->', inviterId);

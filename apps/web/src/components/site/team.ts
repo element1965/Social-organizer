@@ -15,7 +15,3 @@ export type TeamId = (typeof TEAM)[number];
 export const TEAM_ORGS: Partial<Record<TeamId, { name: string; url: string }>> = {
   solovey: { name: 'Lambertain', url: 'https://www.lambertain.site/' },
 };
-/** First letter of a name, as the app's avatars show it. */
-export function initial(name: string): string {
-  return (Array.from(name.trim())[0] ?? '?').toUpperCase();
-}
