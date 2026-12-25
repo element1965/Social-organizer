@@ -26,6 +26,7 @@ import { applyLinkLanguage } from './lib/i18n';
 import { rememberCampaign } from './lib/campaign';
 import { isCircleListKey } from './lib/circleLists';
 import { preparedLazy } from './lib/preparedLazy';
+import { quietly } from './lib/quietly';
 import { Skeleton, SkeletonBar } from './components/ui2/Skeleton';
 
 /** Named-export pages, each its own chunk. */
@@ -33,13 +34,18 @@ function lazyPage<M, K extends keyof M>(load: () => Promise<M>, name: K) {
   return preparedLazy(() =>
     load()
       .catch(() => load())
-      .then((module) => module[name] as ComponentType),
+      .then((module: M | undefined) => {
+        // main.tsx cancels Vite's own error for a missing file, and the import then resolves to nothing. The name
+        // is the one OfflineRouteBoundary recognises.
+        if (!module) throw Object.assign(new Error(`The code of ${String(name)} did not load`), { name: 'ChunkLoadError' });
+        return module[name] as ComponentType;
+      }),
   );
 }
 
 /**
  * Light stand-in while a route chunk loads. The shell stays put and the screen's place holds grey shapes, the same
- * ones the screens show while their data loads; public pages cover the viewport.
+ * ones the screens show while their data loads (the Circle: a spinner); public pages cover the viewport.
  */
 function RouteFallback({ full = false, home = false }: { full?: boolean; home?: boolean }) {
   const { t } = useTranslation();
@@ -91,24 +97,34 @@ function ShellRoutes() {
 
 /**
  * Warm the Circle chunk as soon as a session exists, so the signed-in home is ready. The other screens (about
- * 70 KB together) follow a little later, the tabs first, so they open without waiting for their code: a screen that
- * has to wait shows its placeholder for 300 ms at least. Once fetched, the service worker keeps them, so they open
- * without a connection too. A guest gets the sign-in and the pages the footer links to.
+ * 70 KB together, gzipped) follow a little later, the tabs first, so they open without waiting for their code: a
+ * screen that has to wait shows its placeholder for 300 ms at least. One at a time, so they hardly slow down what is
+ * on screen, and quietly: a file that does not come must not reload the page. Once fetched, the service worker keeps
+ * them, so they open without a connection too. A guest gets the sign-in and the pages the footer links to.
  */
 function PrefetchScreens() {
   const isAuthenticated = useAuth((s) => s.isAuthenticated);
   useEffect(() => {
-    const prepare = (pages: Array<{ prepare: () => Promise<void> }>) => Promise.allSettled(pages.map((page) => page.prepare()));
-    if (isAuthenticated) void prepare([CirclePage]);
-    const timer = window.setTimeout(() => {
-      if (!isAuthenticated) {
-        void prepare([LoginPage, HowPage, TermsPage, PrivacyPage]);
-        return;
+    let wanted = true;
+    if (isAuthenticated) void quietly(CirclePage.prepare).catch(() => undefined);
+    const pages = isAuthenticated
+      ? [AskPage, AddPage, ProfilePage, PeoplePage, PersonPage, CollectionPage, AccountPage, StakePage, HistoryPage,
+        HelpPage, FaqScreen, AssistantPage, SupportChatPage, QrPage, ScanPage]
+      : [LoginPage, HowPage, TermsPage, PrivacyPage];
+    const prepareInTurn = async () => {
+      for (const page of pages) {
+        if (!wanted) return;
+        await quietly(page.prepare).catch(() => undefined);
       }
-      void prepare([AskPage, AddPage, ProfilePage, PeoplePage, PersonPage, CollectionPage]).then(() =>
-        prepare([AccountPage, StakePage, HistoryPage, HelpPage, FaqScreen, AssistantPage, SupportChatPage, QrPage, ScanPage]));
+    };
+    const timer = window.setTimeout(() => {
+      const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+      if (!connection?.saveData) void prepareInTurn();
     }, 4000);
-    return () => window.clearTimeout(timer);
+    return () => {
+      wanted = false;
+      window.clearTimeout(timer);
+    };
   }, [isAuthenticated]);
   return null;
 }
