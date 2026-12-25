@@ -4,6 +4,10 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ## [Unreleased]
 
+### Fixed
+
+- On a slow connection a tap on a section answers at once: the tab lights up and grey shapes hold the place until the screen's code arrives. Before, the old screen stayed and the app looked frozen. The main sections also load in the background a few seconds after the start.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added
