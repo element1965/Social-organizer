@@ -87,7 +87,7 @@ function useScanConsume() {
     setNotice(t('add.reading'));
     void (async () => {
       try {
-        const invite = await utils.invite.getByToken.fetch({ token: target.token });
+        const invite = await utils.invite.getByToken.fetch({ token: target.token }, { staleTime: 0 });
         if (invite.inviter.id === meId) {
           setNotice(t('add.ownCode'));
           releaseLater();

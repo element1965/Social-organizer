@@ -27,6 +27,7 @@ const STALE_TIMES: Array<[path: string[], staleTime: number | (() => number)]> =
   [['connection', 'list'], NETWORK_STALE_MS],
   [['connection', 'graphSlice'], NETWORK_STALE_MS],
   [['connection', 'getCount'], freshAtStart],
+  [['invite', 'getByToken'], freshAtStart],
   [['collection', 'askAccess'], freshAtStart],
   [['pending', 'acceptedRecent'], freshAtStart],
   [['moderation', 'myOpenReviews'], freshAtStart],

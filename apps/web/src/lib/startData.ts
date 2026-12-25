@@ -1,7 +1,15 @@
-import { createTRPCQueryUtils } from '@trpc/react-query';
+import { createTRPCQueryUtils, getQueryKey } from '@trpc/react-query';
 import { scopedRetry } from '../hooks/accountScope';
 import { useAuth } from '../hooks/useAuth';
 import { queryClient, trpcClient } from './queryClient';
+import { trpc } from './trpc';
+
+declare global {
+  interface Window {
+    /** A guest's question about the invite they opened, sent by the first script of index.html. */
+    soInvite?: { token: string; answer: Promise<Response> };
+  }
+}
 
 /**
  * Asks for the Circle's first data before React mounts, for a stored session on the home page. The inputs are the
@@ -36,4 +44,34 @@ export function prefetchCircle() {
     void utils.milestone.list.prefetch(); // useEvents
     void utils.moderation.myOpenReviews.prefetch(undefined, { retry: false }); // ReviewFeedRows
   }, 0);
+}
+
+/**
+ * Hands the invite page the answer index.html already asked for, so a guest waits for it once and not after the
+ * code. Anything but a plain answer (a refusal, a proxy's page, no network) is asked again by the usual client,
+ * which reports it as for any request. A signed-in person gets their own answer, never the guest's.
+ */
+export function takeEarlyInvite() {
+  const early = window.soInvite;
+  delete window.soInvite;
+  if (!early || useAuth.getState().isAuthenticated) return;
+  const { token, answer } = early;
+  void queryClient.prefetchQuery({
+    queryKey: getQueryKey(trpc.invite.getByToken, { token }, 'query'),
+    queryFn: async () => (await readInvite(answer)) ?? trpcClient.invite.getByToken.query({ token }),
+    retry: 1,
+  });
+}
+
+type Invite = Awaited<ReturnType<typeof trpcClient.invite.getByToken.query>>;
+
+async function readInvite(answer: Promise<Response>): Promise<Invite | null> {
+  try {
+    const response = await answer;
+    if (!response.ok) return null;
+    const body = (await response.json()) as { result?: { data?: Invite } };
+    return body.result?.data ?? null;
+  } catch {
+    return null;
+  }
 }

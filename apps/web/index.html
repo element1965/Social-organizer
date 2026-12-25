@@ -63,6 +63,13 @@
         var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
         if (/^\/(?:invite|i)\/[\w-]+$/.test(path)) {
           preload(files.invite);
+          // Who invites a guest is the whole page, so the question goes out with the entry too (src/lib/startData.ts)
+          if (!read('accessToken') && location.hash.indexOf('tgWebApp') === -1) {
+            var token = path.split('/')[2];
+            var answer = fetch('/trpc/invite.getByToken?input=' + encodeURIComponent(JSON.stringify({ token: token })));
+            answer.catch(function () {});
+            window.soInvite = { token: token, answer: answer };
+          }
         } else if (path === '/' && !query.get('invite')) {
           if (!read('accessToken')) {
             if (!native && location.hash.indexOf('tgWebApp') === -1) preload(files.landing);

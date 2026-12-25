@@ -6,7 +6,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
-- The app starts sooner: the browser asks for the first screen's code, the language and the data at the same time instead of one after another. Visitors in other languages no longer wait for English first.
+- The app starts sooner: the browser asks for the first screen's code, the language and the data at the same time instead of one after another. Visitors in other languages no longer wait for English first. An invite asks who invites together with the code, so the guest waits once.
 - The graph stops drawing while nothing on it moves or while it is covered, and changes elsewhere on the home screen no longer redraw it. A phone's processor and battery rest. Photos come nearest first, twelve at a time.
 - The landing's network appears in small steps after the text, so the page does not freeze at the start.
 - A hidden tab and an app without a connection stop asking the server for news and catch up on return.

@@ -26,7 +26,7 @@ import { applyLinkLanguage } from './lib/i18n';
 import { rememberCampaign } from './lib/campaign';
 import { firstScreen } from './lib/firstScreen';
 import { preparedLazy } from './lib/preparedLazy';
-import { prefetchCircle } from './lib/startData';
+import { prefetchCircle, takeEarlyInvite } from './lib/startData';
 import { whenIdle } from './lib/whenIdle';
 import { quietly } from './lib/quietly';
 import { LazyNetworkGraph } from './components/circle/graph-part';
@@ -229,7 +229,11 @@ export function prepareFirstScreen(): Promise<unknown> {
   const parts: Array<Promise<void>> = [];
   let graph: Promise<void> | undefined;
   if (screen === 'landing') parts.push(LandingPage.prepare());
-  if (screen === 'invite') parts.push(InvitePage.prepare());
+  if (screen === 'invite') {
+    // The Mini App signs in first; the page then asks for the account
+    if (!telegram) takeEarlyInvite();
+    parts.push(InvitePage.prepare());
+  }
   if (screen === 'app') {
     // The Mini App signs in again first and may end up in another account, so it asks for no data here
     if (!telegram && !isOffline()) prefetchCircle();

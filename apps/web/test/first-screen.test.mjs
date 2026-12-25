@@ -14,8 +14,8 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]
   .replace('%SUPPORTED_LANGUAGES%', Object.keys(FILES.locales).join(' '))
   .replace('/* start files, written by the build */ {}', JSON.stringify(FILES));
 
-/** Runs the first script of index.html for a visit and returns the links it adds. */
-function links({ url = '/', stored = {}, session = {}, languages = ['en-US'], native = false, blocked = false } = {}) {
+/** Runs the first script of index.html for a visit and returns the links it adds and the requests it sends. */
+function start({ url = '/', stored = {}, session = {}, languages = ['en-US'], native = false, blocked = false } = {}) {
   const at = new URL(url, 'https://example.test');
   const storage = (data) => ({
     getItem(key) {
@@ -24,17 +24,20 @@ function links({ url = '/', stored = {}, session = {}, languages = ['en-US'], na
     },
   });
   const added = [];
+  const requests = [];
   const window = native ? { Capacitor: { isNativePlatform: () => true } } : {};
+  const fetch = (address) => { requests.push(address); return Promise.reject(new Error('offline')); };
   vm.runInNewContext(script, {
-    window, URLSearchParams, location: at, navigator: { languages, language: languages[0] },
+    window, fetch, URLSearchParams, location: at, navigator: { languages, language: languages[0] },
     localStorage: storage(stored), sessionStorage: storage(session),
     document: {
       createElement: () => ({ setAttribute(name, value) { this[name] = value; } }),
       head: { appendChild: (link) => added.push(link) },
     },
   });
-  return added;
+  return { added, requests, window };
 }
+const links = (visit) => start(visit).added;
 const names = (visit) => links(visit).filter((link) => link.href.startsWith('/assets/')).map((link) => link.href.slice(8));
 const locale = (visit) => names(visit).filter((name) => /^[a-z]{2}\.js$/.test(name));
 
@@ -71,6 +74,17 @@ test('the visitor language is found as in src/lib/i18n.ts', () => {
   // "fil" is Filipino, not Finnish; the old and the Norwegian codes have our names
   assert.deepEqual(locale({ languages: ['fil-PH', 'en'] }), ['en.js']);
   for (const tag of ['nb-NO', 'nn', 'iw', 'in']) assert.deepEqual(locale({ languages: [tag] }), [`${languageOfTag(tag)}.js`]);
+});
+
+test('only a guest of an invite asks who invites before the code arrives', () => {
+  const guest = start({ url: '/invite/a-b_1?src=qr' });
+  assert.deepEqual(guest.requests, [`/trpc/invite.getByToken?input=${encodeURIComponent('{"token":"a-b_1"}')}`]);
+  assert.equal(guest.window.soInvite.token, 'a-b_1');
+  assert.equal(start({ url: '/i/anna' }).window.soInvite.token, 'anna');
+  for (const visit of [{ url: '/invite/abc', stored: { accessToken: 'x' } }, { url: '/invite/abc#tgWebAppData=1' }, { url: '/' }, { url: '/invite/' }]) {
+    const { requests, window } = start(visit);
+    assert.deepEqual([requests, window.soInvite], [[], undefined], visit.url);
+  }
 });
 
 test('blocked storage does not stop the start', () => {
