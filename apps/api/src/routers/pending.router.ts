@@ -4,10 +4,12 @@ import { TRPCError } from '@trpc/server';
 import { sendPendingNotification } from '../services/notification.service.js';
 import { cooldownUntil, countLiveConnections, expiredCooldownUntil, isExpiredPending, livePendingWhere, openConnectionRequest, respondToConnectionRequest } from '../services/connection-request.service.js';
 import { syncMilestones } from '../services/milestone.service.js';
+import { hit, HOUR } from '../services/rate-limit.service.js';
 
 export { REQUEST_COOLDOWN_MS } from '../services/connection-request.service.js';
 
 export const ACCEPTED_RECENT_MS = 7 * 24 * 60 * 60 * 1000;
+const DIRECT_REQUESTS_PER_HOUR = 30;
 /** A confirmation seen in this visit stays in the feed a little longer, so it does not vanish under the eye */
 export const SEEN_GRACE_MS = 30 * 60 * 1000;
 
@@ -33,12 +35,14 @@ export const pendingRouter = router({
    * and its exact state. Drives the "Acquaintance" card after sign-in.
    */
   introStatus: protectedProcedure.query(async ({ ctx }) => {
-    const pending = await ctx.db.pendingConnection.findFirst({
-      where: { fromUserId: ctx.userId },
-      orderBy: { createdAt: 'desc' },
-      include: { toUser: { select: { id: true, name: true, photoUrl: true, deletedAt: true } } },
-    });
-    const connectionCount = await countLiveConnections(ctx.db, ctx.userId);
+    const [pending, connectionCount] = await Promise.all([
+      ctx.db.pendingConnection.findFirst({
+        where: { fromUserId: ctx.userId },
+        orderBy: { createdAt: 'desc' },
+        include: { toUser: { select: { id: true, name: true, photoUrl: true, deletedAt: true } } },
+      }),
+      countLiveConnections(ctx.db, ctx.userId),
+    ]);
     if (!pending) return { state: 'none' as const, person: null, connectionCount };
 
     const person = { id: pending.toUser.id, name: pending.toUser.name, photoUrl: pending.toUser.photoUrl };
@@ -47,13 +51,8 @@ export const pendingRouter = router({
       where: { userAId_userBId: { userAId: userAId!, userBId: userBId! } },
     });
     if (connected) {
-      // "First handshake" only for the connection that actually reached the first milestone
       await syncMilestones(ctx.db, ctx.userId, { silent: true });
-      const first = await ctx.db.userMilestone.findUnique({
-        where: { userId_kind: { userId: ctx.userId, kind: 'FIRST_CONNECTION' } },
-        select: { relatedUserId: true },
-      });
-      return { state: 'connected' as const, person, connectionCount, isFirstHandshake: first?.relatedUserId === person.id };
+      return { state: 'connected' as const, person, connectionCount };
     }
     if (pending.toUser.deletedAt) return { state: 'personDeleted' as const, person, connectionCount };
     // Past 24 hours an unanswered request is gone: nothing to wait for
@@ -138,6 +137,10 @@ export const pendingRouter = router({
     .mutation(async ({ ctx, input }) => {
       if (input.targetUserId === ctx.userId) {
         throw new TRPCError({ code: 'BAD_REQUEST', message: 'Cannot send request to yourself' });
+      }
+      // The cooldowns are per pair; this one stops a request, with a notice, to everybody within reach
+      if (!hit(`direct-request:${ctx.userId}`, DIRECT_REQUESTS_PER_HOUR, HOUR)) {
+        throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'Too many requests, try again later' });
       }
 
       const [userAId, userBId] = [ctx.userId, input.targetUserId].sort();

@@ -15,6 +15,8 @@ export interface Context {
    * Absent for server-side callers, which are not limited per request.
    */
   authCalls?: { count: number };
+  /** Reads shared by the queries of this HTTP request (lib/request-memo.ts). Absent for server-side callers. */
+  shared?: Map<string, Promise<unknown>>;
 }
 
 export function createContext({ req }: CreateFastifyContextOptions): Context {
@@ -26,5 +28,6 @@ export function createContext({ req }: CreateFastifyContextOptions): Context {
     tokenIssuedMs: access?.issuedMs ?? null,
     ip: clientIp(req.raw),
     authCalls: { count: 0 },
+    shared: new Map(),
   };
 }

@@ -15,10 +15,6 @@ export const ADMIN_BLOCK_REASONS = [
   'AUTHOR_REQUEST',
 ] as const;
 
-export const BLOCK_REASONS = [...ADMIN_BLOCK_REASONS, 'COMMUNITY'] as const;
-export type BlockReason = (typeof BLOCK_REASONS)[number];
-export type AdminBlockReason = (typeof ADMIN_BLOCK_REASONS)[number];
-
 /** Reasons a participant or a 1st-handshake contact can pick. Not the admin-only "author asked". */
 export const COMPLAINT_REASONS = [
   'COMPLAINTS',

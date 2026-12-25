@@ -4,6 +4,33 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ## [Unreleased]
 
+### Changed
+
+- The server needs about 29% less memory under load and asks Redis for work about 70% less often when nobody is using the app. All clock jobs share one queue; the old queues are removed on the first start.
+- The home screen, the network screen and the 20-second refresh ask the database for each fact once per request. The home screen makes 5 to 6 fewer queries.
+- Profile photos from Telegram and Google are kept in the server's memory for 6 hours, and the browser remembers for a day that a person has no photo. Showing a circle no longer waits for Telegram each time.
+- Files from the bot are passed on as they arrive instead of being read into memory whole.
+- The offline copy of the circle's contacts is read in groups of 50 people with one request instead of one request per person.
+
+### Security
+
+- A sign-in link prepared by someone else can no longer attach a person's Google or Apple account to the account that made it.
+- Site photos and names are checked and escaped in bot messages, direct connection requests and sign-in link codes have hourly limits, and only the newest link code works.
+- Every answer carries `Strict-Transport-Security`, `nosniff` and a referrer policy.
+
+### Fixed
+
+- After deleting an account, the person can register again with the same Google, Apple, Telegram or e-mail.
+- Mailings and clean-up no longer remove a person who blocked the bot but can sign in another way.
+- A support message is not lost when Telegram does not answer. A scheduled post with a photo or video continues after a restart from where it stopped, and nobody gets it twice.
+- Empty or cut-off translations of circle messages are no longer saved. Messages to the circle are translated without the names in them.
+- A Need is published even if its first round of notices fails; the round is tried once more after a minute.
+- Two people who press "connect" at the same moment get one connection and no leftover request.
+
+### Removed
+
+- Server procedures and services that neither the app nor older app versions call: currency conversion, seven statistics procedures and eleven others.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added

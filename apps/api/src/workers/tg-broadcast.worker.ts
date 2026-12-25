@@ -29,7 +29,8 @@ export async function processTgBroadcast(job: Job<{ messages: TgBroadcastMessage
   let failed = 0;
   let skipped = 0;
 
-  for (let i = 0; i < messages.length; i += REQUEST_BATCH_SIZE) {
+  // After a restart BullMQ runs the job again: it continues behind the last finished batch
+  for (let i = Number(job.progress) || 0; i < messages.length; i += REQUEST_BATCH_SIZE) {
     const batch = messages.slice(i, i + REQUEST_BATCH_SIZE);
 
     const requests = batch.filter(isNeedRequestMessage);
@@ -53,6 +54,8 @@ export async function processTgBroadcast(job: Job<{ messages: TgBroadcastMessage
       else if (r.value === 'sent') sent++;
       else skipped++;
     }
+
+    if (i + REQUEST_BATCH_SIZE < messages.length) await job.updateProgress(i + REQUEST_BATCH_SIZE);
 
     // Pause after every full batch, the last one of a job too: the next job starts right away, and two
     // batches inside one second would pass Telegram's limit of about 30 messages a second

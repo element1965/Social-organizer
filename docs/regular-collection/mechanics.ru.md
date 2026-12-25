@@ -39,8 +39,8 @@ UI: `apps/web/src/pages/CreateCollectionPage.tsx`. API: `collection.create` в `
 | Поле | Что это | Где в коде |
 |---|---|---|
 | Тип | `EMERGENCY` (экстренный) или `REGULAR` (регулярный) | `type` в `collection.create` |
-| Сумма | Цель, минимум 10. Переводится в USD и хранится в USD, исходные сумма и валюта сохраняются отдельно (`originalAmount`/`originalCurrency`) | `MIN_COLLECTION_AMOUNT = 10` в `packages/shared/src/constants.ts` |
-| Валюта | Любая из списка валют. Курс берётся из `currency.service` | `convertToUSD` |
+| Сумма | Цель в $, минимум 10 | `MIN_COLLECTION_AMOUNT = 10` в `packages/shared/src/constants.ts` |
+| Валюта | **Не выбирается.** Суммы вводятся только в $ | — |
 | Ссылка на чат | Обязательная, любой URL (группа Telegram, личный профиль, другой мессенджер). Под полем есть подсказка «Как создать Telegram-чат?» | `chatLink: z.string().url()` |
 | Период | **Не выбирается.** У регулярного сбора цикл всегда 28 дней | `REGULAR_CYCLE_DAYS = 28` |
 | Описание / назначение | **Такого поля нет** | модель `Collection` в `packages/db/prisma/schema.prisma` |

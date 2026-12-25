@@ -8,7 +8,6 @@ import { notificationRouter } from './notification.router.js';
 import { settingsRouter } from './settings.router.js';
 import { inviteRouter } from './invite.router.js';
 import { statsRouter } from './stats.router.js';
-import { currencyRouter } from './currency.router.js';
 import { chatRouter } from './chat.router.js';
 import { faqRouter } from './faq.router.js';
 import { pushRouter } from './push.router.js';
@@ -35,7 +34,6 @@ export const appRouter = router({
   settings: settingsRouter,
   invite: inviteRouter,
   stats: statsRouter,
-  currency: currencyRouter,
   chat: chatRouter,
   faq: faqRouter,
   push: pushRouter,

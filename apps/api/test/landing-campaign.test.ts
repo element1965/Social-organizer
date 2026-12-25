@@ -70,6 +70,12 @@ describe('account operations without the campaign migration', () => {
       userContact: empty,
       userSkill: empty,
       userNeed: empty,
+      platformAccount: { findMany: vi.fn().mockResolvedValue([]), ...empty },
+      pushSubscription: empty,
+      nativePushToken: empty,
+      linkingCode: empty,
+      userAvatar: empty,
+      chatMessage: empty,
     };
     const db = {
       user: { findUnique: vi.fn().mockResolvedValue({ deletedAt: null }) },

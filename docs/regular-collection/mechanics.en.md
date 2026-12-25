@@ -41,8 +41,8 @@ UI: `apps/web/src/pages/CreateCollectionPage.tsx`. API: `collection.create` in `
 | Field | What it is | Where in code |
 |---|---|---|
 | Type | `EMERGENCY` or `REGULAR` | `type` in `collection.create` |
-| Amount | The goal, minimum 10. Converted to USD and stored in USD; the original amount and currency are saved separately (`originalAmount`/`originalCurrency`) | `MIN_COLLECTION_AMOUNT = 10` in `packages/shared/src/constants.ts` |
-| Currency | Any currency from the list. The rate comes from `currency.service` | `convertToUSD` |
+| Amount | The goal in $, minimum 10 | `MIN_COLLECTION_AMOUNT = 10` in `packages/shared/src/constants.ts` |
+| Currency | **Not selectable.** Amounts are entered in $ only | — |
 | Chat link | Required, any URL (Telegram group, personal profile, another messenger). Below the field there is a hint "How to create a Telegram chat?" | `chatLink: z.string().url()` |
 | Period | **Not selectable.** A regular collection always has a 28-day cycle | `REGULAR_CYCLE_DAYS = 28` |
 | Description / purpose | **There is no such field** | `Collection` model in `packages/db/prisma/schema.prisma` |

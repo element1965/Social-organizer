@@ -363,7 +363,7 @@ export const inviteRouter = router({
       const source = input?.kind === 'need' ? 'need' : linkSource(input?.src);
       try {
         await ctx.db.$executeRaw`
-          INSERT INTO invite_open_days (day, source, count) VALUES (CURRENT_DATE, ${source}, 1)
+          INSERT INTO invite_open_days (day, source, count) VALUES ((now() AT TIME ZONE 'UTC')::date, ${source}, 1)
           ON CONFLICT (day, source) DO UPDATE SET count = invite_open_days.count + 1
         `;
       } catch (err) {

@@ -1,6 +1,7 @@
 import { z } from 'zod';
+import type { Prisma } from '@so/db';
 import { TRPCError } from '@trpc/server';
-import { router, protectedProcedure, publicProcedure } from '../trpc.js';
+import { router, protectedProcedure } from '../trpc.js';
 import { ADMIN_IDS, isAdmin } from '../admin.js';
 import { findClusters } from '../services/cluster.service.js';
 import { networkReach, publicFigure } from '../services/network.service.js';
@@ -8,58 +9,7 @@ import { accountScope, assertAccount } from '../services/account-scope.js';
 import { funnelReport } from '../services/funnel.service.js';
 import { liveConnectionsWhere } from '../services/connection-request.service.js';
 
-/** Cache for the public site numbers: every guest hits the landing page, the count changes slowly. */
-const PUBLIC_TTL_MS = 10 * 60 * 1000;
-let publicCache: { users: number; at: number } | null = null;
-
 export const statsRouter = router({
-  // Public numbers for the site hero ("1 240 people in one network"). Aggregate only, no personal data.
-  public: publicProcedure.query(async ({ ctx }) => {
-    if (publicCache && Date.now() - publicCache.at < PUBLIC_TTL_MS) return { users: publicCache.users };
-    const users = await ctx.db.user.count({ where: { deletedAt: null } });
-    publicCache = { users, at: Date.now() };
-    return { users };
-  }),
-
-  byPeriod: protectedProcedure
-    .input(z.object({ days: z.number().min(1).max(365) }))
-    .query(async ({ ctx, input }) => {
-      const userId = ctx.userId;
-      const since = new Date(Date.now() - input.days * 86400000);
-
-      // Find the connected cluster, then count people whose first connection
-      // in the cluster was created within the period (= new people in network).
-      // Also sum their remainingBudget (= new budget added to network).
-      const result = await ctx.db.$queryRaw<Array<{ new_people: number; new_budget: number }>>`
-        WITH RECURSIVE cluster AS (
-          SELECT ${userId}::text AS user_id
-          UNION
-          SELECT CASE WHEN c."userAId" = cluster.user_id THEN c."userBId" ELSE c."userAId" END
-          FROM connections c
-          JOIN cluster ON c."userAId" = cluster.user_id OR c."userBId" = cluster.user_id
-        ),
-        user_first_conn AS (
-          SELECT
-            cluster.user_id,
-            MIN(c."createdAt") AS first_connected
-          FROM cluster
-          JOIN connections c ON c."userAId" = cluster.user_id OR c."userBId" = cluster.user_id
-          GROUP BY cluster.user_id
-        )
-        SELECT
-          COUNT(*) FILTER (WHERE ufc.first_connected >= ${since})::int AS new_people,
-          COALESCE(SUM(u."remainingBudget") FILTER (WHERE ufc.first_connected >= ${since}), 0)::float AS new_budget
-        FROM user_first_conn ufc
-        JOIN users u ON u.id = ufc.user_id
-        WHERE u."deletedAt" IS NULL
-      `;
-
-      return {
-        newPeople: result[0]?.new_people || 0,
-        newBudget: Math.round(result[0]?.new_budget || 0),
-      };
-    }),
-
   profile: protectedProcedure
     .input(z.object({ userId: z.string().optional() }).optional())
     .query(async ({ ctx, input }) => {
@@ -70,7 +20,7 @@ export const statsRouter = router({
 
       const [
         connectionsCount, collectionsCreated, collectionsActive,
-        obligationsGiven, obligationsReceived,
+        obligationsGiven,
         collectionsWithHelp, helpedCollections,
       ] = await Promise.all([
         // Same as every count shown beside the 150 limit: deleted accounts are left out
@@ -78,7 +28,6 @@ export const statsRouter = router({
         ctx.db.collection.count({ where: { creatorId: targetUserId } }),
         ctx.db.collection.count({ where: { creatorId: targetUserId, status: 'ACTIVE' } }),
         ctx.db.obligation.count({ where: { userId: targetUserId } }),
-        ctx.db.obligation.count({ where: { collection: { creatorId: targetUserId } } }),
         // His collections that received at least one obligation
         ctx.db.collection.count({
           where: { creatorId: targetUserId, obligations: { some: {} } },
@@ -96,7 +45,6 @@ export const statsRouter = router({
         collectionsCreated,
         collectionsActive,
         obligationsGiven,
-        obligationsReceived,
         collectionsWithHelp,
         collectionsHelped: helpedCollections.length,
       };
@@ -104,165 +52,16 @@ export const statsRouter = router({
 
   // Help statistics for dashboard
   help: protectedProcedure.query(async ({ ctx }) => {
-    const userId = ctx.userId;
-
-    // Get obligations given (user helped others)
-    const obligationsGiven = await ctx.db.obligation.findMany({
-      where: { userId },
-      select: { amount: true },
-    });
-
-    // Get obligations received (others helped user's collections)
-    const collectionsWithObligations = await ctx.db.collection.findMany({
-      where: { creatorId: userId },
-      include: {
-        obligations: {
-          select: { amount: true },
-        },
-      },
-    });
-
-    const givenCount = obligationsGiven.length;
-    const givenTotal = obligationsGiven.reduce((sum, o) => sum + o.amount, 0);
-
-    const receivedCount = collectionsWithObligations.reduce(
-      (sum, c) => sum + c.obligations.length,
-      0
-    );
-    const receivedTotal = collectionsWithObligations.reduce(
-      (sum, c) => sum + c.obligations.reduce((s, o) => s + o.amount, 0),
-      0
-    );
-
-    // Active intentions count (obligations in active collections)
-    const activeIntentions = await ctx.db.obligation.count({
-      where: {
-        userId,
-        collection: { status: 'ACTIVE' },
-      },
-    });
-
-    // Completed collections count
-    const completedCollections = await ctx.db.collection.count({
-      where: {
-        creatorId: userId,
-        status: 'CLOSED',
-      },
-    });
-
-    // Network reach (from connections)
-    const networkReach = await ctx.db.connection.count({
-      where: { OR: [{ userAId: userId }, { userBId: userId }] },
-    });
-
+    const total = (where: Prisma.ObligationWhereInput) => ctx.db.obligation.aggregate({ where, _count: { _all: true }, _sum: { amount: true } });
+    // Participation this person reported, and Participation in their own Needs
+    const [given, received] = await Promise.all([
+      total({ userId: ctx.userId }),
+      total({ collection: { creatorId: ctx.userId } }),
+    ]);
     return {
-      given: {
-        count: givenCount,
-        totalAmount: Math.round(givenTotal),
-      },
-      received: {
-        count: receivedCount,
-        totalAmount: Math.round(receivedTotal),
-      },
-      activeIntentions,
-      completedCollections,
-      networkReach,
+      given: { count: given._count._all, totalAmount: Math.round(given._sum.amount ?? 0) },
+      received: { count: received._count._all, totalAmount: Math.round(received._sum.amount ?? 0) },
     };
-  }),
-
-  // Help given statistics: allTime + per-month breakdown
-  helpGivenByPeriod: protectedProcedure.query(async ({ ctx }) => {
-    const userId = ctx.userId;
-
-    const allObligations = await ctx.db.obligation.findMany({
-      where: { userId },
-      select: { amount: true, createdAt: true },
-    });
-
-    const allTime = {
-      count: allObligations.length,
-      amount: Math.round(allObligations.reduce((sum, o) => sum + o.amount, 0)),
-    };
-
-    // Group by month (YYYY-MM)
-    const byMonth: Record<string, { count: number; amount: number }> = {};
-    for (const o of allObligations) {
-      const d = new Date(o.createdAt);
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-      if (!byMonth[key]) byMonth[key] = { count: 0, amount: 0 };
-      byMonth[key].count++;
-      byMonth[key].amount += o.amount;
-    }
-
-    // Sort months chronologically and round amounts
-    const months = Object.entries(byMonth)
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([month, data]) => ({ month, count: data.count, amount: Math.round(data.amount) }));
-
-    return { allTime, months };
-  }),
-
-  // Platform-wide new user growth with adaptive grouping:
-  // ≤14 days → daily, ≤14 weeks → weekly, otherwise → monthly
-  // Returns delta (new users per period), not cumulative
-  platformGrowth: protectedProcedure.query(async ({ ctx }) => {
-    const firstUser = await ctx.db.user.findFirst({
-      orderBy: { createdAt: 'asc' },
-      select: { createdAt: true },
-    });
-    const since = firstUser?.createdAt ?? new Date();
-    const now = new Date();
-    const totalDays = Math.max(1, Math.ceil((now.getTime() - since.getTime()) / (24 * 60 * 60 * 1000)));
-
-    const period: 'day' | 'week' | 'month' =
-      totalDays <= 14 ? 'day' : totalDays <= 98 ? 'week' : 'month';
-
-    const rows = await ctx.db.$queryRaw<Array<{ day: Date; count: bigint }>>`
-      SELECT DATE_TRUNC('day', "createdAt") AS day, COUNT(*)::bigint AS count
-      FROM users
-      WHERE "deletedAt" IS NULL
-      GROUP BY DATE_TRUNC('day', "createdAt")
-      ORDER BY day
-    `;
-
-    // Daily new users map
-    const countByDay = new Map(rows.map(r => [
-      new Date(r.day).toISOString().slice(0, 10),
-      Number(r.count),
-    ]));
-
-    if (period === 'day') {
-      const points: Array<{ date: string; count: number }> = [];
-      for (let i = 0; i <= totalDays; i++) {
-        const d = new Date(since.getTime() + i * 24 * 60 * 60 * 1000);
-        const key = d.toISOString().slice(0, 10);
-        points.push({ date: key, count: countByDay.get(key) ?? 0 });
-      }
-      return { period, points };
-    }
-
-    // Group by week or month — sum new users per bucket
-    const bucketKey = (dateStr: string): string => {
-      const d = new Date(dateStr);
-      if (period === 'week') {
-        const day = d.getDay();
-        const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-        const monday = new Date(d.getFullYear(), d.getMonth(), diff);
-        return monday.toISOString().slice(0, 10);
-      }
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    };
-
-    const buckets = new Map<string, number>();
-    for (let i = 0; i <= totalDays; i++) {
-      const d = new Date(since.getTime() + i * 24 * 60 * 60 * 1000);
-      const dateStr = d.toISOString().slice(0, 10);
-      const key = bucketKey(dateStr);
-      buckets.set(key, (buckets.get(key) ?? 0) + (countByDay.get(dateStr) ?? 0));
-    }
-
-    const points = Array.from(buckets.entries()).map(([date, count]) => ({ date, count }));
-    return { period, points };
   }),
 
   // Help history: who this user helped & who helped this user
@@ -413,7 +212,6 @@ export const statsRouter = router({
           remainingBudget: Math.round(u.remainingBudget ?? 0),
           connectionCount: connections,
           inviteCount: connections,
-          clusterRootId: rootId,
           clusterRootName: rootNames.get(rootId) ?? u.name,
         };
       });
@@ -445,11 +243,5 @@ export const statsRouter = router({
   networkFigure: protectedProcedure.input(accountScope).query(async ({ ctx, input }) => {
     assertAccount(ctx.userId, input);
     return publicFigure(await networkReach(ctx.db, ctx.userId));
-  }),
-
-  /** The same figure in the shape older app versions read (`total`, `people`) */
-  networkCapabilities: protectedProcedure.query(async ({ ctx }) => {
-    const figure = publicFigure(await networkReach(ctx.db, ctx.userId));
-    return { total: figure.canHelp, people: figure.people };
   }),
 });

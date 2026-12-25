@@ -190,6 +190,8 @@ export async function findPathBetweenUsers(
   });
 }
 
+/** People around the viewer in one picture. */
+const MAX_SLICE_PEOPLE = 500;
 const MAX_SLICE_LINKS = 3000;
 
 /** Get the BFS tree and the other confirmed connections between its visible nodes. */
@@ -202,53 +204,47 @@ export async function getGraphSlice(
   edges: Array<{ from: string; to: string }>;
   links: Array<{ from: string; to: string }>;
 }> {
-  const recipients = await findRecipientsViaBfs(db, userId, depth, 500, []);
-  // Read after the BFS, so the walk below uses the snapshot the BFS just ran on (cached, usually no wait)
   const graph = await getGraph(db);
-
-  const userIds = new Set<string>([userId]);
+  const root = graph.find(userId);
   const edges: Array<{ from: string; to: string }> = [];
-  const depthMap = new Map<string, number>();
-  depthMap.set(userId, 0);
-
-  for (const r of recipients) {
-    userIds.add(r.userId);
-    depthMap.set(r.userId, r.depth);
-    for (let i = 0; i < r.path.length - 1; i++) {
-      edges.push({ from: r.path[i]!, to: r.path[i + 1]! });
-    }
-  }
-
-  // Tree edges, deduplicated (undirected)
-  const edgeSet = new Set<string>();
-  const uniqueEdges: Array<{ from: string; to: string }> = [];
-  for (const e of edges) {
-    const [a, b] = [e.from, e.to].sort();
-    const key = `${a}\0${b}`;
-    if (!edgeSet.has(key)) {
-      edgeSet.add(key);
-      uniqueEdges.push({ from: a!, to: b! });
-    }
-  }
-
-  // Every other connection between two people in the slice, walked synchronously right after the BFS
-  // (before any await), bucketed by the farther ring of the pair so the cap keeps the nearer links.
   const buckets: Array<Array<{ from: string; to: string }>> = [];
-  for (const from of userIds) {
-    const n = graph.find(from);
-    if (n === undefined) continue;
-    const fromDepth = depthMap.get(from) ?? 0;
-    graph.eachNeighbour(n, (m) => {
-      const to = graph.ids[m]!;
-      if (to <= from || !userIds.has(to)) return; // each pair once
-      if (edgeSet.has(`${from}\0${to}`)) return;
-      const rank = Math.max(fromDepth, depthMap.get(to) ?? 0);
-      (buckets[rank] ??= []).push({ from, to });
-    });
+  // Everybody in the slice by their number in the graph, nearest first, with the ring and the person they were
+  // reached through. All of it is read before the first `await`, so it is one state of the graph.
+  const slice = new Map<number, { depth: number; via: number }>();
+
+  if (root !== undefined) {
+    slice.set(root, { depth: 0, via: -1 });
+    walk: for (const ring of graph.rings(root, depth, true)) {
+      for (const person of ring.people) {
+        slice.set(person, { depth: ring.depth, via: ring.parent[person]! });
+        if (slice.size > MAX_SLICE_PEOPLE) break walk;
+      }
+    }
+
+    for (const [person, { depth: personDepth, via }] of slice) {
+      const from = graph.ids[person]!;
+      // The tree: one edge to the person they were reached through
+      if (via >= 0) {
+        const parent = graph.ids[via]!;
+        edges.push(from < parent ? { from, to: parent } : { from: parent, to: from });
+      }
+      // Every other connection between two people in the slice, bucketed by the farther ring of the pair so the
+      // cap keeps the nearer links
+      graph.eachNeighbour(person, (other) => {
+        const to = graph.ids[other]!;
+        if (to <= from) return; // each pair once
+        const there = slice.get(other);
+        if (!there || there.via === person || via === other) return;
+        (buckets[Math.max(personDepth, there.depth)] ??= []).push({ from, to });
+      });
+    }
   }
+
+  const depthMap = new Map<string, number>([[userId, 0]]);
+  for (const [person, { depth: personDepth }] of slice) depthMap.set(graph.ids[person]!, personDepth);
 
   const users = await db.user.findMany({
-    where: { id: { in: [...userIds] } },
+    where: { id: { in: [...depthMap.keys()] } },
     select: { id: true, name: true, photoUrl: true, lastSeen: true },
   });
 
@@ -275,5 +271,5 @@ export async function getGraphSlice(
     }
   }
 
-  return { nodes, edges: uniqueEdges, links };
+  return { nodes, edges, links };
 }

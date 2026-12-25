@@ -2,8 +2,7 @@ import type { Job } from 'bullmq';
 import { getDb } from '@so/db';
 import {
   sendTelegramMessage,
-  sendTelegramPhoto,
-  sendTelegramVideo,
+  sendTelegramPostOutcome,
   sendTgMessages,
   SUPPORT_CHAT_ID,
   blockedCounter,
@@ -11,10 +10,18 @@ import {
 } from '../services/telegram-bot.service.js';
 import { translateWithCache } from '../services/translate.service.js';
 import { isRetiredUrl } from '../services/mvp-scope.js';
+import { tgEscape } from '../services/tg-html.js';
+
+/** A post interrupted longer ago than this is not continued: late news is worse than none. */
+const RESUME_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Every minute: find PENDING ScheduledPosts where scheduledAt <= now,
  * atomically set status=SENT, broadcast to all TG users with translation.
+ *
+ * A photo or video post goes out one by one and each person is written down right after their message. If the
+ * server restarts in the middle, the post is SENT with no `sentCount` yet: the next run goes on with the people
+ * who are not written down. Text posts are not resumed: their messages may already wait in the queue.
  */
 export async function processScheduledPost(_job: Job): Promise<void> {
   const db = getDb();
@@ -23,14 +30,17 @@ export async function processScheduledPost(_job: Job): Promise<void> {
   // Find all posts due for sending
   const pendingPosts = await db.scheduledPost.findMany({
     where: {
-      status: 'PENDING',
-      scheduledAt: { lte: now },
+      OR: [
+        { status: 'PENDING', scheduledAt: { lte: now } },
+        { status: 'SENT', sentCount: null, mediaType: { not: 'text' }, sentAt: { gte: new Date(now.getTime() - RESUME_MS) } },
+      ],
     },
   });
 
   for (const post of pendingPosts) {
+    const resumed = post.status === 'SENT';
     // Posts leading into retired (non-MVP) screens are cancelled, not sent
-    if (isRetiredUrl(post.buttonUrl)) {
+    if (!resumed && isRetiredUrl(post.buttonUrl)) {
       await db.scheduledPost.updateMany({
         where: { id: post.id, status: 'PENDING' },
         data: { status: 'CANCELLED', errorMessage: 'Links to a screen outside the MVP' },
@@ -40,16 +50,18 @@ export async function processScheduledPost(_job: Job): Promise<void> {
     }
 
     // Atomically claim the post (prevent double-send)
-    const updated = await db.scheduledPost.updateMany({
-      where: { id: post.id, status: 'PENDING' },
-      data: { status: 'SENT', sentAt: now },
-    });
-    if (updated.count === 0) continue; // Already claimed by another instance
+    if (!resumed) {
+      const updated = await db.scheduledPost.updateMany({
+        where: { id: post.id, status: 'PENDING' },
+        data: { status: 'SENT', sentAt: now },
+      });
+      if (updated.count === 0) continue; // Already claimed by another instance
+    }
 
     try {
       // Get all TG users
       const tgAccounts = await db.platformAccount.findMany({
-        where: { platform: 'TELEGRAM' },
+        where: { platform: 'TELEGRAM', user: { deletedAt: null } },
         select: {
           platformId: true,
           userId: true,
@@ -99,6 +111,9 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       const mediaSource = post.mediaFileId || post.mediaUrl;
       let sent = 0;
       blockedCounter.reset();
+      const served = resumed
+        ? new Set((await db.scheduledPostDelivery.findMany({ where: { postId: post.id }, select: { userId: true } })).map((d) => d.userId))
+        : new Set<string>();
 
       if (post.mediaType === 'text') {
         const messages = tgAccounts.map((acc) => {
@@ -111,35 +126,28 @@ export async function processScheduledPost(_job: Job): Promise<void> {
         });
         await sendTgMessages(messages, 'bulk');
         sent = messages.length;
-      } else {
-        for (let i = 0; i < tgAccounts.length; i++) {
-          const acc = tgAccounts[i]!;
-          try {
-            const lang = acc.user?.language || 'en';
-            const translatedText = translatedTexts.get(lang) || post.text;
-            const markup = buildMarkup(lang);
-            let ok = false;
-            if (post.mediaType === 'photo' && mediaSource) {
-              ok = await sendTelegramPhoto(acc.platformId, mediaSource, translatedText, markup);
-            } else if (post.mediaType === 'video' && mediaSource) {
-              ok = await sendTelegramVideo(acc.platformId, mediaSource, translatedText, markup);
-            }
-            if (ok) sent++;
-          } catch { /* continue */ }
-          if ((i + 1) % 25 === 0) await new Promise((r) => setTimeout(r, 1100));
-        }
-      }
-
-      // Record deliveries for open tracking
-      const deliveryData = tgAccounts.map((acc) => ({
-        postId: post.id,
-        userId: acc.userId,
-      }));
-      if (deliveryData.length > 0) {
+        // Record deliveries for open tracking
         await db.scheduledPostDelivery.createMany({
-          data: deliveryData,
+          data: tgAccounts.map((acc) => ({ postId: post.id, userId: acc.userId })),
           skipDuplicates: true,
         });
+      } else {
+        sent = served.size;
+        const waiting = tgAccounts.filter((acc) => !served.has(acc.userId));
+        for (const [i, acc] of waiting.entries()) {
+          const lang = acc.user?.language || 'en';
+          const outcome = await sendTelegramPostOutcome(
+            acc.platformId,
+            { text: translatedTexts.get(lang) || post.text, mediaType: post.mediaType, media: mediaSource },
+            buildMarkup(lang),
+          ).catch(() => 'retry' as const);
+          if (outcome === 'sent') {
+            sent++;
+            // Written right away: also what the "opened" statistics count
+            await db.scheduledPostDelivery.createMany({ data: [{ postId: post.id, userId: acc.userId }], skipDuplicates: true });
+          }
+          if ((i + 1) % 25 === 0) await new Promise((r) => setTimeout(r, 1100));
+        }
       }
 
       await db.scheduledPost.update({
@@ -150,7 +158,7 @@ export async function processScheduledPost(_job: Job): Promise<void> {
       const blocked = blockedCounter.count;
       await sendTelegramMessage(
         SUPPORT_CHAT_ID,
-        `📢 <b>Отложенная рассылка</b>\n\nПолучатели: ${tgAccounts.length}\nДоставлено: ${sent}\nМедиа: ${post.mediaType}${blocked > 0 ? `\n🚫 Удалено: ${blocked} (заблокировали бота)` : ''}\n\n${post.text.slice(0, 200)}`,
+        `📢 <b>Отложенная рассылка</b>\n\nПолучатели: ${tgAccounts.length}\nДоставлено: ${sent}\nМедиа: ${post.mediaType}${blocked > 0 ? `\n🚫 Удалено: ${blocked} (заблокировали бота)` : ''}\n\n${tgEscape(post.text.slice(0, 200))}`,
       );
 
       console.log(`[Scheduled Post] ${post.id}: sent=${sent}/${tgAccounts.length}`);

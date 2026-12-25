@@ -20,12 +20,6 @@ export function hit(key: string, max: number, windowMs: number): boolean {
   return bucket.count <= max;
 }
 
-/** True when the key already used up its limit in the current window (does not count an attempt). */
-export function isLimited(key: string, max: number): boolean {
-  const bucket = buckets.get(key);
-  return !!bucket && bucket.resetAt > Date.now() && bucket.count >= max;
-}
-
 /** Gives back one attempt counted by hit() (an attempt that turned out legitimate). */
 export function refund(key: string): void {
   const bucket = buckets.get(key);

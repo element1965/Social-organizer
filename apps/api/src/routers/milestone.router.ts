@@ -1,20 +1,19 @@
 import { z } from 'zod';
 import { router, protectedProcedure } from '../trpc.js';
-import { MILESTONES, syncMilestones } from '../services/milestone.service.js';
-import { countConnections } from '../services/connection-request.service.js';
+import { MILESTONES, recordMissing } from '../services/milestone.service.js';
+import { directConnectionCount } from '../lib/request-memo.js';
 
 const kindSchema = z.enum(MILESTONES);
 
 export const milestoneRouter = router({
   /** The milestones of the current user, reached or not, with the current number of direct connections. */
   list: protectedProcedure.query(async ({ ctx }) => {
+    const readRows = () => ctx.db.userMilestone.findMany({ where: { userId: ctx.userId } });
+    const directCount = directConnectionCount(ctx);
+    const [stored, current] = await Promise.all([readRows(), directCount]);
     // Catch up from stored facts (old accounts, a missed sync, a network that grew through other people)
-    await syncMilestones(ctx.db, ctx.userId, { restored: true });
-
-    const [rows, current] = await Promise.all([
-      ctx.db.userMilestone.findMany({ where: { userId: ctx.userId } }),
-      countConnections(ctx.db, ctx.userId),
-    ]);
+    const { found } = await recordMissing(ctx.db, ctx.userId, stored, { restored: true, directCount });
+    const rows = found ? await readRows() : stored;
 
     // The related person is shown only while they are still a direct connection and the account exists:
     // a removed connection or a deleted account reveals nothing (the date and the fact stay).

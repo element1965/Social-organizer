@@ -3,14 +3,14 @@ import type { Job } from 'bullmq';
 import { getDb } from '@so/db';
 import {
   sendTelegramMessage,
-  sendTelegramPhoto,
-  sendTelegramVideo,
+  sendTelegramPostOutcome,
   SUPPORT_CHAT_ID,
   blockedCounter,
   MORE_BUTTON,
   type TgReplyMarkup,
 } from '../services/telegram-bot.service.js';
 import { translateWithCache } from '../services/translate.service.js';
+import { tgEscape } from '../services/tg-html.js';
 import { sendWebPush } from '../services/web-push.service.js';
 import { isRetiredChainMessage } from '../services/mvp-scope.js';
 import { getGraph } from '../services/graph-cache.service.js';
@@ -45,7 +45,7 @@ export async function processAutoChain(_job: Job): Promise<void> {
 
   // Load all users with TG accounts
   const tgAccounts = await db.platformAccount.findMany({
-    where: { platform: 'TELEGRAM' },
+    where: { platform: 'TELEGRAM', user: { deletedAt: null } },
     select: {
       platformId: true,
       userId: true,
@@ -165,18 +165,14 @@ export async function processAutoChain(_job: Job): Promise<void> {
 
       // Send
       const mediaSource = msg.mediaFileId || msg.mediaUrl;
-      let ok = false;
-      try {
-        if (msg.mediaType === 'photo' && mediaSource) {
-          ok = await sendTelegramPhoto(acc.platformId, mediaSource, translatedText, markup);
-        } else if (msg.mediaType === 'video' && mediaSource) {
-          ok = await sendTelegramVideo(acc.platformId, mediaSource, translatedText, markup);
-        } else {
-          ok = await sendTelegramMessage(acc.platformId, translatedText, markup);
-        }
-      } catch {
-        ok = false;
-      }
+      const outcome = await sendTelegramPostOutcome(
+        acc.platformId,
+        { text: translatedText, mediaType: msg.mediaType, media: mediaSource },
+        markup,
+      ).catch(() => 'retry' as const);
+      // A failure on Telegram's side: nothing is written down, the next run tries this message again
+      if (outcome === 'retry') break;
+      const ok = outcome === 'sent';
 
       // Record delivery
       try {
@@ -200,14 +196,11 @@ export async function processAutoChain(_job: Job): Promise<void> {
         totalSent++;
         sentTodaySet.add(acc.userId);
         // No extra Web Push copy: the message already reached the person in Telegram (one channel, SO-45)
+        // Rate limit: pause every 25 sends
+        if (totalSent % 25 === 0) await new Promise((r) => setTimeout(r, 1100));
       }
 
       deliveredSet.add(key);
-
-      // Rate limit: pause every 25 sends
-      if (totalSent % 25 === 0) {
-        await new Promise((r) => setTimeout(r, 1100));
-      }
 
       // 1 message per user per day — move to next user
       if (ok) break;
@@ -269,7 +262,7 @@ export async function processAutoChain(_job: Job): Promise<void> {
   const blocked = blockedCounter.count;
   const removedDetails = blockedCounter.removed.map((u) => {
     const contacts = u.contacts.map((c) => `${c.type}: ${c.value}`).join(', ');
-    return `• ${u.name} (TG: ${u.platformId}${contacts ? `, ${contacts}` : ''})`;
+    return `• ${tgEscape(u.name)} (TG: ${u.platformId}${contacts ? `, ${tgEscape(contacts)}` : ''})`;
   }).join('\n');
   const totalUsers = tgAccounts.length + pushOnlyUsers.length;
   console.log(`[Auto Chain] Done: sent ${totalSent} TG + ${pushSent} Push, blocked: ${blocked}, users: ${totalUsers}`);

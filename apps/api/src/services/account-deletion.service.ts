@@ -7,6 +7,26 @@ import { lockNeedAccount, type NeedState } from './collection-state.js';
 import { applyCollectionGoal } from './collection-amount.js';
 
 /**
+ * Removes everything that ties a deleted account to its owner's sign-in and devices. The row itself stays for the
+ * network's history. Without this the same Telegram, Google, Apple or e-mail kept leading to the deleted account,
+ * and mailings went on.
+ */
+export async function clearSignInData(tx: Prisma.TransactionClient, userId: string): Promise<void> {
+  const telegram = await tx.platformAccount.findMany({ where: { userId, platform: 'TELEGRAM' }, select: { platformId: true } });
+  if (telegram.length > 0) await tx.botStart.deleteMany({ where: { chatId: { in: telegram.map((t) => t.platformId) } } });
+  await tx.platformAccount.deleteMany({ where: { userId } });
+  await tx.pushSubscription.deleteMany({ where: { userId } });
+  await tx.nativePushToken.deleteMany({ where: { userId } });
+  await tx.linkingCode.deleteMany({ where: { userId } });
+  await tx.userAvatar.deleteMany({ where: { userId } });
+  await tx.chatMessage.deleteMany({ where: { userId } });
+  await tx.user.update({
+    where: { id: userId },
+    data: { email: null, emailVerifiedAt: null, passwordHash: null, city: null, countryCode: null, latitude: null, longitude: null },
+  });
+}
+
+/**
  * Deletes an account. Single source for the user-initiated deletion (`user.delete`)
  * and the automatic deletion after 2 years of inactivity.
  *
@@ -145,6 +165,7 @@ export async function deleteUserAccount(
       await tx.userContact.deleteMany({ where: { userId } });
       await tx.userSkill.deleteMany({ where: { userId } });
       await tx.userNeed.deleteMany({ where: { userId } });
+      await clearSignInData(tx, userId);
       return { mode: 'soft' as const, links };
     }
   });

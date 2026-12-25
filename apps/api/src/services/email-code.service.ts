@@ -8,7 +8,7 @@ import { WEB_APP_URL } from '../deployment.js';
 import { sendMail } from './mail.service.js';
 import { pushLanguage } from './push-copy.js';
 import { isUniqueViolation } from './identity.service.js';
-import { restoreMutedAccount } from './account-restore.service.js';
+import { returnToAccount } from './account-restore.service.js';
 import { markEmailProvenFirstTime } from './email-proof.service.js';
 import { sessionClockDate } from './session-clock.js';
 
@@ -94,7 +94,7 @@ export async function requestEmailCode(db: PrismaClient, rawEmail: string, lang 
 
   // One issuance at a time per address (SEC-4): the limit check and the new row are one transaction under a
   // lock on the normalized address, so concurrent requests cannot all pass the check before any row exists.
-  await db.$transaction(async (tx) => {
+  const issued = await db.$transaction(async (tx) => {
     // 64-bit key, domain-separated from the other advisory locks (Need creation, push subscriptions)
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`email-code:${email}`}, 0))`;
     const now = Date.now();
@@ -113,8 +113,9 @@ export async function requestEmailCode(db: PrismaClient, rawEmail: string, lang 
     }
     // Only the latest code works
     await tx.emailLoginCode.updateMany({ where: { email, consumedAt: null }, data: { consumedAt: new Date(now) } });
-    await tx.emailLoginCode.create({
+    return tx.emailLoginCode.create({
       data: { email, codeHash: hashCode(email, code), createdAt: new Date(now), expiresAt: new Date(now + EMAIL_CODE_TTL_MS) },
+      select: { id: true },
     });
   });
 
@@ -125,6 +126,10 @@ export async function requestEmailCode(db: PrismaClient, rawEmail: string, lang 
     subject: t.subject(code),
     text,
     html: codeLetter(text, code),
+  }).catch(async (err) => {
+    // A letter that never left must not cost the person a minute and one of the five codes
+    await db.emailLoginCode.deleteMany({ where: { id: issued.id } }).catch(() => {});
+    throw err;
   });
   return { resendInSec: EMAIL_CODE_RESEND_MS / 1000 };
 }
@@ -185,9 +190,8 @@ async function findOrCreateEmailUser(
   db: PrismaClient, email: string, campaign?: Campaign, language?: SupportedLanguage,
 ): Promise<{ userId: string; isNew: boolean }> {
   const existing = await db.user.findUnique({ where: { email } });
-  if (existing) {
-    // An account the Telegram bot muted comes back when its owner signs in again
-    await restoreMutedAccount(db, existing.id);
+  // An account the Telegram bot muted comes back when its owner signs in again; one its owner deleted does not
+  if (existing && (await returnToAccount(db, existing.id)) !== 'released') {
     // First proof of the mailbox for an address typed at password sign-up (SEC-1). Whoever typed it never
     // proved it, so the password set then stops working in the same write that marks the address proven, and
     // every session issued before it ends (session.service.ts); the mailbox owner signs in by code from now on.
