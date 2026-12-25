@@ -17,13 +17,12 @@ import { claimLinkingCode, LinkCodeRateLimitError } from '../services/link-code.
 import type { Context } from '../context.js';
 import { isEmptyAccount, linkTelegramByCode, mergeEmptyAccountInto, type TelegramLinkResult } from '../services/telegram-link.service.js';
 import { verifyGoogleIdToken } from '../services/google.service.js';
-import { resolveExternalIdentity, AccountExistsError } from '../services/identity.service.js';
+import { resolveExternalIdentity, AccountExistsError, isUniqueViolation } from '../services/identity.service.js';
 import { requestEmailCode, verifyEmailCode, EmailCodeError } from '../services/email-code.service.js';
 import { isMailConfigured, MailUnavailableError } from '../services/mail.service.js';
 import { campaignFrom, type Campaign, DEFAULT_INTENTION_AMOUNT, LINKING_CODE_TTL_MINUTES } from '@so/shared';
 import { SUPPORTED_LANGUAGES } from '@so/i18n';
 import { restoreMutedAccount } from '../services/account-restore.service.js';
-import { invalidateGraph } from '../services/graph-cache.service.js';
 import { pushLanguage } from '../services/push-copy.js';
 
 /**
@@ -45,8 +44,24 @@ async function linkCodeOrThrow(ctx: { db: Context['db']; ip: string }, code: str
  * Find or create the user behind a verified Telegram identity (Mini App initData or the
  * web Login Widget) and refresh the profile photo and @username contact. Returns the userId and whether the
  * account was created just now (the client starts the first run for a new one, as for the other sign-ins).
+ * A parallel first sign-in (two tabs, two devices) loses the unique-constraint race and then reads the
+ * account the other request created, as resolveExternalIdentity does for Google and Apple.
  */
 export async function signInTelegramUser(
+  db: Context['db'],
+  tgUser: TelegramUserData,
+  platformToken: string,
+  campaign?: Campaign,
+): Promise<{ userId: string; isNew: boolean }> {
+  try {
+    return await signInTelegramOnce(db, tgUser, platformToken, campaign);
+  } catch (err) {
+    if (!isUniqueViolation(err)) throw err;
+    return { ...(await signInTelegramOnce(db, tgUser, platformToken, campaign)), isNew: false };
+  }
+}
+
+async function signInTelegramOnce(
   db: Context['db'],
   tgUser: TelegramUserData,
   platformToken: string,
@@ -83,17 +98,6 @@ export async function signInTelegramUser(
       });
     }
   } else {
-    // Clean up any old soft-deleted users that had this telegram ID
-    // (from before hard-delete was implemented in removeBlockedUser)
-    const orphanedAccounts = await db.platformAccount.findMany({
-      where: { platform: 'TELEGRAM', platformId },
-      select: { userId: true },
-    });
-    for (const oa of orphanedAccounts) {
-      await db.user.delete({ where: { id: oa.userId } }).catch(() => {});
-    }
-    if (orphanedAccounts.length > 0) invalidateGraph(orphanedAccounts.map((oa) => oa.userId));
-
     const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || `User_${platformId}`;
     // One of our languages, as for push copy: `fil` (Filipino) must not become `fi` (Finnish)
     const lang = pushLanguage(tgUser.language_code);
