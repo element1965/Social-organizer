@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { useAuth } from './hooks/useAuth';
-import { App } from './App';
+import { App, prepareFirstScreen } from './App';
 import { BrandMark } from './components/ui2/BrandMark';
 import { captureBootPhase } from './components/ui2/AppLoader';
 import { applyStoredFontScale } from './components/profile/fontScale';
@@ -110,6 +110,13 @@ function render() {
   );
 }
 
+/** The first screen's code is waited for this long; the loader of index.html stays meanwhile, as it would anyway. */
+const FIRST_SCREEN_WAIT_MS = 3000;
+const firstScreenReady = Promise.race([
+  prepareFirstScreen(),
+  new Promise((resolve) => window.setTimeout(resolve, FIRST_SCREEN_WAIT_MS)),
+]);
+
 // Render after the user's locale (and the English fallback) arrive; if loading fails, render anyway with keys
 // falling back to English or the key itself rather than a blank page.
-i18nReady.then(render, render);
+void Promise.allSettled([i18nReady, firstScreenReady]).then(render);

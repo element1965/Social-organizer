@@ -1,11 +1,10 @@
-import { Component, forwardRef, Fragment, lazy, Suspense, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
+import { Component, forwardRef, Fragment, Suspense, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GraphImpulse, GraphLabelExclusion, GraphNode, GraphView, NetworkGraphHandle } from '@so/graph-3d';
 import { useCircleStore, type Ring } from './circle-store';
+import { LazyNetworkGraph } from './graph-part';
 import { useIsDark } from '../../hooks/useIsDark';
 import type { NetPerson } from './network';
-
-const LazyNetworkGraph = lazy(() => import('@so/graph-3d').then((m) => ({ default: m.NetworkGraph })));
 
 export type { GraphView };
 

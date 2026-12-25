@@ -7,6 +7,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { App as CapApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
+import { isTelegramWebApp } from '@so/tg-adapter';
 import { trpc } from './lib/trpc';
 import { queryClient, trpcClient } from './lib/queryClient';
 import { TelegramBootstrap } from './components/TelegramBootstrap';
@@ -23,15 +24,18 @@ import { authLinkUsed, markAuthLinkUsed } from './lib/usedAuthLinks';
 import { ActionErrorHost } from './components/errors/ActionErrorHost';
 import { applyLinkLanguage } from './lib/i18n';
 import { rememberCampaign } from './lib/campaign';
+import { firstScreen } from './lib/firstScreen';
+import { preparedLazy } from './lib/preparedLazy';
 import { whenIdle } from './lib/whenIdle';
 import { quietly } from './lib/quietly';
+import { LazyNetworkGraph } from './components/circle/graph-part';
 
 /** Named-export pages, each its own chunk. */
 function lazyPage<M, K extends keyof M>(load: () => Promise<M>, name: K) {
-  return lazy(() =>
+  return preparedLazy(() =>
     load()
       .catch(() => load())
-      .then((module) => ({ default: module[name] as ComponentType })),
+      .then((module) => module[name] as ComponentType),
   );
 }
 
@@ -112,28 +116,7 @@ function ShakeWhenIdle() {
   return Shake ? <Shake /> : null;
 }
 
-function hasStoredSession(): boolean {
-  try {
-    return !!localStorage.getItem('accessToken');
-  } catch {
-    return false;
-  }
-}
-
-/** Start the guest home alongside the locale on a direct visit. */
-const loadLanding = () => import('./pages/LandingPage');
-const directGuestHome = window.location.pathname === WEB_ROUTES.HOME
-  && !Capacitor.isNativePlatform()
-  && !hasStoredSession()
-  && !safeInviteToken(new URLSearchParams(window.location.search).get('invite'));
-let landingPrefetch = directGuestHome ? loadLanding() : null;
-void landingPrefetch?.catch(() => undefined);
-const LandingPage = lazyPage(() => {
-  const pending = landingPrefetch;
-  landingPrefetch = null;
-  return pending ?? loadLanding();
-}, 'LandingPage');
-
+const LandingPage = lazyPage(() => import('./pages/LandingPage'), 'LandingPage');
 const loadCircle = () => import('./pages/CirclePage');
 const AppShell = lazyPage(() => import('./components/ui2/AppShell'), 'AppShell');
 const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'), 'NotFoundPage');
@@ -174,6 +157,41 @@ const QrPage = lazyPage(() => import('./pages/QrPage'), 'QrPage');
 const ScanPage = lazyPage(() => import('./pages/ScanPage'), 'ScanPage');
 
 const isNativeApp = Capacitor.isNativePlatform();
+
+function hasStored(key: string): boolean {
+  try {
+    return !!localStorage.getItem(key);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Starts loading the code of the screen this visit opens. Resolves once the screen can be drawn without a fallback; never rejects: what did not load is loaded again by the screen itself, with the
+ * usual recovery.
+ */
+export function prepareFirstScreen(): Promise<unknown> {
+  const telegram = isTelegramWebApp();
+  const screen = firstScreen({
+    pathname: window.location.pathname,
+    search: window.location.search,
+    session: hasStored('accessToken'),
+    pendingInvite: hasStored('pendingInviteToken'),
+    native: isNativeApp,
+    telegram,
+  });
+  const parts: Array<Promise<void>> = [];
+  if (screen === 'landing') parts.push(LandingPage.prepare());
+  if (screen === 'invite') parts.push(InvitePage.prepare());
+  if (screen === 'app') {
+    parts.push(AppShell.prepare(), CirclePage.prepare());
+    // The graph is the largest part and the screen can be shown without it
+    void LazyNetworkGraph.prepare().catch(() => undefined);
+  }
+  const loaded = Promise.allSettled(parts);
+  // The Mini App's sign-in starts with the first render: nothing may delay it
+  return telegram ? Promise.resolve() : loaded;
+}
 
 const DevUI = import.meta.env.DEV
   ? lazy(() => import('./components/ui2/DevUIPage').then((module) => ({ default: module.DevUIPage })))

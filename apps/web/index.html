@@ -5,25 +5,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <script>
       (function () {
-        // Match src/lib/i18n.ts: link, saved preference, then the first supported browser language.
+        // Asks for what this visit needs together with the entry, not one after another. Only a head start: a wrong
+        // guess or a failed file costs time, and the app loads what it needs itself (src/main.tsx).
+        function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+        var query = new URLSearchParams(location.search);
+
+        // Match src/lib/i18n.ts: link (once per value in a session), saved preference, then the first supported browser language.
         var supported = '%SUPPORTED_LANGUAGES%'.split(' ');
-        var lang = (new URLSearchParams(location.search).get('lang') || '').trim().toLowerCase();
-        if (!supported.includes(lang)) {
-          try { lang = localStorage.getItem('language'); } catch (e) {}
+        var lang = (query.get('lang') || '').trim().toLowerCase();
+        var applied = '';
+        try { applied = sessionStorage.getItem('so.appliedLinkLanguages') || ''; } catch (e) {}
+        if (!supported.includes(lang) || applied.indexOf('"' + lang + '"') !== -1) {
+          lang = read('language');
           if (!supported.includes(lang)) {
+            var aliases = { nb: 'no', nn: 'no', iw: 'he', in: 'id' };
             var candidates = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-            lang = candidates.map(function (tag) { return (tag || '').slice(0, 2).toLowerCase(); })
-              .find(function (code) { return supported.includes(code); });
+            lang = candidates.map(function (tag) { return (tag || '').toLowerCase().split(/[-_]/)[0]; })
+              .map(function (code) { return aliases[code] || code; })
+              .find(function (code) { return supported.includes(code); }) || 'en';
           }
         }
-        if (lang !== 'ar' && lang !== 'he') return;
-        var font = document.createElement('link');
-        font.rel = 'preload';
-        font.as = 'font';
-        font.type = 'font/woff2';
-        font.crossOrigin = 'anonymous';
-        font.href = lang === 'ar' ? '/fonts/noto-sans-arabic.woff2' : '/fonts/noto-sans-hebrew.woff2';
-        document.head.appendChild(font);
+        var fonts = {
+          ar: 'noto-sans-arabic', he: 'noto-sans-hebrew', vi: 'manrope-vietnamese',
+          ru: 'manrope-cyrillic', uk: 'manrope-cyrillic', be: 'manrope-cyrillic', sr: 'manrope-cyrillic',
+        };
+        if (fonts[lang]) {
+          var font = document.createElement('link');
+          font.rel = 'preload';
+          font.as = 'font';
+          font.type = 'font/woff2';
+          font.crossOrigin = 'anonymous';
+          font.href = '/fonts/' + fonts[lang] + '.woff2';
+          document.head.appendChild(font);
+        }
+
+        // Names of hashed files, without their folder (build/start-files.ts). Empty in development.
+        var files = /* start files, written by the build */ {};
+        function preload(names, low) {
+          (names || []).forEach(function (name) {
+            var link = document.createElement('link');
+            if (/\.css$/.test(name)) {
+              link.rel = 'preload';
+              link.as = 'style';
+            } else {
+              link.rel = 'modulepreload';
+            }
+            link.crossOrigin = '';
+            if (low) link.setAttribute('fetchpriority', 'low');
+            link.href = '/assets/' + name;
+            document.head.appendChild(link);
+          });
+        }
+        if (files.locales && files.locales[lang]) preload([files.locales[lang]]);
+
+        // Match src/lib/firstScreen.ts
+        var path = location.pathname;
+        var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+        if (/^\/(?:invite|i)\/[\w-]+$/.test(path)) {
+          preload(files.invite);
+        } else if (path === '/' && !query.get('invite')) {
+          if (!read('accessToken')) {
+            if (!native && location.hash.indexOf('tgWebApp') === -1) preload(files.landing);
+          } else if (!read('pendingInviteToken')) {
+            preload(files.app);
+            preload(files.graph, true);
+          }
+        }
       })();
     </script>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
