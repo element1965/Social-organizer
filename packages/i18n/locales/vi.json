@@ -1489,6 +1489,7 @@
     "noSharedBody": "Khi một trong hai người tham gia vào nhu cầu của người kia, lượt tham gia đó sẽ hiện ở đây.",
     "mute": "Tắt thông báo từ người này",
     "muteHint": "Hai bạn vẫn là người quen, nhưng bạn sẽ không còn nhận lời nhắc từ người này hay thông báo về nhu cầu của họ. Bạn có thể bật lại cả hai tại đây.",
+    "muteHintFar": "Người này vẫn ở trong mạng lưới của bạn, nhưng bạn sẽ không còn nhận thông báo về nhu cầu mới hay yêu cầu kết nối của họ. Bạn có thể bật lại thông báo tại đây.",
     "requestDeclinedFinal": "Người này không xác nhận quen nhau, nên không thể gửi yêu cầu mới.",
     "requestExpiredCooldown": "Yêu cầu không được xác nhận trong 24 giờ. Bạn có thể gửi yêu cầu mới sau {{when}}, hoặc sớm hơn qua liên kết mới từ người này.",
     "requestExpiredCooldownSoon": "Yêu cầu không được xác nhận trong 24 giờ. Bạn có thể gửi yêu cầu mới sau, hoặc qua liên kết mới từ người này."

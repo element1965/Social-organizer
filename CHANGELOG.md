@@ -6,6 +6,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
+- Anyone in the network can be muted from their page, not only a direct acquaintance. They stay on the graph and stay a way to the people behind them. A muted person's request to connect waits in the app without a push or a Telegram message.
 - The app starts sooner: the loader shows as soon as the page arrives, before the styles, and the browser asks for the first screen's code, the language and the data at the same time instead of one after another. Visitors in other languages no longer wait for English first. An invite asks who invites together with the code, so the guest waits once.
 - The graph stops drawing while nothing on it moves or while it is covered, and changes elsewhere on the home screen no longer redraw it. A phone's processor and battery rest. Photos come nearest first, twelve at a time.
 - The landing's network appears in small steps after the text, so the page does not freeze at the start.
@@ -35,6 +36,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 - A Need is published even if its first round of notices fails; the round is tried once more after a minute.
 - Two people who press "connect" at the same moment get one connection and no leftover request.
 - With reduced motion, the first opening of the graph shows the whole network. Before, the camera could stay too close for the first seven seconds.
+- The page of a person at the 4th to 6th handshake no longer slides sideways on a phone: the chain of people narrows to fit.
 
 ### Removed
 

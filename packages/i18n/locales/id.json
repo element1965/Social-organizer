@@ -1489,6 +1489,7 @@
     "noSharedBody": "Jika salah satu dari Anda berpartisipasi dalam kebutuhan yang lain, partisipasi itu muncul di sini.",
     "mute": "Bisukan orang ini",
     "muteHint": "Anda tetap saling mengenal, tetapi tidak lagi menerima pengingat dari orang ini atau notifikasi tentang kebutuhannya. Anda bisa mengaktifkan keduanya lagi di sini.",
+    "muteHintFar": "Orang ini tetap ada di jaringan Anda, tetapi Anda tidak lagi menerima notifikasi tentang kebutuhan baru atau permintaan koneksi darinya. Anda bisa mengaktifkan kembali notifikasi di sini.",
     "requestDeclinedFinal": "Orang ini tidak mengonfirmasi perkenalan, jadi permintaan baru tidak bisa dikirim.",
     "requestExpiredCooldown": "Permintaan tidak dikonfirmasi dalam 24 jam. Anda bisa mengirim yang baru setelah {{when}}, atau lebih cepat lewat tautan baru dari orang ini.",
     "requestExpiredCooldownSoon": "Permintaan tidak dikonfirmasi dalam 24 jam. Anda bisa mengirim yang baru nanti, atau lewat tautan baru dari orang ini."

@@ -1506,6 +1506,7 @@
     "noSharedBody": "When one of you takes part in the other's Need, it appears here.",
     "mute": "Mute this person",
     "muteHint": "You stay acquainted, but you’ll stop getting reminders and Need notifications from this person. You can turn both back on here.",
+    "muteHintFar": "This person stays in your network, but you’ll stop getting notifications about their new Needs and connection requests. You can turn them back on here.",
     "requestDeclinedFinal": "This person did not confirm the acquaintance, so a new request can't be sent."
   },
   "help": {

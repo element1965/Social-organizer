@@ -1504,6 +1504,7 @@
     "noSharedBody": "Biriniz diğerinin ihtiyacına katıldığında, katılım burada görünür.",
     "mute": "Bu kişiyi sessize al",
     "muteHint": "Tanışıklığınız sürer ancak bu kişiden hatırlatma ve ihtiyaçları hakkında bildirim almazsınız. İkisini de buradan tekrar açabilirsiniz.",
+    "muteHintFar": "Bu kişi ağınızda kalır ancak artık bu kişinin yeni ihtiyaçları veya bağlantı istekleri hakkında bildirim almazsınız. Bildirimleri buradan tekrar açabilirsiniz.",
     "requestDeclinedFinal": "Bu kişi tanışıklığı onaylamadı, bu yüzden yeni istek gönderilemez.",
     "requestExpiredCooldown": "İstek 24 saat içinde onaylanmadı. Yenisini {{when}} sonrasında ya da bu kişiden gelecek yeni bir bağlantıyla daha önce gönderebilirsiniz.",
     "requestExpiredCooldownSoon": "İstek 24 saat içinde onaylanmadı. Yenisini daha sonra ya da bu kişiden gelecek yeni bir bağlantıyla gönderebilirsiniz."

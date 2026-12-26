@@ -1504,6 +1504,7 @@
     "noSharedBody": "Når en af jer deltager i den andens behov, vises det her.",
     "mute": "Slå notifikationer fra for denne person",
     "muteHint": "I er stadig bekendte, men du får ikke længere påmindelser fra denne person eller besked om personens behov. Du kan slå begge dele til igen her.",
+    "muteHintFar": "Personen bliver i dit netværk, men du får ikke længere besked om personens nye behov eller forbindelsesanmodninger. Du kan slå notifikationerne til igen her.",
     "requestDeclinedFinal": "Denne person har ikke bekræftet bekendtskabet, så du kan ikke sende en ny anmodning.",
     "requestExpiredCooldown": "Anmodningen blev ikke bekræftet inden for 24 timer. Du kan sende en ny efter {{when}} eller før via et nyt link fra denne person.",
     "requestExpiredCooldownSoon": "Anmodningen blev ikke bekræftet inden for 24 timer. Du kan sende en ny senere eller via et nyt link fra denne person."

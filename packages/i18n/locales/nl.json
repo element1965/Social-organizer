@@ -1504,6 +1504,7 @@
     "noSharedBody": "Als een van jullie deelneemt aan een behoefte van de ander, verschijnt dat hier.",
     "mute": "Deze persoon dempen",
     "muteHint": "Jullie blijven bekenden, maar je krijgt geen herinneringen van deze persoon of meldingen over diens behoeften meer. Je kunt beide hier weer aanzetten.",
+    "muteHintFar": "Deze persoon blijft in je netwerk, maar je krijgt geen meldingen meer over diens nieuwe behoeften of verbindingsverzoeken. Je kunt de meldingen hier weer aanzetten.",
     "requestDeclinedFinal": "Deze persoon heeft de kennismaking niet bevestigd, dus een nieuw verzoek sturen kan niet.",
     "requestExpiredCooldown": "Het verzoek is niet binnen 24 uur bevestigd. Een nieuw kan na {{when}}, of eerder via een nieuwe link van deze persoon.",
     "requestExpiredCooldownSoon": "Het verzoek is niet binnen 24 uur bevestigd. Een nieuw kan later, of via een nieuwe link van deze persoon."

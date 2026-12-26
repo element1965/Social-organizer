@@ -102,8 +102,12 @@ function PersonScreen() {
     },
   });
   // A confirmed acquaintance is not removed (owner decision 2026-12-17): the person can only be muted,
-  // which stops notifications about their Needs. Server: settings.addIgnore / removeIgnore (IgnoreEntry).
-  const muted = trpc.settings.isIgnored.useQuery({ userId: id }, { enabled: ring1 });
+  // which stops notifications about their Needs. The same switch works for anyone in the network, however far:
+  // they stay on the graph and only go quiet. Server: settings.addIgnore / removeIgnore (IgnoreEntry).
+  const muted = trpc.settings.isIgnored.useQuery({ userId: id }, { enabled: other });
+  // Someone muted earlier who is no longer within reach keeps the switch for this visit, so a tap can be undone
+  const wasMuted = useRef(false);
+  if (muted.data?.muted) wasMuted.current = true;
   const mute = trpc.settings.addIgnore.useMutation({ meta: { notifyOnError: false } });
   const unmute = trpc.settings.removeIgnore.useMutation({ meta: { notifyOnError: false } });
   const setMuted = (next: boolean) => {
@@ -464,7 +468,7 @@ function PersonScreen() {
         <AdminPersonPanel userId={id} createdAt={person.createdAt} remainingBudget={person.remainingBudget} />
       ) : null}
 
-      {ring1 && !deleted ? (
+      {(ring1 || deeper || wasMuted.current) && !deleted ? (
         <>
           <Group className="mt-8">
             <Row
@@ -476,7 +480,11 @@ function PersonScreen() {
               onCheckedChange={setMuted}
             />
           </Group>
-          <p className="mt-2 px-1 text-caption font-semibold text-ink-muted">{t('person.muteHint')}</p>
+          {ring1 || deeper ? (
+            <p className="mt-2 px-1 text-caption font-semibold text-ink-muted">
+              {ring1 ? t('person.muteHint') : t('person.muteHintFar')}
+            </p>
+          ) : null}
           <ActionError error={mute.error ?? unmute.error} />
         </>
       ) : null}

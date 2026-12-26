@@ -1534,6 +1534,7 @@
     "noSharedBody": "Gdy jedno z was weźmie udział w potrzebie drugiego, pojawi się to tutaj.",
     "mute": "Wycisz tę osobę",
     "muteHint": "Nadal się znacie, ale nie będziesz już otrzymywać przypomnień od tej osoby ani powiadomień o jej potrzebach. Tutaj możesz je ponownie włączyć.",
+    "muteHintFar": "Ta osoba pozostanie w Twojej sieci, ale nie będziesz już otrzymywać powiadomień o jej nowych potrzebach ani prośbach o połączenie. Tutaj możesz ponownie włączyć powiadomienia.",
     "requestDeclinedFinal": "Ta osoba nie potwierdziła znajomości, więc nie można wysłać nowego zgłoszenia.",
     "requestExpiredCooldown": "Zgłoszenie nie zostało potwierdzone w ciągu 24 godzin. Nowe można wysłać po {{when}} albo wcześniej przez nowy link od tej osoby.",
     "requestExpiredCooldownSoon": "Zgłoszenie nie zostało potwierdzone w ciągu 24 godzin. Nowe można wysłać później albo przez nowy link od tej osoby."

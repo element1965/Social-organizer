@@ -1504,6 +1504,7 @@
     "noSharedBody": "Når én av dere deltar i den andres behov, vises det her.",
     "mute": "Slå av varsler fra denne personen",
     "muteHint": "Dere er fortsatt bekjente, men du får ikke lenger påminnelser fra denne personen eller varsler om personens behov. Du kan slå på begge deler igjen her.",
+    "muteHintFar": "Personen blir værende i nettverket ditt, men du får ikke lenger varsler om personens nye behov eller tilkoblingsforespørsler. Du kan slå på varslene igjen her.",
     "requestDeclinedFinal": "Denne personen bekreftet ikke bekjentskapet, så du kan ikke sende en ny forespørsel.",
     "requestExpiredCooldown": "Forespørselen ble ikke bekreftet innen 24 timer. Du kan sende en ny etter {{when}}, eller før via en ny lenke fra denne personen.",
     "requestExpiredCooldownSoon": "Forespørselen ble ikke bekreftet innen 24 timer. Du kan sende en ny senere, eller via en ny lenke fra denne personen."

@@ -292,6 +292,16 @@ export async function sendGoalReachedToCreator(
   });
 }
 
+/** The recipient of this request muted its sender (the switch on the person's page). */
+async function requestFromMuted(db: PrismaClient, pendingId: string): Promise<boolean> {
+  const request = await db.pendingConnection.findUnique({
+    where: { id: pendingId },
+    select: { fromUserId: true, toUserId: true },
+  });
+  if (!request) return false;
+  return (await db.ignoreEntry.count({ where: { fromUserId: request.toUserId, toUserId: request.fromUserId } })) > 0;
+}
+
 /**
  * Personal connection request and its answer. A request is announced once (no reminders for silence);
  * it stays in the app until answered. In Telegram it can be answered right in the message.
@@ -335,6 +345,8 @@ export async function sendPendingNotification(
   }
 
   if (type === 'new') {
+    // Whoever muted the sender finds the request in the app; no push or Telegram message goes out
+    if (pendingId && await requestFromMuted(db, pendingId)) return;
     await deliver(db, recipientUserId, {
       key: `req:${ref}`,
       kind: 'request',

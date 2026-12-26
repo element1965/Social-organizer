@@ -374,13 +374,20 @@ export const collectionRouter = router({
           data: { status: 'READ', updatedAt: closed.updatedAt },
         });
 
-        // Everyone previously notified gets a single closure notice.
+        // Everyone previously notified gets a single closure notice, except people who have since muted the author
+        // and take no part in this Need.
         const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
         const notified = await tx.$queryRaw<{ userId: string }[]>`
           INSERT INTO notifications ("id", "userId", "collectionId", "type", "expiresAt", "wave", "updatedAt")
           SELECT gen_random_uuid()::text, notified."userId", ${input.id}, 'COLLECTION_CLOSED'::"NotificationType",
             ${expiresAt.toISOString()}::timestamptz AT TIME ZONE 'UTC', 0, CURRENT_TIMESTAMP AT TIME ZONE 'UTC'
           FROM (SELECT DISTINCT "userId" FROM notifications WHERE "collectionId" = ${input.id}) notified
+          WHERE NOT EXISTS (
+            SELECT 1 FROM ignore_entries i WHERE i."fromUserId" = notified."userId" AND i."toUserId" = ${ctx.userId}
+          ) OR EXISTS (
+            SELECT 1 FROM obligations o
+            WHERE o."collectionId" = ${input.id} AND o."userId" = notified."userId" AND o."unsubscribedAt" IS NULL
+          )
           ON CONFLICT ("userId", "collectionId", "type", "wave") DO UPDATE
             SET "status" = 'UNREAD', "expiresAt" = EXCLUDED."expiresAt", "updatedAt" = EXCLUDED."updatedAt"
           RETURNING "userId"

@@ -1519,6 +1519,7 @@
     "noSharedBody": "Lorsque l’un de vous participe à un besoin de l’autre, cela apparaît ici.",
     "mute": "Mettre cette personne en sourdine",
     "muteHint": "Vous restez en lien, mais vous ne recevrez plus les rappels de cette personne ni les notifications sur ses besoins. Vous pouvez les réactiver ici.",
+    "muteHintFar": "Cette personne reste dans votre réseau, mais vous ne recevrez plus de notifications sur ses nouveaux besoins ni sur ses demandes de connexion. Vous pouvez les réactiver ici.",
     "requestDeclinedFinal": "Cette personne n’a pas confirmé que vous vous connaissez, vous ne pouvez donc pas envoyer de nouvelle demande.",
     "requestExpiredCooldown": "La demande n’a pas été confirmée sous 24 heures. Vous pourrez en envoyer une nouvelle après {{when}}, ou plus tôt avec un nouveau lien de cette personne.",
     "requestExpiredCooldownSoon": "La demande n’a pas été confirmée sous 24 heures. Vous pourrez en envoyer une nouvelle plus tard, ou avec un nouveau lien de cette personne."

@@ -1519,6 +1519,7 @@
     "noSharedBody": "Quando una persona partecipa a un bisogno dell’altra, la partecipazione appare qui.",
     "mute": "Silenzia questa persona",
     "muteHint": "Restate in contatto, ma non riceverai più i promemoria di questa persona né le notifiche sui suoi bisogni. Puoi riattivarli qui.",
+    "muteHintFar": "Questa persona resta nella tua rete, ma non riceverai più notifiche sui suoi nuovi bisogni o sulle sue richieste di connessione. Puoi riattivarle qui.",
     "requestDeclinedFinal": "Questa persona non ha confermato la conoscenza, quindi non puoi inviare una nuova richiesta.",
     "requestExpiredCooldown": "La richiesta non è stata confermata entro 24 ore. Potrai inviarne una nuova dopo {{when}}, o prima con un nuovo link di questa persona.",
     "requestExpiredCooldownSoon": "La richiesta non è stata confermata entro 24 ore. Potrai inviarne una nuova più tardi, o con un nuovo link di questa persona."

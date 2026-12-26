@@ -1504,6 +1504,7 @@
     "noSharedBody": "När en av er deltar i den andras behov visas det här.",
     "mute": "Tysta den här personen",
     "muteHint": "Ni är fortfarande bekanta, men du får inte längre påminnelser från den här personen eller aviseringar om personens behov. Du kan slå på båda igen här.",
+    "muteHintFar": "Personen finns kvar i ditt nätverk, men du får inte längre aviseringar om personens nya behov eller anslutningsförfrågningar. Du kan slå på aviseringarna igen här.",
     "requestDeclinedFinal": "Den här personen bekräftade inte bekantskapen, så du kan inte skicka en ny förfrågan.",
     "requestExpiredCooldown": "Förfrågan bekräftades inte inom 24 timmar. Du kan skicka en ny efter {{when}}, eller tidigare via en ny länk från den här personen.",
     "requestExpiredCooldownSoon": "Förfrågan bekräftades inte inom 24 timmar. Du kan skicka en ny senare, eller via en ny länk från den här personen."

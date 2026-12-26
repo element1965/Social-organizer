@@ -1519,6 +1519,7 @@
     "noSharedBody": "Când unul dintre voi participă la o nevoie a celuilalt, participarea apare aici.",
     "mute": "Oprește notificările de la această persoană",
     "muteHint": "Rămâneți în legătură, dar nu vei mai primi mementouri de la această persoană sau notificări despre nevoile ei. Le poți reactiva aici.",
+    "muteHintFar": "Această persoană rămâne în rețeaua ta, dar nu vei mai primi notificări despre noile ei nevoi sau cererile ei de conectare. Poți reactiva notificările aici.",
     "requestDeclinedFinal": "Această persoană nu a confirmat cunoștința, așa că nu se poate trimite o cerere nouă.",
     "requestExpiredCooldown": "Cererea nu a fost confirmată în 24 de ore. Poți trimite alta după {{when}} sau mai devreme printr-un link nou de la această persoană.",
     "requestExpiredCooldownSoon": "Cererea nu a fost confirmată în 24 de ore. Poți trimite alta mai târziu sau printr-un link nou de la această persoană."

@@ -1504,6 +1504,7 @@
     "noSharedBody": "Kun jompikumpi osallistuu toisen tarpeeseen, se näkyy täällä.",
     "mute": "Mykistä tämä henkilö",
     "muteHint": "Tuttavuus säilyy, mutta et enää saa tältä henkilöltä muistutuksia etkä ilmoituksia hänen tarpeistaan. Voit ottaa molemmat taas käyttöön täällä.",
+    "muteHintFar": "Tämä henkilö pysyy verkostossasi, mutta et enää saa ilmoituksia hänen uusista tarpeistaan tai yhteyspyynnöistään. Voit ottaa ilmoitukset taas käyttöön täällä.",
     "requestDeclinedFinal": "Tämä ihminen ei vahvistanut tuttavuutta, joten uutta pyyntöä ei voi lähettää.",
     "requestExpiredCooldown": "Pyyntöä ei vahvistettu 24 tunnin kuluessa. Uuden voi lähettää {{when}} jälkeen tai aiemmin tämän ihmisen uudella linkillä.",
     "requestExpiredCooldownSoon": "Pyyntöä ei vahvistettu 24 tunnin kuluessa. Uuden voi lähettää myöhemmin tai tämän ihmisen uudella linkillä."

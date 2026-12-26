@@ -17,7 +17,7 @@ A person enters someone's network only by two confirmations: A sends a personal 
 - **Need link.** Opening someone's Need sends its author a request in the same way. Viewing the Need and declaring an intention do not wait for it.
 - **Shake** (both people accept) and a request from a person's page or from "You may know each other" work as before.
 
-The inviter is told at once, in the app and in Telegram. An unconfirmed request disappears after 24 hours. A confirmed acquaintance is never removed; a person can mute notifications about someone's Needs instead. The limit of 150 counts unique confirmed people with live accounts.
+The inviter is told at once, in the app and in Telegram. An unconfirmed request disappears after 24 hours. A confirmed acquaintance is never removed; a person can mute anyone in their network instead, however far: the muted person stays on the graph, but notifications about their Needs and their reminders stop, and their connection request waits in the app without a message. The limit of 150 counts unique confirmed people with live accounts.
 
 ## Try it
 

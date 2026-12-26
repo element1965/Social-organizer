@@ -1519,6 +1519,7 @@
     "noSharedBody": "Quando uma das duas pessoas participa de uma necessidade da outra, isso aparece aqui.",
     "mute": "Silenciar esta pessoa",
     "muteHint": "Vocês continuam em contato, mas você deixa de receber lembretes dessa pessoa e avisos sobre as necessidades dela. Você pode reativar ambos aqui.",
+    "muteHintFar": "Essa pessoa continua na sua rede, mas você deixa de receber avisos sobre as novas necessidades e solicitações de conexão dela. Você pode reativar os avisos aqui.",
     "requestDeclinedFinal": "Esta pessoa não confirmou que vocês se conhecem, então não é possível enviar um novo pedido.",
     "requestExpiredCooldown": "O pedido não foi confirmado em 24 horas. Pode enviar outro depois de {{when}}, ou antes por um link novo desta pessoa.",
     "requestExpiredCooldownSoon": "O pedido não foi confirmado em 24 horas. Pode enviar outro mais tarde, ou por um link novo desta pessoa."

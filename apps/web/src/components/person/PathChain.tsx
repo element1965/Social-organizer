@@ -61,7 +61,7 @@ function JoinMark() {
   );
 }
 
-/** Handshake chain from findPath. Four links fit a 390 px screen without scrolling. */
+/** Handshake chain from findPath. Longer than four cells, it narrows them to stay within a phone's width. */
 export function PathChain({ nodes, targetLabel }: PathChainProps) {
   const { t } = useTranslation();
   const resolve = useNicknames();
@@ -69,6 +69,7 @@ export function PathChain({ nodes, targetLabel }: PathChainProps) {
   const cells = foldHidden(nodes);
   const compact = cells.length >= 4;
   const last = cells.length - 1;
+  const width = cells.length > 4 ? 'min-w-0' : 'min-w-[72px]';
   const badgeWords = (node: PathNode) =>
     `${t('people.inCircle', { count: node.connectionCount })} · ${t('person.intentionIs', { amount: budgetText(node.remainingBudget) })}`;
 
@@ -79,7 +80,7 @@ export function PathChain({ nodes, targetLabel }: PathChainProps) {
         if (!node) {
           // People the viewer cannot see: only that the chain passes through them
           return (
-            <li key={`hidden-${index}`} className="relative flex min-w-[40px] flex-[0.5] basis-0">
+            <li key={`hidden-${index}`} className={`relative flex ${cells.length > 4 ? 'min-w-0' : 'min-w-[40px]'} flex-[0.5] basis-0`}>
               <JoinMark />
               <span className="flex h-9 flex-1 items-center justify-center text-body font-bold text-ink-muted" aria-hidden>
                 …
@@ -117,9 +118,9 @@ export function PathChain({ nodes, targetLabel }: PathChainProps) {
             </span>
           </>
         );
-        const cell = 'flex min-w-[72px] flex-1 basis-0 flex-col items-center';
+        const cell = `flex ${width} flex-1 basis-0 flex-col items-center`;
         return (
-          <li key={`${node.id}-${index}`} className="relative flex min-w-[72px] flex-1 basis-0">
+          <li key={`${node.id}-${index}`} className={`relative flex ${width} flex-1 basis-0`}>
             {self ? null : <JoinMark />}
             {self || target ? (
               <div className={cell}>{body}</div>

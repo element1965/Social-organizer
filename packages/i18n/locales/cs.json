@@ -1534,6 +1534,7 @@
     "noSharedBody": "Když se jeden z vás zapojí do potřeby druhého, objeví se to tady.",
     "mute": "Ztlumit tohoto člověka",
     "muteHint": "Zůstanete známými, ale připomínky od tohoto člověka ani oznámení o jeho potřebách už vám chodit nebudou. Tady je můžete znovu zapnout.",
+    "muteHintFar": "Tento člověk zůstane ve vaší síti, ale oznámení o jeho nových potřebách ani o jeho žádostech o propojení už vám chodit nebudou. Tady je můžete znovu zapnout.",
     "requestDeclinedFinal": "Tento člověk známost nepotvrdil, proto novou žádost poslat nelze.",
     "requestExpiredCooldown": "Žádost nebyla potvrzena do 24 hodin. Novou lze poslat po {{when}} nebo dříve přes nový odkaz od tohoto člověka.",
     "requestExpiredCooldownSoon": "Žádost nebyla potvrzena do 24 hodin. Novou lze poslat později nebo přes nový odkaz od tohoto člověka."

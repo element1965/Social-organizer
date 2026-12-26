@@ -6,8 +6,9 @@ import {
   assertConnectionSlots, EXPIRED_REQUEST_COOLDOWN_MS, expirePendingRequests, PENDING_REQUEST_TTL_MS, respondToConnectionRequest,
 } from '../src/services/connection-request.service.js';
 import { pickChannel } from '../src/services/delivery.service.js';
+import { invalidateGraph } from '../src/services/graph-cache.service.js';
 import { applyBotStartInvite } from '../src/services/invite-fallback.service.js';
-import { sendPendingNotification } from '../src/services/notification.service.js';
+import { sendCollectionNotifications, sendPendingNotification } from '../src/services/notification.service.js';
 import { createTestDatabase } from './test-database.js';
 
 const { webPushTransport } = vi.hoisted(() => {
@@ -398,6 +399,60 @@ describe('mute instead of removal', () => {
     await settings.removeIgnore({ userId: them });
     await settings.removeIgnore({ userId: them });
     expect(await settings.isIgnored({ userId: them })).toEqual({ muted: false });
+  });
+
+  it('keeps a request from a muted person in the app without a message outside it', async () => {
+    const [me, between, far, loud] = await people('mutefar', ['me', 'between', 'far', 'loud']);
+    await connect(me, between);
+    await connect(between, far);
+    await connect(between, loud);
+    await db.platformAccount.create({ data: { userId: me, platform: 'TELEGRAM', platformId: 'tg-mutefar' } });
+    await caller(me).settings.addIgnore({ userId: far });
+
+    await caller(far).pending.sendDirectRequest({ targetUserId: me });
+    await caller(loud).pending.sendDirectRequest({ targetUserId: me });
+    // The second request proves the channel works; the muted person's one was sent before it
+    await expect.poll(() => telegramTo('tg-mutefar').length).toBe(1);
+    expect(telegramTo('tg-mutefar')[0]!.text).toContain(loud);
+    expect((await db.notificationDelivery.findMany({ where: { userId: me } }))).toHaveLength(1);
+    expect(await db.pendingConnection.count({ where: { toUserId: me, status: 'PENDING' } })).toBe(2);
+  });
+
+  it('silences the Needs of a distant person for the one who muted them, not for people behind', async () => {
+    const [author, between, muter, behind] = await people('mutewave', ['author', 'between', 'muter', 'behind']);
+    await connect(author, between);
+    await connect(between, muter);
+    await connect(muter, behind);
+    invalidateGraph();
+    await caller(muter).settings.addIgnore({ userId: author });
+    const need = await db.collection.create({
+      data: { creatorId: author, type: 'EMERGENCY', amount: 100, chatLink: 'https://example.test/chat' },
+    });
+    await sendCollectionNotifications(db, need.id, author, 'NEW_COLLECTION');
+    const told = await db.notification.findMany({ where: { collectionId: need.id }, select: { userId: true } });
+    expect(told.map((n) => n.userId).sort()).toEqual([behind, between].sort());
+
+    // Muted after the first notice: the closing notice comes only to the one who takes part
+    await caller(behind).settings.addIgnore({ userId: author });
+    await caller(between).settings.addIgnore({ userId: author });
+    await db.obligation.create({ data: { collectionId: need.id, userId: between, amount: 10 } });
+    await caller(author).collection.close({ id: need.id });
+    const closed = await db.notification.findMany({
+      where: { collectionId: need.id, type: 'COLLECTION_CLOSED' }, select: { userId: true },
+    });
+    expect(closed.map((n) => n.userId)).toEqual([between]);
+  });
+
+  it('is quiet about a request from a muted person through an old reusable link too', async () => {
+    const [me, muted, loud] = await people('muteslug', ['me', 'muted', 'loud']);
+    await db.user.update({ where: { id: me }, data: { referralSlug: 'muteslug-me' } });
+    await db.platformAccount.create({ data: { userId: me, platform: 'TELEGRAM', platformId: 'tg-muteslug' } });
+    await caller(me).settings.addIgnore({ userId: muted });
+    await caller(muted).invite.accept({ token: 'muteslug-me', viaLink: true });
+    await caller(loud).invite.accept({ token: 'muteslug-me', viaLink: true });
+    await expect.poll(() => telegramTo('tg-muteslug').length).toBe(1);
+    expect(telegramTo('tg-muteslug')[0]!.text).toContain(loud);
+    expect(await db.pendingConnection.count({ where: { toUserId: me, status: 'PENDING' } })).toBe(2);
   });
 });
 
