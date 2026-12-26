@@ -51,12 +51,15 @@ export function startFiles(): Plugin {
 /**
  * The loader of index.html has its own styles, so the app's stylesheet need not hold back the first paint: a print
  * stylesheet does not, and it becomes the page's own once loaded. The first render waits for it (src/main.tsx).
+ * Browsers without `fetchpriority` fetch a print stylesheet last, so a preload asks for the file first.
  */
 function showLoaderFirst(html: string): string {
   const links = html.match(/<link rel="stylesheet"[^>]*>/g) ?? [];
   if (links.length !== 1) throw new Error(`index.html must have one stylesheet, found ${links.length}. ${HOW_TO_FIX}`);
   const apply = "this.media='all'";
-  return html.replace(links[0]!, (link) => link.replace(/>$/, ` media="print" fetchpriority="high" onload="${apply}" onerror="${apply}">`));
+  return html.replace(links[0]!, (link) =>
+    link.replace('rel="stylesheet"', 'rel="preload" as="style"')
+    + link.replace(/>$/, ` media="print" fetchpriority="high" onload="${apply}" onerror="${apply}">`));
 }
 
 function collect(bundle: Rollup.OutputBundle): StartFiles {

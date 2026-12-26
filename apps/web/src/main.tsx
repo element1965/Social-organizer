@@ -120,10 +120,15 @@ const firstScreenReady = Promise.race([
 
 /** The stylesheet does not hold back the loader (build/start-files.ts, showLoaderFirst), only the first render. */
 const stylesReady = new Promise<void>((resolve) => {
-  const waiting = document.querySelector('link[rel="stylesheet"][media="print"]');
+  const waiting = document.querySelector<HTMLLinkElement>('link[rel="stylesheet"][media="print"]');
   if (!waiting) return resolve();
-  waiting.addEventListener('load', () => resolve());
-  waiting.addEventListener('error', () => resolve());
+  const apply = () => {
+    // The link's own handler does this too; a content security policy could one day forbid it
+    waiting.media = 'all';
+    resolve();
+  };
+  waiting.addEventListener('load', apply);
+  waiting.addEventListener('error', apply);
 });
 
 // Render after the user's locale arrives (English in its place when it cannot be loaded); if both fail, render
