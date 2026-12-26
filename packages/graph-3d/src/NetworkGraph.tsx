@@ -3158,7 +3158,10 @@ export const NetworkGraph = memo(forwardRef<NetworkGraphHandle, NetworkGraphProp
       viewFlyRef.current.active = false;
     } else if (reducedRef.current) {
       if (controls) controls.autoRotate = false;
-      timers.push(setTimeout(() => { if (!life.userTouched) fitCameraRef.current(0); }, 350));
+      // Again while the layout spreads out: the first fit can meet it still small and would stay too close until it stops
+      for (const at of [350, 1000, 2600]) {
+        timers.push(setTimeout(() => { if (!life.userTouched) fitCameraRef.current(0); }, at));
+      }
     } else {
       timers.push(setTimeout(() => { if (!life.userTouched && !paused) fitCameraRef.current(1800, true); }, 350));
       timers.push(setTimeout(() => { if (!life.userTouched && !paused) fitCameraRef.current(1500); }, 2600));

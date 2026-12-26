@@ -34,6 +34,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 - People who open the site from one address (the Wi-Fi of a meeting, a mobile operator) no longer run out of requests while the app's files load. The files have a limit of their own; the limit on pages and data is the same as before.
 - A Need is published even if its first round of notices fails; the round is tried once more after a minute.
 - Two people who press "connect" at the same moment get one connection and no leftover request.
+- With reduced motion, the first opening of the graph shows the whole network. Before, the camera could stay too close for the first seven seconds.
 
 ### Removed
 
