@@ -15,7 +15,7 @@ export const en = {
     sharedLoss: 'One person’s loss, shared by many, each contributing a little, creates',
     security: 'Mutual security',
     securityProofLabel: 'Proof — mutual aid in China',
-    latent: 'The Organizer helps activate this latent connectivity by combining everyone’s first-handshake lists into a mutual referral network.',
+    latent: 'The Organizer helps activate this latent connectivity by combining everyone’s first-handshake lists into one network.',
     limit: 'The effectiveness of the network depends on the number of people on each participant’s first-handshake list — <b>up to 150 confirmed direct connections per person.</b>',
     dunbar: 'Why 150? — Dunbar’s number',
     network: 'Rotating 3D network with a highlighted path of four handshakes',

@@ -96,7 +96,7 @@ export function buildInner(): Inner {
     const y = 1 - (2 * (i + 0.5)) / FIRST;
     const turn = Math.PI * (3 - Math.sqrt(5)) * i;
     const flat = Math.sqrt(1 - y * y);
-    put(1 + i, beside(rnd, [Math.cos(turn) * flat, y, Math.sin(turn) * flat], 0.16, SHELL[1] * (1 + bell(rnd) * 0.16)), 0, 1);
+    put(1 + i, beside(rnd, [Math.cos(turn) * flat, y, Math.sin(turn) * flat], 0.09, SHELL[1] * (1 + bell(rnd) * 0.14)), 0, 1);
   }
   for (let i = 0; i < SECOND; i++) {
     const from = 1 + Math.floor(i / PER_PERSON);
