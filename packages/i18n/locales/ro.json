@@ -427,7 +427,13 @@
     },
     "sosAsk": "Îl cunoști personal pe autor? Trimite o cerere, iar {{name}} va confirma cunoștința.",
     "sosAskButton": "Trimite o cerere",
-    "sosAskUnavailable": "Acum nu se poate trimite o cerere. Poți lua parte la nevoie și fără ea."
+    "sosAskUnavailable": "Acum nu se poate trimite o cerere. Poți lua parte la nevoie și fără ea.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Telefon",
@@ -476,19 +482,9 @@
     "stakeNone": "Nu pot participa acum",
     "openTab": "Deschise",
     "pastTab": "Trecute",
-    "yourCollection": "Nevoia ta",
-    "participating": "Ți-ai anunțat participarea",
     "once": "Urgentă",
     "every28": "Regulată",
-    "newCycleUntil": "Ciclu nou până la {{date}}",
-    "cycleN": "Ciclul {{n}}",
-    "participantOne": "{{count}} participant",
-    "participantFew": "{{count}} participanți",
-    "participantMany": "{{count}} participanți",
-    "noOpen": "Nicio nevoie deschisă",
     "noPast": "Nimic închis încă",
-    "pastVia": "prin {{name}}",
-    "left": "Participare retrasă",
     "goalMissing": "Nicio sumă setată",
     "logoutByMethodEmail": "Te-ai conectat cu {{method}} (<b/>). Poți reveni la fel sau cu un cod pe e-mail.",
     "logoutByMethod": "Te-ai conectat cu {{method}}. Poți reveni la fel.",
@@ -497,10 +493,7 @@
     "logoutGeneric": "Poți reveni la fel cum te-ai conectat.",
     "notifyChannel": "Canal",
     "notifyTelegramNotLinked": "Conectează Telegram în „Cont” ca să primești mesajele acolo.",
-    "stakeSaved": "Salvat",
-    "needCounts": "Deschise: {{open}} · Trecute: {{past}}",
-    "noOpenBody": "Aici rămân nevoile tale și cele la care participi, cât timp sunt deschise.",
-    "noPastBody": "Când o nevoie se închide, ajunge aici cu sumele ei."
+    "stakeSaved": "Salvat"
   },
   "settings": {
     "title": "Setări",
@@ -1253,9 +1246,7 @@
     "appOther": "Altul",
     "preview": "Cum arată",
     "previewHide": "Ascunde exemplul",
-    "previewCaption": "Așa arată nevoia în rețea",
-    "allLink": "Activitate · {{count}}",
-    "allLinkPlain": "Activitate"
+    "previewCaption": "Așa arată nevoia în rețea"
   },
   "path": {
     "title": "Încă puțin, și oamenii vor afla de nevoia ta",
@@ -1478,13 +1469,10 @@
     "acquaintedHint": "Persoana va primi o cerere și va confirma că vă cunoașteți.",
     "requestSent": "Cerere trimisă",
     "openNeed": "Deschide nevoia",
-    "shared": "Participare comună",
-    "noShared": "Încă nu există participare comună",
     "moreContacts": "încă {{count}}",
     "notInCircle": "Această persoană nu e în rețeaua ta",
     "deleted": "Cont șters",
     "contacts": "Contacte",
-    "helpedYou": "Participare la nevoia ta",
     "pathLabel": "Drumul strângerilor de mână",
     "collectionAmount": "Deschide nevoia · {{amount}}",
     "open": "Deschide",
@@ -1493,16 +1481,11 @@
     "withdrawRequest": "Retrage",
     "requestCooldown": "Cerere retrasă. Poți trimite alta după {{when}}.",
     "requestCooldownSoon": "Cerere retrasă. Poți trimite alta după o zi.",
-    "factsTitle": "Participare",
-    "factsReported": "Participare declarată",
-    "factsMarked": "Marcat de autori ca primit",
-    "factsNote": "Pentru Nevoile închise. Marcajul este pus de autorul Nevoii; Social Organizer nu îl verifică.",
     "prevPerson": "Persoana anterioară",
     "nextPerson": "Persoana următoare",
     "badgeCircle": "în rețea",
     "badgeIntention": "intenție",
     "intentionIs": "Intenție: {{amount}}",
-    "noSharedBody": "Când unul dintre voi participă la o nevoie a celuilalt, participarea apare aici.",
     "mute": "Oprește notificările de la această persoană",
     "muteHint": "Rămâneți în legătură, dar nu vei mai primi mementouri de la această persoană sau notificări despre nevoile ei. Le poți reactiva aici.",
     "muteHintFar": "Această persoană rămâne în rețeaua ta, dar nu vei mai primi notificări despre noile ei nevoi sau cererile ei de conectare. Poți reactiva notificările aici.",
@@ -1534,18 +1517,7 @@
     "needsOpen": "Deschise acum",
     "needsWithHelp": "Nevoi cu intenții",
     "tookPartIn": "Intenții în nevoile altora",
-    "historyLabel": "Istoric participare",
-    "given": "A dat · {{n}}",
-    "received": "A primit · {{n}}",
     "projectDay": "Ziua proiectului"
-  },
-  "participationSummary": {
-    "title": "Participare până acum",
-    "gave": "Ați participat",
-    "received": "La nevoile dvs.",
-    "reportedCount": "Participări anunțate de tine: {{n}}",
-    "receivedCount": "Participări anunțate de alții: {{n}}",
-    "marked": "Pentru nevoile închise, autorii au marcat participarea ta ca primită ({{marked}} din {{reported}}). Oricine este autentificat poate vedea ambele numere în profilul tău."
   },
   "shake": {
     "title": "Potrivire prin scuturare",
@@ -1752,5 +1724,17 @@
       "top": "Înapoi sus",
       "end": "Linkuri către aplicație"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

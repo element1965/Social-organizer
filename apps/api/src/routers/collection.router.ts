@@ -417,7 +417,6 @@ export const collectionRouter = router({
     const collections = await ctx.db.collection.findMany({
       where: { creatorId: ctx.userId, status: { in: ['CLOSED', 'CANCELLED'] } },
       include: {
-        _count: { select: { obligations: true } },
         obligations: { where: { unsubscribedAt: null }, select: { amount: true } },
       },
       orderBy: { closedAt: 'desc' },
@@ -426,6 +425,7 @@ export const collectionRouter = router({
     return collections.map((col) => ({
       ...col,
       currentAmount: col.obligations.reduce((sum, o) => sum + o.amount, 0),
+      participantCount: col.obligations.length,
       obligations: undefined,
     }));
   }),

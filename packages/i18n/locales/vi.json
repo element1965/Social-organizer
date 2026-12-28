@@ -417,7 +417,13 @@
     },
     "sosAsk": "Bạn quen người tạo ngoài đời? Hãy gửi yêu cầu, và {{name}} sẽ xác nhận việc quen nhau.",
     "sosAskButton": "Gửi yêu cầu",
-    "sosAskUnavailable": "Hiện chưa thể gửi yêu cầu. Bạn vẫn có thể tham gia nhu cầu này mà không cần yêu cầu."
+    "sosAskUnavailable": "Hiện chưa thể gửi yêu cầu. Bạn vẫn có thể tham gia nhu cầu này mà không cần yêu cầu.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Điện thoại",
@@ -466,19 +472,9 @@
     "stakeNone": "Hiện tôi chưa tham gia được",
     "openTab": "Đang mở",
     "pastTab": "Trước đây",
-    "yourCollection": "Nhu cầu của bạn",
-    "participating": "Bạn đã báo sẽ tham gia",
     "once": "Khẩn cấp",
     "every28": "Định kỳ",
-    "newCycleUntil": "Chu kỳ mới đến {{date}}",
-    "cycleN": "Chu kỳ {{n}}",
-    "participantOne": "{{count}} người tham gia",
-    "participantFew": "{{count}} người tham gia",
-    "participantMany": "{{count}} người tham gia",
-    "noOpen": "Không có nhu cầu đang mở",
     "noPast": "Chưa có gì đã đóng",
-    "pastVia": "qua {{name}}",
-    "left": "Đã rút lại sự tham gia",
     "goalMissing": "Chưa đặt số tiền",
     "logoutByMethodEmail": "Bạn đã đăng nhập bằng {{method}} (<b/>). Có thể quay lại cùng cách hoặc bằng mã email.",
     "logoutByMethod": "Bạn đã đăng nhập bằng {{method}}. Có thể quay lại cùng cách.",
@@ -487,10 +483,7 @@
     "logoutGeneric": "Bạn có thể quay lại bằng cách đã dùng để đăng nhập.",
     "notifyChannel": "Kênh",
     "notifyTelegramNotLinked": "Kết nối Telegram trong «Tài khoản» để nhận tin ở đó.",
-    "stakeSaved": "Đã lưu",
-    "needCounts": "Đang mở: {{open}} · Trước đây: {{past}}",
-    "noOpenBody": "Nhu cầu của bạn và những nhu cầu bạn tham gia sẽ ở đây khi còn mở.",
-    "noPastBody": "Khi một nhu cầu đóng lại, nó chuyển về đây cùng các khoản tiền."
+    "stakeSaved": "Đã lưu"
   },
   "settings": {
     "title": "Cài đặt",
@@ -1235,9 +1228,7 @@
     "appOther": "Khác",
     "preview": "Trông như thế nào",
     "previewHide": "Ẩn ví dụ",
-    "previewCaption": "Nhu cầu trông như thế này trong mạng lưới",
-    "allLink": "Hoạt động · {{count}}",
-    "allLinkPlain": "Hoạt động"
+    "previewCaption": "Nhu cầu trông như thế này trong mạng lưới"
   },
   "path": {
     "title": "Sắp rồi: mọi người sắp biết về nhu cầu của bạn",
@@ -1448,13 +1439,10 @@
     "acquaintedHint": "Họ sẽ nhận một yêu cầu và xác nhận là quen nhau.",
     "requestSent": "Đã gửi yêu cầu",
     "openNeed": "Mở nhu cầu",
-    "shared": "Cùng tham gia",
-    "noShared": "Chưa có sự cùng tham gia",
     "moreContacts": "thêm {{count}}",
     "notInCircle": "Người này không ở trong mạng lưới của bạn",
     "deleted": "Tài khoản đã xóa",
     "contacts": "Liên hệ",
-    "helpedYou": "Tham gia vào nhu cầu của bạn",
     "pathLabel": "Đường cái bắt tay",
     "collectionAmount": "Mở nhu cầu · {{amount}}",
     "open": "Mở",
@@ -1463,16 +1451,11 @@
     "withdrawRequest": "Rút lại",
     "requestCooldown": "Đã rút lời mời. Bạn có thể gửi lời mời mới sau {{when}}.",
     "requestCooldownSoon": "Đã rút lời mời. Bạn có thể gửi lời mời mới sau một ngày.",
-    "factsTitle": "Tham gia",
-    "factsReported": "Số lần báo tham gia",
-    "factsMarked": "Tác giả đánh dấu đã nhận",
-    "factsNote": "Tính theo các Nhu cầu đã đóng. Dấu do tác giả của Nhu cầu đặt, Social Organizer không kiểm tra.",
     "prevPerson": "Người trước",
     "nextPerson": "Người tiếp theo",
     "badgeCircle": "trong mạng lưới",
     "badgeIntention": "dự định",
     "intentionIs": "Dự định: {{amount}}",
-    "noSharedBody": "Khi một trong hai người tham gia vào nhu cầu của người kia, lượt tham gia đó sẽ hiện ở đây.",
     "mute": "Tắt thông báo từ người này",
     "muteHint": "Hai bạn vẫn là người quen, nhưng bạn sẽ không còn nhận lời nhắc từ người này hay thông báo về nhu cầu của họ. Bạn có thể bật lại cả hai tại đây.",
     "muteHintFar": "Người này vẫn ở trong mạng lưới của bạn, nhưng bạn sẽ không còn nhận thông báo về nhu cầu mới hay yêu cầu kết nối của họ. Bạn có thể bật lại thông báo tại đây.",
@@ -1504,18 +1487,7 @@
     "needsOpen": "Đang mở",
     "needsWithHelp": "Nhu cầu đã có dự định",
     "tookPartIn": "Dự định trong nhu cầu của người khác",
-    "historyLabel": "Lịch sử tham gia",
-    "given": "Đã cho · {{n}}",
-    "received": "Đã nhận · {{n}}",
     "projectDay": "Ngày dự án"
-  },
-  "participationSummary": {
-    "title": "Tham gia đến nay",
-    "gave": "Bạn đã tham gia",
-    "received": "Vào nhu cầu của bạn",
-    "reportedCount": "Lượt bạn báo tham gia: {{n}}",
-    "receivedCount": "Lượt người khác báo tham gia: {{n}}",
-    "marked": "Với các Nhu cầu đã đóng, người báo Nhu cầu đã đánh dấu nhận được phần tham gia của bạn ({{marked}} trên {{reported}}). Bất kỳ ai đã đăng nhập đều có thể xem cả hai con số trên hồ sơ của bạn."
   },
   "shake": {
     "title": "Ghép đôi bằng cách lắc",
@@ -1720,5 +1692,17 @@
       "top": "Về đầu trang",
       "end": "Liên kết ứng dụng"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

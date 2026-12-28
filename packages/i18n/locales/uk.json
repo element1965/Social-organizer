@@ -432,7 +432,13 @@
     },
     "sosAsk": "Знайомі з автором особисто? Надішліть заявку, і {{name}} підтвердить знайомство.",
     "sosAskButton": "Надіслати заявку",
-    "sosAskUnavailable": "Зараз заявку надіслати не можна. Узяти участь у потребі можна і без неї."
+    "sosAskUnavailable": "Зараз заявку надіслати не можна. Узяти участь у потребі можна і без неї.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Телефон",
@@ -481,19 +487,9 @@
     "stakeNone": "Зараз не можу взяти участь",
     "openTab": "Відкриті",
     "pastTab": "Минулі",
-    "yourCollection": "Ваша потреба",
-    "participating": "Ви повідомили про участь",
     "once": "Екстрена",
     "every28": "Регулярна",
-    "newCycleUntil": "Новий цикл до {{date}}",
-    "cycleN": "Цикл {{n}}",
-    "participantOne": "{{count}} учасник",
-    "participantFew": "{{count}} учасники",
-    "participantMany": "{{count}} учасників",
-    "noOpen": "Відкритих потреб немає",
     "noPast": "Закритих поки немає",
-    "pastVia": "через {{name}}",
-    "left": "Участь відкликано",
     "goalMissing": "Суму не вказано",
     "logoutByMethodEmail": "Ви входили через {{method}} (<b/>). Повернутися можна так само або кодом на пошту.",
     "logoutByMethod": "Ви входили через {{method}}. Повернутися можна так само.",
@@ -502,10 +498,7 @@
     "logoutGeneric": "Повернутися можна тим самим способом, яким ви входили.",
     "notifyChannel": "Канал",
     "notifyTelegramNotLinked": "Підключіть Telegram у розділі «Акаунт», щоб отримувати повідомлення там.",
-    "stakeSaved": "Збережено",
-    "needCounts": "Відкриті: {{open}} · Минулі: {{past}}",
-    "noOpenBody": "Тут будуть ваші відкриті потреби й ті, у яких ви берете участь.",
-    "noPastBody": "Коли потребу закриють, вона перейде сюди разом із сумами."
+    "stakeSaved": "Збережено"
   },
   "settings": {
     "title": "Налаштування",
@@ -1262,9 +1255,7 @@
     "appOther": "Інший",
     "preview": "Як це виглядає",
     "previewHide": "Сховати приклад",
-    "previewCaption": "Так потреба виглядає в мережі",
-    "allLink": "Активність · {{count}}",
-    "allLinkPlain": "Активність"
+    "previewCaption": "Так потреба виглядає в мережі"
   },
   "path": {
     "title": "Ще трохи, і про потребу дізнаються",
@@ -1493,13 +1484,10 @@
     "acquaintedHint": "Людина отримає заявку і підтвердить, що ви знайомі.",
     "requestSent": "Заявку надіслано",
     "openNeed": "Відкрити потребу",
-    "shared": "Спільна участь",
-    "noShared": "Спільної участі поки немає",
     "moreContacts": "Ще {{count}}",
     "notInCircle": "Цієї людини немає у вашій мережі",
     "deleted": "Видалений акаунт",
     "contacts": "Контакти",
-    "helpedYou": "Участь у вашій потребі",
     "pathLabel": "Шлях рукостискань",
     "collectionAmount": "Відкрити потребу · {{amount}}",
     "open": "Відкрити",
@@ -1508,16 +1496,11 @@
     "withdrawRequest": "Відкликати",
     "requestCooldown": "Заявку відкликано. Нову можна надіслати після {{when}}.",
     "requestCooldownSoon": "Заявку відкликано. Нову можна надіслати через добу після відкликання.",
-    "factsTitle": "Участь",
-    "factsReported": "Повідомлень про участь",
-    "factsMarked": "Позначено авторами як отримане",
-    "factsNote": "За закритими потребами. Позначку ставить автор потреби, Social Organizer її не перевіряє.",
     "prevPerson": "Попередня людина",
     "nextPerson": "Наступна людина",
     "badgeCircle": "у мережі",
     "badgeIntention": "намір",
     "intentionIs": "Намір: {{amount}}",
-    "noSharedBody": "Коли хтось із вас візьме участь у потребі іншого, це з’явиться тут.",
     "mute": "Вимкнути сповіщення від цієї людини",
     "muteHint": "Ви залишитеся знайомими, але більше не отримуватимете нагадувань від цієї людини й сповіщень про її потреби. Знову ввімкнути їх можна тут.",
     "muteHintFar": "Ця людина залишиться у вашій мережі, але ви більше не отримуватимете сповіщень про її нові потреби й заявки на знайомство. Знову ввімкнути їх можна тут.",
@@ -1549,18 +1532,7 @@
     "needsOpen": "Відкрито зараз",
     "needsWithHelp": "Потреби з намірами",
     "tookPartIn": "Наміри в потребах інших",
-    "historyLabel": "Історія участі",
-    "given": "Участь · {{n}}",
-    "received": "Отримано · {{n}}",
     "projectDay": "День проєкту"
-  },
-  "participationSummary": {
-    "title": "Підсумок участі",
-    "gave": "Ви брали участь",
-    "received": "У ваших потребах",
-    "reportedCount": "Ви повідомили про участь: {{n}}",
-    "receivedCount": "Інші повідомили про участь: {{n}}",
-    "marked": "За закритими потребами автори позначили отримання за вашими повідомленнями про участь ({{marked}} із {{reported}}). Обидва числа у вашому профілі бачить кожен, хто ввійшов у застосунок."
   },
   "shake": {
     "title": "Збіг за струсом",
@@ -1768,5 +1740,17 @@
       "top": "На початок",
       "end": "Посилання на застосунок"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

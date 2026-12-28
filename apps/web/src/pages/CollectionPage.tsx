@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { formatUnbrokenNumber, MAX_CHAT_LINK_LENGTH, MIN_COLLECTION_AMOUNT, MIN_OBLIGATION_AMOUNT, REGULAR_CYCLE_DAYS } from '@so/shared';
 import { IconClock, IconPen, IconQr, IconShare } from '../components/collection/icons';
 import { MyParticipationCard, NeedSummaryCard } from '../components/collection/NeedCards';
+import { NeedCourse } from '../components/collection/NeedCourse';
 import { PreviousCycles } from '../components/collection/PreviousCycles';
 import { ParticipantList, type ParticipantRow } from '../components/collection/ParticipantList';
 import { MarkableParticipantList } from '../components/collection/PaidMarks';
@@ -129,6 +130,9 @@ function CollectionScreen({ id }: { id: string | undefined }) {
     if (!id) return;
     utils.collection.getById.invalidate({ id });
     utils.collection.myActive.invalidate();
+    utils.collection.myHistory.invalidate();
+    utils.collection.course.invalidate({ id });
+    utils.history.invalidate();
     // All, not only mounted queries: the Circle is not mounted here, and must not show a stale impulse on return
     utils.collection.myParticipating.invalidate(undefined, { refetchType: 'all' });
     // Joining decides the request: the navigation badge drops at once
@@ -296,8 +300,9 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const stageDone = Number(hasGoal) + (closed ? 2 : owner || myObl ? 1 : 0);
   const showCloseNote = !owner && !closed && !needsConfirm && !goalMet && hasGoal;
 
+  // The author's closed Needs are listed on the Need tab, the ones a person took part in under Activity
   const back = originBack ?? (closed
-    ? { label: t('collection.pastCrumb'), to: '/me/history' }
+    ? owner ? { label: t('nav.ask'), to: '/ask' } : { label: t('collection.pastCrumb'), to: '/me/history' }
     : owner && !justCreated
       ? { label: t('nav.profile'), to: '/me' }
       : circleBack);
@@ -438,6 +443,38 @@ function CollectionScreen({ id }: { id: string | undefined }) {
     setGoalError('');
     updateGoal.mutate({ id: data.id, amount, inputCurrency: 'USD' });
   };
+
+  // The author's chat link: replaced while the Need is open, and on a closed Need also removed or put back
+  const chatEditor = chatEditing ? (
+    <>
+      <Input
+        label={t('collection.chatLabel')}
+        value={chatValue}
+        error={chatError || serverFieldError(updateChat.error, 'chatLink', t('ask.chatInvalid'))}
+        inputMode="url"
+        dir="ltr"
+        autoCapitalize="none"
+        onChange={(event) => { setChatValue(event.target.value); setChatError(''); updateChat.reset(); }}
+      />
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Button variant="secondary" className="w-full" onClick={() => setChatEditing(false)}>{t('common.cancel')}</Button>
+        <Button className="w-full" loading={updateChat.isPending} onClick={saveChat}>{t('collection.saveAmount')}</Button>
+      </div>
+      <ActionError error={actionErrorBesides(updateChat.error, 'chatLink')} />
+    </>
+  ) : (
+    <button
+      type="button"
+      className="so-focus flex w-full items-center gap-3 rounded-lg bg-canvas px-3.5 py-3 text-start"
+      onClick={() => { setChatValue(chatLink); setChatError(''); updateChat.reset(); setChatEditing(true); }}
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block text-micro font-semibold text-ink-muted">{t('collection.chatLabel')}</span>
+        <span className="block truncate text-body-s font-extrabold">{chatLink ? shortUrl(chatLink) : t('ask.chatPlaceholder')}</span>
+      </span>
+      <IconPen className="h-5 w-5 shrink-0 text-care" />
+    </button>
+  );
 
   const sosUrl = buildSosInviteUrl(data.id);
   const withdrawAction = showDecline ? (
@@ -654,36 +691,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
               <p className="mt-1 text-body-s font-semibold text-ink-muted">{t('collection.created.body')}</p>
             </div>
           ) : null}
-          {chatEditing ? (
-            <>
-              <Input
-                label={t('collection.chatLabel')}
-                value={chatValue}
-                error={chatError || serverFieldError(updateChat.error, 'chatLink', t('ask.chatInvalid'))}
-                inputMode="url"
-                dir="ltr"
-                autoCapitalize="none"
-                onChange={(event) => { setChatValue(event.target.value); setChatError(''); updateChat.reset(); }}
-              />
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <Button variant="secondary" className="w-full" onClick={() => setChatEditing(false)}>{t('common.cancel')}</Button>
-                <Button className="w-full" loading={updateChat.isPending} onClick={saveChat}>{t('collection.saveAmount')}</Button>
-              </div>
-              <ActionError error={actionErrorBesides(updateChat.error, 'chatLink')} />
-            </>
-          ) : (
-            <button
-              type="button"
-              className="so-focus flex w-full items-center gap-3 rounded-lg bg-canvas px-3.5 py-3 text-start"
-              onClick={() => { setChatValue(chatLink); setChatError(''); updateChat.reset(); setChatEditing(true); }}
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block text-micro font-semibold text-ink-muted">{t('collection.chatLabel')}</span>
-                <span className="block truncate text-body-s font-extrabold">{shortUrl(chatLink)}</span>
-              </span>
-              <IconPen className="h-5 w-5 shrink-0 text-care" />
-            </button>
-          )}
+          {chatEditor}
           {/* The share button may shrink (minmax(0,1fr)) and carries the short label, so the QR button always keeps its 56 px */}
           <div className="mt-3 grid grid-cols-[minmax(0,1fr)_56px] gap-2.5">
             <Button className="w-full min-w-0" icon={<IconShare />} aria-label={t('collection.share')} onClick={share}>
@@ -695,6 +703,29 @@ function CollectionScreen({ id }: { id: string | undefined }) {
           </div>
           <MessengerButtons className="mt-2.5" text={shareText} urlFor={() => buildSosInviteUrl(data.id)} />
           <p className="mt-3 text-label font-semibold text-ink-muted">{t('collection.publicWarning')}</p>
+        </Card>
+      ) : null}
+
+      {closed ? <NeedCourse collectionId={data.id} /> : null}
+
+      {owner && closed ? (
+        <Card className="mt-3">
+          {chatEditor}
+          {chatLink && !chatEditing ? (
+            <>
+              <Button
+                variant="text"
+                className="mt-1 min-h-11 px-0"
+                loading={updateChat.isPending}
+                disabled={offline}
+                onClick={() => updateChat.mutate({ id: data.id, chatLink: null })}
+              >
+                {t('collection.chatRemove')}
+              </Button>
+              <p className="text-label font-semibold text-ink-muted">{t('collection.chatRemoveHint')}</p>
+              <ActionError error={updateChat.error} />
+            </>
+          ) : null}
         </Card>
       ) : null}
 

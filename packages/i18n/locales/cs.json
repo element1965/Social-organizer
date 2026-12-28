@@ -432,7 +432,13 @@
     },
     "sosAsk": "Znáte autora osobně? Pošlete žádost a {{name}} známost potvrdí.",
     "sosAskButton": "Poslat žádost",
-    "sosAskUnavailable": "Žádost teď poslat nelze. Do potřeby se můžete zapojit i bez ní."
+    "sosAskUnavailable": "Žádost teď poslat nelze. Do potřeby se můžete zapojit i bez ní.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Telefon",
@@ -481,19 +487,9 @@
     "stakeNone": "Teď se nemůžu zapojit",
     "openTab": "Otevřené",
     "pastTab": "Minulé",
-    "yourCollection": "Vaše potřeba",
-    "participating": "Oznámili jste svou účast",
     "once": "Naléhavá",
     "every28": "Pravidelná",
-    "newCycleUntil": "Nový cyklus do {{date}}",
-    "cycleN": "Cyklus {{n}}",
-    "participantOne": "{{count}} účastník",
-    "participantFew": "{{count}} účastníci",
-    "participantMany": "{{count}} účastníků",
-    "noOpen": "Žádné otevřené potřeby",
     "noPast": "Zatím nic uzavřeného",
-    "pastVia": "přes {{name}}",
-    "left": "Účast odvolána",
     "goalMissing": "Částka není uvedena",
     "logoutByMethodEmail": "Přihlásili jste se přes {{method}} (<b/>). Vrátit se můžete stejně, nebo kódem z e-mailu.",
     "logoutByMethod": "Přihlásili jste se přes {{method}}. Vrátit se můžete stejně.",
@@ -502,10 +498,7 @@
     "logoutGeneric": "Vrátit se můžete stejným způsobem, jakým jste se přihlásili.",
     "notifyChannel": "Kanál",
     "notifyTelegramNotLinked": "Propojte Telegram v části „Účet“, aby vám tam chodily zprávy.",
-    "stakeSaved": "Uloženo",
-    "needCounts": "Otevřené: {{open}} · Minulé: {{past}}",
-    "noOpenBody": "Tady budou vaše otevřené potřeby a ty, kterých se účastníte.",
-    "noPastBody": "Když se potřeba uzavře, přesune se sem i s částkami."
+    "stakeSaved": "Uloženo"
   },
   "settings": {
     "title": "Nastavení",
@@ -1262,9 +1255,7 @@
     "appOther": "Jiný",
     "preview": "Jak to vypadá",
     "previewHide": "Skrýt ukázku",
-    "previewCaption": "Takhle vypadá potřeba v síti",
-    "allLink": "Aktivita · {{count}}",
-    "allLinkPlain": "Aktivita"
+    "previewCaption": "Takhle vypadá potřeba v síti"
   },
   "path": {
     "title": "Už jen kousek a o vaší potřebě se lidé dozvědí",
@@ -1493,13 +1484,10 @@
     "acquaintedHint": "Dostane žádost a potvrdí, že se znáte.",
     "requestSent": "Žádost odeslána",
     "openNeed": "Otevřít potřebu",
-    "shared": "Společná účast",
-    "noShared": "Zatím žádná společná účast",
     "moreContacts": "ještě {{count}}",
     "notInCircle": "Tento člověk není ve vaší síti",
     "deleted": "Smazaný účet",
     "contacts": "Kontakty",
-    "helpedYou": "Účast ve vaší potřebě",
     "pathLabel": "Cesta podání ruky",
     "collectionAmount": "Otevřít potřebu · {{amount}}",
     "open": "Otevřít",
@@ -1508,16 +1496,11 @@
     "withdrawRequest": "Zrušit",
     "requestCooldown": "Žádost zrušena. Novou lze poslat po {{when}}.",
     "requestCooldownSoon": "Žádost zrušena. Novou lze poslat den poté.",
-    "factsTitle": "Účast",
-    "factsReported": "Hlášení o účasti",
-    "factsMarked": "Autory označeno jako přijaté",
-    "factsNote": "U uzavřených potřeb. Značku nastavuje autor potřeby, Social Organizer ji neověřuje.",
     "prevPerson": "Předchozí osoba",
     "nextPerson": "Další osoba",
     "badgeCircle": "v síti",
     "badgeIntention": "záměr",
     "intentionIs": "Záměr: {{amount}}",
-    "noSharedBody": "Když se jeden z vás zapojí do potřeby druhého, objeví se to tady.",
     "mute": "Ztlumit tohoto člověka",
     "muteHint": "Zůstanete známými, ale připomínky od tohoto člověka ani oznámení o jeho potřebách už vám chodit nebudou. Tady je můžete znovu zapnout.",
     "muteHintFar": "Tento člověk zůstane ve vaší síti, ale oznámení o jeho nových potřebách ani o jeho žádostech o propojení už vám chodit nebudou. Tady je můžete znovu zapnout.",
@@ -1549,18 +1532,7 @@
     "needsOpen": "Nyní otevřené",
     "needsWithHelp": "Potřeby se záměry",
     "tookPartIn": "Záměry v potřebách ostatních",
-    "historyLabel": "Historie účasti",
-    "given": "Účast · {{n}}",
-    "received": "Přijato · {{n}}",
     "projectDay": "Den projektu"
-  },
-  "participationSummary": {
-    "title": "Účast zatím",
-    "gave": "Zúčastnili jste se",
-    "received": "Ve vašich potřebách",
-    "reportedCount": "Vámi oznámené účasti: {{n}}",
-    "receivedCount": "Účasti oznámené ostatními: {{n}}",
-    "marked": "U uzavřených potřeb jejich autoři potvrdili přijetí vaší účasti ({{marked}} z {{reported}}). Oba počty na vašem profilu vidí každý přihlášený uživatel."
   },
   "shake": {
     "title": "Shoda protřepáním",
@@ -1768,5 +1740,17 @@
       "top": "Zpět nahoru",
       "end": "Odkazy na aplikaci"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

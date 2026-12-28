@@ -417,7 +417,13 @@
     },
     "sosAsk": "当面认识发起人吗？发送申请，{{name}} 就会确认相识。",
     "sosAskButton": "发送申请",
-    "sosAskUnavailable": "现在无法发送申请。不发申请也可以参与这项需求。"
+    "sosAskUnavailable": "现在无法发送申请。不发申请也可以参与这项需求。",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "电话",
@@ -466,19 +472,9 @@
     "stakeNone": "我现在无法参与",
     "openTab": "进行中",
     "pastTab": "过往",
-    "yourCollection": "你的需求",
-    "participating": "你已报告参与",
     "once": "紧急",
     "every28": "定期",
-    "newCycleUntil": "新一轮至 {{date}}",
-    "cycleN": "第{{n}}轮",
-    "participantOne": "{{count}} 人参与",
-    "participantFew": "{{count}} 人参与",
-    "participantMany": "{{count}} 人参与",
-    "noOpen": "没有进行中的需求",
     "noPast": "还没有已关闭的",
-    "pastVia": "经由 {{name}}",
-    "left": "已撤回参与",
     "goalMissing": "未设置金额",
     "logoutByMethodEmail": "你通过 {{method}}（<b/>）登录。可以用同样方式回来，或用邮箱验证码。",
     "logoutByMethod": "你通过 {{method}} 登录。请用同样方式回来。",
@@ -487,10 +483,7 @@
     "logoutGeneric": "你可以用当初登录的方式回来。",
     "notifyChannel": "渠道",
     "notifyTelegramNotLinked": "在“账号”里连接 Telegram，以便在那里接收消息。",
-    "stakeSaved": "已保存",
-    "needCounts": "进行中: {{open}} · 过往: {{past}}",
-    "noOpenBody": "你的需求和你参与的需求在进行期间都会在这里。",
-    "noPastBody": "需求关闭后会连同金额移到这里。"
+    "stakeSaved": "已保存"
   },
   "settings": {
     "title": "设置",
@@ -1235,9 +1228,7 @@
     "appOther": "其他",
     "preview": "看起来是什么样",
     "previewHide": "隐藏示例",
-    "previewCaption": "需求在网络中是这样显示的",
-    "allLink": "活动 · {{count}}",
-    "allLinkPlain": "活动"
+    "previewCaption": "需求在网络中是这样显示的"
   },
   "path": {
     "title": "就快了：很快人们就会得知你的需求",
@@ -1448,13 +1439,10 @@
     "acquaintedHint": "对方会收到申请，并确认你们认识。",
     "requestSent": "申请已发送",
     "openNeed": "打开需求",
-    "shared": "共同参与",
-    "noShared": "还没有共同参与",
     "moreContacts": "还有 {{count}} 个",
     "notInCircle": "此人不在你的网络中",
     "deleted": "已删除的账号",
     "contacts": "联系方式",
-    "helpedYou": "对你的需求的参与",
     "pathLabel": "握手路径",
     "collectionAmount": "打开需求 · {{amount}}",
     "open": "打开",
@@ -1463,16 +1451,11 @@
     "withdrawRequest": "撤回",
     "requestCooldown": "已撤回申请。{{when}} 之后可以重新发送。",
     "requestCooldownSoon": "已撤回申请。一天后可以重新发送。",
-    "factsTitle": "参与",
-    "factsReported": "参与告知数",
-    "factsMarked": "作者标记为已收到",
-    "factsNote": "针对已关闭的需求。标记由需求的作者设置，Social Organizer 不核实。",
     "prevPerson": "上一位",
     "nextPerson": "下一位",
     "badgeCircle": "在网络中",
     "badgeIntention": "意向",
     "intentionIs": "意向：{{amount}}",
-    "noSharedBody": "当你们中的一人参与对方的需求时，这里会显示这次参与。",
     "mute": "将此人设为静音",
     "muteHint": "你们仍是熟人，但你不会再收到对方发来的提醒和对方的需求通知。你可以在这里重新开启这两项通知。",
     "muteHintFar": "此人仍在你的网络中，但你不会再收到有关对方新需求和连接申请的通知。你可以在这里重新开启通知。",
@@ -1504,18 +1487,7 @@
     "needsOpen": "当前开放",
     "needsWithHelp": "收到意向的需求",
     "tookPartIn": "在他人需求中的意向",
-    "historyLabel": "参与记录",
-    "given": "给予 · {{n}}",
-    "received": "收到 · {{n}}",
     "projectDay": "项目天数"
-  },
-  "participationSummary": {
-    "title": "参与总览",
-    "gave": "你参与了",
-    "received": "在你的需求中",
-    "reportedCount": "你报告的参与次数：{{n}}",
-    "receivedCount": "其他人报告的参与次数：{{n}}",
-    "marked": "在已关闭的需求中，发布者将你报告的参与标记为已收到（{{marked}} / {{reported}}）。任何已登录的人都可以在你的个人资料中看到这两个数字。"
   },
   "shake": {
     "title": "摇一摇配对",
@@ -1720,5 +1692,17 @@
       "top": "回到顶部",
       "end": "前往应用链接"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

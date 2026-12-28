@@ -422,7 +422,13 @@
     },
     "sosAsk": "Yazarı şahsen tanıyor musunuz? Bir istek gönderin, {{name}} tanışıklığı onaylasın.",
     "sosAskButton": "İstek gönder",
-    "sosAskUnavailable": "Şu anda istek gönderilemiyor. İhtiyaca istek göndermeden de katılabilirsiniz."
+    "sosAskUnavailable": "Şu anda istek gönderilemiyor. İhtiyaca istek göndermeden de katılabilirsiniz.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Telefon",
@@ -471,19 +477,9 @@
     "stakeNone": "Şu anda katılamıyorum",
     "openTab": "Açık",
     "pastTab": "Geçmiş",
-    "yourCollection": "İhtiyacınız",
-    "participating": "Katılımınızı bildirdiniz",
     "once": "Acil",
     "every28": "Düzenli",
-    "newCycleUntil": "Yeni döngü {{date}} tarihine kadar",
-    "cycleN": "Döngü {{n}}",
-    "participantOne": "{{count}} katılımcı",
-    "participantFew": "{{count}} katılımcı",
-    "participantMany": "{{count}} katılımcı",
-    "noOpen": "Açık ihtiyaç yok",
     "noPast": "Henüz kapanan yok",
-    "pastVia": "{{name}} üzerinden",
-    "left": "Katılım geri çekildi",
     "goalMissing": "Tutar belirtilmedi",
     "logoutByMethodEmail": "{{method}} ile giriş yaptınız (<b/>). Aynı yolla veya e-posta koduyla dönebilirsiniz.",
     "logoutByMethod": "{{method}} ile giriş yaptınız. Aynı yolla dönebilirsiniz.",
@@ -492,10 +488,7 @@
     "logoutGeneric": "Giriş yaptığınız yolla dönebilirsiniz.",
     "notifyChannel": "Kanal",
     "notifyTelegramNotLinked": "İletilerin oraya gelmesi için Telegram'ı «Hesap» bölümünde bağlayın.",
-    "stakeSaved": "Kaydedildi",
-    "needCounts": "Açık: {{open}} · Geçmiş: {{past}}",
-    "noOpenBody": "İhtiyaçlarınız ve katıldığınız ihtiyaçlar açık oldukları sürece burada durur.",
-    "noPastBody": "Bir ihtiyaç kapandığında tutarlarıyla birlikte buraya taşınır."
+    "stakeSaved": "Kaydedildi"
   },
   "settings": {
     "title": "Ayarlar",
@@ -1244,9 +1237,7 @@
     "appOther": "Diğer",
     "preview": "Nasıl görünür",
     "previewHide": "Örneği gizle",
-    "previewCaption": "İhtiyaç ağda böyle görünür",
-    "allLink": "Etkinlik · {{count}}",
-    "allLinkPlain": "Etkinlik"
+    "previewCaption": "İhtiyaç ağda böyle görünür"
   },
   "path": {
     "title": "Az kaldı: ihtiyacınız yakında duyulacak",
@@ -1463,13 +1454,10 @@
     "acquaintedHint": "Kişi bir istek alır ve birbirinizi tanıdığınızı onaylar.",
     "requestSent": "İstek gönderildi",
     "openNeed": "İhtiyacı aç",
-    "shared": "Ortak katılım",
-    "noShared": "Henüz ortak katılım yok",
     "moreContacts": "{{count}} tane daha",
     "notInCircle": "Bu kişi ağınızda değil",
     "deleted": "Silinmiş hesap",
     "contacts": "İletişim",
-    "helpedYou": "İhtiyacınıza katılım",
     "pathLabel": "Tokalaşma yolu",
     "collectionAmount": "İhtiyacı aç · {{amount}}",
     "open": "Aç",
@@ -1478,16 +1466,11 @@
     "withdrawRequest": "Geri çek",
     "requestCooldown": "İstek geri çekildi. Yenisini {{when}} sonrasında gönderebilirsiniz.",
     "requestCooldownSoon": "İstek geri çekildi. Yenisini bir gün sonra gönderebilirsiniz.",
-    "factsTitle": "Katılım",
-    "factsReported": "Bildirilen katılım",
-    "factsMarked": "Yazarlarca alındı işaretlenen",
-    "factsNote": "Kapanan ihtiyaçlar için. İşareti ihtiyacın yazarı koyar, Social Organizer bunu doğrulamaz.",
     "prevPerson": "Önceki kişi",
     "nextPerson": "Sonraki kişi",
     "badgeCircle": "ağda",
     "badgeIntention": "niyet",
     "intentionIs": "Niyet: {{amount}}",
-    "noSharedBody": "Biriniz diğerinin ihtiyacına katıldığında, katılım burada görünür.",
     "mute": "Bu kişiyi sessize al",
     "muteHint": "Tanışıklığınız sürer ancak bu kişiden hatırlatma ve ihtiyaçları hakkında bildirim almazsınız. İkisini de buradan tekrar açabilirsiniz.",
     "muteHintFar": "Bu kişi ağınızda kalır ancak artık bu kişinin yeni ihtiyaçları veya bağlantı istekleri hakkında bildirim almazsınız. Bildirimleri buradan tekrar açabilirsiniz.",
@@ -1519,18 +1502,7 @@
     "needsOpen": "Şu an açık",
     "needsWithHelp": "Niyet alan ihtiyaçlar",
     "tookPartIn": "Başkalarının ihtiyaçlarındaki niyetler",
-    "historyLabel": "Katılım geçmişi",
-    "given": "Verdi · {{n}}",
-    "received": "Aldı · {{n}}",
     "projectDay": "Proje günü"
-  },
-  "participationSummary": {
-    "title": "Şimdiye kadarki katılım",
-    "gave": "Katıldınız",
-    "received": "İhtiyaçlarınıza",
-    "reportedCount": "Bildirdiğiniz Katılımlar: {{n}}",
-    "receivedCount": "Başkalarının bildirdiği Katılımlar: {{n}}",
-    "marked": "Kapanmış İhtiyaçlarda, İhtiyacı bildirenler Katılımınızı alındı olarak işaretledi ({{marked}} / {{reported}}). Oturum açan herkes profilinizde iki sayıyı da görebilir."
   },
   "shake": {
     "title": "Sallama eşleşmesi",
@@ -1736,5 +1708,17 @@
       "top": "Başa dön",
       "end": "Uygulama bağlantıları"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

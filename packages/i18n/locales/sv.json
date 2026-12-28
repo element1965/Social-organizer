@@ -422,7 +422,13 @@
     },
     "sosAsk": "Känner du skaparen personligen? Skicka en förfrågan, så bekräftar {{name}} bekantskapen.",
     "sosAskButton": "Skicka en förfrågan",
-    "sosAskUnavailable": "Du kan inte skicka en förfrågan just nu. Du kan delta i behovet ändå."
+    "sosAskUnavailable": "Du kan inte skicka en förfrågan just nu. Du kan delta i behovet ändå.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Telefon",
@@ -471,19 +477,9 @@
     "stakeNone": "Jag kan inte delta just nu",
     "openTab": "Öppna",
     "pastTab": "Tidigare",
-    "yourCollection": "Ditt behov",
-    "participating": "Du meddelade att du deltar",
     "once": "Akut",
     "every28": "Regelbunden",
-    "newCycleUntil": "Ny cykel till {{date}}",
-    "cycleN": "Cykel {{n}}",
-    "participantOne": "{{count}} deltagare",
-    "participantFew": "{{count}} deltagare",
-    "participantMany": "{{count}} deltagare",
-    "noOpen": "Inga öppna behov",
     "noPast": "Inget stängt ännu",
-    "pastVia": "via {{name}}",
-    "left": "Deltagande indraget",
     "goalMissing": "Inget belopp angivet",
     "logoutByMethodEmail": "Du loggade in med {{method}} (<b/>). Du kan komma tillbaka på samma sätt eller med en kod till e-posten.",
     "logoutByMethod": "Du loggade in med {{method}}. Du kan komma tillbaka på samma sätt.",
@@ -492,10 +488,7 @@
     "logoutGeneric": "Du kan komma tillbaka på samma sätt som du loggade in.",
     "notifyChannel": "Kanal",
     "notifyTelegramNotLinked": "Anslut Telegram under ”Konto” för att få meddelanden där.",
-    "stakeSaved": "Sparat",
-    "needCounts": "Öppna: {{open}} · Tidigare: {{past}}",
-    "noOpenBody": "Dina behov och behoven du deltar i finns här så länge de är öppna.",
-    "noPastBody": "När ett behov stängs flyttar det hit med sina belopp."
+    "stakeSaved": "Sparat"
   },
   "settings": {
     "title": "Inställningar",
@@ -1244,9 +1237,7 @@
     "appOther": "Annan",
     "preview": "Så ser det ut",
     "previewHide": "Dölj exemplet",
-    "previewCaption": "Så här ser ett behov ut i nätverket",
-    "allLink": "Aktivitet · {{count}}",
-    "allLinkPlain": "Aktivitet"
+    "previewCaption": "Så här ser ett behov ut i nätverket"
   },
   "path": {
     "title": "Snart får folk veta om ditt behov",
@@ -1463,13 +1454,10 @@
     "acquaintedHint": "Hen får en förfrågan och bekräftar att ni känner varandra.",
     "requestSent": "Förfrågan skickad",
     "openNeed": "Öppna behovet",
-    "shared": "Gemensamt deltagande",
-    "noShared": "Inget gemensamt deltagande ännu",
     "moreContacts": "{{count}} till",
     "notInCircle": "Den här personen finns inte i ditt nätverk",
     "deleted": "Raderat konto",
     "contacts": "Kontakter",
-    "helpedYou": "Deltagande i ditt behov",
     "pathLabel": "Handslagsväg",
     "collectionAmount": "Öppna behovet · {{amount}}",
     "open": "Öppna",
@@ -1478,16 +1466,11 @@
     "withdrawRequest": "Dra tillbaka",
     "requestCooldown": "Förfrågan återkallad. Du kan skicka en ny efter {{when}}.",
     "requestCooldownSoon": "Förfrågan återkallad. Du kan skicka en ny efter ett dygn.",
-    "factsTitle": "Deltagande",
-    "factsReported": "Anmält deltagande",
-    "factsMarked": "Markerat som mottaget av författare",
-    "factsNote": "För stängda behov. Markeringen sätts av behovets författare, Social Organizer kontrollerar den inte.",
     "prevPerson": "Föregående person",
     "nextPerson": "Nästa person",
     "badgeCircle": "i nätverket",
     "badgeIntention": "avsikt",
     "intentionIs": "Avsikt: {{amount}}",
-    "noSharedBody": "När en av er deltar i den andras behov visas det här.",
     "mute": "Tysta den här personen",
     "muteHint": "Ni är fortfarande bekanta, men du får inte längre påminnelser från den här personen eller aviseringar om personens behov. Du kan slå på båda igen här.",
     "muteHintFar": "Personen finns kvar i ditt nätverk, men du får inte längre aviseringar om personens nya behov eller anslutningsförfrågningar. Du kan slå på aviseringarna igen här.",
@@ -1519,18 +1502,7 @@
     "needsOpen": "Öppna nu",
     "needsWithHelp": "Behov med avsikter",
     "tookPartIn": "Avsikter i andras behov",
-    "historyLabel": "Deltagandehistorik",
-    "given": "Gav · {{n}}",
-    "received": "Fick · {{n}}",
     "projectDay": "Projektdag"
-  },
-  "participationSummary": {
-    "title": "Deltagande hittills",
-    "gave": "Du deltog",
-    "received": "I dina behov",
-    "reportedCount": "Deltaganden du har meddelat: {{n}}",
-    "receivedCount": "Deltaganden andra har meddelat: {{n}}",
-    "marked": "För avslutade behov markerade de som anmälde behoven ditt deltagande som mottaget ({{marked}} av {{reported}}). Alla som är inloggade kan se båda antalen på din profil."
   },
   "shake": {
     "title": "Skakträff",
@@ -1736,5 +1708,17 @@
       "top": "Till toppen",
       "end": "Länkar till appen"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

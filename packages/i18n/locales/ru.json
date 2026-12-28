@@ -432,7 +432,13 @@
     "created": {
       "title": "Потребность отправлена",
       "body": "О ней узнают люди из вашей сети по рукопожатиям, начиная с ближних: до одного человека на каждый доллар суммы. Отправьте ссылку знакомым: открыть её можно и без приложения."
-    }
+    },
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Телефон",
@@ -481,19 +487,9 @@
     "stakeNone": "Сейчас не могу",
     "openTab": "Открытые",
     "pastTab": "Прошлые",
-    "yourCollection": "Ваша потребность",
-    "participating": "Вы сообщили об участии",
     "once": "Экстренная",
     "every28": "Регулярная",
-    "newCycleUntil": "Новый цикл до {{date}}",
-    "cycleN": "Цикл {{n}}",
-    "participantOne": "{{count}} участник",
-    "participantFew": "{{count}} участника",
-    "participantMany": "{{count}} участников",
-    "noOpen": "Открытых потребностей нет",
     "noPast": "Закрытых пока нет",
-    "pastVia": "через {{name}}",
-    "left": "Участие отозвано",
     "goalMissing": "Сумма не указана",
     "logoutByMethodEmail": "Вы входили через {{method}} (<b/>). Вернуться можно так же или кодом на почту.",
     "logoutByMethod": "Вы входили через {{method}}. Вернуться можно так же.",
@@ -502,10 +498,7 @@
     "logoutGeneric": "Вернуться можно тем же способом, которым вы входили.",
     "notifyChannel": "Канал",
     "notifyTelegramNotLinked": "Подключите Telegram в разделе «Аккаунт», чтобы получать сообщения там.",
-    "stakeSaved": "Сохранено",
-    "needCounts": "Открытые: {{open}} · Прошлые: {{past}}",
-    "noOpenBody": "Здесь будут ваши открытые потребности и те, в которых вы участвуете.",
-    "noPastBody": "Когда потребность закроется, она перейдёт сюда вместе с суммами."
+    "stakeSaved": "Сохранено"
   },
   "settings": {
     "title": "Настройки",
@@ -1262,9 +1255,7 @@
     "appOther": "Другой",
     "preview": "Как это выглядит",
     "previewHide": "Скрыть пример",
-    "previewCaption": "Так потребность выглядит в сети",
-    "allLink": "Активность · {{count}}",
-    "allLinkPlain": "Активность"
+    "previewCaption": "Так потребность выглядит в сети"
   },
   "path": {
     "title": "Ещё немного, и о потребности узнают",
@@ -1493,13 +1484,10 @@
     "acquaintedHint": "Человек получит заявку и подтвердит, что вы знакомы.",
     "requestSent": "Заявка отправлена",
     "openNeed": "Открыть потребность",
-    "shared": "Общее участие",
-    "noShared": "Общего участия пока нет",
     "moreContacts": "Ещё {{count}}",
     "notInCircle": "Этого человека нет в вашей сети",
     "deleted": "Удалённый аккаунт",
     "contacts": "Контакты",
-    "helpedYou": "Участие в вашей потребности",
     "pathLabel": "Путь рукопожатий",
     "collectionAmount": "Открыть потребность · {{amount}}",
     "open": "Открыть",
@@ -1510,16 +1498,11 @@
     "requestCooldownSoon": "Заявка отозвана. Новую можно отправить через сутки после отзыва.",
     "requestExpiredCooldown": "Заявку не подтвердили за 24 часа. Новую можно отправить после {{when}} или раньше по новой ссылке от этого человека.",
     "requestExpiredCooldownSoon": "Заявку не подтвердили за 24 часа. Новую можно отправить позже или по новой ссылке от этого человека.",
-    "factsTitle": "Участие",
-    "factsReported": "Сообщений об участии",
-    "factsMarked": "Отмечено авторами как полученное",
-    "factsNote": "По закрытым потребностям. Отметку ставит автор потребности, Social Organizer её не проверяет.",
     "prevPerson": "Предыдущий человек",
     "nextPerson": "Следующий человек",
     "badgeCircle": "в сети",
     "badgeIntention": "намерение",
     "intentionIs": "Намерение: {{amount}}",
-    "noSharedBody": "Когда один из вас поучаствует в потребности другого, это появится здесь.",
     "mute": "Отключить уведомления от этого человека",
     "muteHint": "Вы останетесь знакомы, но перестанете получать напоминания от этого человека и уведомления о его потребностях. Включить их снова можно здесь.",
     "muteHintFar": "Этот человек останется в вашей сети, но вы перестанете получать уведомления о его новых потребностях и заявках на знакомство. Включить их снова можно здесь.",
@@ -1549,18 +1532,7 @@
     "needsOpen": "Открыто сейчас",
     "needsWithHelp": "Потребности с намерениями",
     "tookPartIn": "Намерения в потребностях других",
-    "historyLabel": "История участия",
-    "given": "Участие · {{n}}",
-    "received": "Получено · {{n}}",
     "projectDay": "День проекта"
-  },
-  "participationSummary": {
-    "title": "Итог участия",
-    "gave": "Вы участвовали",
-    "received": "В ваших потребностях",
-    "reportedCount": "Вы сообщили об участии: {{n}}",
-    "receivedCount": "Другие сообщили об участии: {{n}}",
-    "marked": "Авторы закрытых потребностей отметили, что получили указанную вами сумму ({{marked}} из {{reported}}). Любой, кто вошёл в приложение, может увидеть оба числа в вашем профиле."
   },
   "shake": {
     "title": "Совпадение по встряске",
@@ -1768,5 +1740,17 @@
       "top": "В начало",
       "end": "К ссылкам на приложение"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

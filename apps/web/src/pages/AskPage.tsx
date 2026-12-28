@@ -5,6 +5,7 @@ import { LARGE_AMOUNT_WARNING, MAX_CHAT_LINK_LENGTH, MIN_COLLECTION_AMOUNT, NOTI
 import { IconChevron } from '../components/ui2/icons';
 import { amountIssue, chatLinkIssue, formatCount, parseWhole } from '../components/collection/text';
 import { Button } from '../components/ui2/Button';
+import { Group, Row } from '../components/ui2/Group';
 import { Input } from '../components/ui2/Input';
 import { Meter } from '../components/ui2/Meter';
 import { Screen } from '../components/ui2/Screen';
@@ -22,7 +23,7 @@ import { isAccountChanged } from '../hooks/accountScope';
 import { useOffline } from '../lib/connectivity';
 import { OfflineHint } from '../components/offline/OfflineNotice';
 import { PathToRequestSheet } from '../components/circle/PathToRequest';
-import { useNeedCounts } from '../components/profile/useNeedCounts';
+import { formatLongDate } from '../components/profile/dates';
 import { useAuth } from '../hooks/useAuth';
 import { clearAskDraft, readAskDraft, writeAskDraft, type AskDraft, type AskType } from '../lib/askDraft';
 
@@ -39,34 +40,38 @@ export function AskPage() {
       width="column"
       title={desktop ? t('ask.title') : undefined}
       back={desktop ? { label: t('nav.circle'), to: '/' } : undefined}
-      action={desktop ? <NeedsLink /> : undefined}
     >
       {desktop ? null : (
-        // On a narrow phone the link goes under the title: the title is never cut
-        <div className="flex flex-wrap items-center justify-between gap-x-3 pt-6">
-          <h1 className="max-w-full break-words text-h1 font-extrabold text-ink">{t('ask.title')}</h1>
-          <NeedsLink />
-        </div>
+        <h1 className="max-w-full break-words pt-6 text-h1 font-extrabold text-ink">{t('ask.title')}</h1>
       )}
       <AskBody key={userId} userId={userId} />
     </Screen>
   );
 }
 
-/** Compact link to the list of open and past Needs and the ones the person takes part in (/me/history). */
-function NeedsLink() {
-  const { t } = useTranslation();
-  const counts = useNeedCounts();
+/** The person's own closed Needs: their pages stay for good. Nothing while there are none. */
+function PastNeeds() {
+  const { t, i18n } = useTranslation();
+  const past = trpc.collection.myHistory.useQuery();
+  if (!past.data?.length) return null;
   return (
-    <Link
-      to="/me/history"
-      state={{ fromNeedTab: true }}
-      aria-label={t('profile.collections')}
-      className="so-focus inline-flex min-h-[44px] shrink-0 items-center gap-0.5 whitespace-nowrap text-body-s font-bold text-care"
-    >
-      {counts ? t('ask.allLink', { count: counts.open + counts.past }) : t('ask.allLinkPlain')}
-      <IconChevron className="h-[18px] w-[18px] shrink-0" />
-    </Link>
+    <Group title={t('profile.pastTab')} className="mt-6">
+      {past.data.map((need) => (
+        <Row
+          key={need.id}
+          title={t(need.type === 'REGULAR' ? 'ask.every28' : 'ask.once')}
+          subtitle={[
+            need.closedAt ? t('collection.closedOn', { date: formatLongDate(need.closedAt, i18n.language) }) : '',
+            t('collection.participantsCount', { count: need.participantCount }),
+          ].filter(Boolean).join(' · ')}
+          value={formatMoney(need.currentAmount)}
+          variant="value"
+          wrap
+          to={`/collection/${need.id}`}
+          state={{ needOrigin: 'ask' }}
+        />
+      ))}
+    </Group>
   );
 }
 
@@ -121,6 +126,7 @@ function AskBody({ userId }: { userId: string | null }) {
     return (
       <PathToRequestSheet open onClose={() => navigate('/')}>
         <AskPreview />
+        <PastNeeds />
       </PathToRequestSheet>
     );
   }
@@ -300,6 +306,7 @@ function AskBody({ userId }: { userId: string | null }) {
         </Button>
         {offline ? <OfflineHint /> : null}
       </form>}
+      <PastNeeds />
 
       <Sheet
         open={largeOpen && canPrepareNeed}

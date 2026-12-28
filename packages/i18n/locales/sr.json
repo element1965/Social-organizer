@@ -427,7 +427,13 @@
     },
     "sosAsk": "Лично познајете аутора? Пошаљите захтев и {{name}} ће потврдити познанство.",
     "sosAskButton": "Пошаљите захтев",
-    "sosAskUnavailable": "Захтев тренутно није могуће послати. У потреби можете да учествујете и без њега."
+    "sosAskUnavailable": "Захтев тренутно није могуће послати. У потреби можете да учествујете и без њега.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Телефон",
@@ -476,19 +482,9 @@
     "stakeNone": "Тренутно не могу да учествујем",
     "openTab": "Отворени",
     "pastTab": "Прошли",
-    "yourCollection": "Ваша потреба",
-    "participating": "Пријавили сте учешће",
     "once": "Хитна",
     "every28": "Редовна",
-    "newCycleUntil": "Нови циклус до {{date}}",
-    "cycleN": "Циклус {{n}}",
-    "participantOne": "{{count}} учесник",
-    "participantFew": "{{count}} учесника",
-    "participantMany": "{{count}} учесника",
-    "noOpen": "Нема отворених потреба",
     "noPast": "Још ништа није затворено",
-    "pastVia": "преко {{name}}",
-    "left": "Учешће повучено",
     "goalMissing": "Износ није наведен",
     "logoutByMethodEmail": "Пријавили сте се преко {{method}} (<b/>). Можете да се вратите на исти начин или кодом са е-поште.",
     "logoutByMethod": "Пријавили сте се преко {{method}}. Можете да се вратите на исти начин.",
@@ -497,10 +493,7 @@
     "logoutGeneric": "Можете да се вратите на исти начин на који сте се пријавили.",
     "notifyChannel": "Канал",
     "notifyTelegramNotLinked": "Повежите Telegram у „Налог“, да бисте тамо примали поруке.",
-    "stakeSaved": "Сачувано",
-    "needCounts": "Отворени: {{open}} · Прошли: {{past}}",
-    "noOpenBody": "Овде су ваше отворене потребе и оне у којима учествујете.",
-    "noPastBody": "Када се потреба затвори, прелази овде заједно са износима."
+    "stakeSaved": "Сачувано"
   },
   "settings": {
     "title": "Подешавања",
@@ -1253,9 +1246,7 @@
     "appOther": "Други",
     "preview": "Како то изгледа",
     "previewHide": "Сакријте пример",
-    "previewCaption": "Овако потреба изгледа у мрежи",
-    "allLink": "Активност · {{count}}",
-    "allLinkPlain": "Активност"
+    "previewCaption": "Овако потреба изгледа у мрежи"
   },
   "path": {
     "title": "Још мало, и сазнаће се о потреби",
@@ -1478,13 +1469,10 @@
     "acquaintedHint": "Особа ће добити захтев и потврдити да се познајете.",
     "requestSent": "Захтев је послат",
     "openNeed": "Отворите потребу",
-    "shared": "Заједничко учешће",
-    "noShared": "Заједничког учешћа још нема",
     "moreContacts": "још {{count}}",
     "notInCircle": "Ова особа није у вашој мрежи",
     "deleted": "Обрисан налог",
     "contacts": "Контакти",
-    "helpedYou": "Учешће у вашој потреби",
     "pathLabel": "Пут руковања",
     "collectionAmount": "Отворите потребу · {{amount}}",
     "open": "Отворите",
@@ -1493,16 +1481,11 @@
     "withdrawRequest": "Повуци",
     "requestCooldown": "Захтев повучен. Нови можете послати после {{when}}.",
     "requestCooldownSoon": "Захтев повучен. Нови можете послати дан касније.",
-    "factsTitle": "Учешће",
-    "factsReported": "Пријава о учешћу",
-    "factsMarked": "Аутори означили као примљено",
-    "factsNote": "За затворене потребе. Ознаку поставља аутор потребе, Social Organizer је не проверава.",
     "prevPerson": "Претходна особа",
     "nextPerson": "Следећа особа",
     "badgeCircle": "у мрежи",
     "badgeIntention": "намера",
     "intentionIs": "Намера: {{amount}}",
-    "noSharedBody": "Када једно од вас учествује у потреби другог, то ће се појавити овде.",
     "mute": "Утишајте ову особу",
     "muteHint": "Остајете познаници, али више нећете добијати подсетнике од ове особе ни обавештења о њеним потребама. Овде их можете поново укључити.",
     "muteHintFar": "Ова особа остаје у вашој мрежи, али више нећете добијати обавештења о њеним новим потребама ни о њеним захтевима за повезивање. Овде можете поново укључити обавештења.",
@@ -1534,18 +1517,7 @@
     "needsOpen": "Отворене сада",
     "needsWithHelp": "Потребе са намерама",
     "tookPartIn": "Намере у туђим потребама",
-    "historyLabel": "Историја учешћа",
-    "given": "Учешће · {{n}}",
-    "received": "Примљено · {{n}}",
     "projectDay": "Дан пројекта"
-  },
-  "participationSummary": {
-    "title": "Учешће до сада",
-    "gave": "Учествовали сте",
-    "received": "У вашим потребама",
-    "reportedCount": "Учешћа која сте пријавили: {{n}}",
-    "receivedCount": "Учешћа која су други пријавили: {{n}}",
-    "marked": "Код затворених потреба, аутори су означили да су примили ваше учешће ({{marked}} од {{reported}}). Свако ко је пријављен може да види оба броја на вашем профилу."
   },
   "shake": {
     "title": "Podudaranje tresenjem",
@@ -1752,5 +1724,17 @@
       "top": "На почетак",
       "end": "Линкови до апликације"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

@@ -422,7 +422,13 @@
     },
     "sosAsk": "Ken je de maker persoonlijk? Stuur een verzoek, dan bevestigt {{name}} de kennismaking.",
     "sosAskButton": "Verzoek sturen",
-    "sosAskUnavailable": "Een verzoek sturen kan nu niet. Je kunt ook zonder verzoek meedoen aan de behoefte."
+    "sosAskUnavailable": "Een verzoek sturen kan nu niet. Je kunt ook zonder verzoek meedoen aan de behoefte.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Telefoon",
@@ -471,19 +477,9 @@
     "stakeNone": "Ik kan nu niet meedoen",
     "openTab": "Open",
     "pastTab": "Eerder",
-    "yourCollection": "Je behoefte",
-    "participating": "Je hebt je deelname gemeld",
     "once": "Dringend",
     "every28": "Regelmatig",
-    "newCycleUntil": "Nieuwe cyclus tot {{date}}",
-    "cycleN": "Cyclus {{n}}",
-    "participantOne": "{{count}} deelnemer",
-    "participantFew": "{{count}} deelnemers",
-    "participantMany": "{{count}} deelnemers",
-    "noOpen": "Geen open behoeften",
     "noPast": "Nog niets gesloten",
-    "pastVia": "via {{name}}",
-    "left": "Deelname ingetrokken",
     "goalMissing": "Geen bedrag ingesteld",
     "logoutByMethodEmail": "Je logde in met {{method}} (<b/>). Kom op dezelfde manier terug, of met een e-mailcode.",
     "logoutByMethod": "Je logde in met {{method}}. Kom op dezelfde manier terug.",
@@ -492,10 +488,7 @@
     "logoutGeneric": "Je kunt terugkomen op de manier waarop je inlogde.",
     "notifyChannel": "Kanaal",
     "notifyTelegramNotLinked": "Koppel Telegram bij “Account” om berichten daar te krijgen.",
-    "stakeSaved": "Opgeslagen",
-    "needCounts": "Open: {{open}} · Eerder: {{past}}",
-    "noOpenBody": "Je behoeften en de behoeften waaraan je deelneemt staan hier zolang ze open zijn.",
-    "noPastBody": "Als een behoefte sluit, komt die hier met de bedragen."
+    "stakeSaved": "Opgeslagen"
   },
   "settings": {
     "title": "Instellingen",
@@ -1244,9 +1237,7 @@
     "appOther": "Anders",
     "preview": "Zo ziet het eruit",
     "previewHide": "Voorbeeld verbergen",
-    "previewCaption": "Zo ziet een behoefte eruit in het netwerk",
-    "allLink": "Activiteit · {{count}}",
-    "allLinkPlain": "Activiteit"
+    "previewCaption": "Zo ziet een behoefte eruit in het netwerk"
   },
   "path": {
     "title": "Bijna: straks hoort men van je behoefte",
@@ -1463,13 +1454,10 @@
     "acquaintedHint": "Die persoon krijgt een verzoek en bevestigt dat jullie elkaar kennen.",
     "requestSent": "Verzoek verstuurd",
     "openNeed": "Open de behoefte",
-    "shared": "Gezamenlijke deelname",
-    "noShared": "Nog geen gezamenlijke deelname",
     "moreContacts": "nog {{count}}",
     "notInCircle": "Deze persoon zit niet in je netwerk",
     "deleted": "Verwijderd account",
     "contacts": "Contacten",
-    "helpedYou": "Deelname aan je behoefte",
     "pathLabel": "Pad van handdrukken",
     "collectionAmount": "Open de behoefte · {{amount}}",
     "open": "Openen",
@@ -1478,16 +1466,11 @@
     "withdrawRequest": "Intrekken",
     "requestCooldown": "Verzoek ingetrokken. Een nieuw kan na {{when}}.",
     "requestCooldownSoon": "Verzoek ingetrokken. Een nieuw kan een dag later.",
-    "factsTitle": "Deelname",
-    "factsReported": "Gemelde deelname",
-    "factsMarked": "Door auteurs als ontvangen gemarkeerd",
-    "factsNote": "Voor gesloten Behoeften. De markering wordt gezet door de auteur van een Behoefte; Social Organizer controleert die niet.",
     "prevPerson": "Vorige persoon",
     "nextPerson": "Volgende persoon",
     "badgeCircle": "in het netwerk",
     "badgeIntention": "intentie",
     "intentionIs": "Intentie: {{amount}}",
-    "noSharedBody": "Als een van jullie deelneemt aan een behoefte van de ander, verschijnt dat hier.",
     "mute": "Deze persoon dempen",
     "muteHint": "Jullie blijven bekenden, maar je krijgt geen herinneringen van deze persoon of meldingen over diens behoeften meer. Je kunt beide hier weer aanzetten.",
     "muteHintFar": "Deze persoon blijft in je netwerk, maar je krijgt geen meldingen meer over diens nieuwe behoeften of verbindingsverzoeken. Je kunt de meldingen hier weer aanzetten.",
@@ -1519,18 +1502,7 @@
     "needsOpen": "Nu open",
     "needsWithHelp": "Behoeften met intenties",
     "tookPartIn": "Intenties in behoeften van anderen",
-    "historyLabel": "Deelnamegeschiedenis",
-    "given": "Gaf · {{n}}",
-    "received": "Ontving · {{n}}",
     "projectDay": "Projectdag"
-  },
-  "participationSummary": {
-    "title": "Deelname tot nu toe",
-    "gave": "U deed mee",
-    "received": "Aan uw behoeften",
-    "reportedCount": "Door jou gemelde deelnames: {{n}}",
-    "receivedCount": "Door anderen gemelde deelnames: {{n}}",
-    "marked": "Bij afgesloten behoeften hebben de melders je deelname als ontvangen gemarkeerd ({{marked}} van {{reported}}). Iedereen die is ingelogd kan beide aantallen op je profiel zien."
   },
   "shake": {
     "title": "Schudmatch",
@@ -1736,5 +1708,17 @@
       "top": "Terug naar boven",
       "end": "Links naar de app"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

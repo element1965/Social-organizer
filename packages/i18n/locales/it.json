@@ -427,7 +427,13 @@
     },
     "sosAsk": "Conosci l'autore di persona? Invia una richiesta e {{name}} confermerà la conoscenza.",
     "sosAskButton": "Invia una richiesta",
-    "sosAskUnavailable": "Ora non è possibile inviare una richiesta. Puoi partecipare al bisogno anche senza."
+    "sosAskUnavailable": "Ora non è possibile inviare una richiesta. Puoi partecipare al bisogno anche senza.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Telefono",
@@ -476,19 +482,9 @@
     "stakeNone": "Ora non posso partecipare",
     "openTab": "Aperte",
     "pastTab": "Passate",
-    "yourCollection": "Il tuo bisogno",
-    "participating": "Hai segnalato la tua partecipazione",
     "once": "Urgente",
     "every28": "Regolare",
-    "newCycleUntil": "Nuovo ciclo fino al {{date}}",
-    "cycleN": "Ciclo {{n}}",
-    "participantOne": "{{count}} partecipante",
-    "participantFew": "{{count}} partecipanti",
-    "participantMany": "{{count}} partecipanti",
-    "noOpen": "Nessun bisogno aperto",
     "noPast": "Ancora niente di chiuso",
-    "pastVia": "tramite {{name}}",
-    "left": "Partecipazione ritirata",
     "goalMissing": "Nessun importo indicato",
     "logoutByMethodEmail": "Hai fatto l'accesso con {{method}} (<b/>). Puoi tornare allo stesso modo o con un codice e-mail.",
     "logoutByMethod": "Hai fatto l'accesso con {{method}}. Puoi tornare allo stesso modo.",
@@ -497,10 +493,7 @@
     "logoutGeneric": "Puoi tornare allo stesso modo con cui hai fatto l'accesso.",
     "notifyChannel": "Canale",
     "notifyTelegramNotLinked": "Collega Telegram in «Account» per ricevere i messaggi lì.",
-    "stakeSaved": "Salvato",
-    "needCounts": "Aperte: {{open}} · Passate: {{past}}",
-    "noOpenBody": "Qui restano i tuoi bisogni e quelli a cui partecipi, finché sono aperti.",
-    "noPastBody": "Quando un bisogno si chiude, arriva qui con i suoi importi."
+    "stakeSaved": "Salvato"
   },
   "settings": {
     "title": "Impostazioni",
@@ -1253,9 +1246,7 @@
     "appOther": "Altro",
     "preview": "Come appare",
     "previewHide": "Nascondi l'esempio",
-    "previewCaption": "Ecco come appare un bisogno nella rete",
-    "allLink": "Attività · {{count}}",
-    "allLinkPlain": "Attività"
+    "previewCaption": "Ecco come appare un bisogno nella rete"
   },
   "path": {
     "title": "Ancora un po' e le persone verranno a sapere del tuo bisogno",
@@ -1478,13 +1469,10 @@
     "acquaintedHint": "Riceverà una richiesta e confermerà che vi conoscete.",
     "requestSent": "Richiesta inviata",
     "openNeed": "Apri il bisogno",
-    "shared": "Partecipazione insieme",
-    "noShared": "Ancora nessuna partecipazione insieme",
     "moreContacts": "Altri {{count}}",
     "notInCircle": "Questa persona non è nella tua rete",
     "deleted": "Account eliminato",
     "contacts": "Contatti",
-    "helpedYou": "Partecipazione al tuo bisogno",
     "pathLabel": "Percorso delle strette di mano",
     "collectionAmount": "Apri il bisogno · {{amount}}",
     "open": "Apri",
@@ -1493,16 +1481,11 @@
     "withdrawRequest": "Ritira",
     "requestCooldown": "Richiesta ritirata. Potrai inviarne una nuova dopo {{when}}.",
     "requestCooldownSoon": "Richiesta ritirata. Potrai inviarne una nuova dopo un giorno.",
-    "factsTitle": "Partecipazione",
-    "factsReported": "Partecipazioni comunicate",
-    "factsMarked": "Segnato come ricevuto dagli autori",
-    "factsNote": "Per i Bisogni chiusi. Il segno lo mette l'autore del Bisogno; Social Organizer non lo verifica.",
     "prevPerson": "Persona precedente",
     "nextPerson": "Persona successiva",
     "badgeCircle": "nella sua rete",
     "badgeIntention": "intenzione",
     "intentionIs": "Intenzione: {{amount}}",
-    "noSharedBody": "Quando una persona partecipa a un bisogno dell’altra, la partecipazione appare qui.",
     "mute": "Silenzia questa persona",
     "muteHint": "Restate in contatto, ma non riceverai più i promemoria di questa persona né le notifiche sui suoi bisogni. Puoi riattivarli qui.",
     "muteHintFar": "Questa persona resta nella tua rete, ma non riceverai più notifiche sui suoi nuovi bisogni o sulle sue richieste di connessione. Puoi riattivarle qui.",
@@ -1534,18 +1517,7 @@
     "needsOpen": "Aperti ora",
     "needsWithHelp": "Bisogni con intenzioni",
     "tookPartIn": "Intenzioni nei bisogni degli altri",
-    "historyLabel": "Cronologia partecipazione",
-    "given": "Ha dato · {{n}}",
-    "received": "Ha ricevuto · {{n}}",
     "projectDay": "Giorno del progetto"
-  },
-  "participationSummary": {
-    "title": "Partecipazione finora",
-    "gave": "Hai partecipato",
-    "received": "Ai tuoi bisogni",
-    "reportedCount": "Partecipazioni che hai segnalato: {{n}}",
-    "receivedCount": "Partecipazioni segnalate da altri: {{n}}",
-    "marked": "Per i bisogni chiusi, chi li ha segnalati ha indicato di aver ricevuto la tua partecipazione ({{marked}} su {{reported}}). Chiunque abbia effettuato l’accesso può vedere entrambi i numeri sul tuo profilo."
   },
   "shake": {
     "title": "Corrispondenza con scossa",
@@ -1752,5 +1724,17 @@
       "top": "Torna in alto",
       "end": "Link all’app"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

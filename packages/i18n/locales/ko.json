@@ -417,7 +417,13 @@
     },
     "sosAsk": "작성자를 직접 아나요? 신청을 보내면 {{name}} 님이 아는 사이를 확인해요.",
     "sosAskButton": "신청 보내기",
-    "sosAskUnavailable": "지금은 신청을 보낼 수 없어요. 신청 없이도 이 필요에 참여할 수 있어요."
+    "sosAskUnavailable": "지금은 신청을 보낼 수 없어요. 신청 없이도 이 필요에 참여할 수 있어요.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "전화번호",
@@ -466,19 +472,9 @@
     "stakeNone": "지금은 참여할 수 없어요",
     "openTab": "열린 필요",
     "pastTab": "지난 필요",
-    "yourCollection": "내 필요",
-    "participating": "참여를 알렸습니다",
     "once": "긴급",
     "every28": "정기",
-    "newCycleUntil": "{{date}}까지의 새 주기",
-    "cycleN": "{{n}}번째 주기",
-    "participantOne": "참여자 {{count}}명",
-    "participantFew": "참여자 {{count}}명",
-    "participantMany": "참여자 {{count}}명",
-    "noOpen": "열린 필요가 없어요",
     "noPast": "아직 종료된 것이 없어요",
-    "pastVia": "{{name}} 경유",
-    "left": "참여를 거뒀어요",
     "goalMissing": "금액이 없어요",
     "logoutByMethodEmail": "{{method}}(<b/>)로 로그인했어요. 같은 방법으로, 또는 이메일 코드로 다시 들어올 수 있어요.",
     "logoutByMethod": "{{method}}로 로그인했어요. 같은 방법으로 다시 들어올 수 있어요.",
@@ -487,10 +483,7 @@
     "logoutGeneric": "로그인했던 방법으로 다시 들어올 수 있어요.",
     "notifyChannel": "채널",
     "notifyTelegramNotLinked": "메시지를 받으려면 “계정”에서 Telegram을 연결해 주세요.",
-    "stakeSaved": "저장했어요",
-    "needCounts": "열린 필요: {{open}} · 지난 필요: {{past}}",
-    "noOpenBody": "내 필요와 내가 참여하는 필요가 열려 있는 동안 여기에 있어요.",
-    "noPastBody": "필요가 종료되면 금액과 함께 여기로 옮겨져요."
+    "stakeSaved": "저장했어요"
   },
   "settings": {
     "title": "설정",
@@ -1235,9 +1228,7 @@
     "appOther": "기타",
     "preview": "이렇게 보여요",
     "previewHide": "예시 숨기기",
-    "previewCaption": "네트워크에서 필요는 이렇게 보여요",
-    "allLink": "활동 · {{count}}",
-    "allLinkPlain": "활동"
+    "previewCaption": "네트워크에서 필요는 이렇게 보여요"
   },
   "path": {
     "title": "거의 다 왔어요. 곧 사람들이 내 필요를 알게 돼요",
@@ -1448,13 +1439,10 @@
     "acquaintedHint": "그 사람에게 신청이 가고, 아는 사이인지 확인해요.",
     "requestSent": "신청을 보냈어요",
     "openNeed": "필요 열기",
-    "shared": "함께한 참여",
-    "noShared": "아직 함께한 참여가 없어요",
     "moreContacts": "{{count}}개 더",
     "notInCircle": "이 사람은 내 네트워크에 없어요",
     "deleted": "삭제된 계정",
     "contacts": "연락처",
-    "helpedYou": "내 필요에 대한 참여",
     "pathLabel": "악수 경로",
     "collectionAmount": "필요 열기 · {{amount}}",
     "open": "열기",
@@ -1463,16 +1451,11 @@
     "withdrawRequest": "취소",
     "requestCooldown": "요청을 취소했습니다. {{when}} 이후에 다시 보낼 수 있습니다.",
     "requestCooldownSoon": "요청을 취소했습니다. 하루 뒤에 다시 보낼 수 있습니다.",
-    "factsTitle": "참여",
-    "factsReported": "알린 참여 수",
-    "factsMarked": "작성자가 받음으로 표시",
-    "factsNote": "닫힌 필요가 대상이에요. 표시는 필요의 작성자가 하며, Social Organizer는 확인하지 않아요.",
     "prevPerson": "이전 사람",
     "nextPerson": "다음 사람",
     "badgeCircle": "네트워크에 있음",
     "badgeIntention": "의향",
     "intentionIs": "의향: {{amount}}",
-    "noSharedBody": "두 사람 중 한 사람이 상대방의 필요에 참여하면 여기에 표시돼요.",
     "mute": "이 사람 알림 끄기",
     "muteHint": "아는 사이는 그대로지만 이 사람이 보내는 지인 초대 안내와 필요 알림은 더 이상 오지 않아요. 여기서 둘 다 다시 켤 수 있어요.",
     "muteHintFar": "이 사람은 내 네트워크에 그대로 남지만, 이 사람의 새로운 필요나 연결 요청에 대한 알림은 더 이상 오지 않아요. 여기서 알림을 다시 켤 수 있어요.",
@@ -1504,18 +1487,7 @@
     "needsOpen": "현재 진행 중",
     "needsWithHelp": "의향이 모인 필요",
     "tookPartIn": "다른 사람의 필요에 낸 의향",
-    "historyLabel": "참여 기록",
-    "given": "준 · {{n}}",
-    "received": "받은 · {{n}}",
     "projectDay": "프로젝트 일차"
-  },
-  "participationSummary": {
-    "title": "지금까지의 참여",
-    "gave": "내가 참여함",
-    "received": "내 필요에",
-    "reportedCount": "내가 알린 참여: {{n}}",
-    "receivedCount": "다른 사람이 알린 참여: {{n}}",
-    "marked": "종료된 필요에서는 작성자가 내 참여를 받았다고 표시했습니다({{marked}} / {{reported}}). 로그인한 사람은 누구나 내 프로필에서 두 건수를 볼 수 있습니다."
   },
   "shake": {
     "title": "흔들기 매칭",
@@ -1720,5 +1692,17 @@
       "top": "맨 위로",
       "end": "앱 링크로 이동"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

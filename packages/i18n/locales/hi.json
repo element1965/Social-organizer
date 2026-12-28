@@ -422,7 +422,13 @@
     },
     "sosAsk": "क्या आप लेखक को व्यक्तिगत रूप से जानते हैं? अनुरोध भेजें, और {{name}} जान-पहचान की पुष्टि करेंगे।",
     "sosAskButton": "अनुरोध भेजें",
-    "sosAskUnavailable": "अभी अनुरोध नहीं भेजा जा सकता। आप इसके बिना भी इस ज़रूरत में भाग ले सकते हैं।"
+    "sosAskUnavailable": "अभी अनुरोध नहीं भेजा जा सकता। आप इसके बिना भी इस ज़रूरत में भाग ले सकते हैं।",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "फ़ोन",
@@ -471,19 +477,9 @@
     "stakeNone": "अभी भागीदारी संभव नहीं",
     "openTab": "खुले",
     "pastTab": "पिछले",
-    "yourCollection": "आपकी ज़रूरत",
-    "participating": "आपने अपनी भागीदारी बताई",
     "once": "आपातकालीन",
     "every28": "नियमित",
-    "newCycleUntil": "{{date}} तक नया चक्र",
-    "cycleN": "चक्र {{n}}",
-    "participantOne": "{{count}} भागीदार",
-    "participantFew": "{{count}} भागीदार",
-    "participantMany": "{{count}} भागीदार",
-    "noOpen": "कोई खुली ज़रूरत नहीं",
     "noPast": "अभी कुछ बंद नहीं हुआ",
-    "pastVia": "{{name}} के ज़रिए",
-    "left": "भागीदारी वापस ली",
     "goalMissing": "राशि सेट नहीं",
     "logoutByMethodEmail": "आप {{method}} से साइन इन हुए थे (<b/>)। उसी तरह या ईमेल कोड से वापस आएँ।",
     "logoutByMethod": "आप {{method}} से साइन इन हुए थे। उसी तरह वापस आएँ।",
@@ -492,10 +488,7 @@
     "logoutGeneric": "जिस तरह आपने साइन इन किया था, उसी तरह वापस आ सकते हैं।",
     "notifyChannel": "चैनल",
     "notifyTelegramNotLinked": "संदेश वहाँ पाने के लिए “खाता” में Telegram जोड़ें।",
-    "stakeSaved": "सहेजा गया",
-    "needCounts": "खुले: {{open}} · पिछले: {{past}}",
-    "noOpenBody": "आपकी ज़रूरतें और आपकी भागीदारी वाली ज़रूरतें खुली रहने तक यहाँ रहती हैं।",
-    "noPastBody": "ज़रूरत बंद होने पर वह अपनी राशियों के साथ यहाँ आ जाती है।"
+    "stakeSaved": "सहेजा गया"
   },
   "settings": {
     "title": "सेटिंग्स",
@@ -1244,9 +1237,7 @@
     "appOther": "अन्य",
     "preview": "यह कैसा दिखता है",
     "previewHide": "उदाहरण छिपाएँ",
-    "previewCaption": "नेटवर्क में ज़रूरत ऐसी दिखती है",
-    "allLink": "गतिविधि · {{count}}",
-    "allLinkPlain": "गतिविधि"
+    "previewCaption": "नेटवर्क में ज़रूरत ऐसी दिखती है"
   },
   "path": {
     "title": "थोड़ा और, और लोग आपकी ज़रूरत के बारे में जानेंगे",
@@ -1463,13 +1454,10 @@
     "acquaintedHint": "उन्हें अनुरोध मिलेगा, और वे पुष्टि करेंगे कि आप एक-दूसरे को जानते हैं।",
     "requestSent": "अनुरोध भेज दिया",
     "openNeed": "ज़रूरत खोलें",
-    "shared": "साथ की भागीदारी",
-    "noShared": "अभी तक साथ की कोई भागीदारी नहीं",
     "moreContacts": "{{count}} और",
     "notInCircle": "यह व्यक्ति आपके नेटवर्क में नहीं है",
     "deleted": "हटाया गया खाता",
     "contacts": "संपर्क",
-    "helpedYou": "आपकी ज़रूरत में भागीदारी",
     "pathLabel": "हाथ मिलाने का रास्ता",
     "collectionAmount": "ज़रूरत खोलें · {{amount}}",
     "open": "खोलें",
@@ -1478,16 +1466,11 @@
     "withdrawRequest": "वापस लें",
     "requestCooldown": "अनुरोध वापस लिया गया। नया {{when}} के बाद भेज सकते हैं।",
     "requestCooldownSoon": "अनुरोध वापस लिया गया। नया एक दिन बाद भेज सकते हैं।",
-    "factsTitle": "भागीदारी",
-    "factsReported": "बताई गई भागीदारी",
-    "factsMarked": "लेखकों द्वारा मिला हुआ चिह्नित",
-    "factsNote": "बंद ज़रूरतों के लिए। चिह्न ज़रूरत का लेखक लगाता है; Social Organizer उसकी जाँच नहीं करता।",
     "prevPerson": "पिछला व्यक्ति",
     "nextPerson": "अगला व्यक्ति",
     "badgeCircle": "उनके नेटवर्क में",
     "badgeIntention": "इरादा",
     "intentionIs": "इरादा: {{amount}}",
-    "noSharedBody": "जब आप में से कोई एक दूसरे की ज़रूरत में भाग लेता है, तो वह भागीदारी यहाँ दिखती है।",
     "mute": "इस व्यक्ति को म्यूट करें",
     "muteHint": "जान-पहचान बनी रहेगी, लेकिन इस व्यक्ति के रिमाइंडर और इनकी ज़रूरतों की सूचनाएँ मिलना बंद हो जाएँगी। आप दोनों को यहीं फिर से चालू कर सकते हैं।",
     "muteHintFar": "यह व्यक्ति आपके नेटवर्क में रहेगा, लेकिन आपको इनकी नई ज़रूरतों और जुड़ने के अनुरोधों की सूचनाएँ नहीं मिलेंगी। सूचनाएँ यहीं फिर से चालू की जा सकती हैं।",
@@ -1519,18 +1502,7 @@
     "needsOpen": "अभी खुली",
     "needsWithHelp": "इरादे पाने वाली ज़रूरतें",
     "tookPartIn": "दूसरों की ज़रूरतों में इरादे",
-    "historyLabel": "भागीदारी इतिहास",
-    "given": "दिया · {{n}}",
-    "received": "पाया · {{n}}",
     "projectDay": "प्रोजेक्ट का दिन"
-  },
-  "participationSummary": {
-    "title": "अब तक की भागीदारी",
-    "gave": "आपने भाग लिया",
-    "received": "आपकी ज़रूरतों में",
-    "reportedCount": "आपकी बताई गई भागीदारियाँ: {{n}}",
-    "receivedCount": "दूसरों की बताई गई भागीदारियाँ: {{n}}",
-    "marked": "बंद हो चुकी ज़रूरतों में, ज़रूरत बताने वालों ने आपकी भागीदारी मिलने की पुष्टि की ({{reported}} में से {{marked}})। साइन इन किया हुआ कोई भी व्यक्ति आपकी प्रोफ़ाइल पर दोनों संख्याएँ देख सकता है।"
   },
   "shake": {
     "title": "शेक मैच",
@@ -1736,5 +1708,17 @@
       "top": "वापस ऊपर जाएँ",
       "end": "ऐप के लिंक"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

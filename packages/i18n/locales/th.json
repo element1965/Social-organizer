@@ -417,7 +417,13 @@
     },
     "sosAsk": "รู้จักผู้สร้างเป็นการส่วนตัวไหม ส่งคำขอ แล้ว {{name}} จะยืนยันการรู้จักกัน",
     "sosAskButton": "ส่งคำขอ",
-    "sosAskUnavailable": "ตอนนี้ส่งคำขอไม่ได้ คุณยังร่วมในความต้องการนี้ได้โดยไม่ต้องส่งคำขอ"
+    "sosAskUnavailable": "ตอนนี้ส่งคำขอไม่ได้ คุณยังร่วมในความต้องการนี้ได้โดยไม่ต้องส่งคำขอ",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "โทรศัพท์",
@@ -466,19 +472,9 @@
     "stakeNone": "ตอนนี้ร่วมไม่ได้",
     "openTab": "ที่เปิดอยู่",
     "pastTab": "ที่ผ่านมา",
-    "yourCollection": "ความต้องการของคุณ",
-    "participating": "คุณแจ้งการมีส่วนร่วมแล้ว",
     "once": "ฉุกเฉิน",
     "every28": "ประจำ",
-    "newCycleUntil": "รอบใหม่จนถึง {{date}}",
-    "cycleN": "รอบที่ {{n}}",
-    "participantOne": "{{count}} ผู้มีส่วนร่วม",
-    "participantFew": "{{count}} ผู้มีส่วนร่วม",
-    "participantMany": "{{count}} ผู้มีส่วนร่วม",
-    "noOpen": "ไม่มีความต้องการที่เปิดอยู่",
     "noPast": "ยังไม่มีรายการที่ปิด",
-    "pastVia": "ผ่าน {{name}}",
-    "left": "ถอนการมีส่วนร่วมแล้ว",
     "goalMissing": "ยังไม่ได้ระบุจำนวน",
     "logoutByMethodEmail": "คุณเข้าสู่ระบบด้วย {{method}} (<b/>) กลับมาได้ด้วยวิธีเดิมหรือด้วยรหัสทางอีเมล",
     "logoutByMethod": "คุณเข้าสู่ระบบด้วย {{method}} กลับมาได้ด้วยวิธีเดิม",
@@ -487,10 +483,7 @@
     "logoutGeneric": "กลับมาได้ด้วยวิธีเดียวกับที่คุณเข้าสู่ระบบ",
     "notifyChannel": "ช่องทาง",
     "notifyTelegramNotLinked": "เชื่อมต่อ Telegram ใน “บัญชี” เพื่อรับข้อความที่นั่น",
-    "stakeSaved": "บันทึกแล้ว",
-    "needCounts": "ที่เปิดอยู่: {{open}} · ที่ผ่านมา: {{past}}",
-    "noOpenBody": "ความต้องการของคุณและความต้องการที่คุณร่วมอยู่จะแสดงที่นี่ขณะที่ยังเปิดอยู่",
-    "noPastBody": "เมื่อความต้องการปิด จะย้ายมาที่นี่พร้อมจำนวนเงิน"
+    "stakeSaved": "บันทึกแล้ว"
   },
   "settings": {
     "title": "ตั้งค่า",
@@ -1235,9 +1228,7 @@
     "appOther": "อื่นๆ",
     "preview": "หน้าตาเป็นอย่างไร",
     "previewHide": "ซ่อนตัวอย่าง",
-    "previewCaption": "ความต้องการจะปรากฏในเครือข่ายแบบนี้",
-    "allLink": "กิจกรรม · {{count}}",
-    "allLinkPlain": "กิจกรรม"
+    "previewCaption": "ความต้องการจะปรากฏในเครือข่ายแบบนี้"
   },
   "path": {
     "title": "อีกนิดเดียว คนจะได้รับรู้ความต้องการของคุณ",
@@ -1448,13 +1439,10 @@
     "acquaintedHint": "คนนั้นจะได้รับคำขอและยืนยันว่าเรารู้จักกัน",
     "requestSent": "ส่งคำขอแล้ว",
     "openNeed": "เปิดความต้องการ",
-    "shared": "การมีส่วนร่วมร่วมกัน",
-    "noShared": "ยังไม่มีการมีส่วนร่วมร่วมกัน",
     "moreContacts": "อีก {{count}}",
     "notInCircle": "คนนี้ไม่ได้อยู่ในเครือข่ายของคุณ",
     "deleted": "บัญชีที่ลบแล้ว",
     "contacts": "ช่องทางติดต่อ",
-    "helpedYou": "การมีส่วนร่วมในความต้องการของคุณ",
     "pathLabel": "เส้นทางการจับมือ",
     "collectionAmount": "เปิดความต้องการ · {{amount}}",
     "open": "เปิด",
@@ -1463,16 +1451,11 @@
     "withdrawRequest": "ถอนคำขอ",
     "requestCooldown": "ถอนคำขอแล้ว ส่งใหม่ได้หลัง {{when}}",
     "requestCooldownSoon": "ถอนคำขอแล้ว ส่งใหม่ได้หลังจากหนึ่งวัน",
-    "factsTitle": "การมีส่วนร่วม",
-    "factsReported": "แจ้งการมีส่วนร่วม",
-    "factsMarked": "ผู้เขียนทำเครื่องหมายว่าได้รับ",
-    "factsNote": "สำหรับความต้องการที่ปิดแล้ว ผู้เขียนความต้องการเป็นผู้ทำเครื่องหมาย Social Organizer ไม่ตรวจสอบ",
     "prevPerson": "คนก่อนหน้า",
     "nextPerson": "คนถัดไป",
     "badgeCircle": "ในเครือข่าย",
     "badgeIntention": "ความตั้งใจ",
     "intentionIs": "ความตั้งใจ: {{amount}}",
-    "noSharedBody": "เมื่อคุณคนใดคนหนึ่งมีส่วนร่วมในความต้องการของอีกคน การมีส่วนร่วมนั้นจะแสดงที่นี่",
     "mute": "ปิดการแจ้งเตือนจากคนนี้",
     "muteHint": "คุณยังเป็นคนรู้จักกัน แต่จะไม่ได้รับข้อความเตือนจากคนนี้หรือการแจ้งเตือนเรื่องความต้องการของเขาอีก คุณเปิดทั้งสองอย่างอีกครั้งได้ที่นี่",
     "muteHintFar": "คนนี้จะยังอยู่ในเครือข่ายของคุณ แต่คุณจะไม่ได้รับการแจ้งเตือนเรื่องความต้องการใหม่หรือคำขอเชื่อมต่อจากคนนี้อีก คุณเปิดการแจ้งเตือนอีกครั้งได้ที่นี่",
@@ -1504,18 +1487,7 @@
     "needsOpen": "เปิดอยู่ตอนนี้",
     "needsWithHelp": "ความต้องการที่ได้รับความตั้งใจ",
     "tookPartIn": "ความตั้งใจในความต้องการของคนอื่น",
-    "historyLabel": "ประวัติการร่วม",
-    "given": "ให้ · {{n}}",
-    "received": "ได้รับ · {{n}}",
     "projectDay": "วันของโครงการ"
-  },
-  "participationSummary": {
-    "title": "การร่วมจนถึงตอนนี้",
-    "gave": "คุณได้ร่วม",
-    "received": "ในความต้องการของคุณ",
-    "reportedCount": "การมีส่วนร่วมที่คุณแจ้ง: {{n}}",
-    "receivedCount": "การมีส่วนร่วมที่คนอื่นแจ้ง: {{n}}",
-    "marked": "สำหรับความต้องการที่ปิดแล้ว ผู้แจ้งความต้องการระบุว่าได้รับการมีส่วนร่วมของคุณแล้ว ({{marked}} จาก {{reported}}) ทุกคนที่ลงชื่อเข้าใช้ดูตัวเลขทั้งสองได้ในโปรไฟล์ของคุณ"
   },
   "shake": {
     "title": "จับคู่ด้วยการเขย่า",
@@ -1720,5 +1692,17 @@
       "top": "กลับไปด้านบน",
       "end": "ไปที่ลิงก์แอป"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

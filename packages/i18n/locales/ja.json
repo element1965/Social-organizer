@@ -417,7 +417,13 @@
     },
     "sosAsk": "作者と直接の知り合いですか？申請を送ると、{{name}}さんが知り合いであることを確認します。",
     "sosAskButton": "申請を送る",
-    "sosAskUnavailable": "今は申請を送れません。申請しなくても、このニーズには参加できます。"
+    "sosAskUnavailable": "今は申請を送れません。申請しなくても、このニーズには参加できます。",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "電話番号",
@@ -466,19 +472,9 @@
     "stakeNone": "今は参加できません",
     "openTab": "開いているもの",
     "pastTab": "過去",
-    "yourCollection": "あなたのニーズ",
-    "participating": "参加を表明しました",
     "once": "緊急",
     "every28": "定期",
-    "newCycleUntil": "{{date}}までの新しい周期",
-    "cycleN": "周期 {{n}}",
-    "participantOne": "参加者 {{count}}人",
-    "participantFew": "参加者 {{count}}人",
-    "participantMany": "参加者 {{count}}人",
-    "noOpen": "開いているニーズはありません",
     "noPast": "終了したものはまだありません",
-    "pastVia": "{{name}}経由",
-    "left": "参加を取り下げました",
     "goalMissing": "金額は未設定です",
     "logoutByMethodEmail": "{{method}}（<b/>）でログインしました。同じ方法か、メールのコードで戻れます。",
     "logoutByMethod": "{{method}}でログインしました。同じ方法で戻れます。",
@@ -487,10 +483,7 @@
     "logoutGeneric": "ログインしたときと同じ方法で戻れます。",
     "notifyChannel": "チャンネル",
     "notifyTelegramNotLinked": "メッセージをそこで受け取るには、「アカウント」でTelegramを連携してください。",
-    "stakeSaved": "保存しました",
-    "needCounts": "開いているもの: {{open}} · 過去: {{past}}",
-    "noOpenBody": "あなたのニーズと、参加しているニーズは、開いている間ここに表示されます。",
-    "noPastBody": "ニーズが終了すると、金額と一緒にここへ移ります。"
+    "stakeSaved": "保存しました"
   },
   "settings": {
     "title": "設定",
@@ -1235,9 +1228,7 @@
     "appOther": "その他",
     "preview": "見え方",
     "previewHide": "例を隠す",
-    "previewCaption": "ネットワークでは、ニーズはこのように表示されます",
-    "allLink": "活動 · {{count}}",
-    "allLinkPlain": "活動"
+    "previewCaption": "ネットワークでは、ニーズはこのように表示されます"
   },
   "path": {
     "title": "もう少しで、あなたのニーズが届きます",
@@ -1448,13 +1439,10 @@
     "acquaintedHint": "相手に申請が届き、「私たちは知り合いです」と確認します。",
     "requestSent": "申請を送りました",
     "openNeed": "ニーズを見る",
-    "shared": "一緒の参加",
-    "noShared": "一緒の参加は、まだありません",
     "moreContacts": "ほか{{count}}件",
     "notInCircle": "この人はあなたのネットワークにいません",
     "deleted": "削除されたアカウント",
     "contacts": "連絡先",
-    "helpedYou": "あなたのニーズへの参加",
     "pathLabel": "握手の経路",
     "collectionAmount": "ニーズを見る · {{amount}}",
     "open": "開く",
@@ -1463,16 +1451,11 @@
     "withdrawRequest": "取り消す",
     "requestCooldown": "申請を取り消しました。{{when}} 以降に再送できます。",
     "requestCooldownSoon": "申請を取り消しました。1日後に再送できます。",
-    "factsTitle": "参加",
-    "factsReported": "知らせた参加の数",
-    "factsMarked": "作成者が受け取り済みと記録",
-    "factsNote": "終了したニーズが対象です。記録はニーズの作成者が付けるもので、Social Organizer は確認しません。",
     "prevPerson": "前の人",
     "nextPerson": "次の人",
     "badgeCircle": "その人のネットワーク内",
     "badgeIntention": "意向",
     "intentionIs": "意向: {{amount}}",
-    "noSharedBody": "どちらかが相手のニーズに参加すると、ここに表示されます。",
     "mute": "この人をミュート",
     "muteHint": "知り合いのままですが、この人からのリマインドとニーズの通知は届かなくなります。どちらもここでまたオンにできます。",
     "muteHintFar": "この人はあなたのネットワークに残りますが、この人の新しいニーズや接続リクエストの通知は届かなくなります。通知はここでまたオンにできます。",
@@ -1504,18 +1487,7 @@
     "needsOpen": "現在オープン",
     "needsWithHelp": "意向が集まったニーズ",
     "tookPartIn": "他の人のニーズへの意向",
-    "historyLabel": "参加履歴",
-    "given": "提供 · {{n}}",
-    "received": "受け取り · {{n}}",
     "projectDay": "プロジェクト日数"
-  },
-  "participationSummary": {
-    "title": "これまでの参加",
-    "gave": "あなたの参加",
-    "received": "あなたのニーズへ",
-    "reportedCount": "あなたが表明した参加：{{n}}",
-    "receivedCount": "ほかの人が表明した参加：{{n}}",
-    "marked": "終了したニーズでは、投稿者があなたの参加表明を受け取り済みと記録しました（{{marked}} / {{reported}}）。ログインしている人は、あなたのプロフィールで両方の件数を確認できます。"
   },
   "shake": {
     "title": "シェイクで接続",
@@ -1720,5 +1692,17 @@
       "top": "ページの先頭へ",
       "end": "アプリのリンクへ"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

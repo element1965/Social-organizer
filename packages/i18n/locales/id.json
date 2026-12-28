@@ -417,7 +417,13 @@
     },
     "sosAsk": "Kenal penulisnya secara langsung? Kirim permintaan, dan {{name}} akan mengonfirmasi perkenalan.",
     "sosAskButton": "Kirim permintaan",
-    "sosAskUnavailable": "Permintaan tidak bisa dikirim sekarang. Anda tetap bisa ikut serta dalam kebutuhan ini tanpanya."
+    "sosAskUnavailable": "Permintaan tidak bisa dikirim sekarang. Anda tetap bisa ikut serta dalam kebutuhan ini tanpanya.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Telepon",
@@ -466,19 +472,9 @@
     "stakeNone": "Saya tidak bisa ikut serta saat ini",
     "openTab": "Terbuka",
     "pastTab": "Sebelumnya",
-    "yourCollection": "Kebutuhan Anda",
-    "participating": "Anda melaporkan Partisipasi",
     "once": "Darurat",
     "every28": "Rutin",
-    "newCycleUntil": "Siklus baru hingga {{date}}",
-    "cycleN": "Siklus {{n}}",
-    "participantOne": "{{count}} peserta",
-    "participantFew": "{{count}} peserta",
-    "participantMany": "{{count}} peserta",
-    "noOpen": "Tidak ada kebutuhan terbuka",
     "noPast": "Belum ada yang ditutup",
-    "pastVia": "lewat {{name}}",
-    "left": "Partisipasi ditarik",
     "goalMissing": "Jumlah belum diatur",
     "logoutByMethodEmail": "Anda masuk dengan {{method}} (<b/>). Kembali dengan cara yang sama atau dengan kode email.",
     "logoutByMethod": "Anda masuk dengan {{method}}. Kembali dengan cara yang sama.",
@@ -487,10 +483,7 @@
     "logoutGeneric": "Anda bisa kembali dengan cara yang sama seperti saat masuk.",
     "notifyChannel": "Kanal",
     "notifyTelegramNotLinked": "Hubungkan Telegram di “Akun” agar pesan sampai di sana.",
-    "stakeSaved": "Tersimpan",
-    "needCounts": "Terbuka: {{open}} · Sebelumnya: {{past}}",
-    "noOpenBody": "Kebutuhan Anda dan kebutuhan yang Anda ikuti ada di sini selama masih terbuka.",
-    "noPastBody": "Saat kebutuhan ditutup, kebutuhan itu pindah ke sini beserta jumlahnya."
+    "stakeSaved": "Tersimpan"
   },
   "settings": {
     "title": "Pengaturan",
@@ -1235,9 +1228,7 @@
     "appOther": "Lainnya",
     "preview": "Tampilannya",
     "previewHide": "Sembunyikan contoh",
-    "previewCaption": "Beginilah kebutuhan terlihat di jaringan",
-    "allLink": "Aktivitas · {{count}}",
-    "allLinkPlain": "Aktivitas"
+    "previewCaption": "Beginilah kebutuhan terlihat di jaringan"
   },
   "path": {
     "title": "Hampir sampai: sebentar lagi orang akan tahu kebutuhan Anda",
@@ -1448,13 +1439,10 @@
     "acquaintedHint": "Mereka akan menerima permintaan dan mengonfirmasi bahwa Anda saling mengenal.",
     "requestSent": "Permintaan terkirim",
     "openNeed": "Buka kebutuhan",
-    "shared": "Partisipasi bersama",
-    "noShared": "Belum ada partisipasi bersama",
     "moreContacts": "{{count}} lagi",
     "notInCircle": "Orang ini tidak ada di jaringan Anda",
     "deleted": "Akun dihapus",
     "contacts": "Kontak",
-    "helpedYou": "Partisipasi pada kebutuhan Anda",
     "pathLabel": "Jalur jabat tangan",
     "collectionAmount": "Buka kebutuhan · {{amount}}",
     "open": "Buka",
@@ -1463,16 +1451,11 @@
     "withdrawRequest": "Batalkan",
     "requestCooldown": "Permintaan dibatalkan. Anda bisa mengirim yang baru setelah {{when}}.",
     "requestCooldownSoon": "Permintaan dibatalkan. Anda bisa mengirim yang baru sehari kemudian.",
-    "factsTitle": "Partisipasi",
-    "factsReported": "Partisipasi dinyatakan",
-    "factsMarked": "Ditandai diterima oleh penulis",
-    "factsNote": "Untuk Kebutuhan yang sudah ditutup. Tanda ini diberikan oleh penulis Kebutuhan; Social Organizer tidak memeriksanya.",
     "prevPerson": "Orang sebelumnya",
     "nextPerson": "Orang berikutnya",
     "badgeCircle": "di jaringannya",
     "badgeIntention": "niat",
     "intentionIs": "Niat: {{amount}}",
-    "noSharedBody": "Jika salah satu dari Anda berpartisipasi dalam kebutuhan yang lain, partisipasi itu muncul di sini.",
     "mute": "Bisukan orang ini",
     "muteHint": "Anda tetap saling mengenal, tetapi tidak lagi menerima pengingat dari orang ini atau notifikasi tentang kebutuhannya. Anda bisa mengaktifkan keduanya lagi di sini.",
     "muteHintFar": "Orang ini tetap ada di jaringan Anda, tetapi Anda tidak lagi menerima notifikasi tentang kebutuhan baru atau permintaan koneksi darinya. Anda bisa mengaktifkan kembali notifikasi di sini.",
@@ -1504,18 +1487,7 @@
     "needsOpen": "Terbuka sekarang",
     "needsWithHelp": "Kebutuhan yang mendapat niat",
     "tookPartIn": "Niat pada kebutuhan orang lain",
-    "historyLabel": "Riwayat partisipasi",
-    "given": "Memberi · {{n}}",
-    "received": "Menerima · {{n}}",
     "projectDay": "Hari proyek"
-  },
-  "participationSummary": {
-    "title": "Partisipasi sejauh ini",
-    "gave": "Anda ikut serta",
-    "received": "Dalam kebutuhan Anda",
-    "reportedCount": "Partisipasi yang Anda laporkan: {{n}}",
-    "receivedCount": "Partisipasi yang orang lain laporkan: {{n}}",
-    "marked": "Untuk kebutuhan yang sudah ditutup, pelapor menandai partisipasi Anda sebagai diterima ({{marked}} dari {{reported}}). Siapa pun yang sudah masuk dapat melihat kedua angka itu di profil Anda."
   },
   "shake": {
     "title": "Kecocokan goyang",
@@ -1720,5 +1692,17 @@
       "top": "Kembali ke atas",
       "end": "Tautan aplikasi"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

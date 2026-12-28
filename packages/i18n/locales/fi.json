@@ -422,7 +422,13 @@
     },
     "sosAsk": "Tunnetko tekijän henkilökohtaisesti? Lähetä pyyntö, niin {{name}} vahvistaa tuttavuuden.",
     "sosAskButton": "Lähetä pyyntö",
-    "sosAskUnavailable": "Pyyntöä ei voi lähettää juuri nyt. Voit osallistua tarpeeseen ilman sitäkin."
+    "sosAskUnavailable": "Pyyntöä ei voi lähettää juuri nyt. Voit osallistua tarpeeseen ilman sitäkin.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Puhelin",
@@ -471,19 +477,9 @@
     "stakeNone": "En voi osallistua juuri nyt",
     "openTab": "Avoimet",
     "pastTab": "Aiemmat",
-    "yourCollection": "Sinun tarpeesi",
-    "participating": "Ilmoitit osallistumisestasi",
     "once": "Kiireellinen",
     "every28": "Säännöllinen",
-    "newCycleUntil": "Uusi jakso {{date}} asti",
-    "cycleN": "Jakso {{n}}",
-    "participantOne": "{{count}} osallistuja",
-    "participantFew": "{{count}} osallistujaa",
-    "participantMany": "{{count}} osallistujaa",
-    "noOpen": "Ei avoimia tarpeita",
     "noPast": "Ei vielä suljettuja",
-    "pastVia": "{{name}} kautta",
-    "left": "Osallistuminen peruttu",
     "goalMissing": "Summaa ei ole asetettu",
     "logoutByMethodEmail": "Kirjauduit tavalla {{method}} (<b/>). Voit palata samalla tavalla tai sähköpostikoodilla.",
     "logoutByMethod": "Kirjauduit tavalla {{method}}. Voit palata samalla tavalla.",
@@ -492,10 +488,7 @@
     "logoutGeneric": "Voit palata samalla tavalla kuin kirjauduit.",
     "notifyChannel": "Kanava",
     "notifyTelegramNotLinked": "Yhdistä Telegram kohdassa ”Tili”, niin viestit tulevat sinne.",
-    "stakeSaved": "Tallennettu",
-    "needCounts": "Avoimet: {{open}} · Aiemmat: {{past}}",
-    "noOpenBody": "Täällä ovat tarpeesi ja ne tarpeet, joihin osallistut, niin kauan kuin ne ovat avoinna.",
-    "noPastBody": "Kun tarve suljetaan, se siirtyy tänne summineen."
+    "stakeSaved": "Tallennettu"
   },
   "settings": {
     "title": "Asetukset",
@@ -1244,9 +1237,7 @@
     "appOther": "Muu",
     "preview": "Miltä se näyttää",
     "previewHide": "Piilota esimerkki",
-    "previewCaption": "Tältä tarve näyttää verkostossa",
-    "allLink": "Toiminta · {{count}}",
-    "allLinkPlain": "Toiminta"
+    "previewCaption": "Tältä tarve näyttää verkostossa"
   },
   "path": {
     "title": "Melkein perillä: pian tarpeestasi tiedetään",
@@ -1463,13 +1454,10 @@
     "acquaintedHint": "Hän saa pyynnön ja vahvistaa, että tunnette toisenne.",
     "requestSent": "Pyyntö lähetetty",
     "openNeed": "Avaa tarve",
-    "shared": "Yhteinen osallistuminen",
-    "noShared": "Ei vielä yhteistä osallistumista",
     "moreContacts": "vielä {{count}}",
     "notInCircle": "Tämä ihminen ei ole verkostossasi",
     "deleted": "Poistettu tili",
     "contacts": "Yhteystiedot",
-    "helpedYou": "Osallistuminen tarpeeseesi",
     "pathLabel": "Kädenpuristuksen polku",
     "collectionAmount": "Avaa tarve · {{amount}}",
     "open": "Avaa",
@@ -1478,16 +1466,11 @@
     "withdrawRequest": "Peru",
     "requestCooldown": "Pyyntö peruttu. Uuden voi lähettää {{when}} jälkeen.",
     "requestCooldownSoon": "Pyyntö peruttu. Uuden voi lähettää vuorokauden kuluttua.",
-    "factsTitle": "Osallistuminen",
-    "factsReported": "Ilmoitetut osallistumiset",
-    "factsMarked": "Tekijöiden saaduksi merkitsemä",
-    "factsNote": "Suljettujen tarpeiden osalta. Merkinnän tekee tarpeen tekijä; Social Organizer ei tarkista sitä.",
     "prevPerson": "Edellinen henkilö",
     "nextPerson": "Seuraava henkilö",
     "badgeCircle": "hänen verkostossaan",
     "badgeIntention": "aikomus",
     "intentionIs": "Aikomus: {{amount}}",
-    "noSharedBody": "Kun jompikumpi osallistuu toisen tarpeeseen, se näkyy täällä.",
     "mute": "Mykistä tämä henkilö",
     "muteHint": "Tuttavuus säilyy, mutta et enää saa tältä henkilöltä muistutuksia etkä ilmoituksia hänen tarpeistaan. Voit ottaa molemmat taas käyttöön täällä.",
     "muteHintFar": "Tämä henkilö pysyy verkostossasi, mutta et enää saa ilmoituksia hänen uusista tarpeistaan tai yhteyspyynnöistään. Voit ottaa ilmoitukset taas käyttöön täällä.",
@@ -1519,18 +1502,7 @@
     "needsOpen": "Avoinna nyt",
     "needsWithHelp": "Tarpeet, joihin on aikomuksia",
     "tookPartIn": "Aikomukset muiden tarpeisiin",
-    "historyLabel": "Osallistumishistoria",
-    "given": "Antoi · {{n}}",
-    "received": "Sai · {{n}}",
     "projectDay": "Projektin päivä"
-  },
-  "participationSummary": {
-    "title": "Osallistuminen tähän mennessä",
-    "gave": "Osallistuit",
-    "received": "Tarpeisiisi",
-    "reportedCount": "Ilmoittamasi osallistumiset: {{n}}",
-    "receivedCount": "Muiden ilmoittamat osallistumiset: {{n}}",
-    "marked": "Suljettujen tarpeiden ilmoittajat merkitsivät osallistumisesi vastaanotetuksi ({{marked}} / {{reported}}). Kuka tahansa kirjautunut voi nähdä molemmat luvut profiilissasi."
   },
   "shake": {
     "title": "Ravistusosuma",
@@ -1736,5 +1708,17 @@
       "top": "Takaisin alkuun",
       "end": "Sovelluksen linkit"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

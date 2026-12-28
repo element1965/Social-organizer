@@ -422,7 +422,13 @@
     },
     "sosAsk": "Kennen Sie den Autor persönlich? Senden Sie eine Anfrage, und {{name}} bestätigt die Bekanntschaft.",
     "sosAskButton": "Anfrage senden",
-    "sosAskUnavailable": "Eine Anfrage ist gerade nicht möglich. Sie können sich auch ohne sie am Bedarf beteiligen."
+    "sosAskUnavailable": "Eine Anfrage ist gerade nicht möglich. Sie können sich auch ohne sie am Bedarf beteiligen.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Telefon",
@@ -471,19 +477,9 @@
     "stakeNone": "Ich kann mich gerade nicht beteiligen",
     "openTab": "Offen",
     "pastTab": "Vergangene",
-    "yourCollection": "Ihr Bedarf",
-    "participating": "Sie haben Ihre Beteiligung gemeldet",
     "once": "Dringend",
     "every28": "Regelmäßig",
-    "newCycleUntil": "Neuer Zyklus bis {{date}}",
-    "cycleN": "Zyklus {{n}}",
-    "participantOne": "{{count}} Teilnehmer",
-    "participantFew": "{{count}} Teilnehmer",
-    "participantMany": "{{count}} Teilnehmer",
-    "noOpen": "Keine offenen Bedarfe",
     "noPast": "Noch nichts geschlossen",
-    "pastVia": "über {{name}}",
-    "left": "Beteiligung zurückgezogen",
     "goalMissing": "Kein Betrag angegeben",
     "logoutByMethodEmail": "Sie haben sich mit {{method}} angemeldet (<b/>). Zurück geht es genauso oder mit einem E-Mail-Code.",
     "logoutByMethod": "Sie haben sich mit {{method}} angemeldet. Zurück geht es genauso.",
@@ -492,10 +488,7 @@
     "logoutGeneric": "Sie können auf demselben Weg zurück, auf dem Sie sich angemeldet haben.",
     "notifyChannel": "Kanal",
     "notifyTelegramNotLinked": "Verbinden Sie Telegram unter „Konto“, damit die Nachrichten dort ankommen.",
-    "stakeSaved": "Gespeichert",
-    "needCounts": "Offen: {{open}} · Vergangene: {{past}}",
-    "noOpenBody": "Hier stehen Ihre Bedarfe und die, an denen Sie sich beteiligen, solange sie offen sind.",
-    "noPastBody": "Wird ein Bedarf geschlossen, kommt er mit seinen Beträgen hierher."
+    "stakeSaved": "Gespeichert"
   },
   "settings": {
     "title": "Einstellungen",
@@ -1244,9 +1237,7 @@
     "appOther": "Andere",
     "preview": "So sieht es aus",
     "previewHide": "Beispiel ausblenden",
-    "previewCaption": "So sieht ein Bedarf im Netzwerk aus",
-    "allLink": "Aktivität · {{count}}",
-    "allLinkPlain": "Aktivität"
+    "previewCaption": "So sieht ein Bedarf im Netzwerk aus"
   },
   "path": {
     "title": "Fast geschafft: Bald erfahren Menschen von Ihrem Bedarf",
@@ -1463,13 +1454,10 @@
     "acquaintedHint": "Die Person erhält eine Anfrage und bestätigt, dass Sie sich kennen.",
     "requestSent": "Anfrage gesendet",
     "openNeed": "Bedarf öffnen",
-    "shared": "Gemeinsame Beteiligung",
-    "noShared": "Noch keine gemeinsame Beteiligung",
     "moreContacts": "Noch {{count}}",
     "notInCircle": "Diese Person ist nicht in Ihrem Netzwerk",
     "deleted": "Gelöschtes Konto",
     "contacts": "Kontakte",
-    "helpedYou": "Beteiligung an Ihrem Bedarf",
     "pathLabel": "Weg der Handschläge",
     "collectionAmount": "Bedarf öffnen · {{amount}}",
     "open": "Öffnen",
@@ -1478,16 +1466,11 @@
     "withdrawRequest": "Zurückziehen",
     "requestCooldown": "Anfrage zurückgezogen. Eine neue ist ab {{when}} möglich.",
     "requestCooldownSoon": "Anfrage zurückgezogen. Eine neue ist einen Tag danach möglich.",
-    "factsTitle": "Beteiligung",
-    "factsReported": "Beteiligungsmeldungen",
-    "factsMarked": "Von Autoren als erhalten markiert",
-    "factsNote": "Bei geschlossenen Bedarfen. Die Markierung setzt der Autor eines Bedarfs; Social Organizer prüft sie nicht.",
     "prevPerson": "Vorherige Person",
     "nextPerson": "Nächste Person",
     "badgeCircle": "im Netzwerk",
     "badgeIntention": "Absicht",
     "intentionIs": "Absicht: {{amount}}",
-    "noSharedBody": "Wenn sich eine Person am Bedarf der anderen beteiligt, erscheint das hier.",
     "mute": "Diese Person stummschalten",
     "muteHint": "Ihre Bekanntschaft bleibt bestehen, aber Sie erhalten keine Erinnerungen von dieser Person und keine Benachrichtigungen über ihren Bedarf mehr. Beides können Sie hier wieder einschalten.",
     "muteHintFar": "Diese Person bleibt in Ihrem Netzwerk, aber Sie erhalten keine Benachrichtigungen mehr über ihren neuen Bedarf oder ihre Verbindungsanfragen. Die Benachrichtigungen können Sie hier wieder einschalten.",
@@ -1519,18 +1502,7 @@
     "needsOpen": "Jetzt offen",
     "needsWithHelp": "Bedarfe mit Absichten",
     "tookPartIn": "Absichten bei Bedarfen anderer",
-    "historyLabel": "Beteiligungsverlauf",
-    "given": "Gegeben · {{n}}",
-    "received": "Erhalten · {{n}}",
     "projectDay": "Projekttag"
-  },
-  "participationSummary": {
-    "title": "Beteiligung bisher",
-    "gave": "Sie haben sich beteiligt",
-    "received": "An Ihren Bedarfen",
-    "reportedCount": "Von Ihnen gemeldete Beteiligungen: {{n}}",
-    "receivedCount": "Von anderen gemeldete Beteiligungen: {{n}}",
-    "marked": "Bei geschlossenen Bedarfen haben die meldenden Personen Ihre Beteiligung als erhalten markiert ({{marked}} von {{reported}}). Wer angemeldet ist, kann beide Zahlen in Ihrem Profil sehen."
   },
   "shake": {
     "title": "Schüttel-Treffer",
@@ -1736,5 +1708,17 @@
       "top": "Nach oben",
       "end": "Links zur App"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

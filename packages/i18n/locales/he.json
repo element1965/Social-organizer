@@ -427,7 +427,13 @@
     },
     "sosAsk": "מכירים את היוצר אישית? שלחו בקשה, ואישור ההיכרות יגיע מ-{{name}}.",
     "sosAskButton": "לשלוח בקשה",
-    "sosAskUnavailable": "אי אפשר לשלוח בקשה כרגע. אפשר להשתתף בצורך גם בלעדיה."
+    "sosAskUnavailable": "אי אפשר לשלוח בקשה כרגע. אפשר להשתתף בצורך גם בלעדיה.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "טלפון",
@@ -476,19 +482,9 @@
     "stakeNone": "אין לי אפשרות להשתתף כרגע",
     "openTab": "פתוחים",
     "pastTab": "קודמים",
-    "yourCollection": "הצורך שלכם",
-    "participating": "דיווחת על השתתפות",
     "once": "דחופה",
     "every28": "קבועה",
-    "newCycleUntil": "מחזור חדש עד {{date}}",
-    "cycleN": "מחזור {{n}}",
-    "participantOne": "{{count}} משתתף",
-    "participantFew": "{{count}} משתתפים",
-    "participantMany": "{{count}} משתתפים",
-    "noOpen": "אין צרכים פתוחים",
     "noPast": "עדיין אין צרכים סגורים",
-    "pastVia": "דרך {{name}}",
-    "left": "ההשתתפות בוטלה",
     "goalMissing": "לא צוין סכום",
     "logoutByMethodEmail": "התחברתם עם {{method}} (<b/>). אפשר לחזור באותה דרך או עם קוד לדוא״ל.",
     "logoutByMethod": "התחברתם עם {{method}}. אפשר לחזור באותה דרך.",
@@ -497,10 +493,7 @@
     "logoutGeneric": "אפשר לחזור באותה דרך שבה התחברתם.",
     "notifyChannel": "ערוץ",
     "notifyTelegramNotLinked": "חברו את Telegram ב«חשבון» כדי לקבל שם הודעות.",
-    "stakeSaved": "נשמר",
-    "needCounts": "פתוחים: {{open}} · קודמים: {{past}}",
-    "noOpenBody": "כאן יופיעו הצרכים שלכם והצרכים שאתם משתתפים בהם, כל עוד הם פתוחים.",
-    "noPastBody": "כשצורך נסגר, הוא עובר לכאן יחד עם הסכומים."
+    "stakeSaved": "נשמר"
   },
   "settings": {
     "title": "הגדרות",
@@ -1253,9 +1246,7 @@
     "appOther": "אחר",
     "preview": "איך זה נראה",
     "previewHide": "הסתרת הדוגמה",
-    "previewCaption": "כך נראה צורך ברשת",
-    "allLink": "פעילות · {{count}}",
-    "allLinkPlain": "פעילות"
+    "previewCaption": "כך נראה צורך ברשת"
   },
   "path": {
     "title": "עוד קצת, ויידעו על הצורך",
@@ -1478,13 +1469,10 @@
     "acquaintedHint": "האדם יקבל בקשה ויאשר שאתם מכירים.",
     "requestSent": "הבקשה נשלחה",
     "openNeed": "פתיחת הצורך",
-    "shared": "השתתפות משותפת",
-    "noShared": "עדיין אין השתתפות משותפת",
     "moreContacts": "עוד {{count}}",
     "notInCircle": "האדם הזה לא נמצא ברשת שלכם",
     "deleted": "חשבון שנמחק",
     "contacts": "אנשי קשר",
-    "helpedYou": "השתתפות בצורך שלכם",
     "pathLabel": "מסלול לחיצות יד",
     "collectionAmount": "פתיחת הצורך · {{amount}}",
     "open": "פתיחה",
@@ -1493,16 +1481,11 @@
     "withdrawRequest": "לבטל",
     "requestCooldown": "הבקשה בוטלה. אפשר לשלוח חדשה אחרי {{when}}.",
     "requestCooldownSoon": "הבקשה בוטלה. אפשר לשלוח חדשה אחרי יממה.",
-    "factsTitle": "השתתפות",
-    "factsReported": "דיווחי השתתפות",
-    "factsMarked": "סומן כהתקבל על ידי היוצרים",
-    "factsNote": "לגבי צרכים סגורים. הסימון נעשה על ידי יוצר הצורך; Social Organizer אינו בודק אותו.",
     "prevPerson": "האדם הקודם",
     "nextPerson": "האדם הבא",
     "badgeCircle": "ברשת",
     "badgeIntention": "כוונה",
     "intentionIs": "כוונה: {{amount}}",
-    "noSharedBody": "כשאחד מכם משתתף בצורך של האחר, ההשתתפות תופיע כאן.",
     "mute": "להשתיק את האדם הזה",
     "muteHint": "אתם נשארים מכרים, אבל לא תקבלו עוד תזכורות מהאדם הזה או התראות על הצרכים שלו. אפשר להפעיל אותן שוב כאן.",
     "muteHintFar": "האדם הזה יישאר ברשת שלכם, אבל לא תקבלו עוד התראות על צרכים חדשים או בקשות חיבור של אותו אדם. אפשר להפעיל שוב את ההתראות כאן.",
@@ -1534,18 +1517,7 @@
     "needsOpen": "פתוחים כעת",
     "needsWithHelp": "צרכים שקיבלו כוונות",
     "tookPartIn": "כוונות בצרכים של אחרים",
-    "historyLabel": "היסטוריית השתתפות",
-    "given": "נתן · {{n}}",
-    "received": "קיבל · {{n}}",
     "projectDay": "יום הפרויקט"
-  },
-  "participationSummary": {
-    "title": "השתתפות עד כה",
-    "gave": "השתתפת",
-    "received": "בצרכים שלך",
-    "reportedCount": "דיווחי ההשתתפות שלך: {{n}}",
-    "receivedCount": "דיווחי ההשתתפות של אחרים: {{n}}",
-    "marked": "בצרכים שנסגרו, מפרסמי הצרכים סימנו שקיבלו את השתתפותך ({{marked}} מתוך {{reported}}). כל מי שמחובר לחשבון יכול לראות את שני המספרים בפרופיל שלך."
   },
   "shake": {
     "title": "התאמה בנענוע",
@@ -1752,5 +1724,17 @@
       "top": "לראש העמוד",
       "end": "קישורים לאפליקציה"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

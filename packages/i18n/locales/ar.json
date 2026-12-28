@@ -442,7 +442,13 @@
     },
     "sosAsk": "هل تعرف صاحب الاحتياج شخصيًا؟ أرسل طلبًا، وسيؤكّد {{name}} المعرفة.",
     "sosAskButton": "أرسل طلبًا",
-    "sosAskUnavailable": "لا يمكن إرسال طلب الآن. يمكنك المشاركة في الاحتياج من دونه."
+    "sosAskUnavailable": "لا يمكن إرسال طلب الآن. يمكنك المشاركة في الاحتياج من دونه.",
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "الهاتف",
@@ -491,19 +497,9 @@
     "stakeNone": "لا أستطيع المشاركة الآن",
     "openTab": "المفتوحة",
     "pastTab": "السابقة",
-    "yourCollection": "احتياجك",
-    "participating": "أبلغت عن مشاركتك",
     "once": "طارئة",
     "every28": "منتظمة",
-    "newCycleUntil": "دورة جديدة حتى {{date}}",
-    "cycleN": "الدورة {{n}}",
-    "participantOne": "{{count}} مشارك",
-    "participantFew": "{{count}} مشاركين",
-    "participantMany": "{{count}} مشاركًا",
-    "noOpen": "لا احتياجات مفتوحة",
     "noPast": "لا شيء مغلق بعد",
-    "pastVia": "عبر {{name}}",
-    "left": "سُحبت المشاركة",
     "goalMissing": "لم يُحدَّد مبلغ",
     "logoutByMethodEmail": "سجّلت الدخول عبر {{method}} (<b/>). يمكنك العودة بالطريقة نفسها أو برمز البريد الإلكتروني.",
     "logoutByMethod": "سجّلت الدخول عبر {{method}}. يمكنك العودة بالطريقة نفسها.",
@@ -512,10 +508,7 @@
     "logoutGeneric": "يمكنك العودة بالطريقة نفسها التي دخلت بها.",
     "notifyChannel": "القناة",
     "notifyTelegramNotLinked": "اربط Telegram في «الحساب» لتصل الرسائل إلى هناك.",
-    "stakeSaved": "تم الحفظ",
-    "needCounts": "المفتوحة: {{open}} · السابقة: {{past}}",
-    "noOpenBody": "تبقى هنا احتياجاتك والاحتياجات التي تشارك فيها ما دامت مفتوحة.",
-    "noPastBody": "عندما يُغلق الاحتياج ينتقل إلى هنا مع مبالغه."
+    "stakeSaved": "تم الحفظ"
   },
   "settings": {
     "title": "الإعدادات",
@@ -1280,9 +1273,7 @@
     "appOther": "أخرى",
     "preview": "كيف يبدو",
     "previewHide": "إخفاء المثال",
-    "previewCaption": "هكذا يبدو الاحتياج في الشبكة",
-    "allLink": "النشاط · {{count}}",
-    "allLinkPlain": "النشاط"
+    "previewCaption": "هكذا يبدو الاحتياج في الشبكة"
   },
   "path": {
     "title": "اقتربنا: سيعلم الناس قريبًا باحتياجك",
@@ -1523,13 +1514,10 @@
     "acquaintedHint": "سيتلقى الشخص طلبًا ويؤكّد أننا نعرف بعضنا.",
     "requestSent": "أُرسل الطلب",
     "openNeed": "فتح الاحتياج",
-    "shared": "مشاركة مشتركة",
-    "noShared": "لا مشاركة مشتركة بعد",
     "moreContacts": "{{count}} أخرى",
     "notInCircle": "هذا الشخص ليس في شبكتك",
     "deleted": "حساب محذوف",
     "contacts": "جهات الاتصال",
-    "helpedYou": "المشاركة في احتياجك",
     "pathLabel": "مسار المصافحات",
     "collectionAmount": "فتح الاحتياج · {{amount}}",
     "open": "فتح",
@@ -1538,16 +1526,11 @@
     "withdrawRequest": "سحب الطلب",
     "requestCooldown": "تم سحب الطلب. يمكنك إرسال طلب جديد بعد {{when}}.",
     "requestCooldownSoon": "تم سحب الطلب. يمكنك إرسال طلب جديد بعد يوم.",
-    "factsTitle": "المشاركة",
-    "factsReported": "بلاغات المشاركة",
-    "factsMarked": "حددها المؤلفون كمستلمة",
-    "factsNote": "للاحتياجات المغلقة. العلامة يضعها صاحب الاحتياج، ولا يتحقق منها Social Organizer.",
     "prevPerson": "الشخص السابق",
     "nextPerson": "الشخص التالي",
     "badgeCircle": "في الشبكة",
     "badgeIntention": "النيّة",
     "intentionIs": "النيّة: {{amount}}",
-    "noSharedBody": "عندما يشارك أيٌّ منكما في احتياج الآخر، يظهر ذلك هنا.",
     "mute": "كتم إشعارات هذا الشخص",
     "muteHint": "ستبقى معرفتكما قائمة، لكنك لن تتلقى تذكيرات من هذا الشخص أو إشعارات باحتياجاته. يمكنك إعادة تفعيلهما من هنا.",
     "muteHintFar": "سيبقى هذا الشخص في شبكتك، لكن لن تصلك إشعارات عن احتياجاته الجديدة أو طلبات الاتصال التي يرسلها. يمكنك إعادة تفعيل الإشعارات من هنا.",
@@ -1579,18 +1562,7 @@
     "needsOpen": "مفتوحة الآن",
     "needsWithHelp": "احتياجات حصلت على نوايا",
     "tookPartIn": "نوايا في احتياجات الآخرين",
-    "historyLabel": "سجل المشاركة",
-    "given": "قدّم · {{n}}",
-    "received": "تلقّى · {{n}}",
     "projectDay": "يوم المشروع"
-  },
-  "participationSummary": {
-    "title": "المشاركة حتى الآن",
-    "gave": "شاركتَ",
-    "received": "في احتياجاتك",
-    "reportedCount": "بلاغات مشاركتك: {{n}}",
-    "receivedCount": "بلاغات مشاركة الآخرين: {{n}}",
-    "marked": "في الاحتياجات المغلقة، سجّل أصحابها استلام مشاركتك ({{marked}} من أصل {{reported}}). يمكن لأي شخص سجّل الدخول رؤية العددين في ملفك الشخصي."
   },
   "shake": {
     "title": "تطابق بالهز",
@@ -1800,5 +1772,17 @@
       "top": "أعلى الصفحة",
       "end": "روابط التطبيق"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

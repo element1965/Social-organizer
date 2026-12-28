@@ -26,7 +26,6 @@ import { LogoutSheet } from '../components/onboarding/AccountSheets';
 import { LanguageSheet } from '../components/profile/LanguageSheet';
 import { QueryState } from '../components/profile/QueryState';
 import { countForm } from '../components/profile/collections';
-import { useNeedCounts } from '../components/profile/useNeedCounts';
 import { ACCOUNT_NOTICE_KEY } from '../components/profile/constants';
 import { formatLongDate } from '../components/profile/dates';
 import { applyFontScale, storedFontScale } from '../components/profile/fontScale';
@@ -63,7 +62,7 @@ export function ProfilePage() {
   const me = trpc.user.me.useQuery();
   const settings = trpc.settings.get.useQuery();
   const { figure } = useNetworkFigure();
-  const needCounts = useNeedCounts();
+  const historyCounts = trpc.history.counts.useQuery({ userId: me.data?.id ?? '' }, { enabled: !!me.data }).data;
   const admin = trpc.faq.isAdmin.useQuery();
   const isAdmin = admin.data?.isAdmin === true;
   const conversations = trpc.support.listConversations.useQuery(undefined, { enabled: isAdmin });
@@ -208,7 +207,11 @@ export function ProfilePage() {
         />
         <Row
           title={t('profile.collections')}
-          subtitle={needCounts ? t('profile.needCounts', { open: needCounts.open, past: needCounts.past }) : undefined}
+          subtitle={historyCounts ? [
+            t('history.notifiedTab', { n: historyCounts.notified }),
+            t('history.participationsTab', { n: historyCounts.participations }),
+          ].join(' · ') : undefined}
+          wrap
           variant="link"
           to="/me/history"
         />

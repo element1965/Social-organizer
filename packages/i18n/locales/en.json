@@ -422,7 +422,13 @@
     "created": {
       "title": "Your Need is out",
       "body": "People in your network hear about it by handshakes, nearest first, up to one person per dollar of the amount. Send the link to people you know: they can open it without the app."
-    }
+    },
+    "courseTitle": "[TODO] How it went",
+    "courseStarted": "[TODO] Started",
+    "courseWave": "[TODO] Wave {{n}}",
+    "coursePeople": "[TODO] People told: {{n}}",
+    "chatRemove": "[TODO] Remove the link",
+    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
   },
   "profile": {
     "phone": "Phone",
@@ -471,19 +477,9 @@
     "stakeNone": "I can't take part right now",
     "openTab": "Open",
     "pastTab": "Past",
-    "yourCollection": "Your Need",
-    "participating": "You reported Participation",
     "once": "Emergency",
     "every28": "Regular",
-    "newCycleUntil": "New cycle until {{date}}",
-    "cycleN": "Cycle {{n}}",
-    "participantOne": "{{count}} participant",
-    "participantFew": "{{count}} participants",
-    "participantMany": "{{count}} participants",
-    "noOpen": "No open Needs",
     "noPast": "Nothing closed yet",
-    "pastVia": "via {{name}}",
-    "left": "Participation withdrawn",
     "goalMissing": "No amount set",
     "logoutByMethodEmail": "You signed in with {{method}} (<b/>). Come back the same way or with an e-mail code.",
     "logoutByMethod": "You signed in with {{method}}. Come back the same way.",
@@ -492,10 +488,7 @@
     "logoutGeneric": "You can come back the same way you signed in.",
     "notifyChannel": "Channel",
     "notifyTelegramNotLinked": "Connect Telegram in Account to get messages there.",
-    "stakeSaved": "Saved",
-    "needCounts": "Open: {{open}} · Past: {{past}}",
-    "noOpenBody": "Your Needs and the Needs you take part in stay here while they are open.",
-    "noPastBody": "When a Need closes, it moves here with its amounts."
+    "stakeSaved": "Saved"
   },
   "settings": {
     "title": "Settings",
@@ -1244,9 +1237,7 @@
     "appOther": "Other",
     "preview": "What it looks like",
     "previewHide": "Hide the example",
-    "previewCaption": "This is how a Need looks in the network",
-    "allLink": "Activity · {{count}}",
-    "allLinkPlain": "Activity"
+    "previewCaption": "This is how a Need looks in the network"
   },
   "path": {
     "title": "Almost there: soon people will learn of your Need",
@@ -1463,13 +1454,10 @@
     "acquaintedHint": "They will get a request and confirm that you know each other.",
     "requestSent": "Request sent",
     "openNeed": "Open Need",
-    "shared": "Participation together",
-    "noShared": "No Participation together yet",
     "moreContacts": "{{count}} more",
     "notInCircle": "This person is outside your network",
     "deleted": "Deleted account",
     "contacts": "Contacts",
-    "helpedYou": "Participation in your Need",
     "pathLabel": "Handshake path",
     "collectionAmount": "Open Need · {{amount}}",
     "open": "Open",
@@ -1480,16 +1468,11 @@
     "requestCooldownSoon": "Request withdrawn. You can send a new one a day after withdrawing.",
     "requestExpiredCooldown": "The request was not confirmed within 24 hours. You can send a new one after {{when}}, or sooner through a new link from this person.",
     "requestExpiredCooldownSoon": "The request was not confirmed within 24 hours. You can send a new one later, or through a new link from this person.",
-    "factsTitle": "Participation",
-    "factsReported": "Participation reported",
-    "factsMarked": "Marked as received by authors",
-    "factsNote": "For closed Needs. The mark is set by the author of a Need; Social Organizer does not verify it.",
     "prevPerson": "Previous person",
     "nextPerson": "Next person",
     "badgeCircle": "in their network",
     "badgeIntention": "intention",
     "intentionIs": "Intention: {{amount}}",
-    "noSharedBody": "When one of you takes part in the other's Need, it appears here.",
     "mute": "Mute this person",
     "muteHint": "You stay acquainted, but you’ll stop getting reminders and Need notifications from this person. You can turn both back on here.",
     "muteHintFar": "This person stays in your network, but you’ll stop getting notifications about their new Needs and connection requests. You can turn them back on here.",
@@ -1519,18 +1502,7 @@
     "needsOpen": "Needs open now",
     "needsWithHelp": "Needs that got intentions",
     "tookPartIn": "Intentions in others’ Needs",
-    "historyLabel": "Participation history",
-    "given": "Gave · {{n}}",
-    "received": "Received · {{n}}",
     "projectDay": "Project day"
-  },
-  "participationSummary": {
-    "title": "Participation so far",
-    "gave": "You took part",
-    "received": "In your Needs",
-    "reportedCount": "Your Participation reports: {{n}}",
-    "receivedCount": "Others’ Participation reports: {{n}}",
-    "marked": "On closed Needs, authors marked your Participation as received ({{marked}} of {{reported}}). Anyone signed in can see both counts on your profile."
   },
   "shake": {
     "title": "Shake match",
@@ -1736,5 +1708,17 @@
       "top": "Back to the top",
       "end": "Links to the app"
     }
+  },
+  "history": {
+    "notified": "[TODO] Notifications received",
+    "participations": "[TODO] Participations",
+    "notifiedTab": "[TODO] Notifications: {{n}}",
+    "participationsTab": "[TODO] Participations: {{n}}",
+    "opened": "[TODO] Opened",
+    "notOpened": "[TODO] Not opened",
+    "noNotified": "[TODO] No notifications about Needs yet",
+    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
+    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
+    "alsoTookPart": "[TODO] Also took part: {{names}}"
   }
 }

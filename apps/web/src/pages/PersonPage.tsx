@@ -19,9 +19,10 @@ import { Screen } from '../components/ui2/Screen';
 import { PathChain } from '../components/person/PathChain';
 import { contactHref } from '../components/person/contactHref';
 import { AdminPersonPanel } from '../components/admin/AdminPersonPanel';
-import { formatIsolatedMoney, formatMoney } from '../components/ui2/format';
+import { formatIsolatedMoney } from '../components/ui2/format';
 import { SocialIcon } from '../components/ui/social-icons';
 import { isLive } from '../components/profile/collections';
+import { ParticipationHistory } from '../components/profile/ParticipationHistory';
 import { ONLINE_MS } from '../components/profile/constants';
 import { relativeTime } from '../components/profile/dates';
 import { errorCode } from '../lib/errors';
@@ -59,11 +60,7 @@ function PersonScreen() {
   const contacts = trpc.user.getContacts.useQuery({ userId: id }, { enabled: other });
   const participating = trpc.collection.myParticipating.useQuery(undefined, { enabled: other });
   const notes = trpc.notification.list.useQuery({ limit: 100 }, { enabled: other });
-  const facts = trpc.stats.participationFacts.useQuery({ userId: id }, { enabled: other && !!id });
-  const history = trpc.stats.helpHistory.useQuery(
-    { userId: me.data?.id ?? '' },
-    { enabled: other && !!me.data?.id },
-  );
+  const counts = trpc.history.counts.useQuery({ userId: id }, { enabled: other });
 
   const path = pathQuery.data?.path ?? [];
   const depth = path.length > 0 ? path.length - 1 : 0;
@@ -128,6 +125,7 @@ function PersonScreen() {
 
   const [draft, setDraft] = useState<string | null>(null);
   const [contactsOpen, setContactsOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const draftRef = useRef('');
   const savedRef = useRef<string | null>(null);
@@ -235,9 +233,6 @@ function PersonScreen() {
   }
   const activeAsks = [...asks.values()];
 
-  const joined = (participating.data ?? []).filter((row) => row.collection.creator.id === id);
-  const joinedIds = new Set(joined.map((row) => row.id));
-  const helpedYou = (history.data?.helpedBy ?? []).filter((row) => row.userId === id && !joinedIds.has(row.id));
   // My request was declined: the person is not asked again (SO-45); meeting in person still connects
   const declined =
     sendRequest.error?.message === 'Request declined' || (direct.data?.status === 'rejected' && direct.data.mine);
@@ -420,17 +415,26 @@ function PersonScreen() {
         )}
       </section>
 
-      {facts.data && facts.data.reported > 0 ? (
-        <Group title={t('person.factsTitle')}>
-          <Row title={t('person.factsReported')} value={String(facts.data.reported)} variant="value" chevron={false} />
-          <Row title={t('person.factsMarked')} value={String(facts.data.marked)} variant="value" chevron={false} />
-        </Group>
-      ) : null}
-      {facts.data && facts.data.reported > 0 ? (
-        <p className="mt-2 px-1 text-label font-semibold text-ink-muted">{t('person.factsNote')}</p>
+      {/* The two kinds of history: the numbers are for everyone, the list of participations opens in place */}
+      {counts.data ? (
+        <>
+          <Group title={t('profile.collections')}>
+            <Row title={t('history.notified')} value={String(counts.data.notified)} variant="value" chevron={false} wrap />
+            <Row
+              title={t('history.participations')}
+              value={String(counts.data.participations)}
+              variant="value"
+              chevron={counts.data.participations > 0}
+              expanded={counts.data.participations > 0 ? historyOpen : undefined}
+              onClick={counts.data.participations > 0 ? () => setHistoryOpen((open) => !open) : undefined}
+              wrap
+            />
+          </Group>
+          {historyOpen ? <ParticipationHistory userId={id} total={counts.data.participations} linkState={needOrigin} /> : null}
+        </>
       ) : null}
 
-      {participating.isError || history.isError ? (
+      {participating.isError || counts.isError ? (
         <ErrorState
           glyph={<AlertGlyph />}
           title={t('errors.loadFailed')}
@@ -438,31 +442,12 @@ function PersonScreen() {
           action={(
             <Button variant="secondary" onClick={() => {
               if (participating.isError) void participating.refetch();
-              if (history.isError) void history.refetch();
+              if (counts.isError) void counts.refetch();
             }}>
               {t('common.retry')}
             </Button>
           )}
         />
-      ) : !participating.isSuccess || !history.isSuccess ? null : joined.length > 0 || helpedYou.length > 0 ? (
-        <Group title={t('person.shared')}>
-          {joined.map((row) => (
-            <Row
-              key={row.id}
-              title={row.collection.type === 'REGULAR' ? t('profile.every28') : t('profile.once')}
-              subtitle={formatMoney(row.amount)}
-              to={`/collection/${row.collection.id}`}
-              state={needOrigin}
-              variant="link"
-            />
-          ))}
-          {helpedYou.map((row) => (
-            <Row key={row.id} title={t('person.helpedYou')} subtitle={formatMoney(row.amount)} />
-          ))}
-        </Group>
-      ) : activeAsks.length === 0 ? (
-        // No step to offer here: the line says what will appear (audit A8)
-        <EmptyState className="mt-6" title={t('person.noShared')} body={t('person.noSharedBody')} />
       ) : null}
 
       {isAdmin && !deleted ? (
