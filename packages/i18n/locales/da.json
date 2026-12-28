@@ -208,7 +208,7 @@
       "accepted": "har bekræftet bekendtskabet",
       "stack": {
         "waiting": "Venter på bekræftelse",
-        "incoming": "Vil i kontakt med dig",
+        "incoming": "Beder om din bekræftelse",
         "accepted": "Bekendtskaber bekræftet",
         "participating": "Du deltager",
         "closed": "Afsluttede",
@@ -396,7 +396,7 @@
     "cycleNone": "Ingen markeringer",
     "markTransfers": "Markér som modtaget",
     "markTitle": "Hvis penge har du modtaget?",
-    "markHint": "Sæt flueben ved alle, hvis angivne beløb allerede er kommet. Selve markeringen ser kun du; Social Organizer ser eller kontrollerer ikke overførsler. Når behovet er lukket, vises antallet af markeringer i deltagerens profil.",
+    "markHint": "Sæt flueben ved alle, hvis angivne beløb allerede er kommet. Selve markeringen ser kun du; Social Organizer ser eller kontrollerer ikke overførsler.",
     "markPick": "Vælg, hvem du har modtaget fra",
     "markConfirm": "Markér · {{n}} · {{sum}}",
     "selectAll": "Alle · {{n}}",
@@ -425,12 +425,12 @@
     "sosAsk": "Kender du opretteren personligt? Send en anmodning, så bekræfter {{name}} bekendtskabet.",
     "sosAskButton": "Send en anmodning",
     "sosAskUnavailable": "Du kan ikke sende en anmodning lige nu. Du kan deltage i behovet uden.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Sådan gik det",
+    "courseStarted": "Start",
+    "courseWave": "Bølge {{n}}",
+    "coursePeople": "Fik besked: {{n}}",
+    "chatRemove": "Fjern linket",
+    "chatRemoveHint": "Kun linket fjernes. Deltagerlisten, forløbet og resultatet bliver her. Chatten bliver i din beskedapp."
   },
   "profile": {
     "phone": "Telefon",
@@ -630,7 +630,7 @@
     "openApp": "Åbn appen",
     "signIn": "Log ind",
     "ownTitle": "Dette er dit link",
-    "ownText": "Personer, du kender, kommer med via det. Send det til en, du kender personligt.",
+    "ownText": "Send linket til en, du kender personligt, så I begge kan bekræfte, at I kender hinanden.",
     "shareOwn": "Del linket",
     "sayKnown": "Tryk på “{{action}}” for at bede {{name}} om at bekræfte det.",
     "loadFailedTitle": "Kunne ikke åbne invitationen",
@@ -740,7 +740,7 @@
     },
     "join": {
       "title": "Det begynder med en, du kender",
-      "lead": "Netværket vokser kun gennem mennesker, der kender hinanden: nogen kommer ind via dit link, og du bekræfter bekendtskabet.",
+      "lead": "Netværket vokser gennem folk, der allerede kender hinanden. En person åbner dit link, og du bekræfter, at I kender hinanden.",
       "says": [
         "Nogen åbner dit link og logger ind. Du får en pushbesked. <b>I er ikke forbundet endnu.</b>",
         "Du bekræfter, at I kender hinanden personligt. <b>Nu er der ét håndtryk mellem jer.</b>"
@@ -892,12 +892,12 @@
       "copyFailed": "Kunne ikke kopiere. Markér teksten, og kopiér den manuelt.",
       "languages": "Teksternes sprog",
       "pageLanguage": "Sidens sprog",
-      "inviteLabel": "Inviter med",
+      "inviteLabel": "Bed om bekræftelse",
       "explainLabel": "Kort fortalt",
       "confirmLabel": "Bekræft hinanden",
-      "invite": "Jeg er kommet med i Social Organizer. Der bygger folk, der kender hinanden personligt, et netværk. Hvis en af os melder et behov efter fx at have mistet jobbet eller fået brug for en akut operation, får dem, der kender personen, besked først, derefter deres bekendte. Der går ingen penge gennem appen. Kom med via mit link, så bekræfter jeg, at vi kender hinanden: {{link}}",
+      "invite": "Jeg bruger Social Organizer. Der bygger folk, der kender hinanden personligt, et netværk. Hvis en af os melder et behov efter fx at have mistet jobbet eller fået brug for en akut operation, får dem, der kender personen, besked først, derefter deres bekendte. Der går ingen penge gennem appen. Åbn mit link, så bekræfter jeg, at vi kender hinanden: {{link}}",
       "explain": "Social Organizer samler folk, der kender hinanden personligt. Når en af os melder et behov, beslutter hver især, om de vil deltage, fra {{min}}, og penge går, hvis det bliver aktuelt, direkte mellem mennesker. {{link}}",
-      "confirm": "Til alle, der allerede er med i netværket: for at melde et behov skal hver af os have 5 bekræftede bekendtskaber og 10 personer i netværket. Links i appen kan kun bruges én gang (»{{add}}« → »{{share}}«): send hver person, I kender personligt, sit eget link. Åbn de links, I har fået, og tryk på »{{known}}«. Når nogen kommer via jeres link, så bekræft dem. Næste gang vi mødes, kan vi gøre det hurtigere: »{{myQr}}« og »{{scan}}«."
+      "confirm": "For at melde et behov skal hver af os have 5 bekræftede bekendtskaber og 10 personer i netværket. Links i appen kan kun bruges én gang (»{{add}}« → »{{share}}«): send hver person, I kender personligt, sit eget link. Åbn de links, I har fået, og tryk på »{{known}}«. Når nogen åbner jeres link, så bekræft, at I kender hinanden. Næste gang vi mødes, kan vi gøre det hurtigere: »{{myQr}}« og »{{scan}}«."
     },
     "honest": {
       "title": "Sig det ligeud til gruppen",
@@ -1014,7 +1014,7 @@
       "s3d": "Til at forbedre appen ud fra samlede, anonymiserede brugsmønstre.",
       "s4Title": "4. Deling af data",
       "s4lead": "Vi sælger ikke dine personoplysninger. Dine data deles kun med:",
-      "s4a": "<b>Personer i dit netværk:</b> dit navn, foto og de kontaktoplysninger, du vælger at vise.",
+      "s4a": "<b>Personer i dit netværk</b> ser dit navn og billede. Bekræftede bekendte ser de kontaktoplysninger, du angiver. De, der får besked om dit behov, ser dem, så længe det er åbent. Den, der melder behovet, og hver deltager kan se hinandens kontaktoplysninger, også efter at behovet er lukket, medmindre deltageren har trukket sig.",
       "s4b": "<b>Telegram:</b> data, der er nødvendige, for at Mini App kan fungere i Telegram.",
       "s4c": "<b>Hostingudbydere:</b> vores servere behandler dine data for at levere tjenesten.",
       "s5Title": "5. Opbevaring og sikkerhed",
@@ -1090,8 +1090,8 @@
     "view": "Se",
     "blocked": "Hensigterne har nået det nødvendige beløb",
     "blockedBody": "Hvordan pengene gives videre, aftales direkte mellem deltagerne i chatten. Social Organizer tager ikke del i det.",
-    "pendingNew": "Ny forbindelsesanmodning",
-    "pendingNewBody": "{{name}} vil forbindes",
+    "pendingNew": "Anmodning om at bekræfte bekendtskab",
+    "pendingNewBody": "{{name}} beder dig bekræfte, at I kender hinanden",
     "pendingAccepted": "Anmodning accepteret",
     "pendingRejected": "Anmodning afvist",
     "pendingView": "Vis",
@@ -1131,7 +1131,7 @@
     "needed": "{{amount}} nødvendigt",
     "peopleLine": "Deltagere: {{count}} · penge gives direkte videre, ikke gennem tjenesten",
     "joinCircle": "Kender I hinanden personligt? Send en anmodning, når du har logget ind. Når {{name}} bekræfter den, er I hinandens 1. håndtryk.",
-    "joinCircleBody": "Ved at deltage bekræfter du, at du kender denne person personligt.",
+    "joinCircleBody": "Når du sender anmodningen, bekræfter du, at du kender personen personligt.",
     "joinNext": "Næste er login: Apple, Google, Telegram eller e-mail.",
     "openTelegram": "Åbn i Telegram",
     "closedLine": "Dette behov er lukket.",
@@ -1189,10 +1189,10 @@
     "attachFile": "Vedhæft fil",
     "photoAlt": "foto",
     "file": "Fil",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "Teamet får din besked sammen med et link til dette behov.",
+    "aboutPerson": "Teamet får din besked sammen med et link til personens profil.",
+    "messageLabel": "Din besked",
+    "sent": "Beskeden er sendt. Teamet læser den."
   },
   "ask": {
     "title": "Behov",
@@ -1252,7 +1252,7 @@
     "circleNote": "Personer, du kender personligt. Et link eller QR-koden, når I mødes.",
     "networkNote": "Vokser, når dine personer tilføjer deres.",
     "remind": "Påmind",
-    "remindText": "Hej! Tilføj et par nære personer i Social Organizer, så flere modtager vores beskeder om behov.",
+    "remindText": "Hej, vil du og et par af dine nærmeste bekræfte i Social Organizer, at I kender hinanden? Så hører flere om vores behov.",
     "later": "Senere",
     "lonely_one": "{{names}} har ikke tilføjet nogen endnu. Når dine personer tager deres med, modtager flere personer beskeden.",
     "lonely_other": "{{names}} har ikke tilføjet nogen endnu. Når dine personer tager deres med, modtager flere personer beskeden."
@@ -1290,7 +1290,7 @@
       },
       "invite": {
         "title": "Din første invitation",
-        "text": "Tryk på “Inviter” for at tilføje en, du kender personligt."
+        "text": "Tryk på “Inviter” for at bede en person bekræfte, at I kender hinanden personligt."
       },
       "link": {
         "title": "Ét link pr. person",
@@ -1328,7 +1328,7 @@
       },
       "add": {
         "title": "Tilføj",
-        "text": "Tryk på “Tilføj” for at invitere folk, du kender. De kommer med i netværket via dig."
+        "text": "Tryk på “Tilføj”, og bed dine bekendte bekræfte, at I kender hinanden."
       }
     }
   },
@@ -1450,7 +1450,7 @@
     "via": "via {{name}}",
     "nickname": "Navn i netværket",
     "nicknameHint": "Kun du ser dette",
-    "contactsHidden": "Kontakter er skjulte",
+    "contactsHidden": "Bekræftede bekendte og folk med et fælles behov ser kontaktinfo.",
     "noContacts": "Ingen kontakter",
     "acquainted": "Vi kender hinanden",
     "acquaintedHint": "Personen får en anmodning og bekræfter, at I kender hinanden.",
@@ -1513,15 +1513,15 @@
     "matchBody": "Er det personen, du rystede telefon med?",
     "confirm": "Bekræft",
     "notThem": "Ikke dem",
-    "alreadyConnected": "I er allerede forbundet",
+    "alreadyConnected": "I har allerede bekræftet, at I kender hinanden",
     "close": "Luk",
     "waiting": "Venter på {{name}}…",
-    "connected": "I er forbundet",
-    "connectedBody": "Du og {{name}} er nu forbundet.",
+    "connected": "I har begge bekræftet",
+    "connectedBody": "Du og {{name}} har bekræftet, at I kender hinanden.",
     "openProfile": "Åbn profil",
-    "declined": "Forbindelsen blev afvist.",
+    "declined": "Anmodningen om bekræftelse blev afvist.",
     "expired": "Tiden er gået. Ryst igen.",
-    "failed": "Kunne ikke oprette forbindelse. Prøv igen.",
+    "failed": "Kunne ikke bekræfte, at I kender hinanden. Prøv igen.",
     "none": "Ingen fundet. Ryst samtidig, eller brug QR-koden.",
     "crowded": "Flere personer ryster i nærheden. Brug QR-koden i stedet.",
     "openQr": "Brug QR-kode",
@@ -1563,16 +1563,16 @@
       "body": "Hensigterne i dit behov dækker hele beløbet. Åbn appen for at se det."
     },
     "connectionNew": {
-      "title": "Ny forbindelsesanmodning",
-      "body": "En person vil gerne oprette forbindelse til dig. Åbn appen for at svare."
+      "title": "Anmodning om at bekræfte bekendtskab",
+      "body": "En person beder dig bekræfte, at I kender hinanden personligt. Åbn appen for at svare."
     },
     "connectionAccepted": {
       "title": "Anmodning accepteret",
-      "body": "Din forbindelsesanmodning er blevet accepteret."
+      "body": "Den anden person har bekræftet, at I kender hinanden."
     },
     "connectionDeclined": {
       "title": "Anmodning afvist",
-      "body": "Din forbindelsesanmodning er blevet afvist."
+      "body": "Den anden person har afvist din anmodning om bekræftelse."
     },
     "networkMemberLeft": {
       "title": "En person forlod netværket",
@@ -1625,15 +1625,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Modtagne notifikationer",
+    "participations": "Deltagelser",
+    "notifiedTab": "Beskeder: {{n}}",
+    "participationsTab": "Deltagelser: {{n}}",
+    "opened": "Åbnet",
+    "notOpened": "Ikke åbnet",
+    "noNotified": "Ingen notifikationer om behov endnu",
+    "noNotifiedBody": "Alle behov, du får besked om, bliver på listen.",
+    "noParticipationsBody": "Et behov, du har deltaget i, vises her, når den, der har meldt det, lukker det.",
+    "alsoTookPart": "Deltog også: {{names}}"
   }
 }

@@ -208,7 +208,7 @@
       "accepted": "vahvisti tuttavuuden",
       "stack": {
         "waiting": "Odotetaan vahvistusta",
-        "incoming": "Haluavat yhteyden",
+        "incoming": "Pyytävät vahvistamaan tuttavuuden",
         "accepted": "Tuttavuudet vahvistettu",
         "participating": "Osallistut",
         "closed": "Päättyneet",
@@ -396,7 +396,7 @@
     "cycleNone": "Ei merkintöjä",
     "markTransfers": "Merkitse saadut",
     "markTitle": "Keneltä olet jo saanut rahaa?",
-    "markHint": "Merkitse kaikki, joilta nimetty summa on jo saapunut. Merkinnän näet vain sinä; Social Organizer ei näe eikä tarkista siirtoja. Kun tarve on suljettu, merkintöjen määrä näkyy osallistujan profiilissa.",
+    "markHint": "Merkitse kaikki, joilta nimetty summa on jo saapunut. Merkinnän näet vain sinä; Social Organizer ei näe eikä tarkista siirtoja.",
     "markPick": "Valitse, keneltä sait",
     "markConfirm": "Merkitse · {{n}} · {{sum}}",
     "selectAll": "Kaikki · {{n}}",
@@ -425,12 +425,12 @@
     "sosAsk": "Tunnetko tekijän henkilökohtaisesti? Lähetä pyyntö, niin {{name}} vahvistaa tuttavuuden.",
     "sosAskButton": "Lähetä pyyntö",
     "sosAskUnavailable": "Pyyntöä ei voi lähettää juuri nyt. Voit osallistua tarpeeseen ilman sitäkin.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Näin se eteni",
+    "courseStarted": "Alku",
+    "courseWave": "Vaihe {{n}}",
+    "coursePeople": "Ilmoituksen sai: {{n}}",
+    "chatRemove": "Poista linkki",
+    "chatRemoveHint": "Vain linkki poistetaan. Osallistujat, tapahtumien kulku ja tulos säilyvät täällä. Keskustelu säilyy viestisovelluksessa."
   },
   "profile": {
     "phone": "Puhelin",
@@ -630,7 +630,7 @@
     "openApp": "Avaa sovellus",
     "signIn": "Kirjaudu",
     "ownTitle": "Tämä on sinun linkkisi",
-    "ownText": "Tuttavasi liittyvät sen kautta. Lähetä se jollekulle, jonka tunnet henkilökohtaisesti.",
+    "ownText": "Lähetä linkki jollekulle, jonka tunnet henkilökohtaisesti. Näin voitte molemmat vahvistaa, että tunnette toisenne.",
     "shareOwn": "Jaa linkki",
     "sayKnown": "Pyydä vahvistus henkilöltä {{name}} napauttamalla ”{{action}}”.",
     "loadFailedTitle": "Kutsua ei voitu avata",
@@ -740,7 +740,7 @@
     },
     "join": {
       "title": "Se alkaa ihmisestä, jonka tunnet",
-      "lead": "Verkosto kasvaa vain toisensa tuntevien ihmisten kautta: joku liittyy linkkisi kautta, ja sinä vahvistat tuttavuuden.",
+      "lead": "Verkosto kasvaa ihmisten kautta, jotka jo tuntevat toisensa. Toinen avaa linkkisi ja sinä vahvistat, että tunnette toisenne.",
       "says": [
         "Joku avaa linkkisi ja kirjautuu sisään. Saat push-ilmoituksen. <b>Yhteyttä ei vielä ole.</b>",
         "Vahvistat, että tunnette toisenne henkilökohtaisesti. <b>Nyt välillänne on yksi kädenpuristus.</b>"
@@ -892,12 +892,12 @@
       "copyFailed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se käsin.",
       "languages": "Tekstien kieli",
       "pageLanguage": "Sivun kieli",
-      "inviteLabel": "Kutsu mukaan",
+      "inviteLabel": "Pyydä vahvistusta",
       "explainLabel": "Kahdella lauseella",
       "confirmLabel": "Vahvistakaa toisenne",
-      "invite": "Olen nyt mukana Social Organizerissa. Siellä ihmiset, jotka tuntevat toisensa henkilökohtaisesti, rakentavat verkoston. Jos joku meistä ilmoittaa tarpeesta esimerkiksi työpaikan menetyksen tai kiireellisen leikkauksen vuoksi, siitä kuulevat ensin hänet tuntevat ihmiset, sitten heidän tuttavansa. Sovelluksen kautta ei kulje rahaa. Liity linkkini kautta, niin vahvistan, että tunnemme toisemme: {{link}}",
+      "invite": "Käytän Social Organizeria. Siellä ihmiset, jotka tuntevat toisensa henkilökohtaisesti, rakentavat verkoston. Jos joku meistä ilmoittaa tarpeesta esimerkiksi työpaikan menetyksen tai kiireellisen leikkauksen vuoksi, siitä kuulevat ensin hänet tuntevat ihmiset, sitten heidän tuttavansa. Sovelluksen kautta ei kulje rahaa. Avaa linkkini, niin vahvistan, että tunnemme toisemme: {{link}}",
       "explain": "Social Organizer kokoaa yhteen ihmiset, jotka tuntevat toisensa henkilökohtaisesti. Kun joku meistä ilmoittaa tarpeesta, jokainen päättää itse, osallistuuko, alkaen {{min}}, ja raha, jos sitä liikkuu, kulkee suoraan ihmisten välillä. {{link}}",
-      "confirm": "Kaikille, jotka ovat jo verkostossa: jotta voimme ilmoittaa tarpeesta, jokainen meistä tarvitsee 5 vahvistettua tuttavuutta ja 10 ihmistä verkostoon. Sovelluksen linkit ovat kertakäyttöisiä (”{{add}}” → ”{{share}}”): lähettäkää jokaiselle henkilökohtaisesti tuntemallenne oma linkki. Avatkaa teille lähetetyt linkit ja napauttakaa ”{{known}}”. Kun joku tulee linkkinne kautta, vahvistakaa hänet. Seuraavalla kerralla teemme tämän nopeammin: ”{{myQr}}” ja ”{{scan}}”."
+      "confirm": "Jotta voimme ilmoittaa tarpeesta, jokainen meistä tarvitsee 5 vahvistettua tuttavuutta ja 10 ihmistä verkostoon. Sovelluksen linkit ovat kertakäyttöisiä (”{{add}}” → ”{{share}}”): lähettäkää jokaiselle henkilökohtaisesti tuntemallenne oma linkki. Avatkaa teille lähetetyt linkit ja napauttakaa ”{{known}}”. Kun joku avaa linkkinne, vahvistakaa, että tunnette toisenne. Seuraavalla kerralla teemme tämän nopeammin: ”{{myQr}}” ja ”{{scan}}”."
     },
     "honest": {
       "title": "Kerro ryhmälle suoraan",
@@ -1014,7 +1014,7 @@
       "s3d": "Sovelluksen parantamiseen koottujen, anonymisoitujen käyttötietojen perusteella.",
       "s4Title": "4. Tietojen jakaminen",
       "s4lead": "Emme myy henkilötietojasi. Tietojasi jaetaan vain:",
-      "s4a": "<b>Verkostosi jäsenille:</b> nimesi, kuvasi ja yhteystiedot, jotka päätät näyttää.",
+      "s4a": "<b>Verkostosi ihmiset</b> näkevät nimesi ja kuvasi. Vahvistetut tuttusi näkevät antamasi yhteystiedot. Tarpeestasi ilmoituksen saaneet näkevät ne niin kauan kuin tarve on avoinna. Tarpeen ilmoittaja ja kukin osallistuja näkevät toistensa yhteystiedot myös tarpeen sulkemisen jälkeen, ellei osallistuja ole perunut osallistumistaan.",
       "s4b": "<b>Telegramille:</b> tiedot, joita minisovellus tarvitsee toimiakseen Telegramissa.",
       "s4c": "<b>Palveluntarjoajille:</b> palvelimemme käsittelevät tietojasi palvelun toimittamiseksi.",
       "s5Title": "5. Tietojen säilytys ja turvallisuus",
@@ -1090,8 +1090,8 @@
     "view": "Näytä",
     "blocked": "Aikomukset ovat saavuttaneet tarvittavan summan",
     "blockedBody": "Siitä, miten raha luovutetaan, osallistujat sopivat suoraan keskenään keskustelussa. Social Organizer ei ole siinä mukana.",
-    "pendingNew": "Uusi yhteyspyyntö",
-    "pendingNewBody": "{{name}} haluaa muodostaa yhteyden",
+    "pendingNew": "Pyyntö vahvistaa tuttavuus",
+    "pendingNewBody": "{{name}} pyytää sinua vahvistamaan, että tunnette toisenne",
     "pendingAccepted": "Pyyntö hyväksytty",
     "pendingRejected": "Pyyntö hylätty",
     "pendingView": "Näytä",
@@ -1131,7 +1131,7 @@
     "needed": "{{amount}} tarvitaan",
     "peopleLine": "Osallistujia: {{count}} · raha luovutetaan suoraan, ei palvelun kautta",
     "joinCircle": "Tunnetteko toisenne henkilökohtaisesti? Lähetä pyyntö kirjauduttuasi. Kun {{name}} vahvistaa sen, olette toistenne 1. kädenpuristus.",
-    "joinCircleBody": "Liittymällä vahvistat, että tunnet tämän henkilön henkilökohtaisesti.",
+    "joinCircleBody": "Lähettämällä pyynnön vahvistat, että tunnet tämän henkilön henkilökohtaisesti.",
     "joinNext": "Seuraavaksi kirjautuminen: Apple, Google, Telegram tai sähköposti.",
     "openTelegram": "Avaa Telegramissa",
     "closedLine": "Tämä tarve on suljettu.",
@@ -1189,10 +1189,10 @@
     "attachFile": "Liitä tiedosto",
     "photoAlt": "kuva",
     "file": "Tiedosto",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "Tiimi saa viestisi ja linkin tähän tarpeeseen.",
+    "aboutPerson": "Tiimi saa viestisi ja linkin tämän henkilön profiiliin.",
+    "messageLabel": "Viestisi",
+    "sent": "Viesti lähetetty. Tiimi lukee sen."
   },
   "ask": {
     "title": "Tarve",
@@ -1252,7 +1252,7 @@
     "circleNote": "Ihmiset, jotka tunnet henkilökohtaisesti. Linkki tai QR, kun tapaatte.",
     "networkNote": "Kasvaa, kun ihmisesi lisäävät omansa.",
     "remind": "Muistuta",
-    "remindText": "Hei! Lisää Social Organizeriin pari läheistä ihmistä, jotta useampi saa viestimme tarpeista.",
+    "remindText": "Hei, voisitteko sinä ja pari läheistäsi vahvistaa Social Organizerissa, että tunnette toisenne? Silloin useampi kuulee tarpeistamme.",
     "later": "Myöhemmin",
     "lonely_one": "{{names}} ei ole vielä lisännyt ketään. Kun ihmisesi tuovat omansa, useampi saa viestin.",
     "lonely_other": "{{names}} eivät ole vielä lisänneet ketään. Kun ihmisesi tuovat omansa, useampi saa viestin."
@@ -1290,7 +1290,7 @@
       },
       "invite": {
         "title": "Ensimmäinen kutsusi",
-        "text": "Napauta “Kutsu” ja lisää joku, jonka tunnet henkilökohtaisesti."
+        "text": "Napauta ”Kutsu” ja pyydä jotakuta vahvistamaan, että tunnette toisenne henkilökohtaisesti."
       },
       "link": {
         "title": "Oma linkki jokaiselle",
@@ -1328,7 +1328,7 @@
       },
       "add": {
         "title": "Lisää",
-        "text": "Napauta “Lisää” ja kutsu tuttujasi. He liittyvät verkostoon sinun kauttasi."
+        "text": "Napauta ”Lisää” ja pyydä tuttujasi vahvistamaan, että tunnette toisenne."
       }
     }
   },
@@ -1450,7 +1450,7 @@
     "via": "{{name}} kautta",
     "nickname": "Nimi verkostossa",
     "nicknameHint": "Vain sinä näet tämän",
-    "contactsHidden": "Yhteystiedot on piilotettu",
+    "contactsHidden": "Yhteystiedot näkyvät vahvistetuille tutuille ja tarpeen jakaville.",
     "noContacts": "Ei yhteystietoja",
     "acquainted": "Tunnemme toisemme",
     "acquaintedHint": "Hän saa pyynnön ja vahvistaa, että tunnette toisenne.",
@@ -1513,15 +1513,15 @@
     "matchBody": "Onko tämä henkilö, jonka kanssa ravistit?",
     "confirm": "Vahvista",
     "notThem": "Ei hän",
-    "alreadyConnected": "Olette jo yhteydessä",
+    "alreadyConnected": "Olette jo vahvistaneet tuttavuuden",
     "close": "Sulje",
     "waiting": "Odotetaan henkilöä {{name}}…",
-    "connected": "Olette yhteydessä",
-    "connectedBody": "Sinä ja {{name}} olette nyt yhteydessä.",
+    "connected": "Tuttavuus vahvistettu",
+    "connectedBody": "Sinä ja {{name}} vahvistitte, että tunnette toisenne.",
     "openProfile": "Avaa profiili",
-    "declined": "Yhteys hylättiin.",
+    "declined": "Pyyntö vahvistaa tuttavuus hylättiin.",
     "expired": "Aika loppui. Ravista uudelleen.",
-    "failed": "Yhdistäminen epäonnistui. Yritä uudelleen.",
+    "failed": "Tuttavuuden vahvistaminen ei onnistunut. Yritä uudelleen.",
     "none": "Ketään ei löytynyt. Ravistakaa samaan aikaan tai käyttäkää QR-koodia.",
     "crowded": "Useita ihmisiä ravistaa lähellä. Käytä QR-koodia.",
     "openQr": "Käytä QR-koodia",
@@ -1563,16 +1563,16 @@
       "body": "Tarpeesi aikomukset kattavat koko summan. Avaa sovellus nähdäksesi."
     },
     "connectionNew": {
-      "title": "Uusi yhteyspyyntö",
-      "body": "Joku haluaa luoda yhteyden kanssasi. Avaa sovellus ja vastaa."
+      "title": "Pyyntö vahvistaa tuttavuus",
+      "body": "Joku pyytää sinua vahvistamaan, että tunnette toisenne henkilökohtaisesti. Avaa sovellus ja vastaa."
     },
     "connectionAccepted": {
       "title": "Yhteyspyyntö hyväksytty",
-      "body": "Yhteyspyyntösi on hyväksytty."
+      "body": "Toinen henkilö vahvisti, että tunnette toisenne."
     },
     "connectionDeclined": {
       "title": "Yhteyspyyntö hylätty",
-      "body": "Yhteyspyyntösi on hylätty."
+      "body": "Pyyntösi vahvistaa tuttavuus hylättiin."
     },
     "networkMemberLeft": {
       "title": "Joku poistui verkostosta",
@@ -1625,15 +1625,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Saadut ilmoitukset",
+    "participations": "Osallistumiset",
+    "notifiedTab": "Ilmoitukset: {{n}}",
+    "participationsTab": "Osallistuin: {{n}}",
+    "opened": "Avattu",
+    "notOpened": "Ei avattu",
+    "noNotified": "Ei vielä ilmoituksia tarpeista",
+    "noNotifiedBody": "Kaikki tarpeet, joista saat ilmoituksen, jäävät tähän luetteloon.",
+    "noParticipationsBody": "Jos osallistuit, tarve näkyy täällä, kun sen ilmoittaja sulkee sen.",
+    "alsoTookPart": "Muut osallistujat: {{names}}"
   }
 }

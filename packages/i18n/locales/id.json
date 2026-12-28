@@ -205,7 +205,7 @@
       "accepted": "mengonfirmasi perkenalan",
       "stack": {
         "waiting": "Menunggu konfirmasi",
-        "incoming": "Ingin terhubung",
+        "incoming": "Meminta konfirmasi",
         "accepted": "Perkenalan dikonfirmasi",
         "participating": "Anda ikut",
         "closed": "Selesai",
@@ -391,7 +391,7 @@
     "cycleNone": "Tanpa tanda",
     "markTransfers": "Tandai yang diterima",
     "markTitle": "Uang dari siapa yang sudah Anda terima?",
-    "markHint": "Centang semua orang yang jumlah disebutkannya sudah sampai. Hanya Anda yang melihat tanda itu sendiri; Social Organizer tidak melihat dan tidak memeriksa transfer. Setelah Kebutuhan ditutup, jumlah tanda muncul di profil peserta.",
+    "markHint": "Centang semua orang yang jumlah disebutkannya sudah sampai. Hanya Anda yang melihat tanda itu sendiri; Social Organizer tidak melihat dan tidak memeriksa transfer.",
     "markPick": "Pilih dari siapa Anda menerima",
     "markConfirm": "Tandai · {{n}} · {{sum}}",
     "selectAll": "Semua · {{n}}",
@@ -420,12 +420,12 @@
     "sosAsk": "Kenal penulisnya secara langsung? Kirim permintaan, dan {{name}} akan mengonfirmasi perkenalan.",
     "sosAskButton": "Kirim permintaan",
     "sosAskUnavailable": "Permintaan tidak bisa dikirim sekarang. Anda tetap bisa ikut serta dalam kebutuhan ini tanpanya.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Jalannya kegiatan",
+    "courseStarted": "Mulai",
+    "courseWave": "Tahap {{n}}",
+    "coursePeople": "Yang diberi tahu: {{n}}",
+    "chatRemove": "Hapus tautan",
+    "chatRemoveHint": "Hanya tautan yang dihapus. Daftar peserta, riwayat, dan hasil tetap ada di sini. Chat tetap ada di aplikasi pesan Anda."
   },
   "profile": {
     "phone": "Telepon",
@@ -625,7 +625,7 @@
     "openApp": "Buka aplikasi",
     "signIn": "Masuk",
     "ownTitle": "Ini tautan Anda",
-    "ownText": "Orang yang Anda kenal bergabung lewat tautan ini. Kirimkan ke seseorang yang Anda kenal secara pribadi.",
+    "ownText": "Kirim tautan ini kepada orang yang Anda kenal secara langsung agar Anda berdua bisa mengonfirmasi bahwa Anda saling mengenal.",
     "shareOwn": "Bagikan tautan",
     "sayKnown": "Ketuk “{{action}}” untuk meminta konfirmasi dari {{name}}.",
     "loadFailedTitle": "Tidak dapat membuka undangan",
@@ -733,7 +733,7 @@
     },
     "join": {
       "title": "Dimulai dari orang yang Anda kenal",
-      "lead": "Jaringan tumbuh hanya lewat orang yang saling kenal: seseorang bergabung lewat tautan Anda, dan Anda mengonfirmasi perkenalan itu.",
+      "lead": "Jaringan berkembang lewat orang yang sudah saling mengenal. Seseorang membuka tautan Anda, lalu Anda mengonfirmasi bahwa Anda saling mengenal.",
       "says": [
         "Seseorang membuka tautan Anda dan masuk. Anda menerima notifikasi push. <b>Anda berdua belum terhubung.</b>",
         "Anda mengonfirmasi bahwa Anda saling kenal secara langsung. <b>Kini jarak Anda berdua hanya satu jabat tangan.</b>"
@@ -885,12 +885,12 @@
       "copyFailed": "Gagal menyalin. Pilih teksnya dan salin secara manual.",
       "languages": "Bahasa teks",
       "pageLanguage": "Bahasa halaman",
-      "inviteLabel": "Ajak bergabung",
+      "inviteLabel": "Minta konfirmasi",
       "explainLabel": "Dalam dua kalimat",
       "confirmLabel": "Saling konfirmasi",
-      "invite": "Saya sudah bergabung di Social Organizer. Di sana, orang-orang yang saling kenal secara langsung membangun jaringan. Kalau seseorang di kelompok kita menyampaikan kebutuhan karena kesulitan serius, seperti kehilangan pekerjaan atau perlu operasi mendesak, kenalan orang itu mendapat kabar lebih dulu, lalu kenalan mereka. Tidak ada uang yang lewat aplikasi. Bergabunglah lewat tautan saya, nanti saya konfirmasi bahwa kita saling kenal: {{link}}",
+      "invite": "Saya menggunakan Social Organizer. Di sana, orang-orang yang saling kenal secara langsung membangun jaringan. Kalau seseorang di kelompok kita menyampaikan kebutuhan karena kesulitan serius, seperti kehilangan pekerjaan atau perlu operasi mendesak, kenalan orang itu mendapat kabar lebih dulu, lalu kenalan mereka. Tidak ada uang yang lewat aplikasi. Buka tautan saya, nanti saya konfirmasi bahwa kita saling kenal: {{link}}",
       "explain": "Social Organizer mempertemukan orang-orang yang saling kenal secara langsung. Saat salah satu dari kita menyampaikan kebutuhan, setiap orang memutuskan sendiri apakah ikut, mulai {{min}}, dan uang, jika ada, berpindah langsung antarorang. {{link}}",
-      "confirm": "Untuk semua yang sudah ada di jaringan: agar bisa menyampaikan kebutuhan, masing-masing dari kita perlu 5 perkenalan yang dikonfirmasi dan 10 orang di jaringan. Tautan di aplikasi hanya berlaku sekali (“{{add}}” → “{{share}}”): kirim tautan tersendiri kepada setiap orang yang kalian kenal secara pribadi. Buka tautan yang dikirim kepada kalian dan ketuk “{{known}}”. Saat ada yang datang lewat tautan kalian, konfirmasikan dia. Di pertemuan berikutnya kita bisa lebih cepat: “{{myQr}}” dan “{{scan}}”."
+      "confirm": "Agar bisa menyampaikan kebutuhan, masing-masing dari kita perlu 5 perkenalan yang dikonfirmasi dan 10 orang di jaringan. Tautan di aplikasi hanya berlaku sekali (“{{add}}” → “{{share}}”): kirim tautan tersendiri kepada setiap orang yang kalian kenal secara pribadi. Buka tautan yang dikirim kepada kalian dan ketuk “{{known}}”. Saat seseorang membuka tautan kalian, konfirmasikan bahwa kalian saling kenal. Di pertemuan berikutnya kita bisa lebih cepat: “{{myQr}}” dan “{{scan}}”."
     },
     "honest": {
       "title": "Katakan terus terang kepada kelompok",
@@ -1007,7 +1007,7 @@
       "s3d": "Untuk meningkatkan Aplikasi berdasarkan pola penggunaan yang diagregasi dan dianonimkan.",
       "s4Title": "4. Pembagian Data",
       "s4lead": "Kami tidak menjual data pribadi Anda. Data Anda hanya dibagikan kepada:",
-      "s4a": "<b>Anggota jaringan Anda:</b> nama, foto, dan kontak yang Anda pilih untuk ditampilkan.",
+      "s4a": "<b>Orang di jaringan Anda</b> dapat melihat nama dan foto Anda. Kenalan yang sudah saling mengonfirmasi dapat melihat kontak yang Anda isi. Penerima notifikasi tentang kebutuhan Anda juga dapat melihatnya selama kebutuhan itu terbuka. Pembuat kebutuhan dan setiap peserta tetap dapat saling melihat kontak setelah kebutuhan ditutup, kecuali jika peserta menarik diri.",
       "s4b": "<b>Telegram:</b> data yang diperlukan agar Mini App berfungsi di dalam Telegram.",
       "s4c": "<b>Penyedia hosting:</b> server kami memproses data Anda untuk menjalankan layanan.",
       "s5Title": "5. Penyimpanan dan Keamanan Data",
@@ -1083,8 +1083,8 @@
     "view": "Lihat",
     "blocked": "Niat sudah mencapai jumlah yang dibutuhkan",
     "blockedBody": "Cara menyerahkan uang disepakati langsung oleh para peserta di chat. Social Organizer tidak terlibat di dalamnya.",
-    "pendingNew": "Permintaan koneksi baru",
-    "pendingNewBody": "{{name}} ingin terhubung",
+    "pendingNew": "Permintaan konfirmasi kenalan",
+    "pendingNewBody": "{{name}} meminta Anda mengonfirmasi bahwa Anda saling mengenal",
     "pendingAccepted": "Permintaan diterima",
     "pendingRejected": "Permintaan ditolak",
     "pendingView": "Lihat",
@@ -1124,7 +1124,7 @@
     "needed": "{{amount}} dibutuhkan",
     "peopleLine": "Peserta: {{count}} · uang diserahkan langsung, bukan lewat layanan",
     "joinCircle": "Saling kenal secara langsung? Setelah masuk, kirim permintaan. Begitu {{name}} mengonfirmasinya, Anda menjadi jabat tangan ke-1 satu sama lain.",
-    "joinCircleBody": "Dengan bergabung, Anda mengonfirmasi bahwa Anda mengenal orang ini secara pribadi.",
+    "joinCircleBody": "Dengan mengirim permintaan ini, Anda mengonfirmasi bahwa Anda mengenal orang ini secara langsung.",
     "joinNext": "Berikutnya masuk: Apple, Google, Telegram, atau email.",
     "openTelegram": "Buka di Telegram",
     "closedLine": "Kebutuhan ini ditutup.",
@@ -1182,10 +1182,10 @@
     "attachFile": "Lampirkan file",
     "photoAlt": "foto",
     "file": "Berkas",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "Tim akan menerima pesan Anda beserta tautan ke kebutuhan ini.",
+    "aboutPerson": "Tim akan menerima pesan Anda beserta tautan ke profil orang ini.",
+    "messageLabel": "Pesan Anda",
+    "sent": "Pesan terkirim. Tim akan membacanya."
   },
   "ask": {
     "title": "Kebutuhan",
@@ -1243,7 +1243,7 @@
     "circleNote": "Orang yang Anda kenal secara pribadi. Tautan, atau QR saat bertemu.",
     "networkNote": "Bertambah saat orang Anda menambahkan orang mereka.",
     "remind": "Ingatkan",
-    "remindText": "Hai! Tambahkan beberapa orang dekat ke Social Organizer, agar lebih banyak orang menerima pesan kebutuhan kita.",
+    "remindText": "Hai, bisa minta dua atau tiga teman dekatmu untuk saling konfirmasi di Social Organizer kalau kalian sudah kenal? Biar lebih banyak yang tahu soal kebutuhan kita.",
     "later": "Nanti",
     "lonely_other": "{{names}} belum menambahkan siapa pun. Saat orang Anda membawa orang mereka, lebih banyak orang menerima pesan."
   },
@@ -1280,7 +1280,7 @@
       },
       "invite": {
         "title": "Undangan pertama",
-        "text": "Ketuk “Undang” untuk menambahkan orang yang Anda kenal langsung."
+        "text": "Ketuk “Undang” untuk meminta seseorang mengonfirmasi bahwa Anda saling mengenal secara langsung."
       },
       "link": {
         "title": "Satu tautan per orang",
@@ -1318,7 +1318,7 @@
       },
       "add": {
         "title": "Tambah",
-        "text": "Ketuk “Tambah” untuk mengundang kenalan Anda. Mereka akan bergabung ke jaringan lewat Anda."
+        "text": "Ketuk “Tambah” dan minta kenalan Anda mengonfirmasi bahwa Anda saling mengenal."
       }
     }
   },
@@ -1435,7 +1435,7 @@
     "via": "lewat {{name}}",
     "nickname": "Nama di jaringan",
     "nicknameHint": "Hanya Anda yang melihat ini",
-    "contactsHidden": "Kontak disembunyikan",
+    "contactsHidden": "Kontak terlihat oleh kenalan terkonfirmasi dan yang berbagi kebutuhan.",
     "noContacts": "Tidak ada kontak",
     "acquainted": "Kami saling mengenal",
     "acquaintedHint": "Mereka akan menerima permintaan dan mengonfirmasi bahwa Anda saling mengenal.",
@@ -1498,15 +1498,15 @@
     "matchBody": "Apakah ini orang yang Anda goyangkan ponselnya bersama?",
     "confirm": "Konfirmasi",
     "notThem": "Bukan dia",
-    "alreadyConnected": "Kalian sudah terhubung",
+    "alreadyConnected": "Anda berdua sudah mengonfirmasi bahwa Anda saling mengenal",
     "close": "Tutup",
     "waiting": "Menunggu {{name}}…",
-    "connected": "Kalian terhubung",
-    "connectedBody": "Anda dan {{name}} sekarang terhubung.",
+    "connected": "Keduanya sudah mengonfirmasi",
+    "connectedBody": "Anda dan {{name}} sudah mengonfirmasi bahwa Anda saling mengenal.",
     "openProfile": "Buka profil",
-    "declined": "Koneksi ditolak.",
+    "declined": "Permintaan konfirmasi ditolak.",
     "expired": "Waktu habis. Goyangkan lagi.",
-    "failed": "Tidak dapat terhubung. Coba lagi.",
+    "failed": "Gagal mengonfirmasi bahwa Anda saling mengenal. Coba lagi.",
     "none": "Tidak ada yang ditemukan. Goyangkan bersamaan atau gunakan kode QR.",
     "crowded": "Beberapa orang menggoyang di dekat Anda. Gunakan kode QR.",
     "openQr": "Gunakan kode QR",
@@ -1548,16 +1548,16 @@
       "body": "Niat untuk kebutuhan Anda sudah mencukupi seluruh jumlah. Buka aplikasi untuk melihatnya."
     },
     "connectionNew": {
-      "title": "Permintaan koneksi baru",
-      "body": "Seseorang ingin terhubung dengan Anda. Buka aplikasi untuk menanggapi."
+      "title": "Permintaan konfirmasi kenalan",
+      "body": "Seseorang meminta Anda mengonfirmasi bahwa Anda saling mengenal secara langsung. Buka aplikasi untuk menanggapi."
     },
     "connectionAccepted": {
       "title": "Permintaan diterima",
-      "body": "Permintaan koneksi Anda telah diterima."
+      "body": "Orang tersebut mengonfirmasi bahwa Anda saling mengenal."
     },
     "connectionDeclined": {
       "title": "Permintaan ditolak",
-      "body": "Permintaan koneksi Anda telah ditolak."
+      "body": "Permintaan Anda untuk mengonfirmasi bahwa Anda saling mengenal ditolak."
     },
     "networkMemberLeft": {
       "title": "Seseorang keluar dari jaringan",
@@ -1609,15 +1609,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Notifikasi yang diterima",
+    "participations": "Partisipasi",
+    "notifiedTab": "Notifikasi: {{n}}",
+    "participationsTab": "Partisipasi: {{n}}",
+    "opened": "Sudah dibuka",
+    "notOpened": "Belum dibuka",
+    "noNotified": "Belum ada notifikasi tentang kebutuhan",
+    "noNotifiedBody": "Setiap kebutuhan yang diberitahukan kepada Anda tetap ada di daftar ini.",
+    "noParticipationsBody": "Jika Anda berpartisipasi, kebutuhan itu muncul di sini setelah pembuatnya menutupnya.",
+    "alsoTookPart": "Peserta lainnya: {{names}}"
   }
 }

@@ -110,15 +110,16 @@ describe('when a person opened a notification', () => {
     const open = await need(author);
     const closedAt = new Date(Date.now() - DAY);
     const closed = await need(author, { status: 'CLOSED', closedAt });
-    const { updatedAt } = await db.collection.findUniqueOrThrow({ where: { id: closed.id } });
     await db.obligation.create({ data: { userId: member, collectionId: closed.id, amount: 5 } });
     const cases = {
       unread: await notice(told, open.id),
       read: await notice(told, open.id, { wave: 2, status: 'READ' }),
       dismissed: await notice(told, open.id, { wave: 3, status: 'DISMISSED' }),
       expired: await notice(told, open.id, { wave: 4, status: 'EXPIRED' }),
-      readByClosing: await notice(told, closed.id, { status: 'READ', updatedAt }),
-      readBeforeClosing: await notice(told, closed.id, { wave: 2, status: 'READ', updatedAt: new Date(updatedAt.getTime() - HOUR) }),
+      readByClosing: await notice(told, closed.id, { status: 'READ', updatedAt: closedAt }),
+      // Before 22 November 2026 closing wrote its own time, a moment after the Need's
+      readByOldClosing: await notice(told, closed.id, { wave: 3, status: 'READ', updatedAt: new Date(closedAt.getTime() + 40) }),
+      readBeforeClosing: await notice(told, closed.id, { wave: 2, status: 'READ', updatedAt: new Date(closedAt.getTime() - HOUR) }),
       tookPart: await notice(member, closed.id, { status: 'EXPIRED' }),
       noticeOfMember: await notice(member, closed.id, { type: 'COLLECTION_CLOSED', wave: 0, status: 'EXPIRED' }),
     };
@@ -127,7 +128,7 @@ describe('when a person opened a notification', () => {
     await db.$executeRawUnsafe(backfill);
     const result = Object.fromEntries(await Promise.all(Object.entries(cases).map(async ([name, { id }]) => [name, (await opened(id)) !== null])));
     expect(result).toEqual({
-      unread: false, read: true, dismissed: true, expired: false, readByClosing: false, readBeforeClosing: true, tookPart: true, noticeOfMember: false,
+      unread: false, read: true, dismissed: true, expired: false, readByClosing: false, readByOldClosing: false, readBeforeClosing: true, tookPart: true, noticeOfMember: false,
     });
     const before = await db.notification.findMany({ orderBy: { id: 'asc' }, select: { openedAt: true } });
     await db.$executeRawUnsafe(backfill);
@@ -170,6 +171,11 @@ describe('the history of a person', () => {
       expect(await caller(viewer).history.counts({ userId: me })).toEqual({ notified: 2, participations: 1 });
     }
     await expect(caller(stranger).history.counts({ userId: 'nobody' })).rejects.toMatchObject({ code: 'NOT_FOUND' });
+
+    // A deleted account keeps its place in the history of others and shows none of its own
+    await db.user.update({ where: { id: me }, data: { deletedAt: new Date() } });
+    expect(await caller(stranger).history.counts({ userId: me })).toEqual({ notified: 0, participations: 0 });
+    expect(await caller(stranger).history.participations({ userId: me })).toMatchObject({ items: [] });
   });
 
   it('lists participations for everyone, sums only for the author and the participants of that Need', async () => {

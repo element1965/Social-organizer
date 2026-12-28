@@ -211,7 +211,7 @@
       "accepted": "a confirmat cunoștința",
       "stack": {
         "waiting": "Așteaptă confirmarea",
-        "incoming": "Vor să se conecteze cu tine",
+        "incoming": "Îți cer să confirmi că vă cunoașteți",
         "accepted": "Cunoștințe confirmate",
         "participating": "Participi",
         "closed": "Încheiate",
@@ -401,7 +401,7 @@
     "cycleNone": "Fără marcaje",
     "markTransfers": "Marchează ce ai primit",
     "markTitle": "De la cine ai primit deja bani?",
-    "markHint": "Bifează pe toți de la care a sosit deja suma indicată. Doar tu vezi marcajul în sine; Social Organizer nu vede și nu verifică transferurile. După închiderea Nevoii, numărul de marcaje apare în profilul participantului.",
+    "markHint": "Bifează pe toți de la care a sosit deja suma indicată. Doar tu vezi marcajul în sine; Social Organizer nu vede și nu verifică transferurile.",
     "markPick": "Alege de la cine ai primit",
     "markConfirm": "Marchează · {{n}} · {{sum}}",
     "selectAll": "Toți · {{n}}",
@@ -430,12 +430,12 @@
     "sosAsk": "Îl cunoști personal pe autor? Trimite o cerere, iar {{name}} va confirma cunoștința.",
     "sosAskButton": "Trimite o cerere",
     "sosAskUnavailable": "Acum nu se poate trimite o cerere. Poți lua parte la nevoie și fără ea.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Cum a decurs",
+    "courseStarted": "Început",
+    "courseWave": "Valul {{n}}",
+    "coursePeople": "Persoane anunțate: {{n}}",
+    "chatRemove": "Elimină linkul",
+    "chatRemoveHint": "Se elimină doar linkul. Lista participanților, istoricul și rezultatul rămân aici. Chatul rămâne în aplicația de mesagerie."
   },
   "profile": {
     "phone": "Telefon",
@@ -635,7 +635,7 @@
     "openApp": "Deschide aplicația",
     "signIn": "Conectează-te",
     "ownTitle": "Acesta e linkul tău",
-    "ownText": "Prin el vin la tine oameni cunoscuți. Trimite-l cuiva pe care îl cunoști personal.",
+    "ownText": "Trimite linkul unei persoane pe care o cunoști personal, ca să puteți confirma amândoi că vă cunoașteți.",
     "shareOwn": "Distribuie linkul",
     "sayKnown": "Apasă „{{action}}” pentru a-i cere lui {{name}} să confirme.",
     "loadFailedTitle": "Nu am putut deschide invitația",
@@ -747,7 +747,7 @@
     },
     "join": {
       "title": "Începe cu o persoană pe care o cunoști",
-      "lead": "Rețeaua crește doar prin oameni care se cunosc: cineva se alătură prin linkul tău, iar tu confirmi că vă cunoașteți.",
+      "lead": "Rețeaua crește prin oameni care se cunosc deja. Cineva deschide linkul tău, iar tu confirmi că vă cunoașteți.",
       "says": [
         "Cineva deschide linkul tău și se conectează. Primești o notificare push. <b>Încă nu există o legătură între voi.</b>",
         "Confirmi că vă cunoașteți personal. <b>Acum vă desparte o singură strângere de mână.</b>"
@@ -902,9 +902,9 @@
       "inviteLabel": "Invitație",
       "explainLabel": "În două fraze",
       "confirmLabel": "Confirmați că vă cunoașteți",
-      "invite": "Acum sunt în Social Organizer. Acolo, oameni care se cunosc personal construiesc o rețea. Dacă cineva din grup anunță o nevoie din cauza unui necaz serios, cum ar fi pierderea locului de muncă sau o operație urgentă, află întâi persoanele care cunosc direct persoana care a făcut anunțul, apoi cunoscuții lor. Prin aplicație nu trec bani. Intră prin linkul meu și confirm că ne cunoaștem: {{link}}",
+      "invite": "Acum sunt în Social Organizer. Acolo, oameni care se cunosc personal construiesc o rețea. Dacă cineva din grup anunță o nevoie din cauza unui necaz serios, cum ar fi pierderea locului de muncă sau o operație urgentă, află întâi persoanele care cunosc direct persoana care a făcut anunțul, apoi cunoscuții lor. Prin aplicație nu trec bani. Deschide linkul meu și voi confirma că ne cunoaștem: {{link}}",
       "explain": "Social Organizer adună oameni care se cunosc personal. Când cineva din grup anunță o nevoie, participarea e o alegere personală, de la {{min}}. Banii, dacă e cazul, merg direct de la om la om. {{link}}",
-      "confirm": "Tuturor celor care sunt deja în rețea: ca să anunțăm o nevoie, fiecare dintre noi are nevoie de 5 cunoștințe confirmate și 10 oameni în rețea. Linkurile din aplicație sunt de unică folosință („{{add}}” → „{{share}}”): trimite fiecărei persoane pe care o cunoști personal un link separat. Deschideți linkurile primite și apăsați „{{known}}”. Confirmați cunoștința cu cei care au venit prin linkul vostru. La următoarea întâlnire o facem mai repede: „{{myQr}}” și „{{scan}}”."
+      "confirm": "Ca să anunțăm o nevoie, fiecare dintre noi are nevoie de 5 cunoștințe confirmate și 10 oameni în rețea. Linkurile din aplicație sunt de unică folosință („{{add}}” → „{{share}}”): trimite fiecărei persoane pe care o cunoști personal un link separat. Deschideți linkurile primite și apăsați „{{known}}”. Când cineva deschide linkul vostru, confirmați că vă cunoașteți. La următoarea întâlnire o facem mai repede: „{{myQr}}” și „{{scan}}”."
     },
     "honest": {
       "title": "Spune-le direct celor din grup",
@@ -1021,7 +1021,7 @@
       "s3d": "Ca să îmbunătățim aplicația pe baza unor tipare de utilizare agregate și anonimizate.",
       "s4Title": "4. Cui transmitem datele",
       "s4lead": "Nu vindem datele tale personale. Datele se transmit doar către:",
-      "s4a": "<b>Oamenii din rețeaua ta:</b> numele, poza și contactele pe care alegi să le faci vizibile.",
+      "s4a": "<b>Persoanele din rețeaua ta</b> îți văd numele și poza. Cunoștințele confirmate văd datele de contact pe care le completezi. Cei anunțați despre nevoia ta le văd cât timp aceasta este deschisă. Autorul și fiecare participant își văd reciproc datele de contact și după închidere, dacă participantul nu și-a retras intenția.",
       "s4b": "<b>Telegram:</b> datele fără de care mini-aplicația nu funcționează în Telegram.",
       "s4c": "<b>Furnizorii de găzduire:</b> serverele noastre prelucrează datele ca să livreze serviciul.",
       "s5Title": "5. Stocare și securitate",
@@ -1097,8 +1097,8 @@
     "view": "Vezi",
     "blocked": "Intențiile au atins suma necesară",
     "blockedBody": "Cum se predau banii, stabilesc direct participanții, în chat. Social Organizer nu participă la asta.",
-    "pendingNew": "Cerere nouă de conexiune",
-    "pendingNewBody": "{{name}} vrea să se conecteze",
+    "pendingNew": "Cerere de confirmare că vă cunoașteți",
+    "pendingNewBody": "{{name}} îți cere să confirmi că vă cunoașteți",
     "pendingAccepted": "Cerere acceptată",
     "pendingRejected": "Cerere respinsă",
     "pendingView": "Vezi",
@@ -1138,7 +1138,7 @@
     "needed": "{{amount}} necesar",
     "peopleLine": "Participanți: {{count}} · banii se predau direct, nu prin serviciu",
     "joinCircle": "Vă cunoașteți personal? După ce te conectezi, trimite o cerere. Când {{name}} o confirmă, deveniți unul pentru celălalt prima strângere de mână.",
-    "joinCircleBody": "Alăturându-te, confirmi că cunoști persoana aceasta personal.",
+    "joinCircleBody": "Prin această cerere confirmi că o cunoști personal pe această persoană.",
     "joinNext": "Urmează conectarea: Apple, Google, Telegram sau e-mail.",
     "openTelegram": "Deschide în Telegram",
     "closedLine": "Nevoia aceasta e închisă.",
@@ -1196,10 +1196,10 @@
     "attachFile": "Atașează un fișier",
     "photoAlt": "poză",
     "file": "Fișier",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "Echipa va primi mesajul tău împreună cu un link către această nevoie.",
+    "aboutPerson": "Echipa va primi mesajul tău împreună cu un link către pagina acestei persoane.",
+    "messageLabel": "Mesajul tău",
+    "sent": "Mesaj trimis. Echipa îl va citi."
   },
   "ask": {
     "title": "Nevoie",
@@ -1261,7 +1261,7 @@
     "circleNote": "Oameni pe care îi cunoști personal. Un link, sau QR când vă întâlniți.",
     "networkNote": "Crește când oamenii tăi îi adaugă pe ai lor.",
     "remind": "Amintește",
-    "remindText": "Salut! Adaugă în Social Organizer câțiva oameni apropiați, ca mesajele noastre despre nevoi să ajungă la mai mulți.",
+    "remindText": "Salut, poți să confirmi în Social Organizer cu doi-trei prieteni că vă cunoașteți? Așa află mai multă lume de nevoile noastre.",
     "later": "Mai târziu",
     "lonely_few": "{{names}} nu au adus încă pe nimeni. Când oamenii tăi îi aduc pe ai lor, mesajul ajunge la mai mulți.",
     "lonely_one": "{{names}} nu a adus încă pe nimeni. Când oamenii tăi îi aduc pe ai lor, mesajul ajunge la mai mulți.",
@@ -1300,7 +1300,7 @@
       },
       "invite": {
         "title": "Prima invitație",
-        "text": "Apasă pe „Invită” ca să adaugi o persoană cunoscută personal."
+        "text": "Apasă pe „Invită” ca să rogi pe cineva să confirme că vă cunoașteți personal."
       },
       "link": {
         "title": "Un link de persoană",
@@ -1338,7 +1338,7 @@
       },
       "add": {
         "title": "Adaugă",
-        "text": "Apasă pe „Adaugă” ca să inviți persoane cunoscute. Vor intra în rețea prin tine."
+        "text": "Apasă pe „Adaugă” și cere-le cunoscuților să confirme că vă cunoașteți."
       }
     }
   },
@@ -1465,7 +1465,7 @@
     "via": "prin {{name}}",
     "nickname": "Numele în rețea",
     "nicknameHint": "Doar tu vezi asta",
-    "contactsHidden": "Contactele sunt ascunse",
+    "contactsHidden": "Contactele se văd între cunoștințe confirmate sau la o nevoie comună.",
     "noContacts": "Niciun contact",
     "acquainted": "Ne cunoaștem",
     "acquaintedHint": "Persoana va primi o cerere și va confirma că vă cunoașteți.",
@@ -1528,15 +1528,15 @@
     "matchBody": "Aceasta este persoana cu care ai scuturat telefonul?",
     "confirm": "Confirmă",
     "notThem": "Nu e ea",
-    "alreadyConnected": "Sunteți deja conectați",
+    "alreadyConnected": "Ați confirmat deja că vă cunoașteți",
     "close": "Închide",
     "waiting": "Se așteaptă {{name}}…",
-    "connected": "Sunteți conectați",
-    "connectedBody": "Tu și {{name}} sunteți acum conectați.",
+    "connected": "Ați confirmat amândoi",
+    "connectedBody": "Tu și {{name}} ați confirmat că vă cunoașteți.",
     "openProfile": "Deschide profilul",
-    "declined": "Conexiunea a fost refuzată.",
+    "declined": "Cererea de confirmare a fost refuzată.",
     "expired": "Timpul a expirat. Scutură din nou.",
-    "failed": "Nu s-a putut conecta. Încearcă din nou.",
+    "failed": "Nu s-a putut confirma că vă cunoașteți. Încearcă din nou.",
     "none": "Nu am găsit pe nimeni. Scuturați în același moment sau folosiți codul QR.",
     "crowded": "Mai multe persoane scutură în apropiere. Folosește codul QR.",
     "openQr": "Folosește codul QR",
@@ -1578,16 +1578,16 @@
       "body": "Intențiile pentru nevoia ta acoperă toată suma. Deschide aplicația ca să vezi."
     },
     "connectionNew": {
-      "title": "Cerere nouă de conectare",
-      "body": "Cineva vrea să se conecteze cu tine. Deschide aplicația ca să răspunzi."
+      "title": "Cerere de confirmare că vă cunoașteți",
+      "body": "Cineva te roagă să confirmi că vă cunoașteți personal. Deschide aplicația ca să răspunzi."
     },
     "connectionAccepted": {
       "title": "Cerere acceptată",
-      "body": "Cererea ta de conectare a fost acceptată."
+      "body": "Cealaltă persoană a confirmat că vă cunoașteți."
     },
     "connectionDeclined": {
       "title": "Cerere respinsă",
-      "body": "Cererea ta de conectare a fost respinsă."
+      "body": "Cererea ta de confirmare a fost refuzată."
     },
     "networkMemberLeft": {
       "title": "Cineva a părăsit rețeaua",
@@ -1641,15 +1641,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Notificări primite",
+    "participations": "Participări",
+    "notifiedTab": "Notificări: {{n}}",
+    "participationsTab": "Participări: {{n}}",
+    "opened": "Deschisă",
+    "notOpened": "Nedeschisă",
+    "noNotified": "Încă nu ai notificări despre nevoi",
+    "noNotifiedBody": "Fiecare nevoie despre care primești o notificare rămâne pe această listă.",
+    "noParticipationsBody": "O nevoie la care ai participat apare aici când autorul o închide.",
+    "alsoTookPart": "Au mai participat: {{names}}"
   }
 }

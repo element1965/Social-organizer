@@ -205,7 +205,7 @@
       "accepted": "知り合いであることを確認しました",
       "stack": {
         "waiting": "確認を待っています",
-        "incoming": "知り合いの申請",
+        "incoming": "確認を待っている人",
         "accepted": "知り合いであることを確認済み",
         "participating": "参加中",
         "closed": "終了",
@@ -391,7 +391,7 @@
     "cycleNone": "記録なし",
     "markTransfers": "受け取りを記録",
     "markTitle": "誰からお金を受け取りましたか？",
-    "markHint": "示された金額がすでに届いた人を全員チェックしてください。記録そのものが見えるのはあなただけで、Social Organizer は送金を見ることも、確かめることもしません。ニーズが終了すると、記録の数が参加者のプロフィールに表示されます。",
+    "markHint": "示された金額がすでに届いた人を全員チェックしてください。記録そのものが見えるのはあなただけで、Social Organizer は送金を見ることも、確かめることもしません。",
     "markPick": "受け取った相手を選んでください",
     "markConfirm": "チェック · {{n}} · {{sum}}",
     "selectAll": "全員 · {{n}}",
@@ -420,12 +420,12 @@
     "sosAsk": "作者と直接の知り合いですか？申請を送ると、{{name}}さんが知り合いであることを確認します。",
     "sosAskButton": "申請を送る",
     "sosAskUnavailable": "今は申請を送れません。申請しなくても、このニーズには参加できます。",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "これまでの経過",
+    "courseStarted": "開始",
+    "courseWave": "第{{n}}回",
+    "coursePeople": "通知した人数：{{n}}",
+    "chatRemove": "リンクを削除",
+    "chatRemoveHint": "削除されるのはリンクだけです。参加者の一覧、経過、結果はここに残ります。チャットはメッセージアプリに残ります。"
   },
   "profile": {
     "phone": "電話番号",
@@ -625,7 +625,7 @@
     "openApp": "アプリを開く",
     "signIn": "ログイン",
     "ownTitle": "これはあなたのリンクです",
-    "ownText": "知っている人が、このリンクからあなたにつながります。個人的に知っている人に送ってください。",
+    "ownText": "実際に会ったことのある知り合いにこのリンクを送り、知り合いであることをお互いに確認します。",
     "shareOwn": "リンクを共有",
     "sayKnown": "「{{action}}」をタップして、{{name}}さんに確認をお願いしましょう。",
     "loadFailedTitle": "招待を開けませんでした",
@@ -733,7 +733,7 @@
     },
     "join": {
       "title": "知っている人から始まる",
-      "lead": "ネットワークが広がるのは、知り合い同士のつながりを通してだけです。誰かがあなたのリンクで参加し、あなたが知り合いだと確認します。",
+      "lead": "ネットワークは、すでに知り合いの人同士で広がります。相手があなたのリンクを開いたら、あなたが知り合いであることを確認します。",
       "says": [
         "相手があなたのリンクを開いてログインすると、プッシュ通知が届きます。<b>まだつながっていません。</b>",
         "あなたが顔見知りだと確認します。<b>これで二人は1次の握手でつながります。</b>"
@@ -885,12 +885,12 @@
       "copyFailed": "コピーできませんでした。文面を選択して手動でコピーしてください。",
       "languages": "文面の言語",
       "pageLanguage": "ページの言語",
-      "inviteLabel": "参加の誘い",
+      "inviteLabel": "知り合いの確認を依頼",
       "explainLabel": "2行で説明",
       "confirmLabel": "お互いに確認",
-      "invite": "Social Organizerに参加しました。直接知り合いの人どうしがネットワークをつくるアプリです。失業や急な手術などでグループの誰かがニーズを知らせると、まずその人の知り合いに、次にその知り合いに伝わります。アプリをお金が通ることはありません。私のリンクから参加してください。知り合いだと確認します: {{link}}",
+      "invite": "Social Organizerを使っています。直接知り合いの人どうしがネットワークをつくるアプリです。失業や急な手術などでグループの誰かがニーズを知らせると、まずその人の知り合いに、次にその知り合いに伝わります。アプリをお金が通ることはありません。このリンクを開いてください。こちらで知り合いであることを確認します：{{link}}",
       "explain": "Social Organizerは、直接知り合いの人どうしをつなぎます。誰かがニーズを知らせたら、参加するかどうかは各自が決めます。{{min}}からで、お金のやり取りがあれば人から人へ直接です。{{link}}",
-      "confirm": "ネットワークに参加済みのみなさんへ：ニーズを知らせるには、一人ひとりに確認済みの知り合いが5人、ネットワークに10人必要です。アプリのリンクは1回限りです（「{{add}}」→「{{share}}」）。直接知っている人それぞれに、その人専用のリンクを送ってください。届いたリンクを開いて「{{known}}」をタップしてください。あなたのリンクから来た人は、確認してください。次に集まるときは、もっと早くできます：「{{myQr}}」と「{{scan}}」。"
+      "confirm": "ニーズを知らせるには、一人ひとりに確認済みの知り合いが5人、ネットワークに10人必要です。アプリのリンクは1回限りです（「{{add}}」→「{{share}}」）。直接知っている人それぞれに、その人専用のリンクを送ってください。届いたリンクを開いて「{{known}}」をタップしてください。相手があなたのリンクを開いたら、知り合いであることを確認してください。次に集まるときは、もっと早くできます：「{{myQr}}」と「{{scan}}」。"
     },
     "honest": {
       "title": "グループに率直に伝えること",
@@ -1007,7 +1007,7 @@
       "s3d": "集計され、個人を特定できない利用の傾向をもとに、アプリを改善するためです。",
       "s4Title": "4. データの共有",
       "s4lead": "個人データを販売することはありません。データが渡る相手は、次だけです。",
-      "s4a": "<b>あなたのネットワークの人：</b>名前、写真、ご自身が見せると決めた連絡先。",
+      "s4a": "<b>ネットワーク内の人</b>には名前と写真が表示されます。知り合いだと確認し合った相手には、登録した連絡先も表示されます。あなたのニーズの通知を受けた人も、そのニーズが終了するまで連絡先を見ることができます。投稿者と各参加者は終了後もお互いの連絡先を見ることができます。ただし、参加を取り消した場合は対象外です。",
       "s4b": "<b>Telegram：</b>ミニアプリが Telegram の中で動くために必要なデータ。",
       "s4c": "<b>ホスティング事業者：</b>サービスを届けるため、サーバーがデータを処理します。",
       "s5Title": "5. 保管と安全",
@@ -1083,8 +1083,8 @@
     "view": "表示",
     "blocked": "意向が必要な金額に達しました",
     "blockedBody": "お金をどう渡すかは、参加者がチャットで直接決めます。Social Organizer はそれに関与しません。",
-    "pendingNew": "新しい接続リクエスト",
-    "pendingNewBody": "{{name}}が接続を希望",
+    "pendingNew": "知り合いかどうかの確認依頼",
+    "pendingNewBody": "{{name}}さんから知り合いかどうかの確認依頼が届いています",
     "pendingAccepted": "リクエスト承認",
     "pendingRejected": "リクエスト拒否",
     "pendingView": "表示",
@@ -1124,7 +1124,7 @@
     "needed": "{{amount}}が必要",
     "peopleLine": "参加者：{{count}} · お金はサービスを通さず、直接手渡します",
     "joinCircle": "直接の知り合いですか？ログイン後に申請を送ってください。{{name}}さんが確認すると、お互いに1次の握手になります。",
-    "joinCircleBody": "参加すると、この人を個人的に知っていることを確認したことになります。",
+    "joinCircleBody": "リクエストを送ると、相手が直接の知り合いであることを認めたことになります。",
     "joinNext": "次はログインです。Apple、Google、Telegram、またはメールです。",
     "openTelegram": "Telegram で開く",
     "closedLine": "このニーズは終了しています。",
@@ -1182,10 +1182,10 @@
     "attachFile": "ファイルを添付",
     "photoAlt": "写真",
     "file": "ファイル",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "メッセージはこのニーズへのリンクと一緒に運営チームに届きます。",
+    "aboutPerson": "メッセージはこの方のプロフィールへのリンクと一緒に運営チームに届きます。",
+    "messageLabel": "メッセージ",
+    "sent": "送信しました。運営チームが内容を確認します。"
   },
   "ask": {
     "title": "ニーズ",
@@ -1243,7 +1243,7 @@
     "circleNote": "個人的に知っている人です。リンクか、会ったときのQRを使います。",
     "networkNote": "あなたのサークルの人が、自分の知り合いを加えると広がります。",
     "remind": "知らせる",
-    "remindText": "こんにちは。Social Organizer に、親しい人を数人追加してください。そうすると、私たちのニーズの知らせがより多くの人に届きます。",
+    "remindText": "よかったら、親しい人を二、三人誘って、Social Organizer でお互いに知り合いだと確認してみませんか？ そうすれば、私たちのニーズがもっと多くの人に届きます。",
     "later": "あとで",
     "lonely_other": "{{names}}は、まだ自分の知り合いを加えていません。あなたのサークルの人が自分の知り合いを連れてくると、知らせを受け取る人が増えます。"
   },
@@ -1280,7 +1280,7 @@
       },
       "invite": {
         "title": "初めての招待",
-        "text": "「招待する」をタップして、実際に会ったことのある知り合いを追加します。"
+        "text": "「招待する」をタップして、実際に会ったことのある知り合いかどうかを相手に確認します。"
       },
       "link": {
         "title": "リンクは一人に一つ",
@@ -1318,7 +1318,7 @@
       },
       "add": {
         "title": "追加",
-        "text": "「追加」をタップして知り合いを招待します。招待した人はあなたを通じてネットワークに加わります。"
+        "text": "「追加」をタップして、知り合いであることの確認を相手に依頼します。"
       }
     }
   },
@@ -1435,7 +1435,7 @@
     "via": "{{name}}経由",
     "nickname": "ネットワークでの名前",
     "nicknameHint": "見えるのはあなただけです",
-    "contactsHidden": "連絡先は非表示です",
+    "contactsHidden": "連絡先は、確認済みの知り合いと、同じニーズに関わる人に表示されます。",
     "noContacts": "連絡先はありません",
     "acquainted": "私たちは知り合いです",
     "acquaintedHint": "相手に申請が届き、「私たちは知り合いです」と確認します。",
@@ -1498,15 +1498,15 @@
     "matchBody": "一緒にスマホを振った相手ですか？",
     "confirm": "確認",
     "notThem": "この人ではない",
-    "alreadyConnected": "すでにつながっています",
+    "alreadyConnected": "知り合いであることは確認済みです",
     "close": "閉じる",
     "waiting": "{{name}}さんを待っています…",
-    "connected": "つながりました",
-    "connectedBody": "あなたと{{name}}さんがつながりました。",
+    "connected": "お互いに確認しました",
+    "connectedBody": "あなたと{{name}}さんは、お互いに知り合いであることを確認しました。",
     "openProfile": "プロフィールを開く",
-    "declined": "接続は拒否されました。",
+    "declined": "確認依頼が断られました。",
     "expired": "時間切れです。もう一度振ってください。",
-    "failed": "接続できませんでした。もう一度お試しください。",
+    "failed": "知り合いであることを確認できませんでした。もう一度お試しください。",
     "none": "誰も見つかりませんでした。同時に振るか、QRコードを使ってください。",
     "crowded": "近くで複数の人が振っています。QRコードを使ってください。",
     "openQr": "QRコードを使う",
@@ -1548,16 +1548,16 @@
       "body": "あなたのニーズへの意向で全額をまかなえます。アプリで確認してください。"
     },
     "connectionNew": {
-      "title": "新しい接続リクエスト",
-      "body": "あなたとつながりたい人がいます。アプリを開いて返答してください。"
+      "title": "知り合いかどうかの確認依頼",
+      "body": "直接の知り合いかどうか、確認を求められています。アプリを開いて回答してください。"
     },
     "connectionAccepted": {
       "title": "リクエスト承認",
-      "body": "あなたの接続リクエストが承認されました。"
+      "body": "相手が知り合いであることを確認しました。"
     },
     "connectionDeclined": {
       "title": "リクエスト拒否",
-      "body": "あなたの接続リクエストが拒否されました。"
+      "body": "相手が知り合いの確認依頼を断りました。"
     },
     "networkMemberLeft": {
       "title": "メンバーがネットワークを離れました",
@@ -1609,15 +1609,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "受け取った通知",
+    "participations": "参加回数",
+    "notifiedTab": "通知：{{n}}",
+    "participationsTab": "参加：{{n}}",
+    "opened": "開封済み",
+    "notOpened": "未開封",
+    "noNotified": "ニーズの通知はまだありません",
+    "noNotifiedBody": "通知を受け取ったニーズはすべてこの一覧に残ります。",
+    "noParticipationsBody": "参加したニーズは、投稿者が終了するとここに表示されます。",
+    "alsoTookPart": "ほかの参加者：{{names}}"
   }
 }

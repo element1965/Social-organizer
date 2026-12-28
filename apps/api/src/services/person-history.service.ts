@@ -13,16 +13,18 @@ import { NEED_REQUEST_TYPES } from './notify-routing.service.js';
 
 const requestTypes = Prisma.sql`ANY(${[...NEED_REQUEST_TYPES]}::"NotificationType"[])`;
 
+/** A deleted account keeps its place in the history of others and shows none of its own. */
 const participated = (userId: string): Prisma.CollectionWhereInput => ({
   status: 'CLOSED',
-  obligations: { some: { userId, unsubscribedAt: null } },
+  obligations: { some: { userId, unsubscribedAt: null, user: { deletedAt: null } } },
 });
 
 export async function historyCounts(db: PrismaClient, userId: string): Promise<{ notified: number; participations: number }> {
   const [[row], participations] = await Promise.all([
     db.$queryRaw<Array<{ notified: number }>>`
       SELECT count(DISTINCT "collectionId")::int AS notified
-      FROM notifications WHERE "userId" = ${userId} AND type = ${requestTypes}`,
+      FROM notifications WHERE "userId" = ${userId} AND type = ${requestTypes}
+        AND EXISTS (SELECT 1 FROM users WHERE id = ${userId} AND "deletedAt" IS NULL)`,
     db.collection.count({ where: participated(userId) }),
   ]);
   return { notified: row?.notified ?? 0, participations };

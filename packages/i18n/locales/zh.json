@@ -205,7 +205,7 @@
       "accepted": "已确认相识",
       "stack": {
         "waiting": "等待确认",
-        "incoming": "请求相识",
+        "incoming": "等你确认相识",
         "accepted": "已确认相识",
         "participating": "你已参与",
         "closed": "已结束",
@@ -391,7 +391,7 @@
     "cycleNone": "无标记",
     "markTransfers": "标记已收到",
     "markTitle": "你已收到谁的钱？",
-    "markHint": "请勾选所有所说金额已到的人。标记本身只有你能看到；Social Organizer 看不到也不核实转账。需求关闭后，标记数量会显示在参与者的资料中。",
+    "markHint": "请勾选所有所说金额已到的人。标记本身只有你能看到；Social Organizer 看不到也不核实转账。",
     "markPick": "选择你从谁那里收到",
     "markConfirm": "标记 · {{n}} · {{sum}}",
     "selectAll": "全部 · {{n}}",
@@ -420,12 +420,12 @@
     "sosAsk": "当面认识发起人吗？发送申请，{{name}} 就会确认相识。",
     "sosAskButton": "发送申请",
     "sosAskUnavailable": "现在无法发送申请。不发申请也可以参与这项需求。",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "进展回顾",
+    "courseStarted": "开始",
+    "courseWave": "第 {{n}} 批",
+    "coursePeople": "已通知人数：{{n}}",
+    "chatRemove": "移除链接",
+    "chatRemoveHint": "只会移除链接。参与者名单、过程和结果都会保留，聊天仍在原来的聊天应用里。"
   },
   "profile": {
     "phone": "电话",
@@ -625,7 +625,7 @@
     "openApp": "打开应用",
     "signIn": "登录",
     "ownTitle": "这是你的链接",
-    "ownText": "你认识的人会通过它加入。发给你亲自认识的人。",
+    "ownText": "把链接发给你在现实中认识的人，方便双方确认彼此认识。",
     "shareOwn": "分享链接",
     "sayKnown": "点按“{{action}}”，请 {{name}} 确认你们认识。",
     "loadFailedTitle": "无法打开邀请",
@@ -733,7 +733,7 @@
     },
     "join": {
       "title": "从你认识的一个人开始",
-      "lead": "网络只通过彼此认识的人扩大：有人通过你的链接加入，你确认相识。",
+      "lead": "网络通过原本就认识的人扩展。对方打开你的链接后，你再确认你们在现实中认识。",
       "says": [
         "有人打开你的链接并登录，你会收到推送通知。<b>这时你们还没建立联系。</b>",
         "你确认双方在现实中认识。<b>现在你们之间只隔一次握手。</b>"
@@ -885,12 +885,12 @@
       "copyFailed": "复制失败。请选中文字手动复制。",
       "languages": "文字的语言",
       "pageLanguage": "页面语言",
-      "inviteLabel": "邀请加入",
+      "inviteLabel": "邀请确认相识",
       "explainLabel": "两句话说明",
       "confirmLabel": "互相确认",
-      "invite": "我加入了 Social Organizer。在那里，当面认识的人一起建立网络。如果我们中有人因为失业或需要紧急手术等难事而告知需求，认识这个人的人会先收到通知，然后才是这些人的熟人。钱不经过这个应用。用我的链接加入吧，我会确认我们认识：{{link}}",
+      "invite": "我在用 Social Organizer。在那里，当面认识的人一起建立网络。如果我们中有人因为失业或需要紧急手术等难事而告知需求，认识这个人的人会先收到通知，然后才是这些人的熟人。钱不经过这个应用。请打开我的链接，我会确认我们彼此认识：{{link}}",
       "explain": "Social Organizer 把当面认识的人联系在一起。我们中有人告知需求时，每个人自己决定是否参与，{{min}}起；如果涉及钱，钱在人与人之间直接往来。{{link}}",
-      "confirm": "致所有已加入的人：要告知需求，我们每个人需要 5 个已确认的相识和网络中的 10 个人。应用里的链接只能用一次（“{{add}}” → “{{share}}”）：给你认识的每个人单独发一个链接。打开别人发给你的链接，点“{{known}}”。有人通过你的链接进来时，请确认对方。下次见面我们可以更快：“{{myQr}}”和“{{scan}}”。"
+      "confirm": "要告知需求，我们每个人需要 5 个已确认的相识和网络中的 10 个人。应用里的链接只能用一次（“{{add}}” → “{{share}}”）：给你认识的每个人单独发一个链接。打开别人发给你的链接，点“{{known}}”。对方打开你的链接后，请确认你们彼此认识。下次见面我们可以更快：“{{myQr}}”和“{{scan}}”。"
     },
     "honest": {
       "title": "跟群体坦白说清楚",
@@ -1007,7 +1007,7 @@
       "s3d": "用于根据汇总、匿名的使用情况改进本应用。",
       "s4Title": "4. 数据共享",
       "s4lead": "我们不出售你的个人数据。数据仅会共享给：",
-      "s4a": "<b>你网络中的人：</b>你的名字、照片，以及你选择公开的联系信息。",
+      "s4a": "<b>你网络中的人</b>可以看到你的姓名和照片。双方已确认相识的熟人可以看到你填写的联系方式。你的需求尚未关闭时，收到该需求通知的人也可以看到。发布者和每位参与者在需求关闭后仍可查看彼此的联系方式，已撤回参与意向的人除外。",
       "s4b": "<b>Telegram：</b>小程序在 Telegram 内运行所必需的数据。",
       "s4c": "<b>托管服务商：</b>我们的服务器会处理你的数据以提供服务。",
       "s5Title": "5. 数据存储与安全",
@@ -1083,8 +1083,8 @@
     "view": "查看",
     "blocked": "意向已达到所需金额",
     "blockedBody": "如何交付钱款，由参与者在聊天里直接商定。Social Organizer 不参与其中。",
-    "pendingNew": "新的连接申请",
-    "pendingNewBody": "{{name}} 想要连接",
+    "pendingNew": "新的相识确认请求",
+    "pendingNewBody": "{{name}} 请你确认你们彼此认识",
     "pendingAccepted": "申请已接受",
     "pendingRejected": "申请已拒绝",
     "pendingView": "查看",
@@ -1124,7 +1124,7 @@
     "needed": "需要 {{amount}}",
     "peopleLine": "参与者：{{count}} · 钱款由参与者直接交付，不经过本服务",
     "joinCircle": "你们当面认识吗？登录后发送申请。{{name}} 确认后，你们就互为第1次握手。",
-    "joinCircleBody": "加入即表示你确认亲自认识这个人。",
+    "joinCircleBody": "发送请求即表示你确认自己在现实中认识对方。",
     "joinNext": "下一步是登录：Apple、Google、Telegram 或邮箱。",
     "openTelegram": "在 Telegram 中打开",
     "closedLine": "这个需求已关闭。",
@@ -1182,10 +1182,10 @@
     "attachFile": "附加文件",
     "photoAlt": "照片",
     "file": "文件",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "团队会收到你的留言和这条需求的链接。",
+    "aboutPerson": "团队会收到你的留言和此人个人主页的链接。",
+    "messageLabel": "你的留言",
+    "sent": "已发送，团队会阅读你的留言。"
   },
   "ask": {
     "title": "需求",
@@ -1243,7 +1243,7 @@
     "circleNote": "你亲自认识的人。发链接，或见面时出示二维码。",
     "networkNote": "你的人添加他们的人，网络就会扩大。",
     "remind": "提醒",
-    "remindText": "嗨！在 Social Organizer 里加几个亲近的人，这样更多人能收到我们的需求消息。",
+    "remindText": "你能和两三个亲近的人在 Social Organizer 里互相确认一下你们认识吗？这样就有更多人知道我们的需求了。",
     "later": "以后",
     "lonely_other": "{{names}} 还没有带来自己的人。你的人带来他们的人后，更多人会收到消息。"
   },
@@ -1280,7 +1280,7 @@
       },
       "invite": {
         "title": "第一次邀请",
-        "text": "点按“邀请”，添加一位你在现实中认识的人。"
+        "text": "点按“邀请”，请对方确认你们在现实中认识。"
       },
       "link": {
         "title": "每人一个链接",
@@ -1318,7 +1318,7 @@
       },
       "add": {
         "title": "添加",
-        "text": "点按“添加”邀请熟人。他们会通过你加入网络。"
+        "text": "点按“添加”，请熟人确认你们彼此认识。"
       }
     }
   },
@@ -1435,7 +1435,7 @@
     "via": "经由 {{name}}",
     "nickname": "网络中的名字",
     "nicknameHint": "只有你能看到",
-    "contactsHidden": "联系方式已隐藏",
+    "contactsHidden": "已确认相识的熟人和与同一需求有关的人可以查看联系方式。",
     "noContacts": "没有联系方式",
     "acquainted": "我们认识",
     "acquaintedHint": "对方会收到申请，并确认你们认识。",
@@ -1498,15 +1498,15 @@
     "matchBody": "这是和你一起摇手机的人吗？",
     "confirm": "确认",
     "notThem": "不是他",
-    "alreadyConnected": "你们已经建立联系",
+    "alreadyConnected": "你们已经确认过彼此认识",
     "close": "关闭",
     "waiting": "正在等待 {{name}}…",
-    "connected": "已建立联系",
-    "connectedBody": "你和 {{name}} 现在已建立联系。",
+    "connected": "双方已确认相识",
+    "connectedBody": "你和 {{name}} 都已确认彼此认识。",
     "openProfile": "打开主页",
-    "declined": "连接被拒绝。",
+    "declined": "相识确认请求已被拒绝。",
     "expired": "时间已到，请再摇一次。",
-    "failed": "无法连接，请重试。",
+    "failed": "未能确认你们彼此认识，请重试。",
     "none": "没有找到人。请同时摇动手机，或使用二维码。",
     "crowded": "附近有多人在摇手机，请改用二维码。",
     "openQr": "使用二维码",
@@ -1548,16 +1548,16 @@
       "body": "你的需求收到的意向已足够覆盖全部金额。打开应用查看。"
     },
     "connectionNew": {
-      "title": "新的连接申请",
-      "body": "有人想与你建立连接。请打开应用回复。"
+      "title": "新的相识确认请求",
+      "body": "有人请你确认你们在现实中认识。请打开应用回复。"
     },
     "connectionAccepted": {
       "title": "申请已接受",
-      "body": "你的连接申请已被接受。"
+      "body": "对方已确认你们彼此认识。"
     },
     "connectionDeclined": {
       "title": "申请已拒绝",
-      "body": "你的连接申请已被拒绝。"
+      "body": "对方拒绝了你的相识确认请求。"
     },
     "networkMemberLeft": {
       "title": "有人离开了网络",
@@ -1609,15 +1609,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "收到的通知",
+    "participations": "参与次数",
+    "notifiedTab": "通知：{{n}}",
+    "participationsTab": "参与：{{n}}",
+    "opened": "已打开",
+    "notOpened": "未打开",
+    "noNotified": "还没有收到需求通知",
+    "noNotifiedBody": "你收到过通知的每条需求都会保留在这里。",
+    "noParticipationsBody": "你参与过的需求会在发布者关闭后显示在这里。",
+    "alsoTookPart": "其他参与者：{{names}}"
   }
 }

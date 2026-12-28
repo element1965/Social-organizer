@@ -323,11 +323,11 @@ export const BOT_START_REMINDERS = [
   {
     level: 2,
     text: '🤝 {inviterName} приглашает подтвердить личное знакомство. Откройте приложение, регистрация займёт минуту.',
-    buttonText: 'Присоединиться',
+    buttonText: 'Открыть приглашение',
   },
   {
     level: 3,
-    text: '🔔 Последнее напоминание: приглашение от {inviterName} ещё действует. Нажмите кнопку, чтобы присоединиться.',
+    text: '🔔 Последнее напоминание. Приглашение от {inviterName} ещё действует. Откройте приложение, чтобы подтвердить знакомство.',
     buttonText: 'Открыть',
   },
 ] as const;
@@ -336,7 +336,7 @@ export const BOT_START_REMINDERS = [
 export const ONBOARDING_REMINDERS = [
   {
     level: 1,
-    text: '👋 Почти готово! Пригласите человека, которого знаете лично, чтобы начать строить свою сеть.',
+    text: '👋 Почти готово. Предложите человеку, которого знаете лично, подтвердить ваше знакомство.',
     buttonText: 'Открыть приложение',
   },
   {
@@ -346,8 +346,8 @@ export const ONBOARDING_REMINDERS = [
   },
   {
     level: 3,
-    text: '🔗 Приглашение от {inviterName} ещё действует. Откройте приложение, чтобы присоединиться.',
-    buttonText: 'Присоединиться',
+    text: '🔗 Приглашение от {inviterName} ещё действует. Откройте приложение, чтобы подтвердить, что вы знакомы лично.',
+    buttonText: 'Открыть приглашение',
   },
 ] as const;
 
@@ -674,208 +674,208 @@ const BOT_STRINGS: Record<string, BotLocale> = {
   uk: makeBotLocale(
     "ласкаво просимо до",
     {
-      invite: "<b>{inv}</b> запрошує вас до своєї мережі в Social Organizer.\nЛюдей у мережі: {p}. Наміри мережі: {usd}.",
-      inviteNoStats: "<b>{inv}</b> запрошує вас до своєї мережі в Social Organizer.",
+      invite: "<b>{inv}</b> запрошує підтвердити особисте знайомство.\nЛюдей у мережі: {p}. Наміри мережі: {usd}.",
+      inviteNoStats: "<b>{inv}</b> запрошує підтвердити особисте знайомство.",
       welcome: "Мережа людей, яких ви знаєте особисто. Коли комусь із вас важко, решта можуть розділити ношу.",
     },
     "Прийняти запрошення", "Відкрити застосунок", "Дізнатися більше"),
   be: makeBotLocale(
     "вітаем у",
     {
-      invite: "<b>{inv}</b> запрашае вас у сваю сетку ў Social Organizer.\nЛюдзей у сетцы: {p}. Намеры сеткі: {usd}.",
-      inviteNoStats: "<b>{inv}</b> запрашае вас у сваю сетку ў Social Organizer.",
+      invite: "<b>{inv}</b> запрашае пацвердзіць асабістае знаёмства.\nЛюдзей у сетцы: {p}. Намеры сеткі: {usd}.",
+      inviteNoStats: "<b>{inv}</b> запрашае пацвердзіць асабістае знаёмства.",
       welcome: "Сетка людзей, якіх вы ведаеце асабіста. Калі камусьці з вас цяжка, астатнія могуць падзяліць цяжар.",
     },
     "Прыняць запрашэнне", "Адкрыць дадатак", "Даведацца больш"),
   es: makeBotLocale(
     "bienvenido a",
     {
-      invite: "<b>{inv}</b> les invita a su red en Social Organizer.\nPersonas en la red: {p}. Intenciones de la red: {usd}.",
-      inviteNoStats: "<b>{inv}</b> les invita a su red en Social Organizer.",
+      invite: "<b>{inv}</b> le pide que confirme que se conocen en persona.\nPersonas en la red: {p}. Intenciones de la red: {usd}.",
+      inviteNoStats: "<b>{inv}</b> le pide que confirme que se conocen en persona.",
       welcome: "Una red de personas que conoce en persona. Cuando a uno de ustedes le va mal, los demás pueden repartirse la carga.",
     },
     "Aceptar invitación", "Abrir app", "Saber más"),
   fr: makeBotLocale(
     "bienvenue sur",
     {
-      invite: "<b>{inv}</b> vous invite dans son réseau sur Social Organizer.\nPersonnes dans le réseau: {p}. Intentions du réseau: {usd}.",
-      inviteNoStats: "<b>{inv}</b> vous invite dans son réseau sur Social Organizer.",
+      invite: "<b>{inv}</b> vous invite à confirmer que vous vous connaissez personnellement.\nPersonnes dans le réseau: {p}. Intentions du réseau: {usd}.",
+      inviteNoStats: "<b>{inv}</b> vous invite à confirmer que vous vous connaissez personnellement.",
       welcome: "Un réseau de personnes que vous connaissez en personne. Quand l’un de vous traverse une période difficile, les autres peuvent l’aider à porter le poids.",
     },
     "Accepter l'invitation", "Ouvrir l'appli", "En savoir plus"),
   de: makeBotLocale(
     "willkommen bei",
     {
-      invite: "<b>{inv}</b> lädt Sie in sein Netzwerk bei Social Organizer ein.\nMenschen im Netzwerk: {p}. Absichten des Netzwerks: {usd}.",
-      inviteNoStats: "<b>{inv}</b> lädt Sie in sein Netzwerk bei Social Organizer ein.",
+      invite: "<b>{inv}</b> bittet Sie zu bestätigen, dass Sie sich persönlich kennen.\nMenschen im Netzwerk: {p}. Absichten des Netzwerks: {usd}.",
+      inviteNoStats: "<b>{inv}</b> bittet Sie zu bestätigen, dass Sie sich persönlich kennen.",
       welcome: "Ein Netzwerk aus Menschen, die Sie persönlich kennen. Wenn es einem von Ihnen schlecht geht, können die anderen die Last mittragen.",
     },
     "Einladung annehmen", "App öffnen", "Mehr erfahren"),
   pt: makeBotLocale(
     "bem-vindo ao",
     {
-      invite: "<b>{inv}</b> convida você para a rede dele no Social Organizer.\nPessoas na rede: {p}. Intenções da rede: {usd}.",
-      inviteNoStats: "<b>{inv}</b> convida você para a rede dele no Social Organizer.",
+      invite: "<b>{inv}</b> convida você a confirmar que vocês se conhecem pessoalmente.\nPessoas na rede: {p}. Intenções da rede: {usd}.",
+      inviteNoStats: "<b>{inv}</b> convida você a confirmar que vocês se conhecem pessoalmente.",
       welcome: "Uma rede de pessoas que você conhece pessoalmente. Quando alguém do grupo passa por um aperto, os outros podem dividir o peso.",
     },
     "Aceitar convite", "Abrir app", "Saiba mais"),
   it: makeBotLocale(
     "benvenuto in",
     {
-      invite: "<b>{inv}</b> ti invita nella sua rete su Social Organizer.\nPersone nella rete: {p}. Intenzioni della rete: {usd}.",
-      inviteNoStats: "<b>{inv}</b> ti invita nella sua rete su Social Organizer.",
+      invite: "<b>{inv}</b> ti invita a confermare che vi conoscete di persona.\nPersone nella rete: {p}. Intenzioni della rete: {usd}.",
+      inviteNoStats: "<b>{inv}</b> ti invita a confermare che vi conoscete di persona.",
       welcome: "Una rete di persone che conosci di persona. Quando uno di voi è in difficoltà, gli altri possono dividersi il peso.",
     },
     "Accetta invito", "Apri app", "Scopri di più"),
   pl: makeBotLocale(
     "witaj w",
     {
-      invite: "<b>{inv}</b> zaprasza Cię do swojej sieci w Social Organizer.\nOsób w sieci: {p}. Zamiary sieci: {usd}.",
-      inviteNoStats: "<b>{inv}</b> zaprasza Cię do swojej sieci w Social Organizer.",
+      invite: "<b>{inv}</b> zaprasza do potwierdzenia osobistej znajomości.\nOsób w sieci: {p}. Zamiary sieci: {usd}.",
+      inviteNoStats: "<b>{inv}</b> zaprasza do potwierdzenia osobistej znajomości.",
       welcome: "Sieć ludzi, których znasz osobiście. Gdy komuś z was jest ciężko, pozostali mogą pomóc udźwignąć ten ciężar.",
     },
     "Przyjmij zaproszenie", "Otwórz aplikację", "Dowiedz się więcej"),
   nl: makeBotLocale(
     "welkom bij",
     {
-      invite: "<b>{inv}</b> nodigt je uit voor zijn netwerk op Social Organizer.\nMensen in het netwerk: {p}. Intenties van het netwerk: {usd}.",
-      inviteNoStats: "<b>{inv}</b> nodigt je uit voor zijn netwerk op Social Organizer.",
+      invite: "<b>{inv}</b> nodigt je uit om te bevestigen dat jullie elkaar persoonlijk kennen.\nMensen in het netwerk: {p}. Intenties van het netwerk: {usd}.",
+      inviteNoStats: "<b>{inv}</b> nodigt je uit om te bevestigen dat jullie elkaar persoonlijk kennen.",
       welcome: "Een netwerk van mensen die je persoonlijk kent. Heeft iemand van jullie het moeilijk, dan kunnen de anderen de last delen.",
     },
     "Uitnodiging accepteren", "App openen", "Meer info"),
   cs: makeBotLocale(
     "vítej v",
     {
-      invite: "<b>{inv}</b> vás zve do své sítě v Social Organizer.\nLidí v síti: {p}. Záměry sítě: {usd}.",
-      inviteNoStats: "<b>{inv}</b> vás zve do své sítě v Social Organizer.",
+      invite: "<b>{inv}</b> vás žádá o potvrzení, že se znáte osobně.\nLidí v síti: {p}. Záměry sítě: {usd}.",
+      inviteNoStats: "<b>{inv}</b> vás žádá o potvrzení, že se znáte osobně.",
       welcome: "Síť lidí, které znáte osobně. Když je někomu z vás těžko, ostatní mu mohou pomoct unést břemeno.",
     },
     "Přijmout pozvánku", "Otevřít aplikaci", "Zjistit více"),
   ro: makeBotLocale(
     "bun venit la",
     {
-      invite: "<b>{inv}</b> te invită în rețeaua lui pe Social Organizer.\nOameni în rețea: {p}. Intențiile rețelei: {usd}.",
-      inviteNoStats: "<b>{inv}</b> te invită în rețeaua lui pe Social Organizer.",
+      invite: "<b>{inv}</b> te invită să confirmi că vă cunoașteți personal.\nOameni în rețea: {p}. Intențiile rețelei: {usd}.",
+      inviteNoStats: "<b>{inv}</b> te invită să confirmi că vă cunoașteți personal.",
       welcome: "O rețea de oameni pe care îi cunoști personal. Când unuia dintre voi îi e greu, ceilalți pot duce greul împreună.",
     },
     "Acceptă invitația", "Deschide aplicația", "Află mai multe"),
   tr: makeBotLocale(
     "hoş geldin,",
     {
-      invite: "<b>{inv}</b> sizi Social Organizer üzerindeki ağına davet ediyor.\nAğdaki kişi sayısı: {p}. Ağın niyetleri: {usd}.",
-      inviteNoStats: "<b>{inv}</b> sizi Social Organizer üzerindeki ağına davet ediyor.",
+      invite: "<b>{inv}</b> sizden birbirinizi şahsen tanıdığınızı onaylamanızı istiyor.\nAğdaki kişi sayısı: {p}. Ağın niyetleri: {usd}.",
+      inviteNoStats: "<b>{inv}</b> sizden birbirinizi şahsen tanıdığınızı onaylamanızı istiyor.",
       welcome: "Yüz yüze tanıdığınız insanlardan oluşan bir ağ. Biriniz zor durumda kaldığında diğerleri yükü paylaşabilir.",
     },
     "Daveti kabul et", "Uygulamayı aç", "Daha fazla bilgi"),
   ar: makeBotLocale(
     "مرحباً بك في",
     {
-      invite: "يدعوك <b>{inv}</b> إلى شبكته على Social Organizer.\nالأشخاص في الشبكة: {p}. نوايا الشبكة: {usd}.",
-      inviteNoStats: "يدعوك <b>{inv}</b> إلى شبكته على Social Organizer.",
+      invite: "يدعوك <b>{inv}</b> إلى تأكيد أنكما تعرفان بعضكما شخصيًا.\nالأشخاص في الشبكة: {p}. نوايا الشبكة: {usd}.",
+      inviteNoStats: "يدعوك <b>{inv}</b> إلى تأكيد أنكما تعرفان بعضكما شخصيًا.",
       welcome: "شبكة من أشخاص تعرفهم شخصيًا. عندما يمر أحدكم بوقت صعب، يتقاسم الباقون العبء.",
     },
     "قبول الدعوة", "فتح التطبيق", "اعرف المزيد"),
   he: makeBotLocale(
     "ברוך הבא ל",
     {
-      invite: "הוזמנתם לרשת של <b>{inv}</b> ב-Social Organizer.\nאנשים ברשת: {p}. הכוונות של הרשת: {usd}.",
-      inviteNoStats: "הוזמנתם לרשת של <b>{inv}</b> ב-Social Organizer.",
+      invite: "בקשה מ-<b>{inv}</b> לאשר שאתם מכירים אישית.\nאנשים ברשת: {p}. הכוונות של הרשת: {usd}.",
+      inviteNoStats: "בקשה מ-<b>{inv}</b> לאשר שאתם מכירים אישית.",
       welcome: "רשת של אנשים שאתם מכירים אישית. כשלאחד מכם קשה, האחרים יכולים לחלוק איתו בנטל.",
     },
     "קבל הזמנה", "פתח אפליקציה", "למידע נוסף"),
   hi: makeBotLocale(
     "में आपका स्वागत है,",
     {
-      invite: "<b>{inv}</b> आपको Social Organizer पर अपने नेटवर्क में आमंत्रित करते हैं।\nनेटवर्क में लोग: {p}. नेटवर्क के इरादे: {usd}.",
-      inviteNoStats: "<b>{inv}</b> आपको Social Organizer पर अपने नेटवर्क में आमंत्रित करते हैं।",
+      invite: "<b>{inv}</b> ने आपसे पुष्टि करने को कहा है कि आप दोनों एक-दूसरे को निजी तौर पर जानते हैं।\nनेटवर्क में लोग: {p}. नेटवर्क के इरादे: {usd}.",
+      inviteNoStats: "<b>{inv}</b> ने आपसे पुष्टि करने को कहा है कि आप दोनों एक-दूसरे को निजी तौर पर जानते हैं।",
       welcome: "उन लोगों का नेटवर्क जिन्हें आप व्यक्तिगत रूप से जानते हैं। जब आप में से किसी पर मुश्किल आती है, बाकी लोग बोझ बाँट सकते हैं।",
     },
     "निमंत्रण स्वीकार करें", "ऐप खोलें", "और जानें"),
   zh: makeBotLocale(
     "欢迎来到",
     {
-      invite: "<b>{inv}</b> 邀请你加入自己在 Social Organizer 上的网络。\n网络中的人数: {p}. 网络的意向: {usd}.",
-      inviteNoStats: "<b>{inv}</b> 邀请你加入自己在 Social Organizer 上的网络。",
+      invite: "<b>{inv}</b> 邀请你确认你们在现实中认识。\n网络中的人数: {p}. 网络的意向: {usd}.",
+      inviteNoStats: "<b>{inv}</b> 邀请你确认你们在现实中认识。",
       welcome: "由你亲自认识的人组成的网络。你们当中有人遇到困难时，其他人可以一起分担。",
     },
     "接受邀请", "打开应用", "了解更多"),
   ja: makeBotLocale(
     "へようこそ、",
     {
-      invite: "<b>{inv}</b> さんが Social Organizer の自分のネットワークにあなたを招待しています。\nネットワークの人数: {p}. ネットワークの意向: {usd}.",
-      inviteNoStats: "<b>{inv}</b> さんが Social Organizer の自分のネットワークにあなたを招待しています。",
+      invite: "<b>{inv}</b>さんが、直接の知り合いであることの確認をお願いしています。\nネットワークの人数: {p}. ネットワークの意向: {usd}.",
+      inviteNoStats: "<b>{inv}</b>さんが、直接の知り合いであることの確認をお願いしています。",
       welcome: "直接知っている人たちのネットワークです。誰かが困っているとき、ほかの人たちは負担を分け合えます。",
     },
     "招待を受ける", "アプリを開く", "詳細を見る"),
   ko: makeBotLocale(
     "에 오신 것을 환영합니다,",
     {
-      invite: "<b>{inv}</b> 님이 Social Organizer의 네트워크에 초대했어요.\n네트워크 인원: {p}. 네트워크의 의향: {usd}.",
-      inviteNoStats: "<b>{inv}</b> 님이 Social Organizer의 네트워크에 초대했어요.",
+      invite: "<b>{inv}</b> 님이 직접 아는 사이인지 확인해 달라고 요청했어요.\n네트워크 인원: {p}. 네트워크의 의향: {usd}.",
+      inviteNoStats: "<b>{inv}</b> 님이 직접 아는 사이인지 확인해 달라고 요청했어요.",
       welcome: "직접 아는 사람들로 이루어진 네트워크예요. 누군가 어려울 때 다른 사람들이 짐을 나눠 질 수 있어요.",
     },
     "초대 수락", "앱 열기", "자세히 알아보기"),
   th: makeBotLocale(
     "ยินดีต้อนรับสู่",
     {
-      invite: "<b>{inv}</b> เชิญคุณเข้าร่วมเครือข่ายของเขาบน Social Organizer\nจำนวนคนในเครือข่าย: {p}. ความตั้งใจของเครือข่าย: {usd}.",
-      inviteNoStats: "<b>{inv}</b> เชิญคุณเข้าร่วมเครือข่ายของเขาบน Social Organizer",
+      invite: "<b>{inv}</b> ชวนคุณยืนยันว่ารู้จักกันเป็นการส่วนตัว\nจำนวนคนในเครือข่าย: {p}. ความตั้งใจของเครือข่าย: {usd}.",
+      inviteNoStats: "<b>{inv}</b> ชวนคุณยืนยันว่ารู้จักกันเป็นการส่วนตัว",
       welcome: "เครือข่ายของคนที่คุณรู้จักตัวต่อตัว เมื่อใครสักคนในกลุ่มลำบาก คนอื่นก็ช่วยกันแบกได้",
     },
     "รับคำเชิญ", "เปิดแอป", "เรียนรู้เพิ่มเติม"),
   vi: makeBotLocale(
     "chào mừng đến với",
     {
-      invite: "<b>{inv}</b> mời bạn vào mạng lưới của họ trên Social Organizer.\nSố người trong mạng lưới: {p}. Dự định của mạng lưới: {usd}.",
-      inviteNoStats: "<b>{inv}</b> mời bạn vào mạng lưới của họ trên Social Organizer.",
+      invite: "<b>{inv}</b> mời bạn xác nhận hai người quen nhau ngoài đời.\nSố người trong mạng lưới: {p}. Dự định của mạng lưới: {usd}.",
+      inviteNoStats: "<b>{inv}</b> mời bạn xác nhận hai người quen nhau ngoài đời.",
       welcome: "Một mạng lưới những người bạn quen trực tiếp. Khi một người trong các bạn gặp khó khăn, những người còn lại có thể san sẻ gánh nặng.",
     },
     "Chấp nhận lời mời", "Mở ứng dụng", "Tìm hiểu thêm"),
   id: makeBotLocale(
     "selamat datang di",
     {
-      invite: "<b>{inv}</b> mengundang Anda ke jaringannya di Social Organizer.\nOrang dalam jaringan: {p}. Niat jaringan: {usd}.",
-      inviteNoStats: "<b>{inv}</b> mengundang Anda ke jaringannya di Social Organizer.",
+      invite: "<b>{inv}</b> meminta Anda mengonfirmasi bahwa Anda saling mengenal secara langsung.\nOrang dalam jaringan: {p}. Niat jaringan: {usd}.",
+      inviteNoStats: "<b>{inv}</b> meminta Anda mengonfirmasi bahwa Anda saling mengenal secara langsung.",
       welcome: "Jaringan orang yang Anda kenal secara pribadi. Kalau salah satu dari Anda sedang kesulitan, yang lain bisa ikut menanggung bebannya.",
     },
     "Terima undangan", "Buka aplikasi", "Pelajari lebih lanjut"),
   sv: makeBotLocale(
     "välkommen till",
     {
-      invite: "<b>{inv}</b> bjuder in dig till sitt nätverk på Social Organizer.\nPersoner i nätverket: {p}. Nätverkets avsikter: {usd}.",
-      inviteNoStats: "<b>{inv}</b> bjuder in dig till sitt nätverk på Social Organizer.",
+      invite: "<b>{inv}</b> bjuder in dig att bekräfta att ni känner varandra personligen.\nPersoner i nätverket: {p}. Nätverkets avsikter: {usd}.",
+      inviteNoStats: "<b>{inv}</b> bjuder in dig att bekräfta att ni känner varandra personligen.",
       welcome: "Ett nätverk av människor du känner personligen. När någon av er har det svårt kan de andra dela bördan.",
     },
     "Acceptera inbjudan", "Öppna appen", "Läs mer"),
   da: makeBotLocale(
     "velkommen til",
     {
-      invite: "<b>{inv}</b> inviterer dig til sit netværk på Social Organizer.\nMennesker i netværket: {p}. Netværkets hensigter: {usd}.",
-      inviteNoStats: "<b>{inv}</b> inviterer dig til sit netværk på Social Organizer.",
+      invite: "<b>{inv}</b> inviterer dig til at bekræfte, at I kender hinanden personligt.\nMennesker i netværket: {p}. Netværkets hensigter: {usd}.",
+      inviteNoStats: "<b>{inv}</b> inviterer dig til at bekræfte, at I kender hinanden personligt.",
       welcome: "Et netværk af mennesker, du kender personligt. Når en af jer har det svært, kan de andre dele byrden.",
     },
     "Accepter invitation", "Åbn appen", "Læs mere"),
   fi: makeBotLocale(
     "tervetuloa palveluun",
     {
-      invite: "<b>{inv}</b> kutsuu sinut verkostoonsa Social Organizerissa.\nIhmisiä verkostossa: {p}. Verkoston aikomukset: {usd}.",
-      inviteNoStats: "<b>{inv}</b> kutsuu sinut verkostoonsa Social Organizerissa.",
+      invite: "<b>{inv}</b> kutsuu sinut vahvistamaan, että tunnette toisenne henkilökohtaisesti.\nIhmisiä verkostossa: {p}. Verkoston aikomukset: {usd}.",
+      inviteNoStats: "<b>{inv}</b> kutsuu sinut vahvistamaan, että tunnette toisenne henkilökohtaisesti.",
       welcome: "Verkosto ihmisistä, jotka tunnet henkilökohtaisesti. Kun yhdellä teistä on vaikeaa, muut voivat jakaa taakan.",
     },
     "Hyväksy kutsu", "Avaa sovellus", "Lue lisää"),
   no: makeBotLocale(
     "velkommen til",
     {
-      invite: "<b>{inv}</b> inviterer deg til nettverket sitt på Social Organizer.\nPersoner i nettverket: {p}. Nettverkets intensjoner: {usd}.",
-      inviteNoStats: "<b>{inv}</b> inviterer deg til nettverket sitt på Social Organizer.",
+      invite: "<b>{inv}</b> inviterer deg til å bekrefte at dere kjenner hverandre personlig.\nPersoner i nettverket: {p}. Nettverkets intensjoner: {usd}.",
+      inviteNoStats: "<b>{inv}</b> inviterer deg til å bekrefte at dere kjenner hverandre personlig.",
       welcome: "Et nettverk av folk du kjenner personlig. Når en av dere har det vanskelig, kan de andre dele byrden.",
     },
     "Aksepter invitasjon", "Åpne appen", "Les mer"),
   sr: makeBotLocale(
     "добродошли у",
     {
-      invite: "<b>{inv}</b> вас позива у своју мрежу у Social Organizer.\nЉуди у мрежи: {p}. Намере мреже: {usd}.",
-      inviteNoStats: "<b>{inv}</b> вас позива у своју мрежу у Social Organizer.",
+      invite: "<b>{inv}</b> вас позива да потврдите лично познанство.\nЉуди у мрежи: {p}. Намере мреже: {usd}.",
+      inviteNoStats: "<b>{inv}</b> вас позива да потврдите лично познанство.",
       welcome: "Мрежа људи које лично познајете. Када је неком од вас тешко, остали могу да поделе терет.",
     },
     "Прихвати позив", "Отвори апликацију", "Сазнајте више"),
@@ -1158,31 +1158,32 @@ export async function handleTelegramUpdate(update: TgUpdate): Promise<void> {
       const SOS_BTN: Record<string, string> = {
         en: '🤝 Open the Need',
         ru: '🤝 Открыть потребность',
-        uk: '🤝 Приєднатись та допомогти',
-        be: '🤝 Далучыцца і дапамагчы',
-        de: '🤝 Beitreten & Helfen',
-        fr: '🤝 Rejoindre et aider',
-        es: '🤝 Unirse y ayudar',
-        it: '🤝 Unisciti e aiuta',
-        pt: '🤝 Juntar-se e ajudar',
-        pl: '🤝 Dołącz i pomóż',
-        nl: '🤝 Deelnemen & helpen',
-        cs: '🤝 Připojit se a pomoci',
-        ro: '🤝 Alătură-te și ajută',
-        tr: '🤝 Katıl ve yardım et',
-        ar: '🤝 انضم وساعد',
-        he: '🤝 הצטרף ועזור',
-        hi: '🤝 जुड़ें और मदद करें',
-        zh: '🤝 加入并帮助',
-        ja: '🤝 参加して助ける',
-        ko: '🤝 참여하고 돕기',
-        th: '🤝 เข้าร่วมและช่วยเหลือ',
-        vi: '🤝 Tham gia và giúp đỡ',
-        id: '🤝 Bergabung & Bantu',
-        sv: '🤝 Gå med & hjälp',
-        da: '🤝 Tilmeld & hjælp',
-        fi: '🤝 Liity ja auta',
-        sr: '🤝 Придружи се и помози',
+        uk: '🤝 Відкрити потребу',
+        be: '🤝 Адкрыць патрэбу',
+        de: '🤝 Bedarf öffnen',
+        fr: '🤝 Ouvrir le besoin',
+        es: '🤝 Abrir la necesidad',
+        it: '🤝 Apri il bisogno',
+        pt: '🤝 Abrir a necessidade',
+        pl: '🤝 Otwórz potrzebę',
+        nl: '🤝 Open de behoefte',
+        cs: '🤝 Otevřít potřebu',
+        ro: '🤝 Deschide nevoia',
+        tr: '🤝 İhtiyacı aç',
+        ar: '🤝 فتح الاحتياج',
+        he: '🤝 פתיחת הצורך',
+        hi: '🤝 ज़रूरत खोलें',
+        zh: '🤝 打开需求',
+        ja: '🤝 ニーズを見る',
+        ko: '🤝 필요 열기',
+        th: '🤝 เปิดความต้องการ',
+        vi: '🤝 Mở nhu cầu',
+        id: '🤝 Buka kebutuhan',
+        sv: '🤝 Öppna behovet',
+        da: '🤝 Åbn behovet',
+        fi: '🤝 Avaa tarve',
+        no: '🤝 Åpne behovet',
+        sr: '🤝 Отворите потребу',
       };
       const btnText = SOS_BTN[lang] ?? SOS_BTN.en!;
 

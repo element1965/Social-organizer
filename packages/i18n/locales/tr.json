@@ -208,7 +208,7 @@
       "accepted": "tanışıklığı onayladı",
       "stack": {
         "waiting": "Onay bekleniyor",
-        "incoming": "Tanışmak istiyorlar",
+        "incoming": "Tanışıklık onayı istiyorlar",
         "accepted": "Tanışıklıklar onaylandı",
         "participating": "Katılıyorsunuz",
         "closed": "Tamamlananlar",
@@ -396,7 +396,7 @@
     "cycleNone": "İşaret yok",
     "markTransfers": "Alınanları işaretle",
     "markTitle": "Kimden para aldınız?",
-    "markHint": "Belirttiği tutar ulaşmış olan herkesi işaretleyin. İşareti yalnızca siz görürsünüz; Social Organizer aktarımları görmez ve doğrulamaz. İhtiyaç kapandıktan sonra işaret sayısı katılımcının profilinde görünür.",
+    "markHint": "Belirttiği tutar ulaşmış olan herkesi işaretleyin. İşareti yalnızca siz görürsünüz; Social Organizer aktarımları görmez ve doğrulamaz.",
     "markPick": "Kimden aldığınızı seçin",
     "markConfirm": "İşaretle · {{n}} · {{sum}}",
     "selectAll": "Herkes · {{n}}",
@@ -425,12 +425,12 @@
     "sosAsk": "Yazarı şahsen tanıyor musunuz? Bir istek gönderin, {{name}} tanışıklığı onaylasın.",
     "sosAskButton": "İstek gönder",
     "sosAskUnavailable": "Şu anda istek gönderilemiyor. İhtiyaca istek göndermeden de katılabilirsiniz.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Nasıl ilerledi",
+    "courseStarted": "Başlangıç",
+    "courseWave": "Dalga {{n}}",
+    "coursePeople": "Bildirim alanlar: {{n}}",
+    "chatRemove": "Bağlantıyı kaldır",
+    "chatRemoveHint": "Yalnızca bağlantı kaldırılır. Katılımcı listesi, süreç ve sonuç burada kalır. Sohbet mesajlaşma uygulamasında kalır."
   },
   "profile": {
     "phone": "Telefon",
@@ -630,7 +630,7 @@
     "openApp": "Uygulamayı aç",
     "signIn": "Giriş yap",
     "ownTitle": "Bu sizin bağlantınız",
-    "ownText": "Tanıdıklarınız bununla size katılır. Kişisel olarak tanıdığınız birine gönderin.",
+    "ownText": "Bağlantıyı şahsen tanıdığınız birine gönderin. Böylece ikiniz de birbirinizi tanıdığınızı onaylayabilirsiniz.",
     "shareOwn": "Bağlantıyı paylaş",
     "sayKnown": "“{{action}}”a dokunarak {{name}} adlı kişiden onay iste.",
     "loadFailedTitle": "Davet açılamadı",
@@ -740,7 +740,7 @@
     },
     "join": {
       "title": "Tanıdığınız bir kişiyle başlar",
-      "lead": "Ağ yalnızca birbirini tanıyan insanlar üzerinden büyür: biri bağlantınızla katılır ve siz tanışıklığı onaylarsınız.",
+      "lead": "Ağ, birbirini zaten tanıyan kişiler aracılığıyla büyür. Biri bağlantınızı açar, siz de birbirinizi tanıdığınızı onaylarsınız.",
       "says": [
         "Birisi bağlantınızı açıp giriş yapar. Size anlık bildirim gelir. <b>Aranızda henüz bağlantı yoktur.</b>",
         "Birbirinizi şahsen tanıdığınızı onaylarsınız. <b>Artık aranızda tek bir tokalaşma var.</b>"
@@ -892,12 +892,12 @@
       "copyFailed": "Kopyalanamadı. Metni seçip elle kopyalayın.",
       "languages": "Metinlerin dili",
       "pageLanguage": "Sayfanın dili",
-      "inviteLabel": "Katılmaya davet",
+      "inviteLabel": "Tanışıklık onayı iste",
       "explainLabel": "İki cümlede",
       "confirmLabel": "Birbirinizi onaylayın",
-      "invite": "Social Organizer'a katıldım. Orada birbirini yüz yüze tanıyan insanlar bir ağ kuruyor. Birimiz işini kaybettiği veya acil ameliyat gerektiği için bir ihtiyaç bildirirse önce o kişiyi tanıyanlar, sonra onların tanıdıkları haber alır. Uygulamadan para geçmez. Bağlantımla katıl, birbirimizi tanıdığımızı onaylayayım: {{link}}",
+      "invite": "Social Organizer kullanıyorum. Orada birbirini yüz yüze tanıyan insanlar bir ağ kuruyor. Birimiz işini kaybettiği veya acil ameliyat gerektiği için bir ihtiyaç bildirirse önce o kişiyi tanıyanlar, sonra onların tanıdıkları haber alır. Uygulamadan para geçmez. Bağlantımı aç, ben de birbirimizi tanıdığımızı onaylayayım: {{link}}",
       "explain": "Social Organizer birbirini yüz yüze tanıyan insanları bir araya getirir. Birimiz ihtiyaç bildirdiğinde herkes katılıp katılmayacağına kendisi karar verir, en az {{min}} ile; para da söz konusu olursa doğrudan kişiler arasında el değiştirir. {{link}}",
-      "confirm": "Ağa katılan herkese: bir ihtiyaç bildirmek için her birimizin 5 onaylı tanışıklığı ve ağda 10 kişisi olmalı. Uygulamadaki bağlantılar tek kullanımlık («{{add}}» → «{{share}}»): şahsen tanıdığınız her kişiye ayrı bir bağlantı gönderin. Size gelen bağlantıları açın ve «{{known}}» düğmesine dokunun. Biri sizin bağlantınızla gelirse onu onaylayın. Bir sonraki buluşmada bunu daha hızlı yaparız: «{{myQr}}» ve «{{scan}}»."
+      "confirm": "Bir ihtiyaç bildirmek için her birimizin 5 onaylı tanışıklığı ve ağda 10 kişisi olmalı. Uygulamadaki bağlantılar tek kullanımlık («{{add}}» → «{{share}}»): şahsen tanıdığınız her kişiye ayrı bir bağlantı gönderin. Size gelen bağlantıları açın ve «{{known}}» düğmesine dokunun. Biri bağlantınızı açtığında birbirinizi tanıdığınızı onaylayın. Bir sonraki buluşmada bunu daha hızlı yaparız: «{{myQr}}» ve «{{scan}}»."
     },
     "honest": {
       "title": "Grubunuza açıkça söyleyin",
@@ -1014,7 +1014,7 @@
       "s3d": "Toplu ve anonim kullanım örüntülerine göre uygulamayı iyileştirmek için.",
       "s4Title": "4. Veri paylaşımı",
       "s4lead": "Kişisel verilerinizi satmayız. Verileriniz yalnızca şunlarla paylaşılır:",
-      "s4a": "<b>Ağınızdaki kişiler:</b> adınız, fotoğrafınız ve görünür kılmayı seçtiğiniz iletişim bilgileri.",
+      "s4a": "<b>Ağınızdaki kişiler</b> adınızı ve fotoğrafınızı görür. Tanışıklığınızı karşılıklı onayladığınız kişiler, girdiğiniz iletişim bilgilerini görür. İhtiyacınız açık olduğu sürece bildirim alanlar da bu bilgileri görür. İhtiyacı bildiren kişi ile her katılımcı, katılımcı niyetini geri çekmedikçe ihtiyaç kapandıktan sonra da birbirlerinin iletişim bilgilerini görür.",
       "s4b": "<b>Telegram:</b> mini uygulamanın Telegram içinde çalışması için gerekli veriler.",
       "s4c": "<b>Barındırma sağlayıcıları:</b> sunucularımız hizmeti sunmak için verilerinizi işler.",
       "s5Title": "5. Veri saklama ve güvenlik",
@@ -1090,8 +1090,8 @@
     "view": "Görüntüle",
     "blocked": "Niyetler gereken tutara ulaştı",
     "blockedBody": "Paranın nasıl iletileceğini katılımcılar sohbette doğrudan kendi aralarında kararlaştırır. Social Organizer buna katılmaz.",
-    "pendingNew": "Yeni bağlantı isteği",
-    "pendingNewBody": "{{name}} bağlanmak istiyor",
+    "pendingNew": "Yeni tanışıklık onayı isteği",
+    "pendingNewBody": "{{name}} birbirinizi tanıdığınızı onaylamanızı istiyor",
     "pendingAccepted": "İstek kabul edildi",
     "pendingRejected": "İstek reddedildi",
     "pendingView": "Görüntüle",
@@ -1131,7 +1131,7 @@
     "needed": "{{amount}} gerekli",
     "peopleLine": "Katılımcılar: {{count}} · para doğrudan devredilir, hizmet üzerinden değil",
     "joinCircle": "Şahsen tanışıyor musunuz? Giriş yaptıktan sonra bir istek gönderin. {{name}} onayladığında birbirinizin 1. tokalaşması olursunuz.",
-    "joinCircleBody": "Katılarak bu kişiyi kişisel olarak tanıdığınızı onaylarsınız.",
+    "joinCircleBody": "Bu isteği göndererek bu kişiyi şahsen tanıdığınızı onaylarsınız.",
     "joinNext": "Sırada giriş var: Apple, Google, Telegram veya e-posta.",
     "openTelegram": "Telegram'da aç",
     "closedLine": "İhtiyaç kapandı.",
@@ -1189,10 +1189,10 @@
     "attachFile": "Dosya ekle",
     "photoAlt": "fotoğraf",
     "file": "Dosya",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "Ekibe mesajınızla birlikte bu ihtiyacın bağlantısı da iletilir.",
+    "aboutPerson": "Ekibe mesajınızla birlikte bu kişinin profil bağlantısı da iletilir.",
+    "messageLabel": "Mesajınız",
+    "sent": "Mesaj gönderildi. Ekibimiz mesajınızı okuyacak."
   },
   "ask": {
     "title": "İhtiyaç",
@@ -1252,7 +1252,7 @@
     "circleNote": "Kişisel olarak tanıdığınız kişiler. Bir bağlantı ya da karşılaştığınızda QR.",
     "networkNote": "Kişileriniz kendilerininkini ekledikçe büyür.",
     "remind": "Hatırlat",
-    "remindText": "Merhaba! Social Organizer'a birkaç yakınınızı ekleyin; ihtiyaç bildirimlerimizi böyle daha çok kişi alır.",
+    "remindText": "Selam, birkaç yakın arkadaşınla Social Organizer’da birbirinizi tanıdığınızı onaylar mısın? Böylece ihtiyaçlarımızı daha çok kişi duyar.",
     "later": "Sonra",
     "lonely_one": "{{names}} henüz kimseyi eklemedi. Kişileriniz kendilerininkini getirdiğinde bildirimi daha çok kişi alır.",
     "lonely_other": "{{names}} henüz kimseyi eklemedi. Kişileriniz kendilerininkini getirdiğinde bildirimi daha çok kişi alır."
@@ -1290,7 +1290,7 @@
       },
       "invite": {
         "title": "İlk davetiniz",
-        "text": "Şahsen tanıdığınız birini eklemek için “Davet et” düğmesine dokunun."
+        "text": "“Davet et”e dokunup birinden birbirinizi şahsen tanıdığınızı onaylamasını isteyin."
       },
       "link": {
         "title": "Kişi başına tek bağlantı",
@@ -1328,7 +1328,7 @@
       },
       "add": {
         "title": "Ekle",
-        "text": "Tanıdıklarınızı davet etmek için “Ekle” düğmesine dokunun. Ağa sizin aracılığınızla katılırlar."
+        "text": "“Ekle”ye dokunup tanıdıklarınızdan birbirinizi tanıdığınızı onaylamalarını isteyin."
       }
     }
   },
@@ -1450,7 +1450,7 @@
     "via": "{{name}} üzerinden",
     "nickname": "Ağdaki ad",
     "nicknameHint": "Bunu yalnızca siz görürsünüz",
-    "contactsHidden": "İletişim gizli",
+    "contactsHidden": "İletişim bilgilerini onaylı tanıdıklar ve ihtiyacı paylaşanlar görür.",
     "noContacts": "İletişim yok",
     "acquainted": "Birbirimizi tanıyoruz",
     "acquaintedHint": "Kişi bir istek alır ve birbirinizi tanıdığınızı onaylar.",
@@ -1513,15 +1513,15 @@
     "matchBody": "Telefon salladığınız kişi bu mu?",
     "confirm": "Onayla",
     "notThem": "O değil",
-    "alreadyConnected": "Zaten bağlısınız",
+    "alreadyConnected": "Tanışıklığınızı zaten onayladınız",
     "close": "Kapat",
     "waiting": "{{name}} bekleniyor…",
-    "connected": "Bağlandınız",
-    "connectedBody": "Sen ve {{name}} artık bağlısınız.",
+    "connected": "Tanışıklık onaylandı",
+    "connectedBody": "Siz ve {{name}} birbirinizi tanıdığınızı onayladınız.",
     "openProfile": "Profili aç",
-    "declined": "Bağlantı reddedildi.",
+    "declined": "Tanışıklık onayı isteği reddedildi.",
     "expired": "Süre doldu. Tekrar sallayın.",
-    "failed": "Bağlanılamadı. Tekrar deneyin.",
+    "failed": "Tanışıklık onaylanamadı. Tekrar deneyin.",
     "none": "Kimse bulunamadı. Aynı anda sallayın veya QR kodu kullanın.",
     "crowded": "Yakınlarda birkaç kişi sallıyor. QR kodu kullanın.",
     "openQr": "QR kodu kullan",
@@ -1563,16 +1563,16 @@
       "body": "İhtiyacınızdaki niyetler tutarın tamamını karşılıyor. Görmek için uygulamayı açın."
     },
     "connectionNew": {
-      "title": "Yeni bağlantı isteği",
-      "body": "Biri sizinle bağlantı kurmak istiyor. Yanıtlamak için uygulamayı açın."
+      "title": "Yeni tanışıklık onayı isteği",
+      "body": "Biri sizden birbirinizi şahsen tanıdığınızı onaylamanızı istiyor. Yanıtlamak için uygulamayı açın."
     },
     "connectionAccepted": {
       "title": "İstek kabul edildi",
-      "body": "Bağlantı isteğiniz kabul edildi."
+      "body": "Karşı taraf birbirinizi tanıdığınızı onayladı."
     },
     "connectionDeclined": {
       "title": "İstek reddedildi",
-      "body": "Bağlantı isteğiniz reddedildi."
+      "body": "Tanışıklık onayı isteğiniz reddedildi."
     },
     "networkMemberLeft": {
       "title": "Biri ağdan ayrıldı",
@@ -1625,15 +1625,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Alınan bildirimler",
+    "participations": "Katılımlar",
+    "notifiedTab": "Bildirimler: {{n}}",
+    "participationsTab": "Katılımlar: {{n}}",
+    "opened": "Açıldı",
+    "notOpened": "Açılmadı",
+    "noNotified": "Henüz ihtiyaç bildirimi yok",
+    "noNotifiedBody": "Size bildirilen her ihtiyaç bu listede kalır.",
+    "noParticipationsBody": "Katıldığınız bir ihtiyaç, bildiren kişi onu kapattığında burada görünür.",
+    "alsoTookPart": "Diğer katılımcılar: {{names}}"
   }
 }

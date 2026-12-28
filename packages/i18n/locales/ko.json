@@ -205,7 +205,7 @@
       "accepted": "아는 사이를 확인했어요",
       "stack": {
         "waiting": "확인을 기다리는 중이에요",
-        "incoming": "연결을 원해요",
+        "incoming": "확인을 기다리는 사람",
         "accepted": "아는 사이 확인됨",
         "participating": "참여 중",
         "closed": "완료",
@@ -391,7 +391,7 @@
     "cycleNone": "표시 없음",
     "markTransfers": "받은 것 표시",
     "markTitle": "누구에게 돈을 받았나요?",
-    "markHint": "밝힌 금액이 이미 도착한 사람을 모두 선택하세요. 표시 자체는 나만 볼 수 있고, Social Organizer는 송금을 보거나 확인하지 않아요. 필요가 닫히면 표시 수가 참여자의 프로필에 나타나요.",
+    "markHint": "밝힌 금액이 이미 도착한 사람을 모두 선택하세요. 표시 자체는 나만 볼 수 있고, Social Organizer는 송금을 보거나 확인하지 않아요.",
     "markPick": "받은 사람을 선택하세요",
     "markConfirm": "표시 · {{n}} · {{sum}}",
     "selectAll": "모두 · {{n}}",
@@ -420,12 +420,12 @@
     "sosAsk": "작성자를 직접 아나요? 신청을 보내면 {{name}} 님이 아는 사이를 확인해요.",
     "sosAskButton": "신청 보내기",
     "sosAskUnavailable": "지금은 신청을 보낼 수 없어요. 신청 없이도 이 필요에 참여할 수 있어요.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "진행 과정",
+    "courseStarted": "시작",
+    "courseWave": "{{n}}차 알림",
+    "coursePeople": "알림을 받은 사람: {{n}}",
+    "chatRemove": "링크 삭제",
+    "chatRemoveHint": "링크만 삭제돼요. 참여자 목록과 진행 과정, 결과는 여기에 남고 채팅은 메신저에 그대로 남아요."
   },
   "profile": {
     "phone": "전화번호",
@@ -625,7 +625,7 @@
     "openApp": "앱 열기",
     "signIn": "로그인",
     "ownTitle": "내 링크예요",
-    "ownText": "아는 사람이 이 링크로 들어와요. 직접 아는 사람에게 보내 주세요.",
+    "ownText": "직접 아는 사람에게 이 링크를 보내 서로 아는 사이임을 확인하세요.",
     "shareOwn": "링크 공유",
     "sayKnown": "‘{{action}}’를 눌러 {{name}}님에게 확인을 요청하세요.",
     "loadFailedTitle": "초대를 열지 못했어요",
@@ -885,12 +885,12 @@
       "copyFailed": "복사하지 못했어요. 문구를 선택해 직접 복사하세요.",
       "languages": "문구 언어",
       "pageLanguage": "페이지 언어",
-      "inviteLabel": "참여 초대",
+      "inviteLabel": "아는 사이인지 확인 요청하기",
       "explainLabel": "두 줄 설명",
       "confirmLabel": "서로 확인하기",
-      "invite": "Social Organizer에 들어왔어요. 직접 아는 사람들끼리 네트워크를 만드는 곳이에요. 우리 중 누군가 실직이나 급한 수술처럼 정말 어려운 일로 필요를 알리면, 그 사람의 지인이 먼저, 그다음 그 지인의 지인이 알게 돼요. 앱으로는 돈이 오가지 않아요. 내 링크로 들어오면 아는 사이라고 확인해 줄게요: {{link}}",
+      "invite": "Social Organizer를 쓰고 있어요. 직접 아는 사람들끼리 네트워크를 만드는 곳이에요. 우리 중 누군가 실직이나 급한 수술처럼 정말 어려운 일로 필요를 알리면, 그 사람의 지인이 먼저, 그다음 그 지인의 지인이 알게 돼요. 앱으로는 돈이 오가지 않아요. 제 링크를 열어 주세요. 제가 서로 아는 사이라고 확인할게요: {{link}}",
       "explain": "Social Organizer는 직접 아는 사람들을 이어 줘요. 우리 중 누군가 필요를 알리면 참여할지는 각자 정하고, {{min}}부터예요. 돈이 오간다면 사람 사이에 직접 오가요. {{link}}",
-      "confirm": "이미 들어온 모든 분께: 필요를 알리려면 각자 확인된 아는 사이 5명과 네트워크의 사람 10명이 있어야 해요. 앱의 링크는 한 번만 쓸 수 있어요(“{{add}}” → “{{share}}”). 아는 사람마다 따로 링크를 보내세요. 받은 링크를 열고 “{{known}}”을 누르세요. 누군가 내 링크로 들어오면 확인해 주세요. 다음 모임에서는 “{{myQr}}”와 “{{scan}}”으로 더 빨리 할 수 있어요."
+      "confirm": "필요를 알리려면 각자 확인된 아는 사이 5명과 네트워크의 사람 10명이 있어야 해요. 앱의 링크는 한 번만 쓸 수 있어요(“{{add}}” → “{{share}}”). 아는 사람마다 따로 링크를 보내세요. 받은 링크를 열고 “{{known}}”을 누르세요. 상대방이 내 링크를 열면 서로 아는 사이라고 확인해 주세요. 다음 모임에서는 “{{myQr}}”와 “{{scan}}”으로 더 빨리 할 수 있어요."
     },
     "honest": {
       "title": "그룹에 솔직하게 말해 주세요",
@@ -1007,7 +1007,7 @@
       "s3d": "모아 두고 개인을 알아볼 수 없게 한 사용 패턴으로 앱을 개선하려고 써요.",
       "s4Title": "4. 정보 공유",
       "s4lead": "개인 정보는 팔지 않아요. 정보는 여기에만 공유돼요.",
-      "s4a": "<b>내 네트워크의 사람들:</b> 이름, 사진, 그리고 보이도록 직접 고른 연락처.",
+      "s4a": "<b>내 네트워크에 있는 사람들</b>은 내 이름과 사진을 볼 수 있어요. 서로 아는 사이임을 확인한 사람은 내가 입력한 연락처도 볼 수 있어요. 내 필요에 관한 알림을 받은 사람도 그 필요가 열려 있는 동안 연락처를 볼 수 있어요. 작성자와 각 참여자는 필요가 닫힌 뒤에도 서로의 연락처를 볼 수 있어요. 단, 참여를 철회한 경우는 제외돼요.",
       "s4b": "<b>Telegram:</b> 미니앱이 Telegram 안에서 동작하는 데 필요한 정보.",
       "s4c": "<b>호스팅 제공자:</b> 서버가 서비스를 제공하려고 정보를 처리해요.",
       "s5Title": "5. 보관과 보안",
@@ -1083,8 +1083,8 @@
     "view": "보기",
     "blocked": "의향이 필요한 금액에 도달했어요",
     "blockedBody": "돈을 어떻게 건넬지는 참여자들이 채팅에서 직접 정해요. Social Organizer는 여기에 관여하지 않아요.",
-    "pendingNew": "새 연결 요청",
-    "pendingNewBody": "{{name}}님이 연결을 원해요",
+    "pendingNew": "아는 사이인지 확인해 달라는 요청",
+    "pendingNewBody": "{{name}} 님이 서로 아는 사이인지 확인해 달라고 요청했어요",
     "pendingAccepted": "요청을 수락했어요",
     "pendingRejected": "요청을 거절했어요",
     "pendingView": "보기",
@@ -1124,7 +1124,7 @@
     "needed": "{{amount}} 필요",
     "peopleLine": "참여자 {{count}}명 · 돈은 서비스를 거치지 않고 직접 건네요",
     "joinCircle": "직접 아는 사이인가요? 로그인한 뒤 신청을 보내세요. {{name}} 님이 확인하면 서로에게 1차 악수가 돼요.",
-    "joinCircleBody": "참여하면 이 사람을 직접 안다는 것을 확인하는 거예요.",
+    "joinCircleBody": "요청을 보내면 이 사람을 직접 안다고 확인하는 거예요.",
     "joinNext": "다음은 로그인이에요. Apple, Google, Telegram, 또는 이메일이요.",
     "openTelegram": "Telegram에서 열기",
     "closedLine": "이 필요는 닫혔어요.",
@@ -1182,10 +1182,10 @@
     "attachFile": "파일 첨부",
     "photoAlt": "사진",
     "file": "파일",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "팀에 메시지와 함께 이 필요의 링크가 전달돼요.",
+    "aboutPerson": "팀에 메시지와 함께 이 사람의 프로필 링크가 전달돼요.",
+    "messageLabel": "보낼 메시지",
+    "sent": "메시지를 보냈어요. 팀에서 읽어 볼게요."
   },
   "ask": {
     "title": "필요",
@@ -1243,7 +1243,7 @@
     "circleNote": "직접 아는 사람이에요. 링크나, 만났을 때의 QR로 추가해요.",
     "networkNote": "내 사람이 자신의 사람을 추가하면 커져요.",
     "remind": "알려 주기",
-    "remindText": "안녕! Social Organizer에 가까운 사람을 몇 명 추가해 줘. 그러면 우리 필요 알림을 더 많은 사람이 받을 수 있어.",
+    "remindText": "혹시 친한 친구 두세 명이랑 Social Organizer에서 서로 아는 사이라고 확인해 줄래? 그러면 우리 필요를 더 많은 사람에게 알릴 수 있어.",
     "later": "나중에",
     "lonely_other": "아직 자신의 사람이 없어요: {{names}}. 내 사람이 자신의 사람을 데려오면 알림을 받는 사람이 더 많아져요."
   },
@@ -1280,7 +1280,7 @@
       },
       "invite": {
         "title": "첫 초대",
-        "text": "‘초대하기’를 눌러 실제로 아는 사람을 추가하세요."
+        "text": "‘초대하기’를 눌러 상대방에게 직접 아는 사이인지 확인해 달라고 요청하세요."
       },
       "link": {
         "title": "한 사람당 링크 하나",
@@ -1318,7 +1318,7 @@
       },
       "add": {
         "title": "추가",
-        "text": "‘추가’를 눌러 지인을 초대하세요. 초대한 사람은 나를 통해 네트워크에 들어와요."
+        "text": "‘추가’를 눌러 지인에게 서로 아는 사이인지 확인해 달라고 요청하세요."
       }
     }
   },
@@ -1435,7 +1435,7 @@
     "via": "{{name}} 경유",
     "nickname": "네트워크에서 쓰는 이름",
     "nicknameHint": "나만 봐요",
-    "contactsHidden": "연락처가 숨겨져 있어요",
+    "contactsHidden": "서로 아는 사이임을 확인했거나 같은 필요에 관련된 사람은 연락처를 볼 수 있어요.",
     "noContacts": "연락처가 없어요",
     "acquainted": "우리는 아는 사이입니다",
     "acquaintedHint": "그 사람에게 신청이 가고, 아는 사이인지 확인해요.",
@@ -1498,15 +1498,15 @@
     "matchBody": "함께 휴대폰을 흔든 사람이 맞나요?",
     "confirm": "확인",
     "notThem": "이 사람이 아니에요",
-    "alreadyConnected": "이미 연결되어 있습니다",
+    "alreadyConnected": "이미 서로 아는 사이라고 확인했어요",
     "close": "닫기",
     "waiting": "{{name}}님을 기다리는 중…",
-    "connected": "연결되었습니다",
-    "connectedBody": "회원님과 {{name}}님이 연결되었습니다.",
+    "connected": "서로 확인했어요",
+    "connectedBody": "나와 {{name}} 님이 서로 아는 사이라고 확인했어요.",
     "openProfile": "프로필 열기",
-    "declined": "연결이 거절되었습니다.",
+    "declined": "아는 사이인지 확인해 달라는 요청이 거절됐어요.",
     "expired": "시간이 지났습니다. 다시 흔들어 주세요.",
-    "failed": "연결하지 못했습니다. 다시 시도해 주세요.",
+    "failed": "아는 사이인지 확인하지 못했어요. 다시 시도해 주세요.",
     "none": "아무도 찾지 못했습니다. 같은 순간에 함께 흔들거나 QR 코드를 사용하세요.",
     "crowded": "근처에서 여러 명이 흔들고 있습니다. QR 코드를 사용하세요.",
     "openQr": "QR 코드 사용",
@@ -1548,16 +1548,16 @@
       "body": "내 필요에 모인 의향으로 전체 금액을 채울 수 있어요. 앱을 열어 확인하세요."
     },
     "connectionNew": {
-      "title": "새 연결 요청",
-      "body": "나와 연결하고 싶어 하는 사람이 있어요. 앱을 열어 답해 주세요."
+      "title": "아는 사이인지 확인해 달라는 요청",
+      "body": "직접 아는 사이인지 확인해 달라는 요청이 왔어요. 앱을 열어 답해 주세요."
     },
     "connectionAccepted": {
       "title": "요청이 수락됐어요",
-      "body": "내 연결 요청이 수락됐어요."
+      "body": "상대방이 서로 아는 사이라고 확인했어요."
     },
     "connectionDeclined": {
       "title": "요청이 거절됐어요",
-      "body": "내 연결 요청이 거절됐어요."
+      "body": "상대방이 아는 사이인지 확인해 달라는 요청을 거절했어요."
     },
     "networkMemberLeft": {
       "title": "누군가 네트워크를 떠났어요",
@@ -1609,15 +1609,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "받은 알림",
+    "participations": "참여 횟수",
+    "notifiedTab": "알림: {{n}}",
+    "participationsTab": "참여: {{n}}",
+    "opened": "열어 봄",
+    "notOpened": "열어 보지 않음",
+    "noNotified": "아직 필요에 관한 알림이 없어요",
+    "noNotifiedBody": "알림을 받은 필요는 모두 이 목록에 남아요.",
+    "noParticipationsBody": "내가 참여한 필요는 작성자가 닫으면 여기에 표시돼요.",
+    "alsoTookPart": "함께 참여한 사람: {{names}}"
   }
 }

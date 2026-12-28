@@ -208,7 +208,7 @@
       "accepted": "heeft de kennismaking bevestigd",
       "stack": {
         "waiting": "Wachten op bevestiging",
-        "incoming": "Willen je toevoegen",
+        "incoming": "Vragen om bevestiging",
         "accepted": "Kennismakingen bevestigd",
         "participating": "Je doet mee",
         "closed": "Afgerond",
@@ -396,7 +396,7 @@
     "cycleNone": "Geen markeringen",
     "markTransfers": "Ontvangst markeren",
     "markTitle": "Van wie heb je al geld ontvangen?",
-    "markHint": "Vink iedereen aan van wie het genoemde bedrag al is binnengekomen. Alleen jij ziet de markering zelf; Social Organizer ziet of controleert geen overdrachten. Na het sluiten van de Behoefte verschijnt het aantal markeringen in het profiel van de deelnemer.",
+    "markHint": "Vink iedereen aan van wie het genoemde bedrag al is binnengekomen. Alleen jij ziet de markering zelf; Social Organizer ziet of controleert geen overdrachten.",
     "markPick": "Kies van wie je hebt ontvangen",
     "markConfirm": "Markeren · {{n}} · {{sum}}",
     "selectAll": "Iedereen · {{n}}",
@@ -425,12 +425,12 @@
     "sosAsk": "Ken je de maker persoonlijk? Stuur een verzoek, dan bevestigt {{name}} de kennismaking.",
     "sosAskButton": "Verzoek sturen",
     "sosAskUnavailable": "Een verzoek sturen kan nu niet. Je kunt ook zonder verzoek meedoen aan de behoefte.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Zo ging het",
+    "courseStarted": "Begin",
+    "courseWave": "Golf {{n}}",
+    "coursePeople": "Mensen ingelicht: {{n}}",
+    "chatRemove": "Link verwijderen",
+    "chatRemoveHint": "Alleen de link verdwijnt. De deelnemerslijst, het verloop en het resultaat blijven hier staan. De chat blijft in je berichtenapp."
   },
   "profile": {
     "phone": "Telefoon",
@@ -630,7 +630,7 @@
     "openApp": "App openen",
     "signIn": "Inloggen",
     "ownTitle": "Dit is je link",
-    "ownText": "Mensen die je kent, komen via deze link bij je. Stuur hem naar iemand die je persoonlijk kent.",
+    "ownText": "Stuur de link naar iemand die je persoonlijk kent. Zo kunnen jullie allebei bevestigen dat jullie elkaar kennen.",
     "shareOwn": "Link delen",
     "sayKnown": "Tik op ‘{{action}}’ om {{name}} om bevestiging te vragen.",
     "loadFailedTitle": "De uitnodiging kon niet worden geopend",
@@ -740,7 +740,7 @@
     },
     "join": {
       "title": "Het begint bij iemand die je kent",
-      "lead": "Het netwerk groeit alleen via mensen die elkaar kennen: iemand sluit zich aan via jouw link, en jij bevestigt de kennismaking.",
+      "lead": "Het netwerk groeit via mensen die elkaar al kennen. Iemand opent je link en jij bevestigt dat jullie elkaar kennen.",
       "says": [
         "Iemand opent je link en logt in. Je krijgt een pushmelding. <b>Jullie zijn nog niet verbonden.</b>",
         "Je bevestigt dat jullie elkaar persoonlijk kennen. <b>Nu zijn jullie één handdruk van elkaar verwijderd.</b>"
@@ -895,9 +895,9 @@
       "inviteLabel": "Uitnodigen",
       "explainLabel": "In twee zinnen",
       "confirmLabel": "Elkaar bevestigen",
-      "invite": "Ik zit nu op Social Organizer. Mensen die elkaar persoonlijk kennen bouwen daar een netwerk. Als iemand uit onze groep een behoefte meldt na baanverlies of voor een spoedoperatie, horen de kennissen van die persoon het eerst, daarna hun kennissen. Er gaat geen geld via de app. Doe mee via mijn link, dan bevestig ik dat we elkaar kennen: {{link}}",
+      "invite": "Ik zit nu op Social Organizer. Mensen die elkaar persoonlijk kennen bouwen daar een netwerk. Als iemand uit onze groep een behoefte meldt na baanverlies of voor een spoedoperatie, horen de kennissen van die persoon het eerst, daarna hun kennissen. Er gaat geen geld via de app. Open mijn link, dan bevestig ik dat we elkaar kennen: {{link}}",
       "explain": "Social Organizer brengt mensen samen die elkaar persoonlijk kennen. Als een van ons een behoefte meldt, bepaal je zelf of je meedoet. Dat kan vanaf {{min}}. Geld gaat, als het zover komt, rechtstreeks tussen mensen. {{link}}",
-      "confirm": "Aan iedereen die al meedoet: om een behoefte te melden heeft ieder van ons 5 bevestigde kennismakingen en 10 mensen in het netwerk nodig. Links in de app zijn eenmalig (“{{add}}” → “{{share}}”): stuur iedereen die je kent een eigen link. Open de links die je krijgt en tik op “{{known}}”. Komt iemand via jouw link binnen, bevestig die persoon dan. Bij onze volgende bijeenkomst gaat het sneller: “{{myQr}}” en “{{scan}}”."
+      "confirm": "Om een behoefte te melden heeft ieder van ons 5 bevestigde kennismakingen en 10 mensen in het netwerk nodig. Links in de app zijn eenmalig (“{{add}}” → “{{share}}”): stuur iedereen die je kent een eigen link. Open de links die je krijgt en tik op “{{known}}”. Als iemand je link opent, bevestig dan dat jullie elkaar kennen. Bij onze volgende bijeenkomst gaat het sneller: “{{myQr}}” en “{{scan}}”."
     },
     "honest": {
       "title": "Zeg het je groep eerlijk",
@@ -1014,7 +1014,7 @@
       "s3d": "Om de app te verbeteren op basis van samengevoegde, geanonimiseerde gebruikspatronen.",
       "s4Title": "4. Delen van gegevens",
       "s4lead": "We verkopen je persoonsgegevens niet. Je gegevens worden alleen gedeeld met:",
-      "s4a": "<b>Mensen in je netwerk:</b> je naam, foto en contactgegevens die je zelf zichtbaar maakt.",
+      "s4a": "<b>Mensen in je netwerk</b> zien je naam en foto. Bevestigde bekenden zien de contactgegevens die je invult. Wie een melding over je behoefte krijgt, ziet ze zolang de behoefte openstaat. De auteur en elke deelnemer zien elkaars contactgegevens ook na afsluiting, tenzij de deelnemer zich heeft teruggetrokken.",
       "s4b": "<b>Telegram:</b> gegevens die nodig zijn om de Mini App in Telegram te laten werken.",
       "s4c": "<b>Hostingproviders:</b> onze servers verwerken je gegevens om de dienst te leveren.",
       "s5Title": "5. Opslag en beveiliging",
@@ -1090,8 +1090,8 @@
     "view": "Bekijken",
     "blocked": "De intenties hebben het benodigde bedrag bereikt",
     "blockedBody": "Hoe geld wordt overgedragen, spreken de deelnemers rechtstreeks met elkaar af in de chat. Social Organizer neemt daar geen deel aan.",
-    "pendingNew": "Nieuw verbindingsverzoek",
-    "pendingNewBody": "{{name}} wil verbinden",
+    "pendingNew": "Verzoek om te bevestigen dat jullie elkaar kennen",
+    "pendingNewBody": "{{name}} vraagt je te bevestigen dat jullie elkaar kennen",
     "pendingAccepted": "Verzoek geaccepteerd",
     "pendingRejected": "Verzoek afgewezen",
     "pendingView": "Bekijken",
@@ -1131,7 +1131,7 @@
     "needed": "{{amount}} nodig",
     "peopleLine": "Deelnemers: {{count}} · geld wordt rechtstreeks overgedragen, niet via de dienst",
     "joinCircle": "Kennen jullie elkaar persoonlijk? Stuur na het inloggen een verzoek. Zodra {{name}} het bevestigt, zijn jullie elkaars 1e handdruk.",
-    "joinCircleBody": "Door mee te doen, bevestig je dat je deze persoon persoonlijk kent.",
+    "joinCircleBody": "Met dit verzoek bevestig je dat je deze persoon persoonlijk kent.",
     "joinNext": "Daarna log je in: Apple, Google, Telegram of e-mail.",
     "openTelegram": "Openen in Telegram",
     "closedLine": "Deze behoefte is gesloten.",
@@ -1189,10 +1189,10 @@
     "attachFile": "Bestand bijvoegen",
     "photoAlt": "foto",
     "file": "Bestand",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "Het team ontvangt je bericht met een link naar deze behoefte.",
+    "aboutPerson": "Het team ontvangt je bericht met een link naar het profiel van deze persoon.",
+    "messageLabel": "Je bericht",
+    "sent": "Bericht verstuurd. Het team zal het lezen."
   },
   "ask": {
     "title": "Behoefte",
@@ -1252,7 +1252,7 @@
     "circleNote": "Mensen die je persoonlijk kent. Een link, of de QR als je elkaar ziet.",
     "networkNote": "Groeit als jouw mensen hun mensen toevoegen.",
     "remind": "Herinneren",
-    "remindText": "Hoi! Voeg een paar mensen die je goed kent toe aan Social Organizer, zodat meer mensen onze berichten over behoeften ontvangen.",
+    "remindText": "Hoi, willen jij en een paar goede vrienden in Social Organizer bevestigen dat jullie elkaar kennen? Dan horen meer mensen over onze behoeften.",
     "later": "Later",
     "lonely_one": "{{names}} heeft nog niemand toegevoegd. Als jouw mensen hun mensen meenemen, ontvangen meer mensen het bericht.",
     "lonely_other": "{{names}} hebben nog niemand toegevoegd. Als jouw mensen hun mensen meenemen, ontvangen meer mensen het bericht."
@@ -1290,7 +1290,7 @@
       },
       "invite": {
         "title": "Je eerste uitnodiging",
-        "text": "Tik op “Uitnodigen” om iemand toe te voegen die je persoonlijk kent."
+        "text": "Tik op “Uitnodigen” en vraag iemand te bevestigen dat jullie elkaar persoonlijk kennen."
       },
       "link": {
         "title": "Eén link per persoon",
@@ -1328,7 +1328,7 @@
       },
       "add": {
         "title": "Toevoegen",
-        "text": "Tik op “Toevoegen” om bekenden uit te nodigen. Via jou komen ze in het netwerk."
+        "text": "Tik op “Toevoegen” en vraag bekenden te bevestigen dat jullie elkaar kennen."
       }
     }
   },
@@ -1450,7 +1450,7 @@
     "via": "via {{name}}",
     "nickname": "Naam in het netwerk",
     "nicknameHint": "Alleen jij ziet dit",
-    "contactsHidden": "Contacten zijn verborgen",
+    "contactsHidden": "Bevestigde bekenden en wie een behoefte deelt zien contactgegevens.",
     "noContacts": "Geen contacten",
     "acquainted": "We kennen elkaar",
     "acquaintedHint": "Die persoon krijgt een verzoek en bevestigt dat jullie elkaar kennen.",
@@ -1513,15 +1513,15 @@
     "matchBody": "Is dit de persoon met wie je hebt geschud?",
     "confirm": "Bevestigen",
     "notThem": "Niet deze persoon",
-    "alreadyConnected": "Jullie zijn al verbonden",
+    "alreadyConnected": "Jullie hebben al bevestigd dat jullie elkaar kennen",
     "close": "Sluiten",
     "waiting": "Wachten op {{name}}…",
-    "connected": "Jullie zijn verbonden",
-    "connectedBody": "Jij en {{name}} zijn nu verbonden.",
+    "connected": "Jullie hebben allebei bevestigd",
+    "connectedBody": "Jij en {{name}} hebben bevestigd dat jullie elkaar kennen.",
     "openProfile": "Profiel openen",
-    "declined": "De verbinding is geweigerd.",
+    "declined": "Het verzoek om bevestiging is afgewezen.",
     "expired": "De tijd is om. Schud nog eens.",
-    "failed": "Verbinden is niet gelukt. Probeer het opnieuw.",
+    "failed": "Bevestigen dat jullie elkaar kennen is niet gelukt. Probeer het opnieuw.",
     "none": "Niemand gevonden. Schud op hetzelfde moment of gebruik de QR-code.",
     "crowded": "Meerdere mensen schudden in de buurt. Gebruik de QR-code.",
     "openQr": "QR-code gebruiken",
@@ -1563,16 +1563,16 @@
       "body": "De intenties voor je behoefte dekken het hele bedrag. Open de app om het te bekijken."
     },
     "connectionNew": {
-      "title": "Nieuw verbindingsverzoek",
-      "body": "Iemand wil een verbinding met je maken. Open de app om te reageren."
+      "title": "Verzoek om te bevestigen dat jullie elkaar kennen",
+      "body": "Iemand vraagt je te bevestigen dat jullie elkaar persoonlijk kennen. Open de app om te reageren."
     },
     "connectionAccepted": {
       "title": "Verzoek geaccepteerd",
-      "body": "Je verbindingsverzoek is geaccepteerd."
+      "body": "De ander heeft bevestigd dat jullie elkaar kennen."
     },
     "connectionDeclined": {
       "title": "Verzoek afgewezen",
-      "body": "Je verbindingsverzoek is afgewezen."
+      "body": "De ander heeft je verzoek om bevestiging afgewezen."
     },
     "networkMemberLeft": {
       "title": "Iemand heeft het netwerk verlaten",
@@ -1625,15 +1625,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Ontvangen meldingen",
+    "participations": "Deelnames",
+    "notifiedTab": "Meldingen: {{n}}",
+    "participationsTab": "Deelnames: {{n}}",
+    "opened": "Geopend",
+    "notOpened": "Niet geopend",
+    "noNotified": "Nog geen meldingen over behoeften",
+    "noNotifiedBody": "Elke behoefte waarover je een melding krijgt, blijft in deze lijst staan.",
+    "noParticipationsBody": "Een behoefte waaraan je hebt deelgenomen verschijnt hier zodra de auteur die afsluit.",
+    "alsoTookPart": "Ook deelgenomen: {{names}}"
   }
 }

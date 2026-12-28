@@ -205,7 +205,7 @@
       "accepted": "đã xác nhận quen nhau",
       "stack": {
         "waiting": "Đang chờ xác nhận",
-        "incoming": "Muốn kết nối",
+        "incoming": "Đang chờ bạn xác nhận",
         "accepted": "Đã xác nhận quen nhau",
         "participating": "Bạn đang tham gia",
         "closed": "Đã kết thúc",
@@ -391,7 +391,7 @@
     "cycleNone": "Chưa đánh dấu",
     "markTransfers": "Đánh dấu đã nhận",
     "markTitle": "Bạn đã nhận tiền từ ai?",
-    "markHint": "Hãy đánh dấu tất cả những người mà số tiền đã nêu đã đến. Chỉ bạn thấy dấu này; Social Organizer không thấy và không kiểm tra các khoản chuyển. Sau khi Nhu cầu đóng, số lượng dấu sẽ hiện trong hồ sơ của người tham gia.",
+    "markHint": "Hãy đánh dấu tất cả những người mà số tiền đã nêu đã đến. Chỉ bạn thấy dấu này; Social Organizer không thấy và không kiểm tra các khoản chuyển.",
     "markPick": "Chọn người bạn đã nhận từ",
     "markConfirm": "Đánh dấu · {{n}} · {{sum}}",
     "selectAll": "Tất cả · {{n}}",
@@ -420,12 +420,12 @@
     "sosAsk": "Bạn quen người tạo ngoài đời? Hãy gửi yêu cầu, và {{name}} sẽ xác nhận việc quen nhau.",
     "sosAskButton": "Gửi yêu cầu",
     "sosAskUnavailable": "Hiện chưa thể gửi yêu cầu. Bạn vẫn có thể tham gia nhu cầu này mà không cần yêu cầu.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Diễn biến",
+    "courseStarted": "Bắt đầu",
+    "courseWave": "Đợt {{n}}",
+    "coursePeople": "Số người được báo: {{n}}",
+    "chatRemove": "Xóa liên kết",
+    "chatRemoveHint": "Chỉ liên kết bị xóa. Danh sách người tham gia, diễn biến và kết quả vẫn ở đây. Đoạn chat vẫn còn trong ứng dụng nhắn tin."
   },
   "profile": {
     "phone": "Điện thoại",
@@ -625,7 +625,7 @@
     "openApp": "Mở ứng dụng",
     "signIn": "Đăng nhập",
     "ownTitle": "Đây là liên kết của bạn",
-    "ownText": "Người bạn quen sẽ vào qua liên kết này. Hãy gửi cho người bạn quen trực tiếp.",
+    "ownText": "Gửi liên kết này cho người bạn quen ngoài đời để cả hai cùng xác nhận là có quen nhau.",
     "shareOwn": "Chia sẻ liên kết",
     "sayKnown": "Chạm vào “{{action}}” để nhờ {{name}} xác nhận.",
     "loadFailedTitle": "Không mở được lời mời",
@@ -733,7 +733,7 @@
     },
     "join": {
       "title": "Bắt đầu từ một người bạn quen",
-      "lead": "Mạng lưới chỉ lớn lên qua những người quen nhau: ai đó vào bằng liên kết của bạn, và bạn xác nhận hai người quen nhau.",
+      "lead": "Mạng lưới lớn dần nhờ những người đã quen nhau. Một người mở liên kết của bạn, rồi bạn xác nhận hai người quen nhau.",
       "says": [
         "Có người mở liên kết của bạn và đăng nhập. Bạn nhận được thông báo đẩy. <b>Hai bên vẫn chưa kết nối.</b>",
         "Bạn xác nhận hai người quen nhau ngoài đời. <b>Giờ hai người chỉ cách nhau một cái bắt tay.</b>"
@@ -885,12 +885,12 @@
       "copyFailed": "Không sao chép được. Hãy chọn đoạn văn và sao chép thủ công.",
       "languages": "Ngôn ngữ của tin nhắn",
       "pageLanguage": "Ngôn ngữ của trang",
-      "inviteLabel": "Mời tham gia",
+      "inviteLabel": "Mời xác nhận quen biết",
       "explainLabel": "Trong hai câu",
       "confirmLabel": "Xác nhận lẫn nhau",
-      "invite": "Mình đã tham gia Social Organizer. Ở đó, những người quen nhau ngoài đời cùng xây một mạng lưới. Nếu ai trong nhóm mình thông báo nhu cầu vì gặp chuyện khó khăn như mất việc hoặc cần phẫu thuật gấp, người quen của người đó biết trước, rồi đến người quen của họ. Không có tiền nào đi qua ứng dụng. Tham gia qua link của mình nhé, mình sẽ xác nhận là chúng ta quen nhau: {{link}}",
+      "invite": "Mình đang dùng Social Organizer. Ở đó, những người quen nhau ngoài đời cùng xây một mạng lưới. Nếu ai trong nhóm mình thông báo nhu cầu vì gặp chuyện khó khăn như mất việc hoặc cần phẫu thuật gấp, người quen của người đó biết trước, rồi đến người quen của họ. Không có tiền nào đi qua ứng dụng. Mở liên kết này nhé, mình sẽ xác nhận là chúng ta quen nhau: {{link}}",
       "explain": "Social Organizer kết nối những người quen nhau ngoài đời. Khi ai trong chúng ta thông báo nhu cầu, mỗi người tự quyết định có tham gia hay không, từ {{min}}, và tiền, nếu có, chuyển trực tiếp giữa người với người. {{link}}",
-      "confirm": "Gửi mọi người đã tham gia: để thông báo nhu cầu, mỗi chúng ta cần 5 người quen đã xác nhận và 10 người trong mạng lưới. Liên kết trong ứng dụng chỉ dùng một lần («{{add}}» → «{{share}}»): hãy gửi cho mỗi người bạn quen một liên kết riêng. Mở các liên kết được gửi cho bạn và nhấn «{{known}}». Khi có người vào qua liên kết của bạn, hãy xác nhận họ. Lần gặp tới chúng ta làm nhanh hơn: «{{myQr}}» và «{{scan}}»."
+      "confirm": "Để thông báo nhu cầu, mỗi chúng ta cần 5 người quen đã xác nhận và 10 người trong mạng lưới. Liên kết trong ứng dụng chỉ dùng một lần («{{add}}» → «{{share}}»): hãy gửi cho mỗi người bạn quen một liên kết riêng. Mở các liên kết được gửi cho bạn và nhấn «{{known}}». Khi ai đó mở liên kết của bạn, hãy xác nhận hai người quen nhau. Lần gặp tới chúng ta làm nhanh hơn: «{{myQr}}» và «{{scan}}»."
     },
     "honest": {
       "title": "Nói thẳng với nhóm",
@@ -1007,7 +1007,7 @@
       "s3d": "Để cải thiện Ứng dụng dựa trên mẫu sử dụng đã gộp và ẩn danh.",
       "s4Title": "4. Chia sẻ dữ liệu",
       "s4lead": "Chúng tôi không bán dữ liệu cá nhân của bạn. Dữ liệu chỉ được chia sẻ với:",
-      "s4a": "<b>Người trong mạng lưới của bạn:</b> tên, ảnh và thông tin liên hệ bạn chọn cho hiện.",
+      "s4a": "<b>Người trong mạng lưới của bạn</b> thấy tên và ảnh của bạn. Người quen đã xác nhận thấy thông tin liên hệ bạn điền. Người nhận thông báo về nhu cầu của bạn cũng thấy thông tin đó khi nhu cầu còn mở. Người đăng và từng người tham gia vẫn thấy thông tin liên hệ của nhau sau khi nhu cầu đóng, trừ khi người tham gia đã rút lui.",
       "s4b": "<b>Telegram:</b> dữ liệu cần để Mini App hoạt động trong Telegram.",
       "s4c": "<b>Nhà cung cấp máy chủ:</b> máy chủ của chúng tôi xử lý dữ liệu để cung cấp dịch vụ.",
       "s5Title": "5. Lưu trữ và bảo mật dữ liệu",
@@ -1083,8 +1083,8 @@
     "view": "Xem",
     "blocked": "Các dự định đã đạt số tiền cần",
     "blockedBody": "Cách chuyển tiền do những người tham gia thỏa thuận trực tiếp trong chat. Social Organizer không tham gia vào việc này.",
-    "pendingNew": "Yêu cầu kết nối mới",
-    "pendingNewBody": "{{name}} muốn kết nối",
+    "pendingNew": "Yêu cầu xác nhận quen biết",
+    "pendingNewBody": "{{name}} nhờ bạn xác nhận hai người quen nhau",
     "pendingAccepted": "Yêu cầu được chấp nhận",
     "pendingRejected": "Yêu cầu bị từ chối",
     "pendingView": "Xem",
@@ -1124,7 +1124,7 @@
     "needed": "Cần {{amount}}",
     "peopleLine": "Người tham gia: {{count}} · tiền được chuyển trực tiếp, không qua dịch vụ",
     "joinCircle": "Hai bạn quen nhau ngoài đời? Sau khi đăng nhập, hãy gửi yêu cầu. Khi {{name}} xác nhận, hai bạn sẽ là cái bắt tay thứ 1 của nhau.",
-    "joinCircleBody": "Khi tham gia, bạn xác nhận rằng mình quen người này trực tiếp.",
+    "joinCircleBody": "Khi gửi yêu cầu, bạn xác nhận mình quen người này ngoài đời.",
     "joinNext": "Tiếp theo là đăng nhập: Apple, Google, Telegram hoặc email.",
     "openTelegram": "Mở trong Telegram",
     "closedLine": "Nhu cầu này đã đóng.",
@@ -1182,10 +1182,10 @@
     "attachFile": "Đính kèm tệp",
     "photoAlt": "ảnh",
     "file": "Tệp",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "Nhóm sẽ nhận được tin nhắn của bạn kèm liên kết đến nhu cầu này.",
+    "aboutPerson": "Nhóm sẽ nhận được tin nhắn của bạn kèm liên kết đến trang cá nhân của người này.",
+    "messageLabel": "Tin nhắn của bạn",
+    "sent": "Đã gửi tin nhắn. Nhóm sẽ đọc tin nhắn của bạn."
   },
   "ask": {
     "title": "Nhu cầu",
@@ -1243,7 +1243,7 @@
     "circleNote": "Người bạn quen trực tiếp. Một liên kết, hoặc QR khi gặp.",
     "networkNote": "Lớn lên khi người của bạn thêm người của họ.",
     "remind": "Nhắc",
-    "remindText": "Chào! Hãy thêm vài người thân vào Social Organizer, để nhiều người hơn nhận được thông báo về nhu cầu của chúng ta.",
+    "remindText": "Bạn với vài người bạn thân xác nhận trên Social Organizer là quen nhau nhé? Như vậy sẽ có thêm người biết về nhu cầu của chúng ta.",
     "later": "Để sau",
     "lonely_other": "{{names}} chưa thêm ai. Khi người của bạn đưa người của họ vào, nhiều người hơn sẽ nhận được thông báo."
   },
@@ -1280,7 +1280,7 @@
       },
       "invite": {
         "title": "Lời mời đầu tiên",
-        "text": "Nhấn “Mời” để thêm một người bạn quen ngoài đời."
+        "text": "Nhấn “Mời” để nhờ một người xác nhận hai bạn quen nhau ngoài đời."
       },
       "link": {
         "title": "Mỗi người một liên kết",
@@ -1318,7 +1318,7 @@
       },
       "add": {
         "title": "Thêm",
-        "text": "Nhấn “Thêm” để mời người quen. Họ sẽ tham gia mạng lưới qua bạn."
+        "text": "Nhấn “Thêm” để nhờ người quen xác nhận hai bạn quen nhau."
       }
     }
   },
@@ -1435,7 +1435,7 @@
     "via": "qua {{name}}",
     "nickname": "Tên trong mạng lưới",
     "nicknameHint": "Chỉ bạn thấy",
-    "contactsHidden": "Liên hệ đang ẩn",
+    "contactsHidden": "Người quen đã xác nhận và người có chung nhu cầu xem được liên hệ.",
     "noContacts": "Không có liên hệ",
     "acquainted": "Chúng tôi quen nhau",
     "acquaintedHint": "Họ sẽ nhận một yêu cầu và xác nhận là quen nhau.",
@@ -1498,15 +1498,15 @@
     "matchBody": "Đây có phải người bạn vừa lắc điện thoại cùng không?",
     "confirm": "Xác nhận",
     "notThem": "Không phải họ",
-    "alreadyConnected": "Hai bạn đã kết nối",
+    "alreadyConnected": "Hai bạn đã xác nhận quen biết trước đó",
     "close": "Đóng",
     "waiting": "Đang chờ {{name}}…",
-    "connected": "Đã kết nối",
-    "connectedBody": "Bạn và {{name}} đã kết nối.",
+    "connected": "Đã xác nhận quen biết",
+    "connectedBody": "Bạn và {{name}} đã xác nhận là có quen nhau.",
     "openProfile": "Mở hồ sơ",
-    "declined": "Kết nối đã bị từ chối.",
+    "declined": "Yêu cầu xác nhận quen biết đã bị từ chối.",
     "expired": "Hết thời gian. Hãy lắc lại.",
-    "failed": "Không thể kết nối. Hãy thử lại.",
+    "failed": "Không thể xác nhận hai bạn quen nhau. Hãy thử lại.",
     "none": "Không tìm thấy ai. Hãy lắc cùng lúc hoặc dùng mã QR.",
     "crowded": "Có nhiều người đang lắc gần đây. Hãy dùng mã QR.",
     "openQr": "Dùng mã QR",
@@ -1548,16 +1548,16 @@
       "body": "Các dự định cho nhu cầu của bạn đã đủ toàn bộ số tiền. Mở ứng dụng để xem."
     },
     "connectionNew": {
-      "title": "Yêu cầu kết nối mới",
-      "body": "Có người muốn kết nối với bạn. Hãy mở ứng dụng để trả lời."
+      "title": "Yêu cầu xác nhận quen biết",
+      "body": "Có người nhờ bạn xác nhận hai người quen nhau ngoài đời. Mở ứng dụng để trả lời."
     },
     "connectionAccepted": {
       "title": "Yêu cầu đã được chấp nhận",
-      "body": "Yêu cầu kết nối của bạn đã được chấp nhận."
+      "body": "Người kia đã xác nhận hai bạn quen nhau."
     },
     "connectionDeclined": {
       "title": "Yêu cầu đã bị từ chối",
-      "body": "Yêu cầu kết nối của bạn đã bị từ chối."
+      "body": "Người kia đã từ chối yêu cầu xác nhận quen biết của bạn."
     },
     "networkMemberLeft": {
       "title": "Có người rời mạng lưới",
@@ -1609,15 +1609,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Thông báo đã nhận",
+    "participations": "Số lần tham gia",
+    "notifiedTab": "Thông báo: {{n}}",
+    "participationsTab": "Lần tham gia: {{n}}",
+    "opened": "Đã mở",
+    "notOpened": "Chưa mở",
+    "noNotified": "Chưa có thông báo về nhu cầu",
+    "noNotifiedBody": "Mọi nhu cầu bạn nhận được thông báo đều được lưu trong danh sách này.",
+    "noParticipationsBody": "Nhu cầu bạn đã tham gia sẽ hiện ở đây khi người đăng đóng nhu cầu đó.",
+    "alsoTookPart": "Cùng tham gia: {{names}}"
   }
 }

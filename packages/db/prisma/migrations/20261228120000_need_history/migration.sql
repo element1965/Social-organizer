@@ -34,14 +34,15 @@ ALTER TABLE "collection_cycles" ADD CONSTRAINT "collection_cycles_collectionId_f
 
 CREATE INDEX "notifications_status_type_expiresAt_idx" ON "notifications"("status", "type", "expiresAt");
 
--- Entries whose status shows a real reaction: the same condition as recordSent in notify-routing.service.ts.
--- READ on a closed Need with the closing time as its own means that the closing marked it, not the person.
+-- Entries whose status shows a real reaction.
+-- READ on a closed Need counts only when it is older than the closing: closing marks the unread entries itself, until
+-- 22 November 2026 with a time a moment later than its own.
 -- An active Participation counts for the request entries only: a closing notice is not opened by having taken part.
--- Safe to run again.
+-- Run this statement once more by hand when the new API is up: reactions through the old one leave the column empty.
 UPDATE "notifications" n
 SET "openedAt" = CASE
   WHEN n."status" IN ('DISMISSED', 'RESPONDED')
-    OR (n."status" = 'READ' AND (c."status" NOT IN ('CLOSED', 'CANCELLED') OR n."updatedAt" <> c."updatedAt"))
+    OR (n."status" = 'READ' AND (c."status" NOT IN ('CLOSED', 'CANCELLED') OR n."updatedAt" < COALESCE(c."closedAt", c."updatedAt")))
     THEN n."updatedAt"
   ELSE GREATEST(n."createdAt", (
     SELECT min(o."createdAt") FROM "obligations" o
@@ -52,7 +53,7 @@ FROM "collections" c
 WHERE c."id" = n."collectionId" AND n."openedAt" IS NULL
   AND (
     n."status" IN ('DISMISSED', 'RESPONDED')
-    OR (n."status" = 'READ' AND (c."status" NOT IN ('CLOSED', 'CANCELLED') OR n."updatedAt" <> c."updatedAt"))
+    OR (n."status" = 'READ' AND (c."status" NOT IN ('CLOSED', 'CANCELLED') OR n."updatedAt" < COALESCE(c."closedAt", c."updatedAt")))
     OR (n."type" IN ('NEW_COLLECTION', 'RE_NOTIFY', 'SPECIAL_AUTHOR', 'SPECIAL_DEVELOPER') AND EXISTS (
       SELECT 1 FROM "obligations" o
       WHERE o."collectionId" = n."collectionId" AND o."userId" = n."userId" AND o."unsubscribedAt" IS NULL
@@ -60,5 +61,6 @@ WHERE c."id" = n."collectionId" AND n."openedAt" IS NULL
   );
 
 -- Request entries of a closed Need used to be deleted after a week, so its waves can no longer be counted.
--- Written in SQL on purpose: "updatedAt" stays as it is.
+-- Written in SQL on purpose: "updatedAt" stays as it is. To be repeated once right after the deploy for Needs closed by
+-- the old API in between, and never later: the new API leaves the column empty, and its Needs have all their entries.
 UPDATE "collections" SET "wavesIncomplete" = true WHERE "status" IN ('CLOSED', 'CANCELLED') AND "wavesIncomplete" IS NULL;

@@ -211,7 +211,7 @@
       "accepted": "confirmou que vocês se conhecem",
       "stack": {
         "waiting": "Aguardando confirmação",
-        "incoming": "Querem se conectar com você",
+        "incoming": "Pedem sua confirmação",
         "accepted": "Relações confirmadas",
         "participating": "Você participa",
         "closed": "Concluídas",
@@ -401,7 +401,7 @@
     "cycleNone": "Sem marcações",
     "markTransfers": "Marcar o recebido",
     "markTitle": "De quem você já recebeu dinheiro?",
-    "markHint": "Marque todos de quem o valor indicado já chegou. Só você vê a marca em si; o Social Organizer não vê nem verifica transferências. Depois do encerramento da Necessidade, o número de marcas aparece no perfil do participante.",
+    "markHint": "Marque todos de quem o valor indicado já chegou. Só você vê a marca em si; o Social Organizer não vê nem verifica transferências.",
     "markPick": "Escolha de quem recebeu",
     "markConfirm": "Marcar · {{n}} · {{sum}}",
     "selectAll": "Todos · {{n}}",
@@ -430,12 +430,12 @@
     "sosAsk": "Conhece o autor pessoalmente? Envie um pedido, e {{name}} confirma que vocês se conhecem.",
     "sosAskButton": "Enviar pedido",
     "sosAskUnavailable": "Agora não é possível enviar um pedido. Você pode participar da necessidade sem ele.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Como foi",
+    "courseStarted": "Início",
+    "courseWave": "Etapa {{n}}",
+    "coursePeople": "Pessoas avisadas: {{n}}",
+    "chatRemove": "Remover link",
+    "chatRemoveHint": "Só o link será removido. A lista de participantes, o histórico e o resultado ficam aqui. O chat continua no aplicativo de mensagens."
   },
   "profile": {
     "phone": "Telefone",
@@ -635,7 +635,7 @@
     "openApp": "Abrir o aplicativo",
     "signIn": "Entrar",
     "ownTitle": "Este é o seu link",
-    "ownText": "Pessoas que você conhece entram por ele. Envie para alguém que você conhece pessoalmente.",
+    "ownText": "Envie o link a alguém que você conhece pessoalmente para que os dois possam confirmar que se conhecem.",
     "shareOwn": "Compartilhar o link",
     "sayKnown": "Toque em “{{action}}” para pedir a confirmação de {{name}}.",
     "loadFailedTitle": "Não foi possível abrir o convite",
@@ -747,7 +747,7 @@
     },
     "join": {
       "title": "Tudo começa com uma pessoa que você conhece",
-      "lead": "A rede só cresce por meio de pessoas que se conhecem: alguém entra pelo seu link, e você confirma que se conhecem.",
+      "lead": "A rede cresce por meio de pessoas que já se conhecem. Alguém abre seu link e você confirma que vocês se conhecem.",
       "says": [
         "Alguém abre seu link e entra no aplicativo. Você recebe uma notificação push. <b>A conexão ainda não foi feita.</b>",
         "Você confirma que se conhecem pessoalmente. <b>Agora só um aperto de mão separa vocês.</b>"
@@ -902,9 +902,9 @@
       "inviteLabel": "Convidar",
       "explainLabel": "Em duas frases",
       "confirmLabel": "Confirmar que vocês se conhecem",
-      "invite": "Entrei no Social Organizer. Lá, pessoas que se conhecem pessoalmente constroem uma rede. Se alguém do grupo informar uma necessidade por um aperto sério, como perder o emprego ou precisar de uma cirurgia urgente, as pessoas que conhecem quem informou a necessidade ficam sabendo primeiro, e depois os contatos delas. Nenhum dinheiro passa pelo app. Entre pelo meu link, e eu confirmo que a gente se conhece: {{link}}",
+      "invite": "Uso o Social Organizer. Lá, pessoas que se conhecem pessoalmente constroem uma rede. Se alguém do grupo informar uma necessidade por um aperto sério, como perder o emprego ou precisar de uma cirurgia urgente, as pessoas que conhecem quem informou a necessidade ficam sabendo primeiro, e depois os contatos delas. Nenhum dinheiro passa pelo app. Abra meu link e eu confirmo que a gente se conhece: {{link}}",
       "explain": "O Social Organizer reúne pessoas que se conhecem pessoalmente. Quando alguém do grupo informa uma necessidade, participar é uma escolha pessoal, a partir de {{min}}. O dinheiro, se houver, passa direto entre as pessoas. {{link}}",
-      "confirm": "Para todos que já entraram: para informar uma necessidade, cada um de nós precisa de 5 relações confirmadas e 10 pessoas na rede. Os links no aplicativo são de uso único («{{add}}» → «{{share}}»): envie a cada pessoa que você conhece um link só para ela. Abra os links que receber e toque em «{{known}}». Quando alguém chegar pelo seu link, confirme. No próximo encontro fazemos isso mais rápido: «{{myQr}}» e «{{scan}}»."
+      "confirm": "Para informar uma necessidade, cada um de nós precisa de 5 relações confirmadas e 10 pessoas na rede. Os links no aplicativo são de uso único («{{add}}» → «{{share}}»): envie a cada pessoa que você conhece um link só para ela. Abra os links que receber e toque em «{{known}}». Quando alguém abrir seu link, confirme que vocês se conhecem. No próximo encontro fazemos isso mais rápido: «{{myQr}}» e «{{scan}}»."
     },
     "honest": {
       "title": "Diga ao grupo com franqueza",
@@ -1021,7 +1021,7 @@
       "s3d": "Para melhorar o aplicativo com base em padrões de uso agregados e anonimizados.",
       "s4Title": "4. Compartilhamento de dados",
       "s4lead": "Não vendemos seus dados pessoais. Seus dados são compartilhados apenas com:",
-      "s4a": "<b>Pessoas da sua rede:</b> seu nome, foto e contatos que você escolhe deixar visíveis.",
+      "s4a": "<b>As pessoas da sua rede</b> veem seu nome e sua foto. Seus conhecidos confirmados veem os contatos que você informa. Quem recebe uma notificação da sua necessidade também os vê enquanto ela estiver aberta. O autor e cada participante veem os contatos um do outro mesmo após o encerramento, a menos que o participante tenha retirado sua participação.",
       "s4b": "<b>Telegram:</b> dados necessários para o miniaplicativo funcionar dentro do Telegram.",
       "s4c": "<b>Provedores de hospedagem:</b> nossos servidores processam seus dados para entregar o serviço.",
       "s5Title": "5. Armazenamento e segurança",
@@ -1097,8 +1097,8 @@
     "view": "Ver",
     "blocked": "As intenções atingiram o valor necessário",
     "blockedBody": "Como entregar o dinheiro, os participantes combinam diretamente no chat. O Social Organizer não participa disso.",
-    "pendingNew": "Nova solicitação de conexão",
-    "pendingNewBody": "{{name}} quer se conectar",
+    "pendingNew": "Pedido para confirmar que vocês se conhecem",
+    "pendingNewBody": "{{name}} pede que você confirme que vocês se conhecem",
     "pendingAccepted": "Solicitação aceita",
     "pendingRejected": "Solicitação rejeitada",
     "pendingView": "Ver",
@@ -1138,7 +1138,7 @@
     "needed": "{{amount}} necessário",
     "peopleLine": "Participantes: {{count}} · o dinheiro é entregue diretamente, não pelo serviço",
     "joinCircle": "Vocês se conhecem pessoalmente? Depois de entrar, envie um pedido. Quando {{name}} confirmar, vocês serão o 1.º aperto de mão um do outro.",
-    "joinCircleBody": "Ao entrar, você confirma que conhece esta pessoa pessoalmente.",
+    "joinCircleBody": "Ao enviar o pedido, você confirma que conhece essa pessoa pessoalmente.",
     "joinNext": "Depois é a entrada: Apple, Google, Telegram ou e-mail.",
     "openTelegram": "Abrir no Telegram",
     "closedLine": "Esta necessidade está encerrada.",
@@ -1196,10 +1196,10 @@
     "attachFile": "Anexar arquivo",
     "photoAlt": "foto",
     "file": "Arquivo",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "A equipe receberá sua mensagem com um link para esta necessidade.",
+    "aboutPerson": "A equipe receberá sua mensagem com um link para o perfil desta pessoa.",
+    "messageLabel": "Sua mensagem",
+    "sent": "Mensagem enviada. A equipe vai ler sua mensagem."
   },
   "ask": {
     "title": "Necessidade",
@@ -1261,7 +1261,7 @@
     "circleNote": "Pessoas que você conhece pessoalmente. Um link, ou o QR quando se encontrarem.",
     "networkNote": "Cresce quando as suas pessoas adicionam as delas.",
     "remind": "Lembrar",
-    "remindText": "Oi! Adicione algumas pessoas próximas no Social Organizer, para que mais gente receba nossas mensagens sobre necessidades.",
+    "remindText": "Oi, você e uns dois amigos próximos podem confirmar no Social Organizer que se conhecem? Assim mais gente fica sabendo das nossas necessidades.",
     "later": "Depois",
     "lonely_many": "{{names}} ainda não adicionaram ninguém. Quando as pessoas do seu círculo trouxerem as delas, mais gente recebe a mensagem.",
     "lonely_one": "{{names}} ainda não adicionou ninguém. Quando as pessoas do seu círculo trouxerem as delas, mais gente recebe a mensagem.",
@@ -1300,7 +1300,7 @@
       },
       "invite": {
         "title": "Seu primeiro convite",
-        "text": "Toque em “Convidar” para adicionar alguém que você conhece pessoalmente."
+        "text": "Toque em “Convidar” para pedir a alguém que confirme que vocês se conhecem pessoalmente."
       },
       "link": {
         "title": "Um link por pessoa",
@@ -1338,7 +1338,7 @@
       },
       "add": {
         "title": "Adicionar",
-        "text": "Toque em “Adicionar” para convidar quem você conhece. Essas pessoas entram na rede por meio de você."
+        "text": "Toque em “Adicionar” e peça aos seus conhecidos que confirmem que vocês se conhecem."
       }
     }
   },
@@ -1465,7 +1465,7 @@
     "via": "via {{name}}",
     "nickname": "Nome na rede",
     "nicknameHint": "Só você vê isto",
-    "contactsHidden": "Os contatos estão ocultos",
+    "contactsHidden": "Contatos visíveis a conhecidos confirmados ou por necessidade comum.",
     "noContacts": "Sem contatos",
     "acquainted": "Conhecemo-nos",
     "acquaintedHint": "A pessoa vai receber um pedido e confirmar que vocês se conhecem.",
@@ -1528,15 +1528,15 @@
     "matchBody": "É a pessoa com quem você agitou o telefone?",
     "confirm": "Confirmar",
     "notThem": "Não é essa pessoa",
-    "alreadyConnected": "Vocês já estão conectados",
+    "alreadyConnected": "Vocês já confirmaram que se conhecem",
     "close": "Fechar",
     "waiting": "Aguardando {{name}}…",
-    "connected": "Vocês estão conectados",
-    "connectedBody": "Você e {{name}} agora estão conectados.",
+    "connected": "Confirmação de ambos",
+    "connectedBody": "Você e {{name}} confirmaram que se conhecem.",
     "openProfile": "Abrir perfil",
-    "declined": "A conexão foi recusada.",
+    "declined": "O pedido de confirmação foi recusado.",
     "expired": "O tempo acabou. Agite de novo.",
-    "failed": "Não foi possível conectar. Tente novamente.",
+    "failed": "Não foi possível confirmar que vocês se conhecem. Tente novamente.",
     "none": "Ninguém encontrado. Agitem juntos ao mesmo tempo ou usem o código QR.",
     "crowded": "Várias pessoas estão agitando por perto. Use o código QR.",
     "openQr": "Usar código QR",
@@ -1578,16 +1578,16 @@
       "body": "As intenções na sua necessidade cobrem o valor inteiro. Abra o aplicativo para ver."
     },
     "connectionNew": {
-      "title": "Nova solicitação de conexão",
-      "body": "Alguém quer se conectar com você. Abra o aplicativo para responder."
+      "title": "Pedido para confirmar que vocês se conhecem",
+      "body": "Alguém pediu que você confirme que vocês se conhecem pessoalmente. Abra o aplicativo para responder."
     },
     "connectionAccepted": {
       "title": "Solicitação aceita",
-      "body": "Sua solicitação de conexão foi aceita."
+      "body": "A outra pessoa confirmou que vocês se conhecem."
     },
     "connectionDeclined": {
       "title": "Solicitação recusada",
-      "body": "Sua solicitação de conexão foi recusada."
+      "body": "A outra pessoa recusou seu pedido de confirmação."
     },
     "networkMemberLeft": {
       "title": "Alguém saiu da rede",
@@ -1641,15 +1641,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Notificações recebidas",
+    "participations": "Participações",
+    "notifiedTab": "Notificações: {{n}}",
+    "participationsTab": "Participações: {{n}}",
+    "opened": "Aberta",
+    "notOpened": "Não aberta",
+    "noNotified": "Ainda não há notificações de necessidades",
+    "noNotifiedBody": "Toda necessidade sobre a qual você receber uma notificação ficará nesta lista.",
+    "noParticipationsBody": "Se você participou de uma necessidade, ela aparecerá aqui quando o autor a encerrar.",
+    "alsoTookPart": "Também participaram: {{names}}"
   }
 }

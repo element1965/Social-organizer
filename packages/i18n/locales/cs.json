@@ -214,7 +214,7 @@
       "accepted": "známost potvrzena",
       "stack": {
         "waiting": "Čekáme na potvrzení",
-        "incoming": "Chtějí se propojit",
+        "incoming": "Žádají o potvrzení známosti",
         "accepted": "Známosti potvrzeny",
         "participating": "Účastníte se",
         "closed": "Uzavřené",
@@ -406,7 +406,7 @@
     "cycleNone": "Bez označení",
     "markTransfers": "Označit přijaté",
     "markTitle": "Od koho jste už peníze přijali?",
-    "markHint": "Označte všechny, od kterých už uvedená částka dorazila. Samotnou značku vidíte jen vy; Social Organizer převody nevidí ani neověřuje. Po uzavření potřeby se počet značek objeví v profilu účastníka.",
+    "markHint": "Označte všechny, od kterých už uvedená částka dorazila. Samotnou značku vidíte jen vy; Social Organizer převody nevidí ani neověřuje.",
     "markPick": "Vyberte, od koho jste přijali",
     "markConfirm": "Označit · {{n}} · {{sum}}",
     "selectAll": "Všichni · {{n}}",
@@ -435,12 +435,12 @@
     "sosAsk": "Znáte autora osobně? Pošlete žádost a {{name}} známost potvrdí.",
     "sosAskButton": "Poslat žádost",
     "sosAskUnavailable": "Žádost teď poslat nelze. Do potřeby se můžete zapojit i bez ní.",
-    "courseTitle": "[TODO] How it went",
-    "courseStarted": "[TODO] Started",
-    "courseWave": "[TODO] Wave {{n}}",
-    "coursePeople": "[TODO] People told: {{n}}",
-    "chatRemove": "[TODO] Remove the link",
-    "chatRemoveHint": "[TODO] The participants, the course and the result stay as they are. The chat itself stays in your messenger."
+    "courseTitle": "Jak to probíhalo",
+    "courseStarted": "Začátek",
+    "courseWave": "Vlna {{n}}",
+    "coursePeople": "Počet upozorněných: {{n}}",
+    "chatRemove": "Odstranit odkaz",
+    "chatRemoveHint": "Odstraní se jen odkaz. Seznam účastníků, průběh i výsledek tu zůstanou. Samotný chat zůstane v messengeru."
   },
   "profile": {
     "phone": "Telefon",
@@ -640,7 +640,7 @@
     "openApp": "Otevřít aplikaci",
     "signIn": "Přihlásit se",
     "ownTitle": "Tohle je váš odkaz",
-    "ownText": "Přes něj k vám přijdou lidé, které znáte. Pošlete ho někomu, koho znáte osobně.",
+    "ownText": "Pošlete odkaz někomu, koho znáte osobně, abyste oba mohli potvrdit, že se znáte.",
     "shareOwn": "Sdílet odkaz",
     "sayKnown": "Klepněte na „{{action}}“ a požádejte {{name}} o potvrzení.",
     "loadFailedTitle": "Pozvánku se nepodařilo otevřít",
@@ -754,7 +754,7 @@
     },
     "join": {
       "title": "Začíná to člověkem, kterého znáte",
-      "lead": "Síť roste jen přes lidi, kteří se znají: někdo se připojí přes váš odkaz a vy známost potvrdíte.",
+      "lead": "Síť roste díky lidem, kteří se už znají. Někdo otevře váš odkaz a vy potvrdíte, že se znáte.",
       "says": [
         "Někdo otevře váš odkaz a přihlásí se. Přijde vám push oznámení. <b>Spojení zatím nevzniklo.</b>",
         "Potvrdíte, že se osobně znáte. <b>Teď vás dělí jedno podání ruky.</b>"
@@ -909,9 +909,9 @@
       "inviteLabel": "Pozvánka",
       "explainLabel": "Ve dvou větách",
       "confirmLabel": "Potvrďte se navzájem",
-      "invite": "Jsem teď v Social Organizer. Lidé, kteří se znají osobně, tam staví síť. Když někdo z nás oznámí potřebu kvůli vážným potížím, třeba ztrátě práce nebo urgentní operaci, dozvědí se o ní nejdřív lidé, kteří danou osobu znají, pak jejich známí. Přes aplikaci nejdou žádné peníze. Přidej se přes můj odkaz a já potvrdím, že se známe: {{link}}",
+      "invite": "Jsem teď v Social Organizer. Lidé, kteří se znají osobně, tam staví síť. Když někdo z nás oznámí potřebu kvůli vážným potížím, třeba ztrátě práce nebo urgentní operaci, dozvědí se o ní nejdřív lidé, kteří danou osobu znají, pak jejich známí. Přes aplikaci nejdou žádné peníze. Otevři můj odkaz a já potvrdím, že se známe: {{link}}",
       "explain": "Social Organizer spojuje lidi, kteří se znají osobně. Když někdo z nás oznámí potřebu, účast je osobní rozhodnutí a zapojit se dá od {{min}}. Peníze, pokud vůbec, jdou přímo mezi lidmi. {{link}}",
-      "confirm": "Všem, kdo už jsou v síti: abychom mohli oznámit potřebu, potřebuje každý z nás 5 potvrzených známostí a 10 lidí v síti. Odkazy v aplikaci jsou jednorázové („{{add}}“ → „{{share}}“): každému, koho znáte osobně, pošlete jeho vlastní odkaz. Otevírejte odkazy, které přišly vám, a klepejte na „{{known}}“. Potvrzujte známost s těmi, kdo přišli přes váš odkaz. Na příštím setkání to zvládneme rychleji: „{{myQr}}“ a „{{scan}}“."
+      "confirm": "Abychom mohli oznámit potřebu, potřebuje každý z nás 5 potvrzených známostí a 10 lidí v síti. Odkazy v aplikaci jsou jednorázové („{{add}}“ → „{{share}}“): každému, koho znáte osobně, pošlete jeho vlastní odkaz. Otevírejte odkazy, které přišly vám, a klepejte na „{{known}}“. Potvrzujte známost s těmi, kdo přišli přes váš odkaz. Na příštím setkání to zvládneme rychleji: „{{myQr}}“ a „{{scan}}“."
     },
     "honest": {
       "title": "Řekněte skupině na rovinu",
@@ -1028,7 +1028,7 @@
       "s3d": "Abychom aplikaci zlepšovali podle souhrnných, anonymizovaných způsobů používání.",
       "s4Title": "4. Sdílení údajů",
       "s4lead": "Vaše osobní údaje neprodáváme. Sdílíme je jen s:",
-      "s4a": "<b>Lidmi z vaší sítě:</b> jméno, fotku a kontakty, které jste se rozhodli ukázat.",
+      "s4a": "<b>Lidé ve vaší síti</b> vidí vaše jméno a fotku. Potvrzení známí vidí i kontakty, které uvedete. Dokud je vaše potřeba otevřená, vidí je také ti, kteří o ní dostali oznámení. Autor a každý účastník navzájem vidí své kontakty i po uzavření potřeby, pokud účastník svou účast nezrušil.",
       "s4b": "<b>Telegramem:</b> údaje, bez kterých mini-aplikace v Telegramu nefunguje.",
       "s4c": "<b>Poskytovateli hostingu:</b> naše servery údaje zpracovávají, aby služba fungovala.",
       "s5Title": "5. Ukládání a zabezpečení",
@@ -1104,8 +1104,8 @@
     "view": "Zobrazit",
     "blocked": "Záměry dosáhly potřebné částky",
     "blockedBody": "Jak peníze předat, domlouvají účastníci přímo v chatu. Social Organizer se na tom nepodílí.",
-    "pendingNew": "Nová žádost o připojení",
-    "pendingNewBody": "{{name}} se chce připojit",
+    "pendingNew": "Nová žádost o potvrzení známosti",
+    "pendingNewBody": "{{name}} vás žádá o potvrzení, že se znáte",
     "pendingAccepted": "Žádost přijata",
     "pendingRejected": "Žádost odmítnuta",
     "pendingView": "Zobrazit",
@@ -1145,7 +1145,7 @@
     "needed": "Potřeba {{amount}}",
     "peopleLine": "Účastníci: {{count}} · peníze se předávají přímo, ne přes službu",
     "joinCircle": "Znáte se osobně? Po přihlášení pošlete žádost. Až ji {{name}} potvrdí, budete si navzájem 1. podáním ruky.",
-    "joinCircleBody": "Připojením potvrzujete, že tohoto člověka znáte osobně.",
+    "joinCircleBody": "Odesláním žádosti potvrzujete, že tohoto člověka znáte osobně.",
     "joinNext": "Dál je přihlášení: Apple, Google, Telegram nebo e-mail.",
     "openTelegram": "Otevřít v Telegramu",
     "closedLine": "Tato potřeba je uzavřená.",
@@ -1203,10 +1203,10 @@
     "attachFile": "Připojit soubor",
     "photoAlt": "fotka",
     "file": "Soubor",
-    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
-    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
-    "messageLabel": "[TODO] Your message",
-    "sent": "[TODO] Sent. The team will read it."
+    "aboutNeed": "Tým dostane vaši zprávu s odkazem na tuto potřebu.",
+    "aboutPerson": "Tým dostane vaši zprávu s odkazem na profil tohoto člověka.",
+    "messageLabel": "Vaše zpráva",
+    "sent": "Zpráva byla odeslána. Tým si ji přečte."
   },
   "ask": {
     "title": "Potřeba",
@@ -1270,7 +1270,7 @@
     "circleNote": "Lidé, které znáte osobně. Odkaz, nebo QR při setkání.",
     "networkNote": "Roste, když vaši lidé přidávají své.",
     "remind": "Připomenout",
-    "remindText": "Ahoj! Přidejte do Social Organizer pár blízkých lidí, ať naše oznámení o potřebách dostane víc lidí.",
+    "remindText": "Ahoj, můžete si v Social Organizer ještě s pár blízkými potvrdit, že se znáte? O našich potřebách se tak dozví víc lidí.",
     "later": "Později",
     "lonely_few": "{{names}} zatím nikoho nepřidali. Až vaši lidé přivedou své, oznámení dostane víc lidí.",
     "lonely_many": "Zatím bez svých lidí: {{names}}. Až vaši lidé přivedou své, oznámení dostane víc lidí.",
@@ -1310,7 +1310,7 @@
       },
       "invite": {
         "title": "První pozvánka",
-        "text": "Klepněte na „Pozvat“ a přidejte někoho, koho osobně znáte."
+        "text": "Klepněte na „Pozvat“ a požádejte někoho o potvrzení, že se znáte osobně."
       },
       "link": {
         "title": "Jeden odkaz na osobu",
@@ -1348,7 +1348,7 @@
       },
       "add": {
         "title": "Přidat",
-        "text": "Klepněte na „Přidat“ a pozvěte své známé. Přes vás se připojí k síti."
+        "text": "Klepněte na „Přidat“ a požádejte své známé o potvrzení, že se znáte."
       }
     }
   },
@@ -1480,7 +1480,7 @@
     "via": "přes {{name}}",
     "nickname": "Jméno v síti",
     "nicknameHint": "Vidíte to jen vy",
-    "contactsHidden": "Kontakty jsou skryté",
+    "contactsHidden": "Kontakty vidí potvrzení známí a lidé, které spojuje potřeba.",
     "noContacts": "Žádné kontakty",
     "acquainted": "Známe se",
     "acquaintedHint": "Dostane žádost a potvrdí, že se znáte.",
@@ -1543,15 +1543,15 @@
     "matchBody": "Je to osoba, se kterou jste protřepali telefon?",
     "confirm": "Potvrdit",
     "notThem": "To není ona",
-    "alreadyConnected": "Už jste propojeni",
+    "alreadyConnected": "Už jste potvrdili, že se znáte",
     "close": "Zavřít",
     "waiting": "Čekáme na {{name}}…",
-    "connected": "Jste propojeni",
-    "connectedBody": "Vy a {{name}} jste nyní propojeni.",
+    "connected": "Známost potvrzena",
+    "connectedBody": "Vy i {{name}} jste potvrdili, že se znáte.",
     "openProfile": "Otevřít profil",
-    "declined": "Spojení bylo odmítnuto.",
+    "declined": "Žádost o potvrzení známosti byla odmítnuta.",
     "expired": "Čas vypršel. Protřepte znovu.",
-    "failed": "Spojení se nepodařilo. Zkuste to znovu.",
+    "failed": "Nepodařilo se potvrdit, že se znáte. Zkuste to znovu.",
     "none": "Nikdo nenalezen. Protřepte ve stejnou chvíli nebo použijte QR kód.",
     "crowded": "Poblíž protřepává telefon více lidí. Použijte QR kód.",
     "openQr": "Použít QR kód",
@@ -1593,16 +1593,16 @@
       "body": "Záměry u vaší potřeby pokrývají celou částku. Otevřete aplikaci a podívejte se."
     },
     "connectionNew": {
-      "title": "Nová žádost o propojení",
-      "body": "Někdo se s vámi chce propojit. Otevřete aplikaci a odpovězte."
+      "title": "Nová žádost o potvrzení známosti",
+      "body": "Někdo vás žádá o potvrzení, že se znáte osobně. Otevřete aplikaci a odpovězte."
     },
     "connectionAccepted": {
       "title": "Žádost přijata",
-      "body": "Vaše žádost o propojení byla přijata."
+      "body": "Druhá osoba potvrdila, že se znáte."
     },
     "connectionDeclined": {
       "title": "Žádost zamítnuta",
-      "body": "Vaše žádost o propojení byla zamítnuta."
+      "body": "Druhá osoba odmítla žádost o potvrzení známosti."
     },
     "networkMemberLeft": {
       "title": "Někdo opustil síť",
@@ -1657,15 +1657,15 @@
     }
   },
   "history": {
-    "notified": "[TODO] Notifications received",
-    "participations": "[TODO] Participations",
-    "notifiedTab": "[TODO] Notifications: {{n}}",
-    "participationsTab": "[TODO] Participations: {{n}}",
-    "opened": "[TODO] Opened",
-    "notOpened": "[TODO] Not opened",
-    "noNotified": "[TODO] No notifications about Needs yet",
-    "noNotifiedBody": "[TODO] Every Need you are told about stays in this list.",
-    "noParticipationsBody": "[TODO] A Need you took part in appears here when its author closes it.",
-    "alsoTookPart": "[TODO] Also took part: {{names}}"
+    "notified": "Přijatá oznámení",
+    "participations": "Účast",
+    "notifiedTab": "Oznámení: {{n}}",
+    "participationsTab": "Účast: {{n}}",
+    "opened": "Otevřeno",
+    "notOpened": "Neotevřeno",
+    "noNotified": "Zatím žádná oznámení o potřebách",
+    "noNotifiedBody": "V seznamu zůstává každá potřeba, na kterou vás upozorníme.",
+    "noParticipationsBody": "Potřeba, které jste se účastnili, se tu objeví, až ji autor uzavře.",
+    "alsoTookPart": "Další účastníci: {{names}}"
   }
 }
