@@ -1,5 +1,4 @@
 import type { PrismaClient } from '@so/db';
-import { ADMIN_BLOCK_REASONS } from '../config/ask.js';
 
 /**
  * What one viewer may see of a Need (SEC-6).
@@ -7,17 +6,14 @@ import { ADMIN_BLOCK_REASONS } from '../config/ask.js';
  * - Any other signed-in viewer (a link, a notice, a declined Participation) sees who takes part, without
  *   amounts; the total, the goal and the number of participants are on the Need itself.
  * - The participants' chat link goes to the author, and to a participant only while the page would offer the
- *   chat (CollectionPage.tsx): not on a closed or held Need, and not while a renewed cycle waits for the
+ *   chat (CollectionPage.tsx): not on a closed Need, and not while a renewed cycle waits for the
  *   person's confirmation. The same rule is used wherever a Need travels with its chat link.
  */
-
-const ADMIN_REASONS: ReadonlySet<string> = new Set(ADMIN_BLOCK_REASONS);
 
 /** The Need fields the chat rule reads. */
 export interface ChatGate {
   creatorId: string;
   status: string;
-  blockReason: string | null;
   type: string;
   cycleNumber: number;
   currentCycleStart: Date | null;
@@ -42,13 +38,8 @@ export function needsCycleConfirmation(
   participation: { createdAt: Date } | undefined,
   acknowledged: boolean,
 ): boolean {
-  return c.status === 'ACTIVE' && !isHeld(c) && !!participation
+  return c.status === 'ACTIVE' && !!participation
     && cycleConfirmation(c, participation, acknowledged) === false;
-}
-
-/** Paused by an admin or by the circle (CollectionPage `held`). */
-export function isHeld(c: Pick<ChatGate, 'status' | 'blockReason'>): boolean {
-  return c.blockReason === 'COMMUNITY' || (c.status === 'BLOCKED' && c.blockReason != null && ADMIN_REASONS.has(c.blockReason));
 }
 
 export function isClosed(c: Pick<ChatGate, 'status'>): boolean {
@@ -67,7 +58,7 @@ export function chatLinkFor(
   confirmedCycle: boolean,
 ): string | null {
   if (c.creatorId === viewerId) return c.chatLink;
-  if (!own || isClosed(c) || isHeld(c)) return null;
+  if (!own || isClosed(c)) return null;
   if (needsCycleConfirmation(c, own, confirmedCycle)) return null;
   return c.chatLink;
 }

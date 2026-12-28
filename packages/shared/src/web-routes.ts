@@ -54,7 +54,6 @@ export const WEB_ROUTES = {
 
 export const DEV_WEB_ROUTES = {
   DEV_UI: '/dev/ui',
-  DEV_MODERATION: '/dev/moderation',
 } as const;
 
 // The production build has no sample Need at this reserved development URL.

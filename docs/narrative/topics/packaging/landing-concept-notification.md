@@ -50,7 +50,7 @@ comes first (hero and scene 1), as the inspirer requires.
 | You | watches | the wave starts from you | «Завтра на месте Марии можете оказаться вы.» Сеть собирают заранее |
 
 Then real app screens, how to start, an **Experiment** block for partners (facts: 4.57 handshakes,
-working open app with the live count, no judges or ratings and the circle review on complaints;
+working open app with the live count, no judges or ratings;
 hypothesis: growth sustains itself if each new person adds more than one new person on average, which the
 experiment is to test; what to measure, with the Zenodo report; a 30-person community model with one slider; four ways to join:
 community, telling others, research or code, donors and partners writing to the team; the «Дальше» line), and the FAQ with its denials.

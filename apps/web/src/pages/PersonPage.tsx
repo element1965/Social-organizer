@@ -29,6 +29,7 @@ import { ErrorState } from '../components/errors/ErrorState';
 import { AlertGlyph } from '../components/onboarding/states';
 import { ActionError } from '../components/errors/ActionError';
 import { instagramHandle, isMobileUa } from '../components/profile/openExternal';
+import { SupportEntry } from '../components/support/SupportEntry';
 import { QueryState } from '../components/profile/QueryState';
 import { useSmartBack } from '../components/profile/useSmartBack';
 
@@ -324,7 +325,7 @@ function PersonScreen() {
           >
             {t('person.openNeed')}
           </Button>
-          {ask.status === 'BLOCKED' ? <p className="mt-2 text-label font-semibold text-ink-muted">{t('profile.paused')}</p> : null}
+          {ask.status === 'BLOCKED' ? <p className="mt-2 text-label font-semibold text-ink-muted">{t('collection.goalReached')}</p> : null}
         </Card>
       ))}
 
@@ -488,6 +489,8 @@ function PersonScreen() {
           <ActionError error={mute.error ?? unmute.error} />
         </>
       ) : null}
+
+      {deleted ? null : <SupportEntry about={{ kind: 'person', id }} />}
     </Screen>
   );
 }

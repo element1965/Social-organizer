@@ -66,9 +66,7 @@ The [Prisma schema](../packages/db/prisma/schema.prisma) defines 41 models.
 | Connection | Connection between users (userAId < userBId) with optional nicknames (nicknameByA, nicknameByB) and `source`: how the two met in the app (personal link, live QR, shake, a Need page, a direct request, a suggestion, the bot; `CONNECTION_SOURCES` in `@so/shared`). The source is copied from the request (`PendingConnection.source`) and read by the admin funnel only |
 | UserMilestone | A milestone reached by a user (FIRST_CONNECTION / NEED_UNLOCKED / FIRST_NEED / FIRST_PARTICIPATION; TEN_CONNECTIONS is kept in the enum for old rows only): recorded once per user with achievedAt, the person whose connection reached the first one, and seenAt for the one-time in-app confirmation. A historical fact — removing a connection or closing a Need later does not take it back |
 | Collection | A Need: a participant's message about what they need (Emergency / Regular — a Regular one renews every 28 days; `EMERGENCY`/`REGULAR` in the DB) with amount in $ (originalAmount/originalCurrency are legacy, no longer written); optional `description` — legacy free text (up to 300 characters); no screen asks for it or shows it any more: people talk the situation over in the chat, outside the app |
-| CollectionComplaint | A person’s report about a Need, with a reason and an optional comment. |
-| CollectionReview | Review of a reported Need, with its deadline, outcome, and a snapshot of eligible voters. |
-| CollectionReviewVote | An eligible person’s answer in a Need review. |
+| CollectionComplaint, CollectionReview, CollectionReviewVote | Unused: complaints and reviews were removed. The tables, with `Collection.blockReason`, `User.complaintStrikes` and `User.complaintBanUntil`, wait to be dropped |
 | Obligation | A Participation: a participant's message about their own voluntary participation in a Need, with amount in $ (originalAmount/originalCurrency are legacy, no longer written) |
 | ObligationReceipt | The author's private "received" mark for one finished cycle of a regular Need (collectionId, userId, cycleNumber, amount, confirmedAt; unique per person and cycle). Written when the cycle closes; `obligationId` becomes null when the person's Participation is removed |
 | Notification | Notification with handshake path |
@@ -112,7 +110,7 @@ The [router registry](../apps/api/src/routers/index.ts) mounts 21 routers.
 | [auth](../apps/api/src/routers/auth.router.ts) | `registerWithEmail` (retired, FORBIDDEN), `loginWithEmail`, `loginWithTelegram`, `loginWithGoogle`, `methods`, `requestEmailCode`, `verifyEmailCode`, `loginWithTelegramWidget`, `refresh`, `generateLinkCode`, `loginWithLinkCode`, `claimWithLinkCode` (retired, FORBIDDEN) |
 | [user](../apps/api/src/routers/user.router.ts) | `me`, `update`, `getById`, `getContacts`, `updateContacts`, `completeOnboarding`, `markGuideSeen`, `setMonthlyBudget`, `inviteSlug`, `updateReferralSlug`, `delete` |
 | [connection](../apps/api/src/routers/connection.router.ts) | `list`, `listForUser`, `suggestions`, `getCount`, `graphSlice`, `findPath`, `getNetworkStats`, `ringPeople`, `getNickname`, `setNickname`, `revoke`, `contactsForBackup` |
-| [collection](../apps/api/src/routers/collection.router.ts) | `askAccess`, `block`, `unblock`, `create`, `getById`, `updateAmount`, `updateChatLink`, `updateDescription`, `close`, `myActive`, `myParticipating`, `myHistory`, `getPublic` |
+| [collection](../apps/api/src/routers/collection.router.ts) | `askAccess`, `create`, `getById`, `updateAmount`, `updateChatLink`, `updateDescription`, `close`, `myActive`, `myParticipating`, `myHistory`, `getPublic` |
 | [obligation](../apps/api/src/routers/obligation.router.ts) | `create`, `myList`, `updateAmount`, `confirmPayment`, `setPaid`, `receiptHistory`, `unsubscribe`, `unsubscribeFromCollection`, `confirmCycle` |
 | [notification](../apps/api/src/routers/notification.router.ts) | `list`, `markRead`, `dismiss`, `dismissNeed`, `attention`, `unreadCount`, `pulse` |
 | [settings](../apps/api/src/routers/settings.router.ts) | `get`, `updateLanguage`, `updateTheme`, `updateSound`, `updateVoiceGender`, `updateFontScale`, `updateNotifyCycles`, `updateNotifyChannel`, `updateNotifyNewCollections`, `updateGeo`, `addIgnore`, `removeIgnore` |
@@ -126,9 +124,8 @@ The [router registry](../apps/api/src/routers/index.ts) mounts 21 routers.
 | [cluster](../apps/api/src/routers/cluster.router.ts) | `list` |
 | [skills](../apps/api/src/routers/skills.router.ts) | `categories`, `mine`, `forUser`, `saveSkills`, `saveNeeds`, `markCompleted`, `adminStats`, `matchHints`, `listSuggestions`, `updateSuggestion`, `approveSuggestion`, `rejectSuggestion` |
 | [matches](../apps/api/src/routers/matches.router.ts) | `whoCanHelpMe`, `whoNeedsMyHelp`, `myChains`, `setOffer`, `confirmLink`, `completeLink`, `cancelChain`, `declineLink`, `setChatLink`, `matchNotifications`, `dismissMatchNotification`, `markMatchNotificationsRead`, `unreadMatchCount` |
-| [support](../apps/api/src/routers/support.router.ts) | `listConversations`, `getMessages`, `sendReply` |
+| [support](../apps/api/src/routers/support.router.ts) | `write`, `listConversations`, `getMessages`, `sendReply` |
 | [milestone](../apps/api/src/routers/milestone.router.ts) | `list`, `markSeen` |
-| [moderation](../apps/api/src/routers/moderation.router.ts) | `canComplain`, `complain`, `vote`, `myOpenReviews`, `adminOpenReviews`, `adminClose` |
 
 - `connection.getNetworkStats` returns exact counts and up to 1,000 people for rings 1–3, which also serve as the offline fallback. `connection.ringPeople` pages the full lists for these rings with up to 100 people per request. Ring membership and paths come from the graph in memory. Search or sorting by name, intention, or circle size queries the IDs for the ring.
 - `connection.revoke` removes the connection and its request rows. `invite.opened` counts guest visits to an invite or public Need page.

@@ -183,7 +183,6 @@
       "cycle": "Ny cykel · till {{date}}",
       "cycleWithAmount": "Ny cykel · dina {{amount}} · till {{date}}",
       "closed": "Behovet är stängt",
-      "blocked": "Behovet är pausat",
       "joinedTitle": "Nytt deltagande",
       "joined": "Någon anmälde deltagande i ditt behov",
       "incoming": "Bekräfta att ni känner varandra",
@@ -380,20 +379,7 @@
     "publicWarning": "Behovets sida är offentlig: namnet, beloppet och summan av avsikter syns för alla. Den som öppnar länken kan skicka en anslutningsförfrågan till dig.",
     "closeTitle": "Stänga behovet?",
     "closeBody": "{{current}} av {{goal}} angivet.",
-    "suspended": "Behovet är pausat",
-    "suspendedReason": "Orsak: {{reason}}",
     "writeSupport": "Skriv till supporten",
-    "suspend": "Pausa",
-    "resume": "Återuppta",
-    "suspendTitle": "Pausa det här behovet?",
-    "resumeTitle": "Återuppta det här behovet?",
-    "resumeBody": "Det går att anmäla deltagande och öppna chatten igen.",
-    "reason": {
-      "COMPLAINTS": "Klagomål från deltagare",
-      "SUSPECTED_FRAUD": "Misstänkt bedrägeri",
-      "RULES_VIOLATION": "Regelbrott",
-      "AUTHOR_REQUEST": "På skaparens begäran"
-    },
     "goalReached": "Avsikterna har nått beloppet som behövs",
     "pastCrumb": "Aktivitet",
     "chatLabel": "Deltagarnas chatt",
@@ -494,7 +480,6 @@
     "participantOne": "{{count}} deltagare",
     "participantFew": "{{count}} deltagare",
     "participantMany": "{{count}} deltagare",
-    "paused": "Pausad",
     "noOpen": "Inga öppna behov",
     "noPast": "Inget stängt ännu",
     "pastVia": "via {{name}}",
@@ -1155,7 +1140,6 @@
     "joinNext": "Nästa är inloggning: Apple, Google, Telegram eller e-post.",
     "openTelegram": "Öppna i Telegram",
     "closedLine": "Det här behovet är stängt.",
-    "suspendedLine": "Det här behovet är pausat.",
     "fullLine": "Avsikterna har nått beloppet som behövs.",
     "takePart": "Delta",
     "nextTitle": "Om du deltar",
@@ -1209,7 +1193,11 @@
     "unknownUser": "Okänd användare",
     "attachFile": "Bifoga fil",
     "photoAlt": "foto",
-    "file": "Fil"
+    "file": "Fil",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Behov",
@@ -1515,55 +1503,6 @@
     "community": "Gemenskapschatt",
     "voice": "Röst"
   },
-  "moderation": {
-    "complain": "Anmäl",
-    "complainTitle": "Anmäl det här behovet",
-    "complainBody": "Personer i skaparens 1:a handslag ser anmälan. Skaparen ser inte enskilda anmälningar, och vi visar inga namn.",
-    "comment": "Kommentar",
-    "commentHint": "Valfritt, upp till 280 tecken.",
-    "submit": "Skicka anmälan",
-    "reasons": {
-      "COMPLAINTS": "Klagomål från deltagare",
-      "SUSPECTED_FRAUD": "Misstänkt bedrägeri",
-      "RULES_VIOLATION": "Regelbrott",
-      "ACCOUNT_HACKED": "Kontot verkar övertaget"
-    },
-    "feedTitle": "{{name}} · Klagomål om ett behov",
-    "feedSubtitle": "Vet du något?",
-    "questionTitle": "{{name}} · Klagomål om ett behov",
-    "questionBody": "Namnen på dem som anmälde förblir dolda.",
-    "reasonsHeading": "Orsaker",
-    "openCollection": "Öppna behovet",
-    "vote": {
-      "PROBLEM": "Ja, det finns ett problem: pausa",
-      "OK": "Det är okej, det här är ett misstag",
-      "UNKNOWN": "Jag vet inte"
-    },
-    "voted": "Svaret sparat",
-    "heldTitle": "Behovet pausat av skaparens bekanta",
-    "heldOwner": "Personer nära dig bestämde det här.",
-    "adminOpen": "Öppna frågor i nätverket",
-    "adminEmpty": "Inga öppna frågor",
-    "adminEscalation": "Färre än tre personer i skaparens 1:a handslag kan rösta, så en administratör avgör.",
-    "adminMeta": "{{complaints}} anmälningar · {{votes}} av {{audience}} svarade",
-    "uphold": "Pausa",
-    "dismiss": "Avfärda anmälningar",
-    "errors": {
-      "AUTHOR": "Du kan inte anmäla ditt eget behov",
-      "NOT_ELIGIBLE": "Bara deltagare och skaparens 1:a handslag kan anmäla",
-      "ALREADY": "Du har redan anmält det här behovet",
-      "BANNED": "Efter två avfärdade anmälningar är nya otillgängliga i 30 dagar",
-      "UNAVAILABLE": "Det här behovet kan inte anmälas",
-      "REVIEW_OPEN": "Anmälningar om det här behovet granskas redan",
-      "ESCALATED": "En administratör tittar redan på det här behovet",
-      "COOLDOWN": "Det här behovet granskades nyss. Nya anmälningar väntar 30 dagar",
-      "TOO_SOON": "Deltagare kan anmäla en timme efter att de anmält deltagande",
-      "REVIEW_CLOSED": "Den här frågan är redan stängd",
-      "NOT_AUDIENCE": "Den här frågan skickades inte till dig",
-      "ALREADY_VOTED": "Du har redan svarat",
-      "GENERIC": "Det gick inte att skicka"
-    }
-  },
   "nativePush": {
     "promptTitle": "Slå på aviseringar?",
     "promptBody": "Du får genast veta om förfrågningar och behov i ditt nätverk. Du hittar dem också i flödet på fliken ”Nätverk”, och du kan slå på aviseringar senare i Inställningar.",
@@ -1684,14 +1623,6 @@
     "skillMatchWanted": {
       "title": "Matchning",
       "body": "Någon i ditt nätverk söker det du kan erbjuda. Öppna appen för att se."
-    },
-    "reviewOpened": {
-      "title": "Anmälningar om ett behov",
-      "body": "Personer har anmält ett behov från {{name}}. Vet du något om det?"
-    },
-    "reviewEscalated": {
-      "title": "Anmälningar om ett behov",
-      "body": "Färre än tre personer från skaparens första handslag kan rösta, så en administratör bestämmer."
     },
     "inactivityWarning": {
       "title": "Din profil i Social Organizer tas bort",

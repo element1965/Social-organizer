@@ -34,8 +34,7 @@ export async function applyCollectionGoal(
   collectionId: string,
   collection: NeedState,
 ): Promise<GoalHold | undefined> {
-  if (collection.blockReason != null ||
-    (collection.status !== 'ACTIVE' && collection.status !== 'BLOCKED')) return;
+  if (collection.status !== 'ACTIVE' && collection.status !== 'BLOCKED') return;
 
   const reached = collection.amount != null && (await activeObligationTotals(tx, collectionId)).amount >= collection.amount;
   if (reached && collection.status === 'ACTIVE') {
@@ -120,7 +119,7 @@ export async function notifyGoalReached(
   const now = Prisma.sql`${new Date().toISOString()}::timestamptz AT TIME ZONE 'UTC'`;
   const sameHold = blockedAt ? Prisma.sql` AND EXISTS (
     SELECT 1 FROM collections
-    WHERE "id" = ${collectionId} AND "status" = 'BLOCKED' AND "blockReason" IS NULL
+    WHERE "id" = ${collectionId} AND "status" = 'BLOCKED'
       AND "blockedAt" = ${blockedAt.toISOString()}::timestamptz AT TIME ZONE 'UTC'
     FOR SHARE
   )

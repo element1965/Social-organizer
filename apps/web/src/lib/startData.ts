@@ -42,7 +42,6 @@ export function prefetchCircle() {
     void utils.collection.myParticipating.prefetch(); // useEvents
     void utils.collection.myActive.prefetch(); // useEvents
     void utils.milestone.list.prefetch(); // useEvents
-    void utils.moderation.myOpenReviews.prefetch(undefined, { retry: false }); // ReviewFeedRows
   }, 0);
 }
 

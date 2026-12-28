@@ -185,7 +185,6 @@
       "cycle": "Ciclu nou · până la {{date}}",
       "cycleWithAmount": "Ciclu nou · {{amount}} de la tine · până la {{date}}",
       "closed": "Nevoie închisă",
-      "blocked": "Nevoie în pauză",
       "joinedTitle": "Participare nouă",
       "joined": "Cineva a anunțat că participă la nevoia ta",
       "incoming": "Confirmă că vă cunoașteți",
@@ -385,20 +384,7 @@
     "publicWarning": "Pagina nevoii e publică: numele, suma și totalul intențiilor sunt vizibile pentru toți. Cine deschide linkul îți poate trimite o cerere de conexiune.",
     "closeTitle": "Închizi nevoia?",
     "closeBody": "Declarat {{current}} din {{goal}}.",
-    "suspended": "Nevoie în pauză",
-    "suspendedReason": "Motiv: {{reason}}",
     "writeSupport": "Scrie la suport",
-    "suspend": "Pauză",
-    "resume": "Reia",
-    "suspendTitle": "Pui nevoia pe pauză?",
-    "resumeTitle": "Reiei nevoia?",
-    "resumeBody": "Oamenii vor putea din nou să anunțe participarea și să deschidă chatul.",
-    "reason": {
-      "COMPLAINTS": "Sesizări de la participanți",
-      "SUSPECTED_FRAUD": "Suspiciune de fraudă",
-      "RULES_VIOLATION": "Încălcare a regulilor",
-      "AUTHOR_REQUEST": "La rugămintea autorului"
-    },
     "goalReached": "Intențiile au atins suma necesară",
     "pastCrumb": "Activitate",
     "chatLabel": "Chatul participanților",
@@ -499,7 +485,6 @@
     "participantOne": "{{count}} participant",
     "participantFew": "{{count}} participanți",
     "participantMany": "{{count}} participanți",
-    "paused": "În pauză",
     "noOpen": "Nicio nevoie deschisă",
     "noPast": "Nimic închis încă",
     "pastVia": "prin {{name}}",
@@ -1162,7 +1147,6 @@
     "joinNext": "Urmează conectarea: Apple, Google, Telegram sau e-mail.",
     "openTelegram": "Deschide în Telegram",
     "closedLine": "Nevoia aceasta e închisă.",
-    "suspendedLine": "Nevoia aceasta e în pauză.",
     "fullLine": "Intențiile au atins suma necesară.",
     "takePart": "Participă",
     "nextTitle": "Dacă alegi să participi",
@@ -1216,7 +1200,11 @@
     "unknownUser": "Utilizator necunoscut",
     "attachFile": "Atașează un fișier",
     "photoAlt": "poză",
-    "file": "Fișier"
+    "file": "Fișier",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Nevoie",
@@ -1530,55 +1518,6 @@
     "community": "Chatul comunității",
     "voice": "Voce"
   },
-  "moderation": {
-    "complain": "Raportează",
-    "complainTitle": "Raportează acest mesaj despre o nevoie",
-    "complainBody": "Raportarea o văd oamenii din prima strângere de mână a autorului. Autorul nu vede raportările individuale, iar numele nu le arătăm.",
-    "comment": "Comentariu",
-    "commentHint": "Opțional, până la 280 de caractere.",
-    "submit": "Trimite raportul",
-    "reasons": {
-      "COMPLAINTS": "Sesizări de la participanți",
-      "SUSPECTED_FRAUD": "Suspiciune de fraudă",
-      "RULES_VIOLATION": "Încălcare a regulilor",
-      "ACCOUNT_HACKED": "Contul pare preluat"
-    },
-    "feedTitle": "{{name}} · Reclamații privind o nevoie",
-    "feedSubtitle": "Știi ceva?",
-    "questionTitle": "{{name}} · Reclamații privind o nevoie",
-    "questionBody": "Numele celor care au raportat rămân ascunse.",
-    "reasonsHeading": "Motive",
-    "openCollection": "Deschide nevoia",
-    "vote": {
-      "PROBLEM": "Da, e o problemă: suspendă",
-      "OK": "E în regulă, e o greșeală",
-      "UNKNOWN": "Nu știu"
-    },
-    "voted": "Răspuns salvat",
-    "heldTitle": "Nevoie suspendată prin decizia cunoscuților autorului",
-    "heldOwner": "Au decis oameni apropiați din cercul tău.",
-    "adminOpen": "Întrebări deschise ale rețelei",
-    "adminEmpty": "Nicio întrebare deschisă",
-    "adminEscalation": "Pot vota mai puțin de trei oameni din prima strângere de mână a autorului, așa că decide un administrator.",
-    "adminMeta": "{{complaints}} raportări · au răspuns {{votes}} din {{audience}}",
-    "uphold": "Pauză",
-    "dismiss": "Retrage raportările",
-    "errors": {
-      "AUTHOR": "Nu îți poți raporta propria nevoie",
-      "NOT_ELIGIBLE": "Pot raporta doar participanții și prima strângere de mână a autorului",
-      "ALREADY": "Ai raportat deja nevoia aceasta",
-      "BANNED": "După două raportări retrase, altele noi nu sunt disponibile 30 de zile",
-      "UNAVAILABLE": "Nevoia aceasta nu poate fi raportată",
-      "REVIEW_OPEN": "Raportările despre această nevoie sunt deja în analiză",
-      "ESCALATED": "Nevoia aceasta a fost deja transmisă unui administrator",
-      "COOLDOWN": "Nevoia aceasta a fost analizată de curând. Raportări noi, după 30 de zile",
-      "TOO_SOON": "Participantul poate raporta la o oră după ce a anunțat participarea",
-      "REVIEW_CLOSED": "Întrebarea aceasta e deja închisă",
-      "NOT_AUDIENCE": "Întrebarea aceasta nu ți-a fost trimisă",
-      "ALREADY_VOTED": "Ai răspuns deja",
-      "GENERIC": "Nu s-a putut trimite"
-    }
-  },
   "nativePush": {
     "promptTitle": "Activezi notificările?",
     "promptBody": "Așa afli imediat de cereri și nevoi din rețeaua ta. Fără notificări le găsești în fluxul din fila „Rețea”, iar notificările le poți porni mai târziu din setări.",
@@ -1699,14 +1638,6 @@
     "skillMatchWanted": {
       "title": "Potrivire",
       "body": "Cineva din rețeaua ta caută ce poți oferi. Deschide aplicația ca să vezi."
-    },
-    "reviewOpened": {
-      "title": "Raportări despre o nevoie",
-      "body": "Oamenii au raportat o nevoie semnalată de {{name}}. Știi ceva?"
-    },
-    "reviewEscalated": {
-      "title": "Raportări despre o nevoie",
-      "body": "Mai puțin de trei persoane din prima strângere de mână a autorului pot vota, așa că decide un admin."
     },
     "inactivityWarning": {
       "title": "Profilul tău Social Organizer va fi șters",

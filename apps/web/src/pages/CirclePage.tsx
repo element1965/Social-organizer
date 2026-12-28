@@ -24,7 +24,6 @@ import { CircleGraph, type CircleGraphHandle } from '../components/circle/Circle
 import { useCircleStore, type Ring } from '../components/circle/circle-store';
 import { AcquaintSheet, type AcquaintRequest } from '../components/circle/AcquaintSheet';
 import { EventFeed } from '../components/circle/EventFeed';
-import { ReviewFeedRows } from '../components/moderation/ReviewFeedRows';
 import { NetStats } from '../components/circle/NetStats';
 import { GrowStrip, PathToRequestSheet } from '../components/circle/PathToRequest';
 import { PersonCard, type CardPerson } from '../components/circle/PersonCard';
@@ -547,7 +546,6 @@ export function CirclePage() {
   const otherEvents = events.filter((e) => feedGroup(e, myId) !== 'needs');
   const emptyBody = (
     <>
-      <ReviewFeedRows />
       {/* The first person who comes by the link is an incoming request: it must show here, above the start steps.
           A sent request ("waiting") is already told by the start card itself. */}
       {events.some((e) => e.kind !== 'waiting') ? (
@@ -569,7 +567,6 @@ export function CirclePage() {
     top: (
       <>
         {net.joining ? <JoinCard joining={net.joining} onDone={net.clearJoining} /> : null}
-        <ReviewFeedRows />
         {/* Only rows that wait for an answer; nothing here (no skeleton, no quiet state) when none does */}
         {needsEvents.length > 0 ? (
           <div data-guide="events">

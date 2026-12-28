@@ -17,7 +17,6 @@ import { Screen } from '../components/ui2/Screen';
 import { Segmented } from '../components/ui2/Segmented';
 import { formatMoney } from '../components/ui2/format';
 import type { NetworksOrigin } from '../components/admin/networks/NetworkSwitch';
-import { AdminReviews } from '../components/moderation/AdminReviews';
 import { NetFigureSheet } from '../components/circle/NetFigureSheet';
 import { IconInfo } from '../components/circle/icons';
 import { AboutSheet } from '../components/profile/AboutSheet';
@@ -351,7 +350,6 @@ export function ProfilePage() {
               variant="link"
               trailing={supportCount > 0 ? <Pill tone="care">{String(supportCount)}</Pill> : undefined}
             />
-            <AdminReviews />
           </Group>
         </section>
       ) : null}

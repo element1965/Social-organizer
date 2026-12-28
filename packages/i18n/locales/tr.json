@@ -183,7 +183,6 @@
       "cycle": "Yeni döngü · {{date}} tarihine kadar",
       "cycleWithAmount": "Yeni döngü · sizin {{amount}} · {{date}} tarihine kadar",
       "closed": "İhtiyaç kapandı",
-      "blocked": "İhtiyaç duraklatıldı",
       "joinedTitle": "Yeni katılım",
       "joined": "Birisi ihtiyacınıza katılım bildirdi",
       "incoming": "Birbirinizi tanıdığınızı onaylayın",
@@ -380,20 +379,7 @@
     "publicWarning": "İhtiyaç sayfası herkese açıktır: ad, tutar ve niyetlerin toplamı herkese görünür. Bağlantıyı açan kişi size bağlantı isteği gönderebilir.",
     "closeTitle": "İhtiyaç kapatılsın mı?",
     "closeBody": "{{goal}} içinden {{current}} belirtildi.",
-    "suspended": "İhtiyaç duraklatıldı",
-    "suspendedReason": "Gerekçe: {{reason}}",
     "writeSupport": "Desteğe yazın",
-    "suspend": "Duraklat",
-    "resume": "Sürdür",
-    "suspendTitle": "Bu ihtiyaç duraklatılsın mı?",
-    "resumeTitle": "Bu ihtiyaç yeniden başlatılsın mı?",
-    "resumeBody": "Kişiler yeniden katılım bildirebilir ve sohbeti açabilir.",
-    "reason": {
-      "COMPLAINTS": "Katılımcı şikayetleri",
-      "SUSPECTED_FRAUD": "Dolandırıcılık şüphesi",
-      "RULES_VIOLATION": "Kural ihlali",
-      "AUTHOR_REQUEST": "Yazarın isteği üzerine"
-    },
     "goalReached": "Niyetler gereken tutara ulaştı",
     "pastCrumb": "Etkinlik",
     "chatLabel": "Katılımcı sohbeti",
@@ -494,7 +480,6 @@
     "participantOne": "{{count}} katılımcı",
     "participantFew": "{{count}} katılımcı",
     "participantMany": "{{count}} katılımcı",
-    "paused": "Duraklatıldı",
     "noOpen": "Açık ihtiyaç yok",
     "noPast": "Henüz kapanan yok",
     "pastVia": "{{name}} üzerinden",
@@ -1155,7 +1140,6 @@
     "joinNext": "Sırada giriş var: Apple, Google, Telegram veya e-posta.",
     "openTelegram": "Telegram'da aç",
     "closedLine": "İhtiyaç kapandı.",
-    "suspendedLine": "İhtiyaç duraklatıldı.",
     "fullLine": "Niyetler gereken tutara ulaştı.",
     "takePart": "Katıl",
     "nextTitle": "Katılmaya karar verirseniz",
@@ -1209,7 +1193,11 @@
     "unknownUser": "Bilinmeyen kullanıcı",
     "attachFile": "Dosya ekle",
     "photoAlt": "fotoğraf",
-    "file": "Dosya"
+    "file": "Dosya",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "İhtiyaç",
@@ -1515,55 +1503,6 @@
     "community": "Topluluk sohbeti",
     "voice": "Ses"
   },
-  "moderation": {
-    "complain": "Şikâyet et",
-    "complainTitle": "Bu ihtiyaç bildirimi hakkında şikâyet et",
-    "complainBody": "Şikâyeti yazarın 1. tokalaşmasındaki kişiler görür. Yazar tek tek şikâyetleri görmez, isimleri de göstermiyoruz.",
-    "comment": "Yorum",
-    "commentHint": "İsteğe bağlı, en fazla 280 karakter.",
-    "submit": "Bildirimi gönder",
-    "reasons": {
-      "COMPLAINTS": "Katılımcı şikayetleri",
-      "SUSPECTED_FRAUD": "Dolandırıcılık şüphesi",
-      "RULES_VIOLATION": "Kural ihlali",
-      "ACCOUNT_HACKED": "Hesap ele geçirilmiş görünüyor"
-    },
-    "feedTitle": "{{name}} · Bir ihtiyaçla ilgili şikâyetler",
-    "feedSubtitle": "Bir şey biliyor musunuz?",
-    "questionTitle": "{{name}} · Bir ihtiyaçla ilgili şikâyetler",
-    "questionBody": "Bildirenlerin adları gizli kalır.",
-    "reasonsHeading": "Gerekçeler",
-    "openCollection": "İhtiyacı aç",
-    "vote": {
-      "PROBLEM": "Evet, bir sorun var: durdur",
-      "OK": "Sorun yok, bu bir hata",
-      "UNKNOWN": "Bilmiyorum"
-    },
-    "voted": "Yanıt kaydedildi",
-    "heldTitle": "İhtiyaç, yazarın tanıdıklarının kararıyla durduruldu",
-    "heldOwner": "Bunu size yakın kişiler kararlaştırdı.",
-    "adminOpen": "Ağın açık soruları",
-    "adminEmpty": "Açık soru yok",
-    "adminEscalation": "Yazarın 1. tokalaşmasından oy verebilecek kişi sayısı üçten az, bu yüzden kararı bir yönetici verir.",
-    "adminMeta": "{{complaints}} bildirim · {{audience}} kişiden {{votes}} yanıt verdi",
-    "uphold": "Duraklat",
-    "dismiss": "Bildirimleri düşür",
-    "errors": {
-      "AUTHOR": "Kendi ihtiyacınız hakkında şikâyet edemezsiniz",
-      "NOT_ELIGIBLE": "Yalnızca katılımcılar ve yazarın 1. tokalaşması bildirebilir",
-      "ALREADY": "Bu ihtiyaç hakkında zaten şikâyet ettiniz",
-      "BANNED": "Düşürülen iki bildirimin ardından yenileri 30 gün kapalı",
-      "UNAVAILABLE": "Bu ihtiyaç hakkında şikâyet edilemez",
-      "REVIEW_OPEN": "Bu ihtiyaçla ilgili şikâyetler zaten inceleniyor",
-      "ESCALATED": "Bu ihtiyaç zaten yöneticiye iletildi",
-      "COOLDOWN": "Bu ihtiyaç hakkında yakın zamanda karar verildi. Yeni şikâyetler 30 gün sonra",
-      "TOO_SOON": "Katılımcı, katılım bildirdikten bir saat sonra şikâyet edebilir",
-      "REVIEW_CLOSED": "Bu soru zaten kapandı",
-      "NOT_AUDIENCE": "Bu soru size gönderilmedi",
-      "ALREADY_VOTED": "Zaten yanıtladınız",
-      "GENERIC": "Gönderilemedi"
-    }
-  },
   "nativePush": {
     "promptTitle": "Bildirimler açılsın mı?",
     "promptBody": "Ağınızdaki istekleri ve ihtiyaçları hemen öğrenirsiniz. Bunları «Ağ» sekmesindeki akışta da bulabilir, bildirimleri daha sonra Ayarlar'dan açabilirsiniz.",
@@ -1684,14 +1623,6 @@
     "skillMatchWanted": {
       "title": "Eşleşme",
       "body": "Ağınızdan biri sunabileceğiniz şeyi arıyor. Görmek için uygulamayı açın."
-    },
-    "reviewOpened": {
-      "title": "Bir ihtiyaçla ilgili bildirimler",
-      "body": "{{name}} adlı kişinin ihtiyacı bildirildi. Bir şey biliyor musunuz?"
-    },
-    "reviewEscalated": {
-      "title": "Bir ihtiyaçla ilgili bildirimler",
-      "body": "Yazarın ilk tokalaşmasından üçten az kişi oy verebiliyor, bu yüzden yönetici karar verir."
     },
     "inactivityWarning": {
       "title": "Social Organizer profiliniz silinecek",

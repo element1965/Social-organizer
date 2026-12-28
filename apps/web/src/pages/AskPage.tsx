@@ -340,7 +340,7 @@ function AskBody({ userId }: { userId: string | null }) {
   );
 }
 
-function OwnCollection({ col }: { col: { id: string; type: AskType; amount: number | null; currentAmount: number; participantCount?: number; _count?: { obligations: number }; status: string; blockReason: string | null } }) {
+function OwnCollection({ col }: { col: { id: string; type: AskType; amount: number | null; currentAmount: number; participantCount?: number; _count?: { obligations: number }; status: string } }) {
   const { t } = useTranslation();
   const goal = col.amount ?? 0;
   const ratio = goal > 0 ? Math.min(1, col.currentAmount / goal) : 0;
@@ -348,9 +348,7 @@ function OwnCollection({ col }: { col: { id: string; type: AskType; amount: numb
     ? t('ask.ownTitle', { current: formatMoney(col.currentAmount), goal: formatMoney(goal) })
     : t('ask.ownNoGoal');
   const people = col.participantCount ?? col._count?.obligations ?? 0;
-  const meta = col.blockReason
-    ? t('collection.suspended')
-    : t('collection.participantsCount', { count: people });
+  const meta = t('collection.participantsCount', { count: people });
 
   return (
     <Link to={`/collection/${col.id}`} state={{ needOrigin: 'ask' }} className="so-focus flex items-center gap-3 rounded-xl bg-surface p-3 shadow-card">

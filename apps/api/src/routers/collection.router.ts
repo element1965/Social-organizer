@@ -11,11 +11,9 @@ import { waitingNeedRequests } from '../services/need-attention.js';
 import { directConnectionCount } from '../lib/request-memo.js';
 import { getAskAccess, assertAskAllowed, isSpecialAsker } from '../services/ask-access.service.js';
 import { accountScope, assertAccount } from '../services/account-scope.js';
-import { ADMIN_BLOCK_REASONS } from '../config/ask.js';
-import { activeObligationTotals, applyCollectionGoal, dispatchCollectionGoalReached, syncCollectionGoal } from '../services/collection-amount.js';
+import { activeObligationTotals, applyCollectionGoal, dispatchCollectionGoalReached } from '../services/collection-amount.js';
 import { lockActiveNeedAccount, lockNeed } from '../services/collection-state.js';
 import { transactionWithRetry } from '../lib/tx-retry.js';
-import { settleOpenReviews } from '../services/moderation.service.js';
 import { syncMilestonesQuietly } from '../services/milestone.service.js';
 import { getDirectConnectionCounts } from '../services/direct-connection-counts.js';
 import { needAudience, chatLinkFor, confirmedRenewals, cycleConfirmation, isRenewal, needsCycleConfirmation } from '../services/collection-view.js';
@@ -35,10 +33,6 @@ function requireUpdated<T>(rows: T[]): T {
   return row;
 }
 
-function assertAdmin(userId: string) {
-  if (!isAdmin(userId)) throw new TRPCError({ code: 'FORBIDDEN', message: 'Only admins can block collections' });
-}
-
 export const collectionRouter = router({
   /** Whether the user may create a request, with the numbers the "path to request" card renders. */
   askAccess: protectedProcedure.input(accountScope).query(async ({ ctx, input }) => {
@@ -49,50 +43,6 @@ export const collectionRouter = router({
     ]);
     return special ? { ...access, allowed: true } : access;
   }),
-
-  /** Admin-only: suspend a collection with a reason. Participants see it as paused. */
-  block: protectedProcedure
-    .input(z.object({ id: z.string(), reason: z.enum(ADMIN_BLOCK_REASONS) }))
-    .mutation(async ({ ctx, input }) => {
-      assertAdmin(ctx.userId);
-      const collection = await ctx.db.collection.findUnique({ where: { id: input.id } });
-      if (!collection) throw new TRPCError({ code: 'NOT_FOUND' });
-      if (collection.status !== 'ACTIVE') {
-        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Only active collections can be blocked' });
-      }
-      return ctx.db.$transaction(async (tx) => {
-        const blocked = requireUpdated(await tx.collection.updateManyAndReturn({
-          where: { id: input.id, status: 'ACTIVE', blockReason: collection.blockReason },
-          data: { status: 'BLOCKED', blockedAt: new Date(), blockReason: input.reason },
-          omit: { chatLink: true },
-        }));
-        // Pending requests are no longer actionable.
-        await tx.notification.updateMany({
-          where: { collectionId: input.id, type: { in: ['NEW_COLLECTION', 'RE_NOTIFY'] }, status: { in: ['UNREAD', 'READ'] } },
-          data: { status: 'EXPIRED' },
-        });
-        return blocked;
-      });
-    }),
-
-  /** Admin-only: lift an admin block. */
-  unblock: protectedProcedure
-    .input(z.object({ id: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      assertAdmin(ctx.userId);
-      const collection = await ctx.db.collection.findUnique({ where: { id: input.id } });
-      if (!collection) throw new TRPCError({ code: 'NOT_FOUND' });
-      if (collection.status !== 'BLOCKED' || collection.blockReason == null) {
-        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Collection is not blocked by an admin' });
-      }
-      requireUpdated(await ctx.db.collection.updateManyAndReturn({
-        where: { id: input.id, status: 'BLOCKED', blockReason: collection.blockReason },
-        data: { status: 'ACTIVE', blockedAt: null, blockReason: null },
-      }));
-      // A goal hold must come back if the circle (or an admin) lift was the only reason it stayed paused.
-      await syncCollectionGoal(ctx.db, input.id);
-      return ctx.db.collection.findUniqueOrThrow({ where: { id: input.id }, omit: { chatLink: true } });
-    }),
 
   create: protectedProcedure
     .input(z.object({
@@ -181,7 +131,6 @@ export const collectionRouter = router({
   getById: protectedProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ ctx, input }) => {
-      await settleOpenReviews(ctx.db, input.id).catch((err) => console.error('[moderation] settle on read', err));
       const collection = await ctx.db.collection.findUnique({
         where: { id: input.id },
         include: {
@@ -283,16 +232,12 @@ export const collectionRouter = router({
       if (collection.status !== 'ACTIVE' && collection.status !== 'BLOCKED') {
         throw new TRPCError({ code: 'BAD_REQUEST', message: 'Can only update active collections' });
       }
-      if (collection.blockReason != null) {
-        throw new TRPCError({ code: 'FORBIDDEN', message: 'COLLECTION_BLOCKED: This collection is suspended by an administrator' });
-      }
 
       const amountUSD = input.amount;
 
       const { updated, hold } = await transactionWithRetry(ctx.db, async (tx) => {
         const locked = await lockNeed(tx, input.id);
-        if ((locked.status !== 'ACTIVE' && locked.status !== 'BLOCKED') ||
-          locked.blockReason != null || locked.amount !== collection.amount) {
+        if ((locked.status !== 'ACTIVE' && locked.status !== 'BLOCKED') || locked.amount !== collection.amount) {
           throw new TRPCError({ code: 'CONFLICT', message: 'Collection changed before the action could be saved' });
         }
         const hold = await applyCollectionGoal(tx, input.id, { ...locked, amount: amountUSD });
@@ -446,7 +391,7 @@ export const collectionRouter = router({
         confirmedAt: collection.creatorId === ctx.userId ? row.confirmedAt : null,
         collection: {
           ...collection,
-          // The same rule as the Need page (SEC-6): not while closed, held or waiting for a cycle confirmation
+          // The same rule as the Need page (SEC-6): not while closed or waiting for a cycle confirmation
           chatLink: chatLinkFor(collection, ctx.userId, row, confirmed.has(`${collection.id}:${collection.cycleNumber}`)),
           currentAmount: active.reduce((sum, o) => sum + o.amount, 0),
           participantCount: active.length,
@@ -477,7 +422,6 @@ export const collectionRouter = router({
   getPublic: publicProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ ctx, input }) => {
-      await settleOpenReviews(ctx.db, input.id).catch((err) => console.error('[moderation] settle on public read', err));
       const collection = await ctx.db.collection.findUnique({
         where: { id: input.id },
         include: {
@@ -493,11 +437,9 @@ export const collectionRouter = router({
         amount: collection.amount,
         currentAmount: totals.amount,
         currency: collection.currency,
-        // The author's text is not shown publicly while the collection is paused by moderation
-        description: collection.status === 'BLOCKED' && collection.blockReason != null ? null : collection.description,
+        description: collection.description,
         createdAt: collection.createdAt,
         closedAt: collection.closedAt,
-        suspended: collection.status === 'BLOCKED' && collection.blockReason != null,
         creator: collection.creator,
         _count: { obligations: totals.count },
       };

@@ -64,15 +64,13 @@ try {
   const open = await make(id('anna'));
   const closed = await make(id('max'), { status: 'CLOSED', closedAt: new Date() });
   const full = await make(id('max'), { status: 'BLOCKED' });
-  const paused = await make(id('max'), { status: 'BLOCKED', blockReason: 'COMPLAINTS' });
 
   /* ---------- What the card is built from ---------- */
   const p = await findSosPreview(db, open.id);
   check('an open Need gives the author and the "open" state', p?.name === 'Анна Петрова' && p.state === 'open' && p.language === 'ru');
-  check('states: closed, amount reported, paused',
+  check('states: closed, amount reported',
     (await findSosPreview(db, closed.id))?.state === 'closed' &&
-    (await findSosPreview(db, full.id))?.state === 'full' &&
-    (await findSosPreview(db, paused.id))?.state === 'paused');
+    (await findSosPreview(db, full.id))?.state === 'full');
   check('an unknown or malformed id gives nothing', (await findSosPreview(db, 'nosuchcollection1')) === null && (await findSosPreview(db, '../etc')) === null);
 
   /* ---------- The card itself ---------- */

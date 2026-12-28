@@ -181,7 +181,6 @@
       "cycle": "新しい周期 · {{date}}まで",
       "cycleWithAmount": "新しい周期 · あなたの{{amount}} · {{date}}まで",
       "closed": "ニーズは終了しました",
-      "blocked": "ニーズは一時停止中です",
       "joinedTitle": "新しい参加",
       "joined": "あなたのニーズに、誰かが参加を知らせました",
       "incoming": "知り合いであることを確認してください",
@@ -375,20 +374,7 @@
     "publicWarning": "ニーズのページは公開されています。名前、金額、意向の合計は誰でも見られます。このリンクを開いた人は、あなたにつながりの申請を送れます。",
     "closeTitle": "ニーズを閉じますか？",
     "closeBody": "{{goal}}のうち{{current}}が表明されました。",
-    "suspended": "ニーズは一時停止中です",
-    "suspendedReason": "理由：{{reason}}",
     "writeSupport": "サポートに連絡",
-    "suspend": "一時停止",
-    "resume": "再開",
-    "suspendTitle": "このニーズを一時停止しますか？",
-    "resumeTitle": "このニーズを再開しますか？",
-    "resumeBody": "再び参加を知らせることができ、チャットも開けます。",
-    "reason": {
-      "COMPLAINTS": "参加者からの苦情",
-      "SUSPECTED_FRAUD": "不正の疑い",
-      "RULES_VIOLATION": "ルール違反",
-      "AUTHOR_REQUEST": "作者のお願いに応じて"
-    },
     "goalReached": "意向が必要な金額に達しました",
     "pastCrumb": "活動",
     "chatLabel": "参加者のチャット",
@@ -489,7 +475,6 @@
     "participantOne": "参加者 {{count}}人",
     "participantFew": "参加者 {{count}}人",
     "participantMany": "参加者 {{count}}人",
-    "paused": "一時停止中",
     "noOpen": "開いているニーズはありません",
     "noPast": "終了したものはまだありません",
     "pastVia": "{{name}}経由",
@@ -1148,7 +1133,6 @@
     "joinNext": "次はログインです。Apple、Google、Telegram、またはメールです。",
     "openTelegram": "Telegram で開く",
     "closedLine": "このニーズは終了しています。",
-    "suspendedLine": "このニーズは一時停止中です。",
     "fullLine": "意向が必要な金額に達しました。",
     "takePart": "参加する",
     "nextTitle": "参加するなら",
@@ -1202,7 +1186,11 @@
     "unknownUser": "不明なユーザー",
     "attachFile": "ファイルを添付",
     "photoAlt": "写真",
-    "file": "ファイル"
+    "file": "ファイル",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "ニーズ",
@@ -1500,55 +1488,6 @@
     "community": "コミュニティのチャット",
     "voice": "音声"
   },
-  "moderation": {
-    "complain": "報告する",
-    "complainTitle": "このニーズを報告する",
-    "complainBody": "この報告は、作成者の1次の握手の人たちに表示されます。作成者には個別の報告は見えず、名前も表示しません。",
-    "comment": "コメント",
-    "commentHint": "任意です。280文字までです。",
-    "submit": "報告を送る",
-    "reasons": {
-      "COMPLAINTS": "参加者からの苦情",
-      "SUSPECTED_FRAUD": "不正の疑い",
-      "RULES_VIOLATION": "ルール違反",
-      "ACCOUNT_HACKED": "アカウントが乗っ取られたようです"
-    },
-    "feedTitle": "{{name}} · ニーズへの苦情",
-    "feedSubtitle": "何かご存じですか？",
-    "questionTitle": "{{name}} · ニーズへの苦情",
-    "questionBody": "報告した人の名前は伏せられます。",
-    "reasonsHeading": "理由",
-    "openCollection": "ニーズを開く",
-    "vote": {
-      "PROBLEM": "はい、問題があります：一時停止する",
-      "OK": "問題ありません。これは誤りです",
-      "UNKNOWN": "わかりません"
-    },
-    "voted": "回答を保存しました",
-    "heldTitle": "作成者の知り合いの判断により、ニーズは一時停止されています",
-    "heldOwner": "あなたに近い人たちが、こう決めました。",
-    "adminOpen": "ネットワークの未解決の問題",
-    "adminEmpty": "開いている質問はありません",
-    "adminEscalation": "作成者の1次の握手で投票できる人が3人未満のため、管理者が判断します。",
-    "adminMeta": "報告 {{complaints}}件 · {{audience}}人中{{votes}}人が回答",
-    "uphold": "一時停止",
-    "dismiss": "報告を取り下げる",
-    "errors": {
-      "AUTHOR": "自分のニーズは報告できません",
-      "NOT_ELIGIBLE": "報告できるのは、参加者と、作者の1次の握手だけです",
-      "ALREADY": "このニーズは、すでに報告しています",
-      "BANNED": "取り下げられた報告が2件あると、30日間は新しい報告ができません",
-      "UNAVAILABLE": "このニーズは報告できません",
-      "REVIEW_OPEN": "このニーズへの報告は、すでに確認中です",
-      "ESCALATED": "管理者は、すでにこのニーズを見ています",
-      "COOLDOWN": "このニーズは確認されたばかりです。新しい報告は30日待ちます",
-      "TOO_SOON": "参加者は、参加を知らせてから1時間後に報告できます",
-      "REVIEW_CLOSED": "この質問は、すでに閉じられています",
-      "NOT_AUDIENCE": "この質問は、あなたには送られていません",
-      "ALREADY_VOTED": "すでに回答しています",
-      "GENERIC": "送れませんでした"
-    }
-  },
   "nativePush": {
     "promptTitle": "通知をオンにしますか?",
     "promptBody": "ネットワーク内のリクエストやニーズをすぐに知ることができます。通知がなくても「ネットワーク」タブのフィードで確認でき、通知はあとから設定でオンにできます。",
@@ -1669,14 +1608,6 @@
     "skillMatchWanted": {
       "title": "マッチ",
       "body": "ネットワークの誰かが、あなたが提供できるものを探しています。アプリで確認してください。"
-    },
-    "reviewOpened": {
-      "title": "ニーズへの報告",
-      "body": "{{name}}さんのニーズに報告が寄せられました。何か知っていますか？"
-    },
-    "reviewEscalated": {
-      "title": "ニーズへの報告",
-      "body": "作成者の1次の握手で投票できる人が3人未満のため、管理者が決めます。"
     },
     "inactivityWarning": {
       "title": "Social Organizerのプロフィールが削除されます",

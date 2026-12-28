@@ -253,10 +253,6 @@ const DevUI = import.meta.env.DEV
   ? lazy(() => import('./components/ui2/DevUIPage').then((module) => ({ default: module.DevUIPage })))
   : null;
 
-const ModerationPreview = import.meta.env.DEV
-  ? lazy(() => import('./pages/ModerationPreviewPage').then((module) => ({ default: module.ModerationPreviewPage })))
-  : null;
-
 /**
  * In-app path for an https App Link / Universal Link on our origin: /invite/<token>, /i/<id> and /sos/<id>, as declared
  * in AndroidManifest.xml and apple-app-site-association. Anything else stays in the browser.
@@ -509,17 +505,6 @@ export function App() {
                 }
               />
             ) : null}
-            {ModerationPreview ? (
-              <Route
-                path={DEV_WEB_ROUTES.DEV_MODERATION}
-                element={
-                  <Suspense fallback={<RouteFallback full />}>
-                    <ModerationPreview />
-                  </Suspense>
-                }
-              />
-            ) : null}
-
             <Route element={<ShellGate />}>
               <Route element={<ShellRoutes />}>
                 <Route path={WEB_ROUTES.HOME} element={<HomeIndex />} />

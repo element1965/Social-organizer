@@ -185,7 +185,6 @@
       "cycle": "מחזור חדש · עד {{date}}",
       "cycleWithAmount": "מחזור חדש · {{amount}} שלכם · עד {{date}}",
       "closed": "הצורך נסגר",
-      "blocked": "הצורך מושהה",
       "joinedTitle": "השתתפות חדשה",
       "joined": "מישהו דיווח על השתתפות בצורך שלכם",
       "incoming": "אשרו שאתם מכירים",
@@ -385,20 +384,7 @@
     "publicWarning": "עמוד הצורך ציבורי: השם, הסכום וסך הכוונות גלויים לכולם. מי שפותח את הקישור יכול לשלוח לכם בקשת חיבור.",
     "closeTitle": "לסגור את הצורך?",
     "closeBody": "דווחו {{current}} מתוך {{goal}}.",
-    "suspended": "הצורך מושהה",
-    "suspendedReason": "סיבה: {{reason}}",
     "writeSupport": "כתיבה לתמיכה",
-    "suspend": "השהיה",
-    "resume": "חידוש",
-    "suspendTitle": "להשהות את הצורך?",
-    "resumeTitle": "לחדש את הצורך?",
-    "resumeBody": "אפשר שוב לדווח על השתתפות ולפתוח את הצ'אט.",
-    "reason": {
-      "COMPLAINTS": "תלונות ממשתתפים",
-      "SUSPECTED_FRAUD": "חשד להונאה",
-      "RULES_VIOLATION": "הפרת כללים",
-      "AUTHOR_REQUEST": "לבקשת היוצר"
-    },
     "goalReached": "הכוונות הגיעו לסכום הדרוש",
     "pastCrumb": "פעילות",
     "chatLabel": "צ'אט המשתתפים",
@@ -499,7 +485,6 @@
     "participantOne": "{{count}} משתתף",
     "participantFew": "{{count}} משתתפים",
     "participantMany": "{{count}} משתתפים",
-    "paused": "מושהה",
     "noOpen": "אין צרכים פתוחים",
     "noPast": "עדיין אין צרכים סגורים",
     "pastVia": "דרך {{name}}",
@@ -1162,7 +1147,6 @@
     "joinNext": "אחר כך התחברות: Apple, Google, Telegram או דוא״ל.",
     "openTelegram": "פתיחה ב-Telegram",
     "closedLine": "הצורך נסגר.",
-    "suspendedLine": "הצורך מושהה.",
     "fullLine": "הכוונות הגיעו לסכום הדרוש.",
     "takePart": "להשתתף",
     "nextTitle": "אם תחליטו להשתתף",
@@ -1216,7 +1200,11 @@
     "unknownUser": "משתמש לא ידוע",
     "attachFile": "צרף קובץ",
     "photoAlt": "תמונה",
-    "file": "קובץ"
+    "file": "קובץ",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "צורך",
@@ -1530,55 +1518,6 @@
     "community": "צ'אט הקהילה",
     "voice": "קול"
   },
-  "moderation": {
-    "complain": "תלונה",
-    "complainTitle": "תלונה על ההודעה על הצורך",
-    "complainBody": "את התלונה יראו האנשים בלחיצת היד ה-1 של היוצר. היוצר לא רואה תלונות בודדות, ואנחנו לא מציגים שמות.",
-    "comment": "תגובה",
-    "commentHint": "לא חובה, עד 280 תווים.",
-    "submit": "שליחת דיווח",
-    "reasons": {
-      "COMPLAINTS": "תלונות ממשתתפים",
-      "SUSPECTED_FRAUD": "חשד להונאה",
-      "RULES_VIOLATION": "הפרת כללים",
-      "ACCOUNT_HACKED": "נראה שהחשבון נתפס"
-    },
-    "feedTitle": "{{name}} · תלונות על צורך",
-    "feedSubtitle": "אתם יודעים משהו?",
-    "questionTitle": "{{name}} · תלונות על צורך",
-    "questionBody": "שמות המדווחים נשארים מוסתרים.",
-    "reasonsHeading": "סיבות",
-    "openCollection": "פתיחת הצורך",
-    "vote": {
-      "PROBLEM": "כן, יש בעיה: להשהות",
-      "OK": "הכול בסדר, זו טעות",
-      "UNKNOWN": "אני לא יודע"
-    },
-    "voted": "התשובה נשמרה",
-    "heldTitle": "הצורך הושהה בהחלטת המכרים של היוצר",
-    "heldOwner": "כך החליטו אנשים מהמעגל הקרוב שלכם.",
-    "adminOpen": "שאלות פתוחות ברשת",
-    "adminEmpty": "אין שאלות פתוחות",
-    "adminEscalation": "פחות משלושה אנשים בלחיצת היד ה-1 של היוצר יכולים להצביע, ולכן מנהל מחליט.",
-    "adminMeta": "{{complaints}} דיווחים · ענו {{votes}} מתוך {{audience}}",
-    "uphold": "השהיה",
-    "dismiss": "ביטול הדיווחים",
-    "errors": {
-      "AUTHOR": "אי אפשר להתלונן על הצורך שלכם",
-      "NOT_ELIGIBLE": "רק משתתפים ולחיצת היד ה-1 של היוצר יכולים לדווח",
-      "ALREADY": "כבר התלוננתם על הצורך הזה",
-      "BANNED": "אחרי שני דיווחים שבוטלו, דיווחים חדשים לא זמינים ל-30 יום",
-      "UNAVAILABLE": "אי אפשר להתלונן על הצורך הזה",
-      "REVIEW_OPEN": "תלונות על הצורך הזה כבר בבדיקה",
-      "ESCALATED": "מנהל כבר בודק את הצורך הזה",
-      "COOLDOWN": "הצורך הזה נבדק לא מזמן. תלונות חדשות ממתינות 30 יום",
-      "TOO_SOON": "משתתפים יכולים להתלונן שעה אחרי הדיווח על ההשתתפות",
-      "REVIEW_CLOSED": "השאלה הזו כבר סגורה",
-      "NOT_AUDIENCE": "השאלה הזו לא נשלחה אליכם",
-      "ALREADY_VOTED": "כבר עניתם",
-      "GENERIC": "לא הצלחנו לשלוח"
-    }
-  },
   "nativePush": {
     "promptTitle": "להפעיל התראות?",
     "promptBody": "כך תדעו מיד על בקשות וצרכים ברשת שלכם. אפשר גם למצוא אותם בפיד בלשונית “רשת” ולהפעיל התראות מאוחר יותר בהגדרות.",
@@ -1699,14 +1638,6 @@
     "skillMatchWanted": {
       "title": "התאמה",
       "body": "מישהו ברשת שלכם מחפש את מה שאתם יכולים להציע. פתחו את האפליקציה כדי לראות."
-    },
-    "reviewOpened": {
-      "title": "דיווחים על צורך",
-      "body": "אנשים דיווחו על צורך של {{name}}. אתם יודעים משהו?"
-    },
-    "reviewEscalated": {
-      "title": "דיווחים על צורך",
-      "body": "פחות משלושה אנשים מלחיצת היד הראשונה של היוצר יכולים להצביע, ולכן מנהל מחליט."
     },
     "inactivityWarning": {
       "title": "הפרופיל שלכם ב-Social Organizer יימחק",

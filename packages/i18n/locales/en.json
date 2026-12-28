@@ -185,7 +185,6 @@
       "cycle": "New cycle · until {{date}}",
       "cycleWithAmount": "New cycle · your {{amount}} · until {{date}}",
       "closed": "Need closed",
-      "blocked": "Need paused",
       "joinedTitle": "New participation",
       "joined": "Someone reported Participation in your Need",
       "incoming": "Confirm you know each other",
@@ -383,20 +382,7 @@
     "publicWarning": "The Need page is public: the name, the amount and the total of intentions are visible to everyone. Whoever opens the link can send you a connection request.",
     "closeTitle": "Close the Need?",
     "closeBody": "{{current}} of {{goal}} reported.",
-    "suspended": "Need paused",
-    "suspendedReason": "Reason: {{reason}}",
     "writeSupport": "Write to support",
-    "suspend": "Pause",
-    "resume": "Resume",
-    "suspendTitle": "Pause this Need?",
-    "resumeTitle": "Resume this Need?",
-    "resumeBody": "People will be able to report Participation and open the chat again.",
-    "reason": {
-      "COMPLAINTS": "Complaints from participants",
-      "SUSPECTED_FRAUD": "Suspected fraud",
-      "RULES_VIOLATION": "Rules violation",
-      "AUTHOR_REQUEST": "At the author's request"
-    },
     "goalReached": "Intentions have reached the amount needed",
     "pastCrumb": "Activity",
     "chatLabel": "Participants’ chat",
@@ -494,7 +480,6 @@
     "participantOne": "{{count}} participant",
     "participantFew": "{{count}} participants",
     "participantMany": "{{count}} participants",
-    "paused": "Paused",
     "noOpen": "No open Needs",
     "noPast": "Nothing closed yet",
     "pastVia": "via {{name}}",
@@ -1155,7 +1140,6 @@
     "joinNext": "Next is sign-in: Apple, Google, Telegram, or email.",
     "openTelegram": "Open in Telegram",
     "closedLine": "This Need is closed.",
-    "suspendedLine": "This Need is paused.",
     "fullLine": "Intentions have reached the amount needed.",
     "takePart": "Take part",
     "nextTitle": "If you take part",
@@ -1209,7 +1193,11 @@
     "unknownUser": "Unknown user",
     "attachFile": "Attach file",
     "photoAlt": "photo",
-    "file": "File"
+    "file": "File",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Need",
@@ -1515,55 +1503,6 @@
     "community": "Community chat",
     "voice": "Voice"
   },
-  "moderation": {
-    "complain": "Complain",
-    "complainTitle": "Complain about this Need",
-    "complainBody": "People in the author’s 1st handshake see the report. The author does not see individual reports, and we do not show names.",
-    "comment": "Comment",
-    "commentHint": "Optional, up to 280 characters.",
-    "submit": "Send report",
-    "reasons": {
-      "COMPLAINTS": "Complaints from participants",
-      "SUSPECTED_FRAUD": "Suspected fraud",
-      "RULES_VIOLATION": "Rules violation",
-      "ACCOUNT_HACKED": "The account looks taken over"
-    },
-    "feedTitle": "{{name}} · Complaints about a Need",
-    "feedSubtitle": "Do you know anything?",
-    "questionTitle": "{{name}} · Complaints about a Need",
-    "questionBody": "Names of the people who reported stay hidden.",
-    "reasonsHeading": "Reasons",
-    "openCollection": "Open Need",
-    "vote": {
-      "PROBLEM": "Yes, there is a problem: pause it",
-      "OK": "It is fine, this is a mistake",
-      "UNKNOWN": "I don't know"
-    },
-    "voted": "Answer saved",
-    "heldTitle": "Need paused by the author’s acquaintances",
-    "heldOwner": "People close to you decided this.",
-    "adminOpen": "Open network questions",
-    "adminEmpty": "No open questions",
-    "adminEscalation": "Fewer than three people in the author’s 1st handshake can vote, so an admin decides.",
-    "adminMeta": "{{complaints}} reports · {{votes}} of {{audience}} answered",
-    "uphold": "Pause",
-    "dismiss": "Drop reports",
-    "errors": {
-      "AUTHOR": "You can't complain about your own Need",
-      "NOT_ELIGIBLE": "Only participants and the author's 1st handshake can report",
-      "ALREADY": "You already complained about this Need",
-      "BANNED": "After two dropped reports, new ones are unavailable for 30 days",
-      "UNAVAILABLE": "You can't complain about this Need",
-      "REVIEW_OPEN": "Reports on this Need are already under review",
-      "ESCALATED": "An admin is already looking at this Need",
-      "COOLDOWN": "This Need was just reviewed. New complaints wait 30 days",
-      "TOO_SOON": "Participants can complain an hour after they report Participation",
-      "REVIEW_CLOSED": "This question is already closed",
-      "NOT_AUDIENCE": "This question was not sent to you",
-      "ALREADY_VOTED": "You already answered",
-      "GENERIC": "Could not send"
-    }
-  },
   "nativePush": {
     "promptTitle": "Turn on notifications?",
     "promptBody": "You will hear about requests and Needs in your network right away. You can also find them in the feed on the Network tab and turn on notifications later in Settings.",
@@ -1684,14 +1623,6 @@
     "skillMatchWanted": {
       "title": "Match",
       "body": "Someone in your network is looking for what you can offer. Open the app to see it."
-    },
-    "reviewOpened": {
-      "title": "Complaints about a Need",
-      "body": "{{name}} posted a Need that people reported. Do you know anything?"
-    },
-    "reviewEscalated": {
-      "title": "Complaints about a Need",
-      "body": "Fewer than three people in the author’s 1st handshake can vote, so an admin decides."
     },
     "inactivityWarning": {
       "title": "Your Social Organizer profile will be deleted",

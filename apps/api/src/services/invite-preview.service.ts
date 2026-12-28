@@ -101,8 +101,8 @@ export type SosPreview = {
   name: string;
   photoUrl: string | null;
   language: string;
-  /** open: people can still take part; full: the amount is reported; closed; paused (moderation or the circle) */
-  state: 'open' | 'full' | 'closed' | 'paused';
+  /** open: people can still take part; full: the amount is reported; closed */
+  state: 'open' | 'full' | 'closed';
 };
 
 /** Collection ids are cuids; anything else is not looked up. */
@@ -119,15 +119,13 @@ export async function findSosPreview(db: PrismaClient, rawId: string): Promise<S
     where: { id: rawId },
     select: {
       status: true,
-      blockReason: true,
       creator: { select: { name: true, photoUrl: true, language: true, deletedAt: true } },
     },
   });
   if (!collection || collection.creator.deletedAt) return null;
   const state: SosPreview['state'] =
     collection.status === 'ACTIVE' ? 'open'
-      : collection.status === 'BLOCKED' ? (collection.blockReason != null ? 'paused' : 'full')
-        : 'closed';
+      : collection.status === 'BLOCKED' ? 'full' : 'closed';
   return { name: collection.creator.name, photoUrl: collection.creator.photoUrl, language: collection.creator.language, state };
 }
 
@@ -135,7 +133,6 @@ const SOS_STATE_LINE: Record<SosPreview['state'], string> = {
   open: 'sos.joinCircleBody',
   full: 'sos.fullLine',
   closed: 'sos.closedLine',
-  paused: 'sos.suspendedLine',
 };
 
 /** The same headline as the public Need page. */

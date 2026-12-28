@@ -77,7 +77,7 @@ async function eligibleNonRequest(db: PrismaClient, { userId, notice }: NeedDeli
   const where: Prisma.CollectionWhereInput = type === 'closed'
     ? { status: 'CLOSED' }
     : {
-      type: 'REGULAR', cycleNumber: wave, status: { in: ['ACTIVE', 'BLOCKED'] }, blockReason: null,
+      type: 'REGULAR', cycleNumber: wave, status: { in: ['ACTIVE', 'BLOCKED'] },
       currentCycleStart: { gt: new Date(Date.now() - REGULAR_CYCLE_DAYS * 24 * 60 * 60_000) },
       obligations: {
         some: {
@@ -285,7 +285,7 @@ async function authorizeRequests(
         AND (COALESCE(s."ignoreStreak", 0) < ${IGNORE_LIMIT} OR s."lastSentAt" IS NULL
           OR s."lastSentAt" <= ${dbClock} - ${PROBE_AFTER_DAYS} * interval '1 day')
         AND n.status IN ('READ', 'UNREAD') AND n."expiresAt" > ${dbClock}
-        AND c.status = 'ACTIVE' AND c."blockReason" IS DISTINCT FROM 'COMMUNITY'
+        AND c.status = 'ACTIVE'
         AND c.amount > COALESCE(p.total, 0)
         AND NOT EXISTS (
           SELECT 1 FROM obligations o WHERE o."collectionId" = c.id

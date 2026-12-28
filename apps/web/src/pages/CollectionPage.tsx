@@ -8,8 +8,7 @@ import { PreviousCycles } from '../components/collection/PreviousCycles';
 import { ParticipantList, type ParticipantRow } from '../components/collection/ParticipantList';
 import { MarkableParticipantList } from '../components/collection/PaidMarks';
 import { QrSheet } from '../components/collection/QrSheet';
-import { CommunityHoldNote } from '../components/moderation/CommunityHoldNote';
-import { ComplainEntry } from '../components/moderation/ComplainEntry';
+import { SupportEntry } from '../components/support/SupportEntry';
 import { amountIssue, asDate, chatLinkIssue, firstName, formatDay, isHttpsUrl, parseWhole, relativePast, shortUrl } from '../components/collection/text';
 import { Button } from '../components/ui2/Button';
 import { Card } from '../components/ui2/Card';
@@ -36,13 +35,6 @@ import { foldHidden } from '../components/person/PathChain';
 import { FirstParticipation } from '../components/collection/FirstParticipation';
 import { isFirstRunPending } from '../components/onboarding/flow';
 
-
-const REASONS = ['COMPLAINTS', 'SUSPECTED_FRAUD', 'RULES_VIOLATION', 'AUTHOR_REQUEST'] as const;
-type BlockReason = (typeof REASONS)[number];
-
-function isReason(value: string | null | undefined): value is BlockReason {
-  return REASONS.some((reason) => reason === value);
-}
 
 /**
  * Desktop dialog is a two-column grid, so the first child sits on the left (the destructive one).
@@ -122,7 +114,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const originBack = origin?.needOrigin ? smartBack : null;
 
   const me = trpc.user.me.useQuery();
-  const admin = trpc.faq.isAdmin.useQuery();
   const connections = trpc.connection.list.useQuery();
   const collection = trpc.collection.getById.useQuery({ id: id ?? '' }, { enabled: !!id, refetchInterval: 30_000 });
   const declineNeed = useDeclineNeed();
@@ -164,8 +155,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const closeCollection = trpc.collection.close.useMutation({ ...local, onSuccess: refresh });
   const updateChat = trpc.collection.updateChatLink.useMutation({ ...local, onSuccess: refresh });
   const updateGoal = trpc.collection.updateAmount.useMutation({ ...local, onSuccess: refresh });
-  const block = trpc.collection.block.useMutation({ ...local, onSuccess: refresh });
-  const unblock = trpc.collection.unblock.useMutation({ ...local, onSuccess: refresh });
   // A visitor who came by a Need link (the bot, the public page, a scanned code) asks the author to confirm the
   // acquaintance only by pressing the button: nothing is sent on load. Nothing connects here either, so the
   // network stays as it is; a failure shows on the page with its own Retry.
@@ -196,9 +185,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const [chatError, setChatError] = useState('');
   const [goalAmount, setGoalAmount] = useState('');
   const [goalError, setGoalError] = useState('');
-  const [adminOpen, setAdminOpen] = useState(false);
-  const [reason, setReason] = useState<BlockReason | null>(null);
-  const openAssistant = () => navigate('/me/help/assistant');
 
   useEffect(() => {
     if (seeded || !me.data) return;
@@ -212,15 +198,8 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   // A sheet opens clean: an earlier failure in it is not shown again
   const resetDecline = decline.reset;
   const resetClose = closeCollection.reset;
-  const resetBlock = block.reset;
-  const resetUnblock = unblock.reset;
   useEffect(() => { if (declineOpen) resetDecline(); }, [declineOpen, resetDecline]);
   useEffect(() => { if (closeOpen) resetClose(); }, [closeOpen, resetClose]);
-  useEffect(() => {
-    if (!adminOpen) return;
-    resetBlock();
-    resetUnblock();
-  }, [adminOpen, resetBlock, resetUnblock]);
 
   // A request dropped because another account signed in (lib/trpc.ts) is not a failure: the cache is cleared
   // on the switch and the Need is read again for the new account, so it waits like a first load
@@ -252,24 +231,21 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const activeObligations = data.obligations.filter((row) => row.unsubscribedAt == null);
   const myRow = activeObligations.find((row) => row.userId === userId);
   const myObl = myRow?.amount == null ? undefined : { ...myRow, amount: myRow.amount };
-  const communityHold = data.blockReason === 'COMMUNITY';
-  const adminHold = data.status === 'BLOCKED' && isReason(data.blockReason);
-  const held = adminHold || communityHold;
-  const goalMet = data.status === 'BLOCKED' && !data.blockReason;
+  // Intentions cover the amount: the only meaning of BLOCKED
+  const goalMet = data.status === 'BLOCKED';
   const closed = data.status === 'CLOSED' || data.status === 'CANCELLED';
   const hasGoal = data.amount != null && data.amount > 0;
   const renewal = data.type === 'REGULAR' && data.cycleNumber > 1 && data.currentCycleStart != null;
   const needsConfirm = !!myObl && data.needsCycleConfirmation;
-  const showDecline = !owner && !!myObl && !closed && !held;
+  const showDecline = !owner && !!myObl && !closed;
   const chatLink = data.chatLink ?? '';
-  const canOpenChat = !owner && !!myObl && !needsConfirm && !closed && !held && !editing && isHttpsUrl(chatLink);
+  const canOpenChat = !owner && !!myObl && !needsConfirm && !closed && !editing && isHttpsUrl(chatLink);
   const firstParticipation = createObligation.data;
   const firstHandshake = acceptSos.variables?.collectionId === data.id && acceptSos.data?.firstConnection === true;
   const sosAnswered = acceptSos.variables?.collectionId === data.id && acceptSos.isSuccess;
   const askSosAcquaintance = isSos && !!userId && !owner && !sosAnswered && data.status === 'ACTIVE'
     && connections.isSuccess && !direct.has(data.creatorId);
   const waitsForMe = data.waitingForMe && requestExpiry[0] != null && requestExpiry[0] > Date.now();
-  const showAdmin = admin.data?.isAdmin === true && !closed && (data.status === 'ACTIVE' || held);
   const language = i18n.language;
   const creatorName = resolve(data.creatorId, data.creator.name);
   const intention = me.data?.monthlyBudget;
@@ -307,7 +283,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const acquaintanceName = acquaintance?.contactable && !acquaintance.hidden
     ? resolve(acquaintance.id, acquaintance.name).trim()
     : '';
-  const askAcquaintance = !owner && (data.status === 'ACTIVE' || goalMet) && !held
+  const askAcquaintance = !owner && (data.status === 'ACTIVE' || goalMet)
     && pathPeople.length >= 3 && acquaintance && acquaintance.id !== data.creatorId && acquaintanceName
     ? { id: acquaintance.id, name: acquaintanceName }
     : undefined;
@@ -318,7 +294,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
     t('collection.stageClosed'),
   ];
   const stageDone = Number(hasGoal) + (closed ? 2 : owner || myObl ? 1 : 0);
-  const showCloseNote = !owner && !closed && !held && !needsConfirm && !goalMet && hasGoal;
+  const showCloseNote = !owner && !closed && !needsConfirm && !goalMet && hasGoal;
 
   const back = originBack ?? (closed
     ? { label: t('collection.pastCrumb'), to: '/me/history' }
@@ -464,11 +440,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   };
 
   const sosUrl = buildSosInviteUrl(data.id);
-  const headerAction = showAdmin ? (
-    <Button variant="text" onClick={() => { setReason(null); setAdminOpen(true); }}>
-      {held ? t('collection.resume') : t('collection.suspend')}
-    </Button>
-  ) : null;
   const withdrawAction = showDecline ? (
     <Button
       variant="textDanger"
@@ -484,7 +455,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
       width="column"
       back={back}
       title={desktop ? (owner ? t('collection.yours') : t('collection.title')) : undefined}
-      action={headerAction}
     >
       <NeedSummaryCard
         pathNames={showPath ? pathNames : undefined}
@@ -530,23 +500,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
         </p>
       ) : null}
 
-      {communityHold ? <CommunityHoldNote owner={owner} onSupport={openAssistant} /> : null}
-
-      {adminHold ? (
-        <div className="mt-3 rounded-xl bg-sos-soft px-4 py-3 text-body-s font-semibold text-sos">
-          <p className="font-extrabold">{t('collection.suspended')}</p>
-          {owner && isReason(data.blockReason) ? (
-            <p className="mt-1">{t('collection.suspendedReason', { reason: t(`collection.reason.${data.blockReason}`) })}</p>
-          ) : null}
-          {owner ? (
-            <Button variant="text" className="mt-1 px-0 text-sos" onClick={openAssistant}>
-              {t('collection.writeSupport')}
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
-
-      {owner && !hasGoal && !closed && !held ? (
+      {owner && !hasGoal && !closed ? (
         <Card className="mt-3">
           <Input
             variant="money"
@@ -560,7 +514,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
         </Card>
       ) : null}
 
-      {!owner && !myObl && data.status === 'ACTIVE' && !held ? (
+      {!owner && !myObl && data.status === 'ACTIVE' ? (
         <Card className="mt-3">
           <Input
             variant="money"
@@ -653,7 +607,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
       ) : null}
       <ActionError error={actionErrorBesides(confirmCycle.error, 'pledge')} />
 
-      {!owner && myObl && !needsConfirm && !closed && !held ? (
+      {!owner && myObl && !needsConfirm && !closed ? (
         <MyParticipationCard
           amount={myObl.amount}
           editor={editing ? (
@@ -680,7 +634,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
       ) : null}
 
       {/* A newcomer's first Participation, made just now on this page: what happens next, once */}
-      {firstRun && !owner && myObl && firstParticipation?.firstParticipation && firstParticipation.id === myObl.id && !closed && !held ? (
+      {firstRun && !owner && myObl && firstParticipation?.firstParticipation && firstParticipation.id === myObl.id && !closed ? (
         <FirstParticipation
           authorName={firstName(creatorName)}
           amount={myObl.amount}
@@ -692,7 +646,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
 
       {owner && !closed ? (
         <Card className="mt-3">
-          {justCreated && !held ? (
+          {justCreated ? (
             <div className="mb-3">
               <h2 ref={focusCreated} tabIndex={-1} className="so-focus rounded-sm text-body font-extrabold text-ink">
                 {t('collection.created.title')}
@@ -730,21 +684,17 @@ function CollectionScreen({ id }: { id: string | undefined }) {
               <IconPen className="h-5 w-5 shrink-0 text-care" />
             </button>
           )}
-          {!held ? (
-            <>
-              {/* The share button may shrink (minmax(0,1fr)) and carries the short label, so the QR button always keeps its 56 px */}
-              <div className="mt-3 grid grid-cols-[minmax(0,1fr)_56px] gap-2.5">
-                <Button className="w-full min-w-0" icon={<IconShare />} aria-label={t('collection.share')} onClick={share}>
-                  {copied ? t('collection.shareCopied') : t('add.share')}
-                </Button>
-                <Button variant="secondary" className="w-full px-0" aria-label={t('collection.qrSheetTitle')} onClick={() => setQrOpen(true)}>
-                  <IconQr className="h-5 w-5" />
-                </Button>
-              </div>
-              <MessengerButtons className="mt-2.5" text={shareText} urlFor={() => buildSosInviteUrl(data.id)} />
-              <p className="mt-3 text-label font-semibold text-ink-muted">{t('collection.publicWarning')}</p>
-            </>
-          ) : null}
+          {/* The share button may shrink (minmax(0,1fr)) and carries the short label, so the QR button always keeps its 56 px */}
+          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_56px] gap-2.5">
+            <Button className="w-full min-w-0" icon={<IconShare />} aria-label={t('collection.share')} onClick={share}>
+              {copied ? t('collection.shareCopied') : t('add.share')}
+            </Button>
+            <Button variant="secondary" className="w-full px-0" aria-label={t('collection.qrSheetTitle')} onClick={() => setQrOpen(true)}>
+              <IconQr className="h-5 w-5" />
+            </Button>
+          </div>
+          <MessengerButtons className="mt-2.5" text={shareText} urlFor={() => buildSosInviteUrl(data.id)} />
+          <p className="mt-3 text-label font-semibold text-ink-muted">{t('collection.publicWarning')}</p>
         </Card>
       ) : null}
 
@@ -758,7 +708,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
           onPerson={(userIdToOpen) => navigate(`/person/${userIdToOpen}`)}
           onSaved={refresh}
           onCloseCollection={() => setCloseOpen(true)}
-          emptyAction={held ? undefined : (
+          emptyAction={(
             <Button size="md" variant="secondary" icon={<IconShare />} onClick={share}>
               {copied ? t('collection.shareCopied') : t('add.share')}
             </Button>
@@ -769,7 +719,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
       )}
 
       {/* A participant can pass an open Need on to others who know its author: the page is public anyway */}
-      {!owner && myObl && !closed && !held && data.status === 'ACTIVE' ? (
+      {!owner && myObl && !closed && data.status === 'ACTIVE' ? (
         <Card className="mt-3">
           <p className="text-body-s font-semibold text-ink">{t('collection.shareNext')}</p>
           <Button className="mt-3 w-full" variant="secondary" icon={<IconShare />} onClick={share}>
@@ -787,7 +737,7 @@ function CollectionScreen({ id }: { id: string | undefined }) {
         </Button>
       ) : null}
 
-      {!owner && !closed && !held ? <ComplainEntry collectionId={data.id} /> : null}
+      {owner ? null : <SupportEntry about={{ kind: 'need', id: data.id }} />}
 
       <QrSheet open={qrOpen} url={sosUrl} onClose={() => setQrOpen(false)} />
 
@@ -822,56 +772,6 @@ function CollectionScreen({ id }: { id: string | undefined }) {
         )}
       >
         <ActionError error={closeCollection.error} className="mt-0" />
-      </Sheet>
-
-      <Sheet
-        open={adminOpen}
-        onClose={() => setAdminOpen(false)}
-        title={held ? t('collection.resumeTitle') : t('collection.suspendTitle')}
-        description={held ? t('collection.resumeBody') : undefined}
-        footer={sheetPair(
-          desktop,
-          <Button
-            variant={held ? 'primary' : 'danger'}
-            className="w-full"
-            loading={block.isPending || unblock.isPending}
-            disabled={!held && reason == null}
-            onClick={() => {
-              // Only the action about to run may speak in the sheet
-              block.reset();
-              unblock.reset();
-              if (held) {
-                unblock.mutate({ id: data.id }, { onSuccess: () => setAdminOpen(false) });
-                return;
-              }
-              if (!reason) return;
-              block.mutate({ id: data.id, reason }, { onSuccess: () => setAdminOpen(false) });
-            }}
-          >
-            {held ? t('collection.resume') : t('collection.suspend')}
-          </Button>,
-          <Button variant="secondary" className="w-full" onClick={() => setAdminOpen(false)}>{t('common.cancel')}</Button>,
-          !held,
-        )}
-      >
-        <ActionError error={block.error ?? unblock.error} className="mt-0 mb-3" />
-        {held ? null : (
-          <div className="flex flex-col gap-2">
-            {REASONS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={reason === item}
-                onClick={() => setReason(item)}
-                className={reason === item
-                  ? 'so-focus min-h-row rounded-lg bg-ink px-4 text-start text-body font-bold text-canvas'
-                  : 'so-focus min-h-row rounded-lg border border-line bg-canvas px-4 text-start text-body font-bold text-ink'}
-              >
-                {t(`collection.reason.${item}`)}
-              </button>
-            ))}
-          </div>
-        )}
       </Sheet>
 
     </Screen>

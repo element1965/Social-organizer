@@ -27,7 +27,6 @@ const LISTS = {
   mine: (u: Utils) => u.collection.myActive.invalidate(),
   participating: (u: Utils) => u.collection.myParticipating.invalidate(),
   milestones: (u: Utils) => u.milestone.list.invalidate(),
-  reviews: (u: Utils) => u.moderation.myOpenReviews.invalidate(),
   connectionCount: (u: Utils) => u.connection.getCount.invalidate(),
   // Everything derived from the person's own connections (a request confirmed in the bot, a join on another
   // device): the one shared refresh, the same as after a connection made in this app (lists, graph, network
@@ -50,7 +49,6 @@ const DEPENDENTS: Record<string, List[]> = {
   // Joining a Need ends its request in the badge, and the notices carry my own pledge on it
   participating: ['participating', 'attention', 'notifications'],
   milestones: ['milestones'],
-  reviews: ['reviews'],
   // A change in the person's own connections: the shared network refresh (lists, graph, figure, stats, gate,
   // the connection count the Circle watches to announce a join, and the milestones that carry the same number).
   connections: ['network'],

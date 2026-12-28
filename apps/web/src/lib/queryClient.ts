@@ -30,7 +30,6 @@ const STALE_TIMES: Array<[path: string[], staleTime: number | (() => number)]> =
   [['invite', 'getByToken'], freshAtStart],
   [['collection', 'askAccess'], freshAtStart],
   [['pending', 'acceptedRecent'], freshAtStart],
-  [['moderation', 'myOpenReviews'], freshAtStart],
   [['notification', 'pulse'], freshAtStart],
 ];
 

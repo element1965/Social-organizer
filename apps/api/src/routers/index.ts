@@ -18,7 +18,6 @@ import { skillsRouter } from './skills.router.js';
 import { matchesRouter } from './matches.router.js';
 import { supportRouter } from './support.router.js';
 import { milestoneRouter } from './milestone.router.js';
-import { moderationRouter } from './moderation.router.js';
 import { growthRouter } from './growth.router.js';
 
 import { shakeRouter } from './shake.router.js';
@@ -44,7 +43,6 @@ export const appRouter = router({
   matches: matchesRouter,
   support: supportRouter,
   milestone: milestoneRouter,
-  moderation: moderationRouter,
   growth: growthRouter,
 });
 

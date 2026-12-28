@@ -183,7 +183,6 @@
       "cycle": "Uusi jakso · {{date}} asti",
       "cycleWithAmount": "Uusi jakso · sinun {{amount}} · {{date}} asti",
       "closed": "Tarve suljettu",
-      "blocked": "Tarve keskeytetty",
       "joinedTitle": "Uusi osallistuminen",
       "joined": "Joku ilmoitti osallistumisesta tarpeeseesi",
       "incoming": "Vahvista, että tunnette toisenne",
@@ -380,20 +379,7 @@
     "publicWarning": "Tarpeen sivu on julkinen: nimi, summa ja aikomusten yhteismäärä näkyvät kaikille. Linkin avaaja voi lähettää sinulle yhteyspyynnön.",
     "closeTitle": "Suljetaanko tarve?",
     "closeBody": "Ilmoitettu {{current}} / {{goal}}.",
-    "suspended": "Tarve keskeytetty",
-    "suspendedReason": "Syy: {{reason}}",
     "writeSupport": "Kirjoita tukeen",
-    "suspend": "Keskeytä",
-    "resume": "Jatka",
-    "suspendTitle": "Keskeytetäänkö tämä tarve?",
-    "resumeTitle": "Jatketaanko tätä tarvetta?",
-    "resumeBody": "Osallistumisesta voi taas ilmoittaa ja keskustelun voi avata.",
-    "reason": {
-      "COMPLAINTS": "Osallistujien valitukset",
-      "SUSPECTED_FRAUD": "Epäily petoksesta",
-      "RULES_VIOLATION": "Sääntöjen rikkominen",
-      "AUTHOR_REQUEST": "Tekijän pyynnöstä"
-    },
     "goalReached": "Aikomukset ovat saavuttaneet tarvittavan summan",
     "pastCrumb": "Toiminta",
     "chatLabel": "Osallistujien keskustelu",
@@ -494,7 +480,6 @@
     "participantOne": "{{count}} osallistuja",
     "participantFew": "{{count}} osallistujaa",
     "participantMany": "{{count}} osallistujaa",
-    "paused": "Keskeytetty",
     "noOpen": "Ei avoimia tarpeita",
     "noPast": "Ei vielä suljettuja",
     "pastVia": "{{name}} kautta",
@@ -1155,7 +1140,6 @@
     "joinNext": "Seuraavaksi kirjautuminen: Apple, Google, Telegram tai sähköposti.",
     "openTelegram": "Avaa Telegramissa",
     "closedLine": "Tämä tarve on suljettu.",
-    "suspendedLine": "Tämä tarve on keskeytetty.",
     "fullLine": "Aikomukset ovat saavuttaneet tarvittavan summan.",
     "takePart": "Osallistu",
     "nextTitle": "Jos osallistut",
@@ -1209,7 +1193,11 @@
     "unknownUser": "Tuntematon käyttäjä",
     "attachFile": "Liitä tiedosto",
     "photoAlt": "kuva",
-    "file": "Tiedosto"
+    "file": "Tiedosto",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Tarve",
@@ -1515,55 +1503,6 @@
     "community": "Yhteisön keskustelu",
     "voice": "Ääni"
   },
-  "moderation": {
-    "complain": "Valita",
-    "complainTitle": "Valita tästä tarpeesta",
-    "complainBody": "Tekijän 1. kädenpuristuksen ihmiset näkevät ilmoituksen. Tekijä ei näe yksittäisiä ilmoituksia, emmekä näytä nimiä.",
-    "comment": "Kommentti",
-    "commentHint": "Valinnainen, enintään 280 merkkiä.",
-    "submit": "Lähetä ilmoitus",
-    "reasons": {
-      "COMPLAINTS": "Osallistujien valitukset",
-      "SUSPECTED_FRAUD": "Epäily petoksesta",
-      "RULES_VIOLATION": "Sääntöjen rikkominen",
-      "ACCOUNT_HACKED": "Tili näyttää vallatulta"
-    },
-    "feedTitle": "{{name}} · Tarpeesta on tehty ilmoituksia",
-    "feedSubtitle": "Tiedätkö jotain?",
-    "questionTitle": "{{name}} · Tarpeesta on tehty ilmoituksia",
-    "questionBody": "Ilmoittajien nimet pysyvät piilossa.",
-    "reasonsHeading": "Syyt",
-    "openCollection": "Avaa tarve",
-    "vote": {
-      "PROBLEM": "Kyllä, ongelma on: keskeytä",
-      "OK": "Kaikki on kunnossa, tämä on erehdys",
-      "UNKNOWN": "En tiedä"
-    },
-    "voted": "Vastaus tallennettu",
-    "heldTitle": "Tekijän tuttavat ovat keskeyttäneet tarpeen",
-    "heldOwner": "Näin päättivät lähelläsi olevat ihmiset.",
-    "adminOpen": "Verkoston avoimet kysymykset",
-    "adminEmpty": "Ei avoimia kysymyksiä",
-    "adminEscalation": "Tekijän 1. kädenpuristuksessa äänioikeutettuja on alle kolme, joten ylläpitäjä päättää.",
-    "adminMeta": "{{complaints}} ilmoitusta · {{votes}} / {{audience}} vastasi",
-    "uphold": "Keskeytä",
-    "dismiss": "Hylkää ilmoitukset",
-    "errors": {
-      "AUTHOR": "Omasta tarpeestasi ei voi valittaa",
-      "NOT_ELIGIBLE": "Vain osallistujat ja tekijän 1. kädenpuristus voivat ilmoittaa",
-      "ALREADY": "Olet jo valittanut tästä tarpeesta",
-      "BANNED": "Kahden hylätyn ilmoituksen jälkeen uudet ovat poissa käytöstä 30 päivää",
-      "UNAVAILABLE": "Tästä tarpeesta ei voi valittaa",
-      "REVIEW_OPEN": "Tätä tarvetta koskevia ilmoituksia käsitellään jo",
-      "ESCALATED": "Ylläpitäjä katsoo jo tätä tarvetta",
-      "COOLDOWN": "Tämä tarve tarkistettiin juuri. Uudet valitukset odottavat 30 päivää",
-      "TOO_SOON": "Osallistuja voi valittaa tunnin kuluttua osallistumisesta ilmoittamisesta",
-      "REVIEW_CLOSED": "Tämä kysymys on jo suljettu",
-      "NOT_AUDIENCE": "Tätä kysymystä ei lähetetty sinulle",
-      "ALREADY_VOTED": "Olet jo vastannut",
-      "GENERIC": "Lähetys ei onnistunut"
-    }
-  },
   "nativePush": {
     "promptTitle": "Otetaanko ilmoitukset käyttöön?",
     "promptBody": "Saat heti tiedon pyynnöistä ja tarpeista verkostossasi. Ne näkyvät myös syötteessä Verkosto-välilehdellä, ja ilmoitukset voi ottaa käyttöön myöhemmin asetuksista.",
@@ -1684,14 +1623,6 @@
     "skillMatchWanted": {
       "title": "Osuma",
       "body": "Joku verkostossasi etsii sitä, mitä voit tarjota. Avaa sovellus nähdäksesi."
-    },
-    "reviewOpened": {
-      "title": "Ilmoituksia tarpeesta",
-      "body": "{{name}} on julkaissut tarpeen, josta on tehty ilmoituksia. Tiedätkö asiasta jotain?"
-    },
-    "reviewEscalated": {
-      "title": "Ilmoituksia tarpeesta",
-      "body": "Alle kolme henkilöä tekijän ensimmäisestä kädenpuristuksesta voi äänestää, joten ylläpitäjä päättää."
     },
     "inactivityWarning": {
       "title": "Social Organizer -profiilisi poistetaan",

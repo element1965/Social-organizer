@@ -20,7 +20,6 @@ export async function runSpecialNotify(db: PrismaClient): Promise<number> {
   const collections = await db.collection.findMany({
     where: {
       status: 'ACTIVE',
-      blockReason: null,
       creator: { role: { in: ['AUTHOR', 'DEVELOPER'] }, deletedAt: null },
     },
     select: { id: true, creatorId: true, creator: { select: { role: true } } },
@@ -55,7 +54,7 @@ export async function runSpecialNotify(db: PrismaClient): Promise<number> {
       const expiresAt = new Date(Date.now() + NOTIFICATION_TTL_HOURS * 60 * 60 * 1000);
       const count = await transactionWithRetry(db, async (tx) => {
         const need = await findNeedForUpdate(tx, col.id);
-        if (!need || need.status !== 'ACTIVE' || need.blockReason != null) return 0;
+        if (!need || need.status !== 'ACTIVE') return 0;
         const result = await tx.notification.createMany({
           data: users.map((u) => ({ userId: u.id, collectionId: col.id, type, handshakePath: [], expiresAt, wave: 0 })),
           skipDuplicates: true,

@@ -187,7 +187,6 @@
       "cycle": "Nový cyklus · do {{date}}",
       "cycleWithAmount": "Nový cyklus · vaše {{amount}} · do {{date}}",
       "closed": "Potřeba uzavřena",
-      "blocked": "Potřeba pozastavena",
       "joinedTitle": "Nová účast",
       "joined": "Někdo oznámil účast ve vaší potřebě",
       "incoming": "Potvrďte, že se znáte",
@@ -390,20 +389,7 @@
     "publicWarning": "Stránka potřeby je veřejná: jméno, částku a součet záměrů vidí všichni. Kdo otevře odkaz, může vám poslat žádost o připojení.",
     "closeTitle": "Uzavřít potřebu?",
     "closeBody": "Uvedeno {{current}} z {{goal}}.",
-    "suspended": "Potřeba pozastavena",
-    "suspendedReason": "Důvod: {{reason}}",
     "writeSupport": "Napsat podpoře",
-    "suspend": "Pozastavit",
-    "resume": "Obnovit",
-    "suspendTitle": "Pozastavit tuto potřebu?",
-    "resumeTitle": "Obnovit tuto potřebu?",
-    "resumeBody": "Lidé budou moci znovu oznámit účast a otevřít chat.",
-    "reason": {
-      "COMPLAINTS": "Stížnosti účastníků",
-      "SUSPECTED_FRAUD": "Podezření na podvod",
-      "RULES_VIOLATION": "Porušení pravidel",
-      "AUTHOR_REQUEST": "Na žádost autora"
-    },
     "goalReached": "Záměry dosáhly potřebné částky",
     "pastCrumb": "Aktivita",
     "chatLabel": "Chat účastníků",
@@ -504,7 +490,6 @@
     "participantOne": "{{count}} účastník",
     "participantFew": "{{count}} účastníci",
     "participantMany": "{{count}} účastníků",
-    "paused": "Pozastaveno",
     "noOpen": "Žádné otevřené potřeby",
     "noPast": "Zatím nic uzavřeného",
     "pastVia": "přes {{name}}",
@@ -1169,7 +1154,6 @@
     "joinNext": "Dál je přihlášení: Apple, Google, Telegram nebo e-mail.",
     "openTelegram": "Otevřít v Telegramu",
     "closedLine": "Tato potřeba je uzavřená.",
-    "suspendedLine": "Tato potřeba je pozastavená.",
     "fullLine": "Záměry dosáhly potřebné částky.",
     "takePart": "Zúčastnit se",
     "nextTitle": "Když se rozhodnete zúčastnit",
@@ -1223,7 +1207,11 @@
     "unknownUser": "Neznámý uživatel",
     "attachFile": "Připojit soubor",
     "photoAlt": "fotka",
-    "file": "Soubor"
+    "file": "Soubor",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Potřeba",
@@ -1545,55 +1533,6 @@
     "community": "Chat komunity",
     "voice": "Hlas"
   },
-  "moderation": {
-    "complain": "Nahlásit",
-    "complainTitle": "Nahlásit oznámení o potřebě",
-    "complainBody": "Stížnost uvidí lidé z 1. podání ruky autora. Autor jednotlivé stížnosti nevidí a jména nezobrazujeme.",
-    "comment": "Komentář",
-    "commentHint": "Volitelné, nejvýš 280 znaků.",
-    "submit": "Odeslat hlášení",
-    "reasons": {
-      "COMPLAINTS": "Stížnosti účastníků",
-      "SUSPECTED_FRAUD": "Podezření na podvod",
-      "RULES_VIOLATION": "Porušení pravidel",
-      "ACCOUNT_HACKED": "Účet vypadá jako převzatý"
-    },
-    "feedTitle": "{{name}} · Stížnosti na potřebu",
-    "feedSubtitle": "Víte o tom něco?",
-    "questionTitle": "{{name}} · Stížnosti na potřebu",
-    "questionBody": "Jména těch, kdo nahlásili, neukazujeme.",
-    "reasonsHeading": "Důvody",
-    "openCollection": "Otevřít potřebu",
-    "vote": {
-      "PROBLEM": "Ano, je tu problém: pozastavit",
-      "OK": "Je to v pořádku, tohle je omyl",
-      "UNKNOWN": "Nevím"
-    },
-    "voted": "Odpověď uložena",
-    "heldTitle": "Potřeba pozastavena rozhodnutím známých autora",
-    "heldOwner": "Rozhodli tak lidé z vašeho blízkého kruhu.",
-    "adminOpen": "Otevřené otázky sítě",
-    "adminEmpty": "Žádné otevřené otázky",
-    "adminEscalation": "Hlasovat mohou méně než tři lidé z 1. podání ruky autora, proto rozhodne administrátor.",
-    "adminMeta": "{{complaints}} hlášení · odpovědělo {{votes}} z {{audience}}",
-    "uphold": "Pozastavit",
-    "dismiss": "Stáhnout hlášení",
-    "errors": {
-      "AUTHOR": "Vlastní potřebu nahlásit nejde",
-      "NOT_ELIGIBLE": "Nahlásit mohou účastníci a 1. podání ruky autora",
-      "ALREADY": "Tuto potřebu už jste nahlásili",
-      "BANNED": "Po dvou stažených hlášeních jsou nová 30 dní nedostupná",
-      "UNAVAILABLE": "Tuto potřebu nahlásit nejde",
-      "REVIEW_OPEN": "Stížnosti na tuto potřebu se už posuzují",
-      "ESCALATED": "Tuto potřebu už řeší správce",
-      "COOLDOWN": "Tato potřeba se právě řešila. Nová hlášení až za 30 dní",
-      "TOO_SOON": "Účastník může nahlásit hodinu poté, co oznámí účast",
-      "REVIEW_CLOSED": "Tahle otázka už je uzavřená",
-      "NOT_AUDIENCE": "Tahle otázka není pro vás",
-      "ALREADY_VOTED": "Už jste odpověděli",
-      "GENERIC": "Nepodařilo se odeslat"
-    }
-  },
   "nativePush": {
     "promptTitle": "Zapnout oznámení?",
     "promptBody": "Hned se dozvíte o žádostech a potřebách ve své síti. Bez oznámení je všechno vidět v kanálu na kartě Síť a oznámení můžete zapnout později v nastavení.",
@@ -1714,14 +1653,6 @@
     "skillMatchWanted": {
       "title": "Shoda",
       "body": "Někdo z vaší sítě hledá to, co můžete nabídnout. Otevřete aplikaci a podívejte se."
-    },
-    "reviewOpened": {
-      "title": "Hlášení k potřebě",
-      "body": "Lidé nahlásili potřebu, kterou zveřejňuje {{name}}. Víte o tom něco?"
-    },
-    "reviewEscalated": {
-      "title": "Hlášení k potřebě",
-      "body": "Hlasovat mohou méně než tři lidé z 1. podání ruky autora, proto rozhodne správce."
     },
     "inactivityWarning": {
       "title": "Váš profil v Social Organizer bude smazán",

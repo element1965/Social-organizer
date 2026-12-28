@@ -29,17 +29,10 @@ const DEMO_COLLECTION = import.meta.env.DEV ? {
   currency: 'USD',
   createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
   closedAt: null as string | null,
-  suspended: false,
   creator: { id: 'demo', name: 'Андрей Луб', photoUrl: null as string | null },
   _count: { obligations: 7 },
 } : null;
 
-
-/** Old API exposes blockReason; the new one exposes suspended and never the raw reason. */
-function isSuspended(collection: { status: string; suspended?: boolean; blockReason?: string | null }): boolean {
-  if (typeof collection.suspended === 'boolean') return collection.suspended;
-  return collection.status === 'BLOCKED' && collection.blockReason != null;
-}
 
 export function SosLandingPage() {
   const { collectionId } = useParams<{ collectionId: string }>();
@@ -148,7 +141,6 @@ export function SosLandingPage() {
       people={collection._count.obligations}
       opened={asDate(collection.createdAt)}
       closed={asDate(collection.closedAt)}
-      suspended={isSuspended(collection)}
       language={language}
       telegramUrl={!isPreview && collectionId && TELEGRAM_MINI_APP_BOT && !isTelegramWebApp()
         ? `https://t.me/${TELEGRAM_MINI_APP_BOT}?startapp=sos_${collectionId}`
@@ -170,7 +162,6 @@ type PublicBodyProps = {
   people: number;
   opened: Date | null;
   closed: Date | null;
-  suspended: boolean;
   language: string;
   telegramUrl: string | null;
   /** Not signed in: the button leads to sign-in first, and the page says so. */
@@ -189,7 +180,6 @@ function PublicBody({
   people,
   opened,
   closed,
-  suspended,
   language,
   telegramUrl,
   guest,
@@ -197,8 +187,7 @@ function PublicBody({
 }: PublicBodyProps) {
   const { t } = useTranslation();
   const closedStatus = status === 'CLOSED' || status === 'CANCELLED';
-  const adminHold = status === 'BLOCKED' && suspended;
-  const goalMet = status === 'BLOCKED' && !suspended;
+  const goalMet = status === 'BLOCKED';
   const joinable = status === 'ACTIVE';
   const hasGoal = amount != null && amount > 0;
   const percent = hasGoal ? Math.max(0, Math.min(100, (currentAmount / amount) * 100)) : 0;
@@ -209,7 +198,6 @@ function PublicBody({
 
   let footer = '';
   if (closedStatus) footer = t('sos.closedLine');
-  else if (adminHold) footer = t('sos.suspendedLine');
   else if (goalMet) footer = t('sos.fullLine');
 
   return (

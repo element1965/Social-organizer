@@ -181,7 +181,6 @@
       "cycle": "Chu kỳ mới · đến {{date}}",
       "cycleWithAmount": "Chu kỳ mới · {{amount}} của bạn · đến {{date}}",
       "closed": "Nhu cầu đã đóng",
-      "blocked": "Nhu cầu tạm dừng",
       "joinedTitle": "Sự tham gia mới",
       "joined": "Có người thông báo tham gia vào nhu cầu của bạn",
       "incoming": "Xác nhận là quen nhau",
@@ -375,20 +374,7 @@
     "publicWarning": "Trang nhu cầu là công khai: tên, số tiền và tổng dự định đều hiển thị với mọi người. Ai mở liên kết đều có thể gửi cho bạn yêu cầu kết nối.",
     "closeTitle": "Đóng nhu cầu?",
     "closeBody": "Đã nêu {{current}} trên {{goal}}.",
-    "suspended": "Nhu cầu tạm dừng",
-    "suspendedReason": "Lý do: {{reason}}",
     "writeSupport": "Viết cho bộ phận hỗ trợ",
-    "suspend": "Tạm dừng",
-    "resume": "Mở lại",
-    "suspendTitle": "Tạm dừng nhu cầu này?",
-    "resumeTitle": "Mở lại nhu cầu này?",
-    "resumeBody": "Mọi người sẽ lại có thể thông báo tham gia và mở chat.",
-    "reason": {
-      "COMPLAINTS": "Khiếu nại từ người tham gia",
-      "SUSPECTED_FRAUD": "Nghi ngờ gian lận",
-      "RULES_VIOLATION": "Vi phạm quy tắc",
-      "AUTHOR_REQUEST": "Theo đề nghị của người tạo"
-    },
     "goalReached": "Các dự định đã đạt số tiền cần",
     "pastCrumb": "Hoạt động",
     "chatLabel": "Chat của người tham gia",
@@ -489,7 +475,6 @@
     "participantOne": "{{count}} người tham gia",
     "participantFew": "{{count}} người tham gia",
     "participantMany": "{{count}} người tham gia",
-    "paused": "Tạm dừng",
     "noOpen": "Không có nhu cầu đang mở",
     "noPast": "Chưa có gì đã đóng",
     "pastVia": "qua {{name}}",
@@ -1148,7 +1133,6 @@
     "joinNext": "Tiếp theo là đăng nhập: Apple, Google, Telegram hoặc email.",
     "openTelegram": "Mở trong Telegram",
     "closedLine": "Nhu cầu này đã đóng.",
-    "suspendedLine": "Nhu cầu này đang tạm dừng.",
     "fullLine": "Các dự định đã đạt số tiền cần.",
     "takePart": "Tham gia",
     "nextTitle": "Nếu bạn tham gia",
@@ -1202,7 +1186,11 @@
     "unknownUser": "Người dùng không xác định",
     "attachFile": "Đính kèm tệp",
     "photoAlt": "ảnh",
-    "file": "Tệp"
+    "file": "Tệp",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Nhu cầu",
@@ -1500,55 +1488,6 @@
     "community": "Chat cộng đồng",
     "voice": "Giọng nói"
   },
-  "moderation": {
-    "complain": "Báo cáo",
-    "complainTitle": "Báo cáo thông báo nhu cầu này",
-    "complainBody": "Những người ở cái bắt tay thứ 1 của người tạo sẽ thấy báo cáo. Người tạo không thấy từng báo cáo riêng, và chúng tôi không hiển thị tên.",
-    "comment": "Ghi chú",
-    "commentHint": "Không bắt buộc, tối đa 280 ký tự.",
-    "submit": "Gửi báo cáo",
-    "reasons": {
-      "COMPLAINTS": "Khiếu nại từ người tham gia",
-      "SUSPECTED_FRAUD": "Nghi ngờ gian lận",
-      "RULES_VIOLATION": "Vi phạm quy tắc",
-      "ACCOUNT_HACKED": "Tài khoản có vẻ bị chiếm"
-    },
-    "feedTitle": "{{name}} · Khiếu nại về một nhu cầu",
-    "feedSubtitle": "Bạn có biết gì không?",
-    "questionTitle": "{{name}} · Khiếu nại về một nhu cầu",
-    "questionBody": "Tên những người báo cáo được giữ kín.",
-    "reasonsHeading": "Lý do",
-    "openCollection": "Mở nhu cầu",
-    "vote": {
-      "PROBLEM": "Có, có vấn đề: tạm dừng",
-      "OK": "Ổn, đây là nhầm lẫn",
-      "UNKNOWN": "Tôi không biết"
-    },
-    "voted": "Đã lưu câu trả lời",
-    "heldTitle": "Nhu cầu bị tạm dừng theo quyết định của người quen người tạo",
-    "heldOwner": "Người gần bạn đã quyết định như vậy.",
-    "adminOpen": "Vấn đề đang mở của mạng lưới",
-    "adminEmpty": "Không có câu hỏi đang mở",
-    "adminEscalation": "Có ít hơn ba người ở cái bắt tay thứ 1 của người tạo có thể bỏ phiếu, nên quản trị viên sẽ quyết định.",
-    "adminMeta": "{{complaints}} báo cáo · {{votes}} trong {{audience}} đã trả lời",
-    "uphold": "Tạm dừng",
-    "dismiss": "Bỏ các báo cáo",
-    "errors": {
-      "AUTHOR": "Bạn không báo cáo nhu cầu của chính mình được",
-      "NOT_ELIGIBLE": "Chỉ người tham gia và cái bắt tay thứ 1 của người tạo mới báo cáo được",
-      "ALREADY": "Bạn đã báo cáo nhu cầu này",
-      "BANNED": "Sau hai báo cáo bị bỏ, báo cáo mới không dùng được trong 30 ngày",
-      "UNAVAILABLE": "Không báo cáo nhu cầu này được",
-      "REVIEW_OPEN": "Các báo cáo về nhu cầu này đang được xem xét",
-      "ESCALATED": "Quản trị viên đang xem nhu cầu này",
-      "COOLDOWN": "Nhu cầu này vừa được xem xét. Báo cáo mới phải đợi 30 ngày",
-      "TOO_SOON": "Người tham gia có thể báo cáo một giờ sau khi thông báo tham gia",
-      "REVIEW_CLOSED": "Câu hỏi này đã đóng",
-      "NOT_AUDIENCE": "Câu hỏi này không gửi cho bạn",
-      "ALREADY_VOTED": "Bạn đã trả lời",
-      "GENERIC": "Không gửi được"
-    }
-  },
   "nativePush": {
     "promptTitle": "Bật thông báo?",
     "promptBody": "Bạn sẽ biết ngay về các yêu cầu và nhu cầu trong mạng lưới của mình. Bạn cũng có thể xem chúng trong bảng tin ở thẻ «Mạng lưới» và bật thông báo sau trong Cài đặt.",
@@ -1669,14 +1608,6 @@
     "skillMatchWanted": {
       "title": "Phù hợp",
       "body": "Một người trong mạng lưới của bạn đang tìm thứ bạn có thể đề nghị. Mở ứng dụng để xem."
-    },
-    "reviewOpened": {
-      "title": "Báo cáo về một nhu cầu",
-      "body": "Có người đã báo cáo nhu cầu của {{name}}. Bạn có biết gì không?"
-    },
-    "reviewEscalated": {
-      "title": "Báo cáo về một nhu cầu",
-      "body": "Có dưới ba người trong nhóm bắt tay thứ nhất của người tạo có thể bỏ phiếu, nên quản trị viên quyết định."
     },
     "inactivityWarning": {
       "title": "Hồ sơ Social Organizer của bạn sẽ bị xóa",

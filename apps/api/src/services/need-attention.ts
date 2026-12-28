@@ -4,7 +4,6 @@ import { NEED_REQUEST_TYPES } from './notify-routing.service.js';
 
 export const openNeedForRequests = {
   status: 'ACTIVE',
-  OR: [{ blockReason: null }, { blockReason: { not: 'COMMUNITY' } }],
 } satisfies Prisma.CollectionWhereInput;
 
 export function liveNeedRequests(now: Date): Prisma.NotificationWhereInput {
@@ -42,7 +41,6 @@ export async function waitingNeedRenewals(db: PrismaClient, userId: string) {
       id: true,
       creatorId: true,
       status: true,
-      blockReason: true,
       type: true,
       cycleNumber: true,
       currentCycleStart: true,

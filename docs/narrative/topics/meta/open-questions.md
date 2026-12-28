@@ -85,10 +85,7 @@ note it affects.
    a person reported. A person who only asks looks like a newcomer. Options from the test run: show
    the facts on the Need page next to the author's name, also at zero, with "in the network since
    <month>"; decide whether the number of Needs is shown as a fact.
-10. **Circle moderation has two exits.** The author can close a Need during a review (it ends
-    INCONCLUSIVE and the complaints are removed), and nobody can complain after a Need is closed.
-    Proposed by a test run: no close or cancel while a review is open (or let the review finish), and
-    a complaint window of about 14 days after closing. Check first how often it happens.
+10. ~~Circle moderation has two exits.~~ Gone with the complaints and reviews (removed 2026-12-28).
 11. **One-tap inquiry.** The handshake chain on the Need page is plain names
     (`components/ui2/PathFigure.tsx`); making them links to the person pages, and showing "N people
     from your circle know the author" (the shared-acquaintance count already exists for

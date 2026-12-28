@@ -4,9 +4,9 @@ import { localizedPush, pushDate, pushLanguage } from '../src/services/push-copy
 
 describe('push copy in the recipient language', () => {
   it('fills placeholders from the recipient locale', () => {
-    expect(localizedPush('ru', 'reviewOpened', 'https://app.test/x', { name: 'Анна' })).toEqual({
-      title: 'Жалобы на потребность',
-      body: 'Поступили жалобы на потребность. Автор: Анна. Вы что-то знаете?',
+    expect(localizedPush('ru', 'connectionInvited', 'https://app.test/x', { name: 'Анна' })).toEqual({
+      title: 'Приглашение принято',
+      body: 'Анна принимает ваше приглашение. Подтвердите знакомство.',
       url: 'https://app.test/x',
     });
   });
@@ -32,7 +32,7 @@ describe('push copy in the recipient language', () => {
     expect(pushLanguage(' de ')).toBe('de');
     expect(pushLanguage('xx-YY')).toBe('en');
     expect(pushLanguage(null)).toBe('en');
-    expect(localizedPush('ru-RU', 'reviewOpened', 'https://app.test/x', { name: 'Анна' }).title).toBe('Жалобы на потребность');
+    expect(localizedPush('ru-RU', 'needClosed', 'https://app.test/x').title).toBe('Потребность закрыта');
   });
 
   it('writes a Serbian date with the genitive month and no doubled punctuation', () => {

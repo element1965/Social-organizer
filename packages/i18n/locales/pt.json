@@ -185,7 +185,6 @@
       "cycle": "Novo ciclo · até {{date}}",
       "cycleWithAmount": "Novo ciclo · seus {{amount}} · até {{date}}",
       "closed": "Necessidade encerrada",
-      "blocked": "Necessidade em pausa",
       "joinedTitle": "Nova participação",
       "joined": "Alguém informou participação na sua necessidade",
       "incoming": "Confirme que se conhecem",
@@ -385,20 +384,7 @@
     "publicWarning": "A página da necessidade é pública: o nome, o valor e o total de intenções ficam visíveis para todos. Quem abrir o link pode enviar um pedido de conexão para você.",
     "closeTitle": "Encerrar a necessidade?",
     "closeBody": "Declarado {{current}} de {{goal}}.",
-    "suspended": "Necessidade em pausa",
-    "suspendedReason": "Motivo: {{reason}}",
     "writeSupport": "Escrever ao suporte",
-    "suspend": "Pausar",
-    "resume": "Retomar",
-    "suspendTitle": "Pausar esta necessidade?",
-    "resumeTitle": "Retomar esta necessidade?",
-    "resumeBody": "As pessoas poderão informar participação e abrir o chat de novo.",
-    "reason": {
-      "COMPLAINTS": "Reclamações de participantes",
-      "SUSPECTED_FRAUD": "Suspeita de fraude",
-      "RULES_VIOLATION": "Violação das regras",
-      "AUTHOR_REQUEST": "A pedido do autor"
-    },
     "goalReached": "As intenções atingiram o valor necessário",
     "pastCrumb": "Atividade",
     "chatLabel": "Chat dos participantes",
@@ -499,7 +485,6 @@
     "participantOne": "{{count}} participante",
     "participantFew": "{{count}} participantes",
     "participantMany": "{{count}} participantes",
-    "paused": "Em pausa",
     "noOpen": "Nenhuma necessidade aberta",
     "noPast": "Nada encerrado ainda",
     "pastVia": "via {{name}}",
@@ -1162,7 +1147,6 @@
     "joinNext": "Depois é a entrada: Apple, Google, Telegram ou e-mail.",
     "openTelegram": "Abrir no Telegram",
     "closedLine": "Esta necessidade está encerrada.",
-    "suspendedLine": "Esta necessidade está em pausa.",
     "fullLine": "As intenções atingiram o valor necessário.",
     "takePart": "Participar",
     "nextTitle": "Se você decidir participar",
@@ -1216,7 +1200,11 @@
     "unknownUser": "Usuário desconhecido",
     "attachFile": "Anexar arquivo",
     "photoAlt": "foto",
-    "file": "Arquivo"
+    "file": "Arquivo",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Necessidade",
@@ -1530,55 +1518,6 @@
     "community": "Chat da comunidade",
     "voice": "Voz"
   },
-  "moderation": {
-    "complain": "Denunciar",
-    "complainTitle": "Denunciar a mensagem sobre esta necessidade",
-    "complainBody": "As pessoas do 1.º aperto de mão do autor veem a denúncia. O autor não vê denúncias individuais, e não mostramos nomes.",
-    "comment": "Comentário",
-    "commentHint": "Opcional, até 280 caracteres.",
-    "submit": "Enviar denúncia",
-    "reasons": {
-      "COMPLAINTS": "Reclamações de participantes",
-      "SUSPECTED_FRAUD": "Suspeita de fraude",
-      "RULES_VIOLATION": "Violação das regras",
-      "ACCOUNT_HACKED": "A conta parece invadida"
-    },
-    "feedTitle": "{{name}} · Reclamações sobre uma necessidade",
-    "feedSubtitle": "Você sabe de algo?",
-    "questionTitle": "{{name}} · Reclamações sobre uma necessidade",
-    "questionBody": "Os nomes de quem denunciou ficam ocultos.",
-    "reasonsHeading": "Motivos",
-    "openCollection": "Abrir necessidade",
-    "vote": {
-      "PROBLEM": "Sim, há um problema: pausar",
-      "OK": "Está tudo bem, isto é um engano",
-      "UNKNOWN": "Não sei"
-    },
-    "voted": "Resposta salva",
-    "heldTitle": "Necessidade pausada pelos conhecidos do autor",
-    "heldOwner": "Pessoas próximas de você decidiram isso.",
-    "adminOpen": "Questões abertas da rede",
-    "adminEmpty": "Nenhuma pergunta aberta",
-    "adminEscalation": "Menos de três pessoas do 1.º aperto de mão do autor podem votar, então um administrador decide.",
-    "adminMeta": "{{complaints}} denúncias · {{votes}} de {{audience}} responderam",
-    "uphold": "Pausar",
-    "dismiss": "Descartar denúncias",
-    "errors": {
-      "AUTHOR": "Você não pode denunciar a própria necessidade",
-      "NOT_ELIGIBLE": "Só participantes e o 1.º aperto de mão de quem criou podem denunciar",
-      "ALREADY": "Você já denunciou esta necessidade",
-      "BANNED": "Depois de duas denúncias descartadas, novas ficam indisponíveis por 30 dias",
-      "UNAVAILABLE": "Esta necessidade não pode ser denunciada",
-      "REVIEW_OPEN": "As denúncias sobre esta necessidade já estão em análise",
-      "ESCALATED": "Esta necessidade já foi encaminhada a um administrador",
-      "COOLDOWN": "Esta necessidade acabou de ser analisada. Novas denúncias só depois de 30 dias",
-      "TOO_SOON": "O participante pode denunciar uma hora depois de informar a participação",
-      "REVIEW_CLOSED": "Esta pergunta já está encerrada",
-      "NOT_AUDIENCE": "Esta pergunta não foi enviada a você",
-      "ALREADY_VOTED": "Você já respondeu",
-      "GENERIC": "Não foi possível enviar"
-    }
-  },
   "nativePush": {
     "promptTitle": "Ativar notificações?",
     "promptBody": "Você fica sabendo na hora dos pedidos e das necessidades na sua rede. Também pode encontrá-los no feed da aba «Rede» e ativar as notificações depois nas configurações.",
@@ -1699,14 +1638,6 @@
     "skillMatchWanted": {
       "title": "Correspondência",
       "body": "Alguém da sua rede procura o que você pode oferecer. Abra o aplicativo para ver."
-    },
-    "reviewOpened": {
-      "title": "Denúncias sobre uma necessidade",
-      "body": "Pessoas denunciaram uma necessidade de {{name}}. Você sabe de algo?"
-    },
-    "reviewEscalated": {
-      "title": "Denúncias sobre uma necessidade",
-      "body": "Menos de três pessoas do primeiro aperto de mão de quem criou podem votar, então um admin decide."
     },
     "inactivityWarning": {
       "title": "Seu perfil no Social Organizer será excluído",

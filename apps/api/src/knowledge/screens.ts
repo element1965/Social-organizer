@@ -31,8 +31,7 @@ NEED (/collection/:id)
 One Need. Author, one time or every 28 days, handshake path, reported Participation against the amount needed, and the participants' chat.
 States:
 - Open (ACTIVE). Anyone in reach can report Participation ("Report Participation" / «Сообщить об участии») with a whole-dollar amount (minimum 1 $). The field suggests their intention. The stage line shows Amount → Chat → Closed. Participation is a voluntary intention, not a payment.
-- Intentions have reached the amount needed (BLOCKED, no reason): reported Participation covers the amount needed. No new Participation. It does not mean anything was handed over.
-- Paused (BLOCKED with a reason): an admin pause, or a community hold. New Participation and the chat stop. The owner sees the reason and can write to the assistant. On lists this shows as paused.
+- Intentions have reached the amount needed (BLOCKED): reported Participation covers the amount needed. No new Participation. It does not mean anything was handed over.
 - New cycle: a Need's next 28 days (every 28 days). Current participants confirm the amount (waiting / confirmed). Confirming does not change the total already reported.
 - Closed (CLOSED or CANCELLED): past. Opens from Needs in Profile. The author can close an open Need and mark from whom they received money ("Mark as received" / «Отметить полученное»): that is the author's own mark, Social Organizer does not see or verify transfers. A participant can withdraw ("Withdraw Participation" / «Отозвать участие»). The author can set a missing amount and share a public link (/sos/:id). A visitor from that link sees the Need; if they know the author in person, they can press "Send a request" / «Отправить заявку», and only when the author confirms it do they join each other’s first handshake. Nothing connects on opening the link.
 
@@ -41,13 +40,10 @@ PROFILE / ПРОФИЛЬ (/me)
 - Participation: "Network intentions" is the sum of intentions named by people up to the 6th handshake. The Network tab and Need screen use the same reference figure. My intention (/me/stake) is the amount the person is ready to name when someone they know reports a Need. The app fills it in when they report Participation, and they can name a different amount or clear it. Activity (/me/history, Needs and Participation): open Needs appear on the Network tab, past ones in history.
 - Settings: theme Auto / Light / Dark. Notifications (the notifications channel): cycles (a reminder 3 days before a cycle and again on the day), sounds, and push when the device supports it. The row reads All, Some, or Off. Larger text. Language.
 - More: Help (/me/help), About, Sign out.
-- Admins only: Broadcast (/me/broadcast), Statistics (/me/stats), Support inbox (/support), and the moderation queue.
+- Admins only: Broadcast (/me/broadcast), Statistics (/me/stats), and Support inbox (/support).
 
 HELP (/me/help)
-FAQ (/me/help/faq), the assistant (/me/help/assistant), How it works (/how), "Show the tips again" / «Показать подсказки ещё раз» (starts the guide on the home screen), and the community chat. A Need's "write to support" opens the assistant. The assistant is this chat, not a floating button.
-
-COMMUNITY MODERATION
-A participant can complain about a Need (a reason and a short comment). Three complaints open a review. Eligible people in the author's first handshake vote for 48 hours: problem, ok, or unknown. If fewer than 3 can vote, admins take the case. Quorum is at least 3 votes and 30% of the eligible voters. The complaint is upheld when at least two votes say problem and problem beats ok: the Need is paused with a community hold. Ok winning at quorum dismisses it. No quorum, a tie, or only unknown is inconclusive: the complaints drop and nobody is penalised. Two dismissals where ok won at quorum stop that person complaining for 30 days. Open reviews also appear in the Network feed. Admins can pause or resume a Need with a reason (complaints, suspected fraud, rules, or the author's request).
+FAQ (/me/help/faq), the assistant (/me/help/assistant), How it works (/how), "Show the tips again" / «Показать подсказки ещё раз» (starts the guide on the home screen), and the community chat. "Write to support" on someone else's Need and on another person's page opens a short form; the message reaches the team with a link to that Need or person. It has no effect on the Need or the person. The assistant is this chat, not a floating button.
 
 ACCOUNT DELETION
 Inside the account: Profile → Account, at the bottom, Delete account, then confirm. It is immediate and cannot be undone. Gone: profile, photo, phone, e-mail, contacts, sign-in methods, connections and invites, the person's open Needs and their part in open Needs, notifications, push, settings, and assistant chats. People in the network see "Deleted user" with no personal data. Past Needs of other people keep the amounts without the name.

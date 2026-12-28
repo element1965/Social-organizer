@@ -67,7 +67,7 @@ export async function deleteUserAccount(
     // gets its snapshot. Include historical Needs that a hard deletion can touch by cascade.
     const needs = await tx.$queryRaw<(NeedState & { id: string })[]>`
       SELECT c."id", c."creatorId", c."status", c."type", c."cycleNumber",
-        c."currentCycleStart", c."amount", c."blockReason"
+        c."currentCycleStart", c."amount"
       FROM collections c
       WHERE c."creatorId" = ${userId} OR EXISTS (
         SELECT 1 FROM obligations o WHERE o."collectionId" = c."id" AND o."userId" = ${userId}
@@ -104,7 +104,7 @@ export async function deleteUserAccount(
     });
 
     for (const need of needs) {
-      if (need.creatorId !== userId && need.status === 'BLOCKED' && need.blockReason == null) {
+      if (need.creatorId !== userId && need.status === 'BLOCKED') {
         await applyCollectionGoal(tx, need.id, need);
       }
     }

@@ -229,7 +229,7 @@ export function useEvents(options: { displayName?: (id: string, fallback: string
       } else if (n.type === 'COLLECTION_CLOSED') {
         out.push({ ...base, kind: 'closed', title: creator, subtitle: t('circle.feed.closed'), hot: false });
       } else if (n.type === 'COLLECTION_BLOCKED') {
-        out.push({ ...base, kind: 'blocked', title: creator, subtitle: t('circle.feed.blocked'), hot: false });
+        out.push({ ...base, kind: 'blocked', title: creator, subtitle: t('collection.goalReached'), hot: false });
       } else if (n.type === 'NEW_OBLIGATION') {
         out.push({ ...base, kind: 'joined', title: t('circle.feed.joinedTitle'), subtitle: t('circle.feed.joined'), hot: false });
       } else {

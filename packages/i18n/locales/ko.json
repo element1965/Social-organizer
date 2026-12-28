@@ -181,7 +181,6 @@
       "cycle": "새 주기 · {{date}}까지",
       "cycleWithAmount": "새 주기 · 내 {{amount}} · {{date}}까지",
       "closed": "필요가 닫혔어요",
-      "blocked": "필요가 일시정지됐어요",
       "joinedTitle": "새 참여",
       "joined": "누군가 내 필요에 참여를 알렸어요",
       "incoming": "아는 사이인지 확인해 주세요",
@@ -375,20 +374,7 @@
     "publicWarning": "필요 페이지는 공개돼요. 이름, 금액, 의향 합계를 누구나 볼 수 있어요. 링크를 연 사람은 나에게 연결 신청을 보낼 수 있어요.",
     "closeTitle": "필요를 닫을까요?",
     "closeBody": "{{goal}} 중 {{current}} 밝혔어요.",
-    "suspended": "필요가 일시정지됐어요",
-    "suspendedReason": "이유: {{reason}}",
     "writeSupport": "지원팀에 쓰기",
-    "suspend": "일시정지",
-    "resume": "다시 시작",
-    "suspendTitle": "이 필요를 일시정지할까요?",
-    "resumeTitle": "이 필요를 다시 시작할까요?",
-    "resumeBody": "다시 참여를 알리고 채팅을 열 수 있어요.",
-    "reason": {
-      "COMPLAINTS": "참여자 신고",
-      "SUSPECTED_FRAUD": "사기 의심",
-      "RULES_VIOLATION": "규칙 위반",
-      "AUTHOR_REQUEST": "작성자의 부탁으로"
-    },
     "goalReached": "의향이 필요한 금액에 도달했어요",
     "pastCrumb": "활동",
     "chatLabel": "참여자 채팅",
@@ -489,7 +475,6 @@
     "participantOne": "참여자 {{count}}명",
     "participantFew": "참여자 {{count}}명",
     "participantMany": "참여자 {{count}}명",
-    "paused": "일시정지",
     "noOpen": "열린 필요가 없어요",
     "noPast": "아직 종료된 것이 없어요",
     "pastVia": "{{name}} 경유",
@@ -1148,7 +1133,6 @@
     "joinNext": "다음은 로그인이에요. Apple, Google, Telegram, 또는 이메일이요.",
     "openTelegram": "Telegram에서 열기",
     "closedLine": "이 필요는 닫혔어요.",
-    "suspendedLine": "이 필요는 일시정지됐어요.",
     "fullLine": "의향이 필요한 금액에 도달했어요.",
     "takePart": "참여하기",
     "nextTitle": "참여하기로 한다면",
@@ -1202,7 +1186,11 @@
     "unknownUser": "알 수 없는 사용자",
     "attachFile": "파일 첨부",
     "photoAlt": "사진",
-    "file": "파일"
+    "file": "파일",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "필요",
@@ -1500,55 +1488,6 @@
     "community": "커뮤니티 채팅",
     "voice": "음성"
   },
-  "moderation": {
-    "complain": "신고하기",
-    "complainTitle": "이 필요 신고",
-    "complainBody": "신고는 작성자의 1차 악수에 있는 사람들이 봐요. 작성자는 개별 신고를 볼 수 없고, 이름도 보여 주지 않아요.",
-    "comment": "댓글",
-    "commentHint": "선택이에요. 280자까지예요.",
-    "submit": "신고 보내기",
-    "reasons": {
-      "COMPLAINTS": "참여자 신고",
-      "SUSPECTED_FRAUD": "사기 의심",
-      "RULES_VIOLATION": "규칙 위반",
-      "ACCOUNT_HACKED": "계정이 넘어간 것 같아요"
-    },
-    "feedTitle": "{{name}} · 필요에 관한 신고",
-    "feedSubtitle": "아는 게 있나요?",
-    "questionTitle": "{{name}} · 필요에 관한 신고",
-    "questionBody": "신고한 사람의 이름은 숨겨져요.",
-    "reasonsHeading": "이유",
-    "openCollection": "필요 열기",
-    "vote": {
-      "PROBLEM": "네, 문제가 있어요. 일시 중지해 주세요",
-      "OK": "문제없어요. 오해예요",
-      "UNKNOWN": "모르겠어요"
-    },
-    "voted": "답을 저장했어요",
-    "heldTitle": "작성자의 지인들이 이 필요를 일시 중지했어요",
-    "heldOwner": "가까운 사람들이 이렇게 정했어요.",
-    "adminOpen": "네트워크의 열린 문제",
-    "adminEmpty": "열린 질문이 없어요",
-    "adminEscalation": "작성자의 1차 악수에서 투표할 수 있는 사람이 세 명보다 적어서 관리자가 결정해요.",
-    "adminMeta": "신고 {{complaints}}건 · {{audience}}명 중 {{votes}}명이 답함",
-    "uphold": "일시정지",
-    "dismiss": "신고 철회",
-    "errors": {
-      "AUTHOR": "내 필요는 신고할 수 없어요",
-      "NOT_ELIGIBLE": "참여자와 작성자의 1차 악수만 신고할 수 있어요",
-      "ALREADY": "이 필요는 이미 신고했어요",
-      "BANNED": "신고가 두 번 기각되면 30일 동안 새로 신고할 수 없어요",
-      "UNAVAILABLE": "이 필요는 신고할 수 없어요",
-      "REVIEW_OPEN": "이 필요에 대한 신고를 이미 검토하고 있어요",
-      "ESCALATED": "이 필요는 이미 관리자가 보고 있어요",
-      "COOLDOWN": "이 필요는 방금 검토됐어요. 새 신고는 30일 뒤에 할 수 있어요",
-      "TOO_SOON": "참여를 알리고 한 시간이 지나야 신고할 수 있어요",
-      "REVIEW_CLOSED": "이 질문은 이미 닫혔어요",
-      "NOT_AUDIENCE": "이 질문은 나에게 온 것이 아니에요",
-      "ALREADY_VOTED": "이미 답했어요",
-      "GENERIC": "보내지 못했어요"
-    }
-  },
   "nativePush": {
     "promptTitle": "알림을 켤까요?",
     "promptBody": "내 네트워크의 신청과 필요를 바로 알 수 있어요. “네트워크” 탭의 피드에서도 볼 수 있고, 알림은 나중에 설정에서 켤 수 있어요.",
@@ -1669,14 +1608,6 @@
     "skillMatchWanted": {
       "title": "매칭",
       "body": "네트워크의 누군가가 내가 제공할 수 있는 것을 찾고 있어요. 앱을 열어 확인하세요."
-    },
-    "reviewOpened": {
-      "title": "필요에 대한 신고",
-      "body": "{{name}} 님이 올린 필요에 신고가 들어왔어요. 알고 있는 것이 있나요?"
-    },
-    "reviewEscalated": {
-      "title": "필요에 대한 신고",
-      "body": "작성자의 1차 악수에서 투표할 수 있는 사람이 3명보다 적어서 관리자가 정해요."
     },
     "inactivityWarning": {
       "title": "Social Organizer 프로필이 삭제될 예정이에요",

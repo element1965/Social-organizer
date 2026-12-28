@@ -191,7 +191,6 @@
       "cycle": "دورة جديدة · حتى {{date}}",
       "cycleWithAmount": "دورة جديدة · مبلغك {{amount}} · حتى {{date}}",
       "closed": "أُغلق الاحتياج",
-      "blocked": "الاحتياج متوقف مؤقتًا",
       "joinedTitle": "مشاركة جديدة",
       "joined": "أعلن أحدهم عن مشاركته في احتياجك",
       "incoming": "أكّد أننا نعرف بعضنا",
@@ -400,20 +399,7 @@
     "publicWarning": "صفحة الاحتياج عامة: الاسم والمبلغ ومجموع النوايا ظاهرة للجميع. من يفتح الرابط يمكنه أن يرسل إليك طلب اتصال.",
     "closeTitle": "إغلاق الاحتياج؟",
     "closeBody": "المُعلَن {{current}} من {{goal}}.",
-    "suspended": "الاحتياج متوقف مؤقتًا",
-    "suspendedReason": "السبب: {{reason}}",
     "writeSupport": "مراسلة الدعم",
-    "suspend": "إيقاف",
-    "resume": "استئناف",
-    "suspendTitle": "إيقاف هذا الاحتياج مؤقتًا؟",
-    "resumeTitle": "استئناف هذا الاحتياج؟",
-    "resumeBody": "سيتمكن الأشخاص من الإعلان عن مشاركتهم وفتح الدردشة من جديد.",
-    "reason": {
-      "COMPLAINTS": "شكاوى من المشاركين",
-      "SUSPECTED_FRAUD": "اشتباه في احتيال",
-      "RULES_VIOLATION": "مخالفة القواعد",
-      "AUTHOR_REQUEST": "بطلب من صاحب الاحتياج"
-    },
     "goalReached": "بلغت النوايا المبلغ المطلوب",
     "pastCrumb": "النشاط",
     "chatLabel": "دردشة المشاركين",
@@ -514,7 +500,6 @@
     "participantOne": "{{count}} مشارك",
     "participantFew": "{{count}} مشاركين",
     "participantMany": "{{count}} مشاركًا",
-    "paused": "متوقف",
     "noOpen": "لا احتياجات مفتوحة",
     "noPast": "لا شيء مغلق بعد",
     "pastVia": "عبر {{name}}",
@@ -1183,7 +1168,6 @@
     "joinNext": "بعد ذلك الدخول: Apple أو Google أو Telegram أو البريد الإلكتروني.",
     "openTelegram": "الفتح في Telegram",
     "closedLine": "هذا الاحتياج مغلق.",
-    "suspendedLine": "هذا الاحتياج متوقف مؤقتًا.",
     "fullLine": "بلغت النوايا المبلغ المطلوب.",
     "takePart": "المشاركة",
     "nextTitle": "إذا قررت المشاركة",
@@ -1237,7 +1221,11 @@
     "unknownUser": "مستخدم غير معروف",
     "attachFile": "إرفاق ملف",
     "photoAlt": "صورة",
-    "file": "ملف"
+    "file": "ملف",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "احتياج",
@@ -1575,55 +1563,6 @@
     "community": "دردشة المجتمع",
     "voice": "الصوت"
   },
-  "moderation": {
-    "complain": "إبلاغ",
-    "complainTitle": "الإبلاغ عن هذا الإعلان عن احتياج",
-    "complainBody": "يرى البلاغ الأشخاص في المصافحة الأولى لصاحب الاحتياج. لا يرى صاحب الاحتياج البلاغات الفردية، ولا نعرض الأسماء.",
-    "comment": "تعليق",
-    "commentHint": "اختياري، حتى 280 حرفًا.",
-    "submit": "إرسال البلاغ",
-    "reasons": {
-      "COMPLAINTS": "شكاوى من المشاركين",
-      "SUSPECTED_FRAUD": "اشتباه في احتيال",
-      "RULES_VIOLATION": "مخالفة القواعد",
-      "ACCOUNT_HACKED": "يبدو أن الحساب مُستولى عليه"
-    },
-    "feedTitle": "{{name}} · شكاوى بشأن احتياج",
-    "feedSubtitle": "هل تعرف شيئًا؟",
-    "questionTitle": "{{name}} · شكاوى بشأن احتياج",
-    "questionBody": "تبقى أسماء من أبلغوا مخفية.",
-    "reasonsHeading": "الأسباب",
-    "openCollection": "فتح الاحتياج",
-    "vote": {
-      "PROBLEM": "نعم، هناك مشكلة: تعليقه",
-      "OK": "كل شيء على ما يرام، هذا خطأ",
-      "UNKNOWN": "لا أعرف"
-    },
-    "voted": "حُفظ الجواب",
-    "heldTitle": "عُلّق الاحتياج بقرار من معارف صاحبه",
-    "heldOwner": "قرّر ذلك أشخاص من دائرتك القريبة.",
-    "adminOpen": "مسائل مفتوحة في الشبكة",
-    "adminEmpty": "لا أسئلة مفتوحة",
-    "adminEscalation": "عدد من يمكنهم التصويت في المصافحة الأولى لصاحب الاحتياج أقل من ثلاثة، لذلك يقرر المشرف.",
-    "adminMeta": "{{complaints}} من البلاغات · أجاب {{votes}} من {{audience}}",
-    "uphold": "إيقاف",
-    "dismiss": "إسقاط البلاغات",
-    "errors": {
-      "AUTHOR": "لا يمكنك الإبلاغ عن احتياجك",
-      "NOT_ELIGIBLE": "لا يبلّغ إلا المشاركون والمصافحة الأولى لصاحب الاحتياج",
-      "ALREADY": "أبلغت عن هذا الاحتياج بالفعل",
-      "BANNED": "بعد بلاغين أُسقطا، لا تتاح بلاغات جديدة لمدة 30 يومًا",
-      "UNAVAILABLE": "لا يمكن الإبلاغ عن هذا الاحتياج",
-      "REVIEW_OPEN": "البلاغات عن هذا الاحتياج قيد المراجعة بالفعل",
-      "ESCALATED": "أُحيل هذا الاحتياج بالفعل إلى المشرف",
-      "COOLDOWN": "صدر قرار بشأن هذا الاحتياج مؤخرًا. البلاغات الجديدة بعد 30 يومًا",
-      "TOO_SOON": "يمكن للمشارك الإبلاغ بعد ساعة من إعلانه عن المشاركة",
-      "REVIEW_CLOSED": "هذا السؤال مغلق بالفعل",
-      "NOT_AUDIENCE": "لم يُرسَل هذا السؤال إليك",
-      "ALREADY_VOTED": "أجبت بالفعل",
-      "GENERIC": "تعذّر الإرسال"
-    }
-  },
   "nativePush": {
     "promptTitle": "تفعيل الإشعارات؟",
     "promptBody": "هكذا ستعرف فورًا بالطلبات والاحتياجات في شبكتك. يمكنك أيضًا رؤيتها في الموجز في تبويب «الشبكة»، وتفعيل الإشعارات لاحقًا من الإعدادات.",
@@ -1744,14 +1683,6 @@
     "skillMatchWanted": {
       "title": "تطابق",
       "body": "شخص في شبكتك يبحث عمّا يمكنك تقديمه. افتح التطبيق للاطلاع."
-    },
-    "reviewOpened": {
-      "title": "بلاغات عن احتياج",
-      "body": "أبلغ أشخاص عن احتياج نشره {{name}}. هل تعرف شيئًا؟"
-    },
-    "reviewEscalated": {
-      "title": "بلاغات عن احتياج",
-      "body": "أقل من ثلاثة أشخاص من المصافحة الأولى لصاحب الاحتياج يمكنهم التصويت، لذلك يقرّر مشرف."
     },
     "inactivityWarning": {
       "title": "سيُحذف ملفك في Social Organizer",

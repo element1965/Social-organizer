@@ -183,7 +183,6 @@
       "cycle": "Nieuwe cyclus · tot {{date}}",
       "cycleWithAmount": "Nieuwe cyclus · jouw {{amount}} · tot {{date}}",
       "closed": "Behoefte gesloten",
-      "blocked": "Behoefte gepauzeerd",
       "joinedTitle": "Nieuwe deelname",
       "joined": "Iemand heeft deelname gemeld bij je behoefte",
       "incoming": "Bevestig dat jullie elkaar kennen",
@@ -380,20 +379,7 @@
     "publicWarning": "De pagina van de behoefte is openbaar: de naam, het bedrag en het totaal van de intenties zijn voor iedereen zichtbaar. Wie de link opent, kan je een verbindingsverzoek sturen.",
     "closeTitle": "De behoefte sluiten?",
     "closeBody": "{{current}} van {{goal}} genoemd.",
-    "suspended": "Behoefte gepauzeerd",
-    "suspendedReason": "Reden: {{reason}}",
     "writeSupport": "Naar support schrijven",
-    "suspend": "Pauzeren",
-    "resume": "Hervatten",
-    "suspendTitle": "Deze behoefte pauzeren?",
-    "resumeTitle": "Deze behoefte hervatten?",
-    "resumeBody": "Mensen kunnen weer deelname melden en de chat openen.",
-    "reason": {
-      "COMPLAINTS": "Klachten van deelnemers",
-      "SUSPECTED_FRAUD": "Vermoeden van fraude",
-      "RULES_VIOLATION": "Overtreding van de regels",
-      "AUTHOR_REQUEST": "Op verzoek van de maker"
-    },
     "goalReached": "De intenties hebben het benodigde bedrag bereikt",
     "pastCrumb": "Activiteit",
     "chatLabel": "Chat van de deelnemers",
@@ -494,7 +480,6 @@
     "participantOne": "{{count}} deelnemer",
     "participantFew": "{{count}} deelnemers",
     "participantMany": "{{count}} deelnemers",
-    "paused": "Gepauzeerd",
     "noOpen": "Geen open behoeften",
     "noPast": "Nog niets gesloten",
     "pastVia": "via {{name}}",
@@ -1155,7 +1140,6 @@
     "joinNext": "Daarna log je in: Apple, Google, Telegram of e-mail.",
     "openTelegram": "Openen in Telegram",
     "closedLine": "Deze behoefte is gesloten.",
-    "suspendedLine": "Deze behoefte is gepauzeerd.",
     "fullLine": "De intenties hebben het benodigde bedrag bereikt.",
     "takePart": "Doe mee",
     "nextTitle": "Als je meedoet",
@@ -1209,7 +1193,11 @@
     "unknownUser": "Onbekende gebruiker",
     "attachFile": "Bestand bijvoegen",
     "photoAlt": "foto",
-    "file": "Bestand"
+    "file": "Bestand",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Behoefte",
@@ -1515,55 +1503,6 @@
     "community": "Communitychat",
     "voice": "Stem"
   },
-  "moderation": {
-    "complain": "Klacht indienen",
-    "complainTitle": "Klacht indienen over deze behoefte",
-    "complainBody": "Mensen in de 1e handdruk van de maker zien de klacht. De maker ziet geen afzonderlijke klachten, en we tonen geen namen.",
-    "comment": "Opmerking",
-    "commentHint": "Optioneel, tot 280 tekens.",
-    "submit": "Melding versturen",
-    "reasons": {
-      "COMPLAINTS": "Klachten van deelnemers",
-      "SUSPECTED_FRAUD": "Vermoeden van fraude",
-      "RULES_VIOLATION": "Overtreding van de regels",
-      "ACCOUNT_HACKED": "Het account lijkt overgenomen"
-    },
-    "feedTitle": "{{name}} · Klachten over een behoefte",
-    "feedSubtitle": "Weet jij iets?",
-    "questionTitle": "{{name}} · Klachten over een behoefte",
-    "questionBody": "Namen van de mensen die meldden, blijven verborgen.",
-    "reasonsHeading": "Redenen",
-    "openCollection": "Behoefte openen",
-    "vote": {
-      "PROBLEM": "Ja, er is een probleem: pauzeren",
-      "OK": "Het klopt, dit is een vergissing",
-      "UNKNOWN": "Ik weet het niet"
-    },
-    "voted": "Antwoord opgeslagen",
-    "heldTitle": "Behoefte gepauzeerd door kennissen van de maker",
-    "heldOwner": "Mensen dicht bij je hebben dit besloten.",
-    "adminOpen": "Open vragen in het netwerk",
-    "adminEmpty": "Geen open vragen",
-    "adminEscalation": "Minder dan drie mensen in de 1e handdruk van de maker kunnen stemmen, dus een beheerder beslist.",
-    "adminMeta": "{{complaints}} meldingen · {{votes}} van {{audience}} geantwoord",
-    "uphold": "Pauzeren",
-    "dismiss": "Meldingen schrappen",
-    "errors": {
-      "AUTHOR": "Je kunt geen klacht indienen over je eigen behoefte",
-      "NOT_ELIGIBLE": "Alleen deelnemers en de 1e handdruk van de maker kunnen melden",
-      "ALREADY": "Je hebt al een klacht ingediend over deze behoefte",
-      "BANNED": "Na twee geschrapte meldingen zijn nieuwe meldingen 30 dagen niet beschikbaar",
-      "UNAVAILABLE": "Over deze behoefte kan geen klacht worden ingediend",
-      "REVIEW_OPEN": "Klachten over deze behoefte worden al beoordeeld",
-      "ESCALATED": "Een admin bekijkt deze behoefte al",
-      "COOLDOWN": "Deze behoefte is net beoordeeld. Nieuwe klachten wachten 30 dagen",
-      "TOO_SOON": "Deelnemers kunnen een klacht indienen een uur nadat ze hun deelname hebben gemeld",
-      "REVIEW_CLOSED": "Deze vraag is al gesloten",
-      "NOT_AUDIENCE": "Deze vraag is niet aan jou gestuurd",
-      "ALREADY_VOTED": "Je hebt al geantwoord",
-      "GENERIC": "Versturen mislukt"
-    }
-  },
   "nativePush": {
     "promptTitle": "Meldingen inschakelen?",
     "promptBody": "Je hoort meteen over verzoeken en behoeften in je netwerk. Je vindt ze ook in de feed op het tabblad “Netwerk”, en je kunt meldingen later aanzetten in Instellingen.",
@@ -1684,14 +1623,6 @@
     "skillMatchWanted": {
       "title": "Match",
       "body": "Iemand in je netwerk zoekt wat jij kunt aanbieden. Open de app om het te bekijken."
-    },
-    "reviewOpened": {
-      "title": "Meldingen over een behoefte",
-      "body": "Mensen hebben een behoefte van {{name}} gemeld. Weet jij er iets van?"
-    },
-    "reviewEscalated": {
-      "title": "Meldingen over een behoefte",
-      "body": "Minder dan drie mensen uit de 1e handdruk van de maker kunnen stemmen, dus een admin beslist."
     },
     "inactivityWarning": {
       "title": "Je Social Organizer-profiel wordt verwijderd",

@@ -70,7 +70,7 @@ describe('Need audience', () => {
 describe('chat link gate', () => {
   const cycleStart = new Date('2026-11-01T00:00:00Z');
   const need = {
-    creatorId: 'author', status: 'ACTIVE', blockReason: null as string | null, type: 'EMERGENCY',
+    creatorId: 'author', status: 'ACTIVE', type: 'EMERGENCY',
     cycleNumber: 1, currentCycleStart: null as Date | null, chatLink: 'https://t.me/chat',
   };
   const joined = { createdAt: new Date('2026-10-01T00:00:00Z') };
@@ -78,15 +78,13 @@ describe('chat link gate', () => {
   it('opens for the author always and for an active participant of an open Need', () => {
     expect(chatLinkFor({ ...need, status: 'CLOSED' }, 'author', null, false)).toBe(need.chatLink);
     expect(chatLinkFor(need, 'p1', joined, false)).toBe(need.chatLink);
-    // Goal reached (BLOCKED without a reason) keeps the chat, as the page does
+    // Goal reached (BLOCKED) keeps the chat, as the page does
     expect(chatLinkFor({ ...need, status: 'BLOCKED' }, 'p1', joined, false)).toBe(need.chatLink);
   });
 
-  it('stays closed without a Participation, on a closed or held Need', () => {
+  it('stays closed without a Participation, on a closed Need', () => {
     expect(chatLinkFor(need, 'stranger', null, false)).toBeNull();
     for (const status of ['CLOSED', 'CANCELLED']) expect(chatLinkFor({ ...need, status }, 'p1', joined, false)).toBeNull();
-    expect(chatLinkFor({ ...need, status: 'BLOCKED', blockReason: 'SUSPECTED_FRAUD' }, 'p1', joined, false)).toBeNull();
-    expect(chatLinkFor({ ...need, blockReason: 'COMMUNITY' }, 'p1', joined, false)).toBeNull();
   });
 
   it('waits for the confirmation of a renewed cycle', () => {

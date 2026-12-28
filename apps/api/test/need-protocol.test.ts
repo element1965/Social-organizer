@@ -1703,16 +1703,14 @@ describe('Need participant visibility', () => {
     }
   });
 
-  it.each(['block', 'unblock', 'updateAmount', 'updateDescription', 'close'] as const)(
+  it.each(['updateAmount', 'updateDescription', 'close'] as const)(
     'refuses a stale Need %s after another closure commits',
     async (action) => {
       const author = 'stale-need-author-' + action;
       await db.user.create({ data: { id: author, name: author } });
-      await db.user.upsert({ where: { id: 'sweep-admin' }, create: { id: 'sweep-admin', name: 'admin' }, update: {} });
       const need = await db.collection.create({
         data: {
           creatorId: author, type: 'EMERGENCY', chatLink: 'https://example.com/chat', amount: 10,
-          status: action === 'unblock' ? 'BLOCKED' : 'ACTIVE', blockReason: action === 'unblock' ? 'AUTHOR_REQUEST' : null,
         },
       });
       const closedAt = new Date(Date.now() - hour);
@@ -1725,17 +1723,14 @@ describe('Need participant visibility', () => {
       );
       try {
         const owner = caller(author).collection;
-        const admin = caller('sweep-admin').collection;
         const actions = {
-          block: () => admin.block({ id: need.id, reason: 'AUTHOR_REQUEST' }),
-          unblock: () => admin.unblock({ id: need.id }),
           updateAmount: () => owner.updateAmount({ id: need.id, amount: 20 }),
           updateDescription: () => owner.updateDescription({ id: need.id, description: 'Changed' }),
           close: () => owner.close({ id: need.id }),
         };
         await expect(actions[action]()).rejects.toMatchObject({ code: 'CONFLICT' });
         expect(await db.collection.findUniqueOrThrow({ where: { id: need.id } })).toMatchObject({
-          status: 'CLOSED', closedAt, amount: 10, description: null, blockReason: need.blockReason,
+          status: 'CLOSED', closedAt, amount: 10, description: null,
         });
       } finally {
         snapshot.mockRestore();
@@ -1790,7 +1785,7 @@ describe('Need participant visibility', () => {
     expect(results).toEqual([rejected, rejected]);
   });
 
-  it.each(['close', 'hold', 'reschedule', 'advance'] as const)('skips rollover when a %s commits after the due-cycle lookup', async (change) => {
+  it.each(['close', 'reschedule', 'advance'] as const)('skips rollover when a %s commits after the due-cycle lookup', async (change) => {
     const author = 'rollover-race-author-' + change;
     const member = 'rollover-race-member-' + change;
     await db.user.createMany({ data: [author, member].map((id) => ({ id, name: id })) });
@@ -1804,10 +1799,9 @@ describe('Need participant visibility', () => {
     const findCycles = db.collection.findMany.bind(db.collection);
     const rescheduled = new Date();
     const expected = {
-      close: { status: 'CLOSED', cycleNumber: 1, currentCycleStart: due, blockReason: null },
-      hold: { status: 'BLOCKED', cycleNumber: 1, currentCycleStart: due, blockReason: 'AUTHOR_REQUEST' },
-      reschedule: { status: 'ACTIVE', cycleNumber: 1, currentCycleStart: rescheduled, blockReason: null },
-      advance: { status: 'ACTIVE', cycleNumber: 2, currentCycleStart: due, blockReason: null },
+      close: { status: 'CLOSED', cycleNumber: 1, currentCycleStart: due },
+      reschedule: { status: 'ACTIVE', cycleNumber: 1, currentCycleStart: rescheduled },
+      advance: { status: 'ACTIVE', cycleNumber: 2, currentCycleStart: due },
     } as const;
     const lookup = vi.spyOn(db.collection, 'findMany').mockImplementationOnce((args) =>
       findCycles(args).then(async (rows) => {
@@ -1825,7 +1819,7 @@ describe('Need participant visibility', () => {
     } finally {
       lookup.mockRestore();
       getDb.mockRestore();
-      // An overdue held fixture should not be eligible in subsequent worker runs.
+      // An overdue fixture should not be eligible in subsequent worker runs.
       await db.collection.update({ where: { id: need.id }, data: { status: 'CLOSED' } });
     }
   });

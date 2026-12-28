@@ -25,7 +25,6 @@ export async function runReNotify(db: PrismaClient, now: Date = new Date()): Pro
     where: {
       type: 'EMERGENCY',
       status: 'ACTIVE',
-      blockReason: null,
       amount: { not: null },
       createdAt: { lte: cutoff },
       creator: { deletedAt: null },

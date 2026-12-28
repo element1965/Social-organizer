@@ -8,7 +8,6 @@ import { Avatar } from '../components/ui2/Avatar';
 import { Button } from '../components/ui2/Button';
 import { EmptyState } from '../components/ui2/EmptyState';
 import { Meter } from '../components/ui2/Meter';
-import { Pill } from '../components/ui2/Pill';
 import { Screen } from '../components/ui2/Screen';
 import { Segmented } from '../components/ui2/Segmented';
 import { errorCode } from '../lib/errors';
@@ -224,7 +223,6 @@ function OwnCard({
         photo={mePhoto}
         title={kindLabel(row.type, t)}
         meta={meta}
-        paused={row.status === 'BLOCKED'}
       />
       {row.amount && row.amount > 0 ? (
         <Meter mine={0} others={row.currentAmount} goal={row.amount} showMine={false} />
@@ -251,7 +249,6 @@ function JoinCard({ row, lang, past = false }: { row: JoinRow; lang: string; pas
           title={resolve(creator.id, creator.name)}
           meta={[role, cycle].filter(Boolean).join(' · ')}
           viaUserId={visible ? creator.id : undefined}
-          paused={row.collection.status === 'BLOCKED'}
         />
         {visible ? <JoinMeter collectionId={row.collection.id} mine={row.amount} /> : null}
       </Link>
@@ -265,24 +262,18 @@ function CardHead({
   title,
   meta,
   viaUserId,
-  paused,
 }: {
   name: string;
   photo: string | null;
   title: string;
   meta: string;
   viaUserId?: string;
-  paused: boolean;
 }) {
-  const { t } = useTranslation();
   return (
     <div className="flex items-start gap-3">
       <Avatar name={name} src={photo} size={48} />
       <div className="min-w-0 flex-1">
-        <div className="flex items-start gap-2">
-          <p className="min-w-0 flex-1 truncate text-body font-body text-ink">{title}</p>
-          {paused ? <Pill tone="warm">{t('profile.paused')}</Pill> : null}
-        </div>
+        <p className="truncate text-body font-body text-ink">{title}</p>
         <p className="mt-0.5 text-label font-semibold text-ink-muted">
           {meta}
           {viaUserId ? <ViaSuffix userId={viaUserId} /> : null}

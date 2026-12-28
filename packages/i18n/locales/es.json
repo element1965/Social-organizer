@@ -185,7 +185,6 @@
       "cycle": "Nuevo ciclo · hasta el {{date}}",
       "cycleWithAmount": "Nuevo ciclo · sus {{amount}} · hasta el {{date}}",
       "closed": "Necesidad cerrada",
-      "blocked": "Necesidad en pausa",
       "joinedTitle": "Nueva participación",
       "joined": "Alguien comunicó su participación en su necesidad",
       "incoming": "Confirme que se conocen",
@@ -385,20 +384,7 @@
     "publicWarning": "La página de la necesidad es pública: el nombre, la cantidad y el total de intenciones están a la vista de todos. Quien abra el enlace podrá enviarle una solicitud de conexión.",
     "closeTitle": "¿Cerrar la necesidad?",
     "closeBody": "Declarado {{current}} de {{goal}}.",
-    "suspended": "Necesidad en pausa",
-    "suspendedReason": "Motivo: {{reason}}",
     "writeSupport": "Escribir a soporte",
-    "suspend": "Pausar",
-    "resume": "Reanudar",
-    "suspendTitle": "¿Pausar esta necesidad?",
-    "resumeTitle": "¿Reanudar esta necesidad?",
-    "resumeBody": "Las personas podrán volver a comunicar su participación y abrir el chat.",
-    "reason": {
-      "COMPLAINTS": "Quejas de participantes",
-      "SUSPECTED_FRAUD": "Sospecha de fraude",
-      "RULES_VIOLATION": "Incumplimiento de las reglas",
-      "AUTHOR_REQUEST": "A solicitud del autor"
-    },
     "goalReached": "Las intenciones alcanzaron la cantidad necesaria",
     "pastCrumb": "Actividad",
     "chatLabel": "Chat de participantes",
@@ -499,7 +485,6 @@
     "participantOne": "{{count}} participante",
     "participantFew": "{{count}} participantes",
     "participantMany": "{{count}} participantes",
-    "paused": "En pausa",
     "noOpen": "No hay necesidades abiertas",
     "noPast": "Aún no hay nada cerrado",
     "pastVia": "a través de {{name}}",
@@ -1162,7 +1147,6 @@
     "joinNext": "Después, la entrada: Apple, Google, Telegram o correo.",
     "openTelegram": "Abrir en Telegram",
     "closedLine": "Esta necesidad está cerrada.",
-    "suspendedLine": "Esta necesidad está en pausa.",
     "fullLine": "Las intenciones alcanzaron la cantidad necesaria.",
     "takePart": "Participar",
     "nextTitle": "Si decide participar",
@@ -1216,7 +1200,11 @@
     "unknownUser": "Usuario desconocido",
     "attachFile": "Adjuntar archivo",
     "photoAlt": "foto",
-    "file": "Archivo"
+    "file": "Archivo",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Necesidad",
@@ -1530,55 +1518,6 @@
     "community": "Chat de la comunidad",
     "voice": "Voz"
   },
-  "moderation": {
-    "complain": "Denunciar",
-    "complainTitle": "Denunciar este mensaje sobre una necesidad",
-    "complainBody": "Las personas del 1.er apretón de manos del autor ven la denuncia. El autor no ve las denuncias individuales, y no mostramos nombres.",
-    "comment": "Comentario",
-    "commentHint": "Opcional, hasta 280 caracteres.",
-    "submit": "Enviar la denuncia",
-    "reasons": {
-      "COMPLAINTS": "Quejas de participantes",
-      "SUSPECTED_FRAUD": "Sospecha de fraude",
-      "RULES_VIOLATION": "Incumplimiento de las reglas",
-      "ACCOUNT_HACKED": "La cuenta parece tomada por otra persona"
-    },
-    "feedTitle": "{{name}} · Quejas sobre una necesidad",
-    "feedSubtitle": "¿Sabe algo?",
-    "questionTitle": "{{name}} · Quejas sobre una necesidad",
-    "questionBody": "Los nombres de quienes denunciaron quedan ocultos.",
-    "reasonsHeading": "Motivos",
-    "openCollection": "Abrir la necesidad",
-    "vote": {
-      "PROBLEM": "Sí, hay un problema: pausar",
-      "OK": "Está bien, es un error",
-      "UNKNOWN": "No lo sé"
-    },
-    "voted": "Respuesta guardada",
-    "heldTitle": "Necesidad en pausa por decisión de los conocidos del autor",
-    "heldOwner": "Lo decidieron personas cercanas a usted.",
-    "adminOpen": "Cuestiones abiertas de la red",
-    "adminEmpty": "No hay preguntas abiertas",
-    "adminEscalation": "Menos de tres personas del 1.er apretón de manos del autor pueden votar, así que decide un administrador.",
-    "adminMeta": "{{complaints}} denuncias · respondieron {{votes}} de {{audience}}",
-    "uphold": "Pausar",
-    "dismiss": "Retirar las denuncias",
-    "errors": {
-      "AUTHOR": "No puede denunciar su propia necesidad",
-      "NOT_ELIGIBLE": "Solo pueden denunciar quienes participan y el 1.er apretón de quien la abrió",
-      "ALREADY": "Ya denunció esta necesidad",
-      "BANNED": "Tras dos denuncias retiradas, no puede enviar otras durante 30 días",
-      "UNAVAILABLE": "Esta necesidad no se puede denunciar",
-      "REVIEW_OPEN": "Las denuncias sobre esta necesidad ya están en revisión",
-      "ESCALATED": "Un administrador ya está viendo esta necesidad",
-      "COOLDOWN": "Esta necesidad se acaba de revisar. Las denuncias nuevas esperan 30 días",
-      "TOO_SOON": "Quien participa puede denunciar una hora después de comunicar su participación",
-      "REVIEW_CLOSED": "Esta pregunta ya está cerrada",
-      "NOT_AUDIENCE": "Esta pregunta no se le envió a usted",
-      "ALREADY_VOTED": "Ya respondió",
-      "GENERIC": "No se pudo enviar"
-    }
-  },
   "nativePush": {
     "promptTitle": "¿Activar las notificaciones?",
     "promptBody": "Así sabrá enseguida de las solicitudes y necesidades de su red. Sin notificaciones, las verá en el feed de la pestaña Red, y podrá activarlas más tarde en Ajustes.",
@@ -1699,14 +1638,6 @@
     "skillMatchWanted": {
       "title": "Coincidencia",
       "body": "Alguien de su red busca lo que usted puede ofrecer. Abra la aplicación para verlo."
-    },
-    "reviewOpened": {
-      "title": "Denuncias sobre una necesidad",
-      "body": "{{name}} comunicó una necesidad que otras personas denunciaron. ¿Sabe algo?"
-    },
-    "reviewEscalated": {
-      "title": "Denuncias sobre una necesidad",
-      "body": "Menos de tres personas del primer apretón de manos de quien la abrió pueden votar, así que decide un administrador."
     },
     "inactivityWarning": {
       "title": "Su perfil en Social Organizer se eliminará",

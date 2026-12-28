@@ -24,7 +24,7 @@ export async function insertCycleNotices(
       JOIN users u ON u."id" = o."userId"
       JOIN collections c ON c."id" = o."collectionId"
       WHERE c."id" = ${collectionId}
-        AND c."type" = 'REGULAR' AND c."status" IN ('ACTIVE', 'BLOCKED') AND c."blockReason" IS NULL
+        AND c."type" = 'REGULAR' AND c."status" IN ('ACTIVE', 'BLOCKED')
         AND c."cycleNumber" = ${cycleNumber}
         AND c."currentCycleStart" = ${currentCycleStart?.toISOString() ?? null}::timestamptz AT TIME ZONE 'UTC'
         AND o."unsubscribedAt" IS NULL AND o."userId" <> c."creatorId"

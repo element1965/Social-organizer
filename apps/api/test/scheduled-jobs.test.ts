@@ -5,7 +5,7 @@ vi.hoisted(() => {
   process.env.JWT_SECRET = 'local-scheduled-jobs-test-key';
   delete process.env.REDIS_URL;
 });
-const { runScheduledJob, SCHEDULED_JOBS } = await import('../src/workers/index.js');
+const { runScheduledJob, syncSchedulers, SCHEDULED_JOBS } = await import('../src/workers/index.js');
 
 describe('scheduled jobs in one queue', () => {
   it('never runs two ticks of one job at the same time, and other jobs do not wait for it', async () => {
@@ -43,8 +43,31 @@ describe('scheduled jobs in one queue', () => {
     const minutes = Object.fromEntries(Object.entries(SCHEDULED_JOBS).map(([name, { every }]) => [name, every / 60_000]));
     expect(minutes).toEqual({
       'cycle-close': 60, 'cycle-renewal-reminder': 60, 'expire-notifications': 60, 'scheduled-post': 1, 'auto-chain': 30,
-      'cleanup-blocked-pending': 60, 'pending-expire': 15, 'onboarding-reminder': 60, 'review-close': 15,
+      'cleanup-blocked-pending': 60, 'pending-expire': 15, 'onboarding-reminder': 60,
       'inactive-account-cleanup': 1440, 're-notify': 60, 'special-notify': 60,
     });
+  });
+
+  it('takes the schedule of a removed job out of Redis on start and sets the others', async () => {
+    const queue = { upsertJobScheduler: vi.fn(async () => ({})), removeJobScheduler: vi.fn(async () => true) };
+    await syncSchedulers(queue as never);
+    expect(queue.removeJobScheduler.mock.calls).toEqual([['review-close']]);
+    expect(queue.upsertJobScheduler.mock.calls.map(([name]: unknown[]) => name)).toEqual(Object.keys(SCHEDULED_JOBS));
+  });
+
+  it('goes on with the other schedules when one cannot be removed or set', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const refuse = async () => { throw new Error('Redis is away'); };
+    const queue = { upsertJobScheduler: vi.fn(refuse), removeJobScheduler: vi.fn(refuse) };
+    await expect(syncSchedulers(queue as never)).resolves.toBeUndefined();
+    expect(queue.upsertJobScheduler).toHaveBeenCalledTimes(Object.keys(SCHEDULED_JOBS).length);
+    error.mockRestore();
+  });
+
+  it('does nothing on a leftover tick of a removed job', async () => {
+    const run = vi.fn();
+    await expect(runScheduledJob({ name: 'review-close' } as Job, { other: { every: 1, run, retired: ['', ''] } })).resolves.toBeUndefined();
+    await expect(runScheduledJob({ name: 'review-close' } as Job)).resolves.toBeUndefined();
+    expect(run).not.toHaveBeenCalled();
   });
 });

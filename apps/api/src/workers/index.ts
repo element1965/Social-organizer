@@ -11,7 +11,6 @@ import { processAutoChain } from './auto-chain.worker.js';
 import { processCleanupBlockedPending } from './cleanup-blocked-pending.worker.js';
 import { processPendingExpire } from './pending-expire.worker.js';
 import { processOnboardingReminder } from './onboarding-reminder.worker.js';
-import { processReviewClose } from './review-close.worker.js';
 import { processInactiveCleanup } from './inactive-cleanup.worker.js';
 import { processResponseDigest } from './response-digest.worker.js';
 import { processReNotify } from './re-notify.worker.js';
@@ -64,8 +63,6 @@ export const SCHEDULED_JOBS: Record<string, { every: number; run: (job: Job) => 
   // Unconfirmed connection requests past 24 hours
   'pending-expire': { every: 15 * MINUTE, run: processPendingExpire, retired: ['pending-expire', 'pending-expire-scheduler'] },
   'onboarding-reminder': { every: HOUR, run: processOnboardingReminder, retired: ['onboarding-reminder', 'onboarding-reminder-scheduler'] },
-  // Without Redis, reads and votes close due reviews
-  'review-close': { every: 15 * MINUTE, run: processReviewClose, retired: ['collection-review-close', 'review-close-scheduler'] },
   // Accounts with no sign-in for 2 years
   'inactive-account-cleanup': { every: 24 * HOUR, run: processInactiveCleanup, retired: ['inactive-account-cleanup', 'inactive-account-cleanup-scheduler'] },
   // Repeat waves for emergency collections: the 12-hour gate is per collection
@@ -73,6 +70,12 @@ export const SCHEDULED_JOBS: Record<string, { every: number; run: (job: Job) => 
   // Author/Developer collections told to people who already helped
   'special-notify': { every: HOUR, run: processSpecialNotify, retired: ['special-notify', 'special-notify-scheduler'] },
 };
+
+/**
+ * Jobs that no longer exist. `name`: their schedule in the shared queue, removed on every start (runScheduledJob ignores
+ * a tick that is already waiting). `queue` and `scheduler`: the queue of their own from before the jobs shared one.
+ */
+const REMOVED_JOBS = [{ name: 'review-close', queue: 'collection-review-close', scheduler: 'review-close-scheduler' }] as const;
 
 const SCHEDULED_QUEUE = 'scheduled-jobs';
 /**
@@ -108,7 +111,11 @@ export async function runScheduledJob(job: Job, jobs = SCHEDULED_JOBS): Promise<
  * asks Redis for work all day. The old queues hold nothing but clock ticks: they are removed once.
  */
 async function removeRetiredQueues(redis: IORedis): Promise<void> {
-  const retired = [...Object.values(SCHEDULED_JOBS).map((job) => job.retired), ['collection-check-block', null] as const];
+  const retired = [
+    ...Object.values(SCHEDULED_JOBS).map((job) => job.retired),
+    ...REMOVED_JOBS.map(({ queue, scheduler }) => [queue, scheduler] as const),
+    ['collection-check-block', null] as const,
+  ];
   for (const [name, scheduler] of retired) {
     if (!(await redis.exists(`bull:${name}:meta`))) continue;
     const queue = new Queue(name, { connection: redis });
@@ -117,6 +124,16 @@ async function removeRetiredQueues(redis: IORedis): Promise<void> {
     await queue.close();
     console.log(`[Jobs] Removed the retired queue ${name}`);
   }
+}
+
+/** Sets the schedule of every job and takes out the ones of removed jobs. One failure does not stop the others. */
+export async function syncSchedulers(queue: Pick<Queue, 'upsertJobScheduler' | 'removeJobScheduler'>): Promise<void> {
+  await Promise.all([
+    ...REMOVED_JOBS.map(({ name }) =>
+      queue.removeJobScheduler(name).catch((err) => console.error(`[Jobs] the schedule of ${name} was not removed:`, err))),
+    ...Object.entries(SCHEDULED_JOBS).map(([name, { every }]) =>
+      queue.upsertJobScheduler(name, { every }, { name }).catch((err) => console.error(`[Jobs] ${name} was not scheduled:`, err))),
+  ]);
 }
 
 function startWorker<T>(name: string, run: (job: Job<T>) => Promise<void>, concurrency = 1): void {
@@ -132,10 +149,7 @@ export function setupQueues(): void {
   // A slot for every job: all hourly ones fall due together, and a long mailing must not hold back the others
   startWorker(SCHEDULED_QUEUE, runScheduledJob, Object.keys(SCHEDULED_JOBS).length);
   setTimeout(() => {
-    const scheduled = getQueue(SCHEDULED_QUEUE);
-    for (const [name, { every }] of Object.entries(SCHEDULED_JOBS)) {
-      scheduled.upsertJobScheduler(name, { every }, { name }).catch((err) => console.error(`[Jobs] ${name} was not scheduled:`, err));
-    }
+    void syncSchedulers(getQueue(SCHEDULED_QUEUE));
   }, FIRST_SCHEDULE_DELAY);
 
   // Event-driven: Telegram messages, and responses to a collection grouped into one message (SO-45)

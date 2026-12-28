@@ -183,7 +183,6 @@
       "cycle": "Neuer Zyklus · bis {{date}}",
       "cycleWithAmount": "Neuer Zyklus · Ihre {{amount}} · bis {{date}}",
       "closed": "Bedarf geschlossen",
-      "blocked": "Bedarf pausiert",
       "joinedTitle": "Neue Beteiligung",
       "joined": "Jemand hat die Beteiligung an Ihrem Bedarf gemeldet",
       "incoming": "Bestätigen Sie, dass Sie sich kennen",
@@ -380,20 +379,7 @@
     "publicWarning": "Die Seite des Bedarfs ist öffentlich: Name, Betrag und Summe der Absichten sind für alle sichtbar. Wer den Link öffnet, kann Ihnen eine Verbindungsanfrage senden.",
     "closeTitle": "Bedarf schließen?",
     "closeBody": "{{current}} von {{goal}} angegeben.",
-    "suspended": "Bedarf pausiert",
-    "suspendedReason": "Grund: {{reason}}",
     "writeSupport": "An den Support schreiben",
-    "suspend": "Pausieren",
-    "resume": "Fortsetzen",
-    "suspendTitle": "Diesen Bedarf pausieren?",
-    "resumeTitle": "Diesen Bedarf fortsetzen?",
-    "resumeBody": "Personen können ihre Beteiligung wieder melden und den Chat öffnen.",
-    "reason": {
-      "COMPLAINTS": "Beschwerden von Teilnehmenden",
-      "SUSPECTED_FRAUD": "Verdacht auf Betrug",
-      "RULES_VIOLATION": "Verstoß gegen die Regeln",
-      "AUTHOR_REQUEST": "Auf Wunsch des Autors"
-    },
     "goalReached": "Die Absichten haben den nötigen Betrag erreicht",
     "pastCrumb": "Aktivität",
     "chatLabel": "Chat der Beteiligten",
@@ -494,7 +480,6 @@
     "participantOne": "{{count}} Teilnehmer",
     "participantFew": "{{count}} Teilnehmer",
     "participantMany": "{{count}} Teilnehmer",
-    "paused": "Pausiert",
     "noOpen": "Keine offenen Bedarfe",
     "noPast": "Noch nichts geschlossen",
     "pastVia": "über {{name}}",
@@ -1155,7 +1140,6 @@
     "joinNext": "Als Nächstes die Anmeldung: Apple, Google, Telegram oder E-Mail.",
     "openTelegram": "In Telegram öffnen",
     "closedLine": "Dieser Bedarf ist geschlossen.",
-    "suspendedLine": "Dieser Bedarf ist pausiert.",
     "fullLine": "Die Absichten haben den nötigen Betrag erreicht.",
     "takePart": "Mitmachen",
     "nextTitle": "Wenn Sie mitmachen",
@@ -1209,7 +1193,11 @@
     "unknownUser": "Unbekannter Benutzer",
     "attachFile": "Datei anhängen",
     "photoAlt": "Foto",
-    "file": "Datei"
+    "file": "Datei",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Bedarf",
@@ -1515,55 +1503,6 @@
     "community": "Community-Chat",
     "voice": "Stimme"
   },
-  "moderation": {
-    "complain": "Melden",
-    "complainTitle": "Diesen Bedarf melden",
-    "complainBody": "Die Meldung sehen die Personen im 1. Handschlag des Autors. Der Autor sieht keine einzelnen Meldungen, und wir zeigen keine Namen.",
-    "comment": "Kommentar",
-    "commentHint": "Optional, bis zu 280 Zeichen.",
-    "submit": "Meldung senden",
-    "reasons": {
-      "COMPLAINTS": "Beschwerden von Teilnehmenden",
-      "SUSPECTED_FRAUD": "Verdacht auf Betrug",
-      "RULES_VIOLATION": "Verstoß gegen die Regeln",
-      "ACCOUNT_HACKED": "Das Konto wirkt übernommen"
-    },
-    "feedTitle": "{{name}} · Beschwerden zu einem Bedarf",
-    "feedSubtitle": "Wissen Sie etwas?",
-    "questionTitle": "{{name}} · Beschwerden zu einem Bedarf",
-    "questionBody": "Die Namen der meldenden Personen bleiben verborgen.",
-    "reasonsHeading": "Gründe",
-    "openCollection": "Bedarf öffnen",
-    "vote": {
-      "PROBLEM": "Ja, es gibt ein Problem: pausieren",
-      "OK": "Alles in Ordnung, das ist ein Irrtum",
-      "UNKNOWN": "Ich weiß es nicht"
-    },
-    "voted": "Antwort gespeichert",
-    "heldTitle": "Bedarf von Bekannten des Autors pausiert",
-    "heldOwner": "Menschen aus Ihrem nahen Kreis haben das entschieden.",
-    "adminOpen": "Offene Fragen im Netzwerk",
-    "adminEmpty": "Keine offenen Fragen",
-    "adminEscalation": "Weniger als drei Personen im 1. Handschlag des Autors können abstimmen, deshalb entscheidet eine Administratorin oder ein Administrator.",
-    "adminMeta": "{{complaints}} Meldungen · {{votes}} von {{audience}} haben geantwortet",
-    "uphold": "Pausieren",
-    "dismiss": "Meldungen verwerfen",
-    "errors": {
-      "AUTHOR": "Sie können Ihren eigenen Bedarf nicht melden",
-      "NOT_ELIGIBLE": "Nur Teilnehmende und der 1. Handschlag des Autors können melden",
-      "ALREADY": "Sie haben diesen Bedarf schon gemeldet",
-      "BANNED": "Nach zwei verworfenen Meldungen sind 30 Tage lang keine neuen möglich",
-      "UNAVAILABLE": "Dieser Bedarf kann nicht gemeldet werden",
-      "REVIEW_OPEN": "Meldungen zu diesem Bedarf werden bereits geprüft",
-      "ESCALATED": "Eine Admin-Person sieht sich diesen Bedarf schon an",
-      "COOLDOWN": "Dieser Bedarf wurde gerade geprüft. Neue Meldungen erst in 30 Tagen",
-      "TOO_SOON": "Beteiligte können eine Stunde nach der Meldung ihrer Beteiligung eine Meldung machen",
-      "REVIEW_CLOSED": "Diese Frage ist schon geschlossen",
-      "NOT_AUDIENCE": "Diese Frage ging nicht an Sie",
-      "ALREADY_VOTED": "Sie haben schon geantwortet",
-      "GENERIC": "Senden fehlgeschlagen"
-    }
-  },
   "nativePush": {
     "promptTitle": "Benachrichtigungen einschalten?",
     "promptBody": "So erfahren Sie sofort von Anfragen und Bedarfen in Ihrem Netzwerk. Ohne Benachrichtigungen sehen Sie alles im Feed auf dem Tab „Netzwerk“, und einschalten können Sie sie später in den Einstellungen.",
@@ -1684,14 +1623,6 @@
     "skillMatchWanted": {
       "title": "Übereinstimmung",
       "body": "Jemand in Ihrem Netzwerk sucht, was Sie anbieten können. Öffnen Sie die App, um es anzusehen."
-    },
-    "reviewOpened": {
-      "title": "Meldungen zu einem Bedarf",
-      "body": "{{name}} hat einen Bedarf gemeldet, zu dem es Meldungen gibt. Wissen Sie etwas darüber?"
-    },
-    "reviewEscalated": {
-      "title": "Meldungen zu einem Bedarf",
-      "body": "Weniger als drei Personen aus dem 1. Handschlag des Autors können abstimmen, daher entscheidet eine Admin-Person."
     },
     "inactivityWarning": {
       "title": "Ihr Profil bei Social Organizer wird gelöscht",

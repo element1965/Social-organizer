@@ -181,7 +181,6 @@
       "cycle": "新一轮 · 至 {{date}}",
       "cycleWithAmount": "新一轮 · 你的 {{amount}} · 至 {{date}}",
       "closed": "需求已关闭",
-      "blocked": "需求已暂停",
       "joinedTitle": "新的参与",
       "joined": "有人告知了对你的需求的参与",
       "incoming": "确认你们认识",
@@ -375,20 +374,7 @@
     "publicWarning": "需求页面是公开的：名字、金额和意向总额所有人都能看到。打开链接的人可以向你发送连接申请。",
     "closeTitle": "关闭这个需求？",
     "closeBody": "需要 {{goal}}，已表明 {{current}}。",
-    "suspended": "需求已暂停",
-    "suspendedReason": "原因：{{reason}}",
     "writeSupport": "联系支持",
-    "suspend": "暂停",
-    "resume": "恢复",
-    "suspendTitle": "暂停这个需求？",
-    "resumeTitle": "恢复这个需求？",
-    "resumeBody": "人们可以再次告知参与并打开聊天。",
-    "reason": {
-      "COMPLAINTS": "参与者投诉",
-      "SUSPECTED_FRAUD": "疑似欺诈",
-      "RULES_VIOLATION": "违反规则",
-      "AUTHOR_REQUEST": "应发起人要求"
-    },
     "goalReached": "意向已达到所需金额",
     "pastCrumb": "活动",
     "chatLabel": "参与者聊天",
@@ -489,7 +475,6 @@
     "participantOne": "{{count}} 人参与",
     "participantFew": "{{count}} 人参与",
     "participantMany": "{{count}} 人参与",
-    "paused": "已暂停",
     "noOpen": "没有进行中的需求",
     "noPast": "还没有已关闭的",
     "pastVia": "经由 {{name}}",
@@ -1148,7 +1133,6 @@
     "joinNext": "下一步是登录：Apple、Google、Telegram 或邮箱。",
     "openTelegram": "在 Telegram 中打开",
     "closedLine": "这个需求已关闭。",
-    "suspendedLine": "这个需求已暂停。",
     "fullLine": "意向已达到所需金额。",
     "takePart": "参与",
     "nextTitle": "如果你决定参与",
@@ -1202,7 +1186,11 @@
     "unknownUser": "未知用户",
     "attachFile": "附加文件",
     "photoAlt": "照片",
-    "file": "文件"
+    "file": "文件",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "需求",
@@ -1500,55 +1488,6 @@
     "community": "社区聊天",
     "voice": "语音"
   },
-  "moderation": {
-    "complain": "投诉",
-    "complainTitle": "投诉这个需求",
-    "complainBody": "发起人第1次握手中的人会看到投诉。发起人看不到单个投诉，我们也不显示名字。",
-    "comment": "备注",
-    "commentHint": "可选，最多 280 个字符。",
-    "submit": "提交举报",
-    "reasons": {
-      "COMPLAINTS": "参与者投诉",
-      "SUSPECTED_FRAUD": "疑似欺诈",
-      "RULES_VIOLATION": "违反规则",
-      "ACCOUNT_HACKED": "这个账号像是被盗了"
-    },
-    "feedTitle": "{{name}} · 需求相关投诉",
-    "feedSubtitle": "你知道些什么吗？",
-    "questionTitle": "{{name}} · 需求相关投诉",
-    "questionBody": "举报人的名字不会显示。",
-    "reasonsHeading": "原因",
-    "openCollection": "打开需求",
-    "vote": {
-      "PROBLEM": "是的，有问题：暂停",
-      "OK": "没问题，这是误报",
-      "UNKNOWN": "我不知道"
-    },
-    "voted": "回答已保存",
-    "heldTitle": "发起人的熟人已暂停这个需求",
-    "heldOwner": "这是你圈子里较近的人决定的。",
-    "adminOpen": "网络中的待处理问题",
-    "adminEmpty": "没有待处理的问题",
-    "adminEscalation": "发起人的第1次握手中能投票的人少于三个，所以由管理员决定。",
-    "adminMeta": "{{complaints}} 条举报 · 已回答 {{votes}} / {{audience}}",
-    "uphold": "暂停",
-    "dismiss": "撤销举报",
-    "errors": {
-      "AUTHOR": "不能投诉自己的需求",
-      "NOT_ELIGIBLE": "只有参与者和发起人的第1次握手可以举报",
-      "ALREADY": "你已经投诉过这个需求",
-      "BANNED": "两次举报被撤销后，30 天内不能再举报",
-      "UNAVAILABLE": "这个需求不能投诉",
-      "REVIEW_OPEN": "对这个需求的投诉已在审核中",
-      "ESCALATED": "管理员已在查看这个需求",
-      "COOLDOWN": "这个需求刚做出过决定。新的投诉要等 30 天",
-      "TOO_SOON": "参与者在告知参与一小时后可以投诉",
-      "REVIEW_CLOSED": "这个问题已经关闭",
-      "NOT_AUDIENCE": "这个问题不是发给你的",
-      "ALREADY_VOTED": "你已经回答过了",
-      "GENERIC": "无法发送"
-    }
-  },
   "nativePush": {
     "promptTitle": "开启通知?",
     "promptBody": "你会第一时间知道网络中的申请和需求。你也可以在“网络”标签页的动态中看到它们，以后再到设置里开启通知。",
@@ -1669,14 +1608,6 @@
     "skillMatchWanted": {
       "title": "匹配",
       "body": "你人际网络中有人在找你能提供的东西。打开应用查看。"
-    },
-    "reviewOpened": {
-      "title": "需求收到举报",
-      "body": "{{name}} 发布的需求被人举报了。你知道些什么吗？"
-    },
-    "reviewEscalated": {
-      "title": "需求收到举报",
-      "body": "发起人第 1 次握手范围内能投票的人少于三位，因此由管理员决定。"
     },
     "inactivityWarning": {
       "title": "你的 Social Organizer 个人资料将被删除",

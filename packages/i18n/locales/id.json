@@ -181,7 +181,6 @@
       "cycle": "Siklus baru · hingga {{date}}",
       "cycleWithAmount": "Siklus baru · {{amount}} Anda · hingga {{date}}",
       "closed": "Kebutuhan ditutup",
-      "blocked": "Kebutuhan dijeda",
       "joinedTitle": "Partisipasi baru",
       "joined": "Seseorang menyampaikan partisipasi pada kebutuhan Anda",
       "incoming": "Konfirmasi bahwa Anda saling mengenal",
@@ -375,20 +374,7 @@
     "publicWarning": "Halaman kebutuhan bersifat publik: nama, jumlah, dan total niat terlihat oleh semua orang. Siapa pun yang membuka tautan ini bisa mengirimi Anda permintaan koneksi.",
     "closeTitle": "Tutup kebutuhan?",
     "closeBody": "{{current}} dari {{goal}} dinyatakan.",
-    "suspended": "Kebutuhan dijeda",
-    "suspendedReason": "Alasan: {{reason}}",
     "writeSupport": "Tulis ke dukungan",
-    "suspend": "Jeda",
-    "resume": "Lanjutkan",
-    "suspendTitle": "Jeda kebutuhan ini?",
-    "resumeTitle": "Lanjutkan kebutuhan ini?",
-    "resumeBody": "Orang bisa kembali menyampaikan partisipasi dan membuka chat.",
-    "reason": {
-      "COMPLAINTS": "Keluhan dari peserta",
-      "SUSPECTED_FRAUD": "Diduga penipuan",
-      "RULES_VIOLATION": "Pelanggaran aturan",
-      "AUTHOR_REQUEST": "Atas permintaan penulis"
-    },
     "goalReached": "Niat sudah mencapai jumlah yang dibutuhkan",
     "pastCrumb": "Aktivitas",
     "chatLabel": "Chat peserta",
@@ -489,7 +475,6 @@
     "participantOne": "{{count}} peserta",
     "participantFew": "{{count}} peserta",
     "participantMany": "{{count}} peserta",
-    "paused": "Dijeda",
     "noOpen": "Tidak ada kebutuhan terbuka",
     "noPast": "Belum ada yang ditutup",
     "pastVia": "lewat {{name}}",
@@ -1148,7 +1133,6 @@
     "joinNext": "Berikutnya masuk: Apple, Google, Telegram, atau email.",
     "openTelegram": "Buka di Telegram",
     "closedLine": "Kebutuhan ini ditutup.",
-    "suspendedLine": "Kebutuhan ini dijeda.",
     "fullLine": "Niat sudah mencapai jumlah yang dibutuhkan.",
     "takePart": "Ikut serta",
     "nextTitle": "Jika Anda ikut serta",
@@ -1202,7 +1186,11 @@
     "unknownUser": "Pengguna tidak diketahui",
     "attachFile": "Lampirkan file",
     "photoAlt": "foto",
-    "file": "Berkas"
+    "file": "Berkas",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Kebutuhan",
@@ -1500,55 +1488,6 @@
     "community": "Chat komunitas",
     "voice": "Suara"
   },
-  "moderation": {
-    "complain": "Laporkan",
-    "complainTitle": "Laporkan pesan kebutuhan ini",
-    "complainBody": "Orang-orang di jabat tangan ke-1 penulis akan melihat laporan ini. Penulis tidak melihat laporan satu per satu, dan kami tidak menampilkan nama.",
-    "comment": "Komentar",
-    "commentHint": "Opsional, hingga 280 karakter.",
-    "submit": "Kirim laporan",
-    "reasons": {
-      "COMPLAINTS": "Keluhan dari peserta",
-      "SUSPECTED_FRAUD": "Diduga penipuan",
-      "RULES_VIOLATION": "Pelanggaran aturan",
-      "ACCOUNT_HACKED": "Akun ini tampak diambil alih"
-    },
-    "feedTitle": "{{name}} · Keluhan tentang kebutuhan",
-    "feedSubtitle": "Anda tahu sesuatu?",
-    "questionTitle": "{{name}} · Keluhan tentang kebutuhan",
-    "questionBody": "Nama orang yang melaporkan tetap tersembunyi.",
-    "reasonsHeading": "Alasan",
-    "openCollection": "Buka kebutuhan",
-    "vote": {
-      "PROBLEM": "Ya, ada masalah: jeda",
-      "OK": "Tidak apa-apa, ini kesalahan",
-      "UNKNOWN": "Saya tidak tahu"
-    },
-    "voted": "Jawaban tersimpan",
-    "heldTitle": "Kebutuhan dijeda atas keputusan kenalan penulisnya",
-    "heldOwner": "Orang dekat Anda yang memutuskan ini.",
-    "adminOpen": "Pertanyaan terbuka di jaringan",
-    "adminEmpty": "Tidak ada pertanyaan terbuka",
-    "adminEscalation": "Orang di jabat tangan ke-1 penulis yang bisa memberi suara kurang dari tiga, jadi admin yang memutuskan.",
-    "adminMeta": "{{complaints}} laporan · {{votes}} dari {{audience}} menjawab",
-    "uphold": "Jeda",
-    "dismiss": "Cabut laporan",
-    "errors": {
-      "AUTHOR": "Anda tidak bisa melaporkan kebutuhan sendiri",
-      "NOT_ELIGIBLE": "Hanya peserta dan jabat tangan ke-1 penulis yang bisa melaporkan",
-      "ALREADY": "Anda sudah melaporkan kebutuhan ini",
-      "BANNED": "Setelah dua laporan dicabut, laporan baru tidak tersedia selama 30 hari",
-      "UNAVAILABLE": "Kebutuhan ini tidak bisa dilaporkan",
-      "REVIEW_OPEN": "Laporan tentang kebutuhan ini sudah sedang ditinjau",
-      "ESCALATED": "Admin sudah meninjau kebutuhan ini",
-      "COOLDOWN": "Kebutuhan ini baru saja ditinjau. Laporan baru menunggu 30 hari",
-      "TOO_SOON": "Peserta bisa melapor satu jam setelah menyampaikan partisipasi",
-      "REVIEW_CLOSED": "Pertanyaan ini sudah ditutup",
-      "NOT_AUDIENCE": "Pertanyaan ini tidak dikirim kepada Anda",
-      "ALREADY_VOTED": "Anda sudah menjawab",
-      "GENERIC": "Tidak dapat mengirim"
-    }
-  },
   "nativePush": {
     "promptTitle": "Aktifkan notifikasi?",
     "promptBody": "Dengan begitu Anda langsung tahu tentang permintaan dan kebutuhan di jaringan Anda. Anda juga bisa melihatnya di feed pada tab Jaringan dan menyalakan notifikasi nanti di Pengaturan.",
@@ -1669,14 +1608,6 @@
     "skillMatchWanted": {
       "title": "Kecocokan",
       "body": "Seseorang di jaringan Anda mencari apa yang bisa Anda tawarkan. Buka aplikasi untuk melihatnya."
-    },
-    "reviewOpened": {
-      "title": "Laporan tentang sebuah kebutuhan",
-      "body": "Orang-orang melaporkan kebutuhan dari {{name}}. Apakah Anda tahu sesuatu?"
-    },
-    "reviewEscalated": {
-      "title": "Laporan tentang sebuah kebutuhan",
-      "body": "Kurang dari tiga orang dari jabat tangan pertama penulis dapat memberi suara, jadi admin yang memutuskan."
     },
     "inactivityWarning": {
       "title": "Profil Social Organizer Anda akan dihapus",

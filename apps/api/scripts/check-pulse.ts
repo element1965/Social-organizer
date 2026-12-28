@@ -149,32 +149,17 @@ try {
     () => db.userMilestone.create({ data: { userId: ME, kind: 'FIRST_NEED', achievedAt: new Date() } }), ['milestones']);
   await expectChange('the milestone is seen: `milestones` only', () => call(ME).milestone.markSeen({ kind: 'FIRST_NEED' }), ['milestones']);
 
-  /* ---------- Circle questions ---------- */
-  const reviewed = await db.collection.create({ data: { creatorId: id('b'), type: 'EMERGENCY', amount: 20, chatLink: 'https://t.me/pu_check' } });
-  before = await pulse();
-  const review = { id: '' };
-  await expectChange('a circle question is addressed to me: `reviews` only', async () => {
-    review.id = (await db.collectionReview.create({
-      data: { collectionId: reviewed.id, closesAt: new Date(Date.now() + day), audienceIds: [ME, id('d')] },
-    })).id;
-  }, ['reviews']);
-  await expectChange('someone else in the audience votes: `reviews` only',
-    () => db.collectionReviewVote.create({ data: { reviewId: review.id, userId: id('d'), answer: 'OK' } }), ['reviews']);
-  await expectChange('the question is decided: `reviews` only',
-    () => db.collectionReview.update({ where: { id: review.id }, data: { status: 'DISMISSED', decidedAt: new Date() } }), ['reviews']);
-  await db.collectionReview.create({ data: { collectionId: reviewed.id, closesAt: new Date(Date.now() + 1500), audienceIds: [ME] } });
-  before = await pulse();
-  await expectChange('a question reaches its closing time (the list then closes it): `reviews` only', () => sleep(1600), ['reviews']);
-
   /* ---------- A connection made elsewhere ---------- */
   await expectChange('a new connection (made on another device / by the other side): `connections`',
     () => db.$transaction((tx) => createConnectionWithinLimit(tx, ME, id('e'))), ['connections'], ['milestones']);
 
   /* ---------- Other people's changes leave my pulse alone ---------- */
+  const others = await db.collection.create({ data: { creatorId: id('b'), type: 'EMERGENCY', amount: 20, chatLink: 'https://t.me/pu_check' } });
+  before = await pulse();
   await expectChange('a request and a notice between other people change nothing', async () => {
     await db.pendingConnection.create({ data: { fromUserId: id('d'), toUserId: id('e') } });
     await db.notification.create({
-      data: { userId: id('d'), collectionId: reviewed.id, type: 'NEW_COLLECTION', expiresAt: new Date(Date.now() + day), handshakePath: [] },
+      data: { userId: id('d'), collectionId: others.id, type: 'NEW_COLLECTION', expiresAt: new Date(Date.now() + day), handshakePath: [] },
     });
   }, []);
 
@@ -187,7 +172,6 @@ try {
     db.notification.findMany({ where: { userId: ME }, orderBy: { id: 'asc' } }),
     db.pendingConnection.findMany({ where: { OR: [{ fromUserId: ME }, { toUserId: ME }] }, orderBy: { id: 'asc' } }),
     db.userMilestone.findMany({ where: { userId: ME }, orderBy: { id: 'asc' } }),
-    db.collectionReview.findMany({ where: { audienceIds: { has: ME } }, orderBy: { id: 'asc' } }),
   ]));
   const rowsBefore = await stamp();
   await pulse();

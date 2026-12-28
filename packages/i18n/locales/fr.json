@@ -185,7 +185,6 @@
       "cycle": "Nouveau cycle · jusqu’au {{date}}",
       "cycleWithAmount": "Nouveau cycle · vos {{amount}} · jusqu’au {{date}}",
       "closed": "Besoin fermé",
-      "blocked": "Besoin en pause",
       "joinedTitle": "Nouvelle participation",
       "joined": "Quelqu’un a annoncé sa participation à votre besoin",
       "incoming": "Confirmez que vous vous connaissez",
@@ -385,20 +384,7 @@
     "publicWarning": "La page du besoin est publique : le nom, la somme et le total des intentions sont visibles par tous. Toute personne qui ouvre ce lien peut vous envoyer une demande de connexion.",
     "closeTitle": "Fermer le besoin ?",
     "closeBody": "{{current}} déclarés sur {{goal}}.",
-    "suspended": "Besoin en pause",
-    "suspendedReason": "Motif : {{reason}}",
     "writeSupport": "Écrire à l’assistance",
-    "suspend": "Mettre en pause",
-    "resume": "Reprendre",
-    "suspendTitle": "Mettre ce besoin en pause ?",
-    "resumeTitle": "Reprendre ce besoin ?",
-    "resumeBody": "Les personnes pourront à nouveau annoncer leur participation et ouvrir le chat.",
-    "reason": {
-      "COMPLAINTS": "Plaintes de participants",
-      "SUSPECTED_FRAUD": "Suspicion de fraude",
-      "RULES_VIOLATION": "Non-respect des règles",
-      "AUTHOR_REQUEST": "À la demande de l’auteur"
-    },
     "goalReached": "Les intentions ont atteint la somme nécessaire",
     "pastCrumb": "Activité",
     "chatLabel": "Chat des participants",
@@ -499,7 +485,6 @@
     "participantOne": "{{count}} participant",
     "participantFew": "{{count}} participants",
     "participantMany": "{{count}} participants",
-    "paused": "En pause",
     "noOpen": "Aucun besoin ouvert",
     "noPast": "Rien de clos pour l’instant",
     "pastVia": "via {{name}}",
@@ -1162,7 +1147,6 @@
     "joinNext": "Ensuite, la connexion : Apple, Google, Telegram ou e-mail.",
     "openTelegram": "Ouvrir dans Telegram",
     "closedLine": "Ce besoin est fermé.",
-    "suspendedLine": "Ce besoin est en pause.",
     "fullLine": "Les intentions ont atteint la somme nécessaire.",
     "takePart": "Participer",
     "nextTitle": "Si vous participez",
@@ -1216,7 +1200,11 @@
     "unknownUser": "Utilisateur inconnu",
     "attachFile": "Joindre un fichier",
     "photoAlt": "photo",
-    "file": "Fichier"
+    "file": "Fichier",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Besoin",
@@ -1530,55 +1518,6 @@
     "community": "Chat de la communauté",
     "voice": "Voix"
   },
-  "moderation": {
-    "complain": "Signaler",
-    "complainTitle": "Signaler ce besoin",
-    "complainBody": "Les personnes de la 1re poignée de main de l’auteur voient le signalement. L’auteur ne voit pas les signalements individuels, et nous ne montrons pas les noms.",
-    "comment": "Commentaire",
-    "commentHint": "Facultatif, 280 caractères au plus.",
-    "submit": "Envoyer le signalement",
-    "reasons": {
-      "COMPLAINTS": "Plaintes de participants",
-      "SUSPECTED_FRAUD": "Suspicion de fraude",
-      "RULES_VIOLATION": "Non-respect des règles",
-      "ACCOUNT_HACKED": "Le compte semble piraté"
-    },
-    "feedTitle": "{{name}} · Plaintes au sujet d’un besoin",
-    "feedSubtitle": "Savez-vous quelque chose ?",
-    "questionTitle": "{{name}} · Plaintes au sujet d’un besoin",
-    "questionBody": "Les noms des personnes qui ont signalé restent masqués.",
-    "reasonsHeading": "Motifs",
-    "openCollection": "Ouvrir le besoin",
-    "vote": {
-      "PROBLEM": "Oui, il y a un problème : suspendre",
-      "OK": "Tout va bien, c’est une erreur",
-      "UNKNOWN": "Je ne sais pas"
-    },
-    "voted": "Réponse enregistrée",
-    "heldTitle": "Besoin suspendu par les connaissances de l’auteur",
-    "heldOwner": "Des personnes proches de vous en ont décidé ainsi.",
-    "adminOpen": "Questions ouvertes du réseau",
-    "adminEmpty": "Aucune question ouverte",
-    "adminEscalation": "Moins de trois personnes de la 1re poignée de main de l’auteur peuvent voter, c’est donc un administrateur qui décide.",
-    "adminMeta": "{{complaints}} signalements · {{votes}} sur {{audience}} ont répondu",
-    "uphold": "Mettre en pause",
-    "dismiss": "Écarter les signalements",
-    "errors": {
-      "AUTHOR": "Vous ne pouvez pas signaler votre propre besoin",
-      "NOT_ELIGIBLE": "Seuls les participants et la 1re poignée de main de l’auteur peuvent signaler",
-      "ALREADY": "Vous avez déjà signalé ce besoin",
-      "BANNED": "Après deux signalements écartés, les nouveaux sont indisponibles pendant 30 jours",
-      "UNAVAILABLE": "Ce besoin ne peut pas être signalé",
-      "REVIEW_OPEN": "Les signalements sur ce besoin sont déjà en cours d’examen",
-      "ESCALATED": "Un administrateur examine déjà ce besoin",
-      "COOLDOWN": "Ce besoin vient d’être examiné. Les nouveaux signalements attendent 30 jours",
-      "TOO_SOON": "Un participant peut signaler une heure après avoir annoncé sa participation",
-      "REVIEW_CLOSED": "Cette question est déjà close",
-      "NOT_AUDIENCE": "Cette question ne vous a pas été envoyée",
-      "ALREADY_VOTED": "Vous avez déjà répondu",
-      "GENERIC": "Envoi impossible"
-    }
-  },
   "nativePush": {
     "promptTitle": "Activer les notifications ?",
     "promptBody": "Vous serez tout de suite au courant des demandes et des besoins de votre réseau. Sans notifications, vous les trouvez dans le fil de l’onglet Réseau, et vous pourrez activer les notifications plus tard dans les Paramètres.",
@@ -1699,14 +1638,6 @@
     "skillMatchWanted": {
       "title": "Correspondance",
       "body": "Une personne de votre réseau cherche ce que vous pouvez proposer. Ouvrez l’application pour voir."
-    },
-    "reviewOpened": {
-      "title": "Signalements sur un besoin",
-      "body": "{{name}} a publié un besoin que des personnes ont signalé. Savez-vous quelque chose ?"
-    },
-    "reviewEscalated": {
-      "title": "Signalements sur un besoin",
-      "body": "Moins de trois personnes de la première poignée de main de l’auteur peuvent voter, donc un administrateur décide."
     },
     "inactivityWarning": {
       "title": "Votre profil Social Organizer va être supprimé",

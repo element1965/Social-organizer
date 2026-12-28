@@ -2,7 +2,7 @@ import type { Collection, Prisma } from '@so/db';
 import { TRPCError } from '@trpc/server';
 import { isClosed } from './collection-view.js';
 
-export type NeedState = Pick<Collection, 'creatorId' | 'status' | 'type' | 'cycleNumber' | 'currentCycleStart' | 'amount' | 'blockReason'>;
+export type NeedState = Pick<Collection, 'creatorId' | 'status' | 'type' | 'cycleNumber' | 'currentCycleStart' | 'amount'>;
 
 /** Serialize account deletion with writes that can give the account a new parent Need. */
 export async function lockNeedAccount(tx: Prisma.TransactionClient, userId: string): Promise<void> {
@@ -19,7 +19,7 @@ export async function lockActiveNeedAccount(tx: Prisma.TransactionClient, userId
 /** Lock the parent before touching obligations so marks and pledges serialize with closure and rollover. */
 export async function findNeedForUpdate(tx: Prisma.TransactionClient, id: string): Promise<NeedState | undefined> {
   const [need] = await tx.$queryRaw<NeedState[]>`
-    SELECT "creatorId", "status", "type", "cycleNumber", "currentCycleStart", "amount", "blockReason"
+    SELECT "creatorId", "status", "type", "cycleNumber", "currentCycleStart", "amount"
     FROM collections WHERE "id" = ${id} FOR UPDATE
   `;
   return need;

@@ -183,7 +183,6 @@
       "cycle": "Ny cyklus · indtil {{date}}",
       "cycleWithAmount": "Ny cyklus · dine {{amount}} · indtil {{date}}",
       "closed": "Behov lukket",
-      "blocked": "Behov sat på pause",
       "joinedTitle": "Ny deltagelse",
       "joined": "Nogen har meldt deltagelse i dit behov",
       "incoming": "Bekræft, at I kender hinanden",
@@ -380,20 +379,7 @@
     "publicWarning": "Behovets side er offentlig: navnet, beløbet og summen af hensigter kan ses af alle. Den, der åbner linket, kan sende dig en forbindelsesanmodning.",
     "closeTitle": "Lukke behovet?",
     "closeBody": "{{current}} af {{goal}} angivet.",
-    "suspended": "Behov sat på pause",
-    "suspendedReason": "Årsag: {{reason}}",
     "writeSupport": "Skriv til support",
-    "suspend": "Sæt på pause",
-    "resume": "Genoptag",
-    "suspendTitle": "Sætte dette behov på pause?",
-    "resumeTitle": "Genoptage dette behov?",
-    "resumeBody": "Folk kan igen melde deltagelse og åbne chatten.",
-    "reason": {
-      "COMPLAINTS": "Klager fra deltagere",
-      "SUSPECTED_FRAUD": "Mistanke om svindel",
-      "RULES_VIOLATION": "Brud på reglerne",
-      "AUTHOR_REQUEST": "På opretterens anmodning"
-    },
     "goalReached": "Hensigterne har nået det nødvendige beløb",
     "pastCrumb": "Aktivitet",
     "chatLabel": "Deltagernes chat",
@@ -494,7 +480,6 @@
     "participantOne": "{{count}} deltager",
     "participantFew": "{{count}} deltagere",
     "participantMany": "{{count}} deltagere",
-    "paused": "Sat på pause",
     "noOpen": "Ingen åbne behov",
     "noPast": "Intet lukket endnu",
     "pastVia": "via {{name}}",
@@ -1155,7 +1140,6 @@
     "joinNext": "Næste er login: Apple, Google, Telegram eller e-mail.",
     "openTelegram": "Åbn i Telegram",
     "closedLine": "Dette behov er lukket.",
-    "suspendedLine": "Dette behov er sat på pause.",
     "fullLine": "Hensigterne har nået det nødvendige beløb.",
     "takePart": "Deltag",
     "nextTitle": "Hvis du deltager",
@@ -1209,7 +1193,11 @@
     "unknownUser": "Ukendt bruger",
     "attachFile": "Vedhæft fil",
     "photoAlt": "foto",
-    "file": "Fil"
+    "file": "Fil",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Behov",
@@ -1515,55 +1503,6 @@
     "community": "Fælleschat",
     "voice": "Stemme"
   },
-  "moderation": {
-    "complain": "Klag",
-    "complainTitle": "Klag over denne besked om et behov",
-    "complainBody": "Folk i forfatterens 1. håndtryk ser klagen. Forfatteren ser ikke de enkelte klager, og vi viser ikke navne.",
-    "comment": "Kommentar",
-    "commentHint": "Valgfrit, op til 280 tegn.",
-    "submit": "Send anmeldelse",
-    "reasons": {
-      "COMPLAINTS": "Klager fra deltagere",
-      "SUSPECTED_FRAUD": "Mistanke om svindel",
-      "RULES_VIOLATION": "Brud på reglerne",
-      "ACCOUNT_HACKED": "Kontoen ser ud til at være overtaget"
-    },
-    "feedTitle": "{{name}} · Klager over et behov",
-    "feedSubtitle": "Ved du noget?",
-    "questionTitle": "{{name}} · Klager over et behov",
-    "questionBody": "Navnene på dem, der anmeldte, forbliver skjulte.",
-    "reasonsHeading": "Årsager",
-    "openCollection": "Åbn behov",
-    "vote": {
-      "PROBLEM": "Ja, der er et problem: sæt på pause",
-      "OK": "Det er fint, det er en fejl",
-      "UNKNOWN": "Jeg ved det ikke"
-    },
-    "voted": "Svar gemt",
-    "heldTitle": "Behovet er sat på pause af forfatterens bekendte",
-    "heldOwner": "Personer tæt på dig besluttede det.",
-    "adminOpen": "Åbne spørgsmål i netværket",
-    "adminEmpty": "Ingen åbne spørgsmål",
-    "adminEscalation": "Færre end tre personer i forfatterens 1. håndtryk kan stemme, så en administrator beslutter.",
-    "adminMeta": "{{complaints}} anmeldelser · {{votes}} af {{audience}} svarede",
-    "uphold": "Sæt på pause",
-    "dismiss": "Frafald anmeldelser",
-    "errors": {
-      "AUTHOR": "Du kan ikke klage over dit eget behov",
-      "NOT_ELIGIBLE": "Kun deltagere og opretterens 1. håndtryk kan anmelde",
-      "ALREADY": "Du har allerede klaget over dette behov",
-      "BANNED": "Efter to frafaldne anmeldelser er nye utilgængelige i 30 dage",
-      "UNAVAILABLE": "Du kan ikke klage over dette behov",
-      "REVIEW_OPEN": "Klager over dette behov er allerede under behandling",
-      "ESCALATED": "En administrator kigger allerede på dette behov",
-      "COOLDOWN": "Dette behov er lige blevet gennemgået. Nye klager venter 30 dage",
-      "TOO_SOON": "Deltagere kan klage en time efter, de har meldt deltagelse",
-      "REVIEW_CLOSED": "Dette spørgsmål er allerede lukket",
-      "NOT_AUDIENCE": "Dette spørgsmål blev ikke sendt til dig",
-      "ALREADY_VOTED": "Du har allerede svaret",
-      "GENERIC": "Kunne ikke sende"
-    }
-  },
   "nativePush": {
     "promptTitle": "Slå notifikationer til?",
     "promptBody": "Så hører du med det samme om anmodninger og behov i dit netværk. Du kan også finde dem i feedet på fanen Netværk og slå notifikationer til senere i Indstillinger.",
@@ -1684,14 +1623,6 @@
     "skillMatchWanted": {
       "title": "Et match",
       "body": "En person i dit netværk søger det, du kan tilbyde. Åbn appen for at se det."
-    },
-    "reviewOpened": {
-      "title": "Anmeldelser af et behov",
-      "body": "{{name}} har oprettet et behov, som andre har anmeldt. Ved du noget om det?"
-    },
-    "reviewEscalated": {
-      "title": "Anmeldelser af et behov",
-      "body": "Færre end tre personer fra opretterens første håndtryk kan stemme, så en administrator beslutter."
     },
     "inactivityWarning": {
       "title": "Din profil i Social Organizer bliver slettet",

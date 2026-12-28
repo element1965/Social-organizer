@@ -138,7 +138,7 @@ async function main() {
     return db.collection.create({ data: { creatorId: id(who), type: 'EMERGENCY', amount: 50, chatLink: 'https://t.me/rncheck', ...data } });
   };
   const regular = await mkCollection('reg', { type: 'REGULAR', currentCycleStart: new Date() });
-  const paused = await mkCollection('pau', { status: 'BLOCKED', blockedAt: new Date(), blockReason: 'COMMUNITY' });
+  const paused = await mkCollection('pau', { status: 'BLOCKED', blockedAt: new Date() });
   const closed = await mkCollection('clo', { status: 'CLOSED', closedAt: new Date() });
   const noAmount = await mkCollection('noa', { amount: null });
   const goal = await mkCollection('goa', {});
@@ -146,13 +146,13 @@ async function main() {
   const control = await mkCollection('ctl', {});
   await runReNotify(db, ahead(RE_NOTIFY_INTERVAL_HOURS + 1));
   await sleep(300);
-  for (const [label, c] of [['regular', regular], ['paused / under review', paused], ['closed', closed], ['no amount', noAmount], ['goal already reached', goal]] as const) {
+  for (const [label, c] of [['regular', regular], ['covered by intentions', paused], ['closed', closed], ['no amount', noAmount], ['goal already reached', goal]] as const) {
     check(`${label} collection gets no wave`, (await requestRows(c.id)).length === 0);
   }
   check('control: an active emergency collection with a shortfall does get one', names(await requestRows(control.id)).has('ctl-friend'));
-  await db.collection.update({ where: { id: paused.id }, data: { status: 'ACTIVE', blockedAt: null, blockReason: null } });
+  await db.collection.update({ where: { id: paused.id }, data: { status: 'ACTIVE', blockedAt: null } });
   await runReNotify(db, ahead(RE_NOTIFY_INTERVAL_HOURS + 1));
-  check('control: the paused one gets a wave once resumed', names(await requestRows(paused.id)).has('pau-friend'));
+  check('control: the covered one gets a wave once it is active again', names(await requestRows(paused.id)).has('pau-friend'));
 
   // ---------- Special creators ----------
   await mkUsers(['S', 's1', 's2'], {});

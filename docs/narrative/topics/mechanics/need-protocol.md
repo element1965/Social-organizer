@@ -91,7 +91,7 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
   so someone who only reports Needs looks the same as a newcomer. The number of Needs a person
   reported is **not shown** to others (`stats.participationFacts` counts Participation only).
 - The participants' chat link is given only to the author and to people with active Participation;
-  the API enforces it, not only the UI. It is hidden while the Need is closed or paused, and in a
+  the API enforces it, not only the UI. It is hidden while the Need is closed, and in a
   regular Need from a participant who has not confirmed the current cycle
   (`services/collection-view.ts:63-73`).
 
@@ -109,7 +109,7 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
 
 - Meter: "You / Others / Reported / Needed"; "Participants: {{count}}". The page refreshes every
   30 s (not pushed live).
-- When reported Participation reaches the amount, the Need pauses: "Amount needed is reported";
+- When reported Participation reaches the amount, no new people are told: "Amount needed is reported";
   it **reopens by itself** if Participation drops below the amount.
 
 ### 8. Closing and activity history
@@ -141,18 +141,12 @@ not through the service", button "Join". Joining creates a **direct connection w
 without confirmation** (150 cap applies). The author has a QR sheet ("Need QR", "Download for print")
 and share buttons; link previews are generated for messengers.
 
-### 11. Circle moderation (complaints)
+### 11. No complaints, votes or verdicts
 
-People decide, not the platform: participants can complain about an open Need; **3 complaints**
-open a review in which the author's direct connections answer "problem", "OK" or "don't know"
-within **48 hours**. Quorum: at least 3 answers and 30% of those asked. **UPHELD** needs at least two
-"problem" answers and more "problem" than "OK"; then the Need is paused ("decision of the circle").
-No quorum or a tie is INCONCLUSIVE. A person whose complaints are dismissed twice cannot complain
-for 30 days. An admin can also pause a Need with a reason. Evidence:
-`apps/api/src/services/moderation-rules.ts`, `moderation.service.ts`, `collection.block/unblock`.
-Gaps found by a test run (2026-11-18): the author can close the Need during a review, which ends it
-as INCONCLUSIVE and removes the complaints (`collection.router.ts:334-346`, `moderation.service.ts:446,471-473`);
-after a Need is closed or cancelled, nobody can complain (`complainGate`, `moderation.service.ts:114`).
+Nobody judges a Need or a person inside the app: there are no complaints, votes, reviews or admin
+holds (removed 2026-12-28). People find out for themselves: they ask the author, the people in the
+handshake chain, or the participants' chat. "Write to support" on a Need or a person's page sends a
+message to the team with a link; it changes nothing by itself (`support.router.ts`, `write`).
 
 ### 12. First-run teaching that exists
 

@@ -20,14 +20,12 @@ export interface Pulse {
   outgoing: { count: number; latestAt: number } | null;
   /** pending.acceptedRecent: my requests the other person confirmed, as that list sees them. */
   accepted: { count: number; unseen: number; latestAt: number } | null;
-  /** collection.myActive: my own active or paused Needs and the pledges on them. */
+  /** collection.myActive: my own open Needs and the pledges on them. */
   mine: (NeedStamp & { confirmed: number }) | null;
   /** collection.myParticipating: the Needs I pledged to and every pledge on them. */
   participating: NeedStamp | null;
   /** milestone.list. */
   milestones: { reached: number; unseen: number; latestAt: number } | null;
-  /** moderation.myOpenReviews: open circle questions addressed to me. */
-  reviews: { open: number; due: number; votes: number } | null;
   /** connection.getCount: my confirmed connections. */
   connections: { count: number } | null;
 }
@@ -79,7 +77,7 @@ export async function getPulse(db: PrismaClient, userId: string): Promise<Pulse>
   // Settled one by one: a query that fails leaves its group out (null) instead of failing the whole pulse,
   // so the other lists keep refreshing
   const settled = await Promise.allSettled([
-    // notifications(userId, status) index; the Need's own updatedAt catches a Need closed or paused under a notice
+    // notifications(userId, status) index; the Need's own updatedAt catches a Need closed under a notice
     db.$queryRaw<Array<{ active: number; unread: number; live: number; notice_at: Date | null; need_at: Date | null }>>`
       SELECT count(*)::int AS active,
              count(*) FILTER (WHERE n.status = 'UNREAD')::int AS unread,
@@ -141,24 +139,15 @@ export async function getPulse(db: PrismaClient, userId: string): Promise<Pulse>
       _count: { _all: true, seenAt: true },
       _max: { achievedAt: true },
     }),
-    // Open reviews are few (collection_reviews(status, closesAt) index); `due` moves when one is past its
-    // time, so the list is read and closes it (closing happens there, the pulse writes nothing)
-    db.$queryRaw<Array<{ open: number; due: number; votes: number }>>`
-      SELECT count(DISTINCT r.id)::int AS open,
-             count(DISTINCT r.id) FILTER (WHERE r."closesAt" <= (${nowDate}::timestamptz AT TIME ZONE 'UTC'))::int AS due,
-             count(v.id)::int AS votes
-      FROM collection_reviews r
-      LEFT JOIN collection_review_votes v ON v."reviewId" = r.id
-      WHERE r.status = 'OPEN' AND ${userId} = ANY(r."audienceIds")`,
     getGraph(db),
   ]);
-  const names = ['notifications', 'incoming', 'outgoing', 'accepted', 'mine', 'participating', 'milestones', 'reviews', 'connections'];
+  const names = ['notifications', 'incoming', 'outgoing', 'accepted', 'mine', 'participating', 'milestones', 'connections'];
   const failures = settled.flatMap((r, i) => (r.status === 'rejected' ? [`${names[i]}: ${String((r.reason as Error)?.message ?? r.reason).slice(0, 160)}`] : []));
   if (failures.length > 0) console.error('[pulse] groups failed:', failures.join('; '));
   const value = <T>(r: PromiseSettledResult<T>): T | null => (r.status === 'fulfilled' ? r.value : null);
-  const [notices, incoming, outgoing, accepted, mine, participating, milestones, reviews, graph] = [
+  const [notices, incoming, outgoing, accepted, mine, participating, milestones, graph] = [
     value(settled[0]), value(settled[1]), value(settled[2]), value(settled[3]), value(settled[4]),
-    value(settled[5]), value(settled[6]), value(settled[7]), value(settled[8]),
+    value(settled[5]), value(settled[6]), value(settled[7]),
   ] as const;
 
   const n = notices?.[0];
@@ -191,7 +180,6 @@ export async function getPulse(db: PrismaClient, userId: string): Promise<Pulse>
           latestAt: ms(milestones._max.achievedAt),
         }
       : null,
-    reviews: reviews ? { open: num(reviews[0]?.open), due: num(reviews[0]?.due), votes: num(reviews[0]?.votes) } : null,
     connections: graph ? { count: node === undefined ? 0 : graph.degree(node) } : null,
   };
 }

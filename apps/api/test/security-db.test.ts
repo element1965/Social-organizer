@@ -539,10 +539,8 @@ describe('Needs', () => {
     const [, participating, mine] = await links();
     expect([participating, mine]).toEqual([chat, chat]);
 
-    // Held by the circle, then closed: closed again
-    await db.collection.update({ where: { id: need.id }, data: { blockReason: 'COMMUNITY' } });
-    expect((await links()).slice(0, 3)).toEqual([null, null, null]);
-    await db.collection.update({ where: { id: need.id }, data: { blockReason: null, status: 'CLOSED' } });
+    // Closed: the chat closes again
+    await db.collection.update({ where: { id: need.id }, data: { status: 'CLOSED' } });
     expect((await links()).slice(0, 3)).toEqual([null, null, null]);
   });
 });

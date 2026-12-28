@@ -149,8 +149,8 @@ async function sendWave(
 
   const result = await transactionWithRetry(db, async (tx) => {
     const need = await findNeedForUpdate(tx, collectionId);
-    if (!need || need.creatorId !== creatorId || need.status !== 'ACTIVE' || need.blockReason === 'COMMUNITY') return;
-    if (need.amount == null || (due && (need.type !== 'EMERGENCY' || need.blockReason != null))) return;
+    if (!need || need.creatorId !== creatorId || need.status !== 'ACTIVE') return;
+    if (need.amount == null || (due && need.type !== 'EMERGENCY')) return;
 
     const { amount: pledged } = await activeObligationTotals(tx, collectionId);
     const budget = Math.min(maxRecipients ?? Infinity, Math.ceil((need.amount - pledged) / NOTIFICATION_RATIO));
@@ -267,7 +267,7 @@ export async function sendGoalReachedToCreator(
   blockedAt: Date,
 ): Promise<void> {
   const collection = await db.collection.findUnique({
-    where: { id: collectionId, status: 'BLOCKED', blockReason: null, blockedAt },
+    where: { id: collectionId, status: 'BLOCKED', blockedAt },
     select: { amount: true, chatLink: true },
   });
   if (!collection) return;
@@ -531,7 +531,7 @@ export async function sendCycleRenewalReminderTg(
   const needNotice: NeedNotice = { type: 'reminder', collectionId, wave: cycleNumber };
 
   const collection = await db.collection.findUnique({
-    where: { id: collectionId, type: 'REGULAR', cycleNumber, status: { in: ['ACTIVE', 'BLOCKED'] }, blockReason: null },
+    where: { id: collectionId, type: 'REGULAR', cycleNumber, status: { in: ['ACTIVE', 'BLOCKED'] } },
     select: { currentCycleStart: true },
   });
   const creator = await db.user.findUnique({ where: { id: creatorId }, select: { name: true } });
@@ -574,7 +574,7 @@ export async function sendCycleRenewedTg(
   const needNotice: NeedNotice = { type: 'start', collectionId, wave: cycleNumber };
 
   const collection = await db.collection.findUnique({
-    where: { id: collectionId, type: 'REGULAR', cycleNumber, status: { in: ['ACTIVE', 'BLOCKED'] }, blockReason: null },
+    where: { id: collectionId, type: 'REGULAR', cycleNumber, status: { in: ['ACTIVE', 'BLOCKED'] } },
     select: { currentCycleStart: true },
   });
   const creator = await db.user.findUnique({ where: { id: creatorId }, select: { name: true } });
@@ -617,10 +617,10 @@ export async function sendNeedRequestNotices(
   const { collectionId, type } = notice;
   const collection = await db.collection.findUnique({
     where: { id: collectionId, status: 'ACTIVE' },
-    select: { type: true, amount: true, blockReason: true },
+    select: { type: true, amount: true },
   });
   const creator = await db.user.findUnique({ where: { id: creatorId }, select: { name: true } });
-  if (!collection || !creator || collection.blockReason === 'COMMUNITY') {
+  if (!collection || !creator) {
     await retirePendingNotices(db, pendingNoticeKey(notice), userIds);
     return;
   }

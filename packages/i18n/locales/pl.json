@@ -187,7 +187,6 @@
       "cycle": "Nowy cykl · do {{date}}",
       "cycleWithAmount": "Nowy cykl · Twoje {{amount}} · do {{date}}",
       "closed": "Potrzeba zamknięta",
-      "blocked": "Potrzeba wstrzymana",
       "joinedTitle": "Nowy udział",
       "joined": "Ktoś zgłosił udział w Twojej potrzebie",
       "incoming": "Potwierdź, że się znacie",
@@ -390,20 +389,7 @@
     "publicWarning": "Strona potrzeby jest publiczna: imię, kwota i suma zamiarów są widoczne dla wszystkich. Kto otworzy link, może wysłać Ci zgłoszenie znajomości.",
     "closeTitle": "Zamknąć potrzebę?",
     "closeBody": "Zgłoszono {{current}} z {{goal}}.",
-    "suspended": "Potrzeba wstrzymana",
-    "suspendedReason": "Powód: {{reason}}",
     "writeSupport": "Napisz do wsparcia",
-    "suspend": "Wstrzymaj",
-    "resume": "Wznów",
-    "suspendTitle": "Wstrzymać tę potrzebę?",
-    "resumeTitle": "Wznowić tę potrzebę?",
-    "resumeBody": "Znów będzie można zgłaszać udział i otwierać czat.",
-    "reason": {
-      "COMPLAINTS": "Skargi uczestników",
-      "SUSPECTED_FRAUD": "Podejrzenie oszustwa",
-      "RULES_VIOLATION": "Naruszenie zasad",
-      "AUTHOR_REQUEST": "Na prośbę autora"
-    },
     "goalReached": "Zamiary osiągnęły potrzebną kwotę",
     "pastCrumb": "Aktywność",
     "chatLabel": "Czat uczestników",
@@ -504,7 +490,6 @@
     "participantOne": "{{count}} uczestnik",
     "participantFew": "{{count}} uczestnicy",
     "participantMany": "{{count}} uczestników",
-    "paused": "Wstrzymana",
     "noOpen": "Nie ma otwartych potrzeb",
     "noPast": "Nic jeszcze nie zamknięto",
     "pastVia": "przez {{name}}",
@@ -1169,7 +1154,6 @@
     "joinNext": "Dalej logowanie: Apple, Google, Telegram albo e-mail.",
     "openTelegram": "Otwórz w Telegramie",
     "closedLine": "Potrzeba jest zamknięta.",
-    "suspendedLine": "Potrzeba jest wstrzymana.",
     "fullLine": "Zamiary osiągnęły potrzebną kwotę.",
     "takePart": "Weź udział",
     "nextTitle": "Jeśli zdecydujesz się wziąć udział",
@@ -1223,7 +1207,11 @@
     "unknownUser": "Nieznany użytkownik",
     "attachFile": "Dołącz plik",
     "photoAlt": "zdjęcie",
-    "file": "Plik"
+    "file": "Plik",
+    "aboutNeed": "[TODO] Your message goes to the Social Organizer team together with a link to this Need.",
+    "aboutPerson": "[TODO] Your message goes to the Social Organizer team together with a link to this person's page.",
+    "messageLabel": "[TODO] Your message",
+    "sent": "[TODO] Sent. The team will read it."
   },
   "ask": {
     "title": "Potrzeba",
@@ -1545,55 +1533,6 @@
     "community": "Czat społeczności",
     "voice": "Głos"
   },
-  "moderation": {
-    "complain": "Zgłoś skargę",
-    "complainTitle": "Zgłoś skargę na tę potrzebę",
-    "complainBody": "Skargę zobaczą osoby z 1. uścisku dłoni autora. Autor nie widzi poszczególnych skarg, a imion nie pokazujemy.",
-    "comment": "Komentarz",
-    "commentHint": "Opcjonalnie, do 280 znaków.",
-    "submit": "Wyślij zgłoszenie",
-    "reasons": {
-      "COMPLAINTS": "Skargi uczestników",
-      "SUSPECTED_FRAUD": "Podejrzenie oszustwa",
-      "RULES_VIOLATION": "Naruszenie zasad",
-      "ACCOUNT_HACKED": "Wygląda na to, że konto przejęto"
-    },
-    "feedTitle": "{{name}} · Skargi dotyczące potrzeby",
-    "feedSubtitle": "Wiesz coś o tym?",
-    "questionTitle": "{{name}} · Skargi dotyczące potrzeby",
-    "questionBody": "Imion osób, które zgłosiły, nie pokazujemy.",
-    "reasonsHeading": "Powody",
-    "openCollection": "Otwórz potrzebę",
-    "vote": {
-      "PROBLEM": "Tak, jest problem: wstrzymaj",
-      "OK": "Wszystko w porządku, to pomyłka",
-      "UNKNOWN": "Nie wiem"
-    },
-    "voted": "Odpowiedź zapisana",
-    "heldTitle": "Potrzeba wstrzymana decyzją znajomych autora",
-    "heldOwner": "Tak zdecydowały osoby z Twojego bliskiego kręgu.",
-    "adminOpen": "Otwarte sprawy sieci",
-    "adminEmpty": "Nie ma otwartych pytań",
-    "adminEscalation": "Głosować mogą mniej niż trzy osoby z 1. uścisku dłoni autora, więc decyduje administrator.",
-    "adminMeta": "Zgłoszenia: {{complaints}} · odpowiedzi: {{votes}} z {{audience}}",
-    "uphold": "Wstrzymaj",
-    "dismiss": "Odrzuć zgłoszenia",
-    "errors": {
-      "AUTHOR": "Nie możesz złożyć skargi na własną potrzebę",
-      "NOT_ELIGIBLE": "Zgłosić mogą uczestnicy i 1. uścisk dłoni autora",
-      "ALREADY": "Już złożyłeś skargę na tę potrzebę",
-      "BANNED": "Po dwóch odrzuconych zgłoszeniach nowe są niedostępne przez 30 dni",
-      "UNAVAILABLE": "Na tę potrzebę nie można złożyć skargi",
-      "REVIEW_OPEN": "Skargi na tę potrzebę są już rozpatrywane",
-      "ESCALATED": "Administrator już przegląda tę potrzebę",
-      "COOLDOWN": "Ta potrzeba była właśnie rozpatrywana. Nowe skargi za 30 dni",
-      "TOO_SOON": "Uczestnik może złożyć skargę godzinę po zgłoszeniu udziału",
-      "REVIEW_CLOSED": "To pytanie jest już zamknięte",
-      "NOT_AUDIENCE": "To pytanie nie było do Ciebie",
-      "ALREADY_VOTED": "Już odpowiedziałeś",
-      "GENERIC": "Nie udało się wysłać"
-    }
-  },
   "nativePush": {
     "promptTitle": "Włączyć powiadomienia?",
     "promptBody": "Od razu dowiesz się o zgłoszeniach i potrzebach w Twojej sieci. Bez powiadomień znajdziesz je w aktualnościach na karcie „Sieć”, a włączyć je możesz później w ustawieniach.",
@@ -1714,14 +1653,6 @@
     "skillMatchWanted": {
       "title": "Dopasowanie",
       "body": "Ktoś z Twojej sieci szuka tego, co możesz zaoferować. Otwórz aplikację, aby zobaczyć."
-    },
-    "reviewOpened": {
-      "title": "Zgłoszenia dotyczące potrzeby",
-      "body": "Ludzie zgłosili potrzebę osoby {{name}}. Wiesz coś o tym?"
-    },
-    "reviewEscalated": {
-      "title": "Zgłoszenia dotyczące potrzeby",
-      "body": "Głosować mogą mniej niż trzy osoby z 1. uścisku dłoni autora, dlatego decyduje administrator."
     },
     "inactivityWarning": {
       "title": "Twój profil w Social Organizer zostanie usunięty",
