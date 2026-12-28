@@ -5,9 +5,11 @@
  * component keeps its own camera and layout and stops at a few hundred people, so this is a small renderer of its own:
  * everyone (points) and who brought whom (lines), and all 127,551 people cost a handful of draw calls.
  * The page tells it which scene to show (`go`, see SHOTS) and how far the example has come (`setNeed`); it eases there.
- * The five faces of the opening are plain HTML that follows the canvas (`onChain`).
+ * The five faces of the opening are plain HTML that follows the canvas (`onChain`). The people you know are photos too,
+ * drawn here from one sheet (icons/crowd.webp, generated, nobody real), so the dots behind them read as people.
  */
 import { CHAIN, FIRST, NODE_META, NODE_PLACE, OUTER_STRIDE, SECOND, buildDust, buildInner, buildOuter, type Inner, type Links } from './layout';
+import crowdSheet from './icons/crowd.webp';
 
 interface Shot {
   /** How many handshakes have joined, 0..3. */
@@ -42,6 +44,21 @@ const LINES = FIRST + SECOND;
 const DUST = 900;
 /** Half the logo tile: in the app it is 10 units in a ball of about 47 to the first shell. */
 const TILE = 0.135;
+/** The sheet of photos: one for each person you know, row by row. */
+const SHEET = { columns: 10, rows: 5, cell: 96 } as const;
+/** Size of a photo, on the scale of the dots (.05 for a person without one). */
+const PHOTO = 0.108;
+/**
+ * Who shows a photo and who stays a dot, as in the app (graph-3d PHOTO_*): the nearest first, big enough to recognise,
+ * and here also clear of the photos, the big faces and the names. A photo that is shown keeps its place a little
+ * longer and grows out of its dot, so nothing flickers while the ball turns. Sizes in CSS pixels, times in seconds.
+ */
+const PHOTO_SHOW = 18;
+const PHOTO_HIDE = 15;
+const PHOTO_ENTER_PAD = 5;
+const PHOTO_EXIT_PAD = -2;
+const PHOTO_DWELL = 1.2;
+const PHOTO_GROW = 0.32;
 /** Links that carry the everyday messages: everyone you know and every seventh person they know. */
 const CHATS = Array.from({ length: LINES }, (_, i) => i + 1).filter((node) => node <= FIRST || node % 7 === 0);
 /** Parts of a curved link, and points in the comet that runs along it. */
@@ -89,7 +106,8 @@ layout(location=1) in vec3 aFrom;
 layout(location=2) in vec4 aMeta;
 layout(location=4) in float aOwn;
 uniform vec3 uNode1, uNode2, uNode3, uBright, uGround, uRings;
-uniform float uScale, uOuter;
+uniform float uScale, uOuter, uPhotos[${FIRST}];
+flat out vec2 vCell; out float vPhoto; out float vLit;
 out vec3 vColor; out float vAlpha; out float vRound; out float vRim; out float vHalo; out float vPx; out float vBlur;
 void main() {
   float level = aMeta.x, rnd = aMeta.y < 0. ? aOwn : aMeta.y, order = aMeta.z, role = aMeta.w;
@@ -102,7 +120,11 @@ void main() {
   float at = sent(order);
   float told = smoothstep(.8, 1., at);
   float flash = exp(-pow((at - 1.15) * 3., 2.));
-  float size = level < 1.5 ? .05 : level < 2.5 ? .0215 : level < 3.5 ? .0078 : .0085;
+  // Only the people you know have a photo; the sheet follows their order.
+  int own = clamp(gl_VertexID - 1, 0, ${FIRST - 1});
+  vPhoto = level > .5 && level < 1.5 ? uPhotos[own] : 0.;
+  vCell = vec2(own % ${SHEET.columns}, own / ${SHEET.columns});
+  float size = level < 1.5 ? mix(.05, ${PHOTO}, vPhoto) : level < 2.5 ? .0215 : level < 3.5 ? .0078 : .0085;
   size *= (1. + .25 * told + flash * .5) * mix(1., level < 1.5 ? 1.1 : 1.9, marked);
   float px = size * uFocal.y * uView.y / v.z * uScale * (level < 2.5 ? mix(.3, 1., t) : 1.);
 
@@ -112,13 +134,14 @@ void main() {
   float keep = max(told, step(.25, role) * uPart);
   float alpha = level < 1.5 ? uRings.x : level < 2.5 ? uRings.y : uRings.z;
   alpha = mix(alpha, 1., max(told, marked));
-  alpha *= mix(1., .22, uDim * (1. - keep));
+  // Photos step back less: they are who the picture is about.
+  alpha *= mix(1., mix(.22, .85, vPhoto), uDim * (1. - keep));
   alpha *= level > 2.5 ? uOuter : 1.;
   alpha *= smoothstep(0., .12, t);
   alpha *= depth(v.z);
   // Out of focus: the nearest and the farthest people go soft, so the ball reads as deep.
   float near = max(0., .52 - v.z / uFar) * 3., back = max(0., v.z / uFar - 1.12) * .9;
-  vBlur = clamp((near + back) * (1. - marked), 0., .85) * step(level, 2.5);
+  vBlur = clamp((near + back) * (1. - marked), 0., .85) * step(level, 2.5) * (1. - vPhoto);
   px *= 1. + vBlur * .5;
   alpha *= 1. - vBlur * .5;
   vRound = smoothstep(4., 11., px);
@@ -126,7 +149,8 @@ void main() {
   // A ball does not let the links behind it show through: it fades towards the scene colour instead.
   // Farther people who step back stay glassy, or they would cut into those who are part of the step.
   float solid = vRound * (1. - vBlur) * (level < 1.5 ? 1. : 1. - uDim * (1. - keep));
-  vColor = mix(vColor, mix(uGround, vColor, clamp(alpha, 0., 1.)), solid);
+  vLit = clamp(alpha, 0., 1.);
+  vColor = mix(vColor, mix(uGround, vColor, vLit), solid);
   vAlpha = mix(alpha, smoothstep(0., .22, alpha), solid) * veil(ndc, v.z) * (px < 1.6 ? thin * thin : 1.);
   px = max(px, 1.6);
   vHalo = marked;
@@ -138,8 +162,10 @@ void main() {
 
 const POINT_FS = /* glsl */ `#version 300 es
 precision highp float;
-uniform vec3 uCare;
+uniform vec3 uCare, uGround;
 uniform float uBeat;
+uniform sampler2D uSheet;
+flat in vec2 vCell; in float vPhoto; in float vLit;
 in vec3 vColor; in float vAlpha; in float vRound; in float vRim; in float vHalo; in float vPx; in float vBlur;
 out vec4 color;
 void main() {
@@ -159,6 +185,16 @@ void main() {
   // Care rim on the outer third of the people you know, the same band as in the app; soft on a dot of a few pixels.
   float band = smoothstep(.6 - soft, .72, r);
   c = mix(c, uCare, max(band * vRim, step(1., r)));
+  if (vPhoto > .001) {
+    // The photo in a thin ring with a gap, as the big faces have it; who steps back loses light and some colour.
+    float across = vPx / (vHalo > .01 ? 3. : 1.) * .84;
+    vec2 uv = clamp(q / .84 * .5 + .5, .01, .99);
+    vec3 photo = textureLod(uSheet, (vCell + uv) / vec2(${SHEET.columns}., ${SHEET.rows}.), max(0., log2(${SHEET.cell}. / across))).rgb;
+    photo = mix(vec3(dot(photo, vec3(.3, .59, .11))), photo, .65 + .35 * vLit);
+    vec3 framed = mix(photo, uGround, smoothstep(.84 - soft, .84, r));
+    framed = mix(mix(uGround, framed, vLit), mix(uGround, uCare, .3 + .7 * vLit), smoothstep(.91 - soft, .91, r));
+    c = mix(c, framed, vPhoto);
+  }
   float a = max(cover, glow) * vAlpha;
   color = vec4(mix(c, uCare, smoothstep(cover, cover + .02, glow)) * a, a);
 }`;
@@ -404,6 +440,7 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
   let comets: ReturnType<typeof program>;
   let tile: ReturnType<typeof program>;
   let logo: WebGLTexture | null = null;
+  let sheet: WebGLTexture | null = null;
   let order: WebGLBuffer | null = null;
   let dustVao: WebGLVertexArrayObject;
   let pathVao: WebGLVertexArrayObject;
@@ -481,21 +518,33 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
   };
   /** The view the people were last sorted for. */
   const seen = { yaw: NaN, tilt: 0 };
-  /** Everyone but you, farthest first, so a nearer person covers a farther one. */
+  /** Everyone but you, farthest first, so a nearer person covers a farther one; the photos come after all the dots. */
   const sorted = Uint16Array.from({ length: LINES }, (_, i) => i + 1);
   const away = new Float32Array(LINES + 1);
   const mark = new Image();
-  const paintLogo = () => {
-    if (gone || !logo || gl.isContextLost()) return;
-    gl.bindTexture(gl.TEXTURE_2D, logo);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mark);
+  const crowdPhotos = new Image();
+  const loaded = (image: HTMLImageElement) => image.complete && image.naturalWidth > 0;
+  const paint = (texture: WebGLTexture | null, image: HTMLImageElement) => {
+    if (gone || !texture || !loaded(image) || gl.isContextLost()) return;
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  };
+  /** A texture that is one clear pixel until its picture has come. */
+  const newTexture = (image: HTMLImageElement) => {
+    const texture = gl.createTexture();
+    held.push(() => gl.deleteTexture(texture));
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    paint(texture, image);
+    return texture;
   };
   const setup = async () => {
     const run = ++runs;
     ready = false;
     logo = null;
+    sheet = null;
     held.length = 0; // a lost context took everything with it
     await pause();
     if (stale(run)) return;
@@ -532,12 +581,8 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
     emptyVao = newVao();
     chatVao = nodes(1, CHATS);
     seen.yaw = NaN;
-    const picture = gl.createTexture();
-    held.push(() => gl.deleteTexture(picture));
-    logo = picture;
-    gl.bindTexture(gl.TEXTURE_2D, logo);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-    if (mark.complete && mark.naturalWidth) paintLogo();
+    logo = newTexture(mark);
+    sheet = newTexture(crowdPhotos);
     lineVao = nodes(1, Array.from({ length: LINES }, (_, i) => LINES - i));
     chainVao = nodes(1, undefined, inner.chain);
     outerVao = null;
@@ -631,7 +676,7 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
     const p = inner.place;
     for (let node = 1; node <= LINES; node++) {
       const at = node * NODE_PLACE;
-      away[node] = p[at]! * kx + p[at + 1]! * ky + p[at + 2]! * kz;
+      away[node] = p[at]! * kx + p[at + 1]! * ky + p[at + 2]! * kz + (node <= FIRST ? 100 : 0);
     }
     // The order changes little from frame to frame, and the browser's sort is quick on nearly sorted lists.
     sorted.sort((a, b) => away[a]! - away[b]!);
@@ -644,19 +689,65 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
     faced = false;
   };
   const faces: Face[] = CHAIN.map(() => ({ x: 0, y: 0, scale: 1 }));
-  /** The same maths as the shader: where the people of the chain stand on the screen. */
-  const placeFaces = (view: View) => {
-    CHAIN.forEach(([x, own, z], i) => {
-      const y = own + Math.sin(clock * 0.7 + x * 2.6 + z * 1.9) * 0.018 * Math.min(1, Math.hypot(x, own, z));
-      const rx = x * Math.cos(view.yaw) - z * Math.sin(view.yaw);
-      const rz = x * Math.sin(view.yaw) + z * Math.cos(view.yaw);
-      const up = y * Math.cos(view.tilt) - rz * Math.sin(view.tilt);
-      const d = now.far - (y * Math.sin(view.tilt) + rz * Math.cos(view.tilt));
-      const face = faces[i]!;
-      face.x = ((rx * view.focalX) / d + view.shiftX + 1) * 0.5 * width;
-      face.y = (1 - ((up * view.focalY) / d + view.shiftY)) * 0.5 * height;
-      face.scale = now.far / d;
+  /** The same maths as the shader: where a place in the ball stands on the screen, and how far from the reader. */
+  const project = (view: View, x: number, own: number, z: number) => {
+    const y = own + Math.sin(clock * 0.7 + x * 2.6 + z * 1.9) * 0.018 * Math.min(1, Math.hypot(x, own, z));
+    const rx = x * Math.cos(view.yaw) - z * Math.sin(view.yaw);
+    const rz = x * Math.sin(view.yaw) + z * Math.cos(view.yaw);
+    const up = y * Math.cos(view.tilt) - rz * Math.sin(view.tilt);
+    const d = now.far - (y * Math.sin(view.tilt) + rz * Math.cos(view.tilt));
+    return {
+      x: ((rx * view.focalX) / d + view.shiftX + 1) * 0.5 * width,
+      y: (1 - ((up * view.focalY) / d + view.shiftY)) * 0.5 * height,
+      d,
+    };
+  };
+  const placeFaces = (view: View) => CHAIN.forEach((spot, i) => {
+    const { x, y, d } = project(view, ...spot);
+    Object.assign(faces[i]!, { x, y, scale: now.far / d });
+  });
+
+  /** How much of a photo each person you know shows, 0 (a dot) to 1, and since when it is wanted. */
+  const photos = new Float32Array(FIRST);
+  const wanted = new Float32Array(FIRST).fill(-1);
+  /** Seconds since the last drawn frame. */
+  let passed = 0;
+  const choosePhotos = (view: View, scale: number, chain: number) => {
+    if (!loaded(crowdPhotos)) return;
+    // Kept free: the logo in the centre, or the big faces with the names under them.
+    const taken: { x: number; y: number; w: number; h: number; r: number }[] = [];
+    const size = scale * view.focalY * height;
+    if (chain > 0.01) {
+      placeFaces(view);
+      faces.forEach(({ x, y, scale: near }, i) => {
+        taken.push({ x, y, w: 0, h: 0, r: 36 * (0.55 + near * 0.45) }, { x, y: y + 50, w: 52, h: 6, r: 8 });
+        // The link to the next one with its number, which stands about the middle.
+        const next = faces[i + 1];
+        if (next) for (const t of [0.25, 0.4, 0.5, 0.62, 0.75]) taken.push({ x: x + (next.x - x) * t, y: y + (next.y - y) * t, w: 0, h: 0, r: 14 });
+      });
+    } else {
+      const { x, y, d } = project(view, 0, 0, 0);
+      taken.push({ x, y, w: 0, h: 0, r: (TILE * size * 0.5 * 1.15) / d });
+    }
+    const people = Array.from({ length: FIRST }, (_, i) => {
+      const at = (i + 1) * NODE_PLACE;
+      const spot = project(view, inner.place[at]!, inner.place[at + 1]!, inner.place[at + 2]!);
+      return { i, ...spot, r: (PHOTO * size) / spot.d / 2, held: wanted[i]! >= 0 };
     });
+    // Those who are shown go first unless somebody else is clearly nearer.
+    people.sort((a, b) => a.d - (a.held ? 0.25 : 0) - b.d + (b.held ? 0.25 : 0));
+    for (const { i, x, y, r, held } of people) {
+      const pad = held ? PHOTO_EXIT_PAD : PHOTO_ENTER_PAD;
+      const clear = r * 2 >= (held ? PHOTO_HIDE : PHOTO_SHOW)
+        && taken.every((t) => Math.hypot(Math.max(0, Math.abs(x - t.x) - t.w), Math.max(0, Math.abs(y - t.y) - t.h)) >= r + t.r + pad);
+      const stays = clear || (held && playing && clock - wanted[i]! < PHOTO_DWELL);
+      if (stays) {
+        taken.push({ x, y, w: 0, h: 0, r });
+        if (!held) wanted[i] = clock;
+      } else wanted[i] = -1;
+      const step = playing ? passed / PHOTO_GROW : 1;
+      photos[i] = Math.min(1, Math.max(0, photos[i]! + (stays ? step : -step)));
+    }
   };
 
   function draw() {
@@ -711,6 +802,9 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
     gl.uniform1f(points.loc('uScale'), scale);
     gl.uniform3f(points.loc('uRings'), ...scene.rings);
     gl.uniform1f(points.loc('uBeat'), beat);
+    choosePhotos(view, scale, f.bare ? 0 : chain);
+    gl.uniform1fv(points.loc('uPhotos'), photos);
+    gl.uniform1i(points.loc('uSheet'), 1);
     const crowd = (vao: WebGLVertexArrayObject, level: number, shown: number, count: number) => {
       gl.bindVertexArray(vao);
       gl.vertexAttrib4f(2, level, -1, -1, 0);
@@ -773,6 +867,9 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
     gl.bindVertexArray(innerVao);
     if (resort) gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, 0, sorted);
     gl.uniform1f(points.loc('uOuter'), 1);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, sheet);
+    gl.activeTexture(gl.TEXTURE0);
     gl.drawElements(gl.POINTS, LINES, gl.UNSIGNED_SHORT, 0);
     // The chain lies over everyone else: it is what the opening is about.
     if (chain > 0.004) {
@@ -833,6 +930,7 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
       clock += dt;
       opening = Math.min(1, opening + dt / 1.9);
     }
+    passed = dt;
     // What the network draws with is never switched, only faded: the far crowd arrives and thins out gradually.
     arrived = outerVao ? Math.min(1, playing ? arrived + dt / 0.8 : 1) : 0;
     crowdShown += (outerShare - crowdShown) * (1 - Math.exp(-dt * 1.5));
@@ -864,7 +962,9 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
     else last = 0;
   }
 
-  mark.onload = () => { paintLogo(); wake(); };
+  mark.onload = () => { paint(logo, mark); wake(); };
+  crowdPhotos.onload = () => { paint(sheet, crowdPhotos); wake(); };
+  crowdPhotos.src = crowdSheet;
   mark.src = '/logo.webp';
   recolor();
   resize();
