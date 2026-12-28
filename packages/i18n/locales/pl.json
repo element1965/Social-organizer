@@ -1221,7 +1221,7 @@
     "onceHint": "Jeśli znów będzie potrzebne, zgłosisz nową potrzebę.",
     "every28Hint": "Co 28 dni uczestnicy potwierdzają kwotę. Przypomnimy im 3 dni wcześniej.",
     "chatLabel": "Czat uczestników",
-    "chatPlaceholder": "Link do czatu w dowolnym komunikatorze",
+    "chatPlaceholder": "Wklej link",
     "chatHow": "Jak utworzyć czat?",
     "chatError": "Potrzebny jest czat: spotykają się w nim osoby, które zgłosiły udział.",
     "chatInvalid": "Link musi zaczynać się od https://",

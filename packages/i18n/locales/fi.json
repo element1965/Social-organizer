@@ -1207,7 +1207,7 @@
     "onceHint": "Jos tarve toistuu, ilmoitat uudesta tarpeesta.",
     "every28Hint": "28 päivän välein osallistujat vahvistavat summan. Muistutamme heitä 3 päivää aiemmin.",
     "chatLabel": "Osallistujien keskustelu",
-    "chatPlaceholder": "Linkki keskusteluun missä tahansa viestisovelluksessa",
+    "chatPlaceholder": "Liitä linkki",
     "chatHow": "Miten luon keskustelun?",
     "chatError": "Keskustelu tarvitaan: sinne kokoontuvat ne, jotka ilmoittavat osallistumisestaan.",
     "chatInvalid": "Linkin on alettava https://",

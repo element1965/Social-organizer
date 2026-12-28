@@ -1214,7 +1214,7 @@
     "onceHint": "Si hace falta de nuevo, comunique una necesidad nueva.",
     "every28Hint": "Cada 28 días las personas participantes confirman la cantidad. Les avisamos 3 días antes.",
     "chatLabel": "Chat de participantes",
-    "chatPlaceholder": "Enlace a un chat en cualquier mensajero",
+    "chatPlaceholder": "Pegue el enlace",
     "chatHow": "¿Cómo creo un chat?",
     "chatError": "Hace falta un chat: ahí se reúnen quienes han comunicado su participación.",
     "chatInvalid": "El enlace debe empezar por https://",

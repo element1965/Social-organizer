@@ -1207,7 +1207,7 @@
     "onceHint": "Yine gerekirse yeni bir ihtiyaç bildirirsiniz.",
     "every28Hint": "Her 28 günde katılımcılar tutarı onaylar. 3 gün önce hatırlatırız.",
     "chatLabel": "Katılımcı sohbeti",
-    "chatPlaceholder": "Herhangi bir mesajlaşma uygulamasındaki sohbet bağlantısı",
+    "chatPlaceholder": "Bağlantı yapıştır",
     "chatHow": "Sohbeti nasıl oluştururum?",
     "chatError": "Sohbet gerekli: katılım bildirenler orada bir araya gelir.",
     "chatInvalid": "Bağlantı https:// ile başlamalı",

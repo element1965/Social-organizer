@@ -1200,7 +1200,7 @@
     "onceHint": "다시 필요하면 새 필요를 알려요.",
     "every28Hint": "28일마다 참여자가 금액을 확인해요. 3일 전에 알려 드려요.",
     "chatLabel": "참여자 채팅",
-    "chatPlaceholder": "아무 메신저의 채팅 링크",
+    "chatPlaceholder": "채팅 링크 붙여넣기",
     "chatHow": "채팅은 어떻게 만드나요?",
     "chatError": "채팅이 필요해요. 참여를 알린 사람들이 거기서 모여요.",
     "chatInvalid": "링크는 https://로 시작해야 해요",

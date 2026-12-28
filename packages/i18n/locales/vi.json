@@ -1200,7 +1200,7 @@
     "onceHint": "Nếu lại cần, bạn thông báo một nhu cầu mới.",
     "every28Hint": "Mỗi 28 ngày, người tham gia xác nhận số tiền. Chúng tôi nhắc họ trước 3 ngày.",
     "chatLabel": "Chat của người tham gia",
-    "chatPlaceholder": "Liên kết chat trên bất kỳ ứng dụng nhắn tin nào",
+    "chatPlaceholder": "Dán liên kết chat",
     "chatHow": "Làm sao tạo chat?",
     "chatError": "Cần một chat: những người thông báo tham gia sẽ tập trung ở đó.",
     "chatInvalid": "Liên kết phải bắt đầu bằng https://",

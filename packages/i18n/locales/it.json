@@ -1214,7 +1214,7 @@
     "onceHint": "Se serve di nuovo, comunichi un nuovo bisogno.",
     "every28Hint": "Ogni 28 giorni i partecipanti confermano l'importo. Li avvisiamo 3 giorni prima.",
     "chatLabel": "Chat dei partecipanti",
-    "chatPlaceholder": "Link a una chat in qualunque messenger",
+    "chatPlaceholder": "Incolla il link",
     "chatHow": "Come creo una chat?",
     "chatError": "Serve una chat: lì si ritrovano le persone che hanno comunicato la partecipazione.",
     "chatInvalid": "Il link deve iniziare con https://",

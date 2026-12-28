@@ -1221,7 +1221,7 @@
     "onceHint": "Bude-li to potřeba znovu, oznámíte novou potřebu.",
     "every28Hint": "Každých 28 dní účastníci potvrdí částku. Připomeneme jim to 3 dny předem.",
     "chatLabel": "Chat účastníků",
-    "chatPlaceholder": "Odkaz na chat v libovolném messengeru",
+    "chatPlaceholder": "Vložte odkaz",
     "chatHow": "Jak vytvořím chat?",
     "chatError": "Je potřeba chat: scházejí se v něm ti, kdo oznámili účast.",
     "chatInvalid": "Odkaz musí začínat na https://",

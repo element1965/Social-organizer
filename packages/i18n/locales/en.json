@@ -1207,7 +1207,7 @@
     "onceHint": "If it is needed again, you report a new Need.",
     "every28Hint": "Every 28 days participants confirm the amount. We remind them 3 days ahead.",
     "chatLabel": "Participants’ chat",
-    "chatPlaceholder": "A chat link in any messenger",
+    "chatPlaceholder": "Paste chat link",
     "chatHow": "How do I create a chat?",
     "chatError": "A chat is required: people who report Participation gather there.",
     "chatInvalid": "The link must start with https://",

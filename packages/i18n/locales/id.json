@@ -1200,7 +1200,7 @@
     "onceHint": "Jika dibutuhkan lagi, Anda menyampaikan kebutuhan baru.",
     "every28Hint": "Setiap 28 hari peserta mengonfirmasi jumlahnya. Kami mengingatkan mereka 3 hari sebelumnya.",
     "chatLabel": "Chat peserta",
-    "chatPlaceholder": "Tautan chat di aplikasi pesan apa pun",
+    "chatPlaceholder": "Tempel tautan chat",
     "chatHow": "Bagaimana cara membuat chat?",
     "chatError": "Chat wajib ada: orang yang menyampaikan partisipasi berkumpul di sana.",
     "chatInvalid": "Tautan harus diawali https://",

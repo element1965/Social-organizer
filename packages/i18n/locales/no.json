@@ -1207,7 +1207,7 @@
     "onceHint": "Hvis det trengs igjen, melder du om et nytt behov.",
     "every28Hint": "Hver 28. dag bekrefter deltakerne beløpet. Vi minner dem 3 dager før.",
     "chatLabel": "Deltakernes chat",
-    "chatPlaceholder": "En chatlenke i en hvilken som helst meldingstjeneste",
+    "chatPlaceholder": "Lim inn chatlenke",
     "chatHow": "Hvordan oppretter jeg en chat?",
     "chatError": "En chat trengs: de som melder om deltakelse, samles der.",
     "chatInvalid": "Lenken må starte med https://",

@@ -1207,7 +1207,7 @@
     "onceHint": "Om det behövs igen anmäler du ett nytt behov.",
     "every28Hint": "Var 28:e dag bekräftar deltagarna beloppet. Vi påminner dem 3 dagar innan.",
     "chatLabel": "Deltagarnas chatt",
-    "chatPlaceholder": "Länk till chatten i valfri messenger",
+    "chatPlaceholder": "Klistra in länken",
     "chatHow": "Hur skapar jag en chatt?",
     "chatError": "En chatt krävs: där samlas de som anmäler deltagande.",
     "chatInvalid": "Länken måste börja med https://",

@@ -1200,7 +1200,7 @@
     "onceHint": "如果再次需要，请告知新的需求。",
     "every28Hint": "每28天，参与的人会确认金额。我们会提前 3 天提醒。",
     "chatLabel": "参与者聊天",
-    "chatPlaceholder": "任何聊天工具里的聊天链接",
+    "chatPlaceholder": "粘贴聊天链接",
     "chatHow": "怎么创建聊天？",
     "chatError": "需要一个聊天：告知参与的人会聚在那里。",
     "chatInvalid": "链接必须以 https:// 开头",
