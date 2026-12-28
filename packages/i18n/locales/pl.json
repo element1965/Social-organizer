@@ -1733,11 +1733,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_few": "W naszej wspólnej sieci są {{count}} osoby: moi przyjaciele i ich przyjaciele. Sieć rośnie, gdy dodajesz swoich, a oni swoich.",
-      "body_many": "W naszej wspólnej sieci jest {{count}} osób: moi przyjaciele i ich przyjaciele. Sieć rośnie, gdy dodajesz swoich, a oni swoich.",
-      "body_one": "W naszej wspólnej sieci jest {{count}} osoba: moi przyjaciele i ich przyjaciele. Sieć rośnie, gdy dodajesz swoich, a oni swoich.",
-      "body_other": "W naszej wspólnej sieci jest {{count}} osoby: moi przyjaciele i ich przyjaciele. Sieć rośnie, gdy dodajesz swoich, a oni swoich.",
-      "bodySmall": "Sieć rośnie, gdy dodajesz swoich, a oni swoich."
+      "body": "Jesteśmy już w tej samej sieci. Zaprosisz do nas jedną lub dwie osoby, które znasz?",
+      "button": "Zaproś znajomych"
     },
     "connectionInvited": {
       "title": "Zaproszenie przyjęte",

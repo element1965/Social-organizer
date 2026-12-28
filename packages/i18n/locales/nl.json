@@ -1703,9 +1703,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Ons gedeelde netwerk telt {{count}} persoon: mijn vrienden en hun vrienden. Het netwerk groeit als jij je mensen toevoegt, en zij de hunne.",
-      "body_other": "Ons gedeelde netwerk telt {{count}} mensen: mijn vrienden en hun vrienden. Het netwerk groeit als jij je mensen toevoegt, en zij de hunne.",
-      "bodySmall": "Het netwerk groeit als jij je mensen toevoegt, en zij de hunne."
+      "body": "Jij en ik zitten al in hetzelfde netwerk. Heb je zin om één of twee mensen die je kent uit te nodigen?",
+      "button": "Iemand uitnodigen"
     },
     "connectionInvited": {
       "title": "Uitnodiging geaccepteerd",

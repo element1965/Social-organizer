@@ -1688,8 +1688,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "Di jaringan bersama kita ada {{count}} orang: teman-temanku dan teman-teman mereka. Jaringan tumbuh saat kamu menambahkan orang-orangmu, dan mereka menambahkan orang-orang mereka.",
-      "bodySmall": "Jaringan tumbuh saat kamu menambahkan orang-orangmu, dan mereka menambahkan orang-orang mereka."
+      "body": "Kita sudah terhubung di sini. Mau undang satu atau dua orang yang kamu kenal untuk bergabung di jaringan kita?",
+      "button": "Undang kenalan"
     },
     "connectionInvited": {
       "title": "Undangan diterima",

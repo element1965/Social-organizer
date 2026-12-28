@@ -1733,11 +1733,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_few": "V naší společné síti jsou {{count}} lidé: moji přátelé a jejich přátelé. Síť roste, když přidáš své lidi a oni zase své.",
-      "body_many": "V naší společné síti je {{count}} člověka: moji přátelé a jejich přátelé. Síť roste, když přidáš své lidi a oni zase své.",
-      "body_one": "V naší společné síti je {{count}} člověk: moji přátelé a jejich přátelé. Síť roste, když přidáš své lidi a oni zase své.",
-      "body_other": "V naší společné síti je {{count}} lidí: moji přátelé a jejich přátelé. Síť roste, když přidáš své lidi a oni zase své.",
-      "bodySmall": "Síť roste, když přidáš své lidi a oni zase své."
+      "body": "Už jsme spolu v jedné síti. Pozveš k nám jednoho nebo dva lidi, které znáš?",
+      "button": "Pozvat známé"
     },
     "connectionInvited": {
       "title": "Pozvání přijato",

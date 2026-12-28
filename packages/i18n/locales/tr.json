@@ -1703,9 +1703,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Ortak ağımızda {{count}} kişi var: benim arkadaşlarım ve onların arkadaşları. Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür.",
-      "body_other": "Ortak ağımızda {{count}} kişi var: benim arkadaşlarım ve onların arkadaşları. Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür.",
-      "bodySmall": "Sen kendi tanıdıklarını, onlar da kendi tanıdıklarını ekledikçe ağ büyür."
+      "body": "Seninle zaten aynı ağdayız. Tanıdığın bir iki kişiyi de aramıza davet etmek ister misin?",
+      "button": "Birini davet et"
     },
     "connectionInvited": {
       "title": "Davet kabul edildi",

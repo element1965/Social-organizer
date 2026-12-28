@@ -1688,8 +1688,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_other": "Mạng lưới chung của chúng mình có {{count}} người: bạn bè của mình và bạn bè của họ. Mạng lưới lớn lên khi bạn thêm người của bạn, và họ thêm người của họ.",
-      "bodySmall": "Mạng lưới lớn lên khi bạn thêm người của bạn, và họ thêm người của họ."
+      "body": "Chúng mình đã ở trong cùng một mạng lưới rồi. Bạn có muốn mời một hai người quen cùng tham gia không?",
+      "button": "Mời người quen"
     },
     "connectionInvited": {
       "title": "Lời mời đã được nhận",

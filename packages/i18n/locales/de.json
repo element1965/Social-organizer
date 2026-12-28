@@ -1703,9 +1703,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "In unserem gemeinsamen Netzwerk ist {{count}} Person: meine Freunde und deren Freunde. Das Netzwerk wächst, wenn du deine Leute hinzufügst und sie ihre.",
-      "body_other": "In unserem gemeinsamen Netzwerk sind {{count}} Personen: meine Freunde und deren Freunde. Das Netzwerk wächst, wenn du deine Leute hinzufügst und sie ihre.",
-      "bodySmall": "Das Netzwerk wächst, wenn du deine Leute hinzufügst und sie ihre."
+      "body": "Wir sind schon im selben Netzwerk. Magst du noch ein oder zwei Leute einladen, die du kennst?",
+      "button": "Jemanden einladen"
     },
     "connectionInvited": {
       "title": "Einladung angenommen",

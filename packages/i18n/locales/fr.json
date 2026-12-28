@@ -1718,10 +1718,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_many": "Notre réseau commun compte {{count}} de personnes : mes amis et leurs amis. Le réseau grandit quand tu ajoutes tes proches, et qu’ils ajoutent les leurs.",
-      "body_one": "Notre réseau commun compte {{count}} personne : mes amis et leurs amis. Le réseau grandit quand tu ajoutes tes proches, et qu’ils ajoutent les leurs.",
-      "body_other": "Notre réseau commun compte {{count}} personnes : mes amis et leurs amis. Le réseau grandit quand tu ajoutes tes proches, et qu’ils ajoutent les leurs.",
-      "bodySmall": "Le réseau grandit quand tu ajoutes tes proches, et qu’ils ajoutent les leurs."
+      "body": "On fait déjà partie du même réseau. Ça te dirait d’inviter une ou deux personnes que tu connais à nous rejoindre ?",
+      "button": "Inviter quelqu’un"
     },
     "connectionInvited": {
       "title": "Invitation acceptée",

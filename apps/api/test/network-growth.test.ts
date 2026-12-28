@@ -1,4 +1,5 @@
 import type { PrismaClient } from '@so/db';
+import { resources } from '@so/i18n';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { appRouter } from '../src/routers/index.js';
 import { invalidateGraph } from '../src/services/graph-cache.service.js';
@@ -219,36 +220,20 @@ describe('Remind them', () => {
 });
 
 describe('reminder copy', () => {
-  it('names the sender and puts the count in the right plural form', () => {
-    expect(reminderCopy('ru', 'Анна', 3)).toEqual({
-      title: 'Анна',
-      body: 'В нашей общей сети 3 человека: мои друзья и их друзья. Сеть растёт, когда ты добавляешь своих, а они своих.',
+  it('names the sender, asks plainly and labels the button in the recipient\'s language', () => {
+    expect(reminderCopy('ru', 'Анна', '/add')).toEqual({
+      push: { title: 'Анна', body: 'Мы с тобой уже в одной сети. Пригласишь к нам одного-двух своих знакомых?', url: '/add' },
+      button: 'Пригласить знакомых',
     });
-    expect(reminderCopy('ru', 'Анна', 25).body).toContain('25 человек:');
-    expect(reminderCopy('ru', 'Анна', 12_000).body).toContain(`${new Intl.NumberFormat('ru').format(12_000)} человек:`);
-    expect(reminderCopy('en', 'Ann', 3).body).toContain('has 3 people:');
-    expect(reminderCopy('en-US', 'Ann', 7).body).toContain('has 7 people:');
+    expect(reminderCopy('en-US', 'Ann', '/add').button).toBe('Invite someone');
   });
 
-  it('a network under 3 people gets the second sentence only', () => {
-    const small = { ru: 'Сеть растёт, когда ты добавляешь своих, а они своих.', en: 'The network grows when you add your people, and they add theirs.' };
-    for (const lang of ['ru', 'en'] as const) {
-      expect(reminderCopy(lang, 'A', 1).body).toBe(small[lang]);
-      expect(reminderCopy(lang, 'A', 2).body).toBe(small[lang]);
-    }
-    expect(reminderCopy('ru', 'A', 0).body).toBe(small.ru);
-  });
-
-  it('writes the count the way the app writes numbers in the recipient\'s language', () => {
-    for (const lang of ['ru', 'en', 'ar', 'de']) {
-      const nf = new Intl.NumberFormat(lang);
-      for (const n of [259, 1234]) expect(reminderCopy(lang, 'A', n).body).toContain(nf.format(n));
-      // 1 and 2: the small text where the language has it, otherwise its own counted text; never a raw grouped figure
-      for (const n of [1, 2]) {
-        const body = reminderCopy(lang, 'A', n).body;
-        expect(body).not.toMatch(/\{\{/);
-        if (/\d|[\u0660-\u0669]/.test(body)) expect(body).toContain(nf.format(n));
-      }
+  it('has its own text in every language, with nothing left to fill in', () => {
+    const english = reminderCopy('en', 'A', '/add');
+    for (const lang of Object.keys(resources)) {
+      const { push, button } = reminderCopy(lang, 'A', '/add');
+      expect(`${push.title}${push.body}${button}`).not.toContain('{{');
+      if (lang !== 'en') expect([push.body, button]).not.toEqual([english.push.body, english.button]);
     }
   });
 });
