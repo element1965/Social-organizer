@@ -1,18 +1,26 @@
-import type { PointerEvent, RefObject } from 'react';
+import { useRef, type PointerEvent, type RefObject } from 'react';
 import { Out } from './parts';
-import { Portrait } from './portraits';
+import { Portrait, useLivePortraits } from './portraits';
 import { Rich, type Words } from './copy';
 import type { Network } from './useNetwork';
 
 /** The faces that go with the network on a wide screen; LandingPage moves them with every drawn frame. */
 export function ChainFaces({ words, layer }: { words: Words; layer: RefObject<HTMLDivElement | null> }) {
   const { chain } = words.copy.hero;
+  useLivePortraits(layer);
   return (
     <div className="home-faces" ref={layer} aria-hidden="true">
       {chain.map((name, i) => <span key={i} className={i ? undefined : 'you'}><Portrait who={i} /><b>{name}</b></span>)}
       {chain.slice(1).map((_, i) => <i key={i}>{i + 1}</i>)}
     </div>
   );
+}
+
+/** The same chain as a row under the picture: on a phone, and without WebGL. */
+function ChainRow({ words }: { words: Words }) {
+  const row = useRef<HTMLOListElement>(null);
+  useLivePortraits(row);
+  return <ol ref={row}>{words.copy.hero.chain.map((name, i) => <li key={i} className={i ? undefined : 'you'}><Portrait who={i} /><span>{name}</span></li>)}</ol>;
 }
 
 /** What it is, beside the network with the four handshakes between you and a stranger. */
@@ -46,7 +54,7 @@ export function Hero({ words, network, anchored, picture }: {
             {picture ? <img src="/landing/app/circle-graph-dark.webp" alt="" /> : null}
           </div>
           <figcaption className={anchored ? 'anchored' : undefined}>
-            <ol>{hero.chain.map((name, i) => <li key={i} className={i ? undefined : 'you'}><Portrait who={i} /><span>{name}</span></li>)}</ol>
+            {anchored ? <ol>{hero.chain.map((name, i) => <li key={i}>{name}</li>)}</ol> : <ChainRow words={words} />}
             <p>{hero.chainLength}</p>
           </figcaption>
         </figure>
