@@ -517,8 +517,6 @@
     "deleteAccount": "アカウントを削除",
     "contacts": "連絡先",
     "push": "プッシュ",
-    "hideContacts": "連絡先を非表示",
-    "hideContactsHint": "オンにすると、あなたの連絡先を見られるのは、1次の握手にいる人と、あなたがニーズを知らせたときに通知を受け取る人だけです",
     "connectTelegram": "Telegramを連携",
     "connectTelegramHint": "Telegramで同じアカウントにログインします。2つ目のアカウントは作られません。",
     "telegramConnected": "Telegramがアカウントに連携されました",

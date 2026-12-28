@@ -217,21 +217,115 @@ describe('connections', () => {
   });
 
   it('gives the backup the contacts of direct connections only, the same as the person pages', async () => {
-    const [me, friend, hidden, stranger, gone] = [
-      await person('bk-me'), await person('bk-friend', { phone: '+100' }), await person('bk-hidden', { phone: '+200', hideContacts: true }),
+    const [me, friend, second, stranger, gone] = [
+      await person('bk-me'), await person('bk-friend', { phone: '+100' }), await person('bk-second', { phone: '+200' }),
       await person('bk-stranger', { phone: '+300' }), await person('bk-gone', { phone: '+400', deletedAt: new Date() }),
     ];
-    for (const id of [friend, hidden, gone]) await connect(me, id);
-    for (const userId of [friend, hidden, stranger, gone]) await db.userContact.create({ data: { userId, type: 'telegram', value: `@${userId}` } });
+    for (const id of [friend, second, gone]) await connect(me, id);
+    for (const userId of [friend, second, stranger, gone]) await db.userContact.create({ data: { userId, type: 'telegram', value: `@${userId}` } });
 
     const api = caller(me);
-    const rows = await api.connection.contactsForBackup({ userIds: [friend, hidden, stranger, gone, me] });
-    expect(rows.map((r) => r.userId).sort()).toEqual([friend, hidden]);
+    const rows = await api.connection.contactsForBackup({ userIds: [friend, second, stranger, gone, me] });
+    expect(rows.map((r) => r.userId).sort()).toEqual([friend, second]);
     for (const row of rows) {
       expect(row.phone).toBe((await api.user.getById({ userId: row.userId })).phone);
       const page = await api.user.getContacts({ userId: row.userId });
       expect(row.contacts).toEqual(page.map(({ type, value }) => ({ type, value })));
     }
+  });
+});
+
+describe('phone and contacts of a person', () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  let run = 0;
+  /** A viewer at the 2nd handshake of a target who has a phone and one contact. */
+  async function pair() {
+    const n = ++run;
+    const [viewer, middle, target] = [
+      await person(`ct-viewer-${n}`), await person(`ct-middle-${n}`), await person(`ct-target-${n}`, { phone: '+100' }),
+    ];
+    await connect(viewer, middle);
+    await connect(middle, target);
+    await db.userContact.create({ data: { userId: target, type: 'telegram', value: '@target' } });
+    return { viewer, middle, target };
+  }
+  const need = (creatorId: string, status: 'ACTIVE' | 'BLOCKED' | 'CLOSED' | 'CANCELLED') => db.collection.create({
+    data: { creatorId, type: 'EMERGENCY', amount: 100, chatLink: 'https://t.me/need', status, ...(status === 'CLOSED' ? { closedAt: new Date() } : {}) },
+  });
+  const notify = (userId: string, collectionId: string, type: 'NEW_COLLECTION' | 'COLLECTION_CLOSED' = 'NEW_COLLECTION') =>
+    db.notification.create({ data: { userId, collectionId, type, expiresAt: new Date(Date.now() + DAY) } });
+  const join = (userId: string, collectionId: string, unsubscribedAt: Date | null = null) =>
+    db.obligation.create({ data: { userId, collectionId, amount: 10, unsubscribedAt } });
+  /** The phone and the contacts always follow one rule: both or neither. */
+  async function sees(viewer: string, target: string) {
+    const phone = (await caller(viewer).user.getById({ userId: target })).phone;
+    const contacts = await caller(viewer).user.getContacts({ userId: target });
+    expect(contacts.length > 0).toBe(phone !== null);
+    return phone !== null;
+  }
+
+  it('stay closed at the 2nd handshake without a shared Need, and open for the person and an acquaintance', async () => {
+    const { viewer, middle, target } = await pair();
+    expect(await sees(viewer, target)).toBe(false);
+    expect(await sees(middle, target)).toBe(true);
+    expect((await caller(target).user.getById({ userId: target })).phone).toBe('+100');
+  });
+
+  it('do not depend on the retired switch', async () => {
+    const { viewer, middle, target } = await pair();
+    await db.user.update({ where: { id: target }, data: { hideContacts: true } });
+    expect(await sees(viewer, target)).toBe(false);
+    expect(await sees(middle, target)).toBe(true);
+    const settings = await caller(target).settings.get();
+    expect(settings).not.toHaveProperty('hideContacts');
+  });
+
+  it('open to the people notified about an open Need, and close with it', async () => {
+    const { viewer, target } = await pair();
+    const row = await need(target, 'ACTIVE');
+    expect(await sees(viewer, target)).toBe(false);
+    await notify(viewer, row.id);
+    expect(await sees(viewer, target)).toBe(true);
+    // Intentions cover the amount: the Need is still open
+    await db.collection.update({ where: { id: row.id }, data: { status: 'BLOCKED' } });
+    expect(await sees(viewer, target)).toBe(true);
+    for (const status of ['CLOSED', 'CANCELLED'] as const) {
+      await db.collection.update({ where: { id: row.id }, data: { status } });
+      expect(await sees(viewer, target)).toBe(false);
+    }
+  });
+
+  it('do not open the other way: being notified shows nothing of the notified person', async () => {
+    const { viewer, target } = await pair();
+    await notify(target, (await need(viewer, 'ACTIVE')).id);
+    expect(await sees(viewer, target)).toBe(false);
+  });
+
+  it('open both ways after a Participation, whatever became of the Need', async () => {
+    for (const status of ['ACTIVE', 'BLOCKED', 'CLOSED', 'CANCELLED'] as const) {
+      const mine = await pair();
+      await join(mine.viewer, (await need(mine.target, status)).id);
+      expect(await sees(mine.viewer, mine.target)).toBe(true);
+      const theirs = await pair();
+      await join(theirs.target, (await need(theirs.viewer, status)).id);
+      expect(await sees(theirs.viewer, theirs.target)).toBe(true);
+    }
+  });
+
+  it('do not open after a withdrawn Participation or to two participants of somebody else\'s Need', async () => {
+    const { viewer, middle, target } = await pair();
+    await join(viewer, (await need(target, 'CLOSED')).id, new Date());
+    const third = await need(middle, 'ACTIVE');
+    await join(viewer, third.id);
+    await join(target, third.id);
+    expect(await sees(viewer, target)).toBe(false);
+  });
+
+  it('leave the list of acquaintances open to every signed-in person', async () => {
+    const { middle, target } = await pair();
+    const stranger = await person(`ct-stranger-${run}`);
+    expect(await sees(stranger, target)).toBe(false);
+    expect((await caller(stranger).connection.listForUser({ userId: target })).map((p) => p.userId)).toEqual([middle]);
   });
 });
 

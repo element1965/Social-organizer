@@ -9,7 +9,7 @@ export const settingsRouter = router({
       where: { id: ctx.userId },
       select: {
         language: true, theme: true, soundEnabled: true, voiceGender: true,
-        fontScale: true, hideContacts: true,
+        fontScale: true,
         city: true, countryCode: true, latitude: true, longitude: true,
         notifyRenewalReminder: true, notifyRenewalStart: true,
         notifyChannel: true, notifyNewCollections: true,
@@ -58,12 +58,6 @@ export const settingsRouter = router({
     .input(z.object({ fontScale: z.number().min(0.5).max(2.0) }))
     .mutation(async ({ ctx, input }) => {
       return ctx.db.user.update({ where: { id: ctx.userId }, data: { fontScale: input.fontScale }, select: { fontScale: true } });
-    }),
-
-  updateHideContacts: protectedProcedure
-    .input(z.object({ hideContacts: z.boolean() }))
-    .mutation(async ({ ctx, input }) => {
-      return ctx.db.user.update({ where: { id: ctx.userId }, data: { hideContacts: input.hideContacts }, select: { hideContacts: true } });
     }),
 
   /** Both cycle notices (the reminder and the start) in one write: the app shows them as one switch */

@@ -41,8 +41,8 @@ type Props = {
 export function PersonCard({ person, variant, onClose, step }: Props) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  // Same as the person page: ask for anyone, the server decides what this viewer may see (hideContacts,
-  // direct connection, a Need that reached them). Gating by the 1st ring hid contacts the profile shows.
+  // Same as the person page: ask for anyone, the server decides what this viewer may see (a direct
+  // connection, a Need that reached them, a shared Need). Gating by the 1st ring hid contacts the profile shows.
   const contacts = trpc.user.getContacts.useQuery({ userId: person.id });
   const filled = (contacts.data ?? []).filter((c) => c.value);
   const [contactsOpen, setContactsOpen] = useState(false);

@@ -517,8 +517,6 @@
     "deleteAccount": "계정 삭제",
     "contacts": "연락처",
     "push": "푸시",
-    "hideContacts": "연락처 숨기기",
-    "hideContactsHint": "이 설정을 켜면 내 1차 악수에 있는 사람과 내가 필요를 알릴 때 알림을 받는 사람만 내 연락처를 볼 수 있어요",
     "connectTelegram": "Telegram 연결",
     "connectTelegramHint": "Telegram으로 같은 계정에 로그인하세요. 두 번째 계정은 만들어지지 않아요.",
     "telegramConnected": "Telegram이 계정에 연결됐어요",

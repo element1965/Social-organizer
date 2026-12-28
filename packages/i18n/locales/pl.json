@@ -532,8 +532,6 @@
     "deleteAccount": "Usuń konto",
     "contacts": "Kontakty",
     "push": "Push",
-    "hideContacts": "Ukryj kontakty",
-    "hideContactsHint": "Po włączeniu tej opcji Twoje dane kontaktowe zobaczą tylko osoby z Twojego pierwszego uścisku dłoni i te, które otrzymają powiadomienie o Twojej potrzebie",
     "connectTelegram": "Połącz Telegram",
     "connectTelegramHint": "Loguj się przez Telegram do tego samego konta. Drugie konto nie powstanie.",
     "telegramConnected": "Telegram jest połączony z Twoim kontem",

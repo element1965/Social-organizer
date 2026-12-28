@@ -522,8 +522,6 @@
     "deleteAccount": "Poista tili",
     "contacts": "Yhteystiedot",
     "push": "Push",
-    "hideContacts": "Piilota yhteystiedot",
-    "hideContactsHint": "Kun otat tämän käyttöön, yhteystietosi näkevät vain ensimmäiseen kädenpuristukseesi kuuluvat ja ne, jotka saavat ilmoituksen tarpeestasi",
     "connectTelegram": "Yhdistä Telegram",
     "connectTelegramHint": "Kirjaudu Telegramin kautta samalle tilille. Toista tiliä ei luoda.",
     "telegramConnected": "Telegram on yhdistetty tiliisi",

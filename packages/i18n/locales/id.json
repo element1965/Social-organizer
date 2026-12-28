@@ -517,8 +517,6 @@
     "deleteAccount": "Hapus Akun",
     "contacts": "Kontak",
     "push": "Push",
-    "hideContacts": "Sembunyikan kontak",
-    "hideContactsHint": "Jika opsi ini aktif, hanya orang di jabat tangan pertama Anda dan mereka yang mendapat notifikasi saat Anda menyampaikan kebutuhan yang bisa melihat informasi kontak Anda",
     "connectTelegram": "Hubungkan Telegram",
     "connectTelegramHint": "Masuk lewat Telegram ke akun yang sama. Akun kedua tidak akan dibuat.",
     "telegramConnected": "Telegram terhubung ke akun Anda",

@@ -522,8 +522,6 @@
     "deleteAccount": "Radera konto",
     "contacts": "Kontaktuppgifter",
     "push": "Push",
-    "hideContacts": "Dölj kontakter",
-    "hideContactsHint": "När du slår på det här kan bara personer i ditt första handslag och de som får en avisering om ditt behov se dina kontaktuppgifter",
     "connectTelegram": "Anslut Telegram",
     "connectTelegramHint": "Logga in via Telegram på samma konto. Inget andra konto skapas.",
     "telegramConnected": "Telegram är anslutet till ditt konto",

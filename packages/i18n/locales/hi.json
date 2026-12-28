@@ -522,8 +522,6 @@
     "deleteAccount": "खाता हटाएं",
     "contacts": "संपर्क",
     "push": "पुश",
-    "hideContacts": "संपर्क छुपाएं",
-    "hideContactsHint": "इसे चालू करने पर आपकी संपर्क जानकारी सिर्फ़ आपके पहले हाथ मिलाने में शामिल लोगों और उन लोगों को दिखेगी जिन्हें आपके ज़रूरत बताने पर सूचना मिलेगी",
     "connectTelegram": "Telegram जोड़ें",
     "connectTelegramHint": "Telegram से इसी खाते में साइन इन करें। दूसरा खाता नहीं बनेगा।",
     "telegramConnected": "Telegram आपके खाते से जुड़ गया है",

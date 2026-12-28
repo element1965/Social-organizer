@@ -527,8 +527,6 @@
     "deleteAccount": "Elimina account",
     "contacts": "Contatti",
     "push": "Push",
-    "hideContacts": "Nascondi contatti",
-    "hideContactsHint": "Se attivi questa opzione, solo le persone della tua prima stretta di mano e chi riceve una notifica quando comunichi un bisogno possono vedere i tuoi recapiti",
     "connectTelegram": "Collega Telegram",
     "connectTelegramHint": "Accedi tramite Telegram allo stesso account. Non verrà creato un secondo account.",
     "telegramConnected": "Telegram è collegato al tuo account",

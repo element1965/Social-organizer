@@ -527,8 +527,6 @@
     "deleteAccount": "מחיקת חשבון",
     "contacts": "אנשי קשר",
     "push": "דחיפה",
-    "hideContacts": "הסתר אנשי קשר",
-    "hideContactsHint": "כשהאפשרות מופעלת, רק אנשים בלחיצת היד הראשונה שלכם ומי שיקבלו התראה כשתדווחו על צורך יוכלו לראות את פרטי הקשר שלכם",
     "connectTelegram": "חיבור Telegram",
     "connectTelegramHint": "התחברו דרך Telegram לאותו חשבון. חשבון שני לא ייווצר.",
     "telegramConnected": "Telegram מחובר לחשבון שלכם",

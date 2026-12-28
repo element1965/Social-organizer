@@ -522,8 +522,6 @@
     "deleteAccount": "Delete Account",
     "contacts": "Contacts",
     "push": "Push",
-    "hideContacts": "Hide contacts",
-    "hideContactsHint": "When this is on, only people in your first handshake and those notified when you report a Need can see your contact details",
     "connectTelegram": "Connect Telegram",
     "connectTelegramHint": "Sign in through Telegram to the same account. No second account will be created.",
     "telegramConnected": "Telegram is connected to your account",

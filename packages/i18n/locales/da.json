@@ -522,8 +522,6 @@
     "deleteAccount": "Slet konto",
     "contacts": "Kontakter",
     "push": "Push",
-    "hideContacts": "Skjul kontakter",
-    "hideContactsHint": "Når du slår dette til, kan kun personer i dit første håndtryk og dem, der får besked om dit behov, se dine kontaktoplysninger",
     "connectTelegram": "Forbind Telegram",
     "connectTelegramHint": "Log ind via Telegram på den samme konto. Der oprettes ikke en ekstra konto.",
     "telegramConnected": "Telegram er forbundet til din konto",

@@ -542,8 +542,6 @@
     "deleteAccount": "حذف الحساب",
     "contacts": "جهات الاتصال",
     "push": "دفع",
-    "hideContacts": "إخفاء جهات الاتصال",
-    "hideContactsHint": "عند تفعيل هذا الخيار، لا يرى بيانات اتصالك إلا الأشخاص في مصافحتك الأولى ومن يتلقون إشعارًا عندما تعلن عن احتياج",
     "connectTelegram": "ربط Telegram",
     "connectTelegramHint": "سجّل الدخول عبر Telegram إلى الحساب نفسه. لن يُنشأ حساب ثانٍ.",
     "telegramConnected": "تم ربط Telegram بحسابك",

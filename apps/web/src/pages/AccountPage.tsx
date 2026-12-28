@@ -50,14 +50,10 @@ export function AccountPage() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const me = trpc.user.me.useQuery();
-  const settings = trpc.settings.get.useQuery();
   const contacts = trpc.user.getContacts.useQuery({});
   const updateUser = trpc.user.update.useMutation({ meta: { notifyOnError: false } });
   const updateContacts = trpc.user.updateContacts.useMutation({ meta: { notifyOnError: false } });
   const showEmail = trpc.user.updateContacts.useMutation();
-  const updateHide = trpc.settings.updateHideContacts.useMutation({
-    onSuccess: () => utils.settings.get.invalidate(),
-  });
   const deleteAccount = trpc.user.delete.useMutation({ meta: { notifyOnError: false } });
   const { connect, isPending: connectPending } = useConnectTelegram();
 
@@ -284,19 +280,18 @@ export function AccountPage() {
   const telegramLinked = profile?.platformAccounts.some((account) => account.platform === 'TELEGRAM') ?? false;
   const saving = updateUser.isPending || updateContacts.isPending;
 
-  const failed = me.isError || settings.isError || contacts.isError;
-  if (failed || !ready || !profile || !settings.data) {
+  const failed = me.isError || contacts.isError;
+  if (failed || !ready || !profile) {
     return (
       <Screen title={t('nav.account')} back={back} width="column">
         <QueryState
           isLoading={!failed}
           isError={failed}
-          error={me.error ?? settings.error ?? contacts.error}
+          error={me.error ?? contacts.error}
           shape="form"
           className="mt-2"
           onRetry={() => {
             void me.refetch();
-            void settings.refetch();
             void contacts.refetch();
           }}
         />
@@ -396,8 +391,8 @@ export function AccountPage() {
         {formError ? <p className="text-label font-semibold text-sos">{formError}</p> : null}
       </div>
 
-      <Group title={t('settings.contacts')}>
-        {profile.email ? (
+      {profile.email ? (
+        <Group title={t('settings.contacts')}>
           <div>
             {/* The sign-in e-mail is private until the person chooses to show it */}
             <Row
@@ -414,17 +409,8 @@ export function AccountPage() {
               {emailShown ? t('account.showEmailOn', { email: emailContact }) : t('account.showEmailOff')}
             </p>
           </div>
-        ) : null}
-        <div>
-          <Row
-            title={t('settings.hideContacts')}
-            variant="toggle"
-            checked={settings.data.hideContacts}
-            onCheckedChange={(hideContacts) => updateHide.mutate({ hideContacts })}
-          />
-          <p className="px-4 pb-3 text-label font-semibold text-ink-muted">{t('settings.hideContactsHint')}</p>
-        </div>
-      </Group>
+        </Group>
+      ) : null}
 
       {telegramLinked ? (
         <p className="mt-4 px-1 text-label font-semibold text-ink-muted">{t('settings.telegramConnected')}</p>

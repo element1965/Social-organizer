@@ -517,8 +517,6 @@
     "deleteAccount": "删除账户",
     "contacts": "联系方式",
     "push": "推送",
-    "hideContacts": "隐藏联系方式",
-    "hideContactsHint": "开启后，只有你第1次握手中的人和你发布需求时收到通知的人才能看到你的联系方式",
     "connectTelegram": "连接 Telegram",
     "connectTelegramHint": "通过 Telegram 登录同一个账号。不会创建第二个账号。",
     "telegramConnected": "Telegram 已连接到你的账户",

@@ -2,8 +2,6 @@ import { z } from 'zod';
 import { router, protectedProcedure } from '../trpc.js';
 import { GRAPH_SLICE_DEPTH } from '@so/shared';
 import { getGraphSlice, findPathBetweenUsers } from '../services/bfs.service.js';
-import { canViewContacts } from '../services/visibility.service.js';
-import { isAdmin } from '../admin.js';
 import { countLiveConnections, liveConnectionsWhere, livePendingWhere } from '../services/connection-request.service.js';
 import { bfsNetwork, networkReach, publicFigure, VISIBLE_RINGS } from '../services/network.service.js';
 import { accountScope, assertAccount } from '../services/account-scope.js';
@@ -84,13 +82,10 @@ export const connectionRouter = router({
     });
   }),
 
+  /** Who a person knows. Open to every signed-in person; phone and contacts have their own rule (canViewContacts). */
   listForUser: protectedProcedure
     .input(z.object({ userId: z.string() }))
     .query(async ({ ctx, input }) => {
-      // Admins see anyone's connections (admin block on the person page)
-      const canView = isAdmin(ctx.userId) || (await canViewContacts(ctx.db, ctx.userId, input.userId));
-      if (!canView) return [];
-
       const acquaintances = await liveAcquaintances(ctx.db, input.userId);
       return acquaintances.map(({ person: other, connectionCount }) => ({
         userId: other.id,

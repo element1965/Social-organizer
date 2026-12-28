@@ -527,8 +527,6 @@
     "deleteAccount": "Șterge contul",
     "contacts": "Contacte",
     "push": "Push",
-    "hideContacts": "Ascunde contactele",
-    "hideContactsHint": "Dacă activezi opțiunea, doar persoanele din prima ta strângere de mână și cele care primesc o notificare când anunți o nevoie îți pot vedea datele de contact",
     "connectTelegram": "Conectează Telegram",
     "connectTelegramHint": "Intră prin Telegram în același cont. Nu se va crea un al doilea cont.",
     "telegramConnected": "Telegram este conectat la contul tău",

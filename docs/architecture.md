@@ -60,7 +60,7 @@ The [Prisma schema](../packages/db/prisma/schema.prisma) defines 41 models.
 
 | Model | Description |
 |---|---|
-| User | User with settings, role, onboarding flag, emailVerifiedAt (mailbox proven), preferredCurrency, monthlyBudget, remainingBudget, lastSeen, hideContacts, skillsCompleted |
+| User | User with settings, role, onboarding flag, emailVerifiedAt (mailbox proven), preferredCurrency, monthlyBudget, remainingBudget, lastSeen, hideContacts (unused, to be dropped), skillsCompleted |
 | UserAvatar | A photo the person uploaded (bytes, mime, content hash). `User.photoUrl` then holds the short address `/api/avatar/<userId>/<hash>` instead of a data URL |
 | PlatformAccount | Platform bindings (FB/TG/Apple/Google) |
 | Connection | Connection between users (userAId < userBId) with optional nicknames (nicknameByA, nicknameByB) and `source`: how the two met in the app (personal link, live QR, shake, a Need page, a direct request, a suggestion, the bot; `CONNECTION_SOURCES` in `@so/shared`). The source is copied from the request (`PendingConnection.source`) and read by the admin funnel only |
@@ -115,7 +115,7 @@ The [router registry](../apps/api/src/routers/index.ts) mounts 21 routers.
 | [collection](../apps/api/src/routers/collection.router.ts) | `askAccess`, `block`, `unblock`, `create`, `getById`, `updateAmount`, `updateChatLink`, `updateDescription`, `close`, `myActive`, `myParticipating`, `myHistory`, `getPublic` |
 | [obligation](../apps/api/src/routers/obligation.router.ts) | `create`, `myList`, `updateAmount`, `confirmPayment`, `setPaid`, `receiptHistory`, `unsubscribe`, `unsubscribeFromCollection`, `confirmCycle` |
 | [notification](../apps/api/src/routers/notification.router.ts) | `list`, `markRead`, `dismiss`, `dismissNeed`, `attention`, `unreadCount`, `pulse` |
-| [settings](../apps/api/src/routers/settings.router.ts) | `get`, `updateLanguage`, `updateTheme`, `updateSound`, `updateVoiceGender`, `updateFontScale`, `updateHideContacts`, `updateNotifyCycles`, `updateNotifyChannel`, `updateNotifyNewCollections`, `updateGeo`, `addIgnore`, `removeIgnore` |
+| [settings](../apps/api/src/routers/settings.router.ts) | `get`, `updateLanguage`, `updateTheme`, `updateSound`, `updateVoiceGender`, `updateFontScale`, `updateNotifyCycles`, `updateNotifyChannel`, `updateNotifyNewCollections`, `updateGeo`, `addIgnore`, `removeIgnore` |
 | [invite](../apps/api/src/routers/invite.router.ts) | `generate`, `accept`, `acceptSos`, `opened`, `getByToken` |
 | [stats](../apps/api/src/routers/stats.router.ts) | `profile`, `help`, `participationFacts`, `helpHistory`, `adminAllUsersStats`, `adminFunnel`, `networkFigure` |
 | [chat](../apps/api/src/routers/chat.router.ts) | `send`, `speak` |

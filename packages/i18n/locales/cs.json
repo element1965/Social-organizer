@@ -532,8 +532,6 @@
     "deleteAccount": "Smazat účet",
     "contacts": "Kontakty",
     "push": "Push",
-    "hideContacts": "Skrýt kontakty",
-    "hideContactsHint": "Po zapnutí této možnosti vaše kontaktní údaje uvidí jen lidé z vašeho prvního podání ruky a ti, kteří dostanou oznámení o vaší potřebě",
     "connectTelegram": "Propojit Telegram",
     "connectTelegramHint": "Přihlašujte se přes Telegram do stejného účtu. Druhý účet nevznikne.",
     "telegramConnected": "Telegram je propojen s vaším účtem",

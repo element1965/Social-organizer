@@ -517,8 +517,6 @@
     "deleteAccount": "Xóa tài khoản",
     "contacts": "Liên hệ",
     "push": "Push",
-    "hideContacts": "Ẩn liên hệ",
-    "hideContactsHint": "Khi bật tùy chọn này, chỉ những người ở cái bắt tay thứ nhất của bạn và những người nhận được thông báo khi bạn nêu nhu cầu mới xem được thông tin liên hệ của bạn",
     "connectTelegram": "Kết nối Telegram",
     "connectTelegramHint": "Đăng nhập qua Telegram vào cùng tài khoản này. Sẽ không có tài khoản thứ hai.",
     "telegramConnected": "Telegram đã được kết nối với tài khoản của bạn",

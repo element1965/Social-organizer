@@ -527,8 +527,6 @@
     "deleteAccount": "Обришите налог",
     "contacts": "Контакти",
     "push": "Push",
-    "hideContacts": "Сакријте контакте",
-    "hideContactsHint": "Када укључите ову опцију, ваше контакт податке виде само људи из вашег првог руковања и они који добију обавештење о вашој потреби",
     "connectTelegram": "Повежите Telegram",
     "connectTelegramHint": "Пријављујте се преко Telegram-а на исти налог. Други налог неће бити направљен.",
     "telegramConnected": "Telegram је повезан са вашим налогом",

@@ -97,6 +97,7 @@ model User {
   soundEnabled        Boolean     @default(true)
   voiceGender         VoiceGender @default(FEMALE)
   fontScale           Float       @default(1.0)
+  /// Unused since the contact rule became one for everybody (canViewContacts). To be dropped later.
   hideContacts        Boolean     @default(false)
   role                UserRole  @default(REGULAR)
   onboardingCompleted Boolean   @default(false)

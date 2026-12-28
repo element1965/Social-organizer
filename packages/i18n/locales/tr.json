@@ -522,8 +522,6 @@
     "deleteAccount": "Hesabı Sil",
     "contacts": "İletişim",
     "push": "Push",
-    "hideContacts": "Kişileri gizle",
-    "hideContactsHint": "Bu seçeneği açtığınızda iletişim bilgilerinizi yalnızca ilk tokalaşmanızdaki kişiler ve ihtiyaç bildirdiğinizde bildirim alanlar görebilir",
     "connectTelegram": "Telegram'ı bağla",
     "connectTelegramHint": "Telegram üzerinden aynı hesaba giriş yapın. İkinci bir hesap oluşturulmaz.",
     "telegramConnected": "Telegram hesabınıza bağlandı",
