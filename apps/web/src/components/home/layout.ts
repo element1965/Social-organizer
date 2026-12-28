@@ -4,44 +4,35 @@
  * shells are the handshakes, everyone beside the person who brought them in, and a dust of far people around it.
  * Seeded, so the picture is the same for every visitor. All of it is plain numbers; network.ts puts them on the GPU.
  */
-export const PER_PERSON = 50;
+const PER_PERSON = 50;
 export const FIRST = PER_PERSON;
 export const SECOND = PER_PERSON ** 2;
-export const THIRD = PER_PERSON ** 3;
-/** How many people a 300 $ Need reaches: one notification per dollar. */
-export const NEED_SUM = 300;
+const THIRD = PER_PERSON ** 3;
+/** People told in the picture of the example; the numbers beside it are its own. */
+const NEED_SUM = 300;
 /** People who take part in the example. */
-export const TAKING_PART = 24;
+const TAKING_PART = 24;
 
 /** Shell radius by handshake: the app's proportions (BALL_SHELLS in graph-3d: 0.38, 0.7, 1). */
 const SHELL = [0, 1, 1.84, 2.63] as const;
-/** The ball everyone fills once the network is shown as one community. */
-const AMONG = 2.05;
-
-/** Per node: the place, the place of the person who brought them in, then both places in the community without a centre. */
-export const NODE_PLACE = 12;
+/** Per node: the place, then the place of the person who brought them in. */
+export const NODE_PLACE = 6;
 /** Per node: level, own random, place in the notification order (-1: not notified), role (1 takes part, .5 connects you with someone
  * who takes part, 0 everyone else). */
 export const NODE_META = 4;
+
+export interface Links { count: number; place: Float32Array; meta: Float32Array }
 
 export interface Inner {
   count: number;
   place: Float32Array;
   meta: Float32Array;
-  /** x and z of the seat around you for those who take part; y is 1 for people in one of the example groups. */
-  seat: Float32Array;
   /** Node index of the person who brought this node in. */
   parent: Int32Array;
-  /** Nodes that take part, in seat order. */
-  taking: number[];
   /** The links between you and those who take part: level, phase of the message on it, order, 1. */
-  paths: { count: number; place: Float32Array; meta: Float32Array };
-  /** Acquaintances between branches: the places of both people, then level, random, -1 and 1 for a tie inside a group. */
-  ties: { count: number; place: Float32Array; meta: Float32Array };
-  /** The person each example group is labelled at. */
-  groups: number[];
-  /** The chain shown in close-up: someone you know, and someone they know. */
-  chain: { near: number; far: number };
+  paths: Links;
+  /** The chain of the opening, link by link: 0..3 from you outwards in the level field. */
+  chain: Links;
 }
 
 function seeded(seed: number): () => number {
@@ -55,8 +46,12 @@ function seeded(seed: number): () => number {
 }
 
 type Spot = readonly [number, number, number];
-/** Where you stand once you are one of many. */
-const YOU_AMONG: Spot = [0.02, -0.12, 1.3];
+
+/**
+ * The people of the opening's chain: you, someone you know, and three more handshakes. Set by hand for the angle the
+ * opening is held at (network.ts), so their faces stand apart and the line reads from you outwards.
+ */
+export const CHAIN: readonly Spot[] = [[0, 0, 0], [0.5, 0.62, 0.4], [1.14, 0.1, 0.6], [1.4, 0.94, 0.3], [1.7, 1.62, 0]];
 
 /** Bell-shaped, roughly -1..1. */
 const bell = (rnd: () => number) => (rnd() + rnd() + rnd() - 1.5) / 1.5;
@@ -86,15 +81,11 @@ export function buildInner(): Inner {
   const count = 1 + FIRST + SECOND;
   const place = new Float32Array(count * NODE_PLACE);
   const meta = new Float32Array(count * NODE_META);
-  const seat = new Float32Array(count * 3);
   const parent = new Int32Array(count);
 
   const own = (node: number): Spot => [place[node * NODE_PLACE]!, place[node * NODE_PLACE + 1]!, place[node * NODE_PLACE + 2]!];
-  const spot = (node: number): Spot => [place[node * NODE_PLACE + 6]!, place[node * NODE_PLACE + 7]!, place[node * NODE_PLACE + 8]!];
   const put = (i: number, at: Spot, from: number, level: number) => {
-    // Spread evenly through the whole ball: the cube root keeps the middle from crowding.
-    const among = i ? beside(rnd, at, 0.5, AMONG * Math.cbrt(0.03 + 0.97 * rnd())) : YOU_AMONG;
-    place.set([...at, ...own(from), ...among, ...(i ? spot(from) : YOU_AMONG)], i * NODE_PLACE);
+    place.set([...at, ...own(from)], i * NODE_PLACE);
     meta.set([level, rnd(), -1, 0], i * NODE_META);
     parent[i] = from;
   };
@@ -135,10 +126,6 @@ export function buildInner(): Inner {
     meta[node * NODE_META + 3] = 1;
     if (parent[node]! > 0) meta[parent[node]! * NODE_META + 3] = 0.5;
   }
-  // The close-up needs a chain that reads: near the equator, a little below you, where the words leave room.
-  const low = (node: number) => Math.abs(own(node)[1] + 0.55) + Math.abs(own(parent[node]!)[1] + 0.25);
-  const example = taking.slice(7).reduce((best, node) => (low(node) < low(best) ? node : best));
-
   // The way a message takes between you and those who take part, link by link; links of one chain share a phase.
   const links = new Map<number, number>();
   taking.forEach((node, i) => {
@@ -153,52 +140,13 @@ export function buildInner(): Inner {
     paths.meta.set([meta[node * NODE_META]!, phase, meta[node * NODE_META + 2]!, 1], i * NODE_META);
   });
 
-  taking.forEach((node, i) => {
-    const angle = (i / TAKING_PART) * Math.PI * 2;
-    seat.set([Math.cos(angle) * 0.72, 0, Math.sin(angle) * 0.72], node * 3);
-  });
-
-  // Not only through you: people of different branches know each other too, and some of them do things together.
-  const span = (a: number, b: number) => {
-    const p = a * NODE_PLACE + 6;
-    const q = b * NODE_PLACE + 6;
-    return Math.hypot(place[p]! - place[q]!, place[p + 1]! - place[q + 1]!, place[p + 2]! - place[q + 2]!);
-  };
-  const pairs: [number, number, number][] = [];
-  while (pairs.length < 1300) {
-    const a = 1 + Math.floor(rnd() * (count - 1));
-    let best = -1;
-    let least = Infinity;
-    for (let tries = 0; tries < 40; tries++) {
-      const b = 1 + Math.floor(rnd() * (count - 1));
-      if (parent[a] === parent[b]) continue;
-      const far = span(a, b);
-      if (far > 0.22 && far < least) { best = b; least = far; }
-    }
-    if (best > 0) pairs.push([a, best, 0]);
+  const steps = CHAIN.length - 1;
+  const chain: Links = { count: steps, place: new Float32Array(steps * NODE_PLACE), meta: new Float32Array(steps * NODE_META) };
+  for (let i = 0; i < steps; i++) {
+    chain.place.set([...CHAIN[i + 1]!, ...CHAIN[i]!], i * NODE_PLACE);
+    chain.meta.set([i, 0, -1, 1], i * NODE_META);
   }
-  // One group in each corner of the ball, on the reader's side once the network has turned to face them.
-  const groups = ([[0.98, -0.82], [-1.08, 0.95], [1.08, 0.95], [-1.08, -0.82]] as const).map(([x, y]) => {
-    const away = (node: number) => Math.hypot(spot(node)[0] - x, spot(node)[1] - y, spot(node)[2] - 0.75);
-    const near = Array.from({ length: count - 1 }, (_, n) => 1 + n).filter((node) => away(node) < 0.62).sort((a, b) => away(a) - away(b));
-    const flat = (a: number, b: number) => Math.hypot(spot(a)[0] - spot(b)[0], spot(a)[1] - spot(b)[1]);
-    const members: number[] = [];
-    for (const node of near) {
-      if (members.length < 7 && members.every((m) => flat(m, node) > 0.23)) members.push(node);
-    }
-    members.forEach((node, n) => {
-      seat[node * 3 + 1] = 1;
-      if (n) pairs.push([members[0]!, node, 1], [node, members[1 + (n % (members.length - 1))]!, 1]);
-    });
-    // The label goes to the outer side of the group.
-    return members.reduce((best, node) => (Math.sign(y) * spot(node)[1] > Math.sign(y) * spot(best)[1] ? node : best));
-  });
-  const ties = { count: pairs.length, place: new Float32Array(pairs.length * NODE_PLACE), meta: new Float32Array(pairs.length * NODE_META) };
-  pairs.forEach(([a, b, together], i) => {
-    ties.place.set([...spot(b), ...spot(a), ...spot(b), ...spot(a)], i * NODE_PLACE);
-    ties.meta.set([2, rnd(), -1, together], i * NODE_META);
-  });
-  return { count, place, meta, seat, parent, taking, paths, ties, groups, chain: { near: parent[example]!, far: example } };
+  return { count, place, meta, parent, paths, chain };
 }
 
 /** The app's dust of far people (4th to 6th handshake): how many, not who, so no links and no order. */

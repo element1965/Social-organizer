@@ -6,6 +6,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
+- A new landing after the author's mockup V6, with his words: four handshakes from you to a stranger on the live network, drawn as in the app; a calculator of how far your own circle reaches; and Crowdfunding of Intentions played from both sides, with an example group chat. It is in English and Russian until the text is approved; the app keeps all its languages.
 - Anyone in the network can be muted from their page, not only a direct acquaintance. They stay on the graph and stay a way to the people behind them. A muted person's request to connect waits in the app without a push or a Telegram message.
 - The app starts sooner: the loader shows as soon as the page arrives, before the styles, and the browser asks for the first screen's code, the language and the data at the same time instead of one after another. Visitors in other languages no longer wait for English first. An invite asks who invites together with the code, so the guest waits once.
 - The graph stops drawing while nothing on it moves or while it is covered, and changes elsewhere on the home screen no longer redraw it. A phone's processor and battery rest. Photos come nearest first, twelve at a time.

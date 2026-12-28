@@ -18,11 +18,6 @@ export function useMediaQuery(query: string): boolean {
   return match;
 }
 
-/** Phone width of the site (the container query in site.css folds at 600 px; the site is full width). */
-export function useSitePhone(): boolean {
-  return useMediaQuery('(max-width: 600px)');
-}
-
 /** People with connections in the network on the date in `landing.people.now`. */
 const NETWORK_NOW = 287;
 
