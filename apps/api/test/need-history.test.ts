@@ -256,6 +256,15 @@ describe('the history of a person', () => {
     expect(JSON.stringify(item)).not.toContain(ids.far);
   });
 
+  it('keeps the place of a person in the chain who is gone from the database', async () => {
+    const { author, me } = await people('author', 'me');
+    const row = await need(author);
+    await notice(me, row.id, { handshakePath: [author, 'gone-for-good', me] });
+    const [item] = (await caller(me).history.notifications({})).items;
+    expect(item!.path.map((node) => (node.hidden ? null : node.name))).toEqual(['author', null, 'me']);
+    expect(JSON.stringify(item)).not.toContain('gone-for-good');
+  });
+
   it('left the API with no procedure that shows sums of help between people', () => {
     const names = Object.keys(appRouter._def.procedures);
     for (const name of ['stats.help', 'stats.participationFacts', 'stats.helpHistory']) expect(names).not.toContain(name);

@@ -167,7 +167,7 @@ export function useEvents(options: { displayName?: (id: string, fallback: string
         personId: c.creator.id,
         kind: 'request',
         title: name(c.creator.id, c.creator.name),
-        subtitle: near
+        subtitle: near && !near.hidden
           ? t('circle.feed.requestVia', { name: name(near.id, near.name), kind })
           : t('circle.feed.request', { kind }),
         amount: c.amount != null ? formatMoney(c.amount) : undefined,

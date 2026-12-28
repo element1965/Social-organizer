@@ -7,7 +7,8 @@
 --           collection_review_votes
 --   enums   "ComplaintReason", "ReviewStatus", "ReviewAnswer"
 --   columns users."hideContacts", users."complaintStrikes", users."complaintBanUntil", collections."blockReason"
---   index   notifications_expiresAt_idx (the clean-up uses notifications_status_type_expiresAt_idx)
+--   index   notifications_expiresAt_idx, after checking on production that nothing uses it (pg_stat_user_indexes):
+--           on test data the hourly clean-up used notifications_status_type_expiresAt_idx
 
 -- The author may remove the link of the participants' chat from a closed Need
 ALTER TABLE "collections"
