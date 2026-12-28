@@ -250,7 +250,7 @@
     },
     "waiting": {
       "text": "Sobald {{name}} bestätigt, dass Sie sich kennen, erscheinen hier die Menschen, die {{name}} kennt, und deren Bekannte.",
-      "remindText": "Hallo {{name}}! Ich bin jetzt bei Social Organizer. Bitte bestätigen Sie, dass wir uns kennen.",
+      "remindText": "Hallo {{name}}! Ich bin jetzt bei Social Organizer. Bitte bestätige, dass wir uns kennen.",
       "titleSent": "Zustimmung gesendet. {{name}} bestätigt die Bekanntschaft bald."
     },
     "invite": "Einladen",
@@ -895,9 +895,9 @@
       "inviteLabel": "Um Bestätigung bitten",
       "explainLabel": "In zwei Sätzen",
       "confirmLabel": "Einander bestätigen",
-      "invite": "Ich bin jetzt bei Social Organizer. Dort bauen Menschen, die sich persönlich kennen, ein Netzwerk auf. Wenn jemand von uns nach einem schweren Einschnitt wie einem Jobverlust oder einer dringenden OP einen Bedarf meldet, erfahren es zuerst Menschen, die diese Person kennen, dann deren Bekannte. Über die App läuft kein Geld. Öffnen Sie meinen Link, dann bestätige ich, dass wir uns kennen: {{link}}",
+      "invite": "Ich bin jetzt bei Social Organizer. Dort bauen Menschen, die sich persönlich kennen, ein Netzwerk auf. Wenn jemand von uns nach einem schweren Einschnitt wie einem Jobverlust oder einer dringenden OP einen Bedarf meldet, erfahren es zuerst Menschen, die diese Person kennen, dann deren Bekannte. Über die App läuft kein Geld. Öffne meinen Link, dann bestätige ich, dass wir uns kennen: {{link}}",
       "explain": "Social Organizer bringt Menschen zusammen, die sich persönlich kennen. Meldet jemand von uns einen Bedarf, entscheiden wir individuell, ob wir uns beteiligen. Das geht ab {{min}}, und Geld geht, wenn überhaupt, direkt von Mensch zu Mensch. {{link}}",
-      "confirm": "Um einen Bedarf zu melden, braucht jede und jeder von uns 5 bestätigte Bekanntschaften und 10 Personen im Netzwerk. Die Links in der App gelten nur einmal („{{add}}“ → „{{share}}“): Schicken Sie jeder Person, die Sie persönlich kennen, einen eigenen Link. Öffnen Sie die Links, die Sie bekommen haben, und tippen Sie auf „{{known}}“. Wenn jemand Ihren Link öffnet, bestätigen Sie, dass Sie sich kennen. Beim nächsten Treffen geht es schneller: „{{myQr}}“ und „{{scan}}“."
+      "confirm": "Um einen Bedarf zu melden, braucht jede und jeder von uns 5 bestätigte Bekanntschaften und 10 Personen im Netzwerk. Die Links in der App gelten nur einmal („{{add}}“ → „{{share}}“): Schickt jeder Person, die ihr persönlich kennt, einen eigenen Link. Öffnet die Links, die ihr bekommen habt, und tippt auf „{{known}}“. Wenn jemand euren Link öffnet, bestätigt, dass ihr euch kennt. Beim nächsten Treffen geht es schneller: „{{myQr}}“ und „{{scan}}“."
     },
     "honest": {
       "title": "Sagen Sie es Ihrer Gruppe offen",
@@ -1252,7 +1252,7 @@
     "circleNote": "Menschen, die Sie persönlich kennen. Ein Link oder der QR, wenn Sie sich treffen.",
     "networkNote": "Wächst, wenn Ihre Leute ihre Leute hinzufügen.",
     "remind": "Erinnern",
-    "remindText": "Hallo, könnten Sie mit ein paar guten Freunden in Social Organizer bestätigen, dass Sie sich kennen? Dann erfahren mehr Leute von unserem Bedarf.",
+    "remindText": "Hey, könntest du mit ein paar guten Freunden in Social Organizer bestätigen, dass ihr euch kennt? Dann erfahren mehr Leute von unserem Bedarf.",
     "later": "Später",
     "lonely_one": "Von {{names}} noch niemand hinzugefügt. Wenn Ihre Leute ihre Leute mitbringen, erhalten mehr Menschen die Meldung.",
     "lonely_other": "Von {{names}} noch niemand hinzugefügt. Wenn Ihre Leute ihre Leute mitbringen, erhalten mehr Menschen die Meldung."
