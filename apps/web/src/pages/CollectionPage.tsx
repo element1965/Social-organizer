@@ -310,8 +310,9 @@ function CollectionScreen({ id }: { id: string | undefined }) {
   const people: ParticipantRow[] = activeObligations.map((row) => {
     const mine = row.userId === userId;
     let line = mine ? t('collection.youLower') : direct.has(row.userId) ? t('collection.firstHandshake') : undefined;
-    if (renewal && row.cycleConfirmed === false) line = mine ? t('collection.waitingYou') : t('collection.waiting');
-    else if (renewal && row.cycleConfirmed === true && !mine) line = t('collection.confirmed');
+    // A closed Need waits for nobody
+    if (renewal && !closed && row.cycleConfirmed === false) line = mine ? t('collection.waitingYou') : t('collection.waiting');
+    else if (renewal && !closed && row.cycleConfirmed === true && !mine) line = t('collection.confirmed');
     return {
       id: row.id,
       userId: row.userId,
