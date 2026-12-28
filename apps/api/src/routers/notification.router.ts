@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { TRPCError } from '@trpc/server';
 import { livePendingWhere } from '../services/connection-request.service.js';
 import { router, protectedProcedure, paginationInput } from '../trpc.js';
-import { dismissNeedRequests, dismissRequestEntries, NEED_REQUEST_TYPES, recordOpened } from '../services/notify-routing.service.js';
-import { VISIBLE_RINGS } from '../services/network.service.js';
+import { dismissNeedRequests, dismissRequestEntries, markOpened, NEED_REQUEST_TYPES, recordOpened } from '../services/notify-routing.service.js';
+import { pathNamer, visiblePath } from '../services/handshake-path.js';
 import { getPulse } from '../services/pulse.service.js';
 import { getDirectConnectionCounts } from '../services/direct-connection-counts.js';
 import { chatLinkFor, confirmedRenewals } from '../services/collection-view.js';
@@ -56,33 +56,16 @@ export const notificationRouter = router({
       const creatorIds = [...new Set(allNotices.map((n) => n.collection.creatorId))];
       const countMap = await getDirectConnectionCounts(ctx.db, creatorIds);
 
-      // A stored path runs from the author of the Need to me. People in it further than my visible rings
-      // (counted from my end) leave the server only as a place in the chain: no id and no name.
-      // The author stays: the Need itself names them.
-      const visiblePath = (raw: string[] | null): string[] =>
-        (raw ?? []).map((id, index, path) => (index > 0 && path.length - 1 - index > VISIBLE_RINGS ? '' : id));
-
-      // Resolve handshakePath user IDs to names
-      const allPathIds = new Set<string>();
-      for (const n of allNotices) {
-        for (const id of visiblePath(n.handshakePath as string[] | null)) if (id) allPathIds.add(id);
-      }
-      const pathUsers = allPathIds.size > 0
-        ? await ctx.db.user.findMany({
-            where: { id: { in: [...allPathIds] } },
-            select: { id: true, name: true },
-          })
-        : [];
-      const nameMap = new Map(pathUsers.map((u) => [u.id, u.name]));
+      const named = await pathNamer(ctx.db, allNotices.map((n) => visiblePath(n.handshakePath)));
       const needs = [...new Map(allNotices.flatMap((n) => (n.collection ? [[n.collection.id, n.collection] as const] : []))).values()];
       const confirmed = await confirmedRenewals(ctx.db, ctx.userId, needs);
 
       const view = (n: (typeof allNotices)[number]) => {
-        const path = visiblePath(n.handshakePath as string[] | null);
+        const path = visiblePath(n.handshakePath);
         return {
           ...n,
           handshakePath: path,
-          handshakePathResolved: path.map((id) => (id ? { id, name: nameMap.get(id) || id } : { id: '', name: '', hidden: true as const })),
+          handshakePathResolved: named(path),
           collection: n.collection
             ? {
                 ...n.collection,
@@ -119,13 +102,12 @@ export const notificationRouter = router({
       if (!row) throw new TRPCError({ code: 'NOT_FOUND' });
       if (NEED_REQUEST_TYPES.some((type) => type === row.type)) {
         await recordOpened(db, userId, row.collectionId);
-      } else if (row.status === 'UNREAD') {
+      } else {
+        await markOpened(db, userId, row.collectionId, row.id);
         await db.notification.updateMany({
           where: { id: row.id, userId, status: 'UNREAD' },
           data: { status: 'READ' },
         });
-      } else {
-        return row;
       }
       return db.notification.findFirstOrThrow({ where: { id: row.id, userId } });
     }),
@@ -138,7 +120,10 @@ export const notificationRouter = router({
   dismiss: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
+      const entry = await ctx.db.notification.findFirst({ where: { id: input.id, userId: ctx.userId }, select: { collectionId: true } });
+      if (!entry) throw new TRPCError({ code: 'NOT_FOUND' });
       await ctx.db.$transaction(async (tx) => {
+        await markOpened(tx, ctx.userId, entry.collectionId, input.id);
         await dismissRequestEntries(tx, ctx.userId, { id: input.id });
         await tx.notification.updateMany({
           where: { id: input.id, userId: ctx.userId, status: { not: 'RESPONDED' } },

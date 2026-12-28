@@ -121,7 +121,7 @@ model User {
   updatedAt           DateTime  @updatedAt
   deletedAt           DateTime?
   lastSeen            DateTime?
-  // OK-majority dismissals. Two strikes start a 30-day ban and reset the count.
+  // Unused since complaints were removed. To be dropped later.
   complaintStrikes    Int       @default(0)
   complaintBanUntil   DateTime?
   // Inactivity cleanup: accounts without sign-ins for 2 years are deleted.
@@ -269,19 +269,21 @@ model Collection {
   currency          String           @default("USD")
   originalAmount    Float?
   originalCurrency  String?
-  chatLink          String
+  /// The participants' chat, outside the app. Required while the Need is open; the author may remove it once closed.
+  chatLink          String?
   /// What the collection is for: plain text, max 300 chars, rendered as text only
   description       String?
   status            CollectionStatus @default(ACTIVE)
   currentCycleStart DateTime?
   cycleNumber       Int              @default(1)
   blockedAt         DateTime?
-  // Set when an admin or the circle paused the collection. Goal-reached BLOCKED leaves this null.
-  // COMMUNITY is the circle's decision and must not be cleared by the goal arithmetic.
+  /// Unused: admin and circle holds were removed, BLOCKED only means that intentions cover the amount. To be dropped later.
   blockReason       String?
   closedAt          DateTime?
   /// Last time the author opened the collection: responses seen before it are not sent again (SO-45)
   creatorViewedAt   DateTime?
+  /// true: closed before request entries were kept for good, so some of them are gone and the waves cannot be counted
+  wavesIncomplete   Boolean?
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
 
@@ -291,12 +293,31 @@ model Collection {
   complaints    CollectionComplaint[]
   reviews       CollectionReview[]
   receipts      ObligationReceipt[]
+  cycles        CollectionCycle[]
 
   @@index([creatorId])
   @@index([status])
   @@map("collections")
 }
 
+/// One finished cycle of a regular Need: written when the cycle rolls over, and for the running one when the Need is closed.
+/// `amount` is the sum of the intentions of that cycle. No names: who gave how much is not kept per cycle.
+model CollectionCycle {
+  id               String   @id @default(cuid())
+  collectionId     String
+  cycleNumber      Int
+  startedAt        DateTime
+  endedAt          DateTime
+  amount           Float
+  participantCount Int
+
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, cycleNumber])
+  @@map("collection_cycles")
+}
+
+// Complaints and reviews were removed from the app. These enums and tables are unused and wait to be dropped.
 enum ComplaintReason {
   COMPLAINTS
   SUSPECTED_FRAUD
@@ -429,6 +450,9 @@ model Notification {
   wave          Int                @default(1)
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
+  /// When the person first opened the Need or reacted to this entry (read, dismissed, responded). Never set by the
+  /// system: closing a Need moves UNREAD entries to READ and leaves this null.
+  openedAt      DateTime?
 
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
@@ -436,6 +460,8 @@ model Notification {
   @@unique([userId, collectionId, type, wave])
   @@index([userId, status])
   @@index([expiresAt])
+  // The hourly clean-up finds its rows among the request entries, which are kept for good
+  @@index([status, type, expiresAt])
   // "Who was already told about this Need" is read on every wave and on close
   @@index([collectionId])
   @@map("notifications")

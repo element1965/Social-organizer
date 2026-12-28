@@ -2244,10 +2244,6 @@ describe('Need participant visibility', () => {
     await expect(caller(participant).obligation.updateAmount({ obligationId: marked.id, amount: 12 }))
       .rejects.toMatchObject({ code: 'BAD_REQUEST' });
     expect(await db.obligation.findUniqueOrThrow({ where: { id: marked.id } })).toEqual(firstWithdrawal);
-    expect(await caller(participant).stats.helpHistory({ userId: participant })).toEqual({ helped: [], helpedBy: [] });
-    expect(await caller(admin).stats.helpHistory({ userId: author })).toEqual({ helped: [], helpedBy: [] });
-    expect((await caller(author).stats.helpHistory({ userId: author })).helpedBy)
-      .toEqual([expect.objectContaining({ userId: remaining, amount: 6 })]);
     const withdrawnView = await detail(participant);
     expect(withdrawnView).toMatchObject({ chatLink: null, currentAmount: 6 });
     expect(withdrawnView.obligations).toEqual([expect.objectContaining({ userId: remaining, amount: null })]);

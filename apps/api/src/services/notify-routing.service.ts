@@ -1,4 +1,4 @@
-import { Prisma, type PrismaClient } from '@so/db';
+import { NotificationType, Prisma, type PrismaClient } from '@so/db';
 import type { BfsRecipient } from './bfs.service.js';
 import { reachableForNewCollections } from './delivery.service.js';
 
@@ -94,6 +94,20 @@ async function bump(db: Db, userId: string, column: 'opened' | 'responded' | 'di
 
 const ROUTED_REQUEST_TYPES = ['NEW_COLLECTION', 'RE_NOTIFY'] as const;
 export const NEED_REQUEST_TYPES = [...ROUTED_REQUEST_TYPES, 'SPECIAL_AUTHOR', 'SPECIAL_DEVELOPER'] as const;
+/** Every other type: a notice of something that happened, cleaned up after a while. */
+export const NOTICE_TYPES = Object.values(NotificationType).filter((type) => !NEED_REQUEST_TYPES.some((request) => request === type));
+
+/**
+ * The person opened the Need or reacted to its entries: the entries that were not opened before get the time. Any status
+ * counts, an expired entry too. SQL on purpose: "updatedAt" stays, because it tells a reaction from the closing
+ * (recordSent) and other devices watch it (notification.pulse). `entry` narrows it to one entry.
+ */
+export async function markOpened(db: Db, userId: string, collectionId: string, entry?: string): Promise<void> {
+  await db.$executeRaw`
+    UPDATE notifications SET "openedAt" = ${utcNow}
+    WHERE "userId" = ${userId} AND "collectionId" = ${collectionId} AND "openedAt" IS NULL
+      ${entry ? Prisma.sql`AND id = ${entry}` : Prisma.empty}`;
+}
 
 /** Opening a Need marks its unread waves read together. Only a routed wave counts towards routing statistics. */
 export async function recordOpened(
@@ -102,6 +116,7 @@ export async function recordOpened(
   collectionId: string,
   renewalWave?: number,
 ): Promise<void> {
+  await markOpened(db, userId, collectionId);
   await db.$transaction(async (tx) => {
     const read = await tx.notification.updateManyAndReturn({
       where: {
@@ -144,6 +159,7 @@ export async function dismissRequestEntries(
 
 /** Dismiss every open request wave in the transaction that records the viewer's decision. */
 export async function dismissNeedRequests(db: Db, userId: string, collectionId: string): Promise<number> {
+  await markOpened(db, userId, collectionId);
   const routed = await dismissRequestEntries(db, userId, { collectionId });
   const special = await db.notification.updateMany({
     where: {

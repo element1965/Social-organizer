@@ -5,7 +5,7 @@ import { MIN_OBLIGATION_AMOUNT, REGULAR_CYCLE_DAYS } from '@so/shared';
 import { transactionWithRetry } from '../lib/tx-retry.js';
 import { applyCollectionGoal, dispatchCollectionGoalReached } from '../services/collection-amount.js';
 import { scheduleResponseDigest } from '../services/notification.service.js';
-import { dismissNeedRequests, recordResponded } from '../services/notify-routing.service.js';
+import { dismissNeedRequests, markOpened, recordResponded } from '../services/notify-routing.service.js';
 import { syncMilestonesQuietly } from '../services/milestone.service.js';
 import { getDirectConnectionCounts } from '../services/direct-connection-counts.js';
 import { chatLinkFor, confirmedRenewals } from '../services/collection-view.js';
@@ -43,6 +43,8 @@ export const obligationRouter = router({
             isSubscription: input.isSubscription,
           },
         });
+        // Before the goal: reaching it expires the entries of everybody else
+        await markOpened(tx, ctx.userId, input.collectionId);
         const hold = await applyCollectionGoal(tx, input.collectionId, collection);
         return { collection, obligation, hold };
       });
@@ -370,8 +372,15 @@ export const obligationRouter = router({
             expiresAt,
             wave: collection.cycleNumber,
             status: 'RESPONDED',
+            openedAt: new Date(),
           },
           update: { status: 'RESPONDED', expiresAt },
+        });
+        await tx.notification.updateMany({
+          where: {
+            userId: ctx.userId, collectionId: input.collectionId, type: 'CYCLE_RENEWED', wave: collection.cycleNumber, openedAt: null,
+          },
+          data: { openedAt: new Date() },
         });
         if (input.pledge) return applyCollectionGoal(tx, input.collectionId, collection);
       });

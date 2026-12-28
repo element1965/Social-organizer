@@ -1,9 +1,10 @@
 import type { Job } from 'bullmq';
 import { getDb } from '@so/db';
 import { pruneDeliveries } from '../services/delivery.service.js';
+import { NOTICE_TYPES } from '../services/notify-routing.service.js';
 
 /**
- * Every hour: mark expired notifications as EXPIRED, delete old ones and used-up sign-in codes.
+ * Every hour: mark expired notifications as EXPIRED, delete old notices and used-up sign-in codes.
  */
 export async function processExpireNotifications(_job: Job): Promise<void> {
   const db = getDb();
@@ -20,18 +21,15 @@ export async function processExpireNotifications(_job: Job): Promise<void> {
     data: { status: 'EXPIRED' },
   });
 
-  // Delete notifications older than 7 days (already expired, dismissed or answered).
-  // Request entries of a collection that is still open are kept: they are the only record of who
-  // has already been told, and the repeat waves (re-notify, special-notify) must not tell anyone twice.
+  // Delete notices older than 7 days (already expired, dismissed or answered). Request entries are never deleted:
+  // they are the person's history and the course of the Need, and while it is open they are the only record of who
+  // has already been told. The types are listed, not excluded, so the index (status, type, expiresAt) skips the history.
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
   const deleted = await db.notification.deleteMany({
     where: {
       status: { in: ['EXPIRED', 'DISMISSED', 'RESPONDED'] },
+      type: { in: NOTICE_TYPES },
       expiresAt: { lte: sevenDaysAgo },
-      NOT: {
-        type: { in: ['NEW_COLLECTION', 'RE_NOTIFY', 'SPECIAL_AUTHOR', 'SPECIAL_DEVELOPER'] },
-        collection: { status: { in: ['ACTIVE', 'BLOCKED'] } },
-      },
     },
   });
   if (deleted.count > 0) {

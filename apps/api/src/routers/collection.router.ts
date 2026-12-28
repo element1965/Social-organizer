@@ -16,7 +16,8 @@ import { lockActiveNeedAccount, lockNeed } from '../services/collection-state.js
 import { transactionWithRetry } from '../lib/tx-retry.js';
 import { syncMilestonesQuietly } from '../services/milestone.service.js';
 import { getDirectConnectionCounts } from '../services/direct-connection-counts.js';
-import { needAudience, chatLinkFor, confirmedRenewals, cycleConfirmation, isRenewal, needsCycleConfirmation } from '../services/collection-view.js';
+import { needCourse, recordFinishedCycle } from '../services/need-course.service.js';
+import { needAudience, chatLinkFor, isClosed, confirmedRenewals, cycleConfirmation, isRenewal, needsCycleConfirmation } from '../services/collection-view.js';
 
 /** Chat links are shown as buttons: https only, never javascript: or http (SO-14). */
 const chatLinkSchema = z.string().max(MAX_CHAT_LINK_LENGTH).url().refine((u) => /^https:\/\//i.test(u), 'Link must start with https://');
@@ -219,6 +220,11 @@ export const collectionRouter = router({
       };
     }),
 
+  /** "How it went" of a closed Need, for every signed-in viewer; null while the Need is open. */
+  course: protectedProcedure
+    .input(z.object({ id: z.string() }))
+    .query(({ ctx, input }) => needCourse(ctx.db, input.id)),
+
   updateAmount: protectedProcedure
     .input(z.object({
       id: z.string(),
@@ -271,16 +277,21 @@ export const collectionRouter = router({
       return updated;
     }),
 
+  /** The author replaces the chat link at any time, and may remove it once the Need is closed. */
   updateChatLink: protectedProcedure
-    .input(z.object({ id: z.string(), chatLink: chatLinkSchema }))
+    .input(z.object({ id: z.string(), chatLink: chatLinkSchema.nullable() }))
     .mutation(async ({ ctx, input }) => {
       const collection = await ctx.db.collection.findUnique({ where: { id: input.id } });
       if (!collection) throw new TRPCError({ code: 'NOT_FOUND' });
       if (collection.creatorId !== ctx.userId) throw new TRPCError({ code: 'FORBIDDEN' });
-      return ctx.db.collection.update({
-        where: { id: input.id },
-        data: { chatLink: input.chatLink },
-      });
+      if (!isClosed(collection)) {
+        if (input.chatLink == null) throw new TRPCError({ code: 'BAD_REQUEST', message: 'An open Need needs a chat link' });
+        return ctx.db.collection.update({ where: { id: input.id }, data: { chatLink: input.chatLink } });
+      }
+      // SQL on purpose: moving "updatedAt" of a closed Need would turn the entries its closing marked as read into
+      // reactions of the people (recordSent, notify-routing.service)
+      await ctx.db.$executeRaw`UPDATE collections SET "chatLink" = ${input.chatLink} WHERE id = ${input.id}`;
+      return { ...collection, chatLink: input.chatLink };
     }),
 
   /** Author edits the short description at any time while the collection is open. */
@@ -313,6 +324,7 @@ export const collectionRouter = router({
           where: { id: input.id, status: { in: [...OPEN_STATUSES] } },
           data: { status: 'CLOSED', closedAt: new Date() },
         }));
+        if (closed.type === 'REGULAR') await recordFinishedCycle(tx, closed, closed.closedAt!);
         await tx.notification.updateMany({
           where: { collectionId: input.id, type: { in: ['NEW_COLLECTION', 'RE_NOTIFY'] }, status: 'UNREAD' },
           // Keep the request in history without treating this system read as a recipient reaction.

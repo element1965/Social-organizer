@@ -1,4 +1,5 @@
 import type { Job } from 'bullmq';
+import { recordFinishedCycle } from '../services/need-course.service.js';
 import { getDb } from '@so/db';
 import { REGULAR_CYCLE_DAYS, NOTIFICATION_TTL_HOURS } from '@so/shared';
 import { transactionWithRetry } from '../lib/tx-retry.js';
@@ -95,6 +96,7 @@ export async function processCycleClose(_job: Job): Promise<void> {
 
       if (result.count === 0) return;
 
+      await recordFinishedCycle(tx, collection, currentCycleStart);
       // The author's received marks of the ended cycle go to the history; the new cycle starts unmarked
       await recordCycleReceipts(tx, collection.id, collection.cycleNumber);
 

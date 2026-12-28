@@ -1,4 +1,4 @@
-export { PrismaClient, Prisma } from "@prisma/client";
+export { PrismaClient, Prisma, NotificationType } from "@prisma/client";
 export type * from "@prisma/client";
 
 import { PrismaClient } from "@prisma/client";

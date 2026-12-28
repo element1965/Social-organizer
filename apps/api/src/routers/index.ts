@@ -7,6 +7,7 @@ import { obligationRouter } from './obligation.router.js';
 import { notificationRouter } from './notification.router.js';
 import { settingsRouter } from './settings.router.js';
 import { inviteRouter } from './invite.router.js';
+import { historyRouter } from './history.router.js';
 import { statsRouter } from './stats.router.js';
 import { chatRouter } from './chat.router.js';
 import { faqRouter } from './faq.router.js';
@@ -33,6 +34,7 @@ export const appRouter = router({
   settings: settingsRouter,
   invite: inviteRouter,
   stats: statsRouter,
+  history: historyRouter,
   chat: chatRouter,
   faq: faqRouter,
   push: pushRouter,
