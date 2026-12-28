@@ -3,7 +3,7 @@ import { resources } from '@so/i18n';
 import { WEB_APP_URL } from '../deployment.js';
 import { getGraph, type Graph } from './graph-cache.service.js';
 import { networkReach, publicFigure } from './network.service.js';
-import { deliverMany, type OutgoingEvent } from './delivery.service.js';
+import { deliverMany, reachableOutsideApp, type OutgoingEvent } from './delivery.service.js';
 import { pushLanguage } from './push-copy.js';
 import { tgEscape } from './tg-html.js';
 
@@ -18,6 +18,8 @@ import { tgEscape } from './tg-html.js';
  *   and for who gets the reminder;
  * - "Remind them": one person-to-person message to the quiet people.
  *   A sender presses it once per 7 days; one person gets such a reminder at most once per 7 days, from anyone.
+ *   It leaves no row in the app's feed, so a person with neither Telegram nor a push device cannot get it: they
+ *   are not counted as reminded, and a press that finds only such people does not use up the sender's week.
  *
  * Both limits are rows in notification_deliveries with a fixed key, so the unique (userId, eventKey) pair is
  * the claim: a row younger than the window blocks, an older one is removed right before the next claim.
@@ -100,7 +102,7 @@ export interface GrowthSummary {
   total: number;
   /** Of them, people with no live connection besides me (`quietPeople`) */
   quiet: number;
-  /** Quiet people nobody reminded in the last 7 days and who did not mute me: the ones a press would reach */
+  /** Quiet people with Telegram or a push device, not reminded in the last 7 days, who did not mute me: the ones a press would reach */
   remindable: number;
   /** When I may press again (ISO), null when I may now */
   availableAt: string | null;
@@ -116,18 +118,24 @@ async function mutedSender(db: PrismaClient, ids: string[], senderId: string): P
   return new Set(rows.map((r) => r.fromUserId));
 }
 
+/** Of the quiet people, those a reminder from this sender would reach now. One rule for the button and for the press. */
+async function remindTargets(db: PrismaClient, quiet: string[], senderId: string, now: Date): Promise<string[]> {
+  const [reminded, muted, reachable] = await Promise.all([
+    recentlyReminded(db, quiet, now), mutedSender(db, quiet, senderId), reachableOutsideApp(db, quiet),
+  ]);
+  return quiet.filter((id) => reachable.has(id) && !reminded.has(id) && !muted.has(id));
+}
+
 export async function growthSummary(db: PrismaClient, viewerId: string, now = new Date()): Promise<GrowthSummary> {
   const graph = await getGraph(db);
   const people = [...newPeopleForViewer(graph, viewerId).entries()].map(([userId, newForYou]) => ({ userId, newForYou }));
   const quietIds = quietPeople(graph, viewerId);
-  const [reminded, availableAt, muted] = await Promise.all([
-    recentlyReminded(db, quietIds, now), remindAvailableAt(db, viewerId, now), mutedSender(db, quietIds, viewerId),
-  ]);
+  const [targets, availableAt] = await Promise.all([remindTargets(db, quietIds, viewerId, now), remindAvailableAt(db, viewerId, now)]);
   return {
     people,
     total: people.length,
     quiet: quietIds.length,
-    remindable: quietIds.filter((id) => !reminded.has(id) && !muted.has(id)).length,
+    remindable: targets.length,
     availableAt: availableAt?.toISOString() ?? null,
   };
 }
@@ -166,7 +174,7 @@ export type RemindResult =
 
 /**
  * "Remind them": the server finds the quiet people again (the client sends no ids), skips those reminded in
- * the last 7 days and those who muted the sender, claims the sender's week, and hands one message per person to their channel.
+ * the last 7 days, those who muted the sender and those with no channel outside the app, claims the sender's week, and hands one message per person to their channel.
  * A press that would reach nobody does not use up the sender's week.
  */
 export async function remindQuietPeople(db: PrismaClient, senderId: string, now = new Date()): Promise<RemindResult> {
@@ -174,9 +182,8 @@ export async function remindQuietPeople(db: PrismaClient, senderId: string, now 
   if (waitUntil) return { status: 'wait', availableAt: waitUntil.toISOString() };
 
   const quiet = quietPeople(await getGraph(db), senderId);
-  const [reminded, muted] = await Promise.all([recentlyReminded(db, quiet, now), mutedSender(db, quiet, senderId)]);
   // A person who muted the sender gets no reminder from them, and it does not use up their 7 days
-  const targets = quiet.filter((id) => !reminded.has(id) && !muted.has(id));
+  const targets = await remindTargets(db, quiet, senderId, now);
   if (targets.length === 0) return { status: 'nobody' };
 
   const windowStart = new Date(now.getTime() - REMIND_WINDOW_MS);

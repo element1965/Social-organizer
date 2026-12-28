@@ -64,13 +64,17 @@ interface Target {
  */
 export async function reachableForNewCollections(db: PrismaClient, userIds: string[]): Promise<Set<string>> {
   const targets = await loadTargets(db, userIds);
-  const out = new Set<string>();
-  for (const t of targets.values()) {
-    if (!t.newCollections) continue;
-    if (t.channel === 'TELEGRAM' ? !!t.telegramId : t.hasPush) out.add(t.userId);
-  }
-  return out;
+  return new Set([...targets.values()].filter((t) => t.newCollections && hasWorkingChannel(t)).map((t) => t.userId));
 }
+
+/** Who has any channel outside the app (Telegram linked, or a push device on the app channel). The rest see nothing until they open the app. */
+export async function reachableOutsideApp(db: PrismaClient, userIds: string[]): Promise<Set<string>> {
+  if (userIds.length === 0) return new Set();
+  const targets = await loadTargets(db, userIds);
+  return new Set([...targets.values()].filter(hasWorkingChannel).map((t) => t.userId));
+}
+
+const hasWorkingChannel = (t: Target): boolean => (t.channel === 'TELEGRAM' ? !!t.telegramId : t.hasPush);
 
 /**
  * The person's single channel.
