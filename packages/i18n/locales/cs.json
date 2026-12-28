@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Záměry sítě",
       "peopleLabel": "Lidé ve vaší síti",
+      "peopleShortLabel": "ve vaší síti",
       "explain": "Součet záměrů lidí ve vaší síti až do 6. podání ruky. Oznámení o potřebě putuje ve vlnách, od nejbližších až po 6. podání ruky. Je to orientační údaj, ne příslib: každý se sám rozhoduje, zda se zapojí.",
       "weekDelta": "+{{amount}} tento týden",
       "people_few": "{{count}} lidé ve vaší síti",
@@ -268,6 +269,7 @@
       "yours": "vy: {{value}}",
       "simulation": "simulace",
       "quietLabel": "Vaši známí, kteří ještě nikoho nepozvali",
+      "quietShortLabel": "zatím bez odeslaných pozvánek",
       "quietOf": "{{quiet}} z {{total}}",
       "remind": "Připomenout jim",
       "remindAgain": "Znovu připomenout můžete {{date}}",

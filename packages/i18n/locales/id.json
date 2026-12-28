@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Niat jaringan",
       "peopleLabel": "Orang di jaringan Anda",
+      "peopleShortLabel": "di jaringan Anda",
       "explain": "Jumlah niat orang-orang di jaringan Anda hingga jabat tangan ke-6. Pesan tentang kebutuhan berjalan bergelombang, dari yang terdekat, hingga jabat tangan ke-6. Ini hanya acuan, bukan janji: setiap orang memutuskan sendiri apakah ikut serta.",
       "weekDelta": "+{{amount}} minggu ini",
       "people_other": "{{count}} orang di jaringan Anda",
@@ -259,6 +260,7 @@
       "yours": "Anda: {{value}}",
       "simulation": "simulasi",
       "quietLabel": "Kenalan Anda yang belum mengundang siapa pun",
+      "quietShortLabel": "belum mengundang siapa pun",
       "quietOf": "{{quiet}} dari {{total}}",
       "remind": "Ingatkan mereka",
       "remindAgain": "Anda bisa mengingatkan lagi pada {{date}}",

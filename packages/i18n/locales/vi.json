@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Dự định của mạng lưới",
       "peopleLabel": "Người trong mạng lưới của bạn",
+      "peopleShortLabel": "trong mạng lưới của bạn",
       "explain": "Tổng dự định của những người trong mạng lưới của bạn đến cái bắt tay thứ 6. Thông báo về nhu cầu đi theo từng đợt, từ người gần nhất đến cái bắt tay thứ 6. Đây chỉ là con số tham khảo, không phải lời hứa: mỗi người tự quyết định có tham gia hay không.",
       "weekDelta": "+{{amount}} tuần này",
       "people_other": "{{count}} người trong mạng lưới của bạn",
@@ -259,6 +260,7 @@
       "yours": "bạn: {{value}}",
       "simulation": "mô phỏng",
       "quietLabel": "Người quen của bạn chưa mời ai",
+      "quietShortLabel": "chưa mời ai",
       "quietOf": "{{quiet}} trong số {{total}}",
       "remind": "Nhắc họ",
       "remindAgain": "Bạn có thể nhắc lại vào {{date}}",

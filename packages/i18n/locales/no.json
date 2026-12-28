@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Nettverkets intensjoner",
       "peopleLabel": "Personer i nettverket ditt",
+      "peopleShortLabel": "i nettverket ditt",
       "explain": "Summen av intensjonene til folk i nettverket ditt fram til 6. håndtrykk. Meldingen om et behov går i bølger, nærmeste først, opp til 6. håndtrykk. Dette er et rettesnor, ikke et løfte: alle bestemmer selv om de vil delta.",
       "weekDelta": "+{{amount}} denne uken",
       "people_one": "{{count}} person i nettverket ditt",
@@ -262,6 +263,7 @@
       "yours": "du: {{value}}",
       "simulation": "simulering",
       "quietLabel": "Folk du kjenner som ikke har invitert noen ennå",
+      "quietShortLabel": "har ikke invitert noen ennå",
       "quietOf": "{{quiet}} av {{total}}",
       "remind": "Minn dem på det",
       "remindAgain": "Du kan minne dem på det igjen {{date}}",

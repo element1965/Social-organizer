@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Intențiile rețelei",
       "peopleLabel": "Persoane din rețeaua ta",
+      "peopleShortLabel": "în rețeaua ta",
       "explain": "Suma intențiilor oamenilor din rețeaua ta până la a 6-a strângere de mână. Mesajul despre o nevoie pleacă în valuri, de la cei mai apropiați, până la a 6-a strângere de mână. E o valoare orientativă, nu o promisiune: fiecare decide singur dacă participă.",
       "weekDelta": "+{{amount}} săptămâna aceasta",
       "people_few": "{{count}} persoane în rețeaua ta",
@@ -265,6 +266,7 @@
       "yours": "tu: {{value}}",
       "simulation": "simulare",
       "quietLabel": "Cunoscuții tăi care încă n-au invitat pe nimeni",
+      "quietShortLabel": "încă n-au invitat pe nimeni",
       "quietOf": "{{quiet}} din {{total}}",
       "remind": "Amintește-le",
       "remindAgain": "Le poți aminti din nou pe {{date}}",

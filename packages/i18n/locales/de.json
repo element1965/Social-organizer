@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Absichten im Netzwerk",
       "peopleLabel": "Personen in Ihrem Netzwerk",
+      "peopleShortLabel": "in Ihrem Netzwerk",
       "explain": "Die Summe der Absichten der Menschen in Ihrem Netzwerk bis zum 6. Handschlag. Die Meldung eines Bedarfs geht in Wellen hinaus, zuerst an die Nächsten, bis zum 6. Handschlag. Das ist ein Richtwert, kein Versprechen: Jede Person entscheidet selbst, ob sie sich beteiligt.",
       "weekDelta": "+{{amount}} diese Woche",
       "people_one": "{{count}} Person in Ihrem Netzwerk",
@@ -262,6 +263,7 @@
       "yours": "Sie: {{value}}",
       "simulation": "Simulation",
       "quietLabel": "Ihre Bekannten, die noch niemanden eingeladen haben",
+      "quietShortLabel": "haben noch niemanden eingeladen",
       "quietOf": "{{quiet}} von {{total}}",
       "remind": "Erinnern",
       "remindAgain": "Erneut erinnern können Sie am {{date}}",

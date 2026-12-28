@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "网络的意向",
       "peopleLabel": "你的网络人数",
+      "peopleShortLabel": "你的网络",
       "explain": "这是你网络中最远到第6度握手的人的意向总和。需求消息会分批发出，从最近的人开始，最远到第6度握手。这只是参考数字，不是承诺：是否参与，每个人自己决定。",
       "weekDelta": "本周 +{{amount}}",
       "people_other": "你的网络里有 {{count}} 人",
@@ -259,6 +260,7 @@
       "yours": "你：{{value}}",
       "simulation": "模拟",
       "quietLabel": "你身边还没邀请过别人的熟人",
+      "quietShortLabel": "还没邀请过别人",
       "quietOf": "{{quiet}} / {{total}}",
       "remind": "提醒他们",
       "remindAgain": "{{date}} 可以再次提醒",

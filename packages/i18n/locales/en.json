@@ -151,6 +151,7 @@
       "peopleShort_other": "{{count}} people",
       "canHelp": "Network intentions",
       "peopleLabel": "People in your network",
+      "peopleShortLabel": "your network",
       "explain": "The sum of intentions of people in your network up to the 6th handshake. A Need goes out in waves, nearest first, up to the 6th handshake. This is a reference figure, not a promise: everyone decides for themselves whether to take part.",
       "weekDelta": "+{{amount}} this week",
       "empty": "Start building your network by inviting acquaintances and friends. The network grows when everyone does the same."
@@ -262,6 +263,7 @@
       "yours": "you: {{value}}",
       "simulation": "simulation",
       "quietLabel": "People you know who’ve invited no one yet",
+      "quietShortLabel": "who’ve invited no one yet",
       "quietOf": "{{quiet}} of {{total}}",
       "remind": "Remind them",
       "remindAgain": "You can remind them again on {{date}}",

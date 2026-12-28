@@ -14,7 +14,7 @@ type NetStatsProps = {
   canHelp?: number | null;
   /** Week delta. Not in the API yet (ux-audit §7.1 p.6): hidden while undefined. */
   weekDelta?: number;
-  variant: 'header' | 'scene' | 'card';
+  variant: 'scene' | 'card';
   className?: string;
 };
 
@@ -64,7 +64,7 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
       </span>
     ) : (
       // The network screen shows no money: people only, the sheet says who they are
-      <span className={cn('flex items-baseline gap-1.5 text-start text-body-l font-bold tabular-nums', variant === 'card' ? 'text-ink' : 'text-node-1')}>
+      <span className="flex items-baseline gap-1.5 text-start text-body-l font-bold tabular-nums text-ink">
         <span>
           {people == null ? <span className="inline-block text-h1">{pending}</span> : peopleLarge(people)}
         </span>
@@ -80,10 +80,7 @@ export function NetStats({ people, canHelp, weekDelta, variant, className }: Net
         aria-haspopup="dialog"
         className={cn(
           'so-focus block w-full',
-          variant === 'card' && 'rounded-xl bg-surface p-4 shadow-card',
-          variant !== 'card' && 'rounded-md',
-          // The header line is 34px high: a 44px hit area that adds no height (audit H5)
-          variant === 'header' && 'relative before:absolute before:inset-x-0 before:-inset-y-[5px]',
+          variant === 'card' ? 'rounded-xl bg-surface p-4 shadow-card' : 'rounded-md',
           className,
         )}
       >

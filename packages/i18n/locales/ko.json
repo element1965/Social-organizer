@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "네트워크의 의향",
       "peopleLabel": "내 네트워크의 사람들",
+      "peopleShortLabel": "내 네트워크",
       "explain": "내 네트워크에 속한 사람들(6차 악수까지)의 의향을 합한 금액이에요. 필요 알림은 가장 가까운 사람부터 6차 악수까지 차례로 퍼져요. 이는 참고 수치일 뿐 약속이 아니에요. 참여할지는 각자 정해요.",
       "weekDelta": "이번 주 +{{amount}}",
       "people_other": "내 네트워크에 {{count}}명",
@@ -259,6 +260,7 @@
       "yours": "나: {{value}}",
       "simulation": "시뮬레이션",
       "quietLabel": "내가 아는 사람 중 아직 아무도 초대하지 않은 사람",
+      "quietShortLabel": "아직 아무도 초대하지 않음",
       "quietOf": "{{total}}명 중 {{quiet}}명",
       "remind": "알림 보내기",
       "remindAgain": "{{date}}에 다시 알릴 수 있어요",

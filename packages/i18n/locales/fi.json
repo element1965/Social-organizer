@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Verkoston aikomukset",
       "peopleLabel": "Ihmisiä verkostossasi",
+      "peopleShortLabel": "verkostossasi",
       "explain": "Verkostosi ihmisten aikomusten summa 6. kädenpuristukseen asti. Viesti tarpeesta kulkee aaltoina, lähimmistä alkaen, 6. kädenpuristukseen asti. Tämä on suuntaa antava luku, ei lupaus: jokainen päättää itse, osallistuuko.",
       "weekDelta": "+{{amount}} tällä viikolla",
       "people_one": "{{count}} henkilö verkostossasi",
@@ -262,6 +263,7 @@
       "yours": "sinulla {{value}}",
       "simulation": "simulaatio",
       "quietLabel": "Tuttavasi, jotka eivät ole vielä kutsuneet ketään",
+      "quietShortLabel": "ei ole vielä kutsunut ketään",
       "quietOf": "{{quiet}} / {{total}}",
       "remind": "Muistuta heitä",
       "remindAgain": "Voit muistuttaa uudelleen {{date}}",

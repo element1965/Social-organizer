@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Netværkets hensigter",
       "peopleLabel": "Personer i dit netværk",
+      "peopleShortLabel": "i dit netværk",
       "explain": "Summen af hensigterne hos folk i dit netværk op til 6. håndtryk. En besked om et behov går ud i bølger, nærmeste først, op til 6. håndtryk. Det er et pejlemærke, ikke et løfte: alle bestemmer selv, om de vil deltage.",
       "weekDelta": "+{{amount}} denne uge",
       "people_one": "{{count}} person i dit netværk",
@@ -262,6 +263,7 @@
       "yours": "dig: {{value}}",
       "simulation": "simulering",
       "quietLabel": "Dine bekendte, der ikke har inviteret nogen endnu",
+      "quietShortLabel": "har ikke inviteret nogen endnu",
       "quietOf": "{{quiet}} af {{total}}",
       "remind": "Mind dem om det",
       "remindAgain": "Du kan minde dem igen den {{date}}",

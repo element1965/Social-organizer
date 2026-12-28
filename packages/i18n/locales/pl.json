@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Zamiary sieci",
       "peopleLabel": "Osoby w Twojej sieci",
+      "peopleShortLabel": "w Twojej sieci",
       "explain": "Suma zamiarów osób z Twojej sieci do 6. uścisku dłoni. Wiadomość o potrzebie idzie falami, od najbliższych, do 6. uścisku dłoni. To punkt odniesienia, a nie obietnica: każdy sam decyduje, czy weźmie udział.",
       "weekDelta": "+{{amount}} w tym tygodniu",
       "people_few": "{{count}} osoby w Twojej sieci",
@@ -268,6 +269,7 @@
       "yours": "Ty: {{value}}",
       "simulation": "symulacja",
       "quietLabel": "Twoi znajomi, którzy jeszcze nikogo nie zaprosili",
+      "quietShortLabel": "jeszcze bez wysłanych zaproszeń",
       "quietOf": "{{quiet}} z {{total}}",
       "remind": "Przypomnij im",
       "remindAgain": "Ponownie możesz przypomnieć {{date}}",

@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Intenties van het netwerk",
       "peopleLabel": "Mensen in je netwerk",
+      "peopleShortLabel": "in je netwerk",
       "explain": "De som van de intenties van de mensen in je netwerk tot de 6e handdruk. Een bericht over een behoefte gaat in golven uit, eerst naar de naasten, tot de 6e handdruk. Dit is een richtgetal, geen belofte: iedereen beslist zelf over deelname.",
       "weekDelta": "+{{amount}} deze week",
       "people_one": "{{count}} persoon in je netwerk",
@@ -262,6 +263,7 @@
       "yours": "jij: {{value}}",
       "simulation": "simulatie",
       "quietLabel": "Je bekenden die nog niemand hebben uitgenodigd",
+      "quietShortLabel": "nog niemand uitgenodigd",
       "quietOf": "{{quiet}} van {{total}}",
       "remind": "Herinner ze",
       "remindAgain": "Je kunt ze opnieuw herinneren op {{date}}",

@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "ネットワークの意向",
       "peopleLabel": "あなたのネットワークの人数",
+      "peopleShortLabel": "あなたのネットワーク",
       "explain": "あなたのネットワーク（6次の握手まで）にいる人たちの意向の合計です。ニーズの知らせは、近い人から順に波のように、6次の握手まで届きます。これは目安であり、約束ではありません。参加するかどうかは、それぞれが自分で決めます。",
       "weekDelta": "今週 +{{amount}}",
       "people_other": "あなたのネットワークに{{count}}人",
@@ -259,6 +260,7 @@
       "yours": "あなた：{{value}}",
       "simulation": "シミュレーション",
       "quietLabel": "まだ誰も招待していないあなたの知り合い",
+      "quietShortLabel": "まだ誰も招待していない",
       "quietOf": "{{total}}人中{{quiet}}人",
       "remind": "リマインドする",
       "remindAgain": "{{date}}に再度リマインドできます",

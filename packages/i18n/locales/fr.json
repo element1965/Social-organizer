@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Intentions du réseau",
       "peopleLabel": "Personnes dans votre réseau",
+      "peopleShortLabel": "dans votre réseau",
       "explain": "La somme des intentions des personnes de votre réseau jusqu’à la 6e poignée de main. Le message sur un besoin part par vagues, des plus proches jusqu’à la 6e poignée de main. C’est un repère, pas une promesse : chacun décide lui-même de participer ou non.",
       "weekDelta": "+{{amount}} cette semaine",
       "people_many": "{{count}} de personnes dans votre réseau",
@@ -265,6 +266,7 @@
       "yours": "vous : {{value}}",
       "simulation": "simulation",
       "quietLabel": "Vos connaissances qui n’ont encore invité personne",
+      "quietShortLabel": "n’ont encore invité personne",
       "quietOf": "{{quiet}} sur {{total}}",
       "remind": "Leur rappeler",
       "remindAgain": "Nouveau rappel possible le {{date}}",

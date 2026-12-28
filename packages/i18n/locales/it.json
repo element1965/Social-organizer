@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Intenzioni della rete",
       "peopleLabel": "Persone nella tua rete",
+      "peopleShortLabel": "nella tua rete",
       "explain": "La somma delle intenzioni delle persone della tua rete fino alla 6ª stretta di mano. Il messaggio su un bisogno parte a ondate, dai più vicini fino alla 6ª stretta di mano. È un riferimento, non una promessa: ognuno decide da sé se partecipare.",
       "weekDelta": "+{{amount}} questa settimana",
       "people_many": "{{count}} persone nella tua rete",
@@ -265,6 +266,7 @@
       "yours": "tu: {{value}}",
       "simulation": "simulazione",
       "quietLabel": "I tuoi conoscenti che non hanno ancora invitato nessuno",
+      "quietShortLabel": "non hanno ancora invitato nessuno",
       "quietOf": "{{quiet}} su {{total}}",
       "remind": "Ricordaglielo",
       "remindAgain": "Potrai ricordarglielo di nuovo il {{date}}",

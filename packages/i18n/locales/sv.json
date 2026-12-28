@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Nätverkets avsikter",
       "peopleLabel": "Personer i ditt nätverk",
+      "peopleShortLabel": "i ditt nätverk",
       "explain": "Summan av avsikterna hos personerna i ditt nätverk upp till 6:e handslaget. Ett behov går ut i vågor, närmast först, upp till 6:e handslaget. Det är en riktpunkt, inte ett löfte: var och en bestämmer själv om hen vill delta.",
       "weekDelta": "+{{amount}} den här veckan",
       "people_one": "{{count}} person i ditt nätverk",
@@ -262,6 +263,7 @@
       "yours": "du: {{value}}",
       "simulation": "simulering",
       "quietLabel": "Folk du känner som inte bjudit in någon än",
+      "quietShortLabel": "har inte bjudit in någon än",
       "quietOf": "{{quiet}} av {{total}}",
       "remind": "Påminn dem",
       "remindAgain": "Du kan påminna dem igen {{date}}",
