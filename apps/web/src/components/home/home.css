@@ -47,7 +47,7 @@
 .home-faces .home-portrait { position: absolute; width: 60px; height: 60px; max-width: none; margin: -30px; }
 .home-faces b { position: absolute; top: 38px; left: 0; translate: -50% 0; padding: 5px 10px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--ink); font-size: 14px; line-height: 1; font-weight: 700; white-space: nowrap; }
 .home-faces i { width: 24px; height: 24px; margin: -12px; display: grid; place-items: center; border-radius: 50%; background: var(--care); color: var(--on-care); font-size: 13px; line-height: 1; font-style: normal; font-weight: 800; }
-.home-portrait { display: block; flex: none; border-radius: 50%; box-shadow: 0 0 0 3px rgb(var(--so-scene)), 0 0 0 5px var(--care); }
+.home-portrait { display: block; flex: none; border-radius: 50%; background-size: 500% 300%; box-shadow: 0 0 0 3px rgb(var(--so-scene)), 0 0 0 5px var(--care); }
 .you > .home-portrait { box-shadow: 0 0 0 3px rgb(var(--so-scene)), 0 0 0 5px rgb(var(--so-warm)); }
 .home-faces .you b { background: rgb(var(--so-warm)); color: rgb(var(--so-scene)); }
 
