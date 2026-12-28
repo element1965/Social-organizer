@@ -52,7 +52,7 @@ export function usePickLanguage(): (code: SupportedLanguage) => void {
 /**
  * Language picker for every surface (profile, public site, sign-in): a sheet on phones, a dialog on wide screens,
  * two columns of native names with the current one marked. The current language, the device's, those most used in
- * the region (lib/regionLanguages.ts) and English come first; the others follow by name. Signed-in users also get the choice saved on the server.
+ * the region (lib/regionLanguages.ts), English and Ukrainian come first; the others follow by name. Signed-in users also get the choice saved on the server.
  */
 export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation();

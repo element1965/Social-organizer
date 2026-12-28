@@ -3,7 +3,7 @@ import type { SupportedLanguage } from '@so/i18n/languages';
 /**
  * Which languages people around here use most, for the top of the language picker. The place comes from the
  * device's time zone: it needs no permission, no request and no IP lookup, works offline and is not fooled by a
- * VPN. Only languages the app has are listed, the most used first; English is added by the picker itself.
+ * VPN. Only languages the app has are listed, the most used first; English and Ukrainian are added by the picker itself.
  */
 const ZONES: Record<string, string> = {
   // Europe
@@ -101,8 +101,8 @@ export function languageOfTag(tag: string): string {
 }
 
 /**
- * The picker's order: on top the current language, the device's own, the region's and English, then all the
- * others by their own names. Nothing is listed twice.
+ * The picker's order: on top the current language, the device's own, the region's, English and Ukrainian
+ * (the project comes from Ukraine), then all the others by their own names. Nothing is listed twice.
  */
 export function orderLanguages(
   names: Record<SupportedLanguage, string>,
@@ -112,7 +112,7 @@ export function orderLanguages(
 ): { near: SupportedLanguage[]; rest: SupportedLanguage[] } {
   const all = Object.keys(names) as SupportedLanguage[];
   const device = deviceTags.map(languageOfTag).filter((code): code is SupportedLanguage => code in names);
-  const near = [...new Set<SupportedLanguage>([current, ...device, ...regionLanguages(timeZone), 'en'])];
+  const near = [...new Set<SupportedLanguage>([current, ...device, ...regionLanguages(timeZone), 'en', 'uk'])];
   const rest = all.filter((code) => !near.includes(code)).sort((a, b) => names[a].localeCompare(names[b], 'en'));
   return { near, rest };
 }

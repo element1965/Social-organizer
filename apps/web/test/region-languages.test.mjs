@@ -6,8 +6,8 @@ import { languageOfTag, orderLanguages, regionLanguages } from '../src/lib/regio
 test('the region puts its own languages first', () => {
   const kyiv = orderLanguages(languageNames, 'ru', ['ru-RU', 'en-US'], 'Europe/Kyiv');
   assert.deepEqual(kyiv.near, ['ru', 'en', 'uk']);
-  assert.deepEqual(orderLanguages(languageNames, 'en', ['en-US'], 'Europe/Zurich').near, ['en', 'de', 'fr', 'it']);
-  assert.deepEqual(orderLanguages(languageNames, 'en', ['sw-KE'], 'Africa/Nairobi').near, ['en']);
+  assert.deepEqual(orderLanguages(languageNames, 'en', ['en-US'], 'Europe/Zurich').near, ['en', 'de', 'fr', 'it', 'uk']);
+  assert.deepEqual(orderLanguages(languageNames, 'en', ['sw-KE'], 'Africa/Nairobi').near, ['en', 'uk']);
 });
 
 test('every language is listed exactly once, whatever the place', () => {
