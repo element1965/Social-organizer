@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { QRCodeSVG } from 'qrcode.react';
 import { Closing, Project, Rules } from '../components/home/Closing';
 import { Demo } from '../components/home/Demo';
 import { Grow } from '../components/home/Grow';
@@ -13,7 +14,8 @@ import { usePendingInvite } from '../components/site/DeviceEntry';
 import { SiteBrand, ThemeButton, useLoginHref } from '../components/site/SiteHeader';
 import { useDocumentTitle, useMediaQuery } from '../components/site/hooks';
 import { firstTouchCampaign, recordLandingEvent } from '../lib/campaign';
-import { storeLinks } from '../lib/device';
+import { SITE_ORIGIN, storeLinks } from '../lib/device';
+import { QR_LOGO_LEVEL, qrLogo } from '../lib/qrLogo';
 import { usePrefersReducedMotion } from '../lib/scrollPlay';
 import appStoreIcon from '../components/home/icons/apple.svg?inline';
 import playIcon from '../components/home/icons/google-play-icon.svg?inline';
@@ -35,7 +37,9 @@ export function LandingPage() {
   const { header, closing } = words.copy;
   const { search } = useLocation();
   const loginHref = useLoginHref();
-  const links = storeLinks(usePendingInvite(), firstTouchCampaign());
+  const invite = usePendingInvite();
+  const links = storeLinks(invite, firstTouchCampaign());
+  const qr = `${SITE_ORIGIN}/get${invite ? `?invite=${encodeURIComponent(invite)}` : ''}`;
   const still = usePrefersReducedMotion();
   const stacked = useMediaQuery(STACKED);
   /** Undefined until it is known whether this browser can draw the network. */
@@ -152,6 +156,12 @@ export function LandingPage() {
         <Rules words={words} />
         <Closing
           words={words}
+          code={stacked ? null : (
+            <div className="home-card code">
+              <QRCodeSVG value={qr} size={184} level={QR_LOGO_LEVEL} marginSize={0} imageSettings={qrLogo(184)} title={t('landing.start.qrAria')} />
+              <p>{t('landing.start.qrText')}</p>
+            </div>
+          )}
           ways={(
             <div className="ways">
               <Link to={loginHref} className="home-btn primary" onClick={() => recordLandingEvent('web', search)}>{closing.open}</Link>
