@@ -1,5 +1,6 @@
 /*
- * The guest home (pages/LandingPage.tsx). Night sections are clear glass over one fixed canvas (network.ts); the light
+ * The guest home (pages/LandingPage.tsx). Night sections are clear glass over a fixed ground and
+ * one canvas (network.ts) that lies in the page and scrolls with it; the light
  * ones between them are solid and follow the app's theme. Tokens only (styles/tokens.css): `.dark` on a night section
  * gives everything in it the dark values.
  */
@@ -34,12 +35,13 @@
 
 .home-night { position: relative; z-index: 1; color: var(--ink); }
 .home-day { position: relative; z-index: 1; background: var(--canvas); color: var(--ink); }
-.home :is(main, .home-scene) { transition: opacity .3s var(--ease-out); }
-[data-leaping] .home :is(main, .home-scene) { opacity: 0; transition-duration: .18s; }
+.home :is(main, .home-scene, .home-net) { transition: opacity .3s var(--ease-out); }
+[data-leaping] .home :is(main, .home-scene, .home-net) { opacity: 0; transition-duration: .18s; }
 
 /* ---------- the network behind the page ---------- */
-.home-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(62vmax 54vmax at 66% 46%, rgb(var(--so-scene-3)), rgb(var(--so-scene))); }
-.home-scene canvas { display: block; width: 100%; height: 100%; }
+.home-scene { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: 0; pointer-events: none; background: radial-gradient(62vmax 54vmax at 66% 46%, rgb(var(--so-scene-3)), rgb(var(--so-scene))); }
+.home-net { position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: 100lvh; overflow: hidden; pointer-events: none; }
+.home-net canvas { display: block; width: 100%; height: 100%; }
 .home-faces > * { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform; }
 .home-faces span { width: 0; height: 0; }
 .home-faces .home-portrait { position: absolute; width: 60px; height: 60px; max-width: none; margin: -30px; }
@@ -372,5 +374,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home :is(main, .home-scene, .home-btn, .home-round, .home-dock > *, .bar i, summary svg), .home-chat[open], .home-chat article, .home-rules details[open] p { transition: none; animation: none; }
+  .home :is(main, .home-scene, .home-net, .home-btn, .home-round, .home-dock > *, .bar i, summary svg), .home-chat[open], .home-chat article, .home-rules details[open] p { transition: none; animation: none; }
 }

@@ -25,7 +25,7 @@ import '../components/home/home.css';
 
 /**
  * Home for a guest, after the author's mockup V6: the words are his (components/home/copy), the look is ours.
- * Night sections (the opening, the example, the way in) show one network drawn behind the page; the light ones between
+ * Night sections (the opening, the example, the way in) show one network drawn in the page behind the words; the light ones between
  * them follow the theme. Signed-in users get the circle instead (App.tsx).
  */
 
@@ -45,11 +45,6 @@ export function LandingPage() {
   /** Undefined until it is known whether this browser can draw the network. */
   const [drawn, setDrawn] = useState<boolean>();
   const [known, setKnown] = useState(50);
-  /** Where the reader is, for the header and the short ways. */
-  const [place, setPlace] = useState<'first' | 'between' | 'last'>('first');
-  /** The example is on the screen: it has buttons of its own. */
-  const [busy, setBusy] = useState(false);
-  const [back, setBack] = useState(false);
   useDocumentTitle(t('home.meta.title'), t('home.meta.description'));
 
   const viewed = useRef<string | undefined>(undefined);
@@ -60,23 +55,29 @@ export function LandingPage() {
   }, [search]);
 
   const root = useRef<HTMLDivElement>(null);
-  const scene = useRef<HTMLDivElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const faces = useRef<HTMLDivElement>(null);
 
+  // Where the reader is, for the header and the short ways. Written straight to the page: drawing it anew in the middle
+  // of scrolling would be felt.
   useEffect(() => {
+    const page = root.current;
+    if (!page) return;
     let before = window.scrollY;
+    let back = false;
     const look = () => {
       // On a phone the short ways lie over the words, so they come only when the reader turns back.
       const y = window.scrollY;
       if (Math.abs(y - before) > 6) {
-        setBack(y < before);
+        back = y < before;
         before = y;
       }
+      // The example has buttons of its own.
       const demo = document.getElementById('demo')?.getBoundingClientRect();
-      setBusy(!!demo && demo.top < window.innerHeight && demo.bottom > 0);
+      page.toggleAttribute('data-back', back && !(demo && demo.top < window.innerHeight && demo.bottom > 0));
       const start = document.getElementById('start')?.getBoundingClientRect().top ?? Infinity;
-      setPlace(y < 40 ? 'first' : start < window.innerHeight * 0.5 ? 'last' : 'between');
+      page.dataset.at = y < 40 ? 'first' : start < window.innerHeight * 0.5 ? 'last' : 'between';
     };
     look();
     window.addEventListener('scroll', look, { passive: true });
@@ -85,9 +86,9 @@ export function LandingPage() {
 
   /** The portraits and the numbers of the handshakes go with the network, frame by frame. */
   const onChain = useCallback((at: readonly Face[], shown: number) => {
-    const layer = faces.current;
-    if (!layer) return;
-    const items = layer.children as HTMLCollectionOf<HTMLElement>;
+    const box = faces.current;
+    if (!box) return;
+    const items = box.children as HTMLCollectionOf<HTMLElement>;
     const links = at.length - 1;
     for (let i = 0; i < items.length; i++) {
       const el = items[i]!;
@@ -105,7 +106,7 @@ export function LandingPage() {
     }
   }, []);
 
-  const network = useNetwork({ root, scene, canvas }, { still, onReady: setDrawn, onChain });
+  const network = useNetwork({ root, layer, canvas }, { still, onReady: setDrawn, onChain });
   const onProgress = useCallback((wave: number, part: number) => network.current?.setNeed(wave, part), [network]);
 
   /** To the opening or straight to the way in: the page dips for a moment instead of flying through everything. */
@@ -131,8 +132,9 @@ export function LandingPage() {
   ] as const;
 
   return (
-    <div className="home" ref={root} lang={lang} dir="ltr" data-at={place} data-back={(back && !busy) || undefined}>
-      <div className="home-scene dark" ref={scene} aria-hidden="true">
+    <div className="home" ref={root} lang={lang} dir="ltr" data-at="first">
+      <div className="home-scene dark" aria-hidden="true" />
+      <div className="home-net dark" ref={layer} aria-hidden="true">
         <canvas ref={canvas} />
         {drawn && !stacked ? <ChainFaces words={words} layer={faces} /> : null}
       </div>

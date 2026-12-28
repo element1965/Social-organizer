@@ -28,10 +28,9 @@ interface Shot {
 }
 
 const base: Shot = { grow: 3, outer: 0, far: 3.7, tilt: 0.2, dust: 1, dim: 0, chain: 0, need: 0 };
-/** 0 the opening, 1 the opening left behind (everyone comes into view), 2 the example, 3 the way in. */
+/** 0 the opening, 1 the example, 2 the way in. */
 export const SHOTS: readonly Shot[] = [
   { ...base, far: 4.5, dim: 0.5, chain: 1 },
-  { ...base, outer: 1, far: 6.4, tilt: 0.42, dust: 0.3 },
   { ...base, far: 4, tilt: 0.3, dim: 0.7, need: 1 },
   { ...base, outer: 1, far: 6.2, tilt: 0.34, dust: 0 },
 ];
