@@ -3,7 +3,7 @@ id: 20261118-need-protocol
 title: The Need protocol as the live app implements it
 tags: [mechanics]
 created: 2026-11-18
-updated: 2026-12-16
+updated: 2026-12-28
 related: [20261118-user-journey, 20261118-trust-conditions-in-so, 20261118-vocabulary, 20261118-open-questions]
 summary: Verified fact sheet of what the production app does today (network, access rule, Need, notification waves, Participation, closing, regular cycles, public page), with numbers, UI strings and code references, plus where SPEC.md is outdated.
 ---
@@ -85,11 +85,9 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
 - The author's name, type and date; the **handshake chain** to the author (`PathFigure`, people
   beyond the 3rd ring shown as "…"); the progress meter; the stage rail "Amount / Chat / Closed";
   `collection.closesNote` = "{{name}} closes the Need. Reported Participation may not reach the amount needed."
-- The author's **activity facts are one tap away**: the name opens `/person/:id` with
-  "Participation reported" and "Marked as received by authors" (`PersonPage.tsx:402-408`). The block
-  is **hidden while the person has reported no Participation** (`reported > 0`, `PersonPage.tsx:401`),
-  so someone who only reports Needs looks the same as a newcomer. The number of Needs a person
-  reported is **not shown** to others (`stats.participationFacts` counts Participation only).
+- The author's **activity is one tap away**: the name opens `/person/:id` with two numbers, shown also at
+  zero: notifications received and Participations. The Participations open as a list (whose Need, its type,
+  when it closed, who else took part). The number of Needs a person reported is **not shown** to others.
 - The participants' chat link is given only to the author and to people with active Participation;
   the API enforces it, not only the UI. It is hidden while the Need is closed, and in a
   regular Need from a participant who has not confirmed the current cycle
@@ -120,9 +118,12 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
 - If the author deletes their account, their open Needs are cancelled
   (`services/account-deletion.service.ts:92-97`).
 - The author can "Mark as received" next to a participant; the mark is a private note of the author.
-- Activity (`/me/history`): "You took part" (sum and count), "In your needs" (sum and count),
-  "marked as received". Other people see "Participation reported" and "Marked as received by
-  authors" on the person's page. **No rating, no "helped" badge.**
+- The page of a closed Need stays for good and shows how it went: started, waves with the number of people
+  told, finished cycles, participants and the total against the amount, closed. The author can remove the
+  chat link from it.
+- Activity (`/me/history`) has two lists: notifications received (only the person sees it) and
+  Participations in closed Needs (open to everyone; sums only for that Need's author and participants).
+  **No rating, no "helped" badge.**
 
 ### 9. Regular support (every 28 days)
 

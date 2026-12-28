@@ -80,11 +80,10 @@ note it affects.
    confirmation step ([latent connectedness](../theory/latent-connectedness.md)).
 8. **Who confirms a completed action.** The report says a participant can confirm a completed
    action; in the app only the Need's author marks "received".
-9. **Activity facts are hidden at zero.** The person page shows "Participation reported" and
-   "Marked as received by authors" only when the first is above zero, and nobody sees how many Needs
-   a person reported. A person who only asks looks like a newcomer. Options from the test run: show
-   the facts on the Need page next to the author's name, also at zero, with "in the network since
-   <month>"; decide whether the number of Needs is shown as a fact.
+9. **The number of Needs a person reported is not shown.** Since 2026-12-28 the person page shows
+   notifications received and Participations, also at zero, but nobody sees how many Needs a person
+   reported. Decide whether that number is shown as a fact, and whether the facts stand on the Need page
+   next to the author's name.
 10. ~~Circle moderation has two exits.~~ Gone with the complaints and reviews (removed 2026-12-28).
 11. **One-tap inquiry.** The handshake chain on the Need page is plain names
     (`components/ui2/PathFigure.tsx`); making them links to the person pages, and showing "N people

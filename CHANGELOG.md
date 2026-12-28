@@ -4,8 +4,18 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ## [Unreleased]
 
+### Added
+
+- A history of two kinds. Everyone signed in sees on a person's page how many Needs they were told about and how many closed Needs they took part in, and can open the second list: whose Need, when it closed, who else took part. Sums show only to that Need's author and participants. The list of notifications (from whom, through whom, when, opened or not) is only for the person themselves.
+- The page of a closed Need shows how it went: when it started, how many people were told in each wave, the finished cycles, the participants and the total, when it closed. For Needs closed before this release the waves are not shown, because their entries were cleaned up.
+- The author can remove the chat link from a closed Need.
+- "Write to support" on a Need and on a person's page. The message reaches the team with a link to what it is about.
+
 ### Changed
 
+- One rule for contacts, the same for everybody: they are visible to a confirmed acquaintance, to people notified about an open Need, and between the author and a participant of one Need, also after it is closed.
+- Entries about Needs are kept for good; only other notices are cleaned up after a week.
+- A person's own closed Needs moved from Activity to the Need tab.
 - Anyone in the network can be muted from their page, not only a direct acquaintance. They stay on the graph and stay a way to the people behind them. A muted person's request to connect waits in the app without a push or a Telegram message.
 - The app starts sooner: the loader shows as soon as the page arrives, before the styles, and the browser asks for the first screen's code, the language and the data at the same time instead of one after another. Visitors in other languages no longer wait for English first. An invite asks who invites together with the code, so the guest waits once.
 - The graph stops drawing while nothing on it moves or while it is covered, and changes elsewhere on the home screen no longer redraw it. A phone's processor and battery rest. Photos come nearest first, twelve at a time.
@@ -17,6 +27,12 @@ All notable changes to Social Organizer are documented here. The format follows 
 - Profile photos from Telegram and Google are kept in the server's memory for 6 hours, and the browser remembers for a day that a person has no photo. Showing a circle no longer waits for Telegram each time.
 - Files from the bot are passed on as they arrive instead of being read into memory whole.
 - The offline copy of the circle's contacts is read in groups of 50 people with one request instead of one request per person.
+
+### Removed
+
+- The switch that hid contacts.
+- Complaints about a Need, reviews by acquaintances, votes and holds by an admin. Their tables stay unused until a later release.
+- The Participation summary with sums, the counts of received marks on a profile, and the given and received lists for admins.
 
 ### Security
 

@@ -69,7 +69,8 @@ The [Prisma schema](../packages/db/prisma/schema.prisma) defines 41 models.
 | CollectionComplaint, CollectionReview, CollectionReviewVote | Unused: complaints and reviews were removed. The tables, with `Collection.blockReason`, `User.complaintStrikes` and `User.complaintBanUntil`, wait to be dropped |
 | Obligation | A Participation: a participant's message about their own voluntary participation in a Need, with amount in $ (originalAmount/originalCurrency are legacy, no longer written) |
 | ObligationReceipt | The author's private "received" mark for one finished cycle of a regular Need (collectionId, userId, cycleNumber, amount, confirmedAt; unique per person and cycle). Written when the cycle closes; `obligationId` becomes null when the person's Participation is removed |
-| Notification | Notification with handshake path |
+| CollectionCycle | One finished cycle of a regular Need (cycleNumber, startedAt, endedAt, amount, participantCount; unique per Need and cycle), written in the transaction that ends the cycle or closes the Need |
+| Notification | Notification with handshake path. `openedAt`: when the person opened the Need or reacted to the entry, never written by the system. Request entries (NEW_COLLECTION, RE_NOTIFY, SPECIAL_*) are kept for good: they are the person's history and the waves of the Need |
 | IgnoreEntry | Ignore record |
 | EmailLoginCode | One-time e-mail sign-in code (HMAC only, 10 min TTL, attempts counter) |
 | LinkingCode | 6-digit linking code (5 min TTL) |
@@ -102,7 +103,7 @@ The [Prisma schema](../packages/db/prisma/schema.prisma) defines 41 models.
 
 ## tRPC routers
 
-The [router registry](../apps/api/src/routers/index.ts) mounts 21 routers.
+The [router registry](../apps/api/src/routers/index.ts) mounts 22 routers.
 
 | Router | Procedures |
 |---|---|
@@ -110,12 +111,13 @@ The [router registry](../apps/api/src/routers/index.ts) mounts 21 routers.
 | [auth](../apps/api/src/routers/auth.router.ts) | `registerWithEmail` (retired, FORBIDDEN), `loginWithEmail`, `loginWithTelegram`, `loginWithGoogle`, `methods`, `requestEmailCode`, `verifyEmailCode`, `loginWithTelegramWidget`, `refresh`, `generateLinkCode`, `loginWithLinkCode`, `claimWithLinkCode` (retired, FORBIDDEN) |
 | [user](../apps/api/src/routers/user.router.ts) | `me`, `update`, `getById`, `getContacts`, `updateContacts`, `completeOnboarding`, `markGuideSeen`, `setMonthlyBudget`, `inviteSlug`, `updateReferralSlug`, `delete` |
 | [connection](../apps/api/src/routers/connection.router.ts) | `list`, `listForUser`, `suggestions`, `getCount`, `graphSlice`, `findPath`, `getNetworkStats`, `ringPeople`, `getNickname`, `setNickname`, `revoke`, `contactsForBackup` |
-| [collection](../apps/api/src/routers/collection.router.ts) | `askAccess`, `create`, `getById`, `updateAmount`, `updateChatLink`, `updateDescription`, `close`, `myActive`, `myParticipating`, `myHistory`, `getPublic` |
+| [collection](../apps/api/src/routers/collection.router.ts) | `askAccess`, `create`, `getById`, `updateAmount`, `updateChatLink`, `updateDescription`, `close`, `myActive`, `myParticipating`, `myHistory`, `course`, `getPublic` |
 | [obligation](../apps/api/src/routers/obligation.router.ts) | `create`, `myList`, `updateAmount`, `confirmPayment`, `setPaid`, `receiptHistory`, `unsubscribe`, `unsubscribeFromCollection`, `confirmCycle` |
 | [notification](../apps/api/src/routers/notification.router.ts) | `list`, `markRead`, `dismiss`, `dismissNeed`, `attention`, `unreadCount`, `pulse` |
 | [settings](../apps/api/src/routers/settings.router.ts) | `get`, `updateLanguage`, `updateTheme`, `updateSound`, `updateVoiceGender`, `updateFontScale`, `updateNotifyCycles`, `updateNotifyChannel`, `updateNotifyNewCollections`, `updateGeo`, `addIgnore`, `removeIgnore` |
 | [invite](../apps/api/src/routers/invite.router.ts) | `generate`, `accept`, `acceptSos`, `opened`, `getByToken` |
-| [stats](../apps/api/src/routers/stats.router.ts) | `profile`, `help`, `participationFacts`, `helpHistory`, `adminAllUsersStats`, `adminFunnel`, `networkFigure` |
+| [stats](../apps/api/src/routers/stats.router.ts) | `profile`, `adminAllUsersStats`, `adminFunnel`, `networkFigure` |
+| [history](../apps/api/src/routers/history.router.ts) | `counts`, `participations`, `notifications` |
 | [chat](../apps/api/src/routers/chat.router.ts) | `send`, `speak` |
 | [faq](../apps/api/src/routers/faq.router.ts) | `list`, `incrementView`, `isAdmin`, `create`, `update`, `delete`, `localizeAll`, `localize` |
 | [push](../apps/api/src/routers/push.router.ts) | `vapidPublicKey`, `subscribe`, `unsubscribe`, `registerNativeToken`, `unregisterNativeToken` |
@@ -160,7 +162,7 @@ The jobs that run on a clock share one queue, `scheduled-jobs`, and one worker (
 | Need notice drain | Sends pending `need-notice:` intents (Need requests, cycle start, reminder and closure notices) after restarts or provider failures. Each handoff rechecks the Need (open, below its goal), the recipient's current channel and both ignore directions. With Redis it runs with the hourly workers; without Redis the API drains at start and every minute | Hourly (Redis) / every minute (direct) |
 | `special-notify` | People who already reported Participation somewhere hear once, in the app only, about active Needs of the Author / Developer roles | Every hour |
 | `cycle-renewal-reminder` | Send `CYCLE_RENEWAL_REMINDER` to subscribers 3 days before next cycle (in-app + TG + push) | Every hour |
-| `expire-notifications` | Expired notifications (24h) → EXPIRED; old ones are deleted after 7 days, except request entries of a Need that is still open (they are the record of who was already told). The same job deletes sign-in codes older than a day | Every hour |
+| `expire-notifications` | Expired notifications (24h) → EXPIRED; old notices are deleted after 7 days; request entries are never deleted (they are the person's history, the waves of the Need and the record of who was already told). The same job deletes sign-in codes older than a day | Every hour |
 | `tg-broadcast` | Send Telegram bot messages in rate-limited batches (25/sec) | On event |
 | `scheduled-post` | Send scheduled broadcast posts at their planned time. A photo or video post cut off by a restart goes on after 10 quiet minutes with the people who did not get it | Every minute |
 | `auto-chain` | Drip campaign: send chain messages based on user registration date + day offset. Skills reminders (sortOrder ≥ 100) and messages whose button leads to `/matches`, `/skills`, `/needs` are skipped in the MVP; scheduled posts with such a button are cancelled | Every 30 min |

@@ -19,6 +19,14 @@ A person enters someone's network only by two confirmations: A sends a personal 
 
 The inviter is told at once, in the app and in Telegram. An unconfirmed request disappears after 24 hours. A confirmed acquaintance is never removed; a person can mute anyone in their network instead, however far: the muted person stays on the graph, but notifications about their Needs and their reminders stop, and their connection request waits in the app without a message. The limit of 150 counts unique confirmed people with live accounts.
 
+## What stays visible
+
+- **On a person's page:** how many Needs they were told about, and the closed Needs they took part in. The list of notifications is only for the person themselves.
+- **On a closed Need:** when it started, how many people were told in each wave, the participants and the total against the amount. Sums per person show only to the author and the participants.
+- **Contacts:** one rule for everybody. A confirmed acquaintance sees them, so do people notified about an open Need, and the author and a participant of the same Need, also after it is closed.
+
+There are no ratings, complaints or votes. "Write to support" on a Need or a person's page sends a message to the team.
+
 ## Try it
 
 [Website](https://www.orginizer.com) · [Google Play](https://play.google.com/store/apps/details?id=com.socialorganizer.app) · [App Store](https://apps.apple.com/app/id6768132198) · [Telegram @socialorganizer_bot](https://t.me/socialorganizer_bot)
