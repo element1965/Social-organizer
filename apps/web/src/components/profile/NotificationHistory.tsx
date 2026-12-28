@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { trpc } from '../../lib/trpc';
 import { useNicknames } from '../../hooks/useNicknames';
@@ -46,10 +45,11 @@ export function NotificationHistory({ total, linkState }: { total: number; linkS
                   <span className="flex flex-wrap items-center gap-x-1">
                     <span className="sr-only">{t('person.pathLabel')}: </span>
                     {chain.map((name, index) => (
-                      <Fragment key={index}>
-                        {index > 0 ? <IconChevron className="h-3 w-3 shrink-0" /> : null}
-                        <bdi className="min-w-0 max-w-full truncate">{name}</bdi>
-                      </Fragment>
+                      // The arrow stays with the name before it, so a wrapped line starts with a name
+                      <span key={index} className="flex min-w-0 max-w-full items-center gap-x-1">
+                        <bdi className="min-w-0 truncate">{name}</bdi>
+                        {index < chain.length - 1 ? <IconChevron className="h-3 w-3 shrink-0" /> : null}
+                      </span>
                     ))}
                   </span>
                 ) : null,

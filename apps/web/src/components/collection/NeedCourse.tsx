@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { trpc } from '../../lib/trpc';
 import { QueryState } from '../profile/QueryState';
-import { formatLongDate } from '../profile/dates';
+import { formatLongDate, formatLongDateRange } from '../profile/dates';
 import { Button } from '../ui2/Button';
 import { formatIsolatedMoney } from '../ui2/format';
 
@@ -26,7 +26,7 @@ export function NeedCourse({ collectionId }: { collectionId: string }) {
   const day = (value: Date | string) => formatLongDate(value, i18n.language);
   const cycles = course.cycles.map((cycle) => ({
     label: t('collection.cycleN', { n: cycle.cycleNumber }),
-    date: `${day(cycle.startedAt)} – ${day(cycle.endedAt)}`,
+    date: formatLongDateRange(cycle.startedAt, cycle.endedAt, i18n.language),
     value: `${t('collection.participantsCount', { count: cycle.participantCount })} · ${formatIsolatedMoney(cycle.amount)}`,
   }));
   const waves = (course.waves ?? []).map((wave, index) => ({

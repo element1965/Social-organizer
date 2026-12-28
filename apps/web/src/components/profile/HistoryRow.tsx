@@ -33,7 +33,7 @@ export function HistoryRow({ to, state, name, photoUrl, lines, value, note }: Hi
             {value ? <bdi dir="ltr" className="shrink-0 text-body font-extrabold tabular-nums text-ink">{value}</bdi> : null}
           </span>
           {lines.map((line, index) => (line ? (
-            <span key={index} className="mt-0.5 block break-words text-label font-semibold text-ink-muted">{line}</span>
+            <span key={index} className="mt-0.5 block text-pretty break-words text-label font-semibold text-ink-muted">{line}</span>
           ) : null))}
           {note ? <span className="mt-0.5 block text-label font-bold text-ink">{note}</span> : null}
         </span>
