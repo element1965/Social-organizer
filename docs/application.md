@@ -14,7 +14,7 @@ Route pages use `React.lazy`. A direct visit to the guest home starts its chunk 
 
 | Page | Path | Description |
 |------|------|-------------|
-| LandingPage | `/` (guest) | Public site with an animation control in the footer. Signed-in `/` is the Circle |
+| LandingPage | `/` (guest) | Public site; its network stands still for people who ask for reduced motion, there is no pause button. Signed-in `/` is the Circle |
 | HowPage | `/how` | How it works |
 | GroupsPage | `/groups` | For organisers who bring an existing group: why a group starts faster than one person (5 confirmed acquaintances and 10 people in the network, so 11 people who each confirm 5 others), what stays the group's own, the first steps, and three texts to copy into the group chat (a signed-in visitor gets their own link in them). Linked from the landing, the site footer and the end of `/how`. Kiswahili and Tagalog chat texts are drafted in the page module and stay hidden until a native review |
 | PressPage | `/press` | Press kit: what the project is (one paragraph), who makes it (Andrei Lubalin, the author of the theory and the project; Sviatoslav Tvardovskyi and Nikita Solovey, major contributors, with a link to Nikita's company [Lambertain](https://www.lambertain.site/); `components/site/team.ts` and the `team.*` strings; the landing names no one), facts from the code and the live count, the logo files and three store screenshots plus the feature graphic to download (`apps/web/public/press/`), the note that the AGPL does not cover the name and logo, and the contacts (the bot with `?start=team` and GitHub Issues). Linked from the landing footer, the site footer and the landing's questions |

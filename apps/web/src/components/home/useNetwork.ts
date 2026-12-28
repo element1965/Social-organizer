@@ -47,12 +47,11 @@ function usePainted(): boolean {
 /**
  * Runs the network behind the night sections. Each of them (`[data-scene]`) has an empty `[data-stage]` the network is
  * centred on, and `[data-words]` it fades out under. The light sections lie over the canvas, so the change from one
- * shot to another is never seen. `playing` false (paused, or reduced motion) draws only when something changes.
+ * shot to another is never seen. With reduced motion it draws only when something changes.
  */
 export function useNetwork(
   parts: HomeParts,
-  { playing, still, onReady, onChain }: {
-    playing: boolean;
+  { still, onReady, onChain }: {
     still: boolean;
     onReady: (ready: boolean) => void;
     onChain: (faces: readonly Face[], shown: number) => void;
@@ -185,7 +184,7 @@ export function useNetwork(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [painted, still]);
 
-  useEffect(() => { network.current?.setPlaying(playing); }, [playing, painted, still]);
+  useEffect(() => { network.current?.setPlaying(!still); }, [painted, still]);
   return network;
 }
 

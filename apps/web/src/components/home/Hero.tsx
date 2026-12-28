@@ -1,4 +1,4 @@
-import type { PointerEvent, ReactNode, RefObject } from 'react';
+import type { PointerEvent, RefObject } from 'react';
 import { Out } from './parts';
 import { Portrait } from './portraits';
 import { Rich, type Words } from './copy';
@@ -16,14 +16,13 @@ export function ChainFaces({ words, layer }: { words: Words; layer: RefObject<HT
 }
 
 /** What it is, beside the network with the four handshakes between you and a stranger. */
-export function Hero({ words, network, anchored, picture, motion }: {
+export function Hero({ words, network, anchored, picture }: {
   words: Words;
   network: RefObject<Network | null>;
   /** The faces stand on the network itself, so the row under it is only for screen readers. */
   anchored: boolean;
   /** Without WebGL a still picture of the app's graph stands in. */
   picture: boolean;
-  motion: ReactNode;
 }) {
   const { hero } = words.copy;
   const drag = (event: PointerEvent<HTMLDivElement>) => {
@@ -47,10 +46,9 @@ export function Hero({ words, network, anchored, picture, motion }: {
             {picture ? <img src="/landing/app/circle-graph-dark.webp" alt="" /> : null}
           </div>
           <figcaption className={anchored ? 'anchored' : undefined}>
-            <ol>{hero.chain.map((name, i) => <li key={i} className={i ? undefined : 'you'}><Portrait who={i} />{name}</li>)}</ol>
+            <ol>{hero.chain.map((name, i) => <li key={i} className={i ? undefined : 'you'}><Portrait who={i} /><span>{name}</span></li>)}</ol>
             <p>{hero.chainLength}</p>
           </figcaption>
-          {motion}
         </figure>
         <div className="reasons" data-words>
           <p className="security">

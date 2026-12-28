@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Chat } from './Chat';
 import { Choice } from './parts';
 import { fill, type Words } from './copy';
@@ -16,11 +16,10 @@ type Side = 'mine' | 'other';
  * Crowdfunding of Intentions, played with the reader's own network size: from the side of the person with the need,
  * and from the side of someone who hears about it. `onProgress` lets the network behind it show the same moment.
  */
-export function Demo({ words, known, still, motion, onProgress }: {
+export function Demo({ words, known, still, onProgress }: {
   words: Words;
   known: number;
   still: boolean;
-  motion: ReactNode;
   onProgress: (wave: number, part: number) => void;
 }) {
   const { copy: { demo, steps }, number, money } = words;
@@ -31,7 +30,6 @@ export function Demo({ words, known, still, motion, onProgress }: {
   const [choice, setChoice] = useState<number>();
   const [month, setMonth] = useState(1);
   const [at, setAt] = useState(0);
-  const [running, setRunning] = useState(true);
   const [chat, setChat] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const elapsed = useRef(0);
@@ -55,7 +53,6 @@ export function Demo({ words, known, still, motion, onProgress }: {
     setMonth(1);
     setAsked(false);
     setChoice(undefined);
-    setRunning(true);
   };
   // Another network size is another story.
   const size = useRef(all);
@@ -78,13 +75,12 @@ export function Demo({ words, known, still, motion, onProgress }: {
     elapsed.current = 0;
     setAt(0);
     setChoice(sum);
-    setRunning(true);
   };
 
   const regular = kind === 'regular';
   const count = moments.length;
   useEffect(() => {
-    if (!running || still || waiting || !panel.current) return;
+    if (still || waiting || !panel.current) return;
     let seen = false;
     let last = 0;
     let handle = 0;
@@ -118,7 +114,7 @@ export function Demo({ words, known, still, motion, onProgress }: {
       watch.disconnect();
       document.removeEventListener('visibilitychange', look);
     };
-  }, [running, still, waiting, count, regular, chat]);
+  }, [still, waiting, count, regular, chat]);
 
   const told = now.sent / moments[count - 1]!.sent;
   const declared = now.sum / goal;
@@ -181,7 +177,7 @@ export function Demo({ words, known, still, motion, onProgress }: {
         </div></div>
 
         <div className="around">
-          <div className="stage" data-stage>{motion}</div>
+          <div className="stage" data-stage />
           <div className="home-card panel" ref={panel}>
             <p className="period">{fill(texts.period, { month: String(month) })}</p>
             <dl className="needed"><dt>{demo.needed}</dt><dd>{goalText}</dd></dl>
@@ -203,10 +199,9 @@ export function Demo({ words, known, still, motion, onProgress }: {
             <ul className="mix" aria-labelledby="home-mix">
               {INTENTIONS.map((sum, i) => <li key={sum} className={now.mix[i] ? 'on' : undefined}>{money(sum)} <b>× {number(now.mix[i]!)}</b></li>)}
             </ul>
-            <div className="acts">
-              {mine && now.people ? <button type="button" className="home-btn primary small" onClick={() => setChat(true)}>{demo.viewChat}</button> : null}
-              {waiting || still ? null : <button type="button" className="home-btn small" onClick={() => setRunning((on) => !on)}>{running ? demo.pause : demo.resume}</button>}
-            </div>
+            {mine ? <div className="acts">
+              {now.people ? <button type="button" className="home-btn primary small" onClick={() => setChat(true)}>{demo.viewChat}</button> : null}
+            </div> : null}
             <p className="status">{status}</p>
             <details>
               <summary>{demo.history}</summary>

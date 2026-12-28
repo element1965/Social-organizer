@@ -43,7 +43,7 @@ export function Rules({ words }: { words: Words }) {
 }
 
 /** The way in, and where the principle comes from. */
-export function Closing({ words, ways, motion }: { words: Words; ways: ReactNode; motion: ReactNode }) {
+export function Closing({ words, ways }: { words: Words; ways: ReactNode }) {
   const { closing, china } = words.copy;
   return (
     <div className="home-night home-closing dark" data-scene="start" id="start">
@@ -52,7 +52,7 @@ export function Closing({ words, ways, motion }: { words: Words; ways: ReactNode
           <h2 id="home-start" tabIndex={-1}>{closing.title} <em>{closing.titleAccent}</em></h2>
           {ways}
         </div>
-        <div className="stage" data-stage>{motion}</div>
+        <div className="stage" data-stage />
       </section>
       <section className="home-wrap china" id="history" aria-labelledby="home-china">
         <h2 id="home-china">{china.title}</h2>

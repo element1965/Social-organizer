@@ -26,16 +26,3 @@ export function Choice<T extends string>({ value, options, onPick, label, big }:
     </div>
   );
 }
-
-/** Stops and starts the network; on every stage it moves on. */
-export function Motion({ paused, label, onPress }: { paused: boolean; label: string; onPress: () => void }) {
-  return <button type="button" className="home-round motion" aria-label={label} title={label} onClick={onPress}><PlayIcon paused={paused} /></button>;
-}
-
-function PlayIcon({ paused }: { paused: boolean }) {
-  return (
-    <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
-      {paused ? <path d="M6 3.8v12.4c0 .6.7 1 1.2.7l9.4-6.2a.8.8 0 0 0 0-1.4L7.2 3.1c-.5-.3-1.2.1-1.2.7Z" /> : <path d="M5 4h3.4v12H5zM11.6 4H15v12h-3.4z" />}
-    </svg>
-  );
-}

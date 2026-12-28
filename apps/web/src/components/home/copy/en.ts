@@ -21,8 +21,6 @@ export const en = {
     network: 'Rotating 3D network with a highlighted path of four handshakes',
     chain: ['You', 'Your friend', 'Their friend', 'Their friend', 'Their friend'],
     chainLength: 'Four handshakes.',
-    pause: 'Pause rotation',
-    resume: 'Resume rotation',
   },
   grow: {
     title: 'How it works',
@@ -100,8 +98,6 @@ export const en = {
     findOutFirst: 'Find out what happened before deciding.',
     choose: 'Choose an intention or skip.',
     viewChat: 'View Group Chat',
-    pause: 'Pause',
-    resume: 'Resume',
     history: 'View notification history',
   },
   chat: {
@@ -113,8 +109,6 @@ export const en = {
     pinned: 'Pinned message',
     thanks: 'Thank you for offering to help. Please use whichever option works best for you.',
     feed: 'Example conversation',
-    pause: 'Pause chat',
-    resume: 'Resume chat',
     replay: 'Replay chat',
     noteMine: 'In this example, everyone who declared an intention chose to join your external chat. No real messages or payments are sent.',
     noteDavid: 'In this example, everyone who declared an intention chose to join David’s external chat. No real messages or payments are sent.',

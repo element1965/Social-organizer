@@ -5,7 +5,7 @@ import { Closing, Project, Rules } from '../components/home/Closing';
 import { Demo } from '../components/home/Demo';
 import { Grow } from '../components/home/Grow';
 import { ChainFaces, Hero } from '../components/home/Hero';
-import { Choice, Motion } from '../components/home/parts';
+import { Choice } from '../components/home/parts';
 import { HOME_LANGUAGES, homeLanguage, homeWords } from '../components/home/copy';
 import { STACKED, useNetwork, type Face } from '../components/home/useNetwork';
 import { useCurrentLanguage, usePickLanguage } from '../components/profile/LanguageSheet';
@@ -27,16 +27,6 @@ import '../components/home/home.css';
  * them follow the theme. Signed-in users get the circle instead (App.tsx).
  */
 
-const MOTION_PAUSED_KEY = 'so.landing.motionPaused';
-
-function storedPause(): boolean {
-  try {
-    return localStorage.getItem(MOTION_PAUSED_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
-
 export function LandingPage() {
   const { t } = useTranslation();
   const lang = homeLanguage(useCurrentLanguage());
@@ -48,7 +38,6 @@ export function LandingPage() {
   const links = storeLinks(usePendingInvite(), firstTouchCampaign());
   const still = usePrefersReducedMotion();
   const stacked = useMediaQuery(STACKED);
-  const [paused, setPaused] = useState(storedPause);
   /** Undefined until it is known whether this browser can draw the network. */
   const [drawn, setDrawn] = useState<boolean>();
   const [known, setKnown] = useState(50);
@@ -102,8 +91,8 @@ export function LandingPage() {
       const n = link ? i - at.length : i;
       const { x, y, scale } = at[n]!;
       const next = at[n + 1]!;
-      // A number stands on its curved link (`bend` in network.ts), clear of the name under the farther face.
-      const t = 0.4;
+      // A number stands on its curved link (`bend` in network.ts), clear of the name under the upper face.
+      const t = link && next.y > y ? 0.62 : 0.4;
       const off = 0.3 * t * (1 - t);
       const left = link ? x + (next.x - x) * t - (next.y - y) * off : x;
       const top = link ? y + (next.y - y) * t + (next.x - x) * off : y;
@@ -112,17 +101,8 @@ export function LandingPage() {
     }
   }, []);
 
-  const network = useNetwork({ root, scene, canvas }, { playing: !paused && !still, still, onReady: setDrawn, onChain });
+  const network = useNetwork({ root, scene, canvas }, { still, onReady: setDrawn, onChain });
   const onProgress = useCallback((wave: number, part: number) => network.current?.setNeed(wave, part), [network]);
-
-  const toggleMotion = () => setPaused((was) => {
-    try {
-      localStorage.setItem(MOTION_PAUSED_KEY, String(!was));
-    } catch {
-      // Private mode: the choice lasts for this visit.
-    }
-    return !was;
-  });
 
   /** To the opening or straight to the way in: the page dips for a moment instead of flying through everything. */
   const leap = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -139,10 +119,6 @@ export function LandingPage() {
     if (still) land();
     else window.setTimeout(land, 190);
   };
-
-  // Reduced motion: nothing moves, so there is nothing to pause.
-  const { pause, resume } = words.copy.hero;
-  const motion = still || !drawn ? null : <Motion paused={paused} label={paused ? resume : pause} onPress={toggleMotion} />;
 
   const stores = [
     ['appstore', t('landing.start.appstore'), appStoreIcon],
@@ -170,13 +146,12 @@ export function LandingPage() {
       </header>
 
       <main id="main">
-        <Hero words={words} network={network} anchored={drawn !== false && !stacked} picture={drawn === false} motion={motion} />
+        <Hero words={words} network={network} anchored={drawn !== false && !stacked} picture={drawn === false} />
         <Grow words={words} known={known} onKnown={setKnown} />
-        <Demo words={words} known={known} still={still} motion={motion} onProgress={onProgress} />
+        <Demo words={words} known={known} still={still} onProgress={onProgress} />
         <Rules words={words} />
         <Closing
           words={words}
-          motion={motion}
           ways={(
             <div className="ways">
               <Link to={loginHref} className="home-btn primary" onClick={() => recordLandingEvent('web', search)}>{closing.open}</Link>

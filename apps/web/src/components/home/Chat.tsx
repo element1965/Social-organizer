@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { NeedKind } from './simulation';
 import { fill, type Words } from './copy';
 import type { Line } from './copy/en';
@@ -23,7 +23,9 @@ export function Chat({ words, kind, mine, people, title, still, onClose }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const feed = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(still ? lines.length : 1);
-  const [running, setRunning] = useState(!still);
+  /** Off while the reader looks at earlier messages. */
+  const follow = useRef(true);
+  const top = useRef(0);
   const over = shown === lines.length;
   const last = lines[shown - 1]![1];
 
@@ -32,20 +34,25 @@ export function Chat({ words, kind, mine, people, title, still, onClose }: {
     if (box && !box.open) box.showModal();
   }, []);
   useEffect(() => {
-    if (!running || over) return;
+    if (over) return;
     const timer = window.setTimeout(() => setShown((count) => count + 1), wait(shown, last));
     return () => clearTimeout(timer);
-  }, [running, over, shown, last]);
+  }, [over, shown, last]);
   useEffect(() => {
-    if (!still) feed.current?.scrollTo({ top: feed.current.scrollHeight, behavior: 'smooth' });
+    if (!still && follow.current) feed.current?.scrollTo({ top: feed.current.scrollHeight, behavior: 'smooth' });
   }, [shown, still]);
 
-  const press = useCallback(() => {
-    if (over) {
-      setShown(1);
-      setRunning(true);
-    } else setRunning((on) => !on);
-  }, [over]);
+  const replay = () => {
+    follow.current = true;
+    setShown(1);
+  };
+  const onScroll = () => {
+    const { scrollTop, scrollHeight, clientHeight } = feed.current!;
+    // The page's own smooth scrolling only ever goes down.
+    if (scrollTop < top.current) follow.current = false;
+    if (scrollHeight - clientHeight - scrollTop < 24) follow.current = true;
+    top.current = scrollTop;
+  };
   const name = (who: Line[0]) => (mine && who === 'David' ? chat.you : chat.names[who]);
 
   return (
@@ -64,16 +71,16 @@ export function Chat({ words, kind, mine, people, title, still, onClose }: {
           <p>{chat.thanks}</p>
           <p className="ways"><span>Visa · •••• 4821</span><span>USDT (TRC20) · TX7…9kP</span></p>
         </div>
-        <div className="feed" ref={feed} role="log" tabIndex={0} aria-label={chat.feed} onWheel={(event) => { if (event.deltaY < 0) setRunning(false); }}>
+        <div className="feed" ref={feed} role="log" tabIndex={0} aria-label={chat.feed} onScroll={onScroll}>
           {lines.slice(0, shown).map(([who, text], i) => (
             <article key={i} className={who === 'David' ? 'author' : undefined} data-name={who}>
               {lines[i - 1]?.[0] === who ? null : <b>{name(who)}</b>}
               {fill(text, { ten: money(10) })}
             </article>
           ))}
+          {over && !still ? <button type="button" className="home-btn small" onClick={replay}>{chat.replay}</button> : null}
         </div>
         <footer>
-          <button type="button" className="home-btn small" onClick={press}>{over ? chat.replay : running ? chat.pause : chat.resume}</button>
           <p>{mine ? chat.noteMine : chat.noteDavid}</p>
         </footer>
       </div>

@@ -94,15 +94,16 @@
 .home-hero .stage { flex: 1; min-height: min(680px, calc(100svh - 180px)); cursor: grab; touch-action: pan-y; }
 .home-hero .stage img { width: 100%; height: 100%; object-fit: contain; }
 .home-hero .stage:active { cursor: grabbing; }
-.home .motion { position: absolute; z-index: 1; top: 0; right: 0; background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
-.home-hero .motion { top: auto; right: auto; bottom: 0; left: 50%; translate: 104px 0; }
 .home-hero figcaption.anchored p { width: fit-content; margin-inline: auto; padding: 8px 16px; border-radius: var(--r-pill); background: rgb(var(--so-scene) / .82); }
 .home-hero figcaption { text-align: center; color: var(--care-text); font-weight: 700; }
 .home-hero figcaption ol { display: flex; justify-content: space-between; margin-bottom: 14px; }
-.home-hero figcaption li { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--ink); font-size: 14px; line-height: 1.2; font-weight: 600; }
-.home-hero figcaption li + li::before { content: ""; position: absolute; top: 24px; right: calc(50% + 32px); left: calc(-50% + 32px); height: 2px; background: var(--care); }
+/* The names stand by turns under and over the faces, so each has the width of two. */
+.home-hero figcaption li { position: relative; flex: 1; display: grid; justify-items: center; padding-block: 2.4em; color: var(--ink); font-size: 14px; line-height: 1.2; font-weight: 600; }
+.home-hero figcaption li span { position: absolute; bottom: 0; white-space: nowrap; }
+.home-hero figcaption li:nth-child(even) span { top: 0; bottom: auto; }
+.home-hero figcaption li + li::before { content: ""; position: absolute; top: calc(50% - 1px); right: calc(50% + 27px); left: calc(-50% + 27px); height: 2px; background: var(--care); }
 .home-hero figcaption .you { color: rgb(var(--so-warm)); }
-.home-hero figcaption .home-portrait { width: 48px; height: 48px; }
+.home-hero figcaption .home-portrait { width: 44px; height: 44px; }
 .home-hero figcaption.anchored ol { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- how it works ---------- */
@@ -224,7 +225,8 @@
 .home-chat article.author { align-self: flex-end; border-radius: var(--r-lg) 4px var(--r-lg) var(--r-lg); background: color-mix(in srgb, var(--care) 30%, var(--canvas)); }
 .home-chat article b { display: block; margin-bottom: 2px; font-size: 13px; color: var(--care-text); }
 .home-chat footer { padding: 12px 20px 18px; }
-.home-chat footer p { margin-top: 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.home-chat .feed .home-btn { flex: none; align-self: center; margin-top: 12px; }
+.home-chat footer p { font-size: 13px; line-height: 1.4; color: var(--muted); }
 @keyframes home-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* ---------- rules, limits, questions ---------- */
@@ -282,7 +284,7 @@
 .home-closing .legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
 .home-closing .legal a:hover { color: var(--ink); }
 
-/* Pause, and the short ways to the first and the last screen. */
+/* The short ways to the first and the last screen. */
 .home-dock { position: fixed; z-index: 4; inset-block-end: 20px; inset-inline-end: 20px; display: grid; gap: 8px; transition: opacity .2s var(--ease-out), visibility .2s; }
 .home-dock > * { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: var(--shadow-float); cursor: pointer; transition: transform var(--dur-fast) var(--ease-out), opacity .25s var(--ease-out), visibility .25s; }
 .home-dock > *:hover { transform: translateY(-2px); }
@@ -323,6 +325,7 @@
 @media (max-width: 600px) {
   .home { --top: 64px; font-size: 17px; }
   .home-top .home-wrap { gap: 8px; }
+  .home-top .right { flex: 0 1 auto; min-width: 0; }
   .home-top :is(.site-brand-name, .site-ibtn) { display: none; }
   .home-hero .reasons { gap: 20px; }
   .home-grow .how p, .home-grow .half, .home-demo .told p, .home-rules section > div { font-size: 18px; }
@@ -330,10 +333,11 @@
   .home-card { border-radius: var(--r-xl); }
   .home-choice { display: flex; width: 100%; }
   .home-choice button, .home-choice.big button { flex: 1; padding-inline: 8px; }
-  .home-top .home-choice { width: auto; }
-  .home-demo .counts { gap: 10px; }
+  .home-top .home-choice { width: auto; flex: none; }
+  /* Measured in letters: with a larger text size on the phone there are fewer in a row. */
+  .home-demo .counts { grid-template-columns: repeat(auto-fit, minmax(6.2em, 1fr)); gap: 14px 10px; font-size: 13px; }
   .home-demo .counts dt { font-size: 13px; }
-  .home-demo .mix { gap: 4px; }
+  .home-demo .mix { grid-template-columns: repeat(auto-fit, minmax(3.1em, 1fr)); gap: 4px; font-size: 13px; }
   .home-demo .mix li { font-size: 13px; }
   .home-demo .mix b { font-size: 13px; }
   .home-demo .status { min-height: 6em; }
@@ -356,7 +360,9 @@
   .home-top .right { gap: 6px; }
   .home-top .home-choice button { min-width: 38px; padding-inline: 4px; }
   .home-top .home-btn { padding-inline: 8px; font-size: 13px; }
-  .home-hero figcaption .home-portrait { width: 42px; height: 42px; }
+  .home-hero figcaption .home-portrait { width: 38px; height: 38px; }
+  .home-hero figcaption li { font-size: 13px; }
+  .home-hero figcaption li + li::before { right: calc(50% + 24px); left: calc(-50% + 24px); }
   .home-demo .sums { gap: 6px; }
   .home-demo .sums button { font-size: 16px; }
 }
