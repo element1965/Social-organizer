@@ -40,6 +40,7 @@ export function HistoryPage() {
         <>
           <Segmented
             className="mt-2"
+            fitLabels
             label={t('profile.collections')}
             value={tab}
             onChange={setTab}

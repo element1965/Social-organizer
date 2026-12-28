@@ -24,6 +24,7 @@ import { useNicknames } from '../hooks/useNicknames';
 import { MessengerButtons } from '../components/share/MessengerButtons';
 import { buildSosInviteUrl } from '../lib/inviteUrl';
 import { shareLink } from '../lib/share';
+import { cn } from '../lib/utils';
 import { trpc } from '../lib/trpc';
 import { useOffline } from '../lib/connectivity';
 import { useDeclineNeed, useExpiryTick } from '../hooks/useEvents';
@@ -471,7 +472,10 @@ function CollectionScreen({ id }: { id: string | undefined }) {
     >
       <span className="min-w-0 flex-1">
         <span className="block text-micro font-semibold text-ink-muted">{t('collection.chatLabel')}</span>
-        <span className="block truncate text-body-s font-extrabold">{chatLink ? shortUrl(chatLink) : t('ask.chatPlaceholder')}</span>
+        {/* A link is cut to one line; the hint in its place is a sentence and wraps */}
+        <span className={cn('block text-body-s font-extrabold', chatLink ? 'truncate' : 'break-words')}>
+          {chatLink ? shortUrl(chatLink) : t('ask.chatPlaceholder')}
+        </span>
       </span>
       <IconPen className="h-5 w-5 shrink-0 text-care" />
     </button>

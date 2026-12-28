@@ -6,6 +6,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* A long hint ends in "…", not in the middle of a letter */
+.so-url-placeholder:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
 html[dir="rtl"] .so-url-placeholder:placeholder-shown {
   direction: rtl;
   text-align: start;

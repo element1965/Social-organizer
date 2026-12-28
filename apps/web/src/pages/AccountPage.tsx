@@ -397,6 +397,7 @@ export function AccountPage() {
             {/* The sign-in e-mail is private until the person chooses to show it */}
             <Row
               title={t('account.showEmail')}
+              wrap
               variant="toggle"
               checked={emailShown}
               onCheckedChange={(on) =>

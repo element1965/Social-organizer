@@ -177,7 +177,7 @@ export function ProfilePage() {
       <Link to="/me/account" className="so-focus mt-2 flex items-center gap-3 rounded-lg bg-surface p-4 shadow-card">
         <Avatar name={profile.name} src={profile.photoUrl} size={64} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-title font-bold text-ink">{profile.name}</span>
+          <span className="line-clamp-2 break-words text-title font-bold text-ink">{profile.name}</span>
           <span className="mt-0.5 block text-label font-semibold text-ink-muted">{since}</span>
         </span>
         <span className="text-body-s font-bold text-care">{t('profile.editCard')}</span>

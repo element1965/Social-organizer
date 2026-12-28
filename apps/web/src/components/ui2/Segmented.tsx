@@ -10,6 +10,8 @@ type SegmentedProps<T extends string> = {
   label: string;
   /** Inline is the 30px control used in a settings row. */
   variant?: 'block' | 'inline';
+  /** Block: columns as wide as their labels instead of equal ones, for long labels on a narrow phone. */
+  fitLabels?: boolean;
   className?: string;
 };
 
@@ -23,6 +25,7 @@ export function Segmented<T extends string>({
   options,
   label,
   variant = 'block',
+  fitLabels = false,
   className,
 }: SegmentedProps<T>) {
   const listRef = useRef<HTMLDivElement>(null);
@@ -91,7 +94,7 @@ export function Segmented<T extends string>({
           : 'grid gap-1 rounded-lg bg-canvas p-1',
         className,
       )}
-      style={variant === 'block' ? { gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` } : undefined}
+      style={variant === 'block' ? { gridTemplateColumns: `repeat(${options.length}, ${fitLabels ? 'auto' : 'minmax(0, 1fr)'})` } : undefined}
     >
       {thumb ? (
         <span
@@ -120,7 +123,7 @@ export function Segmented<T extends string>({
               'so-focus relative font-bold transition-colors duration-base ease-so disabled:opacity-40 motion-reduce:transition-none',
               variant === 'inline'
                 ? 'h-[30px] min-w-[42px] rounded-sm px-2.5 text-micro before:absolute before:-inset-y-[7px] before:-inset-x-px'
-                : 'h-secondary rounded-md px-2 text-body-s',
+                : cn('h-secondary rounded-md text-body-s', fitLabels ? 'px-1.5' : 'px-2'),
               selected
                 ? variant === 'inline'
                   ? 'text-ink'
