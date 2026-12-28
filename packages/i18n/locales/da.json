@@ -1604,9 +1604,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Vores fælles netværk har {{count}} person: mine venner og deres venner. Netværket vokser, når du tilføjer dine folk, og de tilføjer deres.",
-      "body_other": "Vores fælles netværk har {{count}} personer: mine venner og deres venner. Netværket vokser, når du tilføjer dine folk, og de tilføjer deres.",
-      "bodySmall": "Netværket vokser, når du tilføjer dine folk, og de tilføjer deres."
+      "body": "Du og jeg er allerede i samme netværk. Har du lyst til at invitere en eller to, du kender?",
+      "button": "Inviter nogen"
     },
     "connectionInvited": {
       "title": "Invitation accepteret",

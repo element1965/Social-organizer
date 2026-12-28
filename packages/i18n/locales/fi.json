@@ -1604,9 +1604,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Yhteisessä verkostossamme on {{count}} ihminen: ystäväni ja heidän ystävänsä. Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa.",
-      "body_other": "Yhteisessä verkostossamme on {{count}} ihmistä: ystäväni ja heidän ystävänsä. Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa.",
-      "bodySmall": "Verkosto kasvaa, kun lisäät omasi ja he lisäävät omansa."
+      "body": "Ollaan jo samassa verkostossa. Haluaisitko kutsua mukaan yhden tai kaksi tuttuasi?",
+      "button": "Kutsu tuttuja"
     },
     "connectionInvited": {
       "title": "Kutsu hyväksytty",

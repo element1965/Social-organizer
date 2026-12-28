@@ -2,9 +2,8 @@ import type { PrismaClient } from '@so/db';
 import { resources } from '@so/i18n';
 import { WEB_APP_URL } from '../deployment.js';
 import { getGraph, type Graph } from './graph-cache.service.js';
-import { networkReach, publicFigure } from './network.service.js';
 import { deliverMany, reachableOutsideApp, type OutgoingEvent } from './delivery.service.js';
-import { pushLanguage } from './push-copy.js';
+import { localizedPush, pushLanguage } from './push-copy.js';
 import { tgEscape } from './tg-html.js';
 
 /**
@@ -140,31 +139,10 @@ export async function growthSummary(db: PrismaClient, viewerId: string, now = ne
   };
 }
 
-type ReminderCopy = {
-  title?: string; bodySmall?: string;
-  body_zero?: string; body_one?: string; body_two?: string; body_few?: string; body_many?: string; body_other?: string;
-};
-
-/** Below this many people in the sender's network the message leaves out the count («1 человек: мои друзья…»). */
-export const REMINDER_COUNT_FROM = 3;
-
-/**
- * The reminder text in the recipient's language: the sender's name as the title, the body in the plural form of
- * the count, the count written the way the app writes numbers in that language (Intl.NumberFormat). A network
- * under 3 people gets only the second sentence (`bodySmall`); a language that has no `bodySmall` yet keeps its
- * own counted text rather than switching to English.
- */
-export function reminderCopy(lang: string | null | undefined, senderName: string, people: number): { title: string; body: string } {
-  const language = pushLanguage(lang);
-  const own = (resources[language] as unknown as { push?: { networkReminder?: ReminderCopy } }).push?.networkReminder;
-  const en = (resources.en as unknown as { push: { networkReminder: ReminderCopy } }).push.networkReminder;
-  const category = new Intl.PluralRules(language).select(people) as 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
-  const pick = (copy: ReminderCopy | undefined, cat: string) => copy?.[`body_${cat}` as keyof ReminderCopy];
-  const counted = pick(own, category) ?? pick(own, 'other');
-  const small = people < REMINDER_COUNT_FROM ? own?.bodySmall ?? (counted ? undefined : en.bodySmall) : undefined;
-  const body = small ?? counted ?? pick(en, new Intl.PluralRules('en').select(people)) ?? en.body_other ?? '';
-  const title = (own?.title ?? en.title ?? '{{name}}').replace(/\{\{\s*name\s*\}\}/g, senderName);
-  return { title, body: body.replace(/\{\{\s*count\s*\}\}/g, new Intl.NumberFormat(language).format(people)) };
+/** The reminder in the recipient's language: the sender's name as the title, one plain request, and the Telegram button. */
+export function reminderCopy(lang: string | null | undefined, name: string, url: string) {
+  const own = resources[pushLanguage(lang)].push?.networkReminder as { button?: string } | undefined;
+  return { push: localizedPush(lang, 'networkReminder', url, { name }), button: own?.button ?? resources.en.push.networkReminder.button };
 }
 
 export type RemindResult =
@@ -202,23 +180,18 @@ export async function remindQuietPeople(db: PrismaClient, senderId: string, now 
   try {
     // Expired recipient rows go too; a fresh one (another sender a moment ago) makes the claim a duplicate
     await db.notificationDelivery.deleteMany({ where: { userId: { in: targets }, eventKey: REMIND_RECIPIENT_KEY, createdAt: { lte: windowStart } } });
-    const [sender, reach] = await Promise.all([
-      db.user.findUnique({ where: { id: senderId }, select: { name: true } }),
-      networkReach(db, senderId),
-    ]);
+    const sender = await db.user.findUnique({ where: { id: senderId }, select: { name: true } });
     const name = sender?.name?.trim() || 'Social Organizer';
-    const people = publicFigure(reach).people;
     const url = `${WEB_APP_URL}/add`;
     const event = (): OutgoingEvent => ({
       key: REMIND_RECIPIENT_KEY,
       kind: 'network',
-      push: (lang) => ({ ...reminderCopy(lang, name, people), url }),
+      push: (lang) => reminderCopy(lang, name, url).push,
       telegram: (lang) => {
-        const copy = reminderCopy(lang, name, people);
-        const open = (resources[pushLanguage(lang)] as unknown as { tgBot?: { open?: string } }).tgBot?.open ?? 'Open';
+        const { push, button } = reminderCopy(lang, name, url);
         return {
-          text: `<b>${tgEscape(copy.title)}</b>\n\n${tgEscape(copy.body)}`,
-          replyMarkup: { inline_keyboard: [[{ text: `📱 ${open}`, web_app: { url } }]] },
+          text: `<b>${tgEscape(push.title)}</b>\n\n${tgEscape(push.body)}`,
+          replyMarkup: { inline_keyboard: [[{ text: button, web_app: { url } }]] },
         };
       },
     });

@@ -1619,10 +1619,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_few": "În rețeaua noastră comună sunt {{count}} oameni: prietenii mei și prietenii lor. Rețeaua crește când tu îi adaugi pe ai tăi, iar ei pe ai lor.",
-      "body_one": "În rețeaua noastră comună e {{count}} om: prietenii mei și prietenii lor. Rețeaua crește când tu îi adaugi pe ai tăi, iar ei pe ai lor.",
-      "body_other": "În rețeaua noastră comună sunt {{count}} de oameni: prietenii mei și prietenii lor. Rețeaua crește când tu îi adaugi pe ai tăi, iar ei pe ai lor.",
-      "bodySmall": "Rețeaua crește când tu îi adaugi pe ai tăi, iar ei pe ai lor."
+      "body": "Suntem deja în aceeași rețea. Ai vrea să inviți una sau două persoane pe care le cunoști?",
+      "button": "Invită pe cineva"
     },
     "connectionInvited": {
       "title": "Invitație acceptată",

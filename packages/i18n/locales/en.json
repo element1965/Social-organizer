@@ -1604,9 +1604,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_one": "Our shared network has {{count}} person: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "body_other": "Our shared network has {{count}} people: my friends and their friends. The network grows when you add your people, and they add theirs.",
-      "bodySmall": "The network grows when you add your people, and they add theirs."
+      "body": "You and I are already connected. Would you invite one or two people you know to join our network?",
+      "button": "Invite someone"
     },
     "connectionInvited": {
       "title": "Invitation accepted",

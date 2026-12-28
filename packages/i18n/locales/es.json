@@ -1619,10 +1619,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body_many": "En nuestra red común hay {{count}} de personas: mis amigos y sus amigos. La red crece cuando tú añades a los tuyos, y ellos a los suyos.",
-      "body_one": "En nuestra red común hay {{count}} persona: mis amigos y sus amigos. La red crece cuando tú añades a los tuyos, y ellos a los suyos.",
-      "body_other": "En nuestra red común hay {{count}} personas: mis amigos y sus amigos. La red crece cuando tú añades a los tuyos, y ellos a los suyos.",
-      "bodySmall": "La red crece cuando tú añades a los tuyos, y ellos a los suyos."
+      "body": "Tú y yo ya estamos en la misma red. ¿Te animas a invitar a una o dos personas que conozcas?",
+      "button": "Invitar a alguien"
     },
     "connectionInvited": {
       "title": "Invitación aceptada",
