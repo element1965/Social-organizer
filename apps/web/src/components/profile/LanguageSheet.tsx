@@ -17,13 +17,9 @@ export function useCurrentLanguage(): SupportedLanguage {
   return code in languageNames ? code : 'en';
 }
 
-/**
- * Language picker for every surface (profile, public site, sign-in): a sheet on phones, a dialog on wide screens,
- * two columns of native names with the current one marked. The current language, the device's, those most used in
- * the region (lib/regionLanguages.ts) and English come first; the others follow by name. Signed-in users also get the choice saved on the server.
- */
-export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { t, i18n } = useTranslation();
+/** Switches the language on this device, and on the account of whoever is signed in. */
+export function usePickLanguage(): (code: SupportedLanguage) => void {
+  const { i18n } = useTranslation();
   const isAuthenticated = useAuth((s) => s.isAuthenticated);
   const userId = useAuth((s) => s.userId);
   const utils = trpc.useUtils();
@@ -35,15 +31,7 @@ export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () =>
   const current = useCurrentLanguage();
   const location = useLocation();
   const navigate = useNavigate();
-  // Set when the sheet opens: the list must not jump while it closes after a pick
-  const order = useMemo(
-    () => orderLanguages(languageNames, current, navigator.languages ?? [navigator.language], Intl.DateTimeFormat().resolvedOptions().timeZone),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [open],
-  );
-
-  const pick = (code: SupportedLanguage) => {
-    onClose();
+  return (code) => {
     saveOnDevice(code);
     if (code !== current) void i18n.changeLanguage(code);
     if (isAuthenticated) saveLanguage(code);
@@ -58,6 +46,28 @@ export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () =>
         { replace: true, state: location.state },
       );
     }
+  };
+}
+
+/**
+ * Language picker for every surface (profile, public site, sign-in): a sheet on phones, a dialog on wide screens,
+ * two columns of native names with the current one marked. The current language, the device's, those most used in
+ * the region (lib/regionLanguages.ts) and English come first; the others follow by name. Signed-in users also get the choice saved on the server.
+ */
+export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useTranslation();
+  const pickLanguage = usePickLanguage();
+  const current = useCurrentLanguage();
+  // Set when the sheet opens: the list must not jump while it closes after a pick
+  const order = useMemo(
+    () => orderLanguages(languageNames, current, navigator.languages ?? [navigator.language], Intl.DateTimeFormat().resolvedOptions().timeZone),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [open],
+  );
+
+  const pick = (code: SupportedLanguage) => {
+    onClose();
+    pickLanguage(code);
   };
 
   return (

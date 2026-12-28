@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Zamiary sieci",
       "peopleLabel": "Osoby w Twojej sieci",
+      "peopleShortLabel": "w Twojej sieci",
       "explain": "Suma zamiarów osób z Twojej sieci do 6. uścisku dłoni. Wiadomość o potrzebie idzie falami, od najbliższych, do 6. uścisku dłoni. To punkt odniesienia, a nie obietnica: każdy sam decyduje, czy weźmie udział.",
       "weekDelta": "+{{amount}} w tym tygodniu",
       "people_few": "{{count}} osoby w Twojej sieci",
@@ -267,6 +268,7 @@
       "yours": "Ty: {{value}}",
       "simulation": "symulacja",
       "quietLabel": "Twoi znajomi, którzy jeszcze nikogo nie zaprosili",
+      "quietShortLabel": "jeszcze bez wysłanych zaproszeń",
       "quietOf": "{{quiet}} z {{total}}",
       "remind": "Przypomnij im",
       "remindAgain": "Ponownie możesz przypomnieć {{date}}",
@@ -1645,95 +1647,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Społeczność Twoich znajomych i ich znajomych",
-      "description": "Zaproś osoby, które znasz osobiście. W sieci widać, kto łączy Cię z innymi. Sami decydujecie, co robić razem, i ustalacie szczegóły bezpośrednio ze sobą."
-    },
-    "hero": {
-      "title": "Społeczność Twoich znajomych i ich znajomych",
-      "lead": "Osoby, które znają się osobiście, umawiają się bezpośrednio na wspólne działania i wspierają się w nagłych sytuacjach. Społeczność nie ma właściciela.",
-      "ctaWeb": "W przeglądarce"
-    },
-    "grow": {
-      "title": "Jak rośnie Twoja sieć",
-      "b1": {
-        "title": "Ty",
-        "text": "Wysyłasz komuś znajomemu osobisty link z zaproszeniem."
-      },
-      "b2": {
-        "title": "1. uścisk dłoni",
-        "text": "Gdy obie osoby potwierdzą, że znają się osobiście, połączenie zapisze się w sieci."
-      },
-      "b3": {
-        "title": "2. uścisk dłoni",
-        "text": "To znajomi Twoich znajomych, czyli osoby, które sami zaprosili."
-      },
-      "b4": {
-        "title": "3. uścisk dłoni",
-        "text": "To znajomi osób z drugiego uścisku dłoni, o krok dalej od Ciebie."
-      },
-      "note": "Takie liczby uzyskamy, jeśli każdy doda 50 osób, których nikt wcześniej nie dodał."
-    },
-    "together": {
-      "title": "Jak działa społeczność",
-      "b1": {
-        "title": "GoodWill Net",
-        "text": "To społeczność wszystkich osób połączonych przez Social Organizer. Opiera się na osobistych znajomościach. Nie ma właściciela ani szefa."
-      },
-      "b2": {
-        "title": "Ustalacie wszystko między sobą",
-        "text": "Już dziś możecie wspierać się w nagłych sytuacjach. Planujemy też ułatwić szukanie partnerów do wspólnych projektów."
-      },
-      "kinds": {
-        "support": "Wsparcie w potrzebie",
-        "craft": "Fachowiec z polecenia",
-        "project": "Partnerzy projektu",
-        "initiative": "Podobnie myślący"
-      },
-      "now": "Już działa",
-      "next": "W planie"
-    },
-    "need": {
-      "title": "Wzajemne wsparcie w nagłej sytuacji",
-      "b1": {
-        "title": "Zgłoś potrzebę",
-        "text": "Podaj potrzebną kwotę i dodaj link do czatu w dowolnym komunikatorze."
-      },
-      "b2": {
-        "title": "Najpierw Twoi znajomi",
-        "text": "Jeśli potrzebujesz 300 $, wiadomość otrzyma do 300 osób. Najpierw osoby z pierwszego uścisku dłoni, potem z drugiego."
-      },
-      "b3": {
-        "title": "Udział od 1 $",
-        "text": "Każda osoba widzi, kto ją z Tobą łączy, i sama decyduje, czy weźmie udział i na jaką kwotę."
-      },
-      "b4": {
-        "title": "Czat uczestników",
-        "text": "Ustalacie szczegóły na czacie, a uczestnicy przesyłają Ci pieniądze bezpośrednio, poza aplikacją."
-      }
-    },
-    "facts": {
-      "title": "Częste pytania",
-      "q1": {
-        "q": "Co mogę zrobić już teraz?",
-        "a": "Możesz potwierdzać znajomości i sprawdzać, kto łączy Cię z innymi. W nagłej sytuacji możesz zgłosić własną potrzebę lub odpowiedzieć na zgłoszenie innej osoby."
-      },
-      "q2": {
-        "q": "Czy mogę już znaleźć fachowca przez znajomych?",
-        "a": "Jeszcze nie. Chcemy, by w sieci można było znaleźć fachowca z polecenia lub osoby, które zechcą wesprzeć Twoją inicjatywę."
-      },
-      "q3": {
-        "q": "Czy pieniądze przechodzą przez aplikację?",
-        "a": "Nie. Przesyłacie sobie pieniądze bezpośrednio. Social Organizer nie przyjmuje ani nie przechowuje pieniędzy. Aplikacja jest bezpłatna i ma otwarty kod źródłowy."
-      },
-      "q4": {
-        "q": "Czy to ubezpieczenie?",
-        "a": "Nie. Nic nie płacisz z góry. Każdy sam decyduje o udziale, więc możesz otrzymać mniej, niż potrzebujesz, lub nie otrzymać nic."
-      }
-    },
-    "start": {
-      "title": "Jak dołączyć do sieci",
-      "text": "Otwórz link od znajomej osoby. Jeśli nie masz jeszcze zaproszenia, utwórz własną sieć.",
-      "qr": "Skieruj aparat na kod, by otworzyć sklep z aplikacjami"
+      "title": "Social Organizer | We are already connected",
+      "description": "A digital notebook for connecting people into a P2P mutual aid network."
     },
     "dock": {
       "label": "Szybka nawigacja",

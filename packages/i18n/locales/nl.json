@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Intenties van het netwerk",
       "peopleLabel": "Mensen in je netwerk",
+      "peopleShortLabel": "in je netwerk",
       "explain": "De som van de intenties van de mensen in je netwerk tot de 6e handdruk. Een bericht over een behoefte gaat in golven uit, eerst naar de naasten, tot de 6e handdruk. Dit is een richtgetal, geen belofte: iedereen beslist zelf over deelname.",
       "weekDelta": "+{{amount}} deze week",
       "people_one": "{{count}} persoon in je netwerk",
@@ -261,6 +262,7 @@
       "yours": "jij: {{value}}",
       "simulation": "simulatie",
       "quietLabel": "Je bekenden die nog niemand hebben uitgenodigd",
+      "quietShortLabel": "nog niemand uitgenodigd",
       "quietOf": "{{quiet}} van {{total}}",
       "remind": "Herinner ze",
       "remindAgain": "Je kunt ze opnieuw herinneren op {{date}}",
@@ -1613,95 +1615,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Een gemeenschap van bekenden en hun bekenden",
-      "description": "Nodig mensen uit die je persoonlijk kent. In het netwerk zie je via wie je met anderen verbonden bent. Je kiest zelf wat je samen doet en overlegt rechtstreeks."
-    },
-    "hero": {
-      "title": "Een gemeenschap van bekenden en hun bekenden",
-      "lead": "Mensen die elkaar persoonlijk kennen, spreken rechtstreeks af wat ze samen gaan doen en steunen elkaar in nood. De gemeenschap is van niemand.",
-      "ctaWeb": "Open in je browser"
-    },
-    "grow": {
-      "title": "Zo groeit je netwerk",
-      "b1": {
-        "title": "Jij",
-        "text": "Je stuurt een persoonlijke uitnodigingslink naar iemand die je kent."
-      },
-      "b2": {
-        "title": "1e handdruk",
-        "text": "Zodra jullie allebei bevestigen dat je elkaar persoonlijk kent, wordt de verbinding in het netwerk opgeslagen."
-      },
-      "b3": {
-        "title": "2e handdruk",
-        "text": "Dit zijn de bekenden van je bekenden, de mensen die ze zelf hebben uitgenodigd."
-      },
-      "b4": {
-        "title": "3e handdruk",
-        "text": "Dit zijn de bekenden van de mensen uit je tweede handdruk, nog een stap verder bij je vandaan."
-      },
-      "note": "Deze aantallen gelden als iedereen 50 mensen toevoegt die nog niemand anders heeft toegevoegd."
-    },
-    "together": {
-      "title": "Zo werkt de gemeenschap",
-      "b1": {
-        "title": "GoodWill Net",
-        "text": "Zo heet de gemeenschap van iedereen die via Social Organizer verbonden is. Persoonlijke contacten vormen de basis. Niemand is eigenaar of heeft de leiding."
-      },
-      "b2": {
-        "title": "Je overlegt rechtstreeks",
-        "text": "Je kunt elkaar nu al steunen in nood. Straks willen we het ook mogelijk maken om partners voor gezamenlijke projecten te vinden."
-      },
-      "kinds": {
-        "support": "Steun in nood",
-        "craft": "Aanbevolen vakmensen",
-        "project": "Projectpartners",
-        "initiative": "Gelijkgestemden"
-      },
-      "now": "Nu mogelijk",
-      "next": "Gepland"
-    },
-    "need": {
-      "title": "Elkaar steunen in nood",
-      "b1": {
-        "title": "Meld een behoefte",
-        "text": "Vul in hoeveel je nodig hebt en voeg een link toe naar een chat in een berichtenapp naar keuze."
-      },
-      "b2": {
-        "title": "Bekenden horen het eerst",
-        "text": "Als je 300 $ nodig hebt, krijgen maximaal 300 mensen bericht. Eerst de mensen uit je eerste handdruk, daarna die uit je tweede."
-      },
-      "b3": {
-        "title": "Deelname vanaf 1 $",
-        "text": "Mensen zien via wie ze met jou verbonden zijn. Iedereen beslist zelf of en voor welk bedrag die meedoet."
-      },
-      "b4": {
-        "title": "Deelnemerschat",
-        "text": "Jullie maken afspraken in de chat en de deelnemers maken het geld rechtstreeks naar je over, buiten de app om."
-      }
-    },
-    "facts": {
-      "title": "Veelgestelde vragen",
-      "q1": {
-        "q": "Wat kan ik nu al doen?",
-        "a": "Je kunt bevestigen wie je kent en zien via wie je met anderen verbonden bent. In nood kun je zelf een behoefte melden of reageren op de melding van iemand anders."
-      },
-      "q2": {
-        "q": "Kan ik al via bekenden een vakmens vinden?",
-        "a": "Nog niet. We willen dat je via het netwerk een aanbevolen vakmens kunt vinden of mensen die je initiatief willen steunen."
-      },
-      "q3": {
-        "q": "Gaat het geld via de app?",
-        "a": "Nee. Jullie maken het geld rechtstreeks naar elkaar over. Social Organizer ontvangt of bewaart geen geld. De app is gratis en de broncode is openbaar."
-      },
-      "q4": {
-        "q": "Is dit een verzekering?",
-        "a": "Nee. Je betaalt niets vooraf. Iedereen kiest zelf of die meedoet. Je kunt dus minder krijgen dan je nodig hebt of zelfs helemaal niets."
-      }
-    },
-    "start": {
-      "title": "Je aansluiten bij het netwerk",
-      "text": "Open de link van iemand die je kent. Nog geen uitnodiging? Begin dan je eigen netwerk.",
-      "qr": "Scan de code om de appwinkel op je telefoon te openen"
+      "title": "Social Organizer | We are already connected",
+      "description": "A digital notebook for connecting people into a P2P mutual aid network."
     },
     "dock": {
       "label": "Snelle navigatie",

@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Verkoston aikomukset",
       "peopleLabel": "Ihmisiä verkostossasi",
+      "peopleShortLabel": "verkostossasi",
       "explain": "Verkostosi ihmisten aikomusten summa 6. kädenpuristukseen asti. Viesti tarpeesta kulkee aaltoina, lähimmistä alkaen, 6. kädenpuristukseen asti. Tämä on suuntaa antava luku, ei lupaus: jokainen päättää itse, osallistuuko.",
       "weekDelta": "+{{amount}} tällä viikolla",
       "people_one": "{{count}} henkilö verkostossasi",
@@ -261,6 +262,7 @@
       "yours": "sinulla {{value}}",
       "simulation": "simulaatio",
       "quietLabel": "Tuttavasi, jotka eivät ole vielä kutsuneet ketään",
+      "quietShortLabel": "ei ole vielä kutsunut ketään",
       "quietOf": "{{quiet}} / {{total}}",
       "remind": "Muistuta heitä",
       "remindAgain": "Voit muistuttaa uudelleen {{date}}",
@@ -1613,95 +1615,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Tuttujesi ja heidän tuttujensa yhteisö",
-      "description": "Kutsu ihmisiä, jotka tunnet henkilökohtaisesti. Verkostosta näet, kuka yhdistää sinut muihin. Päätätte itse, mitä teette yhdessä, ja sovitte siitä suoraan."
-    },
-    "hero": {
-      "title": "Tuttujesi ja heidän tuttujensa yhteisö",
-      "lead": "Toisensa henkilökohtaisesti tuntevat ihmiset sopivat yhteisistä tekemisistä suoraan keskenään ja tukevat toisiaan hädässä. Kukaan ei omista yhteisöä.",
-      "ctaWeb": "Avaa selaimessa"
-    },
-    "grow": {
-      "title": "Näin verkostosi kasvaa",
-      "b1": {
-        "title": "Sinä",
-        "text": "Lähetät tutullesi henkilökohtaisen kutsulinkin."
-      },
-      "b2": {
-        "title": "1. kädenpuristus",
-        "text": "Kun kumpikin vahvistaa, että tunnette toisenne henkilökohtaisesti, yhteys tallentuu verkostoon."
-      },
-      "b3": {
-        "title": "2. kädenpuristus",
-        "text": "He ovat tuttujesi tuttuja, jotka tuttusi ovat itse kutsuneet."
-      },
-      "b4": {
-        "title": "3. kädenpuristus",
-        "text": "He ovat niiden ihmisten tuttuja, joihin sinulla on kaksi kädenpuristusta matkaa. Se on taas yksi askel kauemmas sinusta."
-      },
-      "note": "Luvut toteutuvat, jos jokainen lisää 50 ihmistä, joita kukaan ei ole vielä lisännyt."
-    },
-    "together": {
-      "title": "Näin yhteisö toimii",
-      "b1": {
-        "title": "GoodWill Net",
-        "text": "Tähän yhteisöön kuuluvat kaikki, joita Social Organizer yhdistää. Yhteisö perustuu henkilökohtaisiin tuttavuuksiin. Kukaan ei omista eikä johda sitä."
-      },
-      "b2": {
-        "title": "Sovitte asioista suoraan",
-        "text": "Voitte jo nyt tukea toisianne hädässä. Jatkossa haluamme tarjota mahdollisuuden etsiä kumppaneita yhteisiin hankkeisiin."
-      },
-      "kinds": {
-        "support": "Tukea hädässä",
-        "craft": "Suositeltu ammattilainen",
-        "project": "Hankekumppanit",
-        "initiative": "Samanhenkiset"
-      },
-      "now": "Jo käytössä",
-      "next": "Suunnitteilla"
-    },
-    "need": {
-      "title": "Keskinäinen tuki hätätilanteessa",
-      "b1": {
-        "title": "Ilmoita tarpeesta",
-        "text": "Kerro, paljonko tarvitset, ja lisää linkki keskusteluun missä tahansa viestisovelluksessa."
-      },
-      "b2": {
-        "title": "Tutut kuulevat ensin",
-        "text": "Jos tarvitset 300 $, viesti tavoittaa enintään 300 ihmistä. Ensin sen saavat ensimmäisen kädenpuristuksen ihmiset, sitten toisen."
-      },
-      "b3": {
-        "title": "Osallistuminen alkaen 1 $",
-        "text": "Jokainen näkee, kuka teitä yhdistää, ja päättää itse, osallistuuko ja millä summalla."
-      },
-      "b4": {
-        "title": "Osallistujien keskustelu",
-        "text": "Sovitte asioista keskustelussa, ja osallistujat siirtävät rahat suoraan sinulle sovelluksen ulkopuolella."
-      }
-    },
-    "facts": {
-      "title": "Usein kysyttyä",
-      "q1": {
-        "q": "Mitä voin tehdä jo nyt?",
-        "a": "Voit vahvistaa tuttavuuksia ja katsoa, kuka yhdistää sinut muihin. Hätätilanteessa voit ilmoittaa omasta tarpeestasi tai vastata toisen ilmoitukseen."
-      },
-      "q2": {
-        "q": "Voinko jo löytää ammattilaisen tuttujen kautta?",
-        "a": "Et vielä. Haluamme, että voit löytää verkostosta tuttujen suositteleman ammattilaisen tai ihmisiä, jotka haluavat tukea aloitettasi."
-      },
-      "q3": {
-        "q": "Kulkeeko raha sovelluksen kautta?",
-        "a": "Ei. Siirrätte rahat suoraan toisillenne. Social Organizer ei vastaanota eikä säilytä rahaa. Sovellus on ilmainen ja sen lähdekoodi on avoin."
-      },
-      "q4": {
-        "q": "Onko tämä vakuutus?",
-        "a": "Ei. Et maksa mitään etukäteen. Jokainen päättää itse, osallistuuko. Siksi saatat saada vähemmän kuin tarvitset tai jäädä kokonaan ilman."
-      }
-    },
-    "start": {
-      "title": "Näin liityt verkostoon",
-      "text": "Avaa tuttusi lähettämä linkki. Jos et ole vielä saanut kutsua, luo oma verkosto.",
-      "qr": "Avaa sovelluskauppa osoittamalla kameralla koodia"
+      "title": "Social Organizer | We are already connected",
+      "description": "A digital notebook for connecting people into a P2P mutual aid network."
     },
     "dock": {
       "label": "Pikanavigointi",

@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Ağın niyetleri",
       "peopleLabel": "Ağınızdaki kişiler",
+      "peopleShortLabel": "ağınızda",
       "explain": "Ağınızdaki kişilerin 6. tokalaşmaya kadar olan niyetlerinin toplamı. İhtiyaç bildirimi dalgalar hâlinde, en yakınlardan başlayarak 6. tokalaşmaya kadar gider. Bu bir gösterge, söz değildir: katılıp katılmamaya herkes kendisi karar verir.",
       "weekDelta": "Bu hafta +{{amount}}",
       "people_one": "Ağınızda {{count}} kişi",
@@ -261,6 +262,7 @@
       "yours": "sizde {{value}}",
       "simulation": "simülasyon",
       "quietLabel": "Henüz kimseyi davet etmeyen tanıdıklarınız",
+      "quietShortLabel": "henüz kimseyi davet etmedi",
       "quietOf": "{{quiet}} / {{total}}",
       "remind": "Onlara hatırlatın",
       "remindAgain": "{{date}} tarihinde tekrar hatırlatabilirsiniz",
@@ -1613,95 +1615,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Tanıdıklarınız ve onların tanıdıkları bir arada",
-      "description": "Şahsen tanıdığınız kişileri davet edin. Ağda sizi başkalarına kimin bağladığını görün. Birlikte ne yapacağınıza kendiniz karar verin ve doğrudan anlaşın."
-    },
-    "hero": {
-      "title": "Tanıdıklarınız ve onların tanıdıkları bir arada",
-      "lead": "Birbirini şahsen tanıyan insanlar birlikte ne yapacaklarını doğrudan konuşup kararlaştırır, acil durumlarda birbirlerine destek olur. Topluluğun sahibi yoktur.",
-      "ctaWeb": "Tarayıcıda aç"
-    },
-    "grow": {
-      "title": "Ağınız nasıl büyür?",
-      "b1": {
-        "title": "Siz",
-        "text": "Tanıdığınız birine kişisel davet bağlantınızı gönderirsiniz."
-      },
-      "b2": {
-        "title": "1. tokalaşma",
-        "text": "İkiniz de birbirinizi şahsen tanıdığınızı onaylayınca aranızdaki bağ ağa kaydedilir."
-      },
-      "b3": {
-        "title": "2. tokalaşma",
-        "text": "Bunlar tanıdıklarınızın bizzat davet ettiği kişiler, yani onların tanıdıklarıdır."
-      },
-      "b4": {
-        "title": "3. tokalaşma",
-        "text": "Bunlar ikinci tokalaşmadaki kişilerin tanıdıklarıdır. Sizden bir adım daha uzaktalar."
-      },
-      "note": "Bu sayılar, herkesin daha önce kimsenin eklemediği 50 kişiyi eklemesiyle elde edilir."
-    },
-    "together": {
-      "title": "Topluluk nasıl işler?",
-      "b1": {
-        "title": "GoodWill Net",
-        "text": "Social Organizer üzerinden birbirine bağlı herkesin oluşturduğu topluluğun adıdır. Kişisel tanışıklıklara dayanır. Sahibi de yöneticisi de yoktur."
-      },
-      "b2": {
-        "title": "Doğrudan anlaşırsınız",
-        "text": "Şimdiden acil durumlarda birbirinize destek olabilirsiniz. İleride ortak projeler için iş ortağı arama özelliğini de eklemek istiyoruz."
-      },
-      "kinds": {
-        "support": "Acil durumda destek",
-        "craft": "Tavsiye edilen usta",
-        "project": "Proje ortakları",
-        "initiative": "Benzer düşünenler"
-      },
-      "now": "Kullanımda",
-      "next": "Planda"
-    },
-    "need": {
-      "title": "Acil durumlarda karşılıklı destek",
-      "b1": {
-        "title": "İhtiyacınızı bildirin",
-        "text": "Gereken tutarı yazın ve dilediğiniz mesajlaşma uygulamasından bir sohbet bağlantısı ekleyin."
-      },
-      "b2": {
-        "title": "Önce tanıdıklarınız duyar",
-        "text": "300 $ gerekiyorsa mesaj en fazla 300 kişiye ulaşır. Önce birinci tokalaşmadakilere, ardından ikinci tokalaşmadakilere gider."
-      },
-      "b3": {
-        "title": "En az 1 $ ile katılım",
-        "text": "Herkes sizinle arasındaki ortak tanıdığı görür ve katılıp katılmayacağına kendisi karar verir. Katılanlar tutarı da kendileri belirler."
-      },
-      "b4": {
-        "title": "Katılımcı sohbeti",
-        "text": "Sohbette anlaşırsınız. Katılımcılar parayı uygulama dışında doğrudan size gönderir."
-      }
-    },
-    "facts": {
-      "title": "Sık sorulan sorular",
-      "q1": {
-        "q": "Şu anda ne yapabilirim?",
-        "a": "Tanışıklıkları onaylayabilir ve sizi başkalarına kimin bağladığını görebilirsiniz. Acil durumlarda kendi ihtiyacınızı bildirebilir veya başkasının ihtiyacına yanıt verebilirsiniz."
-      },
-      "q2": {
-        "q": "Tanıdıklarım aracılığıyla usta bulabiliyor muyum?",
-        "a": "Henüz değil. Ağ üzerinden tavsiye edilen bir usta ya da girişiminizi desteklemek isteyen kişiler bulabilmenizi istiyoruz."
-      },
-      "q3": {
-        "q": "Para uygulama üzerinden mi geçiyor?",
-        "a": "Hayır. Parayı doğrudan birbirinize gönderirsiniz. Social Organizer para kabul etmez ve saklamaz. Uygulama ücretsiz ve açık kaynaklıdır."
-      },
-      "q4": {
-        "q": "Bu bir sigorta mı?",
-        "a": "Hayır. Önceden ödeme yapmanız gerekmez. Katılıp katılmamaya herkes kendi karar verir. Bu yüzden ihtiyacınızdan daha az para gelebilir ya da hiç gelmeyebilir."
-      }
-    },
-    "start": {
-      "title": "Ağa nasıl katılabilirsiniz?",
-      "text": "Bir tanıdığınızın gönderdiği bağlantıyı açın. Henüz davet almadıysanız kendi ağınızı kurun.",
-      "qr": "Uygulama mağazasını açmak için kameranızı koda tutun"
+      "title": "Social Organizer | We are already connected",
+      "description": "A digital notebook for connecting people into a P2P mutual aid network."
     },
     "dock": {
       "label": "Hızlı gezinme",

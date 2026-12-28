@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Záměry sítě",
       "peopleLabel": "Lidé ve vaší síti",
+      "peopleShortLabel": "ve vaší síti",
       "explain": "Součet záměrů lidí ve vaší síti až do 6. podání ruky. Oznámení o potřebě putuje ve vlnách, od nejbližších až po 6. podání ruky. Je to orientační údaj, ne příslib: každý se sám rozhoduje, zda se zapojí.",
       "weekDelta": "+{{amount}} tento týden",
       "people_few": "{{count}} lidé ve vaší síti",
@@ -267,6 +268,7 @@
       "yours": "vy: {{value}}",
       "simulation": "simulace",
       "quietLabel": "Vaši známí, kteří ještě nikoho nepozvali",
+      "quietShortLabel": "zatím bez odeslaných pozvánek",
       "quietOf": "{{quiet}} z {{total}}",
       "remind": "Připomenout jim",
       "remindAgain": "Znovu připomenout můžete {{date}}",
@@ -1645,95 +1647,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Komunita vašich známých a jejich známých",
-      "description": "Pozvěte lidi, které osobně znáte. V síti uvidíte, kdo vás s ostatními spojuje. Sami se rozhodnete, co podniknete společně, a domluvíte se přímo."
-    },
-    "hero": {
-      "title": "Komunita vašich známých a jejich známých",
-      "lead": "Lidé, kteří se osobně znají, se přímo domlouvají, co spolu podniknou, a v nouzi se podporují. Komunita nemá vlastníka.",
-      "ctaWeb": "V prohlížeči"
-    },
-    "grow": {
-      "title": "Jak roste vaše síť",
-      "b1": {
-        "title": "Vy",
-        "text": "Někomu ze svých známých pošlete osobní odkaz s pozvánkou."
-      },
-      "b2": {
-        "title": "1. podání ruky",
-        "text": "Jakmile oba potvrdíte, že se osobně znáte, spojení se uloží do sítě."
-      },
-      "b3": {
-        "title": "2. podání ruky",
-        "text": "Jsou to známí vašich známých, které sami pozvali."
-      },
-      "b4": {
-        "title": "3. podání ruky",
-        "text": "Jsou to známí lidí z druhého podání ruky, o krok dál od vás."
-      },
-      "note": "Tato čísla platí, pokud každý přidá 50 lidí, které zatím nikdo nepřidal."
-    },
-    "together": {
-      "title": "Jak komunita funguje",
-      "b1": {
-        "title": "GoodWill Net",
-        "text": "Tak se jmenuje komunita všech, které propojuje Social Organizer. Stojí na osobních známostech. Nikdo ji nevlastní ani neřídí."
-      },
-      "b2": {
-        "title": "Domluvíte se přímo",
-        "text": "Už teď se můžete v nouzi podpořit. Časem chceme přidat možnost hledat partnery pro společné projekty."
-      },
-      "kinds": {
-        "support": "Podpora v nouzi",
-        "craft": "Řemeslník na doporučení",
-        "project": "Partneři pro projekt",
-        "initiative": "Podobně smýšlející"
-      },
-      "now": "Už funguje",
-      "next": "V plánu"
-    },
-    "need": {
-      "title": "Vzájemná podpora v nouzi",
-      "b1": {
-        "title": "Oznamte potřebu",
-        "text": "Uveďte, kolik potřebujete, a přidejte odkaz na chat v libovolné aplikaci pro zasílání zpráv."
-      },
-      "b2": {
-        "title": "Nejdřív vaši známí",
-        "text": "Pokud potřebujete 300 $, zprávu dostane až 300 lidí. Nejdřív ti z prvního podání ruky, pak z druhého."
-      },
-      "b3": {
-        "title": "Účast od 1 $",
-        "text": "Každý vidí, kdo vás spojuje, a sám se rozhodne, zda se zapojí a jakou částkou."
-      },
-      "b4": {
-        "title": "Chat účastníků",
-        "text": "Domluvíte se v chatu a účastníci vám pošlou peníze přímo, mimo aplikaci."
-      }
-    },
-    "facts": {
-      "title": "Časté otázky",
-      "q1": {
-        "q": "Co můžu dělat už teď?",
-        "a": "Potvrzovat známosti a dívat se, kdo vás spojuje s ostatními. V nouzi můžete oznámit vlastní potřebu nebo reagovat na potřebu někoho jiného."
-      },
-      "q2": {
-        "q": "Najdu už přes známé řemeslníka?",
-        "a": "Zatím ne. Chceme, abyste v síti mohli najít řemeslníka na doporučení nebo lidi, kteří mají chuť podpořit vaši iniciativu."
-      },
-      "q3": {
-        "q": "Procházejí peníze aplikací?",
-        "a": "Ne. Peníze si posíláte přímo. Social Organizer peníze nepřijímá ani neuchovává. Aplikace je zdarma a má otevřený zdrojový kód."
-      },
-      "q4": {
-        "q": "Je to pojištění?",
-        "a": "Ne. Předem nic neplatíte. Každý se o účasti rozhoduje sám, takže můžete dostat méně, než potřebujete, nebo vůbec nic."
-      }
-    },
-    "start": {
-      "title": "Jak se připojit k síti",
-      "text": "Otevřete odkaz od někoho, koho znáte. Pokud vás zatím nikdo nepozval, vytvořte si vlastní síť.",
-      "qr": "Namiřte fotoaparát na kód a otevře se obchod s aplikacemi"
+      "title": "Social Organizer | We are already connected",
+      "description": "A digital notebook for connecting people into a P2P mutual aid network."
     },
     "dock": {
       "label": "Rychlá navigace",

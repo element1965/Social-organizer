@@ -1,19 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { QRCodeSVG } from 'qrcode.react';
-import { RTL_LANGUAGES } from '@so/i18n/languages';
-import { FIRST, NEED_SUM, SECOND, THIRD } from '../components/home/layout';
-import { STORIES, useNetwork, type Label, type Network, type StoryId } from '../components/home/useNetwork';
+import { Closing, Project, Rules } from '../components/home/Closing';
+import { Demo } from '../components/home/Demo';
+import { Grow } from '../components/home/Grow';
+import { ChainFaces, Hero } from '../components/home/Hero';
+import { Choice } from '../components/home/parts';
+import { HOME_LANGUAGES, homeLanguage, homeWords } from '../components/home/copy';
+import { STACKED, useNetwork, type Face } from '../components/home/useNetwork';
+import { useCurrentLanguage, usePickLanguage } from '../components/profile/LanguageSheet';
 import { usePendingInvite } from '../components/site/DeviceEntry';
-import { SiteFooter } from '../components/site/SiteFooter';
-import { LanguageSelect, SiteBrand, ThemeButton, useLoginHref } from '../components/site/SiteHeader';
-import { IconGlobe } from '../components/site/icons';
-import { useDocumentTitle, useSitePhone } from '../components/site/hooks';
-import { formatIsolatedMoney } from '../components/ui2/format';
-import { useIsDark } from '../hooks/useIsDark';
+import { SiteBrand, ThemeButton, useLoginHref } from '../components/site/SiteHeader';
+import { useDocumentTitle, useMediaQuery } from '../components/site/hooks';
 import { firstTouchCampaign, recordLandingEvent } from '../lib/campaign';
-import { SITE_ORIGIN, storeLinks, useDevice } from '../lib/device';
+import { SITE_ORIGIN, storeLinks } from '../lib/device';
+import { QR_LOGO_LEVEL, qrLogo } from '../lib/qrLogo';
 import { usePrefersReducedMotion } from '../lib/scrollPlay';
 import appStoreIcon from '../components/home/icons/apple.svg?inline';
 import playIcon from '../components/home/icons/google-play-icon.svg?inline';
@@ -22,56 +24,32 @@ import '../components/site/site.css';
 import '../components/home/home.css';
 
 /**
- * Home for a guest, in six screens: what it is, how the network grows, the community it becomes, mutual support in
- * an emergency, four plain questions, and the ways in. One network is drawn behind all but the questions (components/home);
- * scrolling moves it from one step to the next. Signed-in users get the circle instead (App.tsx).
+ * Home for a guest, after the author's mockup V6: the words are his (components/home/copy), the look is ours.
+ * Night sections (the opening, the example, the way in) show one network drawn behind the page; the light ones between
+ * them follow the theme. Signed-in users get the circle instead (App.tsx).
  */
 
-const MOTION_PAUSED_KEY = 'so.landing.motionPaused';
-const QUESTIONS = [1, 2, 3, 4] as const;
-/** Each person in the example adds 50; the numbers are people at that handshake, not a running total. */
-const GROWTH = [1, FIRST, SECOND, THIRD] as const;
-/** What people do together, in the order of the example groups. Only the first works in the app today. */
-const KINDS = ['support', 'craft', 'project', 'initiative'] as const;
-/** Sums shown beside a few of those who take part. */
-const SUMS = [5, 20, 1, 50, 10, 25, 15, 3] as const;
-const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
-
-type Entry = 'web' | 'play' | 'appstore' | 'telegram';
-
-function storedPause(): boolean {
-  try {
-    return localStorage.getItem(MOTION_PAUSED_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
-
-function EntryIcon({ entry }: { entry: Entry }) {
-  if (entry === 'web') return <IconGlobe />;
-  const icon = { play: playIcon, appstore: appStoreIcon, telegram: telegramIcon }[entry];
-  return <img className={entry === 'appstore' ? 'mono' : undefined} src={icon} alt="" width={20} height={20} />;
-}
-
-const beatsOf = (id: StoryId) => Array.from({ length: STORIES[id].beats }, (_, i) => i + 1);
-
 export function LandingPage() {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.resolvedLanguage || i18n.language || 'en';
-  const rtl = RTL_LANGUAGES.includes(lang);
-  const dark = useIsDark();
+  const { t } = useTranslation();
+  const lang = homeLanguage(useCurrentLanguage());
+  const pickLanguage = usePickLanguage();
+  const words = useMemo(() => homeWords(lang), [lang]);
+  const { header, closing } = words.copy;
   const { search } = useLocation();
   const loginHref = useLoginHref();
   const invite = usePendingInvite();
   const links = storeLinks(invite, firstTouchCampaign());
-  const phone = useSitePhone();
-  const device = useDevice();
-  const primary: Entry = phone && device !== 'desktop' ? (device === 'ios' ? 'appstore' : 'play') : 'web';
+  const qr = `${SITE_ORIGIN}/get${invite ? `?invite=${encodeURIComponent(invite)}` : ''}`;
   const still = usePrefersReducedMotion();
-  const [paused, setPaused] = useState(storedPause);
+  const stacked = useMediaQuery(STACKED);
+  /** Undefined until it is known whether this browser can draw the network. */
   const [drawn, setDrawn] = useState<boolean>();
-  const nf = useMemo(() => new Intl.NumberFormat(lang), [lang]);
-  const people = useCallback((count: number) => t('circle.stats.peopleShort', { count }), [t]);
+  const [known, setKnown] = useState(50);
+  /** Where the reader is, for the header and the short ways. */
+  const [place, setPlace] = useState<'first' | 'between' | 'last'>('first');
+  /** The example is on the screen: it has buttons of its own. */
+  const [busy, setBusy] = useState(false);
+  const [back, setBack] = useState(false);
   useDocumentTitle(t('home.meta.title'), t('home.meta.description'));
 
   const viewed = useRef<string | undefined>(undefined);
@@ -82,94 +60,62 @@ export function LandingPage() {
   }, [search]);
 
   const root = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const grow = useRef<HTMLElement>(null);
-  const together = useRef<HTMLElement>(null);
-  const need = useRef<HTMLElement>(null);
-  const facts = useRef<HTMLElement>(null);
-  const start = useRef<HTMLElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const count = useRef<HTMLElement>(null);
-  const told = useRef<HTMLSpanElement>(null);
-  const labels = useRef<HTMLDivElement>(null);
-  const steps = useRef<Partial<Record<StoryId, HTMLDivElement | null>>>({});
-  const filled = useRef<Partial<Record<StoryId, string>>>({});
-  const beat = useRef(-1);
+  const faces = useRef<HTMLDivElement>(null);
 
-  /** Every drawn frame: which beat is on, and the two numbers that count with the picture. */
-  const onStory = useCallback((story: number, wave: number) => {
-    const page = root.current;
-    if (!page) return;
-    const nearest = Math.round(story);
-    if (nearest !== beat.current) {
-      beat.current = nearest;
-      page.querySelectorAll<HTMLElement>('[data-beat]').forEach((el) => el.classList.toggle('on', Number(el.dataset.beat) === nearest));
-    }
-    if (count.current && story > 0 && story < 5) {
-      const at = Math.min(3, Math.max(0, story - 1));
-      const i = Math.min(2, Math.floor(at));
-      const from = GROWTH[i]!;
-      const to = GROWTH[i + 1]!;
-      const text = nf.format(Math.round(from * Math.pow(to / from, at - i)));
-      if (count.current.textContent !== text) count.current.textContent = text;
-    }
-    if (told.current && story > 6 && story < 11) {
-      const text = people(Math.round(wave * NEED_SUM));
-      if (told.current.textContent !== text) told.current.textContent = text;
-    }
-    for (const id of Object.keys(STORIES) as StoryId[]) {
-      const { first, beats } = STORIES[id];
-      const done = Math.min(beats, Math.max(0, story - first + 1)).toFixed(3);
-      if (filled.current[id] !== done) steps.current[id]?.style.setProperty('--done', filled.current[id] = done);
-    }
-  }, [nf, people]);
-
-  const onReady = useCallback((network: Network | null) => {
-    setDrawn(!!network);
-    const box = labels.current;
-    if (!network) {
-      // The words stand on the first step of each story, as on a page without the network
-      root.current?.querySelectorAll('[data-beat]').forEach((el) => el.classList.toggle('on', !el.previousElementSibling));
-      return;
-    }
-    if (!box) return;
-    const node: Record<string, number> = { you: 0, asked: 0, near: network.chain.near, far: network.chain.far };
-    const seats = network.taking;
-    const list: Label[] = [...box.querySelectorAll<HTMLElement>('[data-label]')].map((el) => {
-      const name = el.dataset.label!;
-      const seat = Number(el.dataset.seat ?? -1);
-      return {
-        el,
-        node: name === 'kind' ? network.groups[Number(el.dataset.group)]! : seat >= 0 ? seats[Math.floor((seat * seats.length) / SUMS.length)]! : node[name]!,
-        outward: name === 'sum',
-        side: name === 'sum' || name === 'kind' ? 0 : el.classList.contains('ask') ? -1 : 1,
-        from: Number(el.dataset.from),
-        to: Number(el.dataset.to),
-      };
-    });
-    network.setLabels(list);
+  useEffect(() => {
+    let before = window.scrollY;
+    const look = () => {
+      // On a phone the short ways lie over the words, so they come only when the reader turns back.
+      const y = window.scrollY;
+      if (Math.abs(y - before) > 6) {
+        setBack(y < before);
+        before = y;
+      }
+      const demo = document.getElementById('demo')?.getBoundingClientRect();
+      setBusy(!!demo && demo.top < window.innerHeight && demo.bottom > 0);
+      const start = document.getElementById('start')?.getBoundingClientRect().top ?? Infinity;
+      setPlace(y < 40 ? 'first' : start < window.innerHeight * 0.5 ? 'last' : 'between');
+    };
+    look();
+    window.addEventListener('scroll', look, { passive: true });
+    return () => window.removeEventListener('scroll', look);
   }, []);
 
-  useNetwork({ root, canvas, stories: { grow, together, need }, facts, start, card }, { playing: !paused && !still, still, rtl, onReady, onStory });
-
-  const toggleMotion = () => setPaused((was) => {
-    try {
-      localStorage.setItem(MOTION_PAUSED_KEY, String(!was));
-    } catch {
-      // Private mode: the choice lasts for this visit.
+  /** The portraits and the numbers of the handshakes go with the network, frame by frame. */
+  const onChain = useCallback((at: readonly Face[], shown: number) => {
+    const layer = faces.current;
+    if (!layer) return;
+    const items = layer.children as HTMLCollectionOf<HTMLElement>;
+    const links = at.length - 1;
+    for (let i = 0; i < items.length; i++) {
+      const el = items[i]!;
+      const link = i >= at.length;
+      const n = link ? i - at.length : i;
+      const { x, y, scale } = at[n]!;
+      const next = at[n + 1]!;
+      // A number stands on its curved link (`bend` in network.ts), clear of the name under the upper face.
+      const t = link && next.y > y ? 0.62 : 0.4;
+      const off = 0.3 * t * (1 - t);
+      const left = link ? x + (next.x - x) * t - (next.y - y) * off : x;
+      const top = link ? y + (next.y - y) * t + (next.x - x) * off : y;
+      el.style.opacity = Math.min(1, Math.max(0, shown * (links + 1) - (link ? n + 0.6 : n))).toFixed(3);
+      el.style.transform = `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0) scale(${(link ? 1 : 0.55 + scale * 0.45).toFixed(3)})`;
     }
-    return !was;
-  });
+  }, []);
 
-  /** To the opening or straight to the way in: the page dips for a moment instead of flying through every step. */
+  const network = useNetwork({ root, scene, canvas }, { still, onReady: setDrawn, onChain });
+  const onProgress = useCallback((wave: number, part: number) => network.current?.setNeed(wave, part), [network]);
+
+  /** To the opening or straight to the way in: the page dips for a moment instead of flying through everything. */
   const leap = (event: MouseEvent<HTMLAnchorElement>) => {
-    const id = event.currentTarget.hash.slice(1);
-    const target = document.getElementById(id);
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
     if (!target || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     const page = document.documentElement;
     const land = () => {
-      window.scrollTo({ top: id === 'top' ? 0 : target.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
       target.querySelector<HTMLElement>('h1, h2')?.focus({ preventScroll: true });
       requestAnimationFrame(() => delete page.dataset.leaping);
     };
@@ -178,152 +124,77 @@ export function LandingPage() {
     else window.setTimeout(land, 190);
   };
 
-  const enter = (entry: Entry, where: 'hero' | 'start') => {
-    const names: Record<Entry, string> = {
-      web: t('home.hero.ctaWeb'),
-      play: t('landing.start.play'),
-      appstore: t('landing.start.appstore'),
-      telegram: 'Telegram',
-    };
-    const props = {
-      className: `home-btn${entry === primary ? ' primary' : ''}`,
-      onClick: () => {
-        if (where === 'hero') recordLandingEvent('hero_start', search);
-        recordLandingEvent(entry, search);
-      },
-    };
-    const content = <><EntryIcon entry={entry} /><span>{names[entry]}</span></>;
-    return entry === 'web'
-      ? <Link key={entry} to={loginHref} {...props}>{content}</Link>
-      : <a key={entry} href={links[entry]} {...ext} {...props}>{content}</a>;
-  };
-  const order = (entries: Entry[]) => [primary, ...entries.filter((entry) => entry !== primary)];
-  const title = t('home.hero.title');
-  const qr = `${SITE_ORIGIN}/get${invite ? `?invite=${encodeURIComponent(invite)}` : ''}`;
-
-  const story = (id: StoryId, ref: RefObject<HTMLElement | null>) => (
-    <section className={`home-story ${id}`} id={id} ref={ref} aria-labelledby={`home-${id}`}>
-      <div className="pin">
-        <div className="home-wrap">
-          <h2 id={`home-${id}`}>{t(`home.${id}.title`)}</h2>
-          <div className="told">
-            {id === 'grow' ? <b className="count" ref={count} aria-hidden="true">{nf.format(1)}</b> : null}
-            <ol>
-              {beatsOf(id).map((n) => (
-                <li key={n} data-beat={STORIES[id].first + n - 1} className={n === 1 ? 'on' : undefined}>
-                  <h3>{t(`home.${id}.b${n}.title`)}</h3>
-                  {id === 'grow' ? <b className="still">{nf.format(GROWTH[n - 1]!)}</b> : null}
-                  <p>{t(`home.${id}.b${n}.text`)}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="steps" ref={(el) => void (steps.current[id] = el)} aria-hidden="true">{beatsOf(id).map((n) => <i key={n} style={{ '--n': n - 1 } as CSSProperties} />)}</div>
-            {id === 'grow' ? <p className="note">{t('home.grow.note')}</p> : null}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  const stores = [
+    ['appstore', t('landing.start.appstore'), appStoreIcon],
+    ['play', t('landing.start.play'), playIcon],
+    ['telegram', 'Telegram', telegramIcon],
+  ] as const;
 
   return (
-    <div className="home scene-follows-theme" ref={root}>
-      <div className="home-scene" aria-hidden="true">
+    <div className="home" ref={root} lang={lang} dir="ltr" data-at={place} data-back={(back && !busy) || undefined}>
+      <div className="home-scene dark" ref={scene} aria-hidden="true">
         <canvas ref={canvas} />
-        {drawn === false ? <img src={`/landing/app/circle-graph-${dark ? 'dark' : 'light'}.webp`} alt="" /> : null}
-        <div className="labels" ref={labels}>
-          <span data-label="you" data-from="0.55" data-to="5.5">{t('common.you')}</span>
-          <span data-label="asked" data-from="6.6" data-to="10.6" className="ask">{formatIsolatedMoney(NEED_SUM)}</span>
-          <span data-label="asked" data-from="7.42" data-to="8.5" className="reached" ref={told}>{people(NEED_SUM)}</span>
-          <span data-label="near" data-from="8.6" data-to="9.4" className="care">{t('home.grow.b2.title')}</span>
-          <span data-label="far" data-from="8.6" data-to="9.4" className="care">{t('home.grow.b3.title')}</span>
-          {SUMS.map((sum, i) => (
-            <span key={sum} data-label="sum" data-seat={i} data-from="9.6" data-to="10.6" className="care">{formatIsolatedMoney(sum)}</span>
-          ))}
-          {KINDS.map((kind, i) => (
-            <span key={kind} data-label="kind" data-group={i} data-from="5.6" data-to="6.45" className={i ? 'kind' : 'kind works'}>
-              {t(`home.together.kinds.${kind}`)} <small>{t(i ? 'home.together.next' : 'home.together.now')}</small>
-            </span>
-          ))}
-        </div>
+        {drawn && !stacked ? <ChainFaces words={words} layer={faces} /> : null}
       </div>
 
-      <header className="home-top">
+      <header className="home-top dark">
         <div className="home-wrap">
           <SiteBrand />
+          <p>{header.tagline}</p>
           <div className="right">
-            <LanguageSelect />
+            <Choice value={lang} label={t('landing.site.language')} options={HOME_LANGUAGES.map((code) => [code, code.toUpperCase()] as const)} onPick={pickLanguage} />
             <ThemeButton />
-            <Link to={loginHref} className="home-btn small" onClick={() => recordLandingEvent('header_signin', search)}>{t('landing.site.login')}</Link>
+            <Link to={loginHref} className="home-btn small" onClick={() => recordLandingEvent('header_signin', search)}>{header.open}</Link>
           </div>
         </div>
       </header>
 
       <main id="main">
-        <section className="home-hero" id="top" aria-labelledby="home-title">
-          <div className="home-wrap">
-            <div className="words">
-              <h1 id="home-title" tabIndex={-1}>
-                {title.split(' ').map((word, i) => (
-                  <span key={i} className="word" style={{ '--n': i } as CSSProperties}><span>{word}</span>{' '}</span>
+        <Hero words={words} network={network} anchored={drawn !== false && !stacked} picture={drawn === false} />
+        <Grow words={words} known={known} onKnown={setKnown} />
+        <Demo words={words} known={known} still={still} onProgress={onProgress} />
+        <Rules words={words} />
+        <Closing
+          words={words}
+          code={stacked ? null : (
+            <div className="home-card code">
+              <QRCodeSVG value={qr} size={184} level={QR_LOGO_LEVEL} marginSize={0} imageSettings={qrLogo(184)} title={t('landing.start.qrAria')} />
+              <p>{t('landing.start.qrText')}</p>
+            </div>
+          )}
+          ways={(
+            <div className="ways">
+              <Link to={loginHref} className="home-btn primary" onClick={() => recordLandingEvent('web', search)}>{closing.open}</Link>
+              <div>
+                {stores.map(([entry, name, icon]) => (
+                  <a key={entry} className="home-btn" href={links[entry]} target="_blank" rel="noopener noreferrer" onClick={() => recordLandingEvent(entry, search)}>
+                    <img className={entry === 'appstore' ? 'mono' : undefined} src={icon} alt="" width={20} height={20} /><span>{name}</span>
+                  </a>
                 ))}
-              </h1>
-              <p className="lead">{t('home.hero.lead')}</p>
-              <div className="ways">{order(['web', 'play', 'appstore']).map((entry) => enter(entry, 'hero'))}</div>
+              </div>
             </div>
-          </div>
-        </section>
-
-        {story('grow', grow)}
-        {story('together', together)}
-        {story('need', need)}
-
-        <section className="home-facts" id="facts" ref={facts} aria-labelledby="home-facts">
-          <div className="home-wrap">
-            <h2 id="home-facts">{t('home.facts.title')}</h2>
-            <dl>
-              {QUESTIONS.map((n) => (
-                <div key={n}>
-                  <dt>{t(`home.facts.q${n}.q`)}</dt>
-                  <dd>{t(`home.facts.q${n}.a`)}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <section className="home-start" id="start" ref={start} aria-labelledby="home-start">
-          <div className="home-wrap">
-            <div className="words">
-              <h2 id="home-start" tabIndex={-1}>{t('home.start.title')}</h2>
-              <p className="lead">{t('home.start.text')}</p>
-              <div className="ways">{order(['web', 'play', 'appstore', 'telegram']).map((entry) => enter(entry, 'start'))}</div>
-            </div>
-            <div className="card" ref={card}>
-              <QRCodeSVG value={qr} level="M" marginSize={0} title={t('landing.start.qrAria')} />
-              <p>{t('home.start.qr')}</p>
-            </div>
-          </div>
-        </section>
+          )}
+        />
       </main>
+      <Project
+        words={words}
+        legal={(
+          <nav className="legal" aria-label={t('landing.site.nav')}>
+            <Link to="/privacy">{t('landing.site.privacy')}</Link>
+            <Link to="/terms">{t('landing.site.terms')}</Link>
+            <Link to="/delete-account">{t('landing.site.deleteAccount')}</Link>
+          </nav>
+        )}
+      />
 
-      <nav className="home-dock" aria-label={t('home.dock.label')}>
+      <nav className="home-dock dark" aria-label={t('home.dock.label')}>
         <a className="up" href="#top" onClick={leap} aria-label={t('home.dock.top')} title={t('home.dock.top')}>
           <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 16V4M4.8 9.2 10 4l5.2 5.2" /></svg>
         </a>
-        {still ? null : (
-          <button type="button" onClick={toggleMotion} aria-label={t(paused ? 'landing.motion.play' : 'landing.motion.pause')} title={t(paused ? 'landing.motion.play' : 'landing.motion.pause')}>
-            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
-              {paused ? <path d="M6 3.8v12.4c0 .6.7 1 1.2.7l9.4-6.2a.8.8 0 0 0 0-1.4L7.2 3.1c-.5-.3-1.2.1-1.2.7Z" /> : <path d="M5 4h3.4v12H5zM11.6 4H15v12h-3.4z" />}
-            </svg>
-          </button>
-        )}
-        <a className="qr" href="#start" onClick={leap} aria-label={t('home.dock.end')} title={t('home.dock.end')}>
-          <svg className="code" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h2v2M17 12v2.5M12 17h2M17 17h-.1" strokeLinecap="round" /></svg>
-          <svg className="down" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3v10M4.8 8 10 13.2 15.2 8M4 17h12" /></svg>
+        <a className="end" href="#start" onClick={leap} aria-label={t('home.dock.end')} title={t('home.dock.end')}>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3v10M4.8 8 10 13.2 15.2 8M4 17h12" /></svg>
         </a>
       </nav>
-
-      <div className="home-foot"><div className="home-wrap"><SiteFooter /></div></div>
     </div>
   );
 }

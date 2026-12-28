@@ -27,11 +27,14 @@ afterAll(async () => dispose?.(), 30_000);
 
 const caller = (userId: string) => appRouter.createCaller({ db, userId, ip: '127.0.0.1' });
 
-/** People and connections under a prefix; the graph and the kept reaches are dropped afterwards. */
-async function seed(prefix: string, people: string[], edges: Array<[string, string]>, deleted: string[] = []) {
+/** People (with Telegram linked, except `silent`) and connections under a prefix; the graph and the kept reaches are dropped afterwards. */
+async function seed(prefix: string, people: string[], edges: Array<[string, string]>, deleted: string[] = [], silent: string[] = []) {
   const id = (name: string) => `${prefix}-${name}`;
   await db.user.createMany({
     data: people.map((p) => ({ id: id(p), name: p, language: p.startsWith('ru') ? 'ru' : 'en', deletedAt: deleted.includes(p) ? new Date() : null })),
+  });
+  await db.platformAccount.createMany({
+    data: people.filter((p) => !silent.includes(p)).map((p) => ({ userId: id(p), platform: 'TELEGRAM' as const, platformId: `tg-${id(p)}` })),
   });
   await db.connection.createMany({ data: edges.map(([a, b]) => ({ userAId: id(a), userBId: id(b) })) });
   invalidateGraph(people.map(id));
@@ -190,6 +193,22 @@ describe('Remind them', () => {
     expect(await caller(id('me')).growth.firstHandshake()).toMatchObject({ quiet: 1, remindable: 0 });
     expect(await caller(id('me')).growth.remind()).toEqual({ status: 'nobody' });
     expect(await db.notificationDelivery.count({ where: { userId: id('me'), eventKey: REMIND_SENDER_KEY } })).toBe(0);
+  });
+
+  it('counts and reminds only people with a channel outside the app', async () => {
+    const id = await seed('silent', ['me', 'tg', 'device', 'none'], [['me', 'tg'], ['me', 'device'], ['me', 'none']], [], ['device', 'none']);
+    await db.nativePushToken.create({ data: { userId: id('device'), token: 'silent-device', platform: 'android' } });
+    expect(await caller(id('me')).growth.firstHandshake()).toMatchObject({ quiet: 3, remindable: 2 });
+    expect(await caller(id('me')).growth.remind()).toMatchObject({ status: 'sent', sent: 2 });
+    const rows = await db.notificationDelivery.findMany({ where: { eventKey: REMIND_RECIPIENT_KEY, userId: { startsWith: 'silent-' } } });
+    expect(rows.map((r) => [r.userId, r.channel]).sort()).toEqual([[id('device'), 'APP'], [id('tg'), 'TELEGRAM']]);
+  });
+
+  it('a press where nobody quiet has a channel reaches nobody and keeps the week', async () => {
+    const id = await seed('nochannel', ['me', 'none'], [['me', 'none']], [], ['none']);
+    expect(await caller(id('me')).growth.firstHandshake()).toMatchObject({ quiet: 1, remindable: 0 });
+    expect(await caller(id('me')).growth.remind()).toEqual({ status: 'nobody' });
+    expect(await db.notificationDelivery.count({ where: { userId: { startsWith: 'nochannel-' } } })).toBe(0);
   });
 
   it('does nothing without quiet people', async () => {

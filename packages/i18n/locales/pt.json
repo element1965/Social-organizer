@@ -147,6 +147,7 @@
     "stats": {
       "canHelp": "Intenções da rede",
       "peopleLabel": "Pessoas na sua rede",
+      "peopleShortLabel": "na sua rede",
       "explain": "A soma das intenções das pessoas da sua rede até o 6.º aperto de mão. A mensagem sobre uma necessidade sai em ondas, das mais próximas até o 6.º aperto de mão. É uma referência, não uma promessa: cada pessoa decide por si se vai participar.",
       "weekDelta": "+{{amount}} esta semana",
       "people_many": "{{count}} de pessoas na sua rede",
@@ -264,6 +265,7 @@
       "yours": "você: {{value}}",
       "simulation": "simulação",
       "quietLabel": "Seus conhecidos que ainda não convidaram ninguém",
+      "quietShortLabel": "ainda não convidaram ninguém",
       "quietOf": "{{quiet}} de {{total}}",
       "remind": "Lembrar essas pessoas",
       "remindAgain": "Você pode lembrar de novo em {{date}}",
@@ -1629,95 +1631,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | A comunidade dos seus conhecidos e dos deles",
-      "description": "Convide quem você conhece pessoalmente. Veja quem conecta você a outras pessoas na rede. Vocês decidem o que fazer juntos e combinam tudo diretamente."
-    },
-    "hero": {
-      "title": "A comunidade dos seus conhecidos e dos deles",
-      "lead": "Pessoas que se conhecem pessoalmente combinam entre si o que fazer juntas e se apoiam em emergências. A comunidade não tem dono.",
-      "ctaWeb": "Abrir no navegador"
-    },
-    "grow": {
-      "title": "Como sua rede cresce",
-      "b1": {
-        "title": "Você",
-        "text": "Você envia um link de convite pessoal a alguém que conhece."
-      },
-      "b2": {
-        "title": "1.º aperto de mão",
-        "text": "Quando as duas pessoas confirmam que se conhecem pessoalmente, a conexão fica registrada na rede."
-      },
-      "b3": {
-        "title": "2.º aperto de mão",
-        "text": "São os conhecidos dos seus conhecidos, as pessoas que eles mesmos convidaram."
-      },
-      "b4": {
-        "title": "3.º aperto de mão",
-        "text": "São os conhecidos das pessoas do segundo aperto de mão, um passo mais longe de você."
-      },
-      "note": "Esses números consideram que cada pessoa adiciona outras 50 que ninguém adicionou antes."
-    },
-    "together": {
-      "title": "Como funciona a comunidade",
-      "b1": {
-        "title": "GoodWill Net",
-        "text": "É a comunidade de todas as pessoas conectadas pelo Social Organizer. A base são as relações pessoais. A comunidade não tem dono nem chefe."
-      },
-      "b2": {
-        "title": "Vocês combinam diretamente",
-        "text": "Vocês já podem se apoiar em emergências. Também queremos incluir a opção de buscar parceiros para projetos em comum."
-      },
-      "kinds": {
-        "support": "Apoio em emergências",
-        "craft": "Profissional indicado",
-        "project": "Parceiros de projeto",
-        "initiative": "Pessoas afins"
-      },
-      "now": "Já disponível",
-      "next": "Previsto"
-    },
-    "need": {
-      "title": "Apoio mútuo em emergências",
-      "b1": {
-        "title": "Informe uma necessidade",
-        "text": "Diga quanto precisa e inclua um link para um chat em qualquer aplicativo de mensagens."
-      },
-      "b2": {
-        "title": "Seus conhecidos sabem antes",
-        "text": "Se você precisa de 300 $, até 300 pessoas recebem a mensagem. Primeiro as do primeiro aperto de mão, depois as do segundo."
-      },
-      "b3": {
-        "title": "Participação desde 1 $",
-        "text": "Cada pessoa vê quem faz a ligação entre vocês e decide se vai participar e com qual valor."
-      },
-      "b4": {
-        "title": "Chat dos participantes",
-        "text": "Vocês combinam os detalhes no chat e os participantes transferem o dinheiro diretamente para você, fora do aplicativo."
-      }
-    },
-    "facts": {
-      "title": "Dúvidas comuns",
-      "q1": {
-        "q": "O que já posso fazer?",
-        "a": "Confirmar quem você conhece e ver quem conecta você a outras pessoas. Em uma emergência, você pode informar uma necessidade sua ou responder à de outra pessoa."
-      },
-      "q2": {
-        "q": "Já posso encontrar um profissional por indicação de conhecidos?",
-        "a": "Ainda não. Queremos que você possa encontrar na rede um profissional por indicação ou pessoas que queiram apoiar sua iniciativa."
-      },
-      "q3": {
-        "q": "O dinheiro passa pelo aplicativo?",
-        "a": "Não. Vocês transferem o dinheiro diretamente entre si. O Social Organizer não recebe nem guarda dinheiro. O aplicativo é gratuito e tem código aberto."
-      },
-      "q4": {
-        "q": "É um seguro?",
-        "a": "Não. Você não paga nada adiantado. Cada pessoa decide se participa, então você pode receber menos do que precisa ou não receber nada."
-      }
-    },
-    "start": {
-      "title": "Como entrar na rede",
-      "text": "Abra o link de alguém que você conhece. Se ainda não recebeu um convite, crie sua própria rede.",
-      "qr": "Aponte a câmera para o código para abrir a loja de aplicativos"
+      "title": "Social Organizer | We are already connected",
+      "description": "A digital notebook for connecting people into a P2P mutual aid network."
     },
     "dock": {
       "label": "Navegação rápida",

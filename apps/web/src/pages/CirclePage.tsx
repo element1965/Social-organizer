@@ -24,14 +24,13 @@ import { CircleGraph, type CircleGraphHandle } from '../components/circle/Circle
 import { useCircleStore, type Ring } from '../components/circle/circle-store';
 import { AcquaintSheet, type AcquaintRequest } from '../components/circle/AcquaintSheet';
 import { EventFeed } from '../components/circle/EventFeed';
-import { NetStats } from '../components/circle/NetStats';
 import { GrowStrip, PathToRequestSheet } from '../components/circle/PathToRequest';
 import { PersonCard, type CardPerson } from '../components/circle/PersonCard';
 import { HandshakeRows } from '../components/circle/HandshakeRows';
 import { RingChips } from '../components/circle/RingChips';
 import { useFarRings } from '../components/circle/far-rings';
 import { StartCard } from '../components/circle/StartCard';
-import { GrowthCard } from '../components/circle/GrowthCard';
+import { ExampleCard, NetworkFiguresCard } from '../components/circle/GrowthCard';
 import { WaitingCard, type WaitingPerson } from '../components/circle/WaitingCard';
 import { JoinCard } from '../components/circle/JoinCard';
 import { firstConnectionCount } from '../components/circle/first-connection';
@@ -65,9 +64,8 @@ const GRAPH_CHIP_BOTTOM = 76;
 /** The back button's lower edge in the graph layer (0.5rem + 44 px), measured from under the status bar. */
 const GRAPH_TOP_UI = 56;
 /**
- * The handshake block is the feed's first card on the phone: the sheet is this much taller, so what comes under
- * the block (a row that waits for an answer, or the potential card's title and slider) shows without scrolling.
- * 360x740 in Russian, the longest block: the slider's lower edge sits about 30 px above the sheet's edge.
+ * The sheet is this much taller than a plain feed, so the figures card and the handshakes under it show without
+ * scrolling. 360x740 in Russian with the "Remind them" button, the tallest card: the 3rd row ends at the sheet's edge.
  */
 const HANDSHAKE_ROOM = 88;
 const LABEL_CLEARANCE = 8;
@@ -83,10 +81,10 @@ type RenderGraph = (
   covered?: boolean,
 ) => React.ReactNode;
 /**
- * The feed in three parts: what waits for an answer, the network's figures with the example, everything else. The side column
- * puts its one feed title above the first part that holds events.
+ * The feed in four parts: the network's figures, what waits for an answer, the handshakes with the example, everything
+ * else. The side column puts its one feed title above the first part that holds events.
  */
-type FeedParts = { top: React.ReactNode; growth: React.ReactNode; rest: React.ReactNode; titleFirst: boolean };
+type FeedParts = { figures: React.ReactNode; top: React.ReactNode; growth: React.ReactNode; rest: React.ReactNode; titleFirst: boolean };
 
 function useLabelExclusion(active: boolean, direction: string) {
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -541,7 +539,7 @@ export function CirclePage() {
   ), [empty, myName, waitingFor, graphAnimation, myId, people, edges, links, highlightPath, impulsePaths, hiddenRings, onNodeTap, dimmed, selectedId, phone, farRings]);
 
   // What waits for an answer (Needs to decide on, people asking to connect, renewals to confirm: the feed's
-  // "needs" section, the one that carries the waiting count) stays above the potential card; the rest goes below
+  // "needs" section, the one that carries the waiting count) stays above the handshakes; the rest goes below the example
   const needsEvents = events.filter((e) => feedGroup(e, myId) === 'needs');
   const otherEvents = events.filter((e) => feedGroup(e, myId) !== 'needs');
   const emptyBody = (
@@ -563,7 +561,9 @@ export function CirclePage() {
       <GetAppCard />
     </>
   );
-  const feedParts: FeedParts = empty ? { top: emptyBody, growth: null, rest: null, titleFirst: true } : {
+  const feedParts: FeedParts = empty ? { figures: null, top: emptyBody, growth: null, rest: null, titleFirst: true } : {
+    // Right under the graph: the network's real figures
+    figures: <NetworkFiguresCard people={peopleCount} />,
     top: (
       <>
         {net.joining ? <JoinCard joining={net.joining} onDone={net.clearJoining} /> : null}
@@ -582,11 +582,12 @@ export function CirclePage() {
         ) : null}
       </>
     ),
-    // Right under the handshakes and what waits for an answer: the network's real figures, then the example
+    // The handshakes, then the example
     growth: (
       // Its own gap to the events under it (a section heading has almost none above it)
       <div className="mb-3">
-        <GrowthCard people={phone ? peopleCount : undefined} first={counts ? counts[1] : null} />
+        <HandshakeRows counts={counts} farLabel={far.label} hiddenRings={hiddenRings} className="mb-4" />
+        <ExampleCard first={counts ? counts[1] : null} />
         {/* Not for someone already allowed to ask (authors, developers, admins): the ring and the sheet say "open" */}
         {connectionsReady && direct < ASK_MIN_DIRECT && gate.data?.allowed !== true ? <GrowStrip direct={direct} onOpen={() => setPathOpen(true)} /> : null}
       </div>
@@ -614,6 +615,7 @@ export function CirclePage() {
   };
   const feedBody = (
     <>
+      {feedParts.figures}
       {feedParts.top}
       {feedParts.growth}
       {feedParts.rest}
@@ -660,9 +662,7 @@ export function CirclePage() {
         graphRef={graphRef}
         empty={empty}
         counts={counts}
-        farLabel={far.label}
         hiddenRings={hiddenRings}
-        stats={<NetStats variant="card" people={peopleCount} />}
         newCount={events.filter((e) => e.hot).length}
         feed={feedParts}
         person={cardPerson ? <PersonCard person={cardPerson} variant="column" onClose={closeCard} step={step} /> : null}
@@ -678,9 +678,7 @@ export function CirclePage() {
       graphRef={graphRef}
       empty={empty}
       counts={counts}
-      farLabel={far.label}
       hiddenRings={hiddenRings}
-      stats={<NetStats variant="header" people={peopleCount} />}
       feed={feedBody}
       hint={hint}
       person={cardPerson ? <PersonCard person={cardPerson} variant="floating" onClose={closeCard} step={step} /> : null}
@@ -707,9 +705,7 @@ type PhoneProps = {
   graphRef: React.RefObject<CircleGraphHandle | null>;
   empty: boolean;
   counts: Record<Ring, number> | null;
-  farLabel: string | undefined;
   hiddenRings: Ring[];
-  stats: React.ReactNode;
   feed: React.ReactNode;
   hint: boolean;
   person: React.ReactNode;
@@ -725,9 +721,7 @@ function PhoneCircle({
   graphRef,
   empty,
   counts,
-  farLabel,
   hiddenRings,
-  stats,
   feed,
   hint,
   person,
@@ -960,19 +954,18 @@ function PhoneCircle({
         />
       </div>
 
-      {/* Header: the mark without the app's name (Telegram writes it right above) and the number of people; fades out when the graph opens. */}
+      {/* A shade under the status bar, so the clock stays readable over the graph; fades out when the graph opens.
+          No mark here: it stands in the centre of the graph. */}
       <div
         ref={headerRef}
         inert={!feedLayer}
         className={cn(
-          'pointer-events-none absolute inset-x-0 top-0 z-10 circle-header-scrim circle-app-header flex items-center gap-3 px-5 pb-[var(--circle-header-fade)] pt-[calc(0.5rem+var(--sa-top))]',
+          'pointer-events-none absolute inset-x-0 top-0 z-10 circle-header-scrim circle-app-header pb-[var(--circle-header-fade)] pt-[var(--sa-top)]',
           ease,
           feedLayer ? 'opacity-100' : '-translate-y-4 opacity-0',
         )}
       >
-        <BrandMark size={36} />
         <span className="sr-only">{t('common.appName')}</span>
-        <div className={cn('min-w-0 flex-1', feedLayer && 'pointer-events-auto')}>{stats}</div>
       </div>
 
       {/* Back to the feed (graph and person layers). */}
@@ -1097,7 +1090,6 @@ function PhoneCircle({
         </div>
         <div ref={scrollRef} className={cn('min-h-0 flex-1 overscroll-contain px-4 pb-4', feedFits ? 'overflow-y-hidden' : 'overflow-y-auto')}>
           <div ref={feedRef} className="flow-root">
-            {empty ? null : <HandshakeRows counts={counts} farLabel={farLabel} hiddenRings={hiddenRings} className="mb-4" />}
             {feed}
           </div>
         </div>
@@ -1173,16 +1165,14 @@ type DesktopProps = {
   graphRef: React.RefObject<CircleGraphHandle | null>;
   empty: boolean;
   counts: Record<Ring, number> | null;
-  farLabel: string | undefined;
   hiddenRings: Ring[];
-  stats: React.ReactNode;
   newCount: number;
   feed: FeedParts;
   person: React.ReactNode;
   sheets: React.ReactNode;
 };
 
-function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel, hiddenRings, stats, newCount, feed, person, sheets }: DesktopProps) {
+function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, hiddenRings, newCount, feed, person, sheets }: DesktopProps) {
   const { t, i18n } = useTranslation();
   const [sceneRef, toolbarRef, exclusions] = useLabelExclusion(!empty, i18n.dir());
   // Expanded: the scene takes the whole width and the feed column steps aside (the desktop "open the graph").
@@ -1273,11 +1263,10 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, farLabel
         >
           {person ?? (
             <>
-              {stats}
-              {empty ? null : <HandshakeRows counts={counts} farLabel={farLabel} hiddenRings={hiddenRings} className="mt-5" />}
-              {/* The phone's order: what waits for an answer, the potential, the rest. The one feed title stands
-                  above the first part that holds events. */}
-              {feed.titleFirst ? feedTitle : <div className="mt-5" />}
+              {/* The phone's order: the figures, what waits for an answer, the handshakes and the example, the rest.
+                  The one feed title stands above the first part that holds events. */}
+              {feed.figures}
+              {feed.titleFirst ? feedTitle : null}
               {feed.top}
               {feed.growth}
               {feed.titleFirst ? null : feedTitle}
