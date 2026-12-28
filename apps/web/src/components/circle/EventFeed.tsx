@@ -225,7 +225,7 @@ export function EventFeed({ myId, events, waitingCount, loading, onOpen, onDismi
                       icon={ICONS[event.kind]}
                       title={event.title}
                       subtitle={event.subtitle}
-                      wrapSubtitle={event.kind === 'accepted'}
+                      wrapSubtitle
                       note={event.note}
                       amount={event.amount}
                       hot={event.hot}

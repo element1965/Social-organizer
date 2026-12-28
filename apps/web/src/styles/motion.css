@@ -120,6 +120,8 @@
 /* Height-and-fade collapse for things that leave the flow (a dismissed card, a removed row). */
 .so-collapse {
   display: grid;
+  /* Not wider than the list: a long line in the row is cut or wrapped, it does not push the row off the screen */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr;
   opacity: 1;
   transition: grid-template-rows 240ms var(--so-ease), opacity 180ms var(--so-ease);
