@@ -1,19 +1,13 @@
-import { Fragment, type ReactNode } from 'react';
-import type { SupportedLanguage } from '@so/i18n/languages';
-import { en, type HomeCopy, type Plural } from './en';
-import { ru } from './ru';
-
-/**
- * The home page speaks the languages its words have been approved in; everyone else reads English. It is apart from the
- * app's 28 locale files, so a language is added here by adding its file.
- */
-const COPIES = { en, ru } satisfies Partial<Record<SupportedLanguage, HomeCopy>>;
-export type HomeLanguage = keyof typeof COPIES;
-export const HOME_LANGUAGES = Object.keys(COPIES) as HomeLanguage[];
-export const homeLanguage = (code: string): HomeLanguage => (code in COPIES ? (code as HomeLanguage) : 'en');
+import { Fragment, use, useDeferredValue, useMemo, type ReactNode } from 'react';
+import { RTL_LANGUAGES, type SupportedLanguage } from '@so/i18n/languages';
+import type { HomeCopy, Plural } from './en';
+import { homeCopyNow, loadHomeCopy, type LoadedCopy } from './load';
 
 export interface Words {
-  lang: HomeLanguage;
+  lang: SupportedLanguage;
+  dir: 'ltr' | 'rtl';
+  /** Between two parts of one heading: Chinese, Japanese and Thai do not part words with spaces. */
+  gap: '' | ' ';
   copy: HomeCopy;
   number: (value: number) => string;
   /** "$1,000" in English, "1 000 $" in the others, as in the app. */
@@ -21,18 +15,30 @@ export interface Words {
   plural: (forms: Plural, count: number) => string;
 }
 
-export function homeWords(lang: HomeLanguage): Words {
-  const nf = new Intl.NumberFormat(lang === 'en' ? 'en-US' : lang);
+function homeWords({ lang, copy }: LoadedCopy): Words {
+  const english = lang === 'en';
+  const rtl = RTL_LANGUAGES.includes(lang);
   const rules = new Intl.PluralRules(lang);
-  // Russian leaves four digits ungrouped; sums and counts change under the reader's eyes here and should keep their shape.
-  const number = (value: number) => (lang === 'en' ? nf.format(value) : String(value).replace(/\B(?=(\d{3})+$)/g, '\u00a0'));
+  // Many languages leave four digits ungrouped; sums and counts change under the reader's eyes here and should keep their shape.
+  const number = (value: number) => String(value).replace(/\B(?=(\d{3})+$)/g, english ? ',' : '\u00a0');
+  // Between Arabic or Hebrew words a sum would be read as "$ 000 1" without its own direction.
+  const money = (value: number) => (english ? `$${number(value)}` : rtl ? `\u2066${number(value)}\u00a0$\u2069` : `${number(value)}\u00a0$`);
   return {
     lang,
-    copy: COPIES[lang],
+    dir: rtl ? 'rtl' : 'ltr',
+    gap: ['zh', 'ja', 'th'].includes(lang) ? '' : ' ',
+    copy,
     number,
-    money: (value) => (lang === 'en' ? `$${number(value)}` : `${number(value)}\u00a0$`),
+    money,
     plural: (forms, count) => fill(forms[rules.select(count)] ?? forms.other, { count: number(count) }),
   };
+}
+
+/** The page's words. While another language is on its way the page stays in the one it has. */
+export function useHomeWords(current: SupportedLanguage): Words {
+  const lang = useDeferredValue(current);
+  const loaded = homeCopyNow(lang) ?? use(loadHomeCopy(lang));
+  return useMemo(() => homeWords(loaded), [loaded]);
 }
 
 /** Puts values in place of `{name}`. */

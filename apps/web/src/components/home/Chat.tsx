@@ -4,7 +4,11 @@ import { fill, type Words } from './copy';
 import type { Line } from './copy/en';
 
 /** How long a message stands before the next one: the time to read it (the mockup's own rhythm). */
-const wait = (shown: number, text: string) => (shown < 7 ? Math.max(1650, text.length * 32) : Math.max(2400, text.length * 43));
+const wait = (shown: number, text: string) => {
+  // A Chinese, Japanese or Korean character says as much as two or three letters.
+  const length = text.length + (text.match(/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/g)?.length ?? 0) * 1.5;
+  return shown < 7 ? Math.max(1650, length * 32) : Math.max(2400, length * 43);
+};
 
 /** The example's group chat: the messages come in one by one. `mine`: the reader is the one with the need. */
 export function Chat({ words, kind, mine, people, title, still, onClose }: {
@@ -69,7 +73,7 @@ export function Chat({ words, kind, mine, people, title, still, onClose }: {
         <div className="pinned">
           <b>{chat.pinned} · {name('David')}</b>
           <p>{chat.thanks}</p>
-          <p className="ways"><span>Visa · •••• 4821</span><span>USDT (TRC20) · TX7…9kP</span></p>
+          <p className="ways"><bdi dir="ltr">Visa · •••• 4821</bdi><bdi dir="ltr">USDT (TRC20) · TX7…9kP</bdi></p>
         </div>
         <div className="feed" ref={feed} role="log" tabIndex={0} aria-label={chat.feed} onScroll={onScroll}>
           {lines.slice(0, shown).map(([who, text], i) => (

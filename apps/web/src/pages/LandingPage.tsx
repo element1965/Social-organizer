@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { QRCodeSVG } from 'qrcode.react';
@@ -6,12 +6,12 @@ import { Closing, Project, Rules } from '../components/home/Closing';
 import { Demo } from '../components/home/Demo';
 import { Grow } from '../components/home/Grow';
 import { ChainFaces, Hero } from '../components/home/Hero';
-import { Choice } from '../components/home/parts';
-import { HOME_LANGUAGES, homeLanguage, homeWords } from '../components/home/copy';
+import { useHomeWords } from '../components/home/copy';
+import { loadHomeCopy } from '../components/home/copy/load';
 import { STACKED, useNetwork, type Face } from '../components/home/useNetwork';
-import { useCurrentLanguage, usePickLanguage } from '../components/profile/LanguageSheet';
+import { useCurrentLanguage } from '../components/profile/LanguageSheet';
 import { usePendingInvite } from '../components/site/DeviceEntry';
-import { SiteBrand, ThemeButton, useLoginHref } from '../components/site/SiteHeader';
+import { LanguageSelect, SiteBrand, ThemeButton, useLoginHref } from '../components/site/SiteHeader';
 import { useDocumentTitle, useMediaQuery } from '../components/site/hooks';
 import { firstTouchCampaign, recordLandingEvent } from '../lib/campaign';
 import { SITE_ORIGIN, storeLinks } from '../lib/device';
@@ -30,10 +30,8 @@ import '../components/home/home.css';
  */
 
 export function LandingPage() {
-  const { t } = useTranslation();
-  const lang = homeLanguage(useCurrentLanguage());
-  const pickLanguage = usePickLanguage();
-  const words = useMemo(() => homeWords(lang), [lang]);
+  const { t, i18n } = useTranslation();
+  const words = useHomeWords(useCurrentLanguage());
   const { header, closing } = words.copy;
   const { search } = useLocation();
   const loginHref = useLoginHref();
@@ -46,6 +44,13 @@ export function LandingPage() {
   const [drawn, setDrawn] = useState<boolean>();
   const [known, setKnown] = useState(50);
   useDocumentTitle(t('home.meta.title'), t('home.meta.description'));
+
+  // The page's words set off together with the app's, not after them.
+  useEffect(() => {
+    const ask = (code: string) => void loadHomeCopy(code).catch(() => undefined);
+    i18n.on('languageChanging', ask);
+    return () => i18n.off('languageChanging', ask);
+  }, [i18n]);
 
   const viewed = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -132,7 +137,7 @@ export function LandingPage() {
   ] as const;
 
   return (
-    <div className="home" ref={root} lang={lang} dir="ltr" data-at="first">
+    <div className="home" ref={root} lang={words.lang} dir={words.dir} data-at="first">
       <div className="home-scene dark" aria-hidden="true" />
       <div className="home-net dark" ref={layer} aria-hidden="true">
         <canvas ref={canvas} />
@@ -144,7 +149,7 @@ export function LandingPage() {
           <SiteBrand />
           <p>{header.tagline}</p>
           <div className="right">
-            <Choice value={lang} label={t('landing.site.language')} options={HOME_LANGUAGES.map((code) => [code, code.toUpperCase()] as const)} onPick={pickLanguage} />
+            <LanguageSelect />
             <ThemeButton />
             <Link to={loginHref} className="home-btn small" onClick={() => recordLandingEvent('header_signin', search)}>{header.open}</Link>
           </div>

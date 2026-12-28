@@ -1599,8 +1599,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | We are already connected",
-      "description": "A digital notebook for connecting people into a P2P mutual aid network."
+      "title": "Social Organizer | เราเชื่อมโยงกันอยู่แล้ว",
+      "description": "สมุดบันทึกดิจิทัลที่เชื่อมผู้คนเข้าด้วยกันเป็นเครือข่ายช่วยเหลือกันแบบ P2P"
     },
     "dock": {
       "label": "เมนูลัด",

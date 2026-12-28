@@ -102,6 +102,9 @@ i18n.on('languageChanged', applyDirection);
 
 const firstLanguage = detectLanguage();
 
+/** The language on screen, or the one the start is loading. */
+export const languageInUse = () => i18n.language || firstLanguage;
+
 /** Loads English under the current language (lib/englishFallback.ts). The start does it once the first screen is up. */
 export const loadEnglishFallback = englishFallback(i18n, () => localeLoaders.en!());
 

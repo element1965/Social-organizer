@@ -46,7 +46,7 @@ export function Hero({ words, network, anchored, picture }: {
     <section className="home-night home-hero dark" id="top" data-scene="hero" aria-labelledby="home-title">
       <div className="home-wrap">
         <div className="opening" data-words>
-          <h1 id="home-title" tabIndex={-1}>{hero.title} <em>{hero.titleAccent}</em></h1>
+          <h1 id="home-title" tabIndex={-1}>{hero.title}{words.gap}<em>{hero.titleAccent}</em></h1>
           <p className="lead">{hero.scale} <Out href="https://arxiv.org/abs/1111.4570">{hero.proof}</Out></p>
         </div>
         <figure>

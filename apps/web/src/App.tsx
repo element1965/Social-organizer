@@ -22,7 +22,8 @@ import { HomeGate, OfflineRouteBoundary, PeopleGate, PersonGate, screenKey } fro
 import { isOffline, onRecovery } from './lib/connectivity';
 import { authLinkUsed, markAuthLinkUsed } from './lib/usedAuthLinks';
 import { ActionErrorHost } from './components/errors/ActionErrorHost';
-import { applyLinkLanguage } from './lib/i18n';
+import { applyLinkLanguage, languageInUse } from './lib/i18n';
+import { loadHomeCopy } from './components/home/copy/load';
 import { rememberCampaign } from './lib/campaign';
 import { firstScreen } from './lib/firstScreen';
 import { preparedLazy } from './lib/preparedLazy';
@@ -161,7 +162,11 @@ function ShakeWhenIdle() {
   return Shake ? <Shake /> : null;
 }
 
-const LandingPage = lazyPage(() => import('./pages/LandingPage'), 'LandingPage');
+// Its words come beside its code, in the reader's language only
+const LandingPage = lazyPage(
+  () => Promise.all([import('./pages/LandingPage'), loadHomeCopy(languageInUse())]).then(([page]) => page),
+  'LandingPage',
+);
 const AppShell = lazyPage(() => import('./components/ui2/AppShell'), 'AppShell');
 const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'), 'NotFoundPage');
 const CirclePage = lazyPage(() => import('./pages/CirclePage'), 'CirclePage');

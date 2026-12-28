@@ -71,7 +71,10 @@
           }
         } else if (path === '/' && !query.get('invite')) {
           if (!read('accessToken')) {
-            if (!native && location.hash.indexOf('tgWebApp') === -1) preload(files.landing);
+            if (!native && location.hash.indexOf('tgWebApp') === -1) {
+              preload(files.landing);
+              if (files.words && files.words[lang]) preload([files.words[lang]]);
+            }
           } else if (!read('pendingInviteToken')) {
             preload(files.app);
           }

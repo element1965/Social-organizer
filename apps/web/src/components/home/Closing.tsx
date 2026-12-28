@@ -49,7 +49,7 @@ export function Closing({ words, ways, code }: { words: Words; ways: ReactNode; 
     <div className="home-night home-closing dark" data-scene="start" id="start">
       <section className="home-wrap way-in" aria-labelledby="home-start">
         <div data-words>
-          <h2 id="home-start" tabIndex={-1}>{closing.title} <em>{closing.titleAccent}</em></h2>
+          <h2 id="home-start" tabIndex={-1}>{closing.title}{words.gap}<em>{closing.titleAccent}</em></h2>
           {ways}
         </div>
         <div className="stage" data-stage>{code}</div>
@@ -59,7 +59,7 @@ export function Closing({ words, ways, code }: { words: Words; ways: ReactNode; 
         <ul>
           {china.facts.map(({ value, text }, i) => (
             <li key={value}>
-              <b>{value}</b> {text}
+              <b><bdi dir={/\p{L}/u.test(value) ? undefined : 'ltr'}>{value}</bdi></b> {text}
               {i ? null : <> <Out href="https://www.caixinglobal.com/2022-01-15/in-depth-how-chinas-health-care-mutual-aid-industry-folded-in-just-three-years-101830427.html">{china.proof}</Out></>}
             </li>
           ))}

@@ -11,8 +11,10 @@ const PARTS = {
   invite: ['/src/pages/InvitePage.tsx'],
 };
 const LOCALE = /\/packages\/i18n\/locales\/([a-z-]+)\.json$/;
+/** The landing's own words, a file per language (components/home/copy/load.ts). */
+const WORDS = /\/src\/components\/home\/copy\/([a-z]{2})\.ts$/;
 
-type StartFiles = Record<keyof typeof PARTS, string[]> & { locales: Record<string, string> };
+type StartFiles = Record<keyof typeof PARTS, string[]> & { locales: Record<string, string>; words: Record<string, string> };
 
 /**
  * Tells index.html which hashed files a direct visit needs, so its first script can ask for them together with the
@@ -96,17 +98,21 @@ function collect(bundle: Rollup.OutputBundle): StartFiles {
     return [...closure(roots)].filter((name) => !entry.has(name)).map(bare);
   };
 
-  const locales: Record<string, string> = {};
-  for (const chunk of chunks) {
-    const code = LOCALE.exec(chunk.facadeModuleId?.replaceAll('\\', '/') ?? '')?.[1];
-    if (code) locales[code] = bare(chunk.fileName);
-  }
-  if (!locales.en) throw new Error(`No chunk for the English locale. ${HOW_TO_FIX}`);
+  const byLanguage = (pattern: RegExp) => {
+    const files: Record<string, string> = {};
+    for (const chunk of chunks) {
+      const code = pattern.exec(chunk.facadeModuleId?.replaceAll('\\', '/') ?? '')?.[1];
+      if (code) files[code] = bare(chunk.fileName);
+    }
+    if (!files.en) throw new Error(`No English chunk for ${pattern}. ${HOW_TO_FIX}`);
+    return files;
+  };
 
   return {
     app: part(PARTS.app),
     landing: part(PARTS.landing),
     invite: part(PARTS.invite),
-    locales,
+    locales: byLanguage(LOCALE),
+    words: byLanguage(WORDS),
   };
 }
