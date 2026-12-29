@@ -15,7 +15,7 @@ export const tr: HomeCopy = {
     security: 'Karşılıklı güvencedir',
     securityProofLabel: 'Kanıt — Çin’de yardımlaşma',
     latent: 'Organizer, herkesin ilk tokalaşma listesini tek bir ağda birleştirerek bu görünmeyen bağlantılardan yararlanmanıza yardımcı olur.',
-    limit: 'Ağın ne kadar etkili olacağı, her katılımcının ilk tokalaşma listesinde kaç kişi olduğuna bağlıdır. Herkesin <b>en fazla 150 onaylı doğrudan bağlantısı olabilir.</b>',
+    limit: 'Ağın ne kadar etkili olacağı, her katılımcının ilk tokalaşma listesinde kaç kişi olduğuna bağlıdır. Hesaplamada <b>kişi başına 150 onaylı doğrudan bağlantıyı</b> referans alıyoruz. Bağlantı sayısı sınırsızdır.',
     dunbar: 'Neden 150? — Dunbar sayısı',
     network: 'Dört tokalaşmadan oluşan bir yolun vurgulandığı, dönen üç boyutlu ağ',
     chain: ['Siz', 'Arkadaşınız', 'Onun arkadaşı', 'Onun arkadaşı', 'Onun arkadaşı'],
@@ -24,7 +24,7 @@ export const tr: HomeCopy = {
   grow: {
     title: 'Nasıl çalışır?',
     steps: [
-      'Şahsen tanıdığınız <b>en fazla 150 kişiyi</b> davet edin. Hem siz hem de davet ettiğiniz her kişi birbirinizi tanıdığınızı onaylarsınız. Böylece ilk tokalaşma listenize yabancılar girmez.',
+      'Şahsen tanıdığınız <b>kişileri</b> davet edin. Hem siz hem de davet ettiğiniz her kişi birbirinizi tanıdığınızı onaylarsınız. Böylece ilk tokalaşma listenize yabancılar girmez.',
       'Onlardan da aynı şeyi yapmalarını isteyin.',
       'Böylece ağınız oluşur ve başkalarının da harekete geçmesiyle büyür.',
     ],

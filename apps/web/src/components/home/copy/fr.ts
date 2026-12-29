@@ -15,7 +15,7 @@ export const fr: HomeCopy = {
     security: 'une sécurité mutuelle',
     securityProofLabel: 'La preuve : l’entraide en Chine',
     latent: 'Organizer aide à activer ces liens latents en réunissant en un seul réseau les listes de première poignée de main de chacun.',
-    limit: 'L’efficacité du réseau dépend du nombre de personnes qui figurent sur la liste de première poignée de main de chaque participant : <b>jusqu’à 150 liens directs confirmés par personne.</b>',
+    limit: 'L’efficacité du réseau dépend du nombre de personnes qui figurent sur la liste de première poignée de main de chaque participant. Pour le calcul, nous prenons comme repère <b>150 liens directs confirmés par personne</b>. Le nombre de liens est illimité.',
     dunbar: 'Pourquoi 150 ? Le nombre de Dunbar',
     network: 'Réseau 3D en rotation où un chemin de quatre poignées de main est mis en évidence',
     chain: ['Vous', 'Une amie à vous', 'Un de ses amis', 'Une de ses amies', 'Un de ses amis'],
@@ -24,7 +24,7 @@ export const fr: HomeCopy = {
   grow: {
     title: 'Comment ça marche',
     steps: [
-      'Invitez <b>jusqu’à 150 personnes</b> que vous connaissez personnellement. Ainsi, chacun confirme le lien de son côté et aucun inconnu ne figure sur votre liste de première poignée de main.',
+      'Invitez <b>les personnes</b> que vous connaissez personnellement. Ainsi, chacun confirme le lien de son côté et aucun inconnu ne figure sur votre liste de première poignée de main.',
       'Invitez-les à faire de même.',
       'Votre réseau se formera et grandira grâce à l’activité des autres.',
     ],

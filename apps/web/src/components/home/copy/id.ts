@@ -15,7 +15,7 @@ export const id: HomeCopy = {
     security: 'saling melindungi',
     securityProofLabel: 'Bukti dari praktik saling membantu di Tiongkok',
     latent: 'Organizer menyatukan daftar jabat tangan ke-1 setiap orang menjadi satu jaringan agar hubungan yang selama ini tak terlihat bisa dimanfaatkan.',
-    limit: 'Seberapa efektif jaringan ini bergantung pada jumlah orang dalam daftar jabat tangan ke-1 masing-masing peserta. <b>Setiap orang bisa mengonfirmasi hingga 150 hubungan langsung.</b>',
+    limit: 'Seberapa efektif jaringan ini bergantung pada jumlah orang dalam daftar jabat tangan ke-1 masing-masing peserta. Kami menggunakan <b>150 hubungan langsung yang dikonfirmasi per orang</b> sebagai acuan dalam perhitungan. Jumlah hubungan tidak dibatasi.',
     dunbar: 'Mengapa 150? — Angka Dunbar',
     network: 'Jaringan 3D yang berputar dengan sorotan pada jalur sepanjang 4 jabat tangan',
     chain: ['Anda', 'Teman Anda', 'Temannya', 'Temannya', 'Temannya'],
@@ -24,7 +24,7 @@ export const id: HomeCopy = {
   grow: {
     title: 'Cara kerja',
     steps: [
-      'Undang <b>hingga 150 orang</b> yang Anda kenal secara pribadi agar Anda dan mereka bisa saling mengonfirmasi koneksi. Dengan begitu, orang asing tidak masuk ke daftar jabat tangan ke-1 Anda.',
+      'Undang <b>orang-orang</b> yang Anda kenal secara pribadi agar Anda dan mereka bisa saling mengonfirmasi koneksi. Dengan begitu, orang asing tidak masuk ke daftar jabat tangan ke-1 Anda.',
       'Ajak mereka melakukan hal yang sama.',
       'Saat orang lain ikut melakukannya, jaringan Anda mulai terbentuk dan berkembang.',
     ],

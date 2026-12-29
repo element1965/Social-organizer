@@ -15,7 +15,7 @@ export const da: HomeCopy = {
     security: 'gensidig tryghed',
     securityProofLabel: 'Dokumentation – gensidig hjælp i Kina',
     latent: 'Organizer hjælper med at bruge de forbindelser, vi har uden at vide det, ved at samle alles lister over første håndtryk i ét netværk.',
-    limit: 'Hvor godt netværket fungerer, afhænger af, hvor mange hver deltager har på sin liste over første håndtryk – <b>op til 150 bekræftede direkte forbindelser pr. person.</b>',
+    limit: 'Hvor godt netværket fungerer, afhænger af, hvor mange hver deltager har på sin liste over første håndtryk. I beregningen tager vi udgangspunkt i <b>150 bekræftede direkte forbindelser pr. person</b>. Der er ingen grænse for antallet af forbindelser.',
     dunbar: 'Hvorfor 150? – Dunbars tal',
     network: 'Roterende 3D-netværk med en fremhævet vej gennem fire håndtryk',
     chain: ['Dig', 'Din veninde', 'Hendes ven', 'Hans veninde', 'Hendes ven'],
@@ -24,7 +24,7 @@ export const da: HomeCopy = {
   grow: {
     title: 'Sådan fungerer det',
     steps: [
-      'Invitér <b>op til 150 personer</b>, du kender personligt. Du og hver af dem bekræfter, at I kender hinanden. Så kommer der ingen fremmede på din liste over første håndtryk.',
+      'Invitér <b>mennesker</b>, du kender personligt. Du og hver af dem bekræfter, at I kender hinanden. Så kommer der ingen fremmede på din liste over første håndtryk.',
       'Bed dem om at gøre det samme.',
       'Dit netværk tager form og vokser, når andre er aktive.',
     ],

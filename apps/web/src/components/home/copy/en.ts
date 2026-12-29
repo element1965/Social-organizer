@@ -1,5 +1,6 @@
 /**
  * The home page's words, taken over word for word from the author's approved mockup (V6, 28 December 2026).
+ * The owner changed two of them on 29 December: 150 is a reference point, never "up to 150" (`hero.limit`, `grow.steps`).
  * Do not rewrite, shorten or "improve" them: only spelling may be corrected. `<b>` marks emphasis, `{name}` a value.
  */
 export const en = {
@@ -16,7 +17,7 @@ export const en = {
     security: 'Mutual security',
     securityProofLabel: 'Proof — mutual aid in China',
     latent: 'The Organizer helps activate this latent connectivity by combining everyone’s first-handshake lists into one network.',
-    limit: 'The effectiveness of the network depends on the number of people on each participant’s first-handshake list — <b>up to 150 confirmed direct connections per person.</b>',
+    limit: 'The effectiveness of the network depends on the number of people on each participant’s first-handshake list. We use <b>150 confirmed direct connections per person</b> as a reference point for the calculation. There’s no limit on the number of connections.',
     dunbar: 'Why 150? — Dunbar’s number',
     network: 'Rotating 3D network with a highlighted path of four handshakes',
     chain: ['You', 'Your friend', 'Their friend', 'Their friend', 'Their friend'],
@@ -25,7 +26,7 @@ export const en = {
   grow: {
     title: 'How it works',
     steps: [
-      'Invite <b>up to 150 people</b> you know personally to mutually confirm your connections and keep strangers off your first-handshake list.',
+      'Invite <b>people</b> you know personally to mutually confirm your connections and keep strangers off your first-handshake list.',
       'Invite them to do the same.',
       'Your network will appear and grow through the activity of others.',
     ],

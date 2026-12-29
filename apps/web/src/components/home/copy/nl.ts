@@ -15,7 +15,7 @@ export const nl: HomeCopy = {
     security: 'onderlinge zekerheid',
     securityProofLabel: 'Bewijs – onderlinge hulp in China',
     latent: 'De Organizer helpt om deze verborgen verbindingen te benutten. Daarvoor brengt de Organizer ieders lijst van de eerste handdruk samen in één netwerk.',
-    limit: 'Hoe goed het netwerk werkt, hangt af van het aantal mensen dat bij elke deelnemer op de lijst van de eerste handdruk staat – <b>tot 150 bevestigde directe verbindingen per persoon.</b>',
+    limit: 'Hoe goed het netwerk werkt, hangt af van het aantal mensen dat bij elke deelnemer op de lijst van de eerste handdruk staat. Voor de berekening gaan we uit van <b>150 bevestigde directe verbindingen per persoon</b>. Het aantal verbindingen is onbeperkt.',
     dunbar: 'Waarom 150? Het getal van Dunbar',
     network: 'Draaiend 3D-netwerk waarin een route van vier handdrukken oplicht',
     chain: ['Jij', 'Vriendin van jou', 'Vriend van haar', 'Vriendin van hem', 'Vriend van haar'],
@@ -24,7 +24,7 @@ export const nl: HomeCopy = {
   grow: {
     title: 'Zo werkt het',
     steps: [
-      'Nodig <b>tot 150 mensen</b> uit die je persoonlijk kent. Zo wordt elke verbinding van beide kanten bevestigd en komen er geen onbekenden op je lijst van de eerste handdruk.',
+      'Nodig <b>mensen</b> uit die je persoonlijk kent. Zo wordt elke verbinding van beide kanten bevestigd en komen er geen onbekenden op je lijst van de eerste handdruk.',
       'Nodig hen uit om hetzelfde te doen.',
       'Je netwerk krijgt vorm en groeit door wat anderen doen.',
     ],

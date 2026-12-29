@@ -15,7 +15,7 @@ export const de: HomeCopy = {
     security: 'gegenseitige Sicherheit',
     securityProofLabel: 'Beleg – gegenseitige Hilfe in China',
     latent: 'Jeder Teilnehmer hat eine Liste mit seinen Kontakten im ersten Handschlag. Der Organizer führt diese Listen zu einem Netzwerk zusammen und hilft so, die bislang ungenutzten Verbindungen zu aktivieren.',
-    limit: 'Wie gut das Netzwerk funktioniert, hängt davon ab, wie viele Menschen bei jedem Teilnehmer auf der Liste des ersten Handschlags stehen – <b>bis zu 150 bestätigte direkte Verbindungen pro Person.</b>',
+    limit: 'Wie gut das Netzwerk funktioniert, hängt davon ab, wie viele Menschen bei jedem Teilnehmer auf der Liste des ersten Handschlags stehen. Für die Berechnung verwenden wir <b>150 bestätigte direkte Verbindungen pro Person</b> als Richtwert. Die Zahl der Verbindungen ist unbegrenzt.',
     dunbar: 'Warum 150? Die Dunbar-Zahl',
     network: 'Rotierendes 3D-Netzwerk mit einem hervorgehobenen Weg über vier Handschläge',
     chain: ['Sie', 'Freundin von Ihnen', 'Freund von ihr', 'Freundin von ihm', 'Freund von ihr'],
@@ -24,7 +24,7 @@ export const de: HomeCopy = {
   grow: {
     title: 'So funktioniert es',
     steps: [
-      'Laden Sie <b>bis zu 150 Menschen</b> ein, die Sie persönlich kennen. So bestätigen beide Seiten die Verbindung und es kommen keine Fremden auf Ihre Liste des ersten Handschlags.',
+      'Laden Sie <b>Menschen</b> ein, die Sie persönlich kennen. So bestätigen beide Seiten die Verbindung und es kommen keine Fremden auf Ihre Liste des ersten Handschlags.',
       'Laden Sie diese Menschen ein, dasselbe zu tun.',
       'Ihr Netzwerk entsteht und wächst, wenn andere aktiv werden.',
     ],

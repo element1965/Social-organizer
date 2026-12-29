@@ -15,7 +15,7 @@ export const fi: HomeCopy = {
     security: 'keskinäistä turvaa',
     securityProofLabel: 'Näyttöä – keskinäinen apu Kiinassa',
     latent: 'Organizer auttaa ottamaan nämä piilevät yhteydet käyttöön kokoamalla kaikkien ensimmäisen kädenpuristuksen listat yhdeksi verkostoksi.',
-    limit: 'Verkoston toimivuus riippuu siitä, kuinka monta ihmistä kunkin osallistujan ensimmäisen kädenpuristuksen listalla on – <b>enintään 150 vahvistettua suoraa yhteyttä henkeä kohti.</b>',
+    limit: 'Verkoston toimivuus riippuu siitä, kuinka monta ihmistä kunkin osallistujan ensimmäisen kädenpuristuksen listalla on. Laskelmassa käytämme suuntaa antavana lukuna <b>150 vahvistettua suoraa yhteyttä henkeä kohti</b>. Yhteyksien määrää ei ole rajoitettu.',
     dunbar: 'Miksi 150? – Dunbarin luku',
     network: 'Pyörivä 3D-verkosto, jossa on korostettu neljän kädenpuristuksen reitti',
     chain: ['Sinä', 'Ystäväsi', 'Hänen ystävänsä', 'Hänen ystävänsä', 'Hänen ystävänsä'],
@@ -24,7 +24,7 @@ export const fi: HomeCopy = {
   grow: {
     title: 'Näin se toimii',
     steps: [
-      'Kutsu <b>enintään 150 ihmistä</b>, jotka tunnet henkilökohtaisesti. Sinä ja jokainen kutsumasi henkilö vahvistatte, että tunnette toisenne. Näin ensimmäisen kädenpuristuksen listallesi ei päädy vieraita.',
+      'Kutsu <b>ihmisiä</b>, jotka tunnet henkilökohtaisesti. Sinä ja jokainen kutsumasi henkilö vahvistatte, että tunnette toisenne. Näin ensimmäisen kädenpuristuksen listallesi ei päädy vieraita.',
       'Pyydä heitä tekemään samoin.',
       'Verkostosi alkaa hahmottua ja kasvaa muiden aktiivisuuden myötä.',
     ],

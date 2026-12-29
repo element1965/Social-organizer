@@ -15,7 +15,7 @@ export const cs: HomeCopy = {
     security: 'Vzájemná jistota',
     securityProofLabel: 'Důkaz – vzájemná pomoc v Číně',
     latent: 'Organizér pomáhá využít tato skrytá spojení. Propojí seznamy prvního podání ruky všech účastníků do jedné sítě.',
-    limit: 'Účinnost sítě závisí na tom, kolik lidí má každý účastník na seznamu prvního podání ruky. Každý může mít <b>až 150 potvrzených přímých spojení.</b>',
+    limit: 'Účinnost sítě závisí na tom, kolik lidí má každý účastník na seznamu prvního podání ruky. Ve výpočtu vycházíme z orientačního počtu <b>150 potvrzených přímých spojení na osobu</b>. Počet spojení není omezen.',
     dunbar: 'Proč 150? – Dunbarovo číslo',
     network: 'Otáčející se trojrozměrná síť se zvýrazněnou cestou přes čtyři podání ruky',
     chain: ['Vy', 'Vaše kamarádka', 'Její kamarád', 'Jeho kamarádka', 'Její kamarád'],
@@ -24,7 +24,7 @@ export const cs: HomeCopy = {
   grow: {
     title: 'Jak to funguje',
     steps: [
-      'Pozvěte <b>až 150 lidí</b>, které osobně znáte. S každým si navzájem potvrdíte, že se znáte. Na váš seznam prvního podání ruky se tak nedostane nikdo cizí.',
+      'Pozvěte <b>lidi</b>, které osobně znáte. S každým si navzájem potvrdíte, že se znáte. Na váš seznam prvního podání ruky se tak nedostane nikdo cizí.',
       'Vyzvěte je, aby udělali totéž.',
       'Tak vznikne vaše síť a díky aktivitě ostatních se bude rozrůstat.',
     ],

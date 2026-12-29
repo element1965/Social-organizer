@@ -15,7 +15,7 @@ export const ro: HomeCopy = {
     security: 'siguranță reciprocă',
     securityProofLabel: 'Dovada — ajutorul reciproc în China',
     latent: 'Organizer ajută la activarea acestor legături latente. Reunește într-o singură rețea listele primei strângeri de mână ale tuturor participanților.',
-    limit: 'Eficiența rețelei depinde de câte persoane are fiecare participant pe lista primei strângeri de mână: <b>până la 150 de legături directe confirmate pentru fiecare persoană.</b>',
+    limit: 'Eficiența rețelei depinde de câte persoane are fiecare participant pe lista primei strângeri de mână. Pentru calcul, luăm ca reper <b>150 de legături directe confirmate pentru fiecare persoană</b>. Numărul de legături este nelimitat.',
     dunbar: 'De ce 150? Numărul lui Dunbar',
     network: 'Rețea 3D în rotație, cu un traseu de patru strângeri de mână evidențiat',
     chain: ['Tu', 'O prietenă a ta', 'Un prieten al ei', 'O prietenă a lui', 'Un prieten al ei'],
@@ -24,7 +24,7 @@ export const ro: HomeCopy = {
   grow: {
     title: 'Cum funcționează',
     steps: [
-      'Invită <b>până la 150 de persoane</b> pe care le cunoști personal. Astfel, ambele părți confirmă fiecare legătură și niciun necunoscut nu ajunge pe lista primei tale strângeri de mână.',
+      'Invită <b>persoanele</b> pe care le cunoști personal. Astfel, ambele părți confirmă fiecare legătură și niciun necunoscut nu ajunge pe lista primei tale strângeri de mână.',
       'Invită-le să facă la fel.',
       'Rețeaua ta se va forma și va crește prin activitatea celorlalți.',
     ],

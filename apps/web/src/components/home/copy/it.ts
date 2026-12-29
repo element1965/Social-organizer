@@ -15,7 +15,7 @@ export const it: HomeCopy = {
     security: 'sicurezza reciproca',
     securityProofLabel: 'La prova — l’aiuto reciproco in Cina',
     latent: 'Organizer aiuta ad attivare queste connessioni latenti riunendo in un’unica rete gli elenchi della prima stretta di mano di tutti i partecipanti.',
-    limit: 'L’efficacia della rete dipende da quante persone figurano nell’elenco della prima stretta di mano di ciascun partecipante: <b>fino a 150 connessioni dirette confermate a persona.</b>',
+    limit: 'L’efficacia della rete dipende da quante persone figurano nell’elenco della prima stretta di mano di ciascun partecipante. Per il calcolo prendiamo come riferimento <b>150 connessioni dirette confermate a persona</b>. Il numero di connessioni è illimitato.',
     dunbar: 'Perché 150? Il numero di Dunbar',
     network: 'Rete 3D in rotazione con un percorso di quattro strette di mano in evidenza',
     chain: ['Tu', 'Una tua amica', 'Un suo amico', 'Una sua amica', 'Un suo amico'],
@@ -24,7 +24,7 @@ export const it: HomeCopy = {
   grow: {
     title: 'Come funziona',
     steps: [
-      'Invita <b>fino a 150 persone</b> che conosci di persona. Così ogni connessione viene confermata da entrambe le parti e nessun estraneo entra nel tuo elenco della prima stretta di mano.',
+      'Invita <b>le persone</b> che conosci di persona. Così ogni connessione viene confermata da entrambe le parti e nessun estraneo entra nel tuo elenco della prima stretta di mano.',
       'Invitale a fare lo stesso.',
       'La tua rete prenderà forma e crescerà grazie all’attività degli altri.',
     ],

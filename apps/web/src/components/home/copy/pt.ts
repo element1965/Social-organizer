@@ -15,7 +15,7 @@ export const pt: HomeCopy = {
     security: 'segurança mútua',
     securityProofLabel: 'Comprovação — ajuda mútua na China',
     latent: 'O Organizer ajuda a ativar essas conexões latentes ao reunir em uma única rede as listas do primeiro aperto de mão de todos os participantes.',
-    limit: 'A eficácia da rede depende de quantas pessoas estão na lista do primeiro aperto de mão de cada participante: <b>até 150 conexões diretas confirmadas por pessoa.</b>',
+    limit: 'A eficácia da rede depende de quantas pessoas estão na lista do primeiro aperto de mão de cada participante. Para o cálculo, usamos como referência <b>150 conexões diretas confirmadas por pessoa</b>. Não há limite para o número de conexões.',
     dunbar: 'Por que 150? O número de Dunbar',
     network: 'Rede 3D em rotação com um caminho de quatro apertos de mão em destaque',
     chain: ['Você', 'Uma amiga sua', 'Um amigo dela', 'Uma amiga dele', 'Um amigo dela'],
@@ -24,7 +24,7 @@ export const pt: HomeCopy = {
   grow: {
     title: 'Como funciona',
     steps: [
-      'Convide <b>até 150 pessoas</b> que você conhece pessoalmente. Assim, os dois lados confirmam cada conexão e nenhum desconhecido entra na sua lista do primeiro aperto de mão.',
+      'Convide <b>pessoas</b> que você conhece pessoalmente. Assim, os dois lados confirmam cada conexão e nenhum desconhecido entra na sua lista do primeiro aperto de mão.',
       'Convide essas pessoas a fazer o mesmo.',
       'Sua rede vai se formar e crescer com a atividade dos outros.',
     ],

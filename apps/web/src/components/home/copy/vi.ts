@@ -15,7 +15,7 @@ export const vi: HomeCopy = {
     security: 'bảo vệ lẫn nhau',
     securityProofLabel: 'Minh chứng từ hoạt động tương trợ ở Trung Quốc',
     latent: 'Organizer gộp danh sách những người ở cái bắt tay thứ 1 của mỗi người thành một mạng lưới, giúp chúng ta tận dụng những kết nối vốn có mà chưa thấy được.',
-    limit: 'Hiệu quả của mạng lưới phụ thuộc vào số người trong danh sách ở cái bắt tay thứ 1 của từng người tham gia. <b>Mỗi người có thể xác nhận tối đa 150 kết nối trực tiếp.</b>',
+    limit: 'Hiệu quả của mạng lưới phụ thuộc vào số người trong danh sách ở cái bắt tay thứ 1 của từng người tham gia. Khi tính toán, chúng tôi lấy <b>150 kết nối trực tiếp đã được xác nhận cho mỗi người</b> làm mốc tham khảo. Số kết nối không bị giới hạn.',
     dunbar: 'Vì sao là 150? — Con số Dunbar',
     network: 'Mạng lưới 3D đang xoay, làm nổi bật đường kết nối qua 4 cái bắt tay',
     chain: ['Bạn', 'Bạn của bạn', 'Bạn của cô ấy', 'Bạn của anh ấy', 'Bạn của cô ấy'],
@@ -24,7 +24,7 @@ export const vi: HomeCopy = {
   grow: {
     title: 'Cách hoạt động',
     steps: [
-      'Mời <b>tối đa 150 người</b> bạn quen trực tiếp để hai bên cùng xác nhận là quen nhau. Như vậy, danh sách ở cái bắt tay thứ 1 của bạn sẽ không có người lạ.',
+      'Mời <b>những người</b> mà bạn quen trực tiếp để hai bên cùng xác nhận là quen nhau. Như vậy, danh sách ở cái bắt tay thứ 1 của bạn sẽ không có người lạ.',
       'Mời họ làm tương tự.',
       'Khi những người khác cùng làm, mạng lưới của bạn sẽ hình thành và mở rộng.',
     ],

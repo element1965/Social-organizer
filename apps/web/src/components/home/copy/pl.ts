@@ -15,7 +15,7 @@ export const pl: HomeCopy = {
     security: 'Wzajemne bezpieczeństwo',
     securityProofLabel: 'Dowód — wzajemna pomoc w Chinach',
     latent: 'Organizer pomaga wykorzystać te ukryte połączenia. Z list pierwszego uścisku dłoni wszystkich uczestników tworzy jedną sieć.',
-    limit: 'Skuteczność sieci zależy od tego, ile osób każdy uczestnik ma na liście pierwszego uścisku dłoni. Na osobę przypada <b>do 150 potwierdzonych bezpośrednich połączeń.</b>',
+    limit: 'Skuteczność sieci zależy od tego, ile osób każdy uczestnik ma na liście pierwszego uścisku dłoni. Do obliczeń przyjmujemy orientacyjnie <b>150 potwierdzonych bezpośrednich połączeń na osobę</b>. Liczba połączeń jest nieograniczona.',
     dunbar: 'Dlaczego 150? — Liczba Dunbara',
     network: 'Obracająca się trójwymiarowa sieć z wyróżnioną ścieżką czterech uścisków dłoni',
     chain: ['Ty', 'Twoja znajoma', 'Jej znajomy', 'Jego znajoma', 'Jej znajomy'],
@@ -24,7 +24,7 @@ export const pl: HomeCopy = {
   grow: {
     title: 'Jak to działa',
     steps: [
-      'Zaproś <b>do 150 osób</b>, które znasz osobiście. Ty i każda z nich potwierdzicie, że się znacie. Dzięki temu na Twoją listę pierwszego uścisku dłoni nie trafi nikt obcy.',
+      'Zaproś <b>osoby</b>, które znasz osobiście. Ty i każda z nich potwierdzicie, że się znacie. Dzięki temu na Twoją listę pierwszego uścisku dłoni nie trafi nikt obcy.',
       'Zachęć te osoby, żeby zrobiły to samo.',
       'Tak powstanie Twoja sieć. Będzie się rozrastać dzięki aktywności innych osób.',
     ],

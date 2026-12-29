@@ -15,7 +15,7 @@ export const sv: HomeCopy = {
     security: 'ömsesidig trygghet',
     securityProofLabel: 'Belägg – ömsesidig hjälp i Kina',
     latent: 'Organizer hjälper oss att ta vara på de här dolda banden genom att samla allas listor över första handslaget i ett enda nätverk.',
-    limit: 'Hur väl nätverket fungerar beror på hur många var och en har på sin lista över första handslaget – <b>upp till 150 bekräftade direktkontakter per person.</b>',
+    limit: 'Hur väl nätverket fungerar beror på hur många var och en har på sin lista över första handslaget. I beräkningen utgår vi från <b>150 bekräftade direktkontakter per person</b>. Det finns ingen gräns för antalet kontakter.',
     dunbar: 'Varför 150? – Dunbars tal',
     network: 'Roterande 3D-nätverk med en markerad väg genom fyra handslag',
     chain: ['Du', 'Din väninna', 'Hennes vän', 'Hans väninna', 'Hennes vän'],
@@ -24,7 +24,7 @@ export const sv: HomeCopy = {
   grow: {
     title: 'Så fungerar det',
     steps: [
-      'Bjud in <b>upp till 150 personer</b> som du känner personligen. Ni bekräftar båda att ni känner varandra. Då hamnar inga främlingar på din lista över första handslaget.',
+      'Bjud in <b>personer</b> som du känner personligen. Ni bekräftar båda att ni känner varandra. Då hamnar inga främlingar på din lista över första handslaget.',
       'Be dem göra likadant.',
       'Ditt nätverk tar form och växer när andra är aktiva.',
     ],
