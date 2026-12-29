@@ -1629,8 +1629,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Ya estamos conectados",
-      "description": "Una libreta digital para conectar a las personas en una red P2P de ayuda mutua."
+      "title": "Social Organizer — Ayuda mutua P2P y cooperación directa",
+      "description": "Cree con las personas que ya conoce una red de ayuda mutua, seguridad financiera y cooperación directa. Una iniciativa gratuita, de código abierto y sin fines comerciales."
     },
     "dock": {
       "label": "Navegación rápida",

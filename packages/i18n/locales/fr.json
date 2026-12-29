@@ -1629,8 +1629,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Nous sommes déjà reliés",
-      "description": "Un carnet numérique pour relier les gens au sein d’un réseau d’entraide P2P."
+      "title": "Social Organizer — Entraide P2P et coopération directe",
+      "description": "Faites de vos liens personnels existants un réseau d’entraide, de sécurité financière et de coopération directe. Une initiative gratuite à but non commercial dont le code source est ouvert."
     },
     "dock": {
       "label": "Navigation rapide",

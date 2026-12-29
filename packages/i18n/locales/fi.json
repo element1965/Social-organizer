@@ -1614,8 +1614,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Olemme jo yhteydessä toisiimme",
-      "description": "Digitaalinen muistikirja, joka yhdistää ihmiset keskinäisen avun P2P-verkostoksi."
+      "title": "Social Organizer – Keskinäinen apu ja suora yhteistyö P2P-verkostossa",
+      "description": "Luo jo tuntemiesi ihmisten kanssa verkosto, joka edistää keskinäistä apua, taloudellista turvaa ja suoraa yhteistyötä. Maksuton, ei-kaupallinen hanke, jonka lähdekoodi on avoin."
     },
     "dock": {
       "label": "Pikanavigointi",

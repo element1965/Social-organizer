@@ -1614,8 +1614,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | Vi er allerede knyttet sammen",
-      "description": "En digital notatbok som knytter mennesker sammen i et P2P-nettverk for gjensidig hjelp."
+      "title": "Social Organizer – Gjensidig hjelp og direkte samarbeid via P2P",
+      "description": "Bygg et nettverk for gjensidig hjelp, økonomisk trygghet og direkte samarbeid sammen med folk du allerede kjenner. Et gratis, ikke-kommersielt initiativ med åpen kildekode."
     },
     "dock": {
       "label": "Hurtignavigasjon",

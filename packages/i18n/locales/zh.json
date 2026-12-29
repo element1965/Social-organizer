@@ -1599,8 +1599,8 @@
   },
   "home": {
     "meta": {
-      "title": "Social Organizer | 我们早已彼此相连",
-      "description": "一本电子笔记本，把大家连成一个 P2P 互助网络。"
+      "title": "Social Organizer——P2P 互助与直接合作",
+      "description": "把你和他人已有的联系变成一个互助网络，让大家能更好地应对财务风险，也能直接合作。这是一项免费、开源的非商业性倡议。"
     },
     "dock": {
       "label": "快速导航",

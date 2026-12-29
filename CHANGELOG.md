@@ -13,6 +13,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
+- Link previews, search results and the browser tab of the home page say what the project is: P2P mutual aid and direct cooperation, free, open source, non-commercial. In all 28 languages.
 - One rule for contacts, the same for everybody: they are visible to a confirmed acquaintance, to people notified about an open Need, and between the author and a participant of one Need, also after it is closed.
 - Entries about Needs are kept for good; only other notices are cleaned up after a week.
 - A person's own closed Needs moved from Activity to the Need tab.
