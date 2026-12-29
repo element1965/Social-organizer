@@ -2,14 +2,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../components/ui2/Button';
 import { Card } from '../components/ui2/Card';
-import { EmptyState } from '../components/ui2/EmptyState';
 import { Screen } from '../components/ui2/Screen';
-import { ArrivalList } from '../components/add/ArrivalList';
 import { ConfirmSheet } from '../components/add/ConfirmSheet';
 import { LinkCard } from '../components/add/LinkCard';
+import { RequestList } from '../components/add/RequestList';
 import { SuggestList } from '../components/add/SuggestList';
 import { QueryState } from '../components/profile/QueryState';
-import { Skeleton } from '../components/ui2/Skeleton';
 import { ShakeHint } from '../components/shake/ShakeHint';
 import { trpc } from '../lib/trpc';
 
@@ -28,23 +26,12 @@ export function AddPage() {
 
   const pending = (incoming.data ?? []).map((item) => ({
     pendingId: item.id,
-    id: item.fromUser.id,
     name: item.fromUser.name,
     photoUrl: item.fromUser.photoUrl,
     at: new Date(item.createdAt),
   }));
-  const connected = (connections.data ?? []).map((item) => ({
-    id: item.userId,
-    name: item.displayName || item.name,
-    photoUrl: item.photoUrl,
-    at: new Date(item.createdAt),
-    connections: item.connectionCount,
-  }));
   // Nicknames the person gave their acquaintances, for "through whom" in the suggestions
   const names = new Map((connections.data ?? []).map((item) => [item.userId, item.displayName || item.name]));
-  const listFailed = incoming.isError || connections.isError;
-  const listLoading = incoming.isLoading || connections.isLoading;
-  const total = pending.length + connected.length;
 
   return (
     <Screen width="column">
@@ -60,22 +47,19 @@ export function AddPage() {
           <div className="h-40 animate-pulse rounded-lg bg-surface-2 motion-reduce:animate-none" />
         </Card>
       )}
-      <ShakeHint className="mt-4" />
-      <SuggestList className="mt-4" names={names} />
-      {listFailed ? (
+      {/* Only what needs an answer; the people already added are in People, by handshake */}
+      {pending.length > 0 ? (
+        <RequestList pending={pending} onConfirm={setConfirm} />
+      ) : incoming.isError ? (
         <div className="mt-4">
           <p className="text-label font-semibold text-sos">{t('add.loadError')}</p>
-          <Button className="mt-3" variant="secondary" onClick={() => { void incoming.refetch(); void connections.refetch(); }}>
+          <Button className="mt-3" variant="secondary" onClick={() => { void incoming.refetch(); }}>
             {t('common.retry')}
           </Button>
         </div>
-      ) : listLoading ? (
-        <Skeleton variant="rows" className="mt-4" />
-      ) : total === 0 ? (
-        <EmptyState className="mt-4" variant="plain" title={t('add.empty')} />
-      ) : (
-        <ArrivalList pending={pending} connected={connected} onConfirm={setConfirm} />
-      )}
+      ) : null}
+      <ShakeHint className="mt-4" />
+      <SuggestList className="mt-4" names={names} />
       <ConfirmSheet key={confirm?.pendingId ?? 'closed'} person={confirm} onClose={() => setConfirm(null)} />
     </Screen>
   );

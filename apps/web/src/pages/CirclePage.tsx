@@ -9,7 +9,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useGraphAnimation } from '../hooks/useGraphAnimation';
 import { useNetworkFigure } from '../hooks/useNetworkFigure';
 import { useCircleAttention } from '../hooks/useCircleAttention';
-import { MILESTONE_KEYS, feedGroup, useDeclineNeed, useEvents, useNewEvents, type FeedEvent, type MilestoneKind } from '../hooks/useEvents';
+import { MILESTONE_KEYS, useDeclineNeed, useEvents, useNewEvents, type FeedEvent, type MilestoneKind } from '../hooks/useEvents';
 import { useBanner } from '../components/ui2/Banner';
 import { Button } from '../components/ui2/Button';
 import { MainBar } from '../components/ui2/MainBar';
@@ -61,10 +61,10 @@ const GRAPH_CHIP_BOTTOM = 76;
 /** The back button's lower edge in the graph layer (0.5rem + 44 px), measured from under the status bar. */
 const GRAPH_TOP_UI = 56;
 /**
- * The sheet is this much taller than a plain feed, so the figures card and the handshakes under it show without
- * scrolling. 360x740 in Russian with the "Remind them" button, the tallest card: the 3rd row ends at the sheet's edge.
+ * The sheet is this much taller than a plain feed, so the figures card, the quiet card and the handshakes show without
+ * scrolling. 390x844 in Russian with the "Remind" button: the 3rd row ends at the sheet's edge.
  */
-const HANDSHAKE_ROOM = 88;
+const HANDSHAKE_ROOM = 108;
 const LABEL_CLEARANCE = 8;
 
 /** UI over the top and bottom of the scene (CSS px) that the camera centres the picture between. */
@@ -78,10 +78,10 @@ type RenderGraph = (
   covered?: boolean,
 ) => React.ReactNode;
 /**
- * The feed in four parts: the network's figures, what waits for an answer, the handshakes with the example, everything
- * else. The side column puts its one feed title above the first part that holds events.
+ * The feed in three parts: the network's figures, the events (or "All quiet" in the same place), then the handshakes
+ * with the example. The side column puts the feed title above the events.
  */
-type FeedParts = { figures: React.ReactNode; top: React.ReactNode; growth: React.ReactNode; rest: React.ReactNode; titleFirst: boolean };
+type FeedParts = { figures: React.ReactNode; events: React.ReactNode; growth: React.ReactNode };
 
 function useLabelExclusion(active: boolean, direction: string) {
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -192,8 +192,8 @@ export function CirclePage() {
     }, { replace: true });
   }, [empty, graphParam, setParams]);
 
-  // Confirmations are highlighted until their row has been on screen for a moment: it may sit below the potential
-  // card, out of view until the person scrolls to it.
+  // Confirmations are highlighted until their row has been on screen for a moment: it may sit below
+  // other events, out of view until the person scrolls to it.
   const unseenAccepted = events.some((e) => e.kind === 'accepted' && e.hot);
   const feedVisible = !phone || layer === 'feed';
   useEffect(() => {
@@ -532,10 +532,6 @@ export function CirclePage() {
     />
   ), [empty, myName, waitingFor, graphAnimation, myId, people, edges, links, highlightPath, impulsePaths, hiddenRings, onNodeTap, dimmed, selectedId, phone, farRings]);
 
-  // What waits for an answer (Needs to decide on, people asking to connect, renewals to confirm: the feed's
-  // "needs" section, the one that carries the waiting count) stays above the handshakes; the rest goes below the example
-  const needsEvents = events.filter((e) => feedGroup(e, myId) === 'needs');
-  const otherEvents = events.filter((e) => feedGroup(e, myId) !== 'needs');
   const emptyBody = (
     <>
       {/* The first person who comes by the link is an incoming request: it must show here, above the start steps.
@@ -555,62 +551,41 @@ export function CirclePage() {
       <GetAppCard />
     </>
   );
-  const feedParts: FeedParts = empty ? { figures: null, top: emptyBody, growth: null, rest: null, titleFirst: true } : {
+  const feedParts: FeedParts = empty ? { figures: null, events: emptyBody, growth: null } : {
     // Right under the graph: the network's real figures
     figures: <NetworkFiguresCard people={peopleCount} />,
-    top: (
+    // Second, always in the same place: every event, what waits for an answer first, or the quiet state
+    events: (
       <>
         {net.joining ? <JoinCard joining={net.joining} onDone={net.clearJoining} /> : null}
-        {/* Only rows that wait for an answer; nothing here (no skeleton, no quiet state) when none does */}
-        {needsEvents.length > 0 ? (
-          <div data-guide="events">
-            <EventFeed
-              myId={myId}
-              events={needsEvents}
-              waitingCount={waitingCount}
-              loading={loading}
-              onOpen={openEvent}
-              onDismiss={dismissEvent}
-            />
-          </div>
-        ) : null}
+        <div data-guide="events" className="mb-3">
+          <EventFeed
+            myId={myId}
+            events={events}
+            waitingCount={waitingCount}
+            loading={loading}
+            onOpen={openEvent}
+            onDismiss={dismissEvent}
+          />
+        </div>
       </>
     ),
-    // The handshakes, then the example
+    // The handshakes, then the example; the install prompt matters least
     growth: (
-      // Its own gap to the events under it (a section heading has almost none above it)
-      <div className="mb-3">
-        <HandshakeRows counts={counts} farLabel={far.label} hiddenRings={hiddenRings} className="mb-4" />
-        <ExampleCard first={counts ? counts[1] : null} />
-      </div>
-    ),
-    rest: (
       <>
-        {/* The other events; the loading rows and the quiet state show here, once, for the whole feed */}
-        {otherEvents.length > 0 || needsEvents.length === 0 ? (
-          <div data-guide="events">
-            <EventFeed
-              myId={myId}
-              events={otherEvents}
-              waitingCount={waitingCount}
-              loading={loading}
-              onOpen={openEvent}
-              onDismiss={dismissEvent}
-            />
-          </div>
-        ) : null}
-        {/* Below the events: what waits for the person matters more than the install prompt */}
+        <HandshakeRows counts={counts} farLabel={far.label} hiddenRings={hiddenRings} className="mb-4" />
+        <div className="mb-3">
+          <ExampleCard first={counts ? counts[1] : null} />
+        </div>
         <GetAppCard />
       </>
     ),
-    titleFirst: needsEvents.length > 0,
   };
   const feedBody = (
     <>
       {feedParts.figures}
-      {feedParts.top}
+      {feedParts.events}
       {feedParts.growth}
-      {feedParts.rest}
     </>
   );
 
@@ -1254,14 +1229,11 @@ function DesktopCircle({ sidebar, renderGraph, graphRef, empty, counts, hiddenRi
         >
           {person ?? (
             <>
-              {/* The phone's order: the figures, what waits for an answer, the handshakes and the example, the rest.
-                  The one feed title stands above the first part that holds events. */}
+              {/* The phone's order: the figures, the events under their title, the handshakes and the example */}
               {feed.figures}
-              {feed.titleFirst ? feedTitle : null}
-              {feed.top}
+              {feedTitle}
+              {feed.events}
               {feed.growth}
-              {feed.titleFirst ? null : feedTitle}
-              {feed.rest}
             </>
           )}
         </aside>

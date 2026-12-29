@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { EmptyState } from '../ui2/EmptyState';
+import { Button } from '../ui2/Button';
 import { EventRow } from '../ui2/EventRow';
 import { SkeletonBar } from '../ui2/Skeleton';
 import { Avatar } from '../ui2/Avatar';
@@ -116,18 +116,16 @@ export function EventFeed({ myId, events, waitingCount, loading, onOpen, onDismi
 
   if (loading && events.length === 0) {
     return (
-      // Rows in the shape of EventRow: the icon tile and two lines
-      <div className="flex flex-col gap-2" role="status">
+      // One row in the shape of EventRow, about as tall as the quiet card: the handshakes below hardly move after it
+      <div role="status">
         <span className="sr-only">{t('common.loading')}</span>
-        {[0, 1, 2].map((i) => (
-          <div key={i} aria-hidden className="flex min-h-16 items-center gap-3 rounded-xl bg-surface px-2.5 py-2.5 shadow-card">
-            <SkeletonBar className="h-[38px] w-[38px] shrink-0 rounded-md" />
-            <span className="min-w-0 flex-1">
-              <SkeletonBar className={i === 1 ? 'h-3.5 w-2/5' : 'h-3.5 w-1/2'} />
-              <SkeletonBar className="mt-2 h-3 w-1/3" />
-            </span>
-          </div>
-        ))}
+        <div aria-hidden className="flex min-h-16 items-center gap-3 rounded-xl bg-surface px-2.5 py-2.5 shadow-card">
+          <SkeletonBar className="h-[38px] w-[38px] shrink-0 rounded-md" />
+          <span className="min-w-0 flex-1">
+            <SkeletonBar className="h-3.5 w-1/2" />
+            <SkeletonBar className="mt-2 h-3 w-1/3" />
+          </span>
+        </div>
       </div>
     );
   }
@@ -296,19 +294,20 @@ function StackCard({ kind, events, expanded, onToggle }: { kind: FeedKind; event
   );
 }
 
+/** Nothing new: one compact row in the place of the events, with the one step that grows the network. */
 export function QuietFeed() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   return (
-    <EmptyState
-      className="py-2"
-      variant="plain"
-      title={t('circle.feed.quietTitle')}
-      body={t('circle.feed.quietBody')}
-      action={(
-        <Link to="/add" className="so-focus flex min-h-11 items-center rounded-md px-2 text-body-s font-bold text-care">
-          {t('nav.addPerson')}
-        </Link>
-      )}
-    />
+    // A button too long for the row wraps under the words at full width
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-surface px-4 py-3 shadow-card">
+      <div className="min-w-0 flex-[999_1_8rem]">
+        <p className="text-body font-bold text-ink">{t('circle.feed.quietTitle')}</p>
+        <p className="mt-0.5 text-label font-semibold text-ink-muted">{t('circle.feed.quietBody')}</p>
+      </div>
+      <Button size="sm" className="flex-[1_0_auto]" onClick={() => navigate('/add')}>
+        {t('nav.addPerson')}
+      </Button>
+    </div>
   );
 }

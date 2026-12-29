@@ -26,7 +26,7 @@ function Figure({ value, label, fullLabel, className }: { value: ReactNode; labe
 
 /**
  * The first card under the graph on the «Сеть» tab: how many people are in my network, how many of my people have no
- * connection besides me yet, and "Remind them". Real figures only, no money. `people` is null while it is loading.
+ * connection besides me yet, and "Remind". Real figures only, no money. `people` is null while it is loading.
  */
 export function NetworkFiguresCard({ people }: { people: number | null }) {
   const { t, i18n } = useTranslation();
@@ -51,56 +51,59 @@ export function NetworkFiguresCard({ people }: { people: number | null }) {
   const result = remind.data?.status === 'sent' ? localDigits(t('circle.growth.remindSent', { count: remind.data.sent }), nf) : null;
   const again = availableAt ? t('circle.growth.remindAgain', { date: date.format(new Date(availableAt)) }) : null;
 
+  const showButton = quiet.kind !== 'none' && !again && !nobody;
+
   return (
-    <section className="mb-4 rounded-xl bg-surface p-4 shadow-card" aria-label={t('circle.stats.peopleLabel')}>
-      <dl className="flex gap-4">
-        <Figure
-          className="flex-1"
-          label={t('circle.stats.peopleShortLabel')}
-          fullLabel={t('circle.stats.peopleLabel')}
-          value={people != null
-            ? nf.format(people)
-            : (
-              <>
-                <span className="inline-block h-5 w-12 animate-pulse rounded-sm bg-line align-middle motion-reduce:animate-none" aria-hidden />
-                <span className="sr-only">{t('common.loading')}</span>
-              </>
-            )}
-        />
-        {quiet.kind !== 'none' ? (
+    <section className="mb-3 rounded-xl bg-surface px-4 py-3 shadow-card" aria-label={t('circle.stats.peopleLabel')}>
+      {/* One row: the figures and the button. A button too long for the row wraps under them at full width. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <dl className="flex min-w-0 flex-[999_1_11rem] gap-3">
           <Figure
-            // The longer name gets more of the row; a line between the two figures
-            className="flex-[1.3] border-s border-line-soft ps-4"
-            label={t('circle.growth.quietShortLabel')}
-            fullLabel={t('circle.growth.quietLabel')}
-            value={quiet.kind === 'percent'
-              ? pf.format(quiet.percent / 100)
-              : t('circle.growth.quietOf', { quiet: nf.format(quiet.count), total: nf.format(quiet.total) })}
+            className="flex-1"
+            label={t('circle.stats.peopleShortLabel')}
+            fullLabel={t('circle.stats.peopleLabel')}
+            value={people != null
+              ? nf.format(people)
+              : (
+                <>
+                  <span className="inline-block h-5 w-12 animate-pulse rounded-sm bg-line align-middle motion-reduce:animate-none" aria-hidden />
+                  <span className="sr-only">{t('common.loading')}</span>
+                </>
+              )}
           />
-        ) : null}
-      </dl>
-      {quiet.kind !== 'none' ? (
-        <>
-          <div role="status">
-            {result ? <p className="mt-3 text-label font-bold text-care">{result}</p> : null}
-            {again || nobody ? (
-              <p className={result ? 'mt-1 text-label font-semibold text-ink-muted' : 'mt-3 text-label font-semibold text-ink-muted'}>
-                {again ?? t('circle.growth.remindNobody')}
-              </p>
-            ) : null}
-          </div>
-          {!again && !nobody ? (
-            <Button
-              variant="secondary"
-              size="md"
-              className="mt-3 w-full"
-              disabled={remind.isPending}
-              onClick={() => remind.mutate()}
-            >
-              {t('circle.growth.remind')}
-            </Button>
+          {quiet.kind !== 'none' ? (
+            <Figure
+              // The longer name gets more of the row; a line between the two figures
+              className="flex-[1.6] border-s border-line-soft ps-3"
+              label={t('circle.growth.quietShortLabel')}
+              fullLabel={t('circle.growth.quietLabel')}
+              value={quiet.kind === 'percent'
+                ? pf.format(quiet.percent / 100)
+                : t('circle.growth.quietOf', { quiet: nf.format(quiet.count), total: nf.format(quiet.total) })}
+            />
           ) : null}
-        </>
+        </dl>
+        {showButton ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            className="flex-[1_0_auto]"
+            disabled={remind.isPending}
+            onClick={() => remind.mutate()}
+          >
+            {t('path.remind')}
+          </Button>
+        ) : null}
+      </div>
+      {quiet.kind !== 'none' ? (
+        <div role="status" className="text-label">
+          {result ? <p className="mt-2 font-bold text-care">{result}</p> : null}
+          {again || nobody ? (
+            <p className={cn('font-semibold text-ink-muted', result ? 'mt-0.5' : 'mt-2')}>
+              {again ?? t('circle.growth.remindNobody')}
+            </p>
+          ) : null}
+        </div>
       ) : null}
     </section>
   );
