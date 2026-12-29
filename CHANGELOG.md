@@ -50,6 +50,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Fixed
 
+- The landing asks again for its photos and logo when they fail to load. A page opened while the server was being replaced, or on a weak connection, stayed with empty circles until it was reloaded.
 - "Remind them" counts only people it can reach, by Telegram or a push. Before, people with neither were counted as reminded, and a press that reached nobody still used up the week.
 - On a slow connection a tap on a section answers at once: the tab lights up and a placeholder shows until the screen's code arrives. Before, the old screen stayed and the app looked frozen. The code of the other screens also loads in the background a few seconds after the start.
 - A screen whose code cannot load without a connection shows the saved people or an explanation, as intended, instead of "Reload the page".

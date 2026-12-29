@@ -9,6 +9,7 @@
  * drawn here from one sheet (icons/crowd.webp, generated, nobody real), so the dots behind them read as people.
  */
 import { CHAIN, FIRST, NODE_META, NODE_PLACE, OUTER_STRIDE, SECOND, buildDust, buildInner, buildOuter, type Inner, type Links } from './layout';
+import { loadPicture } from '../../lib/loadPicture';
 import crowdSheet from './icons/crowd.webp';
 
 interface Shot {
@@ -962,10 +963,10 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
     else last = 0;
   }
 
-  mark.onload = () => { paint(logo, mark); wake(); };
-  crowdPhotos.onload = () => { paint(sheet, crowdPhotos); wake(); };
-  crowdPhotos.src = crowdSheet;
-  mark.src = '/logo.webp';
+  const pictures = [
+    loadPicture(crowdPhotos, crowdSheet, () => { paint(sheet, crowdPhotos); wake(); }),
+    loadPicture(mark, '/logo.webp', () => { paint(logo, mark); wake(); }),
+  ];
   recolor();
   resize();
 
@@ -1026,6 +1027,7 @@ export function createNetwork({ canvas, root, frame, onChain, onReady }: Network
     resize,
     destroy() {
       gone = true;
+      for (const stop of pictures) stop();
       cancelAnimationFrame(handle);
       if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle);
       else clearTimeout(idle);

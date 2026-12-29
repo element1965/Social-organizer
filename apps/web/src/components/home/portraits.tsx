@@ -1,4 +1,5 @@
 import { useEffect, type CSSProperties, type RefObject } from 'react';
+import { loadPicture } from '../../lib/loadPicture';
 import { usePrefersReducedMotion } from '../../lib/scrollPlay';
 import film from './icons/people.mp4';
 import sheet from './icons/people.webp';
@@ -25,11 +26,16 @@ export function useLivePortraits(box: RefObject<HTMLElement | null>) {
   const still = usePrefersReducedMotion();
   useEffect(() => {
     const root = box.current;
-    if (!root || still) return;
+    if (!root) return;
     const places = [...root.querySelectorAll<HTMLCanvasElement>('canvas[data-portrait]')]
       .map((canvas) => ({ who: Number(canvas.dataset.portrait), pen: canvas.getContext('2d') }));
     const picture = new Image();
-    picture.src = sheet;
+    // Drawn as soon as it is here: the background of a portrait is asked for only once and may have failed.
+    const stopLoading = loadPicture(picture, sheet, () => {
+      const size = picture.naturalWidth / PLACES;
+      for (const { who, pen } of places) pen?.drawImage(picture, who * size, 0, size, size, 0, 0, CELL, CELL);
+    });
+    if (still) return stopLoading;
     const video = document.createElement('video');
     video.muted = true;
     video.loop = true;
@@ -74,6 +80,7 @@ export function useLivePortraits(box: RefObject<HTMLElement | null>) {
     const scene = document.getElementById('top');
     if (scene) watch.observe(scene);
     return () => {
+      stopLoading();
       watch.disconnect();
       cancelAnimationFrame(frame);
       video.pause();
