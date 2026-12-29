@@ -1234,7 +1234,7 @@
   "path": {
     "of": "{{count}} von {{goal}}",
     "remind": "Erinnern",
-    "remindText": "Hey, könntest du mit ein paar guten Freunden in Social Organizer bestätigen, dass ihr euch kennt? Dann erfahren mehr Leute von unserem Bedarf."
+    "remindText": "Lass uns deine und meine Bekannten zu Social Organizer einladen. Wenn alle ihren Bekanntenkreis hinzufügen, sagen wir je 30–40 Leute, könnten Hunderte von deinem oder meinem Bedarf erfahren. Öffne die App und schick jeder Person einen eigenen Link."
   },
   "intro": {
     "seed": {
@@ -1580,8 +1580,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Wir sind schon im selben Netzwerk. Möchten Sie noch ein oder zwei Leute einladen, die Sie kennen?",
-      "button": "Jemanden einladen"
+      "body": "Wie wär’s, wenn wir deine und meine Bekannten ins Netzwerk einladen? Wenn alle ihren Bekanntenkreis einladen, sagen wir je 30–40 Leute, könnten schon nach zwei Handschlägen Hunderte von deinem oder meinem Bedarf erfahren. Öffne die App und schick jeder Person einen eigenen Link.",
+      "button": "Bekannte hinzufügen"
     },
     "connectionInvited": {
       "title": "Einladung angenommen",

@@ -1234,7 +1234,7 @@
   "path": {
     "of": "{{count}} of {{goal}}",
     "remind": "Remind",
-    "remindText": "Hey, can you and a couple of close friends confirm you know each other on Social Organizer? More people will hear about our Needs that way."
+    "remindText": "Let’s each invite our own circle to Social Organizer, say 30–40 people we know in person. If they do the same, hundreds could hear about your Need or mine. Open the app and send each person a separate link."
   },
   "intro": {
     "seed": {
@@ -1580,8 +1580,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "You and I are already connected. Would you invite one or two people you know to join our network?",
-      "button": "Invite someone"
+      "body": "How about we each invite our own circle to the network? If we each add, say, 30–40 people and they do the same, hundreds of people just two handshakes away could hear about your Need or mine. Open the app and send each person you know a separate link.",
+      "button": "Add people I know"
     },
     "connectionInvited": {
       "title": "Invitation accepted",

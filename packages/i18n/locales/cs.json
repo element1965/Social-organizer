@@ -1252,7 +1252,7 @@
   "path": {
     "of": "{{count}} z {{goal}}",
     "remind": "Připomenout",
-    "remindText": "Ahoj, můžete si v Social Organizer ještě s pár blízkými potvrdit, že se znáte? O našich potřebách se tak dozví víc lidí."
+    "remindText": "Co kdybychom do aplikace Social Organizer pozvali tvoje i moje známé? Když si každý přidá svůj okruh známých, třeba 30–40 lidí, o tvé nebo mé potřebě se můžou dozvědět stovky lidí. Otevři aplikaci a pošli každému vlastní odkaz."
   },
   "intro": {
     "seed": {
@@ -1608,8 +1608,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Už jsme spolu v jedné síti. Pozveš k nám jednoho nebo dva lidi, které znáš?",
-      "button": "Pozvat známé"
+      "body": "Co kdybychom do sítě pozvali tvoje i moje známé? Když každý pozve svůj okruh známých, třeba 30–40 lidí, o tvé nebo mé potřebě se můžou dozvědět stovky lidí už po dvou podáních ruky. Otevři aplikaci a pošli každému vlastní odkaz.",
+      "button": "Přidat známé"
     },
     "connectionInvited": {
       "title": "Pozvání přijato",

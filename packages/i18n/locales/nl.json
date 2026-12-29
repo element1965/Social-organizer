@@ -1234,7 +1234,7 @@
   "path": {
     "of": "{{count}} van {{goal}}",
     "remind": "Herinneren",
-    "remindText": "Hoi, willen jij en een paar goede vrienden in Social Organizer bevestigen dat jullie elkaar kennen? Dan horen meer mensen over onze behoeften."
+    "remindText": "Zullen we jouw bekenden en die van mij uitnodigen voor Social Organizer? Als iedereen z’n eigen kring toevoegt, zeg 30–40 mensen, kunnen honderden mensen horen over jouw behoefte of die van mij. Open de app en stuur iedereen een eigen link."
   },
   "intro": {
     "seed": {
@@ -1580,8 +1580,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Jij en ik zitten al in hetzelfde netwerk. Heb je zin om één of twee mensen die je kent uit te nodigen?",
-      "button": "Iemand uitnodigen"
+      "body": "Zullen we jouw bekenden en die van mij uitnodigen voor het netwerk? Als iedereen z’n eigen kring uitnodigt, zeg 30–40 mensen, kunnen al na twee handdrukken honderden mensen horen over jouw behoefte of die van mij. Open de app en stuur iedereen die je kent een eigen link.",
+      "button": "Bekenden toevoegen"
     },
     "connectionInvited": {
       "title": "Uitnodiging geaccepteerd",

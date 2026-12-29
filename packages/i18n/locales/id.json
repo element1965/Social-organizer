@@ -1225,7 +1225,7 @@
   "path": {
     "of": "{{count}} dari {{goal}}",
     "remind": "Ingatkan",
-    "remindText": "Hai, bisa minta dua atau tiga teman dekatmu untuk saling konfirmasi di Social Organizer kalau kalian sudah kenal? Biar lebih banyak yang tahu soal kebutuhan kita."
+    "remindText": "Yuk, kita ajak kenalanmu dan kenalanku bergabung di Social Organizer. Kalau masing-masing dari kita menambahkan semua kenalan, misalnya 30–40 orang, ratusan orang bisa tahu soal kebutuhanmu atau kebutuhanku. Buka aplikasi dan kirim tautan yang berbeda ke tiap orang."
   },
   "intro": {
     "seed": {
@@ -1566,8 +1566,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Kita sudah terhubung di sini. Mau undang satu atau dua orang yang kamu kenal untuk bergabung di jaringan kita?",
-      "button": "Undang kenalan"
+      "body": "Yuk, kita ajak kenalanmu dan kenalanku bergabung di jaringan kita. Kalau masing-masing dari kita mengajak semua kenalan, misalnya 30–40 orang, ratusan orang bisa tahu soal kebutuhanmu atau kebutuhanku hanya lewat dua jabat tangan. Buka aplikasi dan kirim tautan yang berbeda ke tiap kenalanmu.",
+      "button": "Tambah kenalan"
     },
     "connectionInvited": {
       "title": "Undangan diterima",

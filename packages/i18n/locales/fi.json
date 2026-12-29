@@ -1234,7 +1234,7 @@
   "path": {
     "of": "{{count}} / {{goal}}",
     "remind": "Muistuta",
-    "remindText": "Hei, voisitteko sinä ja pari läheistäsi vahvistaa Social Organizerissa, että tunnette toisenne? Silloin useampi kuulee tarpeistamme."
+    "remindText": "Kutsutaanko kumpikin omat tutut mukaan Social Organizeriin? Jos jokainen lisää koko tuttavapiirinsä, vaikkapa 30–40 ihmistä, tieto tarpeestasi tai omastani voi tavoittaa satoja ihmisiä. Avaa sovellus ja lähetä jokaiselle oma linkki."
   },
   "intro": {
     "seed": {
@@ -1580,8 +1580,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Ollaan jo samassa verkostossa. Haluaisitko kutsua mukaan yhden tai kaksi tuttuasi?",
-      "button": "Kutsu tuttuja"
+      "body": "Kutsutaanko kumpikin omat tutut mukaan verkostoon? Jos jokainen kutsuu mukaan koko tuttavapiirinsä, vaikkapa 30–40 ihmistä, tieto tarpeestasi tai omastani voi tavoittaa satoja ihmisiä jo kahdella kädenpuristuksella. Avaa sovellus ja lähetä jokaiselle tutullesi oma linkki.",
+      "button": "Lisää tuttuja"
     },
     "connectionInvited": {
       "title": "Kutsu hyväksytty",

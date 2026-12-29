@@ -1252,7 +1252,7 @@
   "path": {
     "of": "{{count}} z {{goal}}",
     "remind": "Przypomnij",
-    "remindText": "Hej, możesz potwierdzić znajomość z paroma bliskimi osobami w Social Organizer? Wtedy więcej osób dowie się o naszych potrzebach."
+    "remindText": "Może zaprosimy Twoich i moich znajomych do Social Organizer? Jeśli każdy doda całe swoje grono znajomych, powiedzmy 30–40 osób, o Twojej lub mojej potrzebie mogą się dowiedzieć setki osób. Otwórz aplikację i wyślij każdemu osobny link."
   },
   "intro": {
     "seed": {
@@ -1608,8 +1608,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Jesteśmy już w tej samej sieci. Zaprosisz do nas jedną lub dwie osoby, które znasz?",
-      "button": "Zaproś znajomych"
+      "body": "Może zaprosimy do sieci Twoich i moich znajomych? Jeśli każdy zaprosi całe swoje grono znajomych, powiedzmy 30–40 osób, o Twojej lub mojej potrzebie mogą się dowiedzieć setki osób już po dwóch uściskach dłoni. Otwórz aplikację i wyślij każdemu ze znajomych osobny link.",
+      "button": "Dodaj znajomych"
     },
     "connectionInvited": {
       "title": "Zaproszenie przyjęte",

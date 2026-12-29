@@ -222,10 +222,10 @@ describe('Remind them', () => {
 describe('reminder copy', () => {
   it('names the sender, asks plainly and labels the button in the recipient\'s language', () => {
     expect(reminderCopy('ru', 'Анна', '/add')).toEqual({
-      push: { title: 'Анна', body: 'Мы с тобой уже в одной сети. Пригласишь к нам одного-двух своих знакомых?', url: '/add' },
-      button: 'Пригласить знакомых',
+      push: { title: 'Анна', body: 'Давай пригласим в сеть и твоих, и моих знакомых. Если каждый позовёт свой круг, скажем, 30–40 человек, о твоей или моей потребности могут узнать сотни людей уже через два рукопожатия. Открой приложение и отправь каждому знакомому отдельную ссылку.', url: '/add' },
+      button: 'Добавить знакомых',
     });
-    expect(reminderCopy('en-US', 'Ann', '/add').button).toBe('Invite someone');
+    expect(reminderCopy('en-US', 'Ann', '/add').button).toBe('Add people I know');
   });
 
   it('has its own text in every language, with nothing left to fill in', () => {

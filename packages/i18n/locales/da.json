@@ -1234,7 +1234,7 @@
   "path": {
     "of": "{{count}} af {{goal}}",
     "remind": "Påmind",
-    "remindText": "Hej, vil du og et par af dine nærmeste bekræfte i Social Organizer, at I kender hinanden? Så hører flere om vores behov."
+    "remindText": "Skal vi invitere både dem, du kender, og dem, jeg kender, med i Social Organizer? Hvis vi tilføjer hele vores omgangskreds, lad os sige 30–40 personer hver, kan hundredvis af mennesker høre om dit eller mit behov. Åbn appen, og send et særskilt link til hver af dem."
   },
   "intro": {
     "seed": {
@@ -1580,8 +1580,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Du og jeg er allerede i samme netværk. Har du lyst til at invitere en eller to, du kender?",
-      "button": "Inviter nogen"
+      "body": "Skal vi invitere både dem, du kender, og dem, jeg kender, med i netværket? Hvis vi inviterer hele vores omgangskreds, lad os sige 30–40 personer hver, kan hundredvis af mennesker høre om dit eller mit behov efter bare to håndtryk. Åbn appen, og send et særskilt link til hver af dem.",
+      "button": "Tilføj folk, jeg kender"
     },
     "connectionInvited": {
       "title": "Invitation accepteret",

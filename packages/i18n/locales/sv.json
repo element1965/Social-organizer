@@ -1234,7 +1234,7 @@
   "path": {
     "of": "{{count}} av {{goal}}",
     "remind": "Påminn",
-    "remindText": "Hej, kan du och ett par av dina närmaste bekräfta i Social Organizer att ni känner varandra? Då får fler höra om våra behov."
+    "remindText": "Ska vi bjuda in både dem du känner och dem jag känner till Social Organizer? Om vi lägger till hela vår bekantskapskrets, säg 30–40 personer var, kan hundratals människor få höra om ditt eller mitt behov. Öppna appen och skicka en egen länk till var och en."
   },
   "intro": {
     "seed": {
@@ -1580,8 +1580,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Du och jag är redan med i samma nätverk. Vill du bjuda in en eller två personer du känner?",
-      "button": "Bjud in någon"
+      "body": "Ska vi bjuda in både dem du känner och dem jag känner till nätverket? Om vi bjuder in hela vår bekantskapskrets, säg 30–40 personer var, kan hundratals människor få höra om ditt eller mitt behov redan efter två handslag. Öppna appen och skicka en egen länk till var och en du känner.",
+      "button": "Lägg till bekanta"
     },
     "connectionInvited": {
       "title": "Inbjudan accepterad",

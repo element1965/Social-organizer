@@ -1234,7 +1234,7 @@
   "path": {
     "of": "{{count}} / {{goal}}",
     "remind": "Hatırlat",
-    "remindText": "Selam, birkaç yakın arkadaşınla Social Organizer’da birbirinizi tanıdığınızı onaylar mısın? Böylece ihtiyaçlarımızı daha çok kişi duyar."
+    "remindText": "İkimiz de kendi tanıdıklarımızı Social Organizer’a davet edelim mi? Herkes kendi çevresini, diyelim ki 30–40 kişiyi eklerse yüzlerce kişi senin ihtiyacını ya da benimkini duyabilir. Uygulamayı açıp herkese ayrı bir bağlantı gönder."
   },
   "intro": {
     "seed": {
@@ -1580,8 +1580,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "Seninle zaten aynı ağdayız. Tanıdığın bir iki kişiyi de aramıza davet etmek ister misin?",
-      "button": "Birini davet et"
+      "body": "İkimiz de kendi tanıdıklarımızı ağa davet edelim mi? Herkes kendi çevresini, diyelim ki 30–40 kişiyi davet ederse daha ikinci tokalaşmada yüzlerce kişi senin ihtiyacını ya da benimkini duyabilir. Uygulamayı açıp her tanıdığına ayrı bir bağlantı gönder.",
+      "button": "Tanıdıklarımı ekle"
     },
     "connectionInvited": {
       "title": "Davet kabul edildi",

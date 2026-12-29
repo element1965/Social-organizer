@@ -1243,7 +1243,7 @@
   "path": {
     "of": "{{count}} sur {{goal}}",
     "remind": "Rappeler",
-    "remindText": "Salut, tu peux demander à deux ou trois proches de confirmer sur Social Organizer que vous vous connaissez ? Comme ça, plus de gens entendront parler de nos besoins."
+    "remindText": "On invite ton entourage et le mien sur Social Organizer ? Si chacun ajoute tout son cercle, disons 30 à 40 personnes, des centaines de personnes pourraient entendre parler de ton besoin ou du mien. Ouvre l’appli et envoie à chacun un lien différent."
   },
   "intro": {
     "seed": {
@@ -1594,8 +1594,8 @@
     },
     "networkReminder": {
       "title": "{{name}}",
-      "body": "On fait déjà partie du même réseau. Ça te dirait d’inviter une ou deux personnes que tu connais à nous rejoindre ?",
-      "button": "Inviter quelqu’un"
+      "body": "On invite ton entourage et le mien à rejoindre le réseau ? Si chacun invite tout son cercle, disons 30 à 40 personnes, des centaines de personnes pourraient entendre parler de ton besoin ou du mien en seulement deux poignées de main. Ouvre l’appli et envoie à chacun un lien différent.",
+      "button": "Ajouter mon entourage"
     },
     "connectionInvited": {
       "title": "Invitation acceptée",
