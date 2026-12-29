@@ -31,6 +31,19 @@ function completeText(choice: OpenAI.Chat.Completions.ChatCompletion.Choice | un
 
 const PLACEHOLDER = /\{\w+\}/g;
 
+const LANGUAGE_NAMES = new Intl.DisplayNames(['en'], { type: 'language' });
+/** The script our own locale files use, where a language has more than one. */
+const SCRIPTS: Record<string, string> = { sr: 'sr-Cyrl', zh: 'zh-Hans' };
+
+/** The English name of a language for a prompt: a model reads the bare code "uk" as British English. */
+export function languageName(code: string): string {
+  try {
+    return LANGUAGE_NAMES.of(SCRIPTS[code] ?? code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
 async function callLLM(systemPrompt: string, userPrompt: string): Promise<string> {
   const messages: { role: 'system' | 'user'; content: string }[] = [
     { role: 'system', content: systemPrompt },
@@ -61,7 +74,7 @@ async function callLLM(systemPrompt: string, userPrompt: string): Promise<string
 }
 
 export async function translateText(text: string, fromLang: string, toLang: string): Promise<string> {
-  const systemPrompt = `You are a professional translator. Translate from ${fromLang} to ${toLang}. Only return the translation, nothing else.`;
+  const systemPrompt = `You are a professional translator. Translate from ${languageName(fromLang)} to ${languageName(toLang)}. Only return the translation, nothing else.`;
   return callLLM(systemPrompt, text);
 }
 
@@ -71,7 +84,7 @@ export async function translateFaqItem(
   fromLang: string,
   toLang: string,
 ): Promise<{ question: string; answer: string }> {
-  const systemPrompt = `You are a professional translator. Translate from ${fromLang} to ${toLang}. Return ONLY a JSON object with "question" and "answer" fields. No markdown, no explanation.`;
+  const systemPrompt = `You are a professional translator. Translate from ${languageName(fromLang)} to ${languageName(toLang)}. Return ONLY a JSON object with "question" and "answer" fields. No markdown, no explanation.`;
   const userPrompt = JSON.stringify({ question, answer });
 
   const result = await callLLM(systemPrompt, userPrompt);
@@ -87,12 +100,15 @@ export async function translateFaqItem(
 }
 
 export async function translateBroadcastMessage(text: string, toLang: string): Promise<string> {
-  const systemPrompt = `You are a professional translator. Translate the following message to ${toLang}. Only return the translation, nothing else. Preserve any HTML tags and any {placeholder} in curly braces exactly as written.`;
+  const systemPrompt = `You are a professional translator. Translate the following message to ${languageName(toLang)}. Only return the translation, nothing else. Preserve any HTML tags and any {placeholder} in curly braces exactly as written.`;
   const translated = await callLLM(systemPrompt, text);
   const lost = text.match(PLACEHOLDER)?.find((name) => !translated.includes(name));
   if (lost) throw new Error(`The translation lost ${lost}`);
   return translated;
 }
+
+/** Part of the cache key. Raise it when the prompt changes, so translations made with the old one are not reused. */
+const CACHE_VERSION = 'v2';
 
 /**
  * Translate with persistent DB cache.
@@ -102,7 +118,7 @@ export async function translateBroadcastMessage(text: string, toLang: string): P
 export async function translateWithCache(text: string, toLang: string): Promise<string> {
   if (toLang === 'ru') return text;
 
-  const sourceHash = createHash('md5').update(text).digest('hex');
+  const sourceHash = createHash('md5').update(`${CACHE_VERSION}:${text}`).digest('hex');
   const db = getDb();
 
   // Check DB cache
