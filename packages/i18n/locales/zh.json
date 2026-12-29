@@ -196,10 +196,8 @@
       "quietBody": "需求、新人和周期会出现在这里。",
       "dismiss": "隐藏：{{name}}",
       "newCount_other": "{{count}} 条新的",
-      "milestoneUnlocked": "可以告知需求了",
-      "milestoneUnlockedSub": "你的第1次握手和网络里的人数都已达标",
       "milestoneFirstNeed": "第一个需求",
-      "milestoneFirstNeedSub": "消息正沿握手传递",
+      "milestoneFirstNeedSub": "网络里与你最近的人优先",
       "milestoneFirstPart": "第一次参与",
       "milestoneFirstPartSub": "需求的发起人能看到你的参与",
       "accepted": "已确认相识",
@@ -232,8 +230,7 @@
     "milestone": {
       "firstBody": "现在你的需求消息可以到达第一个人，并经他们继续传递。",
       "ok": "好",
-      "unlockedBody": "你的第1次握手和网络里的人数都已达标。需要时，打开“{{tab}}”标签页，消息会沿着握手传出去。",
-      "firstNeedBody": "关于你需求的消息沿握手传递，由近及远。决定参与的人会出现在需求页面和参与者聊天中。",
+      "firstNeedBody": "你的需求消息可以在网络里沿着握手由近及远地传递。决定参与的人会出现在需求页面和参与者聊天中。",
       "firstPartBody": "你已告知参与。接下来做什么、怎么做，请在参与者聊天中直接与需求发起人商定。",
       "confirmedTitle": "联系已确认。"
     },
@@ -855,11 +852,11 @@
     },
     "why": {
       "title": "为什么以群体起步",
-      "lead": "要告知需求，你需要<b>第1次握手中的 {{direct}} 人</b>，即确认认识你的人，以及数到第6次握手的<b>网络中的 {{network}} 人</b>。第1次握手计入网络人数，你自己不计入。",
+      "lead": "只有你的网络里的人才会收到你的需求通知。所以，重要的是<b>有多少人已经确认彼此认识</b>。",
       "aloneLabel": "一个人时",
-      "alone": "两个数字都从零开始，你只能等认识的人一个个加入。",
-      "groupLabel": "{{n}} 个人一起时",
-      "group": "如果你们 {{n}} 个人一起加入，每人确认群里的 {{direct}} 个人，当天每个人都可以告知需求。"
+      "alone": "一开始，你的网络里还没有人。你要等认识的人一个个加入。",
+      "groupLabel": "一起加入",
+      "group": "大家都确认彼此认识后，从第一天起，无论谁告知需求，其他人都有可能收到通知。"
     },
     "own": {
       "title": "你们的群体照旧按自己的方式来",
@@ -871,7 +868,7 @@
       "title": "怎么开始",
       "s1": "安装应用并登录。打开“{{add}}”，用“{{share}}”私信给群里每个你认识的人各发一个专属链接。链接只能用一次：发到群聊里，也只能有一个人用它加入。",
       "s2": "打开自己的链接并点“{{known}}”的人，会向你发送申请。请在 24 小时内确认那些你当面认识的人。",
-      "s3": "见一次面。一个人在应用里打开“{{myQr}}”，另一个人点“{{scan}}”，二维码的主人就在那个屏幕上确认相识。这样一个晚上，每个人都能确认 {{direct}} 个人。",
+      "s3": "见一次面。一个人在应用里打开“{{myQr}}”，另一个人点“{{scan}}”，二维码的主人就在那个屏幕上确认相识。这样，大家用一个晚上就能确认彼此认识。",
       "s4": "每人设定“{{stake}}”：当网络里有人遇到困难时，你通常愿意拿出的金额。然后邀请群体之外的熟人。"
     },
     "texts": {
@@ -890,7 +887,7 @@
       "confirmLabel": "互相确认",
       "invite": "我在用 Social Organizer。在那里，当面认识的人一起建立网络。如果我们中有人因为失业或需要紧急手术等难事而告知需求，认识这个人的人会先收到通知，然后才是这些人的熟人。钱不经过这个应用。请打开我的链接，我会确认我们彼此认识：{{link}}",
       "explain": "Social Organizer 把当面认识的人联系在一起。我们中有人告知需求时，每个人自己决定是否参与，{{min}}起；如果涉及钱，钱在人与人之间直接往来。{{link}}",
-      "confirm": "要告知需求，我们每个人需要 5 个已确认的相识和网络中的 10 个人。应用里的链接只能用一次（“{{add}}” → “{{share}}”）：给你认识的每个人单独发一个链接。打开别人发给你的链接，点“{{known}}”。对方打开你的链接后，请确认你们彼此认识。下次见面我们可以更快：“{{myQr}}”和“{{scan}}”。"
+      "confirm": "我们当中确认彼此认识的人越多，当我们中有人告知需求时，能收到通知的人就越多。应用里的链接只能用一次（“{{add}}” → “{{share}}”）：给你认识的每个人单独发一个链接。打开别人发给你的链接，点“{{known}}”。对方打开你的链接后，请确认你们彼此认识。下次见面我们可以更快：“{{myQr}}”和“{{scan}}”。"
     },
     "honest": {
       "title": "跟群体坦白说清楚",
@@ -1101,8 +1098,6 @@
     "pendingRejectedNext": "打开应用，邀请一个你亲自认识的人。",
     "pendingDoneAccepted": "完成：你们认识",
     "pendingDoneRejected": "申请已拒绝",
-    "pendingErrLimitSelf": "你已有 150 位认识的人",
-    "pendingErrLimitOther": "此人已有 150 位认识的人",
     "pendingErrGone": "此人已删除账号",
     "pendingErrResolved": "这个申请已经回复过了",
     "pendingErrNotYours": "这个申请不是发给这个 Telegram 账号的",
@@ -1151,7 +1146,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1207,7 +1201,6 @@
     "reach_other": "发布时，最多有 {{people}} 人可能在手机上收到推送通知或 Telegram 消息，优先通知与你关系最近的人。",
     "reachNetwork_other": "你的关系网中有 {{people}} 人",
     "submit": "告知需求",
-    "seeHowToUnlock": "查看如何解锁",
     "ownTitle": "你的需求 · 需要 {{goal}}，已表明 {{current}}",
     "ownNoGoal": "你的需求",
     "largeTitle": "金额 {{amount}}，对吗？",
@@ -1215,7 +1208,6 @@
     "largeNo": "修改金额",
     "alreadyOpen": "你已经有一个同类型的进行中的需求",
     "bothTypesOpen": "每种需求都已有一项进行中。",
-    "serverLocked": "暂时还不能告知需求",
     "chatSheetTitle": "怎么创建聊天？",
     "chatSheetLead": "用你顺手的任何聊天工具。你需要一个群邀请链接。",
     "chatStep1": "建一个群并命名，例如“给 Anna”。",
@@ -1228,24 +1220,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "其他",
-    "preview": "看起来是什么样",
-    "previewHide": "隐藏示例",
-    "previewCaption": "需求在网络中是这样显示的"
+    "noNetwork": "你的网络里还没有人，所以没人会收到通知。你可以邀请认识的人，也可以自己把需求链接发给他们。"
   },
   "path": {
-    "title": "就快了：很快人们就会得知你的需求",
-    "titleEmpty": "附近有人之后，才能告知需求",
-    "titleOpen": "可以告知需求了",
-    "lead": "人们通过握手关系得知需求，关系最近的人最先知道。发布你的第一个需求只需两步。",
-    "circle": "第1次握手",
-    "network": "网络",
     "of": "{{count}} / {{goal}}",
-    "circleNote": "你亲自认识的人。发链接，或见面时出示二维码。",
-    "networkNote": "你的人添加他们的人，网络就会扩大。",
     "remind": "提醒",
-    "remindText": "你能和两三个亲近的人在 Social Organizer 里互相确认一下你们认识吗？这样就有更多人知道我们的需求了。",
-    "later": "以后",
-    "lonely_other": "{{names}} 还没有带来自己的人。你的人带来他们的人后，更多人会收到消息。"
+    "remindText": "你能和两三个亲近的人在 Social Organizer 里互相确认一下你们认识吗？这样就有更多人知道我们的需求了。"
   },
   "intro": {
     "seed": {
@@ -1276,7 +1256,7 @@
       },
       "need": {
         "title": "需求",
-        "text": "当你的网络中至少有 10 人，且其中至少有 5 人属于第1次握手，你就可以发布需求。"
+        "text": "在这里告知需求。网络里与你最近的人会优先收到通知，从你邀请的人开始。"
       },
       "invite": {
         "title": "第一次邀请",
@@ -1360,8 +1340,6 @@
     "used": "这个码已被使用。请让对方出示新的码。",
     "inviterGone": "此人的账号已删除。",
     "notFound": "找不到邀请。",
-    "limitSelf": "你已经有 150 位认识的人。这是上限。",
-    "limitOther": "此人已经有 150 位认识的人，不能再添加。",
     "scanError": "无法接受邀请。请重试。",
     "reading": "正在读取…",
     "resultHandshake": "现在是你的第1次握手",
@@ -1383,7 +1361,6 @@
       "hint": "你的熟人认识的人。只确认你本人认识的人。",
       "mutual": "共同熟人：{{count}}"
     },
-    "readyLine": "已有 {{min}} 个自己的联系：{{count}} / {{total}}",
     "oneTimeLabel": "邀请链接",
     "oneTimeNote": "每个链接只对一个人有效。请发给你亲自认识的人。",
     "rulesConfirm": "对方发送同意，然后由你确认相识。如果没有回应，申请会在 24 小时后消失。",

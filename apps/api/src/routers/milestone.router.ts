@@ -12,7 +12,7 @@ export const milestoneRouter = router({
     const directCount = directConnectionCount(ctx);
     const [stored, current] = await Promise.all([readRows(), directCount]);
     // Catch up from stored facts (old accounts, a missed sync, a network that grew through other people)
-    const { found } = await recordMissing(ctx.db, ctx.userId, stored, { restored: true, directCount });
+    const { found } = await recordMissing(ctx.db, ctx.userId, stored, { restored: true });
     const rows = found ? await readRows() : stored;
 
     // The related person is shown only while they are still a direct connection and the account exists:
@@ -54,7 +54,8 @@ export const milestoneRouter = router({
 
   /** The short confirmation was shown (or closed) — never show it again, on any device. */
   markSeen: protectedProcedure
-    .input(z.object({ kind: kindSchema }))
+    // NEED_UNLOCKED: a tab on an older build may still close its sheet
+    .input(z.object({ kind: kindSchema.or(z.literal('NEED_UNLOCKED')) }))
     .mutation(async ({ ctx, input }) => {
       await ctx.db.userMilestone.updateMany({
         where: { userId: ctx.userId, kind: input.kind, seenAt: null },

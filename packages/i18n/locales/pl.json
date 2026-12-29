@@ -205,10 +205,8 @@
       "newCount_many": "{{count}} nowych",
       "newCount_one": "{{count}} nowe",
       "newCount_other": "{{count}} nowego",
-      "milestoneUnlocked": "Możesz zgłosić potrzebę",
-      "milestoneUnlockedSub": "Masz już wystarczająco dużo osób w pierwszym uścisku dłoni i w sieci",
       "milestoneFirstNeed": "Pierwsza potrzeba",
-      "milestoneFirstNeedSub": "Wiadomość idzie po uściskach dłoni",
+      "milestoneFirstNeedSub": "W Twojej sieci pierwszeństwo mają najbliżsi",
       "milestoneFirstPart": "Pierwszy udział",
       "milestoneFirstPartSub": "Autor potrzeby widzi Twój udział",
       "accepted": "znajomość potwierdzona",
@@ -241,8 +239,7 @@
     "milestone": {
       "firstBody": "Teraz wiadomość o Twojej potrzebie może dotrzeć do pierwszej osoby, a przez nią — dalej.",
       "ok": "Super",
-      "unlockedBody": "Masz już wystarczająco dużo osób w pierwszym uścisku dłoni i w sieci. Gdy zajdzie potrzeba, otwórz kartę „{{tab}}”: wiadomość pójdzie przez uściski dłoni.",
-      "firstNeedBody": "Wiadomość o Twojej potrzebie idzie po uściskach dłoni, od najbliższych do dalszych. Kto zdecyduje się wziąć udział, pojawi się na stronie potrzeby i w czacie uczestników.",
+      "firstNeedBody": "Wiadomość o Twojej potrzebie może dotrzeć do osób w Twojej sieci przez kolejne uściski dłoni, od najbliższych do dalszych. Kto zdecyduje się wziąć udział, pojawi się na stronie potrzeby i w czacie uczestników.",
       "firstPartBody": "Zgłosiłeś udział. Co i jak robić dalej, ustalasz bezpośrednio z autorem potrzeby, w czacie uczestników.",
       "confirmedTitle": "Połączenie potwierdzone."
     },
@@ -876,11 +873,11 @@
     },
     "why": {
       "title": "Dlaczego zacząć jako grupa",
-      "lead": "Aby zgłosić potrzebę, potrzebujesz <b>{{direct}} osób w 1. uścisku dłoni</b>, czyli takich, które potwierdziły znajomość z Tobą, oraz <b>{{network}} osób w sieci</b> do 6. uścisku dłoni. 1. uścisk dłoni wlicza się do tej liczby, a Ty się do niej nie wliczasz.",
+      "lead": "Powiadomienie o Twojej potrzebie dostają tylko osoby z Twojej sieci. Dlatego liczy się to, <b>ile osób potwierdziło, że się znają</b>.",
       "aloneLabel": "W pojedynkę",
-      "alone": "Oba liczniki zaczynają od zera i czekasz, aż dołączą osoby, które znasz.",
-      "groupLabel": "Gdy jest was {{n}}",
-      "group": "Jeśli dołączy was {{n}} i każda osoba potwierdzi znajomość z {{direct}} osobami z grupy, każda będzie mogła zgłosić potrzebę tego samego dnia."
+      "alone": "Na początku w Twojej sieci nikogo nie ma. Czekasz, aż kolejni znajomi dołączą.",
+      "groupLabel": "W grupie",
+      "group": "Gdy wszyscy potwierdzicie, że się znacie, wiadomość o potrzebie każdej osoby z grupy może dotrzeć do pozostałych już pierwszego dnia."
     },
     "own": {
       "title": "Wasza grupa zostaje przy swoich zwyczajach",
@@ -892,7 +889,7 @@
       "title": "Jak zacząć",
       "s1": "Zainstaluj aplikację i zaloguj się. Otwórz „{{add}}” i przyciskiem „{{share}}” wyślij każdej znajomej osobie z grupy osobny link w prywatnej wiadomości. Link jest jednorazowy: wysłany na czat grupy, wpuści tylko jedną osobę.",
       "s2": "Kto otworzy swój link i stuknie „{{known}}”, wyśle ci zgłoszenie. W ciągu 24 godzin potwierdź osoby, które znasz osobiście.",
-      "s3": "Spotkajcie się raz. Jedna osoba otwiera w aplikacji „{{myQr}}”, druga stuka „{{scan}}”, a właściciel kodu potwierdza znajomość od razu na ekranie. Tak w jeden wieczór każdy może potwierdzić po {{direct}} znajomości.",
+      "s3": "Spotkajcie się raz. Jedna osoba otwiera w aplikacji „{{myQr}}”, druga stuka „{{scan}}”, a właściciel kodu potwierdza znajomość od razu na ekranie. W jeden wieczór możecie wszyscy potwierdzić, że się znacie.",
       "s4": "Każde z was ustawia „{{stake}}”: kwotę, którą zwykle jest gotowe dać, gdy komuś w sieci jest ciężko. Potem zaproście znajomych spoza grupy."
     },
     "texts": {
@@ -911,7 +908,7 @@
       "confirmLabel": "Potwierdźcie się nawzajem",
       "invite": "Jestem teraz w Social Organizer. Ludzie, którzy znają się osobiście, budują tam sieć. Jeśli ktoś z naszej grupy zgłosi potrzebę z powodu utraty pracy czy pilnej operacji, jako pierwsze dowiedzą się o tym osoby, które znają tę osobę, a później ich znajomi. Przez aplikację nie przechodzą żadne pieniądze. Otwórz mój link, a potwierdzę, że się znamy: {{link}}",
       "explain": "Social Organizer łączy ludzi, którzy znają się osobiście. Gdy ktoś z naszej grupy zgłasza potrzebę, udział jest indywidualną decyzją. Można wziąć udział od {{min}}, a pieniądze, jeśli w ogóle, idą bezpośrednio między ludźmi. {{link}}",
-      "confirm": "Aby zgłosić potrzebę, każde z nas potrzebuje 5 potwierdzonych znajomości i 10 osób w sieci. Linki w aplikacji są jednorazowe („{{add}}” → „{{share}}”): wyślij każdej osobie, którą znasz osobiście, osobny link. Otwierajcie linki, które przyszły do Was, i stukajcie „{{known}}”. Potwierdzajcie znajomość z tymi, którzy przyszli przez Wasz link. Na następnym spotkaniu zrobimy to szybciej: „{{myQr}}” i „{{scan}}”."
+      "confirm": "Im więcej osób z naszej grupy potwierdzi, że się znamy, tym więcej osób może się dowiedzieć o potrzebie zgłoszonej przez kogoś z nas. Linki w aplikacji są jednorazowe („{{add}}” → „{{share}}”): wyślijcie każdej osobie, którą znacie osobiście, osobny link. Otwierajcie linki, które przyszły do Was, i stukajcie „{{known}}”. Potwierdzajcie znajomość z tymi, którzy przyszli przez Wasz link. Na następnym spotkaniu zrobimy to szybciej: „{{myQr}}” i „{{scan}}”."
     },
     "honest": {
       "title": "Powiedz grupie wprost",
@@ -1122,8 +1119,6 @@
     "pendingRejectedNext": "Otwórz aplikację i zaproś osobę, którą znasz osobiście.",
     "pendingDoneAccepted": "Gotowe: znacie się",
     "pendingDoneRejected": "Prośba odrzucona",
-    "pendingErrLimitSelf": "Masz już 150 znajomych",
-    "pendingErrLimitOther": "Ta osoba ma już 150 znajomych",
     "pendingErrGone": "Ta osoba usunęła konto",
     "pendingErrResolved": "Na tę prośbę już odpowiedziano",
     "pendingErrNotYours": "Ta prośba nie jest dla tego konta Telegram",
@@ -1172,7 +1167,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1234,7 +1228,6 @@
     "reachNetwork_many": "{{people}} osób w Twojej sieci",
     "reachNetwork_other": "{{people}} osób w Twojej sieci",
     "submit": "Zgłoś potrzebę",
-    "seeHowToUnlock": "Zobacz, jak uzyskać dostęp",
     "ownTitle": "Twoja potrzeba · {{current}} z {{goal}}",
     "ownNoGoal": "Twoja potrzeba",
     "largeTitle": "Kwota {{amount}}, zgadza się?",
@@ -1242,7 +1235,6 @@
     "largeNo": "Zmień kwotę",
     "alreadyOpen": "Masz już otwartą potrzebę tego typu",
     "bothTypesOpen": "Masz otwartą potrzebę każdego typu.",
-    "serverLocked": "Zgłaszanie potrzeby jest jeszcze niedostępne",
     "chatSheetTitle": "Jak utworzyć czat?",
     "chatSheetLead": "Dowolny komunikator, w którym Ci wygodnie. Potrzebny jest link-zaproszenie do grupy.",
     "chatStep1": "Utwórz grupę i nazwij ją, na przykład „Dla Anny”.",
@@ -1255,27 +1247,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Inny",
-    "preview": "Jak to wygląda",
-    "previewHide": "Ukryj przykład",
-    "previewCaption": "Tak potrzeba wygląda w sieci"
+    "noNetwork": "W Twojej sieci jeszcze nikogo nie ma, więc nikt nie dostanie powiadomienia. Zaproś znajomych lub wyślij im bezpośrednio link do swojej potrzeby."
   },
   "path": {
-    "title": "Jeszcze trochę i ludzie dowiedzą się o potrzebie",
-    "titleEmpty": "Potrzebę zgłosisz, gdy pojawią się osoby obok",
-    "titleOpen": "Możesz zgłosić potrzebę",
-    "lead": "O potrzebie ludzie dowiadują się przez uściski dłoni, zaczynając od najbliższych. Dwa kroki do zgłoszenia pierwszej potrzeby.",
-    "circle": "Pierwszy uścisk dłoni",
-    "network": "Sieć",
     "of": "{{count}} z {{goal}}",
-    "circleNote": "Osoby, które znasz osobiście. Link albo kod QR przy spotkaniu.",
-    "networkNote": "Rośnie, gdy Twoi ludzie dodają swoich.",
     "remind": "Przypomnij",
-    "remindText": "Hej, możesz potwierdzić znajomość z paroma bliskimi osobami w Social Organizer? Wtedy więcej osób dowie się o naszych potrzebach.",
-    "later": "Później",
-    "lonely_few": "Na razie nikt nie doszedł od: {{names}}. Gdy Twoi ludzie przyprowadzą swoich, wiadomość dostanie więcej osób.",
-    "lonely_many": "Na razie nikt nie doszedł od: {{names}} i innych. Gdy Twoi ludzie przyprowadzą swoich, wiadomość dostanie więcej osób.",
-    "lonely_one": "Na razie nikt nie doszedł od: {{names}}. Gdy Twoi ludzie przyprowadzą swoich, wiadomość dostanie więcej osób.",
-    "lonely_other": "Na razie nikt nie doszedł od: {{names}}. Gdy Twoi ludzie przyprowadzą swoich, wiadomość dostanie więcej osób."
+    "remindText": "Hej, możesz potwierdzić znajomość z paroma bliskimi osobami w Social Organizer? Wtedy więcej osób dowie się o naszych potrzebach."
   },
   "intro": {
     "seed": {
@@ -1306,7 +1283,7 @@
       },
       "need": {
         "title": "Potrzeba",
-        "text": "Możesz zgłosić potrzebę, gdy w Twojej sieci jest co najmniej 10 osób, w tym co najmniej 5 w pierwszym uścisku dłoni."
+        "text": "Tutaj zgłaszasz potrzebę. Jako pierwsze dowiadują się o niej osoby najbliżej Ciebie w sieci, zaczynając od osób, które zaprosisz."
       },
       "invite": {
         "title": "Pierwsze zaproszenie",
@@ -1390,8 +1367,6 @@
     "used": "Ten kod został już użyty. Poproś o pokazanie nowego kodu.",
     "inviterGone": "Konto tej osoby zostało usunięte.",
     "notFound": "Nie znaleziono zaproszenia.",
-    "limitSelf": "Masz już 150 znajomych. To maksimum.",
-    "limitOther": "Ta osoba ma już 150 znajomych, więc nie da się dodać nikogo więcej.",
     "scanError": "Nie udało się przyjąć zaproszenia. Spróbuj jeszcze raz.",
     "reading": "Odczytujemy kod…",
     "resultHandshake": "Teraz Twój 1. uścisk dłoni",
@@ -1416,7 +1391,6 @@
       "hint": "Osoby, które znają Twoi znajomi. Potwierdzaj tylko tych, których znasz osobiście.",
       "mutual": "Wspólni znajomi: {{count}}"
     },
-    "readyLine": "Mają {{min}} własnych połączeń: {{count}} z {{total}}",
     "oneTimeLabel": "Link z zaproszeniem",
     "oneTimeNote": "Każdy link działa dla jednej osoby. Wyślij go komuś, kogo znasz osobiście.",
     "rulesConfirm": "Ta osoba wyśle zgodę, a Ty potwierdzisz znajomość. Bez odpowiedzi zgłoszenie zniknie po 24 godzinach.",

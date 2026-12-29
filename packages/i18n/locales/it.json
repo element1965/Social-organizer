@@ -202,10 +202,8 @@
       "newCount_many": "{{count}} nuovi",
       "newCount_one": "{{count}} nuovo",
       "newCount_other": "{{count}} nuovi",
-      "milestoneUnlocked": "Puoi comunicare un bisogno",
-      "milestoneUnlockedSub": "Hai abbastanza persone nella tua prima stretta di mano e nella tua rete",
       "milestoneFirstNeed": "Primo bisogno",
-      "milestoneFirstNeedSub": "Il messaggio viaggia per strette di mano",
+      "milestoneFirstNeedSub": "Nella tua rete ha la precedenza chi ti è più vicino",
       "milestoneFirstPart": "Prima partecipazione",
       "milestoneFirstPartSub": "Chi ha comunicato il bisogno vede la tua partecipazione",
       "accepted": "ha confermato la conoscenza",
@@ -238,8 +236,7 @@
     "milestone": {
       "firstBody": "Ora il messaggio sul tuo bisogno può arrivare alla prima persona e, attraverso di lei, andare oltre.",
       "ok": "Ottimo",
-      "unlockedBody": "Hai abbastanza persone nella tua prima stretta di mano e nella tua rete. Quando ti servirà, apri la scheda «{{tab}}»: il messaggio passerà di stretta di mano in stretta di mano.",
-      "firstNeedBody": "Il messaggio sul tuo bisogno viaggia per strette di mano, dai più vicini ai più lontani. Chi decide di partecipare compare nella pagina del bisogno e nella chat dei partecipanti.",
+      "firstNeedBody": "Il messaggio sul tuo bisogno può passare di stretta di mano in stretta di mano nella tua rete, dai più vicini ai più lontani. Chi decide di partecipare compare nella pagina del bisogno e nella chat dei partecipanti.",
       "firstPartBody": "Hai comunicato la partecipazione. Cosa fare dopo e come, lo concordi direttamente con chi ha comunicato il bisogno, nella chat dei partecipanti.",
       "confirmedTitle": "Legame confermato."
     },
@@ -869,11 +866,11 @@
     },
     "why": {
       "title": "Perché partire in gruppo",
-      "lead": "Per comunicare un bisogno ti servono <b>{{direct}} persone nella tua 1ª stretta di mano</b>, che hanno confermato di conoscerti, e <b>{{network}} persone nella tua rete</b>, contando fino alla 6ª stretta di mano. La tua 1ª stretta di mano rientra in questo numero, tu no.",
+      "lead": "Solo le persone della tua rete ricevono notifiche sul tuo bisogno. Per questo conta <b>quante persone hanno confermato di conoscersi</b>.",
       "aloneLabel": "Per conto tuo",
-      "alone": "Entrambi i contatori partono da zero e aspetti che arrivi ogni conoscente.",
-      "groupLabel": "In {{n}}",
-      "group": "Se entrate in {{n}} e ogni persona conferma {{direct}} conoscenze nel gruppo, potrete comunicare un bisogno il giorno stesso."
+      "alone": "All’inizio nella tua rete non c’è nessuno. Aspetti che le persone che conosci si uniscano una alla volta.",
+      "groupLabel": "In gruppo",
+      "group": "Una volta che tutti avete confermato di conoscervi, il bisogno comunicato da uno qualsiasi di voi può arrivare agli altri fin dal primo giorno."
     },
     "own": {
       "title": "Il vostro gruppo resta com'è",
@@ -885,7 +882,7 @@
       "title": "Come iniziare",
       "s1": "Installa l'app e accedi. Apri «{{add}}» e con «{{share}}» manda a ogni persona del gruppo che conosci un link tutto suo, in un messaggio privato. Un link vale una volta: pubblicato nella chat del gruppo, fa entrare una sola persona.",
       "s2": "Chi apre il suo link e tocca «{{known}}» ti invia una richiesta. Conferma entro 24 ore le persone che conosci di persona.",
-      "s3": "Incontratevi una volta. Nell’app uno apre «{{myQr}}», l’altro tocca «{{scan}}», e chi mostra il codice conferma la conoscenza direttamente su quello schermo. Così in una serata ognuno può confermare {{direct}} conoscenze.",
+      "s3": "Incontratevi una volta. Nell’app uno apre «{{myQr}}», l’altro tocca «{{scan}}», e chi mostra il codice conferma la conoscenza direttamente su quello schermo. Così in una serata potete tutti confermare di conoscervi.",
       "s4": "In «{{stake}}», imposta l’importo che di solito potresti dare quando qualcuno nella rete è in difficoltà. Poi invita le persone che conosci fuori dal gruppo."
     },
     "texts": {
@@ -904,7 +901,7 @@
       "confirmLabel": "Confermarsi a vicenda",
       "invite": "Ora sono su Social Organizer. Lì persone che si conoscono di persona costruiscono una rete. Se nel gruppo viene comunicato un bisogno per un problema serio, come la perdita del lavoro o un intervento urgente, lo viene a sapere prima chi conosce la persona che l’ha comunicato, poi le loro conoscenze. Nell'app non passa denaro. Apri il mio link e confermerò che ci conosciamo: {{link}}",
       "explain": "Social Organizer riunisce persone che si conoscono di persona. Quando nel gruppo viene comunicato un bisogno, partecipare è una scelta personale. Si può partecipare da {{min}}, e il denaro, se c’è, passa direttamente tra le persone. {{link}}",
-      "confirm": "Per comunicare un bisogno, ognuno di noi deve avere 5 conoscenze confermate e 10 persone nella rete. I link nell’app valgono una sola volta («{{add}}» → «{{share}}»): mandate a ogni persona che conoscete di persona un link tutto suo. Aprite i link che vi sono arrivati e toccate «{{known}}». Quando qualcuno apre il vostro link, confermate che vi conoscete. Al prossimo incontro faremo prima: «{{myQr}}» e «{{scan}}»."
+      "confirm": "Più siamo a confermare che ci conosciamo, più persone possono venire a sapere di un bisogno quando uno di noi lo comunica. I link nell’app valgono una sola volta («{{add}}» → «{{share}}»): mandate a ogni persona che conoscete di persona un link tutto suo. Aprite i link che vi sono arrivati e toccate «{{known}}». Quando qualcuno apre il vostro link, confermate che vi conoscete. Al prossimo incontro faremo prima: «{{myQr}}» e «{{scan}}»."
     },
     "honest": {
       "title": "Dillo chiaro al tuo gruppo",
@@ -1115,8 +1112,6 @@
     "pendingRejectedNext": "Apri l’app e invita una persona che conosci di persona.",
     "pendingDoneAccepted": "Fatto: vi conoscete",
     "pendingDoneRejected": "Richiesta rifiutata",
-    "pendingErrLimitSelf": "Hai già 150 conoscenti",
-    "pendingErrLimitOther": "Questa persona ha già 150 conoscenti",
     "pendingErrGone": "Questa persona ha eliminato l'account",
     "pendingErrResolved": "Questa richiesta ha già una risposta",
     "pendingErrNotYours": "Questa richiesta non è per questo account Telegram",
@@ -1165,7 +1160,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1225,7 +1219,6 @@
     "reachNetwork_many": "{{people}} persone nella tua rete",
     "reachNetwork_other": "{{people}} persone nella tua rete",
     "submit": "Comunica un bisogno",
-    "seeHowToUnlock": "Scopri come ottenere l’accesso",
     "ownTitle": "Il tuo bisogno · {{current}} su {{goal}}",
     "ownNoGoal": "Il tuo bisogno",
     "largeTitle": "Importo {{amount}}, è giusto?",
@@ -1233,7 +1226,6 @@
     "largeNo": "Cambia importo",
     "alreadyOpen": "Hai già un bisogno aperto di questo tipo",
     "bothTypesOpen": "Hai un bisogno aperto per ogni tipo.",
-    "serverLocked": "Non puoi ancora comunicare un bisogno",
     "chatSheetTitle": "Come creo una chat?",
     "chatSheetLead": "Qualunque messenger ti sia comodo. Serve un link di invito a un gruppo.",
     "chatStep1": "Crea un gruppo e dagli un nome, per esempio «Per Anna».",
@@ -1246,26 +1238,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Altro",
-    "preview": "Come appare",
-    "previewHide": "Nascondi l'esempio",
-    "previewCaption": "Ecco come appare un bisogno nella rete"
+    "noNetwork": "Nella tua rete non c’è ancora nessuno, quindi nessuno riceverà una notifica. Invita le persone che conosci o invia loro direttamente il link al tuo bisogno."
   },
   "path": {
-    "title": "Ancora un po' e le persone verranno a sapere del tuo bisogno",
-    "titleEmpty": "Potrai comunicare un bisogno quando avrai persone intorno",
-    "titleOpen": "Puoi comunicare un bisogno",
-    "lead": "Le persone vengono a sapere di un bisogno attraverso le strette di mano, a partire dalle più vicine. Due passi per segnalare il tuo primo bisogno.",
-    "circle": "Prima stretta di mano",
-    "network": "Rete",
     "of": "{{count}} di {{goal}}",
-    "circleNote": "Persone che conosci di persona. Un link, o il QR quando vi incontrate.",
-    "networkNote": "Cresce quando le tue persone aggiungono le loro.",
     "remind": "Ricorda",
-    "remindText": "Ciao, ti va di confermare su Social Organizer con un paio di amici che vi conoscete? Così più persone sapranno dei nostri bisogni.",
-    "later": "Più tardi",
-    "lonely_many": "{{names}} non hanno ancora aggiunto nessuno. Quando le tue persone portano le loro, più persone ricevono il messaggio.",
-    "lonely_one": "{{names}} non ha ancora aggiunto nessuno. Quando le tue persone portano le loro, più persone ricevono il messaggio.",
-    "lonely_other": "{{names}} non hanno ancora aggiunto nessuno. Quando le tue persone portano le loro, più persone ricevono il messaggio."
+    "remindText": "Ciao, ti va di confermare su Social Organizer con un paio di amici che vi conoscete? Così più persone sapranno dei nostri bisogni."
   },
   "intro": {
     "seed": {
@@ -1296,7 +1274,7 @@
       },
       "need": {
         "title": "Bisogno",
-        "text": "Puoi comunicare un bisogno quando nella tua rete ci sono almeno 10 persone, di cui almeno 5 nella prima stretta di mano."
+        "text": "Qui puoi comunicare un bisogno. Nella tua rete lo vengono a sapere prima le persone più vicine a te, a partire da quelle che inviti."
       },
       "invite": {
         "title": "Il tuo primo invito",
@@ -1380,8 +1358,6 @@
     "used": "Questo codice è già stato usato. Chiedi di mostrarti il nuovo codice.",
     "inviterGone": "L'account di questa persona è stato eliminato.",
     "notFound": "Invito non trovato.",
-    "limitSelf": "Hai già 150 conoscenti. È il massimo.",
-    "limitOther": "Questa persona ha già 150 conoscenti, quindi non se ne possono aggiungere altri.",
     "scanError": "Impossibile accettare l'invito. Riprova.",
     "reading": "Lettura del codice…",
     "resultHandshake": "Ora la tua 1ª stretta di mano",
@@ -1405,7 +1381,6 @@
       "hint": "Persone che i tuoi conoscenti conoscono. Conferma solo chi conosci di persona.",
       "mutual": "Conoscenti in comune: {{count}}"
     },
-    "readyLine": "Hanno {{min}} connessioni proprie: {{count}} su {{total}}",
     "oneTimeLabel": "Link di invito",
     "oneTimeNote": "Ogni link vale per una sola persona. Mandalo a qualcuno che conosci di persona.",
     "rulesConfirm": "L’altra persona manda il suo consenso, poi tu confermi la conoscenza. Senza risposta, la richiesta sparisce dopo 24 ore.",

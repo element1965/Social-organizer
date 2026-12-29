@@ -11,7 +11,6 @@ import { SuggestList } from '../components/add/SuggestList';
 import { QueryState } from '../components/profile/QueryState';
 import { Skeleton } from '../components/ui2/Skeleton';
 import { ShakeHint } from '../components/shake/ShakeHint';
-import { PathCard } from '../components/circle/PathToRequest';
 import { trpc } from '../lib/trpc';
 
 interface ConfirmPerson {
@@ -62,8 +61,6 @@ export function AddPage() {
         </Card>
       )}
       <ShakeHint className="mt-4" />
-      {/* While asking is locked, the explanation sits below the link: the link is what to do first. */}
-      <PathCard className="mt-4" />
       <SuggestList className="mt-4" names={names} />
       {listFailed ? (
         <div className="mt-4">

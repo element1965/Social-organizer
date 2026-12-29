@@ -17,10 +17,6 @@ type Props = {
 /** Server error codes from connection-request.service mapped to a clear next step. */
 export function errorKey(code: string | undefined): string {
   switch (code) {
-    case 'CONNECTION_LIMIT_SELF':
-      return 'add.limitSelf';
-    case 'CONNECTION_LIMIT_OTHER':
-      return 'add.limitOther';
     case 'REQUESTER_DELETED':
       return 'circle.acquaint.errGone';
     case 'REQUEST_ALREADY_RESOLVED':
@@ -61,7 +57,6 @@ export function AcquaintSheet({ request, onClose }: Props) {
     void utils.connection.getNetworkStats.invalidate();
     void utils.stats.networkFigure.invalidate();
     void utils.milestone.list.invalidate();
-    void utils.collection.askAccess.invalidate();
   };
 
   const accept = trpc.pending.accept.useMutation({

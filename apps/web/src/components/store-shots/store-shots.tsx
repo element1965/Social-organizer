@@ -120,10 +120,9 @@ declare global {
   }
 }
 
-// --- Fixed answers for the Need tab (AskPage): the person may ask, and their network is the example's ----------
+// --- Fixed answers for the Need tab (AskPage): the person's network is the example's ----------
 
 const FIXTURES: Record<string, unknown> = {
-  'collection.askAccess': { allowed: true, directCount: DEMO_RINGS[1] },
   'stats.networkFigure': {
     people: DEMO_PEOPLE,
     canHelp: DEMO_CAN_HELP,

@@ -199,10 +199,8 @@
       "dismiss": "Verbergen: {{name}}",
       "newCount_one": "{{count}} nieuw",
       "newCount_other": "{{count}} nieuwe",
-      "milestoneUnlocked": "Je kunt een behoefte melden",
-      "milestoneUnlockedSub": "Je hebt genoeg mensen in je eerste handdruk en in je netwerk",
       "milestoneFirstNeed": "Eerste behoefte",
-      "milestoneFirstNeedSub": "Het bericht gaat via handdrukken",
+      "milestoneFirstNeedSub": "In je netwerk gaan de mensen die het dichtst bij je staan voor",
       "milestoneFirstPart": "Eerste deelname",
       "milestoneFirstPartSub": "De indiener van de behoefte ziet je deelname",
       "accepted": "heeft de kennismaking bevestigd",
@@ -235,8 +233,7 @@
     "milestone": {
       "firstBody": "Je behoefte kan nu de eerste persoon bereiken, en via die persoon verder gaan.",
       "ok": "Top",
-      "unlockedBody": "Je hebt genoeg mensen in je eerste handdruk en in je netwerk. Als het nodig is, open je het tabblad “{{tab}}” om een bericht via handdrukken te sturen.",
-      "firstNeedBody": "Het bericht over je behoefte gaat via handdrukken, eerst naar de dichtstbijzijnden. Wie besluit deel te nemen, verschijnt op de behoeftepagina en in de chat van de deelnemers.",
+      "firstNeedBody": "Het bericht over je behoefte kan via handdrukken door je netwerk gaan, eerst naar de mensen die het dichtst bij je staan. Wie besluit deel te nemen, verschijnt op de behoeftepagina en in de chat van de deelnemers.",
       "firstPartBody": "Je hebt je deelname gemeld. Wat je daarna doet en hoe, spreek je rechtstreeks af met de indiener, in de chat van de deelnemers.",
       "confirmedTitle": "Verbinding bevestigd."
     },
@@ -862,11 +859,11 @@
     },
     "why": {
       "title": "Waarom als groep beginnen",
-      "lead": "Om een behoefte te melden heb je <b>{{direct}} mensen in je 1e handdruk</b> nodig die hebben bevestigd dat ze je kennen, en <b>{{network}} mensen in je netwerk</b>, geteld tot de 6e handdruk. Je 1e handdruk telt mee in je netwerk; jij zelf niet.",
+      "lead": "Alleen mensen in je netwerk krijgen een melding over je behoefte. Daarom telt <b>hoeveel mensen hebben bevestigd dat ze elkaar kennen</b>.",
       "aloneLabel": "Alleen",
-      "alone": "Beide tellers beginnen bij nul en je wacht tot elke kennis erbij komt.",
-      "groupLabel": "Met {{n}} personen",
-      "group": "Als jullie met {{n}} personen meedoen en per persoon {{direct}} anderen uit de groep bevestigen, kan ieder van jullie dezelfde dag een behoefte melden."
+      "alone": "In het begin is je netwerk leeg. Je wacht tot je kennissen zich een voor een aansluiten.",
+      "groupLabel": "Als groep",
+      "group": "Zodra jullie allemaal hebben bevestigd dat jullie elkaar kennen, kan een behoefte die een van jullie meldt de anderen al op de eerste dag bereiken."
     },
     "own": {
       "title": "Je groep houdt haar eigen manier",
@@ -878,7 +875,7 @@
       "title": "Zo begin je",
       "s1": "Installeer de app en log in. Open ‘{{add}}’ en stuur met ‘{{share}}’ iedereen die je uit de groep kent een eigen link, in een privébericht. Een link werkt één keer: in de groepschat gezet, laat hij maar één persoon binnen.",
       "s2": "Wie de eigen link opent en op ‘{{known}}’ tikt, stuurt je een verzoek. Bevestig binnen 24 uur de mensen die je persoonlijk kent.",
-      "s3": "Spreek één keer af. In de app opent de een “{{myQr}}” en tikt de ander op “{{scan}}”; de eigenaar van de code bevestigt de kennismaking meteen op dat scherm. Zo kan ieder van jullie op één avond {{direct}} anderen bevestigen.",
+      "s3": "Spreek één keer af. In de app opent de een ‘{{myQr}}’ en tikt de ander op ‘{{scan}}’; de eigenaar van de code bevestigt de kennismaking meteen op dat scherm. Zo kunnen jullie op één avond allemaal bevestigen dat jullie elkaar kennen.",
       "s4": "Ieder stelt ‘{{stake}}’ in: het bedrag dat je meestal wilt geven als iemand in het netwerk in de problemen zit. Nodig daarna kennissen buiten de groep uit."
     },
     "texts": {
@@ -897,7 +894,7 @@
       "confirmLabel": "Elkaar bevestigen",
       "invite": "Ik zit nu op Social Organizer. Mensen die elkaar persoonlijk kennen bouwen daar een netwerk. Als iemand uit onze groep een behoefte meldt na baanverlies of voor een spoedoperatie, horen de kennissen van die persoon het eerst, daarna hun kennissen. Er gaat geen geld via de app. Open mijn link, dan bevestig ik dat we elkaar kennen: {{link}}",
       "explain": "Social Organizer brengt mensen samen die elkaar persoonlijk kennen. Als een van ons een behoefte meldt, bepaal je zelf of je meedoet. Dat kan vanaf {{min}}. Geld gaat, als het zover komt, rechtstreeks tussen mensen. {{link}}",
-      "confirm": "Om een behoefte te melden heeft ieder van ons 5 bevestigde kennismakingen en 10 mensen in het netwerk nodig. Links in de app zijn eenmalig (“{{add}}” → “{{share}}”): stuur iedereen die je kent een eigen link. Open de links die je krijgt en tik op “{{known}}”. Als iemand je link opent, bevestig dan dat jullie elkaar kennen. Bij onze volgende bijeenkomst gaat het sneller: “{{myQr}}” en “{{scan}}”."
+      "confirm": "Hoe meer van ons bevestigen dat we elkaar kennen, hoe meer mensen het kunnen horen als een van ons een behoefte meldt. Links in de app zijn eenmalig (‘{{add}}’ → ‘{{share}}’): stuur iedereen die je kent een eigen link. Open de links die je krijgt en tik op ‘{{known}}’. Als iemand je link opent, bevestig dan dat jullie elkaar kennen. Bij onze volgende bijeenkomst gaat het sneller: ‘{{myQr}}’ en ‘{{scan}}’."
     },
     "honest": {
       "title": "Zeg het je groep eerlijk",
@@ -1108,8 +1105,6 @@
     "pendingRejectedNext": "Open de app en nodig iemand uit die je persoonlijk kent.",
     "pendingDoneAccepted": "Klaar: jullie kennen elkaar",
     "pendingDoneRejected": "Verzoek afgewezen",
-    "pendingErrLimitSelf": "Je hebt al 150 kennissen",
-    "pendingErrLimitOther": "Deze persoon heeft al 150 kennissen",
     "pendingErrGone": "Deze persoon heeft het account verwijderd",
     "pendingErrResolved": "Dit verzoek is al beantwoord",
     "pendingErrNotYours": "Dit verzoek is niet voor dit Telegram-account",
@@ -1158,7 +1153,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1216,7 +1210,6 @@
     "reachNetwork_one": "{{people}} persoon in je netwerk",
     "reachNetwork_other": "{{people}} mensen in je netwerk",
     "submit": "Behoefte melden",
-    "seeHowToUnlock": "Bekijk hoe je toegang krijgt",
     "ownTitle": "Je behoefte · {{current}} van {{goal}}",
     "ownNoGoal": "Je behoefte",
     "largeTitle": "Bedrag {{amount}}, klopt dat?",
@@ -1224,7 +1217,6 @@
     "largeNo": "Bedrag wijzigen",
     "alreadyOpen": "Je hebt al een open behoefte van dit type",
     "bothTypesOpen": "Je hebt van elk type één open behoefte.",
-    "serverLocked": "Een behoefte melden kan nog niet",
     "chatSheetTitle": "Hoe maak ik een chat?",
     "chatSheetLead": "Elke messenger die je wilt. Je hebt een uitnodigingslink naar een groep nodig.",
     "chatStep1": "Maak een groep en geef die een naam, bijvoorbeeld “Voor Anna”.",
@@ -1237,25 +1229,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Anders",
-    "preview": "Zo ziet het eruit",
-    "previewHide": "Voorbeeld verbergen",
-    "previewCaption": "Zo ziet een behoefte eruit in het netwerk"
+    "noNetwork": "Je netwerk is nog leeg, dus niemand krijgt een melding. Nodig mensen uit die je kent of stuur ze zelf de link naar je behoefte."
   },
   "path": {
-    "title": "Bijna: straks hoort men van je behoefte",
-    "titleEmpty": "Je kunt een behoefte melden zodra er mensen om je heen zijn",
-    "titleOpen": "Je kunt een behoefte melden",
-    "lead": "Mensen horen via handdrukken over een behoefte, de dichtstbijzijnden eerst. Twee stappen om je eerste behoefte te melden.",
-    "circle": "Eerste handdruk",
-    "network": "Netwerk",
     "of": "{{count}} van {{goal}}",
-    "circleNote": "Mensen die je persoonlijk kent. Een link, of de QR als je elkaar ziet.",
-    "networkNote": "Groeit als jouw mensen hun mensen toevoegen.",
     "remind": "Herinneren",
-    "remindText": "Hoi, willen jij en een paar goede vrienden in Social Organizer bevestigen dat jullie elkaar kennen? Dan horen meer mensen over onze behoeften.",
-    "later": "Later",
-    "lonely_one": "{{names}} heeft nog niemand toegevoegd. Als jouw mensen hun mensen meenemen, ontvangen meer mensen het bericht.",
-    "lonely_other": "{{names}} hebben nog niemand toegevoegd. Als jouw mensen hun mensen meenemen, ontvangen meer mensen het bericht."
+    "remindText": "Hoi, willen jij en een paar goede vrienden in Social Organizer bevestigen dat jullie elkaar kennen? Dan horen meer mensen over onze behoeften."
   },
   "intro": {
     "seed": {
@@ -1286,7 +1265,7 @@
       },
       "need": {
         "title": "Behoefte",
-        "text": "Je kunt een behoefte melden zodra je minstens 10 mensen in je netwerk hebt, van wie er minstens 5 in je eerste handdruk zitten."
+        "text": "Hier meld je een behoefte. In je netwerk horen de mensen die het dichtst bij je staan er als eerste van, te beginnen met de mensen die je uitnodigt."
       },
       "invite": {
         "title": "Je eerste uitnodiging",
@@ -1370,8 +1349,6 @@
     "used": "Deze code is al gebruikt. Vraag of ze de nieuwe code willen laten zien.",
     "inviterGone": "Het account van deze persoon is verwijderd.",
     "notFound": "Uitnodiging niet gevonden.",
-    "limitSelf": "Je hebt al 150 kennissen. Dat is het maximum.",
-    "limitOther": "Deze persoon heeft al 150 kennissen, er kan niemand meer bij.",
     "scanError": "De uitnodiging kon niet worden geaccepteerd. Probeer opnieuw.",
     "reading": "Code lezen…",
     "resultHandshake": "Nu je 1e handdruk",
@@ -1394,7 +1371,6 @@
       "hint": "Mensen die je kennissen kennen. Bevestig alleen wie je persoonlijk kent.",
       "mutual": "Gemeenschappelijke kennissen: {{count}}"
     },
-    "readyLine": "Hebben {{min}} eigen verbindingen: {{count}} van {{total}}",
     "oneTimeLabel": "Uitnodigingslink",
     "oneTimeNote": "Elke link werkt voor één persoon. Stuur hem naar iemand die je persoonlijk kent.",
     "rulesConfirm": "De ander stuurt toestemming, daarna bevestig jij de kennismaking. Zonder antwoord verdwijnt het verzoek na 24 uur.",

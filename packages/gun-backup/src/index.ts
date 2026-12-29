@@ -82,12 +82,16 @@ interface PeopleBackup {
   updatedAt: string;
 }
 
-/** Bounds keep the copy small: the 3-ring slice is capped at 500 nodes, direct connections at about 150. */
+/** Bounds keep the copy small: the 3-ring slice is capped at 500 nodes. */
 const MAX_NODES = 600;
 const MAX_EDGES = 1500;
 const MAX_NAME = 200;
 const MAX_PHOTO_URL = 512;
-const MAX_SAVED_PEOPLE = 200;
+/**
+ * Connections have no limit, so this stays far above a real circle: with more people than fit, the copy would drop
+ * the oldest and the next cycle would fetch them again, forever (apps/web/src/hooks/useGraphSync.ts).
+ */
+const MAX_SAVED_PEOPLE = 2000;
 const MAX_CONTACTS_PER_PERSON = 12;
 const MAX_CONTACT_VALUE = 300;
 

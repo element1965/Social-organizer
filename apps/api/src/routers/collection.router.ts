@@ -8,8 +8,6 @@ import { enqueueNeedNotice } from '../services/need-delivery-state.js';
 import { isAdmin } from '../admin.js';
 import { recordOpened } from '../services/notify-routing.service.js';
 import { waitingNeedRequests } from '../services/need-attention.js';
-import { directConnectionCount } from '../lib/request-memo.js';
-import { getAskAccess, assertAskAllowed, isSpecialAsker } from '../services/ask-access.service.js';
 import { accountScope, assertAccount } from '../services/account-scope.js';
 import { activeObligationTotals, applyCollectionGoal, dispatchCollectionGoalReached } from '../services/collection-amount.js';
 import { lockActiveNeedAccount, lockNeed } from '../services/collection-state.js';
@@ -35,14 +33,16 @@ function requireUpdated<T>(rows: T[]): T {
 }
 
 export const collectionRouter = router({
-  /** Whether the user may create a request, with the numbers the "path to request" card renders. */
-  askAccess: protectedProcedure.input(accountScope).query(async ({ ctx, input }) => {
+  /**
+   * Kept for tabs still running a build from before 2026-12-29, when a Need had a minimum of people: the answer
+   * is always "allowed". The app no longer asks; remove once those tabs are gone.
+   */
+  askAccess: protectedProcedure.input(accountScope).query(({ ctx, input }) => {
     assertAccount(ctx.userId, input);
-    const [access, special] = await Promise.all([
-      getAskAccess(ctx.db, ctx.userId, { directCount: directConnectionCount(ctx) }),
-      isSpecialAsker(ctx.db, ctx.userId),
-    ]);
-    return special ? { ...access, allowed: true } : access;
+    return {
+      allowed: true, directCount: 0, directMet: true, networkMet: true,
+      networkCount: 0, needDirect: 0, needNetwork: 0, networkCanHelp: null,
+    };
   }),
 
   create: protectedProcedure
@@ -68,11 +68,8 @@ export const collectionRouter = router({
         throw new TRPCError({ code: 'BAD_REQUEST', message: `Amount must be at least ${MIN_COLLECTION_AMOUNT}` });
       }
 
-      // Path to a request: enough direct connections and a big enough network. The amount is not capped.
-      if (!isSpecial) {
-        assertAskAllowed(await getAskAccess(ctx.db, ctx.userId, { quick: true }));
-      }
-
+      // Anybody signed in may report a Need: no minimum of people, no cap on the amount. With an empty network
+      // nobody is told (the form says so).
       const amountUSD = input.amount;
 
       // Limit: max 1 emergency + 1 regular at the same time. The check and the insert run under a lock on

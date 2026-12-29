@@ -930,9 +930,7 @@ async function handleConnectionRequestButton(cbq: NonNullable<TgUpdate['callback
   } catch (err) {
     const code = (err as { message?: string }).message;
     // A request past 24 hours is deleted (pending-expire worker), so a missing one has expired too
-    const key = code === REQUEST_ERRORS.limitSelf ? 'pendingErrLimitSelf'
-      : code === REQUEST_ERRORS.limitOther ? 'pendingErrLimitOther'
-      : code === REQUEST_ERRORS.requesterGone ? 'pendingErrGone'
+    const key = code === REQUEST_ERRORS.requesterGone ? 'pendingErrGone'
       : code === REQUEST_ERRORS.resolved ? 'pendingErrResolved'
       : code === REQUEST_ERRORS.expired || code === REQUEST_ERRORS.notFound ? 'pendingErrExpired'
       : 'pendingErrNotYours';

@@ -23,12 +23,11 @@ export type FeedKind =
   | 'milestone'
   | 'accepted';
 
-export type MilestoneKind = 'FIRST_CONNECTION' | 'NEED_UNLOCKED' | 'FIRST_NEED' | 'FIRST_PARTICIPATION';
+export type MilestoneKind = 'FIRST_CONNECTION' | 'FIRST_NEED' | 'FIRST_PARTICIPATION';
 
 /** Locale keys of a milestone: its name (feed row, sheet title, Profile list), the feed subtitle and the sheet text. */
 export const MILESTONE_KEYS: Record<MilestoneKind, { title: string; sub: string; body: string }> = {
   FIRST_CONNECTION: { title: 'circle.feed.milestoneFirst', sub: 'circle.feed.milestoneGrow', body: 'circle.milestone.firstBody' },
-  NEED_UNLOCKED: { title: 'circle.feed.milestoneUnlocked', sub: 'circle.feed.milestoneUnlockedSub', body: 'circle.milestone.unlockedBody' },
   FIRST_NEED: { title: 'circle.feed.milestoneFirstNeed', sub: 'circle.feed.milestoneFirstNeedSub', body: 'circle.milestone.firstNeedBody' },
   FIRST_PARTICIPATION: { title: 'circle.feed.milestoneFirstPart', sub: 'circle.feed.milestoneFirstPartSub', body: 'circle.milestone.firstPartBody' },
 };

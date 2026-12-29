@@ -15,8 +15,6 @@ import { AskMark } from './AskMark';
 import { BrandMark } from './BrandMark';
 import { Avatar } from './Avatar';
 import { BannerProvider } from './Banner';
-import { useAskProgress, type AskProgress } from './ask-progress';
-import { AskProgressSync } from '../collection/AskProgressSync';
 import { GuideGate } from '../guide/GuideGate';
 import {
   IconAdd,
@@ -39,7 +37,6 @@ type ShellChromeProps = {
   mode: ShellMode;
   section: ShellSection | null;
   pathname?: string;
-  ask: AskProgress;
   /** What waits for the person on the Circle: Needs to decide, requests to confirm, fresh confirmations. */
   unread?: number;
   user: ShellUser;
@@ -113,7 +110,6 @@ export function ShellChrome({
   mode,
   section,
   pathname = '/',
-  ask,
   unread = 0,
   user,
   interactive = true,
@@ -148,7 +144,7 @@ export function ShellChrome({
   );
   const askItem = (
     <NavItem to="/ask" guide="tab-ask" state={askState} label={t('nav.ask')} current={navCurrent('/ask', askActive)} rail={rail} interactive={interactive} onActivate={activate}>
-      <AskMark progress={ask} active={askActive} />
+      <AskMark active={askActive} />
     </NavItem>
   );
   const profile = (
@@ -207,7 +203,7 @@ export function ShellChrome({
       >
         <div className="flex h-[var(--so-tab-bar-height)]">
           {tab('/', t('nav.circle'), section === 'circle', <IconCircle className="h-[24px] w-[24px]" />, { count: badge })}
-          {tab('/ask', t('nav.ask'), askActive, <AskMark progress={ask} active={askActive} />)}
+          {tab('/ask', t('nav.ask'), askActive, <AskMark active={askActive} />)}
           {tab('/add', t('nav.add'), section === 'add', <IconAdd className="h-[24px] w-[24px]" />)}
           {tab('/me', t('nav.profile'), section === 'profile', <IconPerson className="h-[24px] w-[24px]" />)}
         </div>
@@ -302,8 +298,6 @@ function LiveShell({ children }: { children?: ReactNode }) {
   const section = shellSection(location.pathname, location.state);
   const theme = useTheme((state) => state.mode);
   const setMode = useTheme((state) => state.setMode);
-  // The ring belongs to the signed-in account only (another account's value is never shown)
-  const ask = useAskProgress(useAuth((s) => s.userId));
   // One light poll keeps the badge and every list fresh (hooks/usePulse.ts): no timer per query
   usePulse();
   const waiting = useCircleAttention() ?? 0;
@@ -317,14 +311,11 @@ function LiveShell({ children }: { children?: ReactNode }) {
 
   return (
     <div data-shell={mode} data-tab-bar={showTabs || undefined} className="flex min-h-[calc(100dvh-var(--sa-top))] bg-canvas text-ink">
-      {/* The Need tab reads this on every screen, so the shell keeps it fresh, not only the Need pages. */}
-      <AskProgressSync />
       {mode === 'tabs' ? null : (
         <ShellChrome
           mode={mode}
           section={section}
           pathname={location.pathname}
-          ask={ask}
           unread={waiting}
           user={user}
           theme={theme}
@@ -342,7 +333,6 @@ function LiveShell({ children }: { children?: ReactNode }) {
           mode="tabs"
           section={section}
           pathname={location.pathname}
-          ask={ask}
           unread={waiting}
           user={user}
           theme={theme}

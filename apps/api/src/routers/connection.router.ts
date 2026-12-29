@@ -97,7 +97,7 @@ export const connectionRouter = router({
     }),
 
   // No `add`: a connection is created only when the other person confirms it (pending request,
-  // invite) or through an SOS link. A one-sided add would let anyone farm the SOS threshold (SO-15).
+  // invite) or through an SOS link. A one-sided add would put people into a network without asking them (SO-15).
 
   /** "You may know each other": people at the 2nd handshake who share acquaintances with the person. */
   suggestions: protectedProcedure.query(({ ctx }) => suggestAcquaintances(ctx.db, ctx.userId)),
@@ -127,7 +127,7 @@ export const connectionRouter = router({
 
   getCount: protectedProcedure.query(async ({ ctx }) => {
     // Confirmed acquaintances with live accounts: the number the 1st-handshake list and the graph show.
-    // The SOS threshold and the 150 limit keep counting every connection row (countConnections).
+    // Milestones and account deletion keep counting every connection row (countConnections).
     const count = await countLiveConnections(ctx.db, ctx.userId);
     return { count };
   }),
@@ -244,7 +244,7 @@ export const connectionRouter = router({
 
     return {
       /**
-       * The network figure, the same pair `collection.askAccess` carries (people up to the 6th handshake and
+       * The network figure, the same pair `stats.networkFigure` carries (people up to the 6th handshake and
        * their declared participation): `networkPeople` = 1st + 2nd + 3rd (`byDepth`) + `farRings.count`
        */
       networkPeople: figure.people,

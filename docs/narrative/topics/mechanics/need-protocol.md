@@ -39,18 +39,16 @@ participation" to "intentions" in the UI; the strings quoted below are the pre-r
 | Home `/` is the 3D graph (`@so/graph-3d`); active incoming Needs pulse along the path | `pages/CirclePage.tsx`, `CircleGraph.tsx:8` |
 | Home numbers: "{{count}} people in your network" and "Declared participation of the network" (sum of declared intentions in rings 1–3) | `NetStats.tsx:30-50` |
 | "My intention" = the person's default Participation, edited at `/me/stake` | `nav.stake`, `user.router.ts:198-203` |
-| Cap: 150 acquaintances per person; a connection can be removed ("Remove from circle") | `constants.ts:1`, `connection-request.service.ts:72-77`, `connection.revoke` |
+| No cap on acquaintances (150 is a reference point in the texts, not a limit); a connection is never removed, a person can be muted instead | `connection-request.service.ts`, `settings.addIgnore` |
 
 ### 2. Access rule for reporting a Need
 
-At least **5 direct connections and 10 people in the network**, checked on the server. The network count
-goes to the 6th handshake (`NETWORK_MAX_DEPTH = 6`), includes the direct connections and excludes the person;
-so a group that joins together needs 11 people for everyone to pass (each confirming at least 5 of the others).
-Until then the Need tab opens the "path" sheet: `path.title` = "Almost there: soon people will
-learn of your Need", with "Your circle N of 5" and "Network N of 10" and a "Remind" button.
+Since 2026-12-29 there is **no minimum number of people**: anybody signed in can report a Need (owner's decision;
+before that it took 5 direct connections and 10 people in the network). A Need still reaches only the people in the
+author's network, so with an empty network nobody is told: the form says so (`ask.noNetwork`) and points to Add.
 There is **no cap** on the first amount (decision 2026-11-09), only a soft warning when it exceeds
 the network's declared participation: `ask.amountWarn`.
-Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `services/network.service.ts` (`bfsNetwork`, self excluded), `network-figure.ts:13`, `PathToRequest.tsx:136-167`, `config/ask.ts:3`.
+Evidence: `collection.create` in `routers/collection.router.ts`, `pages/AskPage.tsx`.
 
 ### 3. Reporting a Need (`/ask`)
 
@@ -139,7 +137,7 @@ Evidence: `constants.ts:21-22`, `services/ask-access.service.ts:41-73`, `service
 
 `/sos/:id`: "{{name}} needs assistance", "Participants: {{count}} · money is handed over directly,
 not through the service", button "Join". Joining creates a **direct connection with the author
-without confirmation** (150 cap applies). The author has a QR sheet ("Need QR", "Download for print")
+without confirmation**. The author has a QR sheet ("Need QR", "Download for print")
 and share buttons; link previews are generated for messengers.
 
 ### 11. No complaints, votes or verdicts

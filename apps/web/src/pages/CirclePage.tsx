@@ -9,7 +9,6 @@ import { useAuth } from '../hooks/useAuth';
 import { useGraphAnimation } from '../hooks/useGraphAnimation';
 import { useNetworkFigure } from '../hooks/useNetworkFigure';
 import { useCircleAttention } from '../hooks/useCircleAttention';
-import { useAskAccess } from '../hooks/useAskAccess';
 import { MILESTONE_KEYS, feedGroup, useDeclineNeed, useEvents, useNewEvents, type FeedEvent, type MilestoneKind } from '../hooks/useEvents';
 import { useBanner } from '../components/ui2/Banner';
 import { Button } from '../components/ui2/Button';
@@ -24,7 +23,6 @@ import { CircleGraph, type CircleGraphHandle } from '../components/circle/Circle
 import { useCircleStore, type Ring } from '../components/circle/circle-store';
 import { AcquaintSheet, type AcquaintRequest } from '../components/circle/AcquaintSheet';
 import { EventFeed } from '../components/circle/EventFeed';
-import { GrowStrip, PathToRequestSheet } from '../components/circle/PathToRequest';
 import { PersonCard, type CardPerson } from '../components/circle/PersonCard';
 import { HandshakeRows } from '../components/circle/HandshakeRows';
 import { RingChips } from '../components/circle/RingChips';
@@ -40,7 +38,6 @@ import { isCovered } from '../components/guide/anchors';
 import { useGuideSeen } from '../components/guide/seen';
 import { useCircleNetwork } from '../components/circle/network';
 import { IconAim, IconFit, IconMinus, IconPlus, IconShrink, IconUp } from '../components/circle/icons';
-import { ASK_MIN_DIRECT } from '@so/shared';
 import type { GraphLabelExclusion } from '@so/graph-3d';
 
 type Layer = 'feed' | 'graph' | 'person';
@@ -156,8 +153,6 @@ export function CirclePage() {
   const net = useCircleNetwork();
   // The network figure and its ring chips: the query shared with Profile, My intention and the Need screen
   const { figure } = useNetworkFigure();
-  // The request gate, only for the "N of 5" strip (the same query the tab ring reads)
-  const gate = useAskAccess();
   const me = trpc.user.me.useQuery();
   const { events, impulses, loading, markAcceptedSeen, dismissAccepted } = useEvents({ displayName: net.displayName });
   const waitingCount = useCircleAttention();
@@ -173,7 +168,6 @@ export function CirclePage() {
   const graphAnimation = useGraphAnimation((state) => state.enabled);
   const lastNodeTap = useRef(0);
   const [acquaint, setAcquaint] = useState<AcquaintRequest | null>(null);
-  const [pathOpen, setPathOpen] = useState(false);
   const [milestone, setMilestone] = useState<MilestoneKind | null>(null);
   const [hint, setHint] = useState(false);
   // The in-app guide: while it runs, or is about to, the Circle keeps its own first-time hints to itself
@@ -465,7 +459,7 @@ export function CirclePage() {
   const firstMilestone = events.some((e) => e.kind === 'milestone' && e.milestone === 'FIRST_CONNECTION');
   // The first-connection screen shows this number when it is known; without it the screen still lets the person on
   const firstConnectionPeople = firstConnectionCount(peopleCount, direct);
-  const otherSheetOpen = acquaint != null || pathOpen;
+  const otherSheetOpen = acquaint != null;
   useEffect(() => {
     // For someone who has the guide's second route ahead, that route takes this sheet's place
     if (autoMilestone.current || !firstMilestone || otherSheetOpen || guideJoinedAhead) return;
@@ -588,8 +582,6 @@ export function CirclePage() {
       <div className="mb-3">
         <HandshakeRows counts={counts} farLabel={far.label} hiddenRings={hiddenRings} className="mb-4" />
         <ExampleCard first={counts ? counts[1] : null} />
-        {/* Not for someone already allowed to ask (authors, developers, admins): the ring and the sheet say "open" */}
-        {connectionsReady && direct < ASK_MIN_DIRECT && gate.data?.allowed !== true ? <GrowStrip direct={direct} onOpen={() => setPathOpen(true)} /> : null}
       </div>
     ),
     rest: (
@@ -643,7 +635,6 @@ export function CirclePage() {
   const sheets = (
     <>
       <AcquaintSheet request={acquaint} onClose={() => setAcquaint(null)} />
-      <PathToRequestSheet open={pathOpen} onClose={() => setPathOpen(false)} />
       <Sheet
         open={milestone != null}
         onClose={closeMilestone}

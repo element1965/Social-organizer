@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { ASK_MIN_DIRECT, ASK_MIN_NETWORK, MIN_OBLIGATION_AMOUNT } from '@so/shared';
+import { MIN_OBLIGATION_AMOUNT } from '@so/shared';
 import { TELEGRAM_BOT_URL, TELEGRAM_BOT_USERNAME } from '../lib/deployment';
 import { heroCta, useDevice } from '../lib/device';
 import { loadEnglishFallback } from '../lib/i18n';
@@ -15,8 +15,6 @@ import { formatIsolatedMoney } from '../components/ui2/format';
 
 const B = { b: <b /> };
 const TEAM_URL = `${TELEGRAM_BOT_URL}?start=team`;
-/** Size of the group in the "together" example: with 5 confirmed among 11, everyone has the other 10 in the network. */
-const GROUP_SIZE = ASK_MIN_NETWORK + 1;
 
 type TextId = 'invite' | 'explain' | 'confirm';
 const TEXT_IDS: TextId[] = ['invite', 'explain', 'confirm'];
@@ -40,7 +38,7 @@ const EXTRA_TEXTS: Record<'sw' | 'tl', { name: string; texts: Record<TextId, str
       explain:
         'Social Organizer inaunganisha watu wanaofahamiana ana kwa ana. Mmoja wetu akiripoti Need, kila mtu anaamua mwenyewe kama atashiriki, kuanzia {{min}}, na pesa yoyote hupita moja kwa moja kati ya watu. {{link}}',
       confirm:
-        'Kwa wote waliojiunga: ili kuripoti Need, kila mmoja wetu anahitaji watu 5 wanaotufahamu waliothibitisha, na watu 10 kwenye mtandao. Weka kiungo chako hapa (“{{add}}” → “{{share}}”). Fungua viungo vya watu unaowafahamu ana kwa ana na ubonyeze “{{known}}”. Mtu akija kupitia kiungo chako, mthibitishe. Kwenye mkutano ujao tutafanya haraka zaidi: “{{myQr}}” na “{{scan}}”.',
+        'Kadiri watu wengi zaidi kati yetu wanavyothibitisha kuwa tunafahamiana, ndivyo watu wengi zaidi wanavyoweza kupata taarifa mmoja wetu akiripoti Need. Kila kiungo kwenye programu kinaweza kutumika mara moja tu (“{{add}}” → “{{share}}”). Mtumie kila mtu unayemfahamu kiungo chake mwenyewe. Fungua viungo ulivyotumiwa na ubonyeze “{{known}}”. Mtu akifungua kiungo chako, thibitisha kuwa mnafahamiana. Tutakapokutana tena, tunaweza kufanya hivyo haraka zaidi kwa kutumia “{{myQr}}” na “{{scan}}”.',
     },
   },
   tl: {
@@ -51,7 +49,7 @@ const EXTRA_TEXTS: Record<'sw' | 'tl', { name: string; texts: Record<TextId, str
       explain:
         'Pinagsasama ng Social Organizer ang mga taong personal na magkakakilala. Kapag may nag-ulat ng Need sa atin, bawat isa ang magpapasya kung sasali, mula {{min}}, at ang anumang pera ay direktang dumadaan sa pagitan ng mga tao. {{link}}',
       confirm:
-        'Sa lahat ng sumali na: para makapag-ulat ng Need, kailangan ng bawat isa sa atin ng 5 kumpirmadong kakilala at 10 tao sa network. I-post dito ang sarili mong link (“{{add}}” → “{{share}}”). Buksan ang mga link ng mga taong personal mong kilala at pindutin ang “{{known}}”. Kapag may dumating sa link mo, kumpirmahin sila. Sa susunod nating pagkikita, mas mabilis na: “{{myQr}}” at “{{scan}}”.',
+        'Habang dumarami sa atin ang nagkukumpirmang magkakakilala tayo, mas marami ang puwedeng makaalam kapag may isa sa ating nag-ulat ng Need. Isang beses lang magagamit ang bawat link sa app (“{{add}}” → “{{share}}”). Magpadala ng hiwalay na link sa bawat taong kilala mo. Buksan ang mga link na ipinadala sa iyo at pindutin ang “{{known}}”. Kapag may nagbukas ng link mo, kumpirmahin na magkakilala kayo. Sa susunod nating pagkikita, mas mabilis natin itong magagawa gamit ang “{{myQr}}” at “{{scan}}”.',
     },
   },
 };
@@ -84,8 +82,8 @@ async function copyToClipboard(value: string): Promise<void> {
 
 /**
  * "For groups" (`/groups`, audit L11): a short page for the person who brings an existing group (a chama, a
- * paluwagan, a church group) into Social Organizer. It says why a group starts faster than one person (the
- * request thresholds), what stays the group's own, how to get the first people confirmed, and gives texts to copy
+ * paluwagan, a church group) into Social Organizer. It says why a group starts faster than one person (a
+ * Need is heard by the people in one's network), what stays the group's own, how to get the first people confirmed, and gives texts to copy
  * into the group chat. It only points at what the app already has: the personal link, Share, the live QR.
  */
 export function GroupsPage() {
@@ -132,7 +130,6 @@ export function GroupsPage() {
 
   const primary = heroCta(device).primary;
   const startHref = primary.id === 'play' ? links.play : primary.id === 'appstore' ? links.appstore : null;
-  const count = (n: number, goal: number) => t('path.of', { count: n, goal });
 
   return (
     <SitePage title={t('groups.meta.title')} description={t('groups.meta.description')} className="site-groups" picture>
@@ -144,28 +141,16 @@ export function GroupsPage() {
       <Reveal as="section" className="site-sec" aria-labelledby="groups-why">
         <h2 id="groups-why">{t('groups.why.title')}</h2>
         <p className="lead">
-          <Trans i18nKey="groups.why.lead" values={{ direct: ASK_MIN_DIRECT, network: ASK_MIN_NETWORK }} components={B} />
+          <Trans i18nKey="groups.why.lead" components={B} />
         </p>
         <div className="gr-counts">
           <div className="gr-count">
             <h3>{t('groups.why.aloneLabel')}</h3>
-            <dl>
-              <dt>{t('path.circle')}</dt>
-              <dd>{count(0, ASK_MIN_DIRECT)}</dd>
-              <dt>{t('path.network')}</dt>
-              <dd>{count(0, ASK_MIN_NETWORK)}</dd>
-            </dl>
             <p>{t('groups.why.alone')}</p>
           </div>
           <div className="gr-count met">
-            <h3>{t('groups.why.groupLabel', { n: GROUP_SIZE })}</h3>
-            <dl>
-              <dt>{t('path.circle')}</dt>
-              <dd>{count(ASK_MIN_DIRECT, ASK_MIN_DIRECT)}</dd>
-              <dt>{t('path.network')}</dt>
-              <dd>{count(ASK_MIN_NETWORK, ASK_MIN_NETWORK)}</dd>
-            </dl>
-            <p>{t('groups.why.group', { n: GROUP_SIZE, direct: ASK_MIN_DIRECT })}</p>
+            <h3>{t('groups.why.groupLabel')}</h3>
+            <p>{t('groups.why.group')}</p>
           </div>
         </div>
       </Reveal>
@@ -181,7 +166,7 @@ export function GroupsPage() {
         <h2 id="groups-steps">{t('groups.steps.title')}</h2>
         <ol className="gr-steps">
           {(['s1', 's2', 's3', 's4'] as const).map((s) => (
-            <li key={s}>{t(`groups.steps.${s}`, { ...pageButtons, stake: t('nav.stake'), direct: ASK_MIN_DIRECT })}</li>
+            <li key={s}>{t(`groups.steps.${s}`, { ...pageButtons, stake: t('nav.stake') })}</li>
           ))}
         </ol>
       </Reveal>

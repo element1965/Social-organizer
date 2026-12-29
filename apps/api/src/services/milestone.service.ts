@@ -1,12 +1,9 @@
 import type { PrismaClient } from '@so/db';
-import { getAskAccess } from './ask-access.service.js';
 
 /**
  * Milestones: a record of what actually changed for a person, in the order it usually happens.
  *
  * - FIRST_CONNECTION: the first confirmed connection. A Need can now reach somebody.
- * - NEED_UNLOCKED: the circle and the network reached the thresholds of the Need tab (ASK_MIN_DIRECT direct
- *   connections and ASK_MIN_NETWORK people in the network), so the person can report a Need.
  * - FIRST_NEED: the person reported their first Need.
  * - FIRST_PARTICIPATION: the person reported their first Participation in somebody else's Need.
  *
@@ -15,14 +12,14 @@ import { getAskAccess } from './ask-access.service.js';
  * - A milestone is recorded once per user (unique userId+kind) and stays: removing a connection or closing a Need
  *   later does not take it back.
  * - There are no milestones for amounts or for the number of people, no ratings, and nothing is sent outside the app.
- * - TEN_CONNECTIONS (the old second milestone) stays in the enum for rows written before; it opened nothing, is no
- *   longer recorded and is never shown.
+ * - TEN_CONNECTIONS and NEED_UNLOCKED (reporting a Need once needed a minimum of people) stay in the enum for rows
+ *   written before; they are no longer recorded and never shown.
  */
-export const MILESTONES = ['FIRST_CONNECTION', 'NEED_UNLOCKED', 'FIRST_NEED', 'FIRST_PARTICIPATION'] as const;
+export const MILESTONES = ['FIRST_CONNECTION', 'FIRST_NEED', 'FIRST_PARTICIPATION'] as const;
 
 export type MilestoneKind = (typeof MILESTONES)[number];
 
-type Fact = { at: Date; relatedUserId?: string | null; obligationId?: string; knownBefore?: boolean };
+type Fact = { at: Date; relatedUserId?: string | null; obligationId?: string };
 type EarnedMilestone = Pick<Fact, 'relatedUserId' | 'obligationId'> & { kind: MilestoneKind };
 
 /** A milestone found while catching up is announced only if it happened within this time. */
@@ -32,7 +29,6 @@ async function findFact(
   db: PrismaClient,
   userId: string,
   kind: MilestoneKind,
-  directCount?: Promise<number>,
 ): Promise<Fact | null> {
   switch (kind) {
     case 'FIRST_CONNECTION': {
@@ -43,19 +39,6 @@ async function findFact(
       });
       if (!first) return null;
       return { at: first.createdAt, relatedUserId: first.userAId === userId ? first.userBId : first.userAId };
-    }
-    case 'NEED_UNLOCKED': {
-      const access = await getAskAccess(db, userId, { quick: true, directCount });
-      if (!access.allowed) return null;
-      // The moment the thresholds were crossed is not stored anywhere, so the fact is dated when it is first seen.
-      // Somebody who has already reported a Need could do it by then at the latest: dated by that Need, recorded,
-      // never announced.
-      const asked = await db.collection.findFirst({
-        where: { creatorId: userId },
-        orderBy: { createdAt: 'asc' },
-        select: { createdAt: true },
-      });
-      return asked ? { at: asked.createdAt, knownBefore: true } : { at: new Date() };
     }
     case 'FIRST_NEED': {
       const first = await db.collection.findFirst({
@@ -102,11 +85,11 @@ export async function recordMissing(
   db: PrismaClient,
   userId: string,
   existing: Array<{ kind: string }>,
-  opts: { restored?: boolean; silent?: boolean; directCount?: Promise<number> } = {},
+  opts: { restored?: boolean; silent?: boolean } = {},
 ): Promise<{ created: EarnedMilestone[]; found: boolean }> {
   const have = new Set<string>(existing.map((m) => m.kind));
   const missing = MILESTONES.filter((kind) => !have.has(kind));
-  const facts = await Promise.all(missing.map((kind) => findFact(db, userId, kind, opts.directCount)));
+  const facts = await Promise.all(missing.map((kind) => findFact(db, userId, kind)));
 
   const now = Date.now();
   const created: EarnedMilestone[] = [];
@@ -114,7 +97,7 @@ export async function recordMissing(
     const fact = facts[i];
     if (!fact) continue;
     const old = now - fact.at.getTime() > FRESH_MS;
-    const seen = opts.silent || fact.knownBefore || (opts.restored && old);
+    const seen = opts.silent || (opts.restored && old);
     const res = await db.userMilestone.createMany({
       data: [{
         userId,

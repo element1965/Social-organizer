@@ -1,7 +1,7 @@
 /**
- * Local check of SO-15: one definition of a confirmed acquaintance (Connection rows) for the SOS
- * threshold, the 150 limit and the account deletion scenario. Runs the real tRPC procedures against a
- * LOCAL database: boundaries 0 / 9 / 10 / 149 / 150, parallel confirmations, repeats, deletion.
+ * Local check of SO-15: one definition of a confirmed acquaintance (Connection rows) for
+ * the counts, no limit on their number, and the account deletion scenario. Runs the real tRPC procedures against a
+ * LOCAL database: 0 / 9 / 10 / more than 150 connections, parallel confirmations, repeats, deletion.
  *
  * Telegram calls are intercepted (global fetch is stubbed) — nothing leaves the machine.
  *
@@ -14,7 +14,6 @@ import { getDb } from '@so/db';
 import { appRouter } from '../src/routers/index.js';
 import { removeBlockedUser } from '../src/services/telegram-bot.service.js';
 import { invalidateGraph } from '../src/services/graph-cache.service.js';
-import { ASK_MIN_DIRECT, ASK_MIN_NETWORK } from '@so/shared';
 
 if (!/@(localhost|127\.0\.0\.1)(:\d+)?\//.test(process.env.DATABASE_URL || '')) {
   console.error('Refusing to run: DATABASE_URL is not a local database.');
@@ -63,9 +62,6 @@ async function connect(a: string, others: string[]) {
   invalidateGraph([a, ...others]);
 }
 
-/** The refusal a person below the request thresholds gets (${ASK_MIN_DIRECT} direct, ${ASK_MIN_NETWORK} in the network). */
-const refusedAsLocked = (err: string | null) => !!err?.startsWith('ASK_LOCKED');
-
 async function main() {
   await cleanup();
 
@@ -89,8 +85,8 @@ async function main() {
   {
     const n = (await caller(id('zero')).connection.getCount()).count;
     const err = await errorOf(caller(id('zero')).collection.create({ type: 'EMERGENCY', amount: 100, chatLink: chat }));
-    check('0 connections + 10 used invites + 10 pending → count 0, SOS refused', n === 0 && refusedAsLocked(err), `count=${n}; ${err}`);
-    rows.push(['0', '0 Connection, 10 used invite links, 10 pending requests', String(n), err ? `SOS refused (0/${ASK_MIN_DIRECT})` : 'SOS allowed']);
+    check('0 connections + 10 used invites + 10 pending → count 0, Need allowed', n === 0 && err === null, `count=${n}; ${err}`);
+    rows.push(['0', '0 Connection, 10 used invite links, 10 pending requests', String(n), err ? `Need refused: ${err}` : 'Need allowed']);
   }
 
   // --- 9: connections on both sides of the pair, plus pending requests
@@ -99,8 +95,8 @@ async function main() {
   {
     const n = (await caller(id('nine')).connection.getCount()).count;
     const err = await errorOf(caller(id('nine')).collection.create({ type: 'EMERGENCY', amount: 100, chatLink: chat }));
-    check(`9 connections + 10 pending → count 9, SOS refused (network 9 < ${ASK_MIN_NETWORK})`, n === 9 && refusedAsLocked(err), `count=${n}; ${err}`);
-    rows.push(['9', '9 Connection, 10 pending requests', String(n), err ? `SOS refused (network 9/${ASK_MIN_NETWORK})` : 'SOS allowed']);
+    check('9 connections + 10 pending → count 9, Need allowed', n === 9 && err === null, `count=${n}; ${err}`);
+    rows.push(['9', '9 Connection, 10 pending requests', String(n), err ? `Need refused: ${err}` : 'Need allowed']);
   }
 
   // --- 10: connections only, no invite links at all
@@ -112,7 +108,7 @@ async function main() {
     rows.push(['10', '10 Connection, 0 invite links', String(n), err ? `SOS refused: ${err}` : 'SOS allowed (collection created)']);
   }
 
-  // --- 149 → 150 with two parallel confirmations
+  // --- 149 → 151 with two parallel confirmations: there is no limit
   await connect(id('x'), range(40, 149));
   await db.pendingConnection.create({ data: { fromUserId: id('u1'), toUserId: id('x') } });
   await db.pendingConnection.create({ data: { fromUserId: id('u2'), toUserId: id('x') } });
@@ -123,12 +119,9 @@ async function main() {
     const ok = results.filter((r) => r.status === 'fulfilled').length;
     const errs = results.filter((r) => r.status === 'rejected').map((r: any) => r.reason?.message);
     const after = (await caller(id('x')).connection.getCount()).count;
-    check('149 + two parallel confirmations → exactly one passes, count 150', before === 149 && ok === 1 && after === 150,
+    check('149 + two parallel confirmations → both pass, count 151', before === 149 && ok === 2 && after === 151,
       `before=${before} ok=${ok} after=${after} errors=${errs.join(',')}`);
-    rows.push(['149', '149 Connection, 2 requests confirmed at the same time', `${before} → ${after}`, `1 accepted, 1 refused (${errs[0]})`]);
-
-    const stillPending = await db.pendingConnection.count({ where: { toUserId: id('x'), status: 'PENDING' } });
-    check('the refused request stays pending (status change rolled back)', stillPending === 1, `pending=${stillPending}`);
+    rows.push(['149', '149 Connection, 2 requests confirmed at the same time', `${before} → ${after}`, `${ok} accepted`]);
   }
 
   // --- repeat of an accepted request: no second connection
@@ -137,28 +130,28 @@ async function main() {
     const res: any = await caller(id('x')).pending.accept({ pendingId: accepted!.id });
     const n = await db.connection.count({ where: pair(id('x'), accepted!.fromUserId) });
     check('repeat accept → no-op, one connection', n === 1, `result=${JSON.stringify(res)?.slice(0, 80)} rows=${n}`);
-    rows.push(['150', 'repeat of the accepted request', '150', 'no-op, still one Connection']);
+    rows.push(['151', 'repeat of the accepted request', '151', 'no-op, still one Connection']);
   }
 
-  // --- 150 on the other side: the request sender is full
+  // --- 150 on the other side: the request sender
   await connect(id('full'), range(40, 150));
   await db.pendingConnection.create({ data: { fromUserId: id('full'), toUserId: id('other') } });
   {
     const p = await db.pendingConnection.findFirst({ where: { fromUserId: id('full'), toUserId: id('other') }, select: { id: true } });
     const err = await errorOf(caller(id('other')).pending.accept({ pendingId: p!.id }));
-    check('sender at 150 → accept refused with CONNECTION_LIMIT_OTHER', !!err?.includes('CONNECTION_LIMIT_OTHER'), String(err));
-    rows.push(['150', 'request from a person who has 150', '150', `refused (${err})`]);
+    check('sender with 150 → accepted', err === null, String(err));
+    rows.push(['150', 'request from a person who has 150', '151', err ? `refused (${err})` : 'accepted']);
   }
 
-  // --- SOS link does not bypass the limit
+  // --- a Need link to an author with more than 150 connections
   await db.collection.create({ data: { creatorId: id('full'), type: 'EMERGENCY', amount: 100, chatLink: chat, status: 'ACTIVE' } as any });
   {
     const col = await db.collection.findFirst({ where: { creatorId: id('full') }, select: { id: true } });
     const res = await caller(id('sos')).invite.acceptSos({ collectionId: col!.id });
     const n = await db.connection.count({ where: pair(id('sos'), id('full')) });
     const asked = await db.pendingConnection.count({ where: { fromUserId: id('sos'), toUserId: id('full') } });
-    check('SOS link to an author with 150 → no request, no connection', res.state === 'unavailable' && n === 0 && asked === 0, `${res.state}; rows=${n}`);
-    rows.push(['150', 'SOS link to an author who has 150', '150', `no request (${res.state})`]);
+    check('Need link to an author with 151 → a request, no connection yet', res.state === 'sent' && n === 0 && asked === 1, `${res.state}; rows=${n}`);
+    rows.push(['151', 'Need link to an author who has 151', '151', `request sent (${res.state})`]);
   }
 
   // --- one-sided add no longer exists

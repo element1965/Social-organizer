@@ -199,10 +199,8 @@
       "dismiss": "Skjul: {{name}}",
       "newCount_one": "{{count}} ny",
       "newCount_other": "{{count}} nye",
-      "milestoneUnlocked": "Du kan melde om et behov",
-      "milestoneUnlockedSub": "Du har nok folk i det første håndtrykket og i nettverket ditt",
       "milestoneFirstNeed": "Første behov",
-      "milestoneFirstNeedSub": "Meldingen går via håndtrykk",
+      "milestoneFirstNeedSub": "De nærmeste i nettverket ditt får beskjed først",
       "milestoneFirstPart": "Første deltakelse",
       "milestoneFirstPartSub": "Den som meldte behovet, ser deltakelsen din",
       "accepted": "har bekreftet bekjentskapet",
@@ -235,8 +233,7 @@
     "milestone": {
       "firstBody": "Nå kan meldingen om behovet ditt nå frem til den første personen, og gå videre gjennom vedkommende.",
       "ok": "Flott",
-      "unlockedBody": "Du har nok folk i det første håndtrykket og i nettverket ditt. Når du trenger det, åpner du fanen «{{tab}}» for å sende en melding gjennom håndtrykk.",
-      "firstNeedBody": "Meldingen om behovet ditt går via håndtrykk, de nærmeste først. De som bestemmer seg for å delta, dukker opp på behovssiden og i deltakernes chat.",
+      "firstNeedBody": "Meldingen om behovet ditt kan gå fra håndtrykk til håndtrykk i nettverket ditt, først til dem som står deg nærmest. De som bestemmer seg for å delta, dukker opp på behovssiden og i deltakernes chat.",
       "firstPartBody": "Du har meldt om deltakelse. Hva som skal gjøres videre og hvordan, avtaler du direkte med den som meldte behovet, i deltakernes chat.",
       "confirmedTitle": "Forbindelsen er bekreftet."
     },
@@ -862,11 +859,11 @@
     },
     "why": {
       "title": "Hvorfor starte som gruppe",
-      "lead": "For å melde om et behov trenger du <b>{{direct}} personer i ditt 1. håndtrykk</b> som har bekreftet at de kjenner deg, og <b>{{network}} personer i nettverket ditt</b>, regnet opp til 6. håndtrykk. Ditt 1. håndtrykk teller med i nettverket; du selv gjør det ikke.",
+      "lead": "Bare folk i nettverket ditt får beskjed om behovet ditt. Derfor er det viktig <b>hvor mange som har bekreftet at de kjenner hverandre</b>.",
       "aloneLabel": "Alene",
-      "alone": "Begge tellerne starter på null, og du venter på at hver bekjent blir med.",
-      "groupLabel": "{{n}} sammen",
-      "group": "Hvis {{n}} av dere blir med og hver bekrefter {{direct}} andre fra gruppen, kan hver av dere melde om et behov samme dag."
+      "alone": "I starten er det ingen i nettverket ditt. Du venter på at de du kjenner, blir med én etter én.",
+      "groupLabel": "Som gruppe",
+      "group": "Når alle har bekreftet at dere kjenner hverandre, kan de andre få beskjed om et behov som en av dere melder om, allerede fra første dag."
     },
     "own": {
       "title": "Gruppen beholder sin egen måte",
@@ -878,7 +875,7 @@
       "title": "Slik kommer dere i gang",
       "s1": "Installer appen og logg inn. Åpne «{{add}}» og send med «{{share}}» hver person du kjenner fra gruppen sin egen lenke, i en privat melding. En lenke virker én gang: deles den i gruppechatten, slipper bare én person inn.",
       "s2": "Den som åpner lenken sin og trykker «{{known}}», sender deg en forespørsel. Bekreft dem du kjenner personlig, innen 24 timer.",
-      "s3": "Møtes én gang. I appen åpner den ene «{{myQr}}» og den andre trykker på «{{scan}}»; eieren av koden bekrefter bekjentskapet rett på skjermen. Slik kan hver av dere bekrefte {{direct}} andre på én kveld.",
+      "s3": "Møtes én gang. I appen åpner den ene «{{myQr}}» og den andre trykker på «{{scan}}»; eieren av koden bekrefter bekjentskapet rett på skjermen. På én kveld kan dere alle bekrefte at dere kjenner hverandre.",
       "s4": "Hver av dere stiller inn «{{stake}}»: beløpet du vanligvis er klar til å gi når noen i nettverket er i knipe. Inviter så bekjente utenfor gruppen."
     },
     "texts": {
@@ -897,7 +894,7 @@
       "confirmLabel": "Bekreft hverandre",
       "invite": "Jeg bruker Social Organizer. Der bygger folk som kjenner hverandre personlig, et nettverk. Hvis en av oss melder om et behov etter å ha mistet jobben eller fordi en akutt operasjon trengs, får de som kjenner personen beskjed først, deretter deres bekjente. Ingen penger går gjennom appen. Åpne lenken min, så bekrefter jeg at vi kjenner hverandre: {{link}}",
       "explain": "Social Organizer samler folk som kjenner hverandre personlig. Når en av oss melder om et behov, bestemmer hver enkelt om de vil delta, fra {{min}}, og penger går, hvis det blir aktuelt, direkte mellom folk. {{link}}",
-      "confirm": "For å melde om et behov trenger hver av oss 5 bekreftede bekjentskaper og 10 personer i nettverket. Lenker i appen er engangslenker («{{add}}» → «{{share}}»): send hver person du kjenner en egen lenke. Åpne lenkene du får, og trykk på «{{known}}». Når noen åpner lenken din, bekrefter du at dere kjenner hverandre. Neste gang vi møtes, går det raskere: «{{myQr}}» og «{{scan}}»."
+      "confirm": "Jo flere av oss som bekrefter at vi kjenner hverandre, desto flere kan få beskjed når en av oss melder om et behov. Lenker i appen er engangslenker («{{add}}» → «{{share}}»): send hver person du kjenner en egen lenke. Åpne lenkene du får, og trykk på «{{known}}». Når noen åpner lenken din, bekrefter du at dere kjenner hverandre. Neste gang vi møtes, går det raskere: «{{myQr}}» og «{{scan}}»."
     },
     "honest": {
       "title": "Si det rett ut til gruppen",
@@ -1108,8 +1105,6 @@
     "pendingRejectedNext": "Åpne appen og inviter noen du kjenner personlig.",
     "pendingDoneAccepted": "Ferdig: dere kjenner hverandre",
     "pendingDoneRejected": "Forespørselen er avslått",
-    "pendingErrLimitSelf": "Du har allerede 150 bekjente",
-    "pendingErrLimitOther": "Denne personen har allerede 150 bekjente",
     "pendingErrGone": "Denne personen har slettet kontoen",
     "pendingErrResolved": "Forespørselen er allerede besvart",
     "pendingErrNotYours": "Forespørselen er ikke til denne Telegram-kontoen",
@@ -1158,7 +1153,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1216,7 +1210,6 @@
     "reachNetwork_one": "{{people}} person i nettverket ditt",
     "reachNetwork_other": "{{people}} personer i nettverket ditt",
     "submit": "Meld om behov",
-    "seeHowToUnlock": "Se hvordan du får tilgang",
     "ownTitle": "Behovet ditt · {{current}} av {{goal}}",
     "ownNoGoal": "Behovet ditt",
     "largeTitle": "Beløp {{amount}}, stemmer det?",
@@ -1224,7 +1217,6 @@
     "largeNo": "Endre beløp",
     "alreadyOpen": "Du har allerede et åpent behov av denne typen",
     "bothTypesOpen": "Du har et åpent behov av hver type.",
-    "serverLocked": "Du kan ikke melde om et behov ennå",
     "chatSheetTitle": "Hvordan oppretter jeg en chat?",
     "chatSheetLead": "En hvilken som helst meldingstjeneste du liker. Du trenger en invitasjonslenke til en gruppe.",
     "chatStep1": "Opprett en gruppe og gi den et navn, for eksempel «For Anna».",
@@ -1237,25 +1229,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Annet",
-    "preview": "Slik ser det ut",
-    "previewHide": "Skjul eksempelet",
-    "previewCaption": "Slik ser et behov ut i nettverket"
+    "noNetwork": "Det er ingen i nettverket ditt ennå, så ingen får varsel. Inviter folk du kjenner, eller send dem lenken til behovet ditt selv."
   },
   "path": {
-    "title": "Snart får folk vite om behovet ditt",
-    "titleEmpty": "Du kan melde om et behov når det er personer rundt deg",
-    "titleOpen": "Du kan melde om et behov",
-    "lead": "Folk får vite om et behov gjennom håndtrykk, de nærmeste først. To steg for å melde ditt første behov.",
-    "circle": "Første håndtrykk",
-    "network": "Nettverk",
     "of": "{{count}} av {{goal}}",
-    "circleNote": "Personer du kjenner personlig. En lenke, eller QR-koden når dere møtes.",
-    "networkNote": "Vokser når personene dine legger til sine.",
     "remind": "Minn på",
-    "remindText": "Hei, kan du og et par av dine nærmeste bekrefte i Social Organizer at dere kjenner hverandre? Da får flere vite om behovene våre.",
-    "later": "Senere",
-    "lonely_one": "{{names}} har ikke lagt til noen ennå. Når personene dine tar med sine, får flere personer meldingen.",
-    "lonely_other": "{{names}} har ikke lagt til noen ennå. Når personene dine tar med sine, får flere personer meldingen."
+    "remindText": "Hei, kan du og et par av dine nærmeste bekrefte i Social Organizer at dere kjenner hverandre? Da får flere vite om behovene våre."
   },
   "intro": {
     "seed": {
@@ -1286,7 +1265,7 @@
       },
       "need": {
         "title": "Behov",
-        "text": "Du kan melde et behov når du har minst 10 personer i nettverket ditt, hvorav minst 5 i ditt første håndtrykk."
+        "text": "Her melder du om et behov. De nærmeste i nettverket ditt får beskjed først, og det begynner med dem du inviterer."
       },
       "invite": {
         "title": "Din første invitasjon",
@@ -1370,8 +1349,6 @@
     "used": "Denne koden er allerede brukt. Be dem vise den nye koden.",
     "inviterGone": "Kontoen til denne personen er slettet.",
     "notFound": "Invitasjonen ble ikke funnet.",
-    "limitSelf": "Du har allerede 150 bekjente. Det er maksimum.",
-    "limitOther": "Denne personen har allerede 150 bekjente, så ingen flere kan legges til.",
     "scanError": "Kunne ikke godta invitasjonen. Prøv igjen.",
     "reading": "Leser koden…",
     "resultHandshake": "Nå ditt 1. håndtrykk",
@@ -1394,7 +1371,6 @@
       "hint": "Personer som dine bekjente kjenner. Bekreft bare dem du kjenner personlig.",
       "mutual": "Felles bekjente: {{count}}"
     },
-    "readyLine": "Har {{min}} egne forbindelser: {{count}} av {{total}}",
     "oneTimeLabel": "Invitasjonslenke",
     "oneTimeNote": "Hver lenke virker for én person. Send den til noen du kjenner personlig.",
     "rulesConfirm": "Personen sender samtykket sitt, så bekrefter du bekjentskapet. Uten svar forsvinner forespørselen etter 24 timer.",

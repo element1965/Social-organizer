@@ -148,7 +148,6 @@ function Gallery() {
     email: galleryCopy.lockedValue,
     photoUrl: null,
   };
-  const askPartial = { circle: 0.4, network: 0.7 };
   const declineFooter = (close: () => void, stayVariant: 'ghost' | 'secondary') => (
     <>
       <Button variant="danger" size="md" className="w-full">
@@ -323,8 +322,8 @@ function Gallery() {
 
       <Block title={galleryCopy.blockAskMark}>
         <div className="flex items-center gap-4">
-          <AskMark progress={{ circle: 1, network: 1 }} />
-          <AskMark progress={askPartial} />
+          <AskMark />
+          <AskMark active />
         </div>
       </Block>
 
@@ -402,7 +401,6 @@ function Gallery() {
             interactive={false}
             mode="tabs"
             section="circle"
-            ask={askPartial}
             user={sampleUser}
             theme={theme}
             onTheme={setTheme}
@@ -415,7 +413,6 @@ function Gallery() {
             interactive={false}
             mode="rail"
             section="circle"
-            ask={askPartial}
             unread={4}
             user={sampleUser}
             theme={theme}
@@ -432,7 +429,6 @@ function Gallery() {
             interactive={false}
             mode="sidebar"
             section="circle"
-            ask={askPartial}
             unread={12}
             user={sampleUser}
             theme={theme}

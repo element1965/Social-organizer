@@ -3,13 +3,13 @@ import { trpc } from '../../lib/trpc';
 import { QueryState } from './QueryState';
 import { formatDayMonth } from './dates';
 
-const STEPS = ['opened', 'signedUp', 'requested', 'connected', 'five', 'unlocked'] as const;
+const STEPS = ['opened', 'signedUp', 'requested', 'connected', 'five'] as const;
 
 const cell = 'px-2 py-2 text-end text-label font-semibold tabular-nums text-ink';
 const head = 'px-2 py-2 text-end align-bottom text-micro font-bold text-ink-muted';
 
 /**
- * Admin statistics → Funnel: weekly sign-up cohorts from an opened invite to an open Need, the ways of
+ * Admin statistics → Funnel: weekly sign-up cohorts from an opened invite to five connections, the ways of
  * inviting that bring connections, and newcomers per active person. Counts only, no names.
  */
 export function FunnelPanel() {

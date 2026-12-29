@@ -30,8 +30,6 @@ export type ShakePair = {
   declinedBy?: string;
   state: PairState;
   error?: string;
-  /** Who got the error: a limit message is worded for them and swapped for the other person */
-  errorFor?: string;
   /** Whether the two were connected before this shake; read once, before anyone answers */
   connectedBefore?: boolean;
   /** True while the router is writing the connection, so a double tap cannot connect twice */
@@ -266,13 +264,12 @@ export function recordResponse(pair: ShakePair, userId: string, accept: boolean)
   return 'waiting';
 }
 
-export function finishPair(pair: ShakePair, result: { ok: true } | { ok: false; error: string; userId: string }): void {
+export function finishPair(pair: ShakePair, result: { ok: true } | { ok: false; error: string }): void {
   pair.connecting = false;
   if (result.ok) {
     pair.state = 'connected';
   } else {
     pair.state = 'failed';
     pair.error = result.error;
-    pair.errorFor = result.userId;
   }
 }

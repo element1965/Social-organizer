@@ -205,10 +205,8 @@
       "newCount_many": "{{count}} nového",
       "newCount_one": "{{count}} nové",
       "newCount_other": "{{count}} nových",
-      "milestoneUnlocked": "Můžete oznámit potřebu",
-      "milestoneUnlockedSub": "V prvním podání ruky i v síti už máte dost lidí",
       "milestoneFirstNeed": "První potřeba",
-      "milestoneFirstNeedSub": "Oznámení putuje po podáních ruky",
+      "milestoneFirstNeedSub": "Ve vaší síti mají přednost nejbližší",
       "milestoneFirstPart": "První účast",
       "milestoneFirstPartSub": "Autor potřeby vidí vaši účast",
       "accepted": "známost potvrzena",
@@ -241,8 +239,7 @@
     "milestone": {
       "firstBody": "Oznámení o vaší potřebě teď může dojít k prvnímu člověku a přes něj dál.",
       "ok": "Skvělé",
-      "unlockedBody": "V prvním podání ruky i v síti už máte dost lidí. Až to budete potřebovat, otevřete kartu „{{tab}}“: zpráva půjde po podáních ruky.",
-      "firstNeedBody": "Oznámení o vaší potřebě putuje po podáních ruky, od nejbližších k vzdálenějším. Kdo se rozhodne zúčastnit, objeví se na stránce potřeby a v chatu účastníků.",
+      "firstNeedBody": "Oznámení o vaší potřebě se může ve vaší síti šířit po podáních ruky, od nejbližších k vzdálenějším. Kdo se rozhodne zúčastnit, objeví se na stránce potřeby a v chatu účastníků.",
       "firstPartBody": "Oznámili jste účast. Co a jak udělat dál, domluvíte přímo s autorem potřeby v chatu účastníků.",
       "confirmedTitle": "Spojení potvrzeno."
     },
@@ -876,11 +873,11 @@
     },
     "why": {
       "title": "Proč začít jako skupina",
-      "lead": "K oznámení potřeby potřebujete <b>{{direct}} lidí v 1. podání ruky</b>, tedy těch, kdo s vámi potvrdili známost, a <b>{{network}} lidí v síti</b> až do 6. podání ruky. 1. podání ruky se do tohoto počtu započítává, vy sami ne.",
+      "lead": "Upozornění na vaši potřebu dostanou jen lidé ve vaší síti. Proto záleží na tom, <b>kolik lidí si navzájem potvrdilo, že se znají</b>.",
       "aloneLabel": "Bez skupiny",
-      "alone": "Oba počty začínají na nule a čekáte, až se přidají lidé, které znáte.",
-      "groupLabel": "Když je vás {{n}}",
-      "group": "Pokud se vás přidá {{n}} a potvrdíte si známost s {{direct}} lidmi ze skupiny na osobu, může potřebu oznámit kdokoli z vás ještě týž den."
+      "alone": "Zpočátku ve vaší síti nikdo není. Čekáte, až se postupně přidají vaši známí.",
+      "groupLabel": "Ve skupině",
+      "group": "Jakmile si všichni navzájem potvrdíte, že se znáte, mohou se ostatní už první den dozvědět o potřebě kohokoli z vás."
     },
     "own": {
       "title": "Vaše skupina si ponechá své zvyky",
@@ -892,7 +889,7 @@
       "title": "Jak začít",
       "s1": "Nainstalujte si aplikaci a přihlaste se. Otevřete „{{add}}“ a tlačítkem „{{share}}“ pošlete každému známému ze skupiny vlastní odkaz do soukromé zprávy. Odkaz funguje jednou: když ho pošlete do chatu skupiny, vstoupí přes něj jen jeden člověk.",
       "s2": "Kdo otevře svůj odkaz a klepne na „{{known}}“, pošle vám žádost. Do 24 hodin potvrďte ty, které znáte osobně.",
-      "s3": "Sejděte se jednou. Jeden v aplikaci otevře „{{myQr}}“, druhý klepne na „{{scan}}“ a ten, kdo kód ukazuje, potvrdí známost přímo na obrazovce. Tak může každý za jeden večer potvrdit {{direct}} známostí.",
+      "s3": "Sejděte se jednou. Jeden v aplikaci otevře „{{myQr}}“, druhý klepne na „{{scan}}“ a ten, kdo kód ukazuje, potvrdí známost přímo na obrazovce. Za jediný večer si tak můžete všichni navzájem potvrdit, že se znáte.",
       "s4": "V položce „{{stake}}“ nastavte částku, kterou obvykle můžete dát, když je někomu v síti těžko. Pak pozvěte známé mimo skupinu."
     },
     "texts": {
@@ -911,7 +908,7 @@
       "confirmLabel": "Potvrďte se navzájem",
       "invite": "Jsem teď v Social Organizer. Lidé, kteří se znají osobně, tam staví síť. Když někdo z nás oznámí potřebu kvůli vážným potížím, třeba ztrátě práce nebo urgentní operaci, dozvědí se o ní nejdřív lidé, kteří danou osobu znají, pak jejich známí. Přes aplikaci nejdou žádné peníze. Otevři můj odkaz a já potvrdím, že se známe: {{link}}",
       "explain": "Social Organizer spojuje lidi, kteří se znají osobně. Když někdo z nás oznámí potřebu, účast je osobní rozhodnutí a zapojit se dá od {{min}}. Peníze, pokud vůbec, jdou přímo mezi lidmi. {{link}}",
-      "confirm": "Abychom mohli oznámit potřebu, potřebuje každý z nás 5 potvrzených známostí a 10 lidí v síti. Odkazy v aplikaci jsou jednorázové („{{add}}“ → „{{share}}“): každému, koho znáte osobně, pošlete jeho vlastní odkaz. Otevírejte odkazy, které přišly vám, a klepejte na „{{known}}“. Potvrzujte známost s těmi, kdo přišli přes váš odkaz. Na příštím setkání to zvládneme rychleji: „{{myQr}}“ a „{{scan}}“."
+      "confirm": "Čím víc nás potvrdí, že se navzájem známe, tím víc lidí se může dozvědět o potřebě, kterou někdo z nás oznámí. Odkazy v aplikaci jsou jednorázové („{{add}}“ → „{{share}}“): každému, koho znáte osobně, pošlete jeho vlastní odkaz. Otevírejte odkazy, které přišly vám, a klepejte na „{{known}}“. Potvrzujte známost s těmi, kdo přišli přes váš odkaz. Na příštím setkání to zvládneme rychleji: „{{myQr}}“ a „{{scan}}“."
     },
     "honest": {
       "title": "Řekněte skupině na rovinu",
@@ -1122,8 +1119,6 @@
     "pendingRejectedNext": "Otevřete aplikaci a pozvěte někoho, koho znáte osobně.",
     "pendingDoneAccepted": "Hotovo: znáte se",
     "pendingDoneRejected": "Žádost odmítnuta",
-    "pendingErrLimitSelf": "Už máte 150 známých",
-    "pendingErrLimitOther": "Tento člověk už má 150 známých",
     "pendingErrGone": "Tento člověk smazal účet",
     "pendingErrResolved": "Na tuto žádost už bylo odpovězeno",
     "pendingErrNotYours": "Tato žádost není pro tento účet Telegram",
@@ -1172,7 +1167,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1234,7 +1228,6 @@
     "reachNetwork_many": "Ve vaší síti: {{people}} lidí",
     "reachNetwork_other": "Ve vaší síti: {{people}} lidí",
     "submit": "Oznámit potřebu",
-    "seeHowToUnlock": "Jak získat přístup",
     "ownTitle": "Vaše potřeba · {{current}} z {{goal}}",
     "ownNoGoal": "Vaše potřeba",
     "largeTitle": "Částka {{amount}}, je to tak?",
@@ -1242,7 +1235,6 @@
     "largeNo": "Změnit částku",
     "alreadyOpen": "Otevřenou potřebu tohoto typu už máte",
     "bothTypesOpen": "Máte otevřenou potřebu každého typu.",
-    "serverLocked": "Potřebu zatím oznámit nelze",
     "chatSheetTitle": "Jak vytvořím chat?",
     "chatSheetLead": "Libovolný messenger, který vám vyhovuje. Potřebujete odkaz s pozvánkou do skupiny.",
     "chatStep1": "Vytvořte skupinu a pojmenujte ji, třeba „Pro Annu“.",
@@ -1255,27 +1247,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Jiný",
-    "preview": "Jak to vypadá",
-    "previewHide": "Skrýt ukázku",
-    "previewCaption": "Takhle vypadá potřeba v síti"
+    "noNetwork": "Ve vaší síti zatím nikdo není, takže nikdo nedostane upozornění. Pozvěte své známé nebo jim sami pošlete odkaz na potřebu."
   },
   "path": {
-    "title": "Už jen kousek a o vaší potřebě se lidé dozvědí",
-    "titleEmpty": "Potřebu můžete oznámit, až budou kolem vás lidé",
-    "titleOpen": "Můžete oznámit potřebu",
-    "lead": "Lidé se o Potřebě dozvídají přes podání ruky, nejdřív ti nejbližší. K oznámení první Potřeby stačí dva kroky.",
-    "circle": "První podání ruky",
-    "network": "Síť",
     "of": "{{count}} z {{goal}}",
-    "circleNote": "Lidé, které znáte osobně. Odkaz, nebo QR při setkání.",
-    "networkNote": "Roste, když vaši lidé přidávají své.",
     "remind": "Připomenout",
-    "remindText": "Ahoj, můžete si v Social Organizer ještě s pár blízkými potvrdit, že se znáte? O našich potřebách se tak dozví víc lidí.",
-    "later": "Později",
-    "lonely_few": "{{names}} zatím nikoho nepřidali. Až vaši lidé přivedou své, oznámení dostane víc lidí.",
-    "lonely_many": "Zatím bez svých lidí: {{names}}. Až vaši lidé přivedou své, oznámení dostane víc lidí.",
-    "lonely_one": "{{names}} zatím nikoho nepřidal. Až vaši lidé přivedou své, oznámení dostane víc lidí.",
-    "lonely_other": "{{names}} zatím nikoho nepřidali. Až vaši lidé přivedou své, oznámení dostane víc lidí."
+    "remindText": "Ahoj, můžete si v Social Organizer ještě s pár blízkými potvrdit, že se znáte? O našich potřebách se tak dozví víc lidí."
   },
   "intro": {
     "seed": {
@@ -1306,7 +1283,7 @@
       },
       "need": {
         "title": "Potřeba",
-        "text": "Potřebu můžete oznámit, když máte v síti alespoň 10 lidí, z toho alespoň 5 v prvním podání ruky."
+        "text": "Tady oznámíte potřebu. Jako první se o ní dozvědí vaši nejbližší známí v síti, počínaje těmi, které pozvete."
       },
       "invite": {
         "title": "První pozvánka",
@@ -1390,8 +1367,6 @@
     "used": "Tento kód už někdo použil. Požádejte o nový kód.",
     "inviterGone": "Účet tohoto člověka byl smazán.",
     "notFound": "Pozvánka nenalezena.",
-    "limitSelf": "Už máte 150 známých. To je maximum.",
-    "limitOther": "Tento člověk už má 150 známých, dalšího přidat nejde.",
     "scanError": "Pozvánku se nepodařilo přijmout. Zkuste to znovu.",
     "reading": "Čteme kód…",
     "resultHandshake": "Teď vaše 1. podání ruky",
@@ -1416,7 +1391,6 @@
       "hint": "Lidé, které znají vaši známí. Potvrzujte jen ty, které znáte osobně.",
       "mutual": "Společní známí: {{count}}"
     },
-    "readyLine": "Mají {{min}} vlastních spojení: {{count}} z {{total}}",
     "oneTimeLabel": "Odkaz s pozvánkou",
     "oneTimeNote": "Každý odkaz funguje pro jednoho člověka. Pošlete ho někomu, koho znáte osobně.",
     "rulesConfirm": "Druhý člověk pošle souhlas a vy potvrdíte známost. Bez odpovědi žádost po 24 hodinách zmizí.",

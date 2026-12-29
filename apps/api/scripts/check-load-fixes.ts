@@ -36,7 +36,7 @@ async function removeConnection(a: string, b: string): Promise<void> {
 const { networkReach, clearReachCache } = await import('../src/services/network.service.js');
 const { findRecipientsViaBfs, walkRings } = await import('../src/services/bfs.service.js');
 const { planWave } = await import('../src/services/notify-routing.service.js');
-const { createConnectionWithinLimit } = await import('../src/services/connection-request.service.js');
+const { createConnection } = await import('../src/services/connection-request.service.js');
 const { sendCollectionNotifications } = await import('../src/services/notification.service.js');
 const { backfillAvatars, readAvatar } = await import('../src/services/avatar.service.js');
 
@@ -106,7 +106,7 @@ try {
   await db.user.create({ data: { id: id('new'), name: 'LF new', monthlyBudget: 7, remainingBudget: 7, budgetUpdatedAt: new Date() } });
   const versionBefore = graphVersion();
   const fullBefore = fullLoads();
-  await db.$transaction((tx) => createConnectionWithinLimit(tx, id('root'), id('new')));
+  await db.$transaction((tx) => createConnection(tx, id('root'), id('new')));
   const r3 = await networkReach(db, id('root'));
   check('own new connection is in the numbers on the next request', r3.exact === 37 && r3.canHelp === 36 * 5 + 7, `exact=${r3.exact} canHelp=${r3.canHelp}`);
   check('the graph was appended, not reloaded', fullLoads() === fullBefore && graphVersion() > versionBefore, `full reads +${fullLoads() - fullBefore}`);
@@ -116,7 +116,7 @@ try {
   // A person further away keeps their number for up to a minute, then catches up
   const far1 = await networkReach(db, id('3'));
   await db.user.create({ data: { id: id('new2'), name: 'LF new2' } });
-  await db.$transaction((tx) => createConnectionWithinLimit(tx, id('new'), id('new2')));
+  await db.$transaction((tx) => createConnection(tx, id('new'), id('new2')));
   const far2 = await networkReach(db, id('3'));
   check('someone far from the change is served the kept value within the minute', far2 === far1);
   clearReachCache();
@@ -129,8 +129,8 @@ try {
   clearReachCache();
   const before6 = await networkReach(db, id('6'));
   await db.user.createMany({ data: [{ id: id('near'), name: 'LF near', remainingBudget: 3, budgetUpdatedAt: new Date() }, { id: id('far'), name: 'LF far', remainingBudget: 4, budgetUpdatedAt: new Date() }] });
-  await db.$transaction((tx) => createConnectionWithinLimit(tx, id('5'), id('near')));
-  await db.$transaction((tx) => createConnectionWithinLimit(tx, id('1'), id('far')));
+  await db.$transaction((tx) => createConnection(tx, id('5'), id('near')));
+  await db.$transaction((tx) => createConnection(tx, id('1'), id('far')));
   // Any request brings the graph up to date; here nobody else is asking, so the check does
   await getGraph(db);
   check('a kept value is served as it is while fresh', (await networkReach(db, id('6'))) === before6);
@@ -165,8 +165,8 @@ try {
 
   /* ---------- A deleted account: its connections leave the graph, again without a full reload ---------- */
   await db.user.create({ data: { id: id('gone'), name: 'LF gone' } });
-  await db.$transaction((tx) => createConnectionWithinLimit(tx, id('gone'), id('root')));
-  await db.$transaction((tx) => createConnectionWithinLimit(tx, id('gone'), id('8')));
+  await db.$transaction((tx) => createConnection(tx, id('gone'), id('root')));
+  await db.$transaction((tx) => createConnection(tx, id('gone'), id('8')));
   const withGone = await networkReach(db, id('root'));
   // root now reaches "gone" directly and, through it, 8 and 7
   check('a new acquaintance opens the way to people behind them', withGone.exact === 36 + 3, `exact=${withGone.exact}`);

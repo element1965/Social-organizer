@@ -104,8 +104,8 @@ everything is fine right now?"
 | 2 | В свой круг вы добавляете только тех, кого знаете лично. | You add to your circle only people you know in person. |
 | 3 | На приглашениях никто не зарабатывает. Вы зовёте людей, потому что такая сеть нужна вам самим. | Nobody earns from invites. You invite people because you want this network yourself. |
 
-The access rule (five people you know and ten in your network before the first Need) is explained
-in the app, where people meet it: in a pitch it read as recruiting.
+There is no access rule any more (until 2026-12-29 the first Need took five people you know and ten in your
+network): anybody can report a Need, and it reaches the people in their network.
 
 ### 6. Вопросы новичка / The questions a newcomer asks (FAQ)
 

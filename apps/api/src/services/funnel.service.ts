@@ -1,12 +1,12 @@
 import type { PrismaClient } from '@so/db';
 
 /**
- * The admin funnel: how people get from an opened invite to an open Need, by the week they signed up,
+ * The admin funnel: how people get from an opened invite to five connections, by the week they signed up,
  * and which way of inviting brings connections. Counts only: no names, no per-person rows.
  *
  * Steps of a weekly cohort (people who signed up that week and still have an account):
  *   signedUp → requested (sent a request or has a connection) → connected (first confirmed connection)
- *   → five (5 direct connections now) → unlocked (the NEED_UNLOCKED milestone).
+ *   → five (5 direct connections now).
  * `opened` is not part of the cohort: it is how many guests opened an invite page that week
  * (invite_open_days), so it can be smaller than signedUp when people come without an invite.
  */
@@ -21,7 +21,6 @@ export interface FunnelWeek {
   requested: number;
   connected: number;
   five: number;
-  unlocked: number;
 }
 
 export interface FunnelSource {
@@ -61,15 +60,13 @@ export async function funnelReport(db: PrismaClient, now: Date = new Date()): Pr
   const since = new Date(thisWeek.getTime() - (FUNNEL_WEEKS - 1) * 7 * 86_400_000);
 
   const [cohorts, opens, connBySource, reqBySource, openBySource] = await Promise.all([
-    db.$queryRaw<Array<{ week: Date; signed: number; requested: number; connected: number; five: number; unlocked: number }>>`
+    db.$queryRaw<Array<{ week: Date; signed: number; requested: number; connected: number; five: number }>>`
       SELECT date_trunc('week', u."createdAt") AS week,
         COUNT(*)::int AS signed,
         COUNT(*) FILTER (WHERE cc.n > 0 OR EXISTS (SELECT 1 FROM pending_connections p WHERE p."fromUserId" = u.id))::int AS requested,
         COUNT(*) FILTER (WHERE cc.n > 0 OR EXISTS (
           SELECT 1 FROM user_milestones m WHERE m."userId" = u.id AND m.kind = 'FIRST_CONNECTION'))::int AS connected,
-        COUNT(*) FILTER (WHERE cc.n >= 5)::int AS five,
-        COUNT(*) FILTER (WHERE EXISTS (
-          SELECT 1 FROM user_milestones m WHERE m."userId" = u.id AND m.kind = 'NEED_UNLOCKED'))::int AS unlocked
+        COUNT(*) FILTER (WHERE cc.n >= 5)::int AS five
       FROM users u
       LEFT JOIN LATERAL (
         SELECT COUNT(*)::int AS n FROM connections c WHERE c."userAId" = u.id OR c."userBId" = u.id
@@ -107,7 +104,6 @@ export async function funnelReport(db: PrismaClient, now: Date = new Date()): Pr
       requested: c?.requested ?? 0,
       connected: c?.connected ?? 0,
       five: c?.five ?? 0,
-      unlocked: c?.unlocked ?? 0,
     });
   }
 

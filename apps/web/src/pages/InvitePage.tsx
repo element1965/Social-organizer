@@ -437,17 +437,13 @@ function AcceptView({
   }
 
   const errorText = accept.error
-    ? accept.error.message === 'CONNECTION_LIMIT_SELF'
-      ? t('add.limitSelf')
-      : accept.error.message === 'CONNECTION_LIMIT_OTHER'
-        ? t('add.limitOther')
-        : accept.error.message === 'Request declined'
-          ? t('person.requestDeclinedFinal')
-          : accept.error.message === 'REQUEST_COOLDOWN'
-            ? t('person.requestCooldownSoon')
-            : accept.error.message === 'REQUEST_EXPIRED_COOLDOWN'
-              ? t('person.requestExpiredCooldownSoon')
-              : t('invite.failed')
+    ? accept.error.message === 'Request declined'
+      ? t('person.requestDeclinedFinal')
+      : accept.error.message === 'REQUEST_COOLDOWN'
+        ? t('person.requestCooldownSoon')
+        : accept.error.message === 'REQUEST_EXPIRED_COOLDOWN'
+          ? t('person.requestExpiredCooldownSoon')
+          : t('invite.failed')
     : '';
 
   const name = firstName(inviterName);

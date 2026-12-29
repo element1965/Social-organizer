@@ -199,10 +199,8 @@
       "dismiss": "Gizle: {{name}}",
       "newCount_one": "{{count}} yeni",
       "newCount_other": "{{count}} yeni",
-      "milestoneUnlocked": "İhtiyaç bildirebilirsiniz",
-      "milestoneUnlockedSub": "İlk tokalaşmanızda ve ağınızda artık yeterli sayıda kişi var",
       "milestoneFirstNeed": "İlk ihtiyaç",
-      "milestoneFirstNeedSub": "Bildirim tokalaşmalarla ilerliyor",
+      "milestoneFirstNeedSub": "Ağınızda öncelik size en yakın kişilerde",
       "milestoneFirstPart": "İlk katılım",
       "milestoneFirstPartSub": "İhtiyacı bildiren kişi katılımınızı görüyor",
       "accepted": "tanışıklığı onayladı",
@@ -235,8 +233,7 @@
     "milestone": {
       "firstBody": "İhtiyaç bildiriminiz artık ilk kişiye ulaşabilir ve onun üzerinden daha ileri gidebilir.",
       "ok": "Harika",
-      "unlockedBody": "İlk tokalaşmanızda ve ağınızda artık yeterli sayıda kişi var. Gerektiğinde «{{tab}}» sekmesini açın: mesaj tokalaşmalar üzerinden iletilir.",
-      "firstNeedBody": "İhtiyaç bildiriminiz tokalaşmalarla, en yakından uzağa doğru ilerler. Katılmaya karar eden kişi ihtiyaç sayfasında ve katılımcı sohbetinde görünür.",
+      "firstNeedBody": "İhtiyacınızla ilgili bildirim ağınızda tokalaşmalar yoluyla en yakından uzağa doğru yayılabilir. Katılmaya karar verenler ihtiyaç sayfasında ve katılımcı sohbetinde görünür.",
       "firstPartBody": "Katılımınızı bildirdiniz. Bundan sonra ne yapılacağını ve nasıl yapılacağını, katılımcı sohbetinde ihtiyacı bildiren kişiyle doğrudan kararlaştırırsınız.",
       "confirmedTitle": "Bağlantı onaylandı."
     },
@@ -862,11 +859,11 @@
     },
     "why": {
       "title": "Neden grup olarak başlamalı",
-      "lead": "Bir ihtiyaç bildirmek için <b>1. tokalaşmanızda {{direct}} kişi</b>, yani sizi tanıdığını onaylamış kişiler, ve 6. tokalaşmaya kadar sayılan <b>ağınızda {{network}} kişi</b> gerekir. 1. tokalaşmanız bu sayıya dahildir, siz dahil değilsiniz.",
+      "lead": "İhtiyacınızla ilgili bildirimi yalnızca ağınızdaki kişiler alır. Bu yüzden <b>kaç kişinin birbirini tanıdığını onayladığı</b> önemlidir.",
       "aloneLabel": "Tek başınıza",
-      "alone": "İki sayaç da sıfırdan başlar ve her tanıdığınızın katılmasını beklersiniz.",
-      "groupLabel": "{{n}} kişiyseniz",
-      "group": "{{n}} kişi katılır ve her biriniz gruptan {{direct}} kişiyi onaylarsa, hepiniz aynı gün ihtiyaç bildirebilirsiniz."
+      "alone": "Başlangıçta ağınızda kimse yoktur. Tanıdıklarınızın birer birer katılmasını beklersiniz.",
+      "groupLabel": "Grup olarak",
+      "group": "Hepiniz birbirinizi tanıdığınızı onayladığınızda, herhangi birinizin bildirdiği ihtiyaç daha ilk günden diğerlerine ulaşabilir."
     },
     "own": {
       "title": "Grubunuz kendi usulünü korur",
@@ -878,7 +875,7 @@
       "title": "Nasıl başlanır",
       "s1": "Uygulamayı yükleyip giriş yapın. “{{add}}” bölümünü açın ve “{{share}}” ile gruptan tanıdığınız herkese kendine ait bir bağlantıyı özel mesajla gönderin. Bir bağlantı tek sefer çalışır: grup sohbetine atılırsa yalnızca bir kişi girebilir.",
       "s2": "Kendi bağlantısını açıp “{{known}}” düğmesine dokunan kişi size bir istek gönderir. Yüz yüze tanıdığınız kişileri 24 saat içinde onaylayın.",
-      "s3": "Bir kez buluşun. Biriniz uygulamada «{{myQr}}» ekranını açar, diğeri «{{scan}}» düğmesine dokunur ve kodun sahibi tanışıklığı hemen o ekranda onaylar. Böylece bir akşamda her biriniz {{direct}} tanışıklık onaylayabilir.",
+      "s3": "Bir kez buluşun. Biriniz uygulamada “{{myQr}}” ekranını açar, diğeri “{{scan}}” düğmesine dokunur ve kodun sahibi tanışıklığı hemen o ekranda onaylar. Böylece hepiniz tek bir akşamda birbirinizi tanıdığınızı onaylayabilirsiniz.",
       "s4": "Her biriniz “{{stake}}” tutarını belirler: ağdan biri zor durumda kaldığında genelde vermeye hazır olduğunuz tutar. Sonra grubun dışındaki tanıdıklarınızı davet edin."
     },
     "texts": {
@@ -897,7 +894,7 @@
       "confirmLabel": "Birbirinizi onaylayın",
       "invite": "Social Organizer kullanıyorum. Orada birbirini yüz yüze tanıyan insanlar bir ağ kuruyor. Birimiz işini kaybettiği veya acil ameliyat gerektiği için bir ihtiyaç bildirirse önce o kişiyi tanıyanlar, sonra onların tanıdıkları haber alır. Uygulamadan para geçmez. Bağlantımı aç, ben de birbirimizi tanıdığımızı onaylayayım: {{link}}",
       "explain": "Social Organizer birbirini yüz yüze tanıyan insanları bir araya getirir. Birimiz ihtiyaç bildirdiğinde herkes katılıp katılmayacağına kendisi karar verir, en az {{min}} ile; para da söz konusu olursa doğrudan kişiler arasında el değiştirir. {{link}}",
-      "confirm": "Bir ihtiyaç bildirmek için her birimizin 5 onaylı tanışıklığı ve ağda 10 kişisi olmalı. Uygulamadaki bağlantılar tek kullanımlık («{{add}}» → «{{share}}»): şahsen tanıdığınız her kişiye ayrı bir bağlantı gönderin. Size gelen bağlantıları açın ve «{{known}}» düğmesine dokunun. Biri bağlantınızı açtığında birbirinizi tanıdığınızı onaylayın. Bir sonraki buluşmada bunu daha hızlı yaparız: «{{myQr}}» ve «{{scan}}»."
+      "confirm": "Aramızda birbirimizi tanıdığımızı onaylayanların sayısı arttıkça, birimiz ihtiyaç bildirdiğinde daha fazla kişi bundan haberdar olabilir. Uygulamadaki bağlantılar tek kullanımlık (“{{add}}” → “{{share}}”): şahsen tanıdığınız her kişiye ayrı bir bağlantı gönderin. Size gelen bağlantıları açın ve “{{known}}” düğmesine dokunun. Biri bağlantınızı açtığında birbirinizi tanıdığınızı onaylayın. Bir sonraki buluşmada bunu daha hızlı yaparız: “{{myQr}}” ve “{{scan}}”."
     },
     "honest": {
       "title": "Grubunuza açıkça söyleyin",
@@ -1108,8 +1105,6 @@
     "pendingRejectedNext": "Uygulamayı açın ve şahsen tanıdığınız birini davet edin.",
     "pendingDoneAccepted": "Tamam: birbirinizi tanıyorsunuz",
     "pendingDoneRejected": "İstek reddedildi",
-    "pendingErrLimitSelf": "Zaten 150 tanıdığınız var",
-    "pendingErrLimitOther": "Bu kişinin zaten 150 tanıdığı var",
     "pendingErrGone": "Bu kişi hesabını sildi",
     "pendingErrResolved": "Bu isteğe zaten yanıt verildi",
     "pendingErrNotYours": "Bu istek bu Telegram hesabı için değil",
@@ -1158,7 +1153,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1216,7 +1210,6 @@
     "reachNetwork_one": "Ağınızda {{people}} kişi",
     "reachNetwork_other": "Ağınızda {{people}} kişi",
     "submit": "İhtiyaç bildir",
-    "seeHowToUnlock": "Nasıl erişeceğinizi görün",
     "ownTitle": "İhtiyacınız · {{goal}} içinden {{current}}",
     "ownNoGoal": "İhtiyacınız",
     "largeTitle": "Tutar {{amount}}, doğru mu?",
@@ -1224,7 +1217,6 @@
     "largeNo": "Tutarı değiştir",
     "alreadyOpen": "Bu türde açık bir ihtiyacınız zaten var",
     "bothTypesOpen": "Her türden bir açık ihtiyacınız var.",
-    "serverLocked": "İhtiyaç henüz bildirilemiyor",
     "chatSheetTitle": "Sohbeti nasıl oluştururum?",
     "chatSheetLead": "Dilediğiniz mesajlaşma. Bir gruba davet bağlantısı gerekir.",
     "chatStep1": "Bir grup oluşturup adlandırın; örneğin «Anna için».",
@@ -1237,25 +1229,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Diğer",
-    "preview": "Nasıl görünür",
-    "previewHide": "Örneği gizle",
-    "previewCaption": "İhtiyaç ağda böyle görünür"
+    "noNetwork": "Ağınızda henüz kimse yok, bu yüzden kimse bildirim almayacak. Tanıdıklarınızı davet edin veya ihtiyacınızın bağlantısını onlara kendiniz gönderin."
   },
   "path": {
-    "title": "Az kaldı: ihtiyacınız yakında duyulacak",
-    "titleEmpty": "İhtiyaç, çevrenizde kişiler olunca bildirilebilir",
-    "titleOpen": "İhtiyaç bildirebilirsiniz",
-    "lead": "İnsanlar bir İhtiyacı el sıkışmaları üzerinden, en yakındakilerden başlayarak öğrenir. İlk İhtiyacınızı bildirmek için iki adım.",
-    "circle": "İlk tokalaşma",
-    "network": "Ağ",
     "of": "{{count}} / {{goal}}",
-    "circleNote": "Kişisel olarak tanıdığınız kişiler. Bir bağlantı ya da karşılaştığınızda QR.",
-    "networkNote": "Kişileriniz kendilerininkini ekledikçe büyür.",
     "remind": "Hatırlat",
-    "remindText": "Selam, birkaç yakın arkadaşınla Social Organizer’da birbirinizi tanıdığınızı onaylar mısın? Böylece ihtiyaçlarımızı daha çok kişi duyar.",
-    "later": "Sonra",
-    "lonely_one": "{{names}} henüz kimseyi eklemedi. Kişileriniz kendilerininkini getirdiğinde bildirimi daha çok kişi alır.",
-    "lonely_other": "{{names}} henüz kimseyi eklemedi. Kişileriniz kendilerininkini getirdiğinde bildirimi daha çok kişi alır."
+    "remindText": "Selam, birkaç yakın arkadaşınla Social Organizer’da birbirinizi tanıdığınızı onaylar mısın? Böylece ihtiyaçlarımızı daha çok kişi duyar."
   },
   "intro": {
     "seed": {
@@ -1286,7 +1265,7 @@
       },
       "need": {
         "title": "İhtiyaç",
-        "text": "Ağınızda en az 10 kişi varsa ve bunların en az 5’i ilk tokalaşmanızdaysa ihtiyacınızı bildirebilirsiniz."
+        "text": "İhtiyacınızı burada bildirirsiniz. Haber, davet ettiğiniz kişilerden başlayarak önce ağınızda size en yakın kişilere ulaşır."
       },
       "invite": {
         "title": "İlk davetiniz",
@@ -1370,8 +1349,6 @@
     "used": "Bu kod daha önce kullanılmış. Yeni kodu göstermelerini isteyin.",
     "inviterGone": "Bu kişinin hesabı silinmiş.",
     "notFound": "Davet bulunamadı.",
-    "limitSelf": "Zaten 150 tanıdığınız var. Bu üst sınır.",
-    "limitOther": "Bu kişinin zaten 150 tanıdığı var; başka kimse eklenemez.",
     "scanError": "Davet kabul edilemedi. Yeniden deneyin.",
     "reading": "Kod okunuyor…",
     "resultHandshake": "Artık 1. tokalaşmanız",
@@ -1394,7 +1371,6 @@
       "hint": "Tanıdıklarınızın tanıdığı kişiler. Yalnızca şahsen tanıdıklarınızı onaylayın.",
       "mutual": "Ortak tanıdık: {{count}}"
     },
-    "readyLine": "Kendi {{min}} bağlantısı olanlar: {{total}} kişiden {{count}}",
     "oneTimeLabel": "Davet bağlantısı",
     "oneTimeNote": "Her bağlantı tek bir kişi için çalışır. Şahsen tanıdığınız birine gönderin.",
     "rulesConfirm": "Kişi kabulünü gönderir, siz de tanışıklığı onaylarsınız. Yanıtlanmayan istek 24 saat sonra kaybolur.",

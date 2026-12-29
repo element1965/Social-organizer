@@ -22,7 +22,7 @@ export const statsRouter = router({
         obligationsGiven,
         collectionsWithHelp, helpedCollections,
       ] = await Promise.all([
-        // Same as every count shown beside the 150 limit: deleted accounts are left out
+        // Same as every count shown to people: deleted accounts are left out
         ctx.db.connection.count({ where: liveConnectionsWhere(targetUserId) }),
         ctx.db.collection.count({ where: { creatorId: targetUserId } }),
         ctx.db.collection.count({ where: { creatorId: targetUserId, status: 'ACTIVE' } }),

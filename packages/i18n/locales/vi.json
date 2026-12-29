@@ -196,10 +196,8 @@
       "quietBody": "Nhu cầu, người mới và các chu kỳ sẽ hiện ở đây.",
       "dismiss": "Ẩn: {{name}}",
       "newCount_other": "{{count}} mới",
-      "milestoneUnlocked": "Bạn có thể thông báo nhu cầu",
-      "milestoneUnlockedSub": "Bạn đã có đủ người ở cái bắt tay thứ nhất và trong mạng lưới",
       "milestoneFirstNeed": "Nhu cầu đầu tiên",
-      "milestoneFirstNeedSub": "Thông báo đang đi theo các cái bắt tay",
+      "milestoneFirstNeedSub": "Ưu tiên những người gần nhất trong mạng lưới của bạn",
       "milestoneFirstPart": "Lần tham gia đầu tiên",
       "milestoneFirstPartSub": "Người đăng nhu cầu thấy sự tham gia của bạn",
       "accepted": "đã xác nhận quen nhau",
@@ -232,8 +230,7 @@
     "milestone": {
       "firstBody": "Giờ thông báo về nhu cầu của bạn có thể tới người đầu tiên, và qua họ đi xa hơn.",
       "ok": "Tuyệt",
-      "unlockedBody": "Bạn đã có đủ người ở cái bắt tay thứ nhất và trong mạng lưới. Khi cần, hãy mở thẻ «{{tab}}» để gửi tin nhắn qua các cái bắt tay.",
-      "firstNeedBody": "Thông báo về nhu cầu của bạn đi theo các cái bắt tay, từ người gần nhất đến người xa hơn. Ai quyết định tham gia sẽ xuất hiện trên trang nhu cầu và trong chat của người tham gia.",
+      "firstNeedBody": "Thông báo về nhu cầu của bạn có thể lan truyền trong mạng lưới qua từng cái bắt tay, từ người gần nhất đến người xa hơn. Ai quyết định tham gia sẽ xuất hiện trên trang nhu cầu và trong chat của người tham gia.",
       "firstPartBody": "Bạn đã thông báo tham gia. Việc tiếp theo là gì và làm thế nào, bạn trao đổi trực tiếp với người đăng nhu cầu, trong chat của người tham gia.",
       "confirmedTitle": "Đã xác nhận kết nối."
     },
@@ -855,11 +852,11 @@
     },
     "why": {
       "title": "Vì sao nên bắt đầu theo nhóm",
-      "lead": "Để thông báo nhu cầu, bạn cần <b>{{direct}} người ở cái bắt tay thứ 1</b> đã xác nhận quen bạn, và <b>{{network}} người trong mạng lưới</b>, tính đến cái bắt tay thứ 6. Cái bắt tay thứ 1 được tính vào mạng lưới; bản thân bạn thì không.",
+      "lead": "Chỉ những người trong mạng lưới của bạn mới nhận được thông báo về nhu cầu của bạn. Vì vậy, điều quan trọng là <b>có bao nhiêu người đã xác nhận quen nhau</b>.",
       "aloneLabel": "Một mình",
-      "alone": "Cả hai bộ đếm bắt đầu từ số 0, và bạn chờ từng người quen tham gia.",
-      "groupLabel": "Nhóm {{n}} người",
-      "group": "Nếu {{n}} người trong nhóm cùng tham gia và mỗi người xác nhận {{direct}} người khác trong nhóm, ai cũng có thể thông báo nhu cầu ngay trong ngày."
+      "alone": "Ban đầu, mạng lưới của bạn chưa có ai. Bạn chờ từng người quen tham gia.",
+      "groupLabel": "Theo nhóm",
+      "group": "Khi tất cả đã xác nhận quen nhau, ngay từ ngày đầu tiên, những người còn lại có thể biết về nhu cầu do bất kỳ ai trong nhóm thông báo."
     },
     "own": {
       "title": "Nhóm vẫn giữ cách của mình",
@@ -871,7 +868,7 @@
       "title": "Bắt đầu thế nào",
       "s1": "Cài ứng dụng và đăng nhập. Mở “{{add}}” và dùng “{{share}}” để gửi cho từng người bạn quen trong nhóm một đường link riêng, qua tin nhắn riêng. Mỗi link chỉ dùng được một lần: nếu đăng vào nhóm chat, chỉ một người vào được.",
       "s2": "Ai mở link của mình và chạm “{{known}}” sẽ gửi cho bạn một yêu cầu. Hãy xác nhận những người bạn quen ngoài đời trong vòng 24 giờ.",
-      "s3": "Gặp nhau một lần. Trong ứng dụng, một người mở «{{myQr}}», người kia nhấn «{{scan}}»; chủ của mã xác nhận việc quen nhau ngay trên màn hình đó. Như vậy chỉ trong một buổi tối, mỗi người có thể xác nhận {{direct}} người khác.",
+      "s3": "Gặp nhau một lần. Trong ứng dụng, một người mở “{{myQr}}”, người kia nhấn “{{scan}}”; chủ của mã xác nhận việc quen nhau ngay trên màn hình đó. Như vậy, chỉ trong một buổi tối, tất cả các bạn đều có thể xác nhận quen nhau.",
       "s4": "Mỗi người đặt “{{stake}}”: số tiền bạn thường sẵn sàng đưa khi ai đó trong mạng lưới gặp khó khăn. Sau đó mời người quen bên ngoài nhóm."
     },
     "texts": {
@@ -890,7 +887,7 @@
       "confirmLabel": "Xác nhận lẫn nhau",
       "invite": "Mình đang dùng Social Organizer. Ở đó, những người quen nhau ngoài đời cùng xây một mạng lưới. Nếu ai trong nhóm mình thông báo nhu cầu vì gặp chuyện khó khăn như mất việc hoặc cần phẫu thuật gấp, người quen của người đó biết trước, rồi đến người quen của họ. Không có tiền nào đi qua ứng dụng. Mở liên kết này nhé, mình sẽ xác nhận là chúng ta quen nhau: {{link}}",
       "explain": "Social Organizer kết nối những người quen nhau ngoài đời. Khi ai trong chúng ta thông báo nhu cầu, mỗi người tự quyết định có tham gia hay không, từ {{min}}, và tiền, nếu có, chuyển trực tiếp giữa người với người. {{link}}",
-      "confirm": "Để thông báo nhu cầu, mỗi chúng ta cần 5 người quen đã xác nhận và 10 người trong mạng lưới. Liên kết trong ứng dụng chỉ dùng một lần («{{add}}» → «{{share}}»): hãy gửi cho mỗi người bạn quen một liên kết riêng. Mở các liên kết được gửi cho bạn và nhấn «{{known}}». Khi ai đó mở liên kết của bạn, hãy xác nhận hai người quen nhau. Lần gặp tới chúng ta làm nhanh hơn: «{{myQr}}» và «{{scan}}»."
+      "confirm": "Càng nhiều người trong nhóm mình xác nhận quen nhau thì càng nhiều người có thể biết khi một người trong nhóm thông báo nhu cầu. Liên kết trong ứng dụng chỉ dùng một lần (“{{add}}” → “{{share}}”): hãy gửi cho mỗi người bạn quen một liên kết riêng. Mở các liên kết được gửi cho bạn và nhấn “{{known}}”. Khi ai đó mở liên kết của bạn, hãy xác nhận hai người quen nhau. Lần gặp tới chúng ta làm nhanh hơn: “{{myQr}}” và “{{scan}}”."
     },
     "honest": {
       "title": "Nói thẳng với nhóm",
@@ -1101,8 +1098,6 @@
     "pendingRejectedNext": "Mở ứng dụng và mời một người bạn quen biết trực tiếp.",
     "pendingDoneAccepted": "Xong: hai bạn đã quen nhau",
     "pendingDoneRejected": "Đã từ chối yêu cầu",
-    "pendingErrLimitSelf": "Bạn đã có 150 người quen",
-    "pendingErrLimitOther": "Người này đã có 150 người quen",
     "pendingErrGone": "Người này đã xóa tài khoản",
     "pendingErrResolved": "Yêu cầu này đã được trả lời",
     "pendingErrNotYours": "Yêu cầu này không dành cho tài khoản Telegram này",
@@ -1151,7 +1146,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1207,7 +1201,6 @@
     "reach_other": "Ngay khi bạn đăng, tối đa {{people}} người có thể nhận thông báo đẩy hoặc tin nhắn Telegram trên điện thoại, ưu tiên những người thân cận nhất với bạn.",
     "reachNetwork_other": "Mạng lưới của bạn có {{people}} người",
     "submit": "Thông báo nhu cầu",
-    "seeHowToUnlock": "Xem cách mở quyền truy cập",
     "ownTitle": "Nhu cầu của bạn · {{current}} trên {{goal}}",
     "ownNoGoal": "Nhu cầu của bạn",
     "largeTitle": "Số tiền {{amount}}, đúng không?",
@@ -1215,7 +1208,6 @@
     "largeNo": "Đổi số tiền",
     "alreadyOpen": "Bạn đã có một nhu cầu đang mở thuộc kiểu này",
     "bothTypesOpen": "Bạn có một nhu cầu đang mở ở mỗi loại.",
-    "serverLocked": "Chưa thể thông báo nhu cầu",
     "chatSheetTitle": "Làm sao tạo chat?",
     "chatSheetLead": "Ứng dụng nhắn tin nào bạn thấy tiện. Bạn cần liên kết mời vào nhóm.",
     "chatStep1": "Tạo một nhóm và đặt tên, ví dụ «Cho Anna».",
@@ -1228,24 +1220,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Khác",
-    "preview": "Trông như thế nào",
-    "previewHide": "Ẩn ví dụ",
-    "previewCaption": "Nhu cầu trông như thế này trong mạng lưới"
+    "noNetwork": "Mạng lưới của bạn chưa có ai nên sẽ không ai nhận được thông báo. Hãy mời người quen hoặc tự gửi cho họ liên kết đến trang nhu cầu của bạn."
   },
   "path": {
-    "title": "Sắp rồi: mọi người sắp biết về nhu cầu của bạn",
-    "titleEmpty": "Bạn có thể thông báo nhu cầu khi có người quanh bạn",
-    "titleOpen": "Bạn có thể thông báo nhu cầu",
-    "lead": "Mọi người biết về Nhu cầu qua những cái bắt tay, bắt đầu từ những người gần nhất. Hai bước để báo Nhu cầu đầu tiên của bạn.",
-    "circle": "Cái bắt tay thứ nhất",
-    "network": "Mạng lưới",
     "of": "{{count}} trong {{goal}}",
-    "circleNote": "Người bạn quen trực tiếp. Một liên kết, hoặc QR khi gặp.",
-    "networkNote": "Lớn lên khi người của bạn thêm người của họ.",
     "remind": "Nhắc",
-    "remindText": "Bạn với vài người bạn thân xác nhận trên Social Organizer là quen nhau nhé? Như vậy sẽ có thêm người biết về nhu cầu của chúng ta.",
-    "later": "Để sau",
-    "lonely_other": "{{names}} chưa thêm ai. Khi người của bạn đưa người của họ vào, nhiều người hơn sẽ nhận được thông báo."
+    "remindText": "Bạn với vài người bạn thân xác nhận trên Social Organizer là quen nhau nhé? Như vậy sẽ có thêm người biết về nhu cầu của chúng ta."
   },
   "intro": {
     "seed": {
@@ -1276,7 +1256,7 @@
       },
       "need": {
         "title": "Nhu cầu",
-        "text": "Bạn có thể thông báo nhu cầu khi mạng lưới có ít nhất 10 người, trong đó ít nhất 5 người ở cái bắt tay thứ nhất."
+        "text": "Bạn thông báo nhu cầu ở đây. Trong mạng lưới của bạn, những người gần nhất được biết trước, bắt đầu từ những người bạn mời."
       },
       "invite": {
         "title": "Lời mời đầu tiên",
@@ -1360,8 +1340,6 @@
     "used": "Mã này đã được dùng. Hãy nhờ họ cho xem mã mới.",
     "inviterGone": "Tài khoản của người này đã bị xóa.",
     "notFound": "Không tìm thấy lời mời.",
-    "limitSelf": "Bạn đã có 150 người quen. Đó là mức tối đa.",
-    "limitOther": "Người này đã có 150 người quen, nên không thêm được ai nữa.",
     "scanError": "Không nhận được lời mời. Hãy thử lại.",
     "reading": "Đang đọc mã…",
     "resultHandshake": "Giờ là cái bắt tay thứ 1 của bạn",
@@ -1383,7 +1361,6 @@
       "hint": "Những người mà người quen của bạn biết. Chỉ xác nhận những người bạn quen trực tiếp.",
       "mutual": "Người quen chung: {{count}}"
     },
-    "readyLine": "Đã có {{min}} kết nối riêng: {{count}} trên {{total}}",
     "oneTimeLabel": "Liên kết mời",
     "oneTimeNote": "Mỗi liên kết chỉ dùng được cho một người. Hãy gửi cho người bạn quen biết trực tiếp.",
     "rulesConfirm": "Người kia gửi sự đồng ý, sau đó bạn xác nhận việc quen nhau. Nếu không được trả lời, yêu cầu sẽ biến mất sau 24 giờ.",

@@ -199,10 +199,8 @@
       "quietTitle": "All quiet",
       "quietBody": "Needs, new people and cycles will show up here.",
       "dismiss": "Hide: {{name}}",
-      "milestoneUnlocked": "You can report a Need",
-      "milestoneUnlockedSub": "You have enough people in your first handshake and in your network",
       "milestoneFirstNeed": "First Need",
-      "milestoneFirstNeedSub": "The message is travelling by handshakes",
+      "milestoneFirstNeedSub": "Your closest contacts in the network come first",
       "milestoneFirstPart": "First Participation",
       "milestoneFirstPartSub": "The author of the Need sees your Participation",
       "accepted": "confirmed the acquaintance",
@@ -235,8 +233,7 @@
     "milestone": {
       "firstBody": "Your Need can now reach the first person, and through them go further.",
       "ok": "Great",
-      "unlockedBody": "You have enough people in your first handshake and in your network. When you need it, open the “{{tab}}” tab to send a message through handshakes.",
-      "firstNeedBody": "The message about your Need travels by handshakes, nearest first. Whoever decides to take part will appear on the Need page and in the participants’ chat.",
+      "firstNeedBody": "News of your Need can spread through your network by handshakes, nearest first. Whoever decides to take part will appear on the Need page and in the participants’ chat.",
       "firstPartBody": "You have reported Participation. What to do next and how, you agree directly with the author, in the participants’ chat.",
       "confirmedTitle": "Connection confirmed."
     },
@@ -862,11 +859,11 @@
     },
     "why": {
       "title": "Why start as a group",
-      "lead": "To report a Need, you need <b>{{direct}} people in your 1st handshake</b> who have confirmed they know you, and <b>{{network}} people in your network</b>, counted to the 6th handshake. Your 1st handshake counts in your network; you don't.",
+      "lead": "Only people in your network get notifications about your Need. That’s why it matters <b>how many people have confirmed they know each other</b>.",
       "aloneLabel": "On your own",
-      "alone": "Both counts start at zero, and you wait for each person you know to join.",
-      "groupLabel": "{{n}} of you",
-      "group": "If {{n}} of you join and each confirms {{direct}} others from the group, every one of you can report a Need the same day."
+      "alone": "Your network starts out empty. You wait for each person you know to join.",
+      "groupLabel": "As a group",
+      "group": "Once you’ve all confirmed you know each other, a Need reported by any of you can reach the others from day one."
     },
     "own": {
       "title": "Your group keeps its own way",
@@ -878,7 +875,7 @@
       "title": "How to start",
       "s1": "Install the app and sign in. Open “{{add}}” and use “{{share}}” to send each person you know from the group a link of their own, in a private message. A link works once: posted in the group chat, it lets in only one person.",
       "s2": "Whoever opens their link and taps “{{known}}” sends you a request. Confirm the people you know in person within 24 hours.",
-      "s3": "Meet once. In the app, one of you opens “{{myQr}}” and the other taps “{{scan}}”; the code’s owner confirms the acquaintance right on that screen. So in one evening each of you can confirm {{direct}} others.",
+      "s3": "Meet once. In the app, one of you opens “{{myQr}}” and the other taps “{{scan}}”; the code’s owner confirms the acquaintance right on that screen. In one evening you can all confirm that you know each other.",
       "s4": "Each of you sets “{{stake}}”: the amount you are usually ready to give when someone in the network is in trouble. Then invite the people you know outside the group."
     },
     "texts": {
@@ -897,7 +894,7 @@
       "confirmLabel": "Confirm each other",
       "invite": "I use Social Organizer. People who know each other in person build a network there. If one of us reports a Need because of a job loss or urgent surgery, the people who know that person hear first, then the people they know. No money goes through the app. Open my link and I’ll confirm that we know each other: {{link}}",
       "explain": "Social Organizer brings together people who know each other in person. When one of us reports a Need, each person decides whether to take part, from {{min}}, and any money goes directly between people. {{link}}",
-      "confirm": "To report a Need, each of us needs 5 confirmed acquaintances and 10 people in the network. Links in the app are one-time (“{{add}}” → “{{share}}”): send each person you know a link of their own. Open the links sent to you and tap “{{known}}”. When someone opens your link, confirm that you know each other. At our next meeting we can do it faster: “{{myQr}}” and “{{scan}}”."
+      "confirm": "The more of us who confirm we know each other, the more people can hear about it when one of us reports a Need. Links in the app are one-time (“{{add}}” → “{{share}}”): send each person you know a link of their own. Open the links sent to you and tap “{{known}}”. When someone opens your link, confirm that you know each other. At our next meeting we can do it faster: “{{myQr}}” and “{{scan}}”."
     },
     "honest": {
       "title": "Tell your group plainly",
@@ -1108,8 +1105,6 @@
     "pendingRejectedNext": "Open the app and invite someone you know personally.",
     "pendingDoneAccepted": "Done: you know each other",
     "pendingDoneRejected": "Request declined",
-    "pendingErrLimitSelf": "You already have 150 acquaintances",
-    "pendingErrLimitOther": "This person already has 150 acquaintances",
     "pendingErrGone": "This person deleted the account",
     "pendingErrResolved": "This request has already been answered",
     "pendingErrNotYours": "This request is not for this Telegram account",
@@ -1158,7 +1153,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1216,7 +1210,6 @@
     "reachNetwork_one": "{{people}} person in your network",
     "reachNetwork_other": "{{people}} people in your network",
     "submit": "Report a Need",
-    "seeHowToUnlock": "See how to unlock",
     "ownTitle": "Your Need · {{current}} of {{goal}}",
     "ownNoGoal": "Your Need",
     "largeTitle": "Amount {{amount}}, is that right?",
@@ -1224,7 +1217,6 @@
     "largeNo": "Change amount",
     "alreadyOpen": "You already have an open Need of this type",
     "bothTypesOpen": "You have an open Need of each type.",
-    "serverLocked": "You cannot report a Need yet",
     "chatSheetTitle": "How do I create a chat?",
     "chatSheetLead": "Any messenger you like. You need an invite link to a group.",
     "chatStep1": "Create a group and name it, for example “For Anna”.",
@@ -1237,25 +1229,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Other",
-    "preview": "What it looks like",
-    "previewHide": "Hide the example",
-    "previewCaption": "This is how a Need looks in the network"
+    "noNetwork": "There’s no one in your network yet, so no one will get a notification. Invite people you know or send them the link to your Need yourself."
   },
   "path": {
-    "title": "Almost there: soon people will learn of your Need",
-    "titleEmpty": "You can report a Need once people are around you",
-    "titleOpen": "You can report a Need",
-    "lead": "People hear about a Need through handshakes, nearest first. Two steps to report your first Need.",
-    "circle": "First handshake",
-    "network": "Network",
     "of": "{{count}} of {{goal}}",
-    "circleNote": "People you know personally. A link, or the QR when you meet.",
-    "networkNote": "Grows when your people add theirs.",
-    "lonely_one": "Nobody added yet by {{names}}. When your people bring theirs, more people receive the message.",
-    "lonely_other": "Nobody added yet by {{names}}. When your people bring theirs, more people receive the message.",
     "remind": "Remind",
-    "remindText": "Hey, can you and a couple of close friends confirm you know each other on Social Organizer? More people will hear about our Needs that way.",
-    "later": "Later"
+    "remindText": "Hey, can you and a couple of close friends confirm you know each other on Social Organizer? More people will hear about our Needs that way."
   },
   "intro": {
     "seed": {
@@ -1286,7 +1265,7 @@
       },
       "need": {
         "title": "Need",
-        "text": "You can report a Need once your network has at least 10 people, including at least 5 in your first handshake."
+        "text": "Report a Need here. Your closest contacts in the network hear about it first, starting with the people you invite."
       },
       "invite": {
         "title": "Your first invitation",
@@ -1372,8 +1351,6 @@
     "used": "This code was already used. Ask them to show the new code.",
     "inviterGone": "This person’s account was deleted.",
     "notFound": "Invite not found.",
-    "limitSelf": "You already have 150 acquaintances. That is the maximum.",
-    "limitOther": "This person already has 150 acquaintances, so no one else can be added.",
     "scanError": "Could not accept the invite. Try again.",
     "reading": "Reading the code…",
     "resultHandshake": "Now your 1st handshake",
@@ -1394,7 +1371,6 @@
       "hint": "People your acquaintances know. Confirm only those you know in person.",
       "mutual": "Shared acquaintances: {{count}}"
     },
-    "readyLine": "Have {{min}} connections of their own: {{count}} of {{total}}",
     "oneTimeLabel": "Invite link",
     "oneTimeNote": "Each link works for one person. Send it to someone you know personally.",
     "rulesConfirm": "They send their consent, then you confirm the acquaintance. Unanswered, the request disappears after 24 hours.",

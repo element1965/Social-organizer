@@ -31,7 +31,6 @@ export function prefetchCircle() {
     void utils.connection.list.prefetch(); // useGraphSync, useCircleNetwork
     void utils.connection.getCount.prefetch(); // useCircleNetwork
     void utils.stats.networkFigure.prefetch({ account }, scoped); // useNetworkFigure
-    void utils.collection.askAccess.prefetch({ account }, scoped); // useAskAccess
     void utils.growth.firstHandshake.prefetch({ account }, scoped); // useGrowth
     void utils.notification.list.prefetch({ limit: 100, includeWaiting: true }); // useEvents
     void utils.notification.attention.prefetch(); // useCircleAttention

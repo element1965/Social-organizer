@@ -19,7 +19,7 @@ delete process.env.REDIS_URL;
 
 const { appRouter } = await import('../src/routers/index.js');
 const { invalidateGraph } = await import('../src/services/graph-cache.service.js');
-const { createConnectionWithinLimit } = await import('../src/services/connection-request.service.js');
+const { createConnection } = await import('../src/services/connection-request.service.js');
 
 const db = getDb();
 const P = 'pu-';
@@ -151,7 +151,7 @@ try {
 
   /* ---------- A connection made elsewhere ---------- */
   await expectChange('a new connection (made on another device / by the other side): `connections`',
-    () => db.$transaction((tx) => createConnectionWithinLimit(tx, ME, id('e'))), ['connections'], ['milestones']);
+    () => db.$transaction((tx) => createConnection(tx, ME, id('e'))), ['connections'], ['milestones']);
 
   /* ---------- Other people's changes leave my pulse alone ---------- */
   const others = await db.collection.create({ data: { creatorId: id('b'), type: 'EMERGENCY', amount: 20, chatLink: 'https://t.me/pu_check' } });

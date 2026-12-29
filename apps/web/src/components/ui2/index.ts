@@ -27,8 +27,6 @@ export type { SkeletonShape } from './Skeleton';
 export { Panel, Prose, SiteFooter, SiteHeader, Stat, StoreButton } from './Site';
 export { StageRail } from './StageRail';
 export { Switch } from './Switch';
-export { askRing, setAskProgress, useAskProgress } from './ask-progress';
-export type { AskProgress } from './ask-progress';
 export { formatMoney } from './format';
 export { shellSection, useShellMode } from './shell-mode';
 export type { ShellMode, ShellSection } from './shell-mode';

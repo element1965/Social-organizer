@@ -60,7 +60,7 @@ the number of participants is theoretically unlimited.
 3. **Referential inheritance**: the path through which each person entered stays visible, so the
    source of a request from beyond your circle can be identified through the chain.
 4. **A bounded local field**: no person needs global cognitive or coordination capacity; each acts
-   through a sustainable number of significant relations (the app caps it at 150).
+   through a sustainable number of significant relations (about 150, a reference point; the app sets no cap).
 
 ### What Social Organizer is in this model
 

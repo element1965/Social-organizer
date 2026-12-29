@@ -54,12 +54,6 @@ async function describeMatch(db: PrismaClient, userId: string, pair: ShakePair):
     });
     pair.connectedBefore = !!connection;
   }
-  // A limit message is worded for the person who hit it; the other one sees it the other way round
-  let error = pair.error;
-  if (error && pair.errorFor && pair.errorFor !== userId) {
-    if (error === 'CONNECTION_LIMIT_SELF') error = 'CONNECTION_LIMIT_OTHER';
-    else if (error === 'CONNECTION_LIMIT_OTHER') error = 'CONNECTION_LIMIT_SELF';
-  }
   const hidden = pair.weak && pair.state !== 'connected';
   return {
     state: 'matched',
@@ -72,7 +66,7 @@ async function describeMatch(db: PrismaClient, userId: string, pair: ShakePair):
     iAccepted: pair.accepted.has(userId),
     otherAccepted: pair.accepted.has(otherId),
     pairState: pair.state,
-    ...(error ? { error } : {}),
+    ...(pair.error ? { error: pair.error } : {}),
   };
 }
 
@@ -134,7 +128,7 @@ export const shakeRouter = router({
           finishPair(pair, { ok: true });
         } catch (err) {
           const message = err instanceof TRPCError || err instanceof Error ? err.message : 'Connection failed';
-          finishPair(pair, { ok: false, error: message, userId: ctx.userId });
+          finishPair(pair, { ok: false, error: message });
           throw err;
         }
         syncMilestonesForPair(ctx.db, ctx.userId, otherId).catch(() => {});

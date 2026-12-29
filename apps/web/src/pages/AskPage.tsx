@@ -7,7 +7,6 @@ import { amountIssue, chatLinkIssue, formatCount, parseWhole } from '../componen
 import { Button } from '../components/ui2/Button';
 import { Group, Row } from '../components/ui2/Group';
 import { Input } from '../components/ui2/Input';
-import { Meter } from '../components/ui2/Meter';
 import { Screen } from '../components/ui2/Screen';
 import { Skeleton } from '../components/ui2/Skeleton';
 import { Segmented } from '../components/ui2/Segmented';
@@ -18,11 +17,8 @@ import { Card } from '../components/ui2/Card';
 import { currentAccount, trpc } from '../lib/trpc';
 import { actionErrorKey, errorKind, invalidFields } from '../lib/errors';
 import { useNetworkFigure } from '../hooks/useNetworkFigure';
-import { useAskAccess } from '../hooks/useAskAccess';
-import { isAccountChanged } from '../hooks/accountScope';
 import { useOffline } from '../lib/connectivity';
 import { OfflineHint } from '../components/offline/OfflineNotice';
-import { PathToRequestSheet } from '../components/circle/PathToRequest';
 import { formatLongDate } from '../components/profile/dates';
 import { useAuth } from '../hooks/useAuth';
 import { clearAskDraft, readAskDraft, writeAskDraft, type AskDraft, type AskType } from '../lib/askDraft';
@@ -81,9 +77,8 @@ function AskBody({ userId }: { userId: string | null }) {
   const navigate = useNavigate();
   const location = useLocation();
   const utils = trpc.useUtils();
-  const access = useAskAccess();
   const { figure, fresh } = useNetworkFigure();
-  const mine = trpc.collection.myActive.useQuery(undefined, { enabled: access.data?.allowed === true });
+  const mine = trpc.collection.myActive.useQuery();
   const create = trpc.collection.create.useMutation({
     trpc: { context: { account: userId ?? '' } },
     meta: { notifyOnError: false },
@@ -110,27 +105,6 @@ function AskBody({ userId }: { userId: string | null }) {
   const amountRef = useRef<HTMLDivElement>(null);
   const chatRef = useRef<HTMLDivElement>(null);
 
-  // Another tab switched accounts: this tab re-reads the session and the gate re-keys; never a generic error for it
-  if (access.isLoading || isAccountChanged(access.error)) {
-    return <Skeleton variant="form" className="mt-4" />;
-  }
-  if (access.isError || !access.data) {
-    return (
-      <Card className="mt-4">
-        <p className="text-body-s font-semibold text-ink">{t('common.error')}</p>
-        <Button className="mt-3 w-full" onClick={() => access.refetch()}>{t('common.retry')}</Button>
-      </Card>
-    );
-  }
-  if (!access.data.allowed) {
-    return (
-      <PathToRequestSheet open onClose={() => navigate('/')}>
-        <AskPreview />
-        <PastNeeds />
-      </PathToRequestSheet>
-    );
-  }
-
   const whole = parseWhole(amount);
   const openNeeds = mine.data ?? [];
   const hasOnce = openNeeds.some((need) => need.type === 'EMERGENCY');
@@ -146,11 +120,13 @@ function AskBody({ userId }: { userId: string | null }) {
   };
   // The network figure is the only source of the people and the sum shown here: the query shared with the Circle,
   // the Profile and My intention (everyone up to the 6th handshake, the people a Need can reach in waves, and their
-  // declared participation). askAccess is read only for the gate. Without a figure the hint and the line wait.
+  // declared participation). Without a figure the hint and the line wait.
   const canHelp = figure?.canHelp ?? null;
   const networkPeople = figure?.people ?? null;
+  // Also from an older figure: a new connection refreshes it, and "up to N people" would promise what cannot happen
+  const alone = networkPeople === 0;
   const overHelp = whole != null && canHelp != null && whole > canHelp;
-  const amountHint = canHelp == null
+  const amountHint = canHelp == null || alone
     ? undefined
     : overHelp
       ? t('ask.amountWarn', { amount: formatMoney(canHelp) })
@@ -178,8 +154,7 @@ function AskBody({ userId }: { userId: string | null }) {
       {
         onError: (error) => {
           const message = error.message;
-          if (message.includes('ASK_LOCKED')) setErrors({ form: t('ask.serverLocked') });
-          else if (message.includes('already have an active')) {
+          if (message.includes('already have an active')) {
             void mine.refetch();
             setErrors({ form: t('ask.alreadyOpen') });
           } else if (message.includes('https://') || invalidFields(error)?.includes('chatLink')) setErrors({ chat: t('ask.chatInvalid') });
@@ -280,7 +255,12 @@ function AskBody({ userId }: { userId: string | null }) {
             </button>
           )}
         </div>
-        {phoneReach != null || networkPeople != null ? (
+        {alone ? (
+          <div className="mt-4 rounded-lg bg-care-soft px-3.5 py-3">
+            <p className="text-caption font-semibold text-ink">{t('ask.noNetwork')}</p>
+            <Link to="/add" className="so-focus mt-1.5 inline-block text-label font-bold text-care">{t('circle.invite')}</Link>
+          </div>
+        ) : phoneReach != null || networkPeople != null ? (
           <div className="mt-4 rounded-lg bg-care-soft px-3.5 py-3">
             {phoneReach != null ? (
               <p className="text-caption font-semibold text-ink">
@@ -395,25 +375,5 @@ function Ring({ ratio }: { ratio: number | null }) {
       </svg>
       {ratio == null ? '—' : `${Math.round(ratio * 100)}%`}
     </span>
-  );
-}
-
-/** What a collection looks like in the circle: shown under the path while asking is locked. */
-function AskPreview() {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="mt-4">
-      <button type="button" className="so-focus text-start text-label font-bold text-care" onClick={() => setOpen((value) => !value)}>
-        {open ? t('ask.previewHide') : t('ask.preview')}
-      </button>
-      {open ? (
-        <div className="mt-2 rounded-lg bg-canvas p-3">
-          <p className="text-label font-semibold text-ink-muted">{t('ask.previewCaption')}</p>
-          <p className="mt-1 text-h3 font-extrabold tabular-nums">{formatMoney(80)}</p>
-          <Meter mine={0} others={40} goal={80} showMine={false} />
-        </div>
-      ) : null}
-    </div>
   );
 }

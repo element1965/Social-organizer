@@ -13,6 +13,8 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
+- There is no limit on the number of acquaintances any more. 150 stays in the texts as a reference point for a network that works at full strength.
+- Anybody signed in can report a Need: the minimum of 5 people in the first handshake and 10 in the network is gone, with its progress bars, the ring on the Need tab, the "You can report a Need" event and the count of acquaintances who have 5 connections. With nobody in the network yet, the form says that nobody will be told and points to Add. The page for groups explains the start without the numbers.
 - Link previews, search results and the browser tab of the home page say what the project is: P2P mutual aid and direct cooperation, free, open source, non-commercial. In all 28 languages.
 - One rule for contacts, the same for everybody: they are visible to a confirmed acquaintance, to people notified about an open Need, and between the author and a participant of one Need, also after it is closed.
 - Entries about Needs are kept for good; only other notices are cleaned up after a week.

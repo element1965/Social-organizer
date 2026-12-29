@@ -1,4 +1,3 @@
-export const MAX_CONNECTIONS = 150;
 /** An unconfirmed connection request lives this long; then it is deleted with its feed entry. */
 export const PENDING_REQUEST_TTL_HOURS = 24;
 /** Participation in a Need: at least 1 $ (1 $ = 1 person reached). */
@@ -22,9 +21,6 @@ export const JWT_REFRESH_TTL_DAYS = 30;
 export const LARGE_AMOUNT_WARNING = 10_000;
 export const NOTIFICATION_RATIO = 1; // сумма = количество уведомлений (1:1)
 export const GRAPH_SLICE_DEPTH = 3;
-/** Request thresholds (server-enforced): confirmed direct connections and people in the whole network. */
-export const ASK_MIN_DIRECT = 5;
-export const ASK_MIN_NETWORK = 10;
 
 /**
  * Where a connection request (and the connection it becomes) came from. Kept for the admin funnel only:

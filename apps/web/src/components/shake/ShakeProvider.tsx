@@ -118,8 +118,6 @@ function ShakeFlow() {
   const errorText = useCallback(
     (error: unknown): string => {
       const message = error && typeof error === 'object' && 'message' in error ? String(error.message) : '';
-      if (message.includes('CONNECTION_LIMIT_SELF')) return t('add.limitSelf');
-      if (message.includes('CONNECTION_LIMIT_OTHER')) return t('add.limitOther');
       if (/too many|TOO_MANY/i.test(message)) return t('shake.tooMany');
       return t('shake.failed');
     },

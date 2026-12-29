@@ -5,7 +5,7 @@ import { randomBytes } from 'crypto';
 import { router, publicProcedure, protectedProcedure } from '../trpc.js';
 import { TRPCError } from '@trpc/server';
 import { sendPendingNotification } from '../services/notification.service.js';
-import { respondToConnectionRequest, lockConnectionPair, openConnectionRequest, assertConnectionSlots, countLiveConnections, isExpiredPending, livePendingWhere, liveInvitationAt } from '../services/connection-request.service.js';
+import { respondToConnectionRequest, lockConnectionPair, openConnectionRequest, countLiveConnections, isExpiredPending, livePendingWhere, liveInvitationAt } from '../services/connection-request.service.js';
 import { sendTelegramMessage, type TgReplyMarkup } from '../services/telegram-bot.service.js';
 import { translateWithCache } from '../services/translate.service.js';
 import { INVITE_SRC_PARAMS, linkSource, type ConnectionSource } from '@so/shared';
@@ -130,7 +130,7 @@ export const inviteRouter = router({
    * "We know each other" on an invite page, or a scanned meeting QR: a request from the current user to the
    * link's owner, who confirms it (first acquaintance needs both). Nothing connects at once.
    * - One-time token (InviteLink): claimed by the first person in the same transaction as their request, so
-   *   a failed request (cooldown, 150 limit) leaves it unused. Anyone else gets "already used". Someone who
+   *   a failed request (cooldown) leaves it unused. Anyone else gets "already used". Someone who
    *   declined this user before and has since made a new link or a live QR invites them anew: the request goes through.
    * - Meeting QR token: the same, while it lives. Expired: only from the invite page (viaLink), as a
    *   newcomer may take longer than a minute to sign up.
@@ -212,9 +212,8 @@ export const inviteRouter = router({
         return { success: true, alreadyConnected: true, connectedWith: inviterId };
       }
 
-      // Same rules as a direct request: a recent withdrawal waits, the 150 limit is checked now (and again when
-      // the inviter confirms). A declined request blocks an old reusable link, not the owner's own token made after the decline
-      await assertConnectionSlots(ctx.db, ctx.userId, inviterId);
+      // Same rules as a direct request: a recent withdrawal waits. A declined request blocks an old reusable link,
+      // not the owner's own token made after the decline
       const opened = await transactionWithRetry(ctx.db, async (tx) => {
         await lockConnectionPair(tx, ctx.userId, inviterId);
         if (invite) {
@@ -292,7 +291,7 @@ export const inviteRouter = router({
    * Opening a Need's link (a one-time Need or a regular one, from the app or the bot's `/start sos_`): a request
    * from the visitor to the Need's author, who confirms it. Source 'need'; the Need is written on the connection
    * when the author confirms. Viewing the Need and declaring an intention do not depend on it.
-   * Never throws for a request that cannot be sent (declined before, cooldown, 150 limit): the page only views.
+   * Never throws for a request that cannot be sent (declined before, cooldown): the page only views.
    * A public Need link is a direct path: someone who declined the visitor is not asked again from here.
    */
   acceptSos: protectedProcedure
@@ -334,7 +333,6 @@ export const inviteRouter = router({
 
       let created: { id: string } | null;
       try {
-        await assertConnectionSlots(ctx.db, ctx.userId, creatorId);
         created = await openConnectionRequest(ctx.db, ctx.userId, creatorId, 'need', { viaCollectionId: collection.id });
       } catch (err) {
         if (err instanceof TRPCError) return result('unavailable');

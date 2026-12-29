@@ -1,6 +1,6 @@
 import type { PrismaClient, Prisma } from '@so/db';
 import { TRPCError } from '@trpc/server';
-import { MAX_CONNECTIONS, PENDING_REQUEST_TTL_HOURS, type ConnectionSource } from '@so/shared';
+import { PENDING_REQUEST_TTL_HOURS, type ConnectionSource } from '@so/shared';
 import { sendPendingNotification } from './notification.service.js';
 import { syncMilestonesForPair } from './milestone.service.js';
 import { invalidateGraph } from './graph-cache.service.js';
@@ -15,7 +15,7 @@ import { transactionWithRetry } from '../lib/tx-retry.js';
  * - The status flips PENDING → ACCEPTED/REJECTED with a conditional update, so repeats,
  *   double taps and a second device never create a duplicate or a second notification.
  * - Repeating the same answer is a no-op success; the opposite answer after resolution is a conflict.
- * - Accepting checks the 150-connection limit for both people.
+ * - There is no limit on the number of connections: 150 is only a reference point in the texts.
  */
 
 export type RequestAction = 'accept' | 'reject';
@@ -32,8 +32,6 @@ export const REQUEST_ERRORS = {
   forbidden: 'REQUEST_NOT_YOURS',
   resolved: 'REQUEST_ALREADY_RESOLVED',
   requesterGone: 'REQUESTER_DELETED',
-  limitSelf: 'CONNECTION_LIMIT_SELF',
-  limitOther: 'CONNECTION_LIMIT_OTHER',
   expired: 'REQUEST_EXPIRED',
   /** The sender's earlier request expired unanswered; a direct path waits EXPIRED_REQUEST_COOLDOWN_DAYS */
   expiredCooldown: 'REQUEST_EXPIRED_COOLDOWN',
@@ -93,7 +91,7 @@ type Db = PrismaClient | Prisma.TransactionClient;
  * on either side of the pair. Invite links and pending requests are not acquaintances.
  * Pairs are stored sorted and unique (userAId_userBId), and self-pairs are never created,
  * so the count has no duplicates and never includes the user.
- * Used for the SOS threshold and the account deletion scenario. The 150 limit counts live connections only.
+ * Used for milestones and the account deletion scenario.
  */
 export async function countConnections(db: Db, userId: string): Promise<number> {
   return db.connection.count({ where: { OR: [{ userAId: userId }, { userBId: userId }] } });
@@ -112,8 +110,7 @@ export function liveConnectionsWhere(userId: string): Prisma.ConnectionWhereInpu
 /**
  * Connections shown to people: deleted accounts that still hold a connection row (muted by the bot,
  * or removed before deletion started clearing connections) are left out, so every screen shows the
- * same number as the network graph. The 150 limit uses this count too, so a deleted account does not hold a
- * slot forever; the SOS threshold keeps using countConnections.
+ * same number as the network graph.
  */
 export async function countLiveConnections(db: Db, userId: string): Promise<number> {
   return db.connection.count({ where: liveConnectionsWhere(userId) });
@@ -125,11 +122,10 @@ export async function lockConnectionPair(tx: Prisma.TransactionClient, userAId: 
 }
 
 /**
- * Creates the connection inside a transaction and checks the 150 limit for both people atomically:
- * both user rows are locked (in id order, so two transactions can't deadlock), then counted.
- * Two parallel confirmations at 149/150 are serialized and the second one fails; a repeat returns 'exists'.
+ * Creates the connection inside a transaction. Both user rows are locked first (in id order, so two
+ * transactions can't deadlock): parallel confirmations of one pair are serialized and a repeat returns 'exists'.
  */
-export async function createConnectionWithinLimit(
+export async function createConnection(
   tx: Prisma.TransactionClient,
   actorId: string,
   otherId: string,
@@ -150,13 +146,6 @@ async function createConnectionWithPairLocked(
   const [userAId, userBId] = sortPair(actorId, otherId);
   const existing = await tx.connection.findUnique({ where: { userAId_userBId: { userAId, userBId } } });
   if (existing) return 'exists';
-  const [mine, theirs] = await Promise.all([countLiveConnections(tx, actorId), countLiveConnections(tx, otherId)]);
-  if (mine >= MAX_CONNECTIONS) {
-    throw new TRPCError({ code: 'PRECONDITION_FAILED', message: REQUEST_ERRORS.limitSelf });
-  }
-  if (theirs >= MAX_CONNECTIONS) {
-    throw new TRPCError({ code: 'PRECONDITION_FAILED', message: REQUEST_ERRORS.limitOther });
-  }
   await tx.connection.create({
     data: {
       userAId,
@@ -172,7 +161,7 @@ async function createConnectionWithPairLocked(
 
 /**
  * In-person connect (live QR, shake): the meeting is the first handshake, so the connection is created
- * right away within the 150 limit and any pending request between the two people is resolved as accepted.
+ * right away and any pending request between the two people is resolved as accepted.
  * Must run inside a transaction. Returns 'exists' when they were already connected.
  */
 export async function connectInPersonTx(
@@ -205,20 +194,6 @@ export async function connectInPersonWithPairLocked(
   return outcome;
 }
 
-/** Throws if adding a new connection between the two users would exceed the limit for either of them. */
-export async function assertConnectionSlots(db: Db, actorId: string, otherId: string): Promise<void> {
-  const [userAId, userBId] = sortPair(actorId, otherId);
-  const existing = await db.connection.findUnique({ where: { userAId_userBId: { userAId, userBId } } });
-  if (existing) return; // already connected, no new slot is used
-  const [mine, theirs] = await Promise.all([countLiveConnections(db, actorId), countLiveConnections(db, otherId)]);
-  if (mine >= MAX_CONNECTIONS) {
-    throw new TRPCError({ code: 'PRECONDITION_FAILED', message: REQUEST_ERRORS.limitSelf });
-  }
-  if (theirs >= MAX_CONNECTIONS) {
-    throw new TRPCError({ code: 'PRECONDITION_FAILED', message: REQUEST_ERRORS.limitOther });
-  }
-}
-
 export async function respondToConnectionRequest(
   db: PrismaClient,
   pendingId: string,
@@ -248,7 +223,6 @@ export async function respondToConnectionRequest(
     if (pending.fromUser.deletedAt) {
       throw new TRPCError({ code: 'BAD_REQUEST', message: REQUEST_ERRORS.requesterGone });
     }
-    await assertConnectionSlots(db, pending.toUserId, pending.fromUserId);
   }
 
   const status = action === 'accept' ? 'ACCEPTED' : 'REJECTED';
@@ -260,7 +234,6 @@ export async function respondToConnectionRequest(
     });
     if (res.count === 0) return false;
     if (action === 'accept') {
-      // Limit is re-checked under row locks; a failure rolls back the status change too
       // The connection keeps the way the request came in
       await createConnectionWithPairLocked(tx, pending.toUserId, pending.fromUserId, {
         source: pending.source,

@@ -202,10 +202,8 @@
       "newCount_many": "{{count}} de nuevos",
       "newCount_one": "{{count}} nuevo",
       "newCount_other": "{{count}} nuevos",
-      "milestoneUnlocked": "Puede comunicar una necesidad",
-      "milestoneUnlockedSub": "Ya tiene suficientes personas en su primer apretón de manos y en su red",
       "milestoneFirstNeed": "Primera necesidad",
-      "milestoneFirstNeedSub": "El mensaje viaja por los apretones de manos",
+      "milestoneFirstNeedSub": "Sus contactos más cercanos tienen prioridad en su red",
       "milestoneFirstPart": "Primera participación",
       "milestoneFirstPartSub": "Quien comunicó la necesidad ve su participación",
       "accepted": "confirmó que se conocen",
@@ -238,8 +236,7 @@
     "milestone": {
       "firstBody": "Ahora el mensaje sobre su necesidad puede llegar a la primera persona y, a través de ella, ir más lejos.",
       "ok": "Genial",
-      "unlockedBody": "Ya tiene suficientes personas en su primer apretón de manos y en su red. Cuando lo necesite, abra la pestaña «{{tab}}»: el mensaje irá de apretón en apretón de manos.",
-      "firstNeedBody": "El mensaje sobre su necesidad viaja por los apretones de manos, de los más cercanos a los más lejanos. Quien decida participar aparecerá en la página de la necesidad y en el chat de participantes.",
+      "firstNeedBody": "El mensaje sobre su necesidad puede recorrer su red de apretón de manos en apretón de manos, empezando por sus contactos más cercanos. Quien decida participar aparecerá en la página de la necesidad y en el chat de participantes.",
       "firstPartBody": "Ha comunicado su participación. Qué hacer a continuación y cómo, lo acuerda directamente con quien comunicó la necesidad, en el chat de participantes.",
       "confirmedTitle": "Conexión confirmada."
     },
@@ -869,11 +866,11 @@
     },
     "why": {
       "title": "Por qué empezar en grupo",
-      "lead": "Para comunicar una necesidad, necesita <b>{{direct}} personas en su 1.er apretón de manos</b> que hayan confirmado que le conocen, y <b>{{network}} personas en su red</b>, contando hasta el 6.º apretón de manos. Su 1.er apretón de manos cuenta en ese número; usted no.",
+      "lead": "Solo las personas de su red reciben notificaciones sobre su necesidad. Por eso importa <b>cuántas personas han confirmado que se conocen</b>.",
       "aloneLabel": "Por su cuenta",
-      "alone": "Los dos contadores empiezan en cero y usted espera a que se sumen las personas que conoce.",
-      "groupLabel": "Si son {{n}}",
-      "group": "Si se unen {{n}} de ustedes y cada persona confirma a {{direct}} integrantes del grupo, todas podrán comunicar una necesidad ese mismo día."
+      "alone": "Al principio no hay nadie en su red. Espera a que las personas que conoce se sumen una a una.",
+      "groupLabel": "En grupo",
+      "group": "Cuando todos confirmen que se conocen, la necesidad que comunique cualquiera de ustedes podrá llegar a los demás desde el primer día."
     },
     "own": {
       "title": "Su grupo conserva su manera de hacer",
@@ -885,7 +882,7 @@
       "title": "Cómo empezar",
       "s1": "Instale la aplicación e inicie sesión. Abra «{{add}}» y con «{{share}}» envíe a cada persona del grupo que conoce un enlace distinto para cada una, por mensaje privado. Un enlace sirve una vez: si se publica en el chat del grupo, solo entra una persona.",
       "s2": "Quien abra el enlace que recibió y toque «{{known}}» le enviará una solicitud. Confirme a quienes conoce en persona en un plazo de 24 horas.",
-      "s3": "Reúnanse una vez. En la aplicación, uno abre «{{myQr}}», el otro toca «{{scan}}», y quien muestra el código confirma que se conocen en esa misma pantalla. Así, en una tarde cada persona puede confirmar {{direct}} conocidos.",
+      "s3": "Reúnanse una vez. En la aplicación, uno abre «{{myQr}}», el otro toca «{{scan}}», y quien muestra el código confirma que se conocen en esa misma pantalla. Así, en una tarde pueden confirmar entre todos que se conocen.",
       "s4": "Indique en «{{stake}}» la cantidad que normalmente podría dar si alguien de la red pasa por un mal momento. Después, invite a las personas que conoce fuera del grupo."
     },
     "texts": {
@@ -904,7 +901,7 @@
       "confirmLabel": "Confirmar que se conocen",
       "invite": "Uso Social Organizer. Ahí, personas que se conocen en persona construyen una red. Si alguien del grupo comunica una necesidad por un problema grave, como perder el trabajo o necesitar una operación urgente, se avisa primero a las personas que conoce y después a los contactos de estas. Por la aplicación no pasa dinero. Abre mi enlace y confirmaré que nos conocemos: {{link}}",
       "explain": "Social Organizer reúne a personas que se conocen en persona. Cuando alguien del grupo comunica una necesidad, cada persona decide si participa, desde {{min}}, y el dinero, si lo hay, pasa directamente entre las personas. {{link}}",
-      "confirm": "Para comunicar una necesidad, cada uno de nosotros necesita 5 conocidos confirmados y 10 personas en la red. Los enlaces de la aplicación son de un solo uso («{{add}}» → «{{share}}»): envíen a cada persona que conocen en persona un enlace propio. Abran los enlaces que les llegaron y toquen «{{known}}». Cuando alguien abra su enlace, confirmen que se conocen. En la próxima reunión lo haremos más rápido: «{{myQr}}» y «{{scan}}»."
+      "confirm": "Cuantos más confirmemos que nos conocemos, más personas podrán enterarse cuando uno de nosotros comunique una necesidad. Los enlaces de la aplicación son de un solo uso («{{add}}» → «{{share}}»): envíen a cada persona que conocen en persona un enlace propio. Abran los enlaces que les llegaron y toquen «{{known}}». Cuando alguien abra su enlace, confirmen que se conocen. En la próxima reunión lo haremos más rápido: «{{myQr}}» y «{{scan}}»."
     },
     "honest": {
       "title": "Dígaselo claro a su grupo",
@@ -1115,8 +1112,6 @@
     "pendingRejectedNext": "Abra la aplicación e invite a alguien que conozca en persona.",
     "pendingDoneAccepted": "Listo: nos conocemos",
     "pendingDoneRejected": "Solicitud rechazada",
-    "pendingErrLimitSelf": "Ya tiene 150 conocidos",
-    "pendingErrLimitOther": "Esta persona ya tiene 150 conocidos",
     "pendingErrGone": "Esta persona eliminó su cuenta",
     "pendingErrResolved": "Esta solicitud ya fue respondida",
     "pendingErrNotYours": "Esta solicitud no es para esta cuenta de Telegram",
@@ -1165,7 +1160,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1225,7 +1219,6 @@
     "reachNetwork_many": "{{people}} personas en su red",
     "reachNetwork_other": "{{people}} personas en su red",
     "submit": "Comunicar una necesidad",
-    "seeHowToUnlock": "Vea cómo obtener acceso",
     "ownTitle": "Su necesidad · {{current}} de {{goal}}",
     "ownNoGoal": "Su necesidad",
     "largeTitle": "Cantidad {{amount}}, ¿es correcto?",
@@ -1233,7 +1226,6 @@
     "largeNo": "Cambiar la cantidad",
     "alreadyOpen": "Ya tiene una necesidad abierta de este tipo",
     "bothTypesOpen": "Ya tiene una necesidad abierta de cada tipo.",
-    "serverLocked": "Aún no puede comunicar una necesidad",
     "chatSheetTitle": "¿Cómo creo un chat?",
     "chatSheetLead": "Cualquier mensajero que le venga bien. Necesita un enlace de invitación a un grupo.",
     "chatStep1": "Cree un grupo y póngale nombre, por ejemplo «Para Anna».",
@@ -1246,26 +1238,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Otro",
-    "preview": "Cómo se ve",
-    "previewHide": "Ocultar el ejemplo",
-    "previewCaption": "Así se ve una necesidad en la red"
+    "noNetwork": "Aún no hay nadie en su red, así que nadie recibirá una notificación. Invite a personas que conozca o envíeles directamente el enlace a su necesidad."
   },
   "path": {
-    "title": "Ya casi: pronto se sabrá de su necesidad",
-    "titleEmpty": "Podrá comunicar una necesidad cuando haya personas a su alrededor",
-    "titleOpen": "Puede comunicar una necesidad",
-    "lead": "La gente se entera de una necesidad a través de apretones de manos, empezando por las personas más cercanas. Dos pasos para comunicar tu primera necesidad.",
-    "circle": "Primer apretón de manos",
-    "network": "Red",
     "of": "{{count}} de {{goal}}",
-    "circleNote": "Personas que conoce en persona. Un enlace, o el QR cuando se vean.",
-    "networkNote": "Crece cuando sus personas añaden a las suyas.",
     "remind": "Recordar",
-    "remindText": "Hola, ¿te animas a confirmar con un par de amigos en Social Organizer que os conocéis? Así más gente sabrá de nuestras necesidades.",
-    "later": "Más tarde",
-    "lonely_many": "Aún sin personas propias: {{names}} y otras. Cuando sus personas traen a las suyas, más gente recibe el mensaje.",
-    "lonely_one": "Aún sin personas propias: {{names}}. Cuando sus personas traen a las suyas, más gente recibe el mensaje.",
-    "lonely_other": "Aún sin personas propias: {{names}}. Cuando sus personas traen a las suyas, más gente recibe el mensaje."
+    "remindText": "Hola, ¿te animas a confirmar con un par de amigos en Social Organizer que os conocéis? Así más gente sabrá de nuestras necesidades."
   },
   "intro": {
     "seed": {
@@ -1296,7 +1274,7 @@
       },
       "need": {
         "title": "Necesidad",
-        "text": "Puede comunicar una necesidad cuando tenga al menos 10 personas en su red, de las cuales al menos 5 estén en su primer apretón de manos."
+        "text": "Aquí puede comunicar una necesidad. En su red se enteran primero sus contactos más cercanos, empezando por las personas a las que invite."
       },
       "invite": {
         "title": "Su primera invitación",
@@ -1380,8 +1358,6 @@
     "used": "Este código ya se usó. Pida que le muestren el nuevo.",
     "inviterGone": "La cuenta de esta persona se eliminó.",
     "notFound": "Invitación no encontrada.",
-    "limitSelf": "Ya tiene 150 conocidos. Es el máximo.",
-    "limitOther": "Esta persona ya tiene 150 conocidos, así que no se puede añadir a nadie más.",
     "scanError": "No se pudo aceptar la invitación. Inténtelo de nuevo.",
     "reading": "Leyendo el código…",
     "resultHandshake": "Ahora es su 1.er apretón",
@@ -1405,7 +1381,6 @@
       "hint": "Personas que sus conocidos conocen. Confirme solo a quienes conoce en persona.",
       "mutual": "Conocidos en común: {{count}}"
     },
-    "readyLine": "Tienen {{min}} conexiones propias: {{count}} de {{total}}",
     "oneTimeLabel": "Enlace de invitación",
     "oneTimeNote": "Cada enlace sirve para una sola persona. Envíelo a alguien que conozca en persona.",
     "rulesConfirm": "La otra persona envía su consentimiento y usted confirma que se conocen. Sin respuesta, la solicitud desaparece a las 24 horas.",

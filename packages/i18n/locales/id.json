@@ -196,10 +196,8 @@
       "quietBody": "Kebutuhan, orang baru, dan siklus akan muncul di sini.",
       "dismiss": "Sembunyikan: {{name}}",
       "newCount_other": "{{count}} baru",
-      "milestoneUnlocked": "Anda bisa menyampaikan kebutuhan",
-      "milestoneUnlockedSub": "Jumlah orang di jabat tangan pertama dan jaringan Anda sudah cukup",
       "milestoneFirstNeed": "Kebutuhan pertama",
-      "milestoneFirstNeedSub": "Pesan berjalan lewat jabat tangan",
+      "milestoneFirstNeedSub": "Orang terdekat di jaringan Anda mendapat prioritas",
       "milestoneFirstPart": "Partisipasi pertama",
       "milestoneFirstPartSub": "Penyampai kebutuhan melihat partisipasi Anda",
       "accepted": "mengonfirmasi perkenalan",
@@ -232,8 +230,7 @@
     "milestone": {
       "firstBody": "Kini pesan tentang kebutuhan Anda bisa sampai ke orang pertama, dan melalui mereka berjalan lebih jauh.",
       "ok": "Bagus",
-      "unlockedBody": "Jumlah orang di jabat tangan pertama dan jaringan Anda sudah cukup. Saat diperlukan, buka tab “{{tab}}”: pesan akan berjalan lewat jabat tangan.",
-      "firstNeedBody": "Pesan tentang kebutuhan Anda berjalan lewat jabat tangan, dari yang terdekat ke yang lebih jauh. Siapa pun yang memutuskan ikut serta akan muncul di halaman kebutuhan dan di chat peserta.",
+      "firstNeedBody": "Kabar tentang kebutuhan Anda bisa tersebar di jaringan Anda lewat jabat tangan, mulai dari orang terdekat. Siapa pun yang memutuskan ikut serta akan muncul di halaman kebutuhan dan di chat peserta.",
       "firstPartBody": "Anda telah menyampaikan partisipasi. Apa dan bagaimana langkah selanjutnya, Anda sepakati langsung dengan penyampai kebutuhan, di chat peserta.",
       "confirmedTitle": "Hubungan dikonfirmasi."
     },
@@ -855,11 +852,11 @@
     },
     "why": {
       "title": "Kenapa mulai sebagai kelompok",
-      "lead": "Untuk menyampaikan kebutuhan, Anda perlu <b>{{direct}} orang di jabat tangan ke-1</b> yang sudah mengonfirmasi bahwa mereka mengenal Anda, dan <b>{{network}} orang di jaringan Anda</b>, dihitung hingga jabat tangan ke-6. Jabat tangan ke-1 ikut dihitung, Anda sendiri tidak.",
+      "lead": "Hanya orang di jaringan Anda yang menerima notifikasi tentang kebutuhan Anda. Karena itu, yang penting adalah <b>berapa banyak orang yang sudah mengonfirmasi bahwa mereka saling kenal</b>.",
       "aloneLabel": "Sendirian",
-      "alone": "Kedua hitungan mulai dari nol, dan Anda menunggu setiap kenalan bergabung.",
-      "groupLabel": "Bersama {{n}} orang",
-      "group": "Jika {{n}} orang dari Anda bergabung dan masing-masing mengonfirmasi {{direct}} orang lain di kelompok, setiap orang bisa menyampaikan kebutuhan pada hari yang sama."
+      "alone": "Awalnya, belum ada orang di jaringan Anda. Anda menunggu kenalan Anda bergabung satu per satu.",
+      "groupLabel": "Sebagai kelompok",
+      "group": "Setelah semua anggota kelompok mengonfirmasi bahwa mereka saling kenal, kebutuhan yang disampaikan salah satu anggota bisa sampai ke anggota lain sejak hari pertama."
     },
     "own": {
       "title": "Kelompok Anda tetap dengan caranya sendiri",
@@ -871,7 +868,7 @@
       "title": "Cara memulai",
       "s1": "Pasang aplikasinya dan masuk. Buka “{{add}}” dan dengan “{{share}}” kirim tautan tersendiri ke setiap orang yang Anda kenal di grup, lewat pesan pribadi. Tautan hanya berlaku sekali: jika dibagikan di obrolan grup, hanya satu orang yang bisa masuk.",
       "s2": "Siapa pun yang membuka tautannya dan mengetuk “{{known}}” akan mengirimi Anda permintaan. Konfirmasi orang yang Anda kenal secara langsung dalam 24 jam.",
-      "s3": "Bertemulah sekali. Di aplikasi, satu orang membuka “{{myQr}}”, yang lain mengetuk “{{scan}}”, dan pemilik kode mengonfirmasi perkenalan langsung di layar itu. Dengan begitu, dalam satu malam setiap orang bisa mengonfirmasi {{direct}} perkenalan.",
+      "s3": "Bertemulah sekali. Di aplikasi, satu orang membuka “{{myQr}}”, yang lain mengetuk “{{scan}}”, dan pemilik kode mengonfirmasi perkenalan langsung di layar itu. Dengan begitu, dalam satu malam Anda semua bisa mengonfirmasi bahwa Anda saling kenal.",
       "s4": "Setiap orang mengatur “{{stake}}”: jumlah yang biasanya siap diberikan saat seseorang di jaringan sedang kesulitan. Lalu undang kenalan di luar kelompok."
     },
     "texts": {
@@ -890,7 +887,7 @@
       "confirmLabel": "Saling konfirmasi",
       "invite": "Saya menggunakan Social Organizer. Di sana, orang-orang yang saling kenal secara langsung membangun jaringan. Kalau seseorang di kelompok kita menyampaikan kebutuhan karena kesulitan serius, seperti kehilangan pekerjaan atau perlu operasi mendesak, kenalan orang itu mendapat kabar lebih dulu, lalu kenalan mereka. Tidak ada uang yang lewat aplikasi. Buka tautan saya, nanti saya konfirmasi bahwa kita saling kenal: {{link}}",
       "explain": "Social Organizer mempertemukan orang-orang yang saling kenal secara langsung. Saat salah satu dari kita menyampaikan kebutuhan, setiap orang memutuskan sendiri apakah ikut, mulai {{min}}, dan uang, jika ada, berpindah langsung antarorang. {{link}}",
-      "confirm": "Agar bisa menyampaikan kebutuhan, masing-masing dari kita perlu 5 perkenalan yang dikonfirmasi dan 10 orang di jaringan. Tautan di aplikasi hanya berlaku sekali (“{{add}}” → “{{share}}”): kirim tautan tersendiri kepada setiap orang yang kalian kenal secara pribadi. Buka tautan yang dikirim kepada kalian dan ketuk “{{known}}”. Saat seseorang membuka tautan kalian, konfirmasikan bahwa kalian saling kenal. Di pertemuan berikutnya kita bisa lebih cepat: “{{myQr}}” dan “{{scan}}”."
+      "confirm": "Makin banyak dari kita yang mengonfirmasi bahwa kita saling kenal, makin banyak orang yang bisa mendapat kabar saat salah satu dari kita menyampaikan kebutuhan. Tautan di aplikasi hanya berlaku sekali (“{{add}}” → “{{share}}”): kirim tautan tersendiri kepada setiap orang yang kalian kenal secara pribadi. Buka tautan yang dikirim kepada kalian dan ketuk “{{known}}”. Saat seseorang membuka tautan kalian, konfirmasikan bahwa kalian saling kenal. Di pertemuan berikutnya kita bisa lebih cepat: “{{myQr}}” dan “{{scan}}”."
     },
     "honest": {
       "title": "Katakan terus terang kepada kelompok",
@@ -1101,8 +1098,6 @@
     "pendingRejectedNext": "Buka aplikasi dan undang orang yang Anda kenal secara pribadi.",
     "pendingDoneAccepted": "Selesai: kami saling mengenal",
     "pendingDoneRejected": "Permintaan ditolak",
-    "pendingErrLimitSelf": "Anda sudah punya 150 kenalan",
-    "pendingErrLimitOther": "Orang ini sudah punya 150 kenalan",
     "pendingErrGone": "Orang ini menghapus akunnya",
     "pendingErrResolved": "Permintaan ini sudah dijawab",
     "pendingErrNotYours": "Permintaan ini bukan untuk akun Telegram ini",
@@ -1151,7 +1146,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1207,7 +1201,6 @@
     "reach_other": "Saat Anda memublikasikan kebutuhan, hingga {{people}} orang bisa menerima notifikasi push atau pesan Telegram di ponsel, dimulai dari orang-orang terdekat Anda.",
     "reachNetwork_other": "{{people}} orang di jaringan Anda",
     "submit": "Sampaikan kebutuhan",
-    "seeHowToUnlock": "Lihat cara membuka akses",
     "ownTitle": "Kebutuhan Anda · {{current}} dari {{goal}}",
     "ownNoGoal": "Kebutuhan Anda",
     "largeTitle": "Jumlah {{amount}}, sudah benar?",
@@ -1215,7 +1208,6 @@
     "largeNo": "Ubah jumlah",
     "alreadyOpen": "Anda sudah punya kebutuhan terbuka jenis ini",
     "bothTypesOpen": "Anda sudah punya satu kebutuhan terbuka untuk setiap jenis.",
-    "serverLocked": "Kebutuhan belum bisa disampaikan",
     "chatSheetTitle": "Bagaimana cara membuat chat?",
     "chatSheetLead": "Aplikasi pesan apa pun yang Anda suka. Anda perlu tautan undangan ke grup.",
     "chatStep1": "Buat grup dan beri nama, misalnya “Untuk Anna”.",
@@ -1228,24 +1220,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Lainnya",
-    "preview": "Tampilannya",
-    "previewHide": "Sembunyikan contoh",
-    "previewCaption": "Beginilah kebutuhan terlihat di jaringan"
+    "noNetwork": "Belum ada orang di jaringan Anda, jadi tidak ada yang akan menerima notifikasi. Undang orang yang Anda kenal atau kirim sendiri tautan kebutuhan Anda kepada mereka."
   },
   "path": {
-    "title": "Hampir sampai: sebentar lagi orang akan tahu kebutuhan Anda",
-    "titleEmpty": "Kebutuhan bisa disampaikan setelah ada orang di sekitar Anda",
-    "titleOpen": "Anda bisa menyampaikan kebutuhan",
-    "lead": "Orang mengetahui suatu Kebutuhan melalui jabat tangan, dimulai dari yang terdekat. Dua langkah untuk melaporkan Kebutuhan pertama Anda.",
-    "circle": "Jabat tangan pertama",
-    "network": "Jaringan",
     "of": "{{count}} dari {{goal}}",
-    "circleNote": "Orang yang Anda kenal secara pribadi. Tautan, atau QR saat bertemu.",
-    "networkNote": "Bertambah saat orang Anda menambahkan orang mereka.",
     "remind": "Ingatkan",
-    "remindText": "Hai, bisa minta dua atau tiga teman dekatmu untuk saling konfirmasi di Social Organizer kalau kalian sudah kenal? Biar lebih banyak yang tahu soal kebutuhan kita.",
-    "later": "Nanti",
-    "lonely_other": "{{names}} belum menambahkan siapa pun. Saat orang Anda membawa orang mereka, lebih banyak orang menerima pesan."
+    "remindText": "Hai, bisa minta dua atau tiga teman dekatmu untuk saling konfirmasi di Social Organizer kalau kalian sudah kenal? Biar lebih banyak yang tahu soal kebutuhan kita."
   },
   "intro": {
     "seed": {
@@ -1276,7 +1256,7 @@
       },
       "need": {
         "title": "Kebutuhan",
-        "text": "Anda bisa menyampaikan kebutuhan jika jaringan Anda memiliki setidaknya 10 orang, termasuk minimal 5 orang di jabat tangan pertama."
+        "text": "Di sini Anda bisa menyampaikan kebutuhan. Orang terdekat di jaringan Anda mendapat kabar lebih dulu, mulai dari orang yang Anda undang."
       },
       "invite": {
         "title": "Undangan pertama",
@@ -1360,8 +1340,6 @@
     "used": "Kode ini sudah digunakan. Minta mereka menunjukkan kode yang baru.",
     "inviterGone": "Akun orang ini telah dihapus.",
     "notFound": "Undangan tidak ditemukan.",
-    "limitSelf": "Anda sudah punya 150 kenalan. Itu batas maksimum.",
-    "limitOther": "Orang ini sudah punya 150 kenalan, jadi tidak ada yang bisa ditambahkan lagi.",
     "scanError": "Tidak dapat menerima undangan. Coba lagi.",
     "reading": "Membaca kode…",
     "resultHandshake": "Sekarang jabat tangan ke-1 Anda",
@@ -1383,7 +1361,6 @@
       "hint": "Orang yang dikenal oleh kenalan Anda. Konfirmasi hanya yang Anda kenal secara pribadi.",
       "mutual": "Kenalan bersama: {{count}}"
     },
-    "readyLine": "Punya {{min}} koneksi sendiri: {{count}} dari {{total}}",
     "oneTimeLabel": "Tautan undangan",
     "oneTimeNote": "Setiap tautan berlaku untuk satu orang. Kirimkan kepada orang yang Anda kenal secara pribadi.",
     "rulesConfirm": "Orang itu mengirim persetujuannya, lalu Anda mengonfirmasi perkenalan. Tanpa jawaban, permintaan hilang setelah 24 jam.",

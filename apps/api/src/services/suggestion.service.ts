@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@so/db';
-import { MAX_CONNECTIONS, SUGGEST_LIMIT, SUGGEST_MIN_MUTUAL } from '@so/shared';
+import { SUGGEST_LIMIT, SUGGEST_MIN_MUTUAL } from '@so/shared';
 import { getGraph } from './graph-cache.service.js';
 
 export interface Suggestion {
@@ -21,14 +21,14 @@ const CANDIDATE_POOL = 50;
  * (rings 1–3), so nothing new is revealed; the list only saves the search.
  *
  * Never offered: someone the two already have a request with in any state (waiting, declined,
- * withdrawn), an ignore entry on either side, a deleted account, anyone at the 150 limit.
+ * withdrawn), an ignore entry on either side, a deleted account.
  */
 export async function suggestAcquaintances(db: PrismaClient, userId: string): Promise<Suggestion[]> {
   const graph = await getGraph(db);
   const me = graph.find(userId);
   if (me === undefined) return [];
   const mine = graph.neighbours(me);
-  if (mine.length === 0 || mine.length >= MAX_CONNECTIONS) return [];
+  if (mine.length === 0) return [];
 
   // Person numbers inside the walk; ids only for the few people that come out of it
   const direct = new Set(mine);
@@ -46,7 +46,7 @@ export async function suggestAcquaintances(db: PrismaClient, userId: string): Pr
   }
 
   const pool = [...sharedByNumber.entries()]
-    .filter(([n, s]) => s.via.length >= SUGGEST_MIN_MUTUAL && graph.degree(n) < MAX_CONNECTIONS)
+    .filter(([, s]) => s.via.length >= SUGGEST_MIN_MUTUAL)
     .map(([n, s]): [string, { via: string[]; newest: number }] => [graph.ids[n]!, s])
     .sort((a, b) => b[1].via.length - a[1].via.length || b[1].newest - a[1].newest || (a[0] < b[0] ? -1 : 1))
     .slice(0, CANDIDATE_POOL);

@@ -1,9 +1,8 @@
 import type { PrismaClient } from '@so/db';
-import { MAX_CONNECTIONS } from '@so/shared';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { appRouter } from '../src/routers/index.js';
 import {
-  assertConnectionSlots, EXPIRED_REQUEST_COOLDOWN_MS, expirePendingRequests, PENDING_REQUEST_TTL_MS, respondToConnectionRequest,
+  EXPIRED_REQUEST_COOLDOWN_MS, expirePendingRequests, PENDING_REQUEST_TTL_MS, respondToConnectionRequest,
 } from '../src/services/connection-request.service.js';
 import { pickChannel } from '../src/services/delivery.service.js';
 import { invalidateGraph } from '../src/services/graph-cache.service.js';
@@ -66,6 +65,11 @@ async function connect(a: string, b: string) {
   await db.connection.create({ data: { userAId, userBId } });
 }
 const hours = (n: number) => n * 60 * 60 * 1000;
+
+const pair = (a: string, b: string) => {
+  const [userAId, userBId] = [a, b].sort() as [string, string];
+  return { userAId_userBId: { userAId, userBId } };
+};
 
 describe('one-time personal invite links', () => {
   it('sends a request to the inviter and is spent for anyone else', async () => {
@@ -213,10 +217,6 @@ describe('a declined person can be invited again only by their own new invitatio
     await caller(decliner).pending.reject({ pendingId: request!.id });
     return request!.id;
   }
-  const pair = (a: string, b: string) => {
-    const [userAId, userBId] = [a, b].sort() as [string, string];
-    return { userAId_userBId: { userAId, userBId } };
-  };
 
   it('keeps the direct path, the Need link and an old reusable link closed', async () => {
     const [sender, decliner] = await people('decl-direct', ['sender', 'decliner']);
@@ -317,19 +317,6 @@ describe('a declined person can be invited again only by their own new invitatio
     })).toMatchObject({ status: 'PENDING', source: 'bot' });
   });
 
-  it('still checks the 150 limit on a fresh link', async () => {
-    const [sender, decliner] = await people('decl-limit', ['sender', 'decliner']);
-    await declined(sender, decliner);
-    const peers = Array.from({ length: MAX_CONNECTIONS }, (_, i) => `decl-limit-peer-${i}`);
-    await db.user.createMany({ data: peers.map((peer) => ({ id: peer, name: peer })) });
-    await db.connection.createMany({ data: peers.map((peer) => pair(decliner, peer).userAId_userBId) });
-    const { token, id } = await caller(decliner).invite.generate();
-
-    await expect(caller(sender).invite.accept({ token, viaLink: true })).rejects.toMatchObject({ message: 'CONNECTION_LIMIT_OTHER' });
-    expect(await db.inviteLink.findUniqueOrThrow({ where: { id } })).toMatchObject({ usedById: null });
-    expect(await db.pendingConnection.findMany({ where: { fromUserId: sender }, select: { status: true } }))
-      .toEqual([{ status: 'REJECTED' }]);
-  });
 });
 
 describe('unconfirmed requests expire after 24 hours', () => {
@@ -367,20 +354,26 @@ describe('unconfirmed requests expire after 24 hours', () => {
   });
 });
 
-describe('the 150 limit', () => {
-  it('counts only connections to live accounts', async () => {
-    const [full, next] = await people('limit', ['full', 'next']);
-    const others = Array.from({ length: MAX_CONNECTIONS }, (_, i) => `limit-peer-${i}`);
+describe('no limit on the number of connections', () => {
+  it('connects people who already have 150 acquaintances, on both sides: by a link, a Need link and a direct request', async () => {
+    const [full, busy, viaLink, viaNeed] = await people('limit', ['full', 'busy', 'vialink', 'vianeed']);
+    const others = Array.from({ length: 150 }, (_, i) => `limit-peer-${i}`);
     await db.user.createMany({ data: others.map((id) => ({ id, name: id })) });
     await db.connection.createMany({
-      data: others.map((id) => {
-        const [userAId, userBId] = [full, id].sort() as [string, string];
-        return { userAId, userBId };
-      }),
+      data: [full, busy].flatMap((person) => others.map((id) => pair(person, id).userAId_userBId)),
     });
-    await expect(assertConnectionSlots(db, full, next)).rejects.toMatchObject({ message: 'CONNECTION_LIMIT_SELF' });
-    await db.user.update({ where: { id: others[0]! }, data: { deletedAt: new Date() } });
-    await expect(assertConnectionSlots(db, full, next)).resolves.toBeUndefined();
+    const { token } = await caller(full).invite.generate();
+    const need = await db.collection.create({ data: { creatorId: full, type: 'EMERGENCY', amount: 100, status: 'ACTIVE' } });
+
+    await caller(viaLink).invite.accept({ token, viaLink: true });
+    await expect(caller(viaNeed).invite.acceptSos({ collectionId: need.id })).resolves.toMatchObject({ state: 'sent' });
+    await caller(busy).pending.sendDirectRequest({ targetUserId: full });
+    const requests = await caller(full).pending.incoming();
+    expect(requests.map((r) => r.fromUserId).sort()).toEqual([busy, viaLink, viaNeed].sort());
+    await Promise.all(requests.map((r) => caller(full).pending.accept({ pendingId: r.id })));
+
+    expect((await caller(full).connection.getCount()).count).toBe(153);
+    expect((await caller(busy).connection.getCount()).count).toBe(151);
   });
 });
 

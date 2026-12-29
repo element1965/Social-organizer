@@ -38,7 +38,6 @@ export function StakePage() {
       setSaveCount((count) => count + 1);
       void utils.user.me.invalidate();
       void utils.stats.networkFigure.invalidate();
-      void utils.collection.askAccess.invalidate();
     },
   });
 

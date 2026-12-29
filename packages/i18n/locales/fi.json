@@ -199,10 +199,8 @@
       "dismiss": "Piilota: {{name}}",
       "newCount_one": "{{count}} uusi",
       "newCount_other": "{{count}} uutta",
-      "milestoneUnlocked": "Voit ilmoittaa tarpeesta",
-      "milestoneUnlockedSub": "Ensimmäisessä kädenpuristuksessasi ja verkostossasi on jo tarpeeksi ihmisiä",
       "milestoneFirstNeed": "Ensimmäinen tarve",
-      "milestoneFirstNeedSub": "Viesti kulkee kädenpuristuksia pitkin",
+      "milestoneFirstNeedSub": "Verkostossasi lähimmät tuttavasi ovat etusijalla",
       "milestoneFirstPart": "Ensimmäinen osallistuminen",
       "milestoneFirstPartSub": "Tarpeen ilmoittaja näkee osallistumisesi",
       "accepted": "vahvisti tuttavuuden",
@@ -235,8 +233,7 @@
     "milestone": {
       "firstBody": "Viesti tarpeestasi voi nyt tavoittaa ensimmäisen henkilön ja kulkea hänen kauttaan eteenpäin.",
       "ok": "Hienoa",
-      "unlockedBody": "Ensimmäisessä kädenpuristuksessasi ja verkostossasi on jo tarpeeksi ihmisiä. Kun tarvitset, avaa välilehti ”{{tab}}”: viesti kulkee kädenpuristuksia pitkin.",
-      "firstNeedBody": "Viesti tarpeestasi kulkee kädenpuristuksia pitkin, lähimmistä kauempiin. Kuka tahansa osallistumisen päättävä näkyy tarpeen sivulla ja osallistujien keskustelussa.",
+      "firstNeedBody": "Viesti tarpeestasi voi kulkea verkostossasi kädenpuristuksia pitkin, lähimmistä tuttavista kauempiin. Osallistumaan päättäneet näkyvät tarpeen sivulla ja osallistujien keskustelussa.",
       "firstPartBody": "Olet ilmoittanut osallistumisesta. Mitä tehdä seuraavaksi ja miten, sovit suoraan tarpeen ilmoittajan kanssa osallistujien keskustelussa.",
       "confirmedTitle": "Yhteys vahvistettu."
     },
@@ -862,11 +859,11 @@
     },
     "why": {
       "title": "Miksi aloittaa ryhmänä",
-      "lead": "Jotta voit ilmoittaa tarpeesta, tarvitset <b>{{direct}} ihmistä 1. kädenpuristukseesi</b>, jotka ovat vahvistaneet tuntevansa sinut, ja <b>{{network}} ihmistä verkostoosi</b> 6. kädenpuristukseen asti. 1. kädenpuristus lasketaan mukaan, sinua itseäsi ei.",
+      "lead": "Vain verkostoosi kuuluvat ihmiset saavat ilmoituksen tarpeestasi. Siksi on tärkeää, <b>kuinka moni on vahvistanut tuttavuutensa toisten kanssa</b>.",
       "aloneLabel": "Yksin",
-      "alone": "Molemmat laskurit alkavat nollasta, ja odotat, että jokainen tuttava liittyy.",
-      "groupLabel": "{{n}} yhdessä",
-      "group": "Jos teitä liittyy {{n}} ja jokainen vahvistaa {{direct}} muuta ryhmästä, kuka tahansa teistä voi ilmoittaa tarpeesta samana päivänä."
+      "alone": "Aluksi verkostosi on tyhjä. Odotat, että tuttavasi liittyvät mukaan yksi kerrallaan.",
+      "groupLabel": "Ryhmänä",
+      "group": "Kun olette kaikki vahvistaneet tuntevanne toisenne, muut voivat kuulla kenen tahansa teistä ilmoittamasta tarpeesta jo ensimmäisenä päivänä."
     },
     "own": {
       "title": "Ryhmänne pitää omat tapansa",
@@ -878,7 +875,7 @@
       "title": "Näin pääsette alkuun",
       "s1": "Asenna sovellus ja kirjaudu. Avaa ”{{add}}” ja lähetä painikkeella ”{{share}}” jokaiselle ryhmästä tuntemallesi ihmiselle oma linkki yksityisviestinä. Linkki toimii kerran: ryhmächattiin jaettuna sillä pääsee sisään vain yksi ihminen.",
       "s2": "Kun joku avaa linkkinsä ja napauttaa ”{{known}}”, hän lähettää sinulle pyynnön. Vahvista henkilökohtaisesti tuntemasi ihmiset 24 tunnin kuluessa.",
-      "s3": "Tavatkaa kerran. Toinen avaa sovelluksessa kohdan ”{{myQr}}”, toinen napauttaa ”{{scan}}”, ja koodin näyttäjä vahvistaa tuttavuuden suoraan samalla näytöllä. Näin jokainen voi vahvistaa yhden illan aikana {{direct}} tuttavuutta.",
+      "s3": "Tavatkaa kerran. Toinen avaa sovelluksessa kohdan ”{{myQr}}”, toinen napauttaa ”{{scan}}”, ja koodin näyttäjä vahvistaa tuttavuuden suoraan samalla näytöllä. Näin voitte kaikki vahvistaa yhden illan aikana, että tunnette toisenne.",
       "s4": "Jokainen asettaa kohdan ”{{stake}}”: summan, jonka on yleensä valmis antamaan, kun joku verkostossa on pulassa. Kutsukaa sitten tuttavia ryhmän ulkopuolelta."
     },
     "texts": {
@@ -897,7 +894,7 @@
       "confirmLabel": "Vahvistakaa toisenne",
       "invite": "Käytän Social Organizeria. Siellä ihmiset, jotka tuntevat toisensa henkilökohtaisesti, rakentavat verkoston. Jos joku meistä ilmoittaa tarpeesta esimerkiksi työpaikan menetyksen tai kiireellisen leikkauksen vuoksi, siitä kuulevat ensin hänet tuntevat ihmiset, sitten heidän tuttavansa. Sovelluksen kautta ei kulje rahaa. Avaa linkkini, niin vahvistan, että tunnemme toisemme: {{link}}",
       "explain": "Social Organizer kokoaa yhteen ihmiset, jotka tuntevat toisensa henkilökohtaisesti. Kun joku meistä ilmoittaa tarpeesta, jokainen päättää itse, osallistuuko, alkaen {{min}}, ja raha, jos sitä liikkuu, kulkee suoraan ihmisten välillä. {{link}}",
-      "confirm": "Jotta voimme ilmoittaa tarpeesta, jokainen meistä tarvitsee 5 vahvistettua tuttavuutta ja 10 ihmistä verkostoon. Sovelluksen linkit ovat kertakäyttöisiä (”{{add}}” → ”{{share}}”): lähettäkää jokaiselle henkilökohtaisesti tuntemallenne oma linkki. Avatkaa teille lähetetyt linkit ja napauttakaa ”{{known}}”. Kun joku avaa linkkinne, vahvistakaa, että tunnette toisenne. Seuraavalla kerralla teemme tämän nopeammin: ”{{myQr}}” ja ”{{scan}}”."
+      "confirm": "Mitä useampi meistä vahvistaa, että tunnemme toisemme, sitä useampi voi kuulla tarpeesta, jonka joku meistä ilmoittaa. Sovelluksen linkit ovat kertakäyttöisiä (”{{add}}” → ”{{share}}”): lähettäkää jokaiselle henkilökohtaisesti tuntemallenne oma linkki. Avatkaa teille lähetetyt linkit ja napauttakaa ”{{known}}”. Kun joku avaa linkkinne, vahvistakaa, että tunnette toisenne. Seuraavalla kerralla teemme tämän nopeammin: ”{{myQr}}” ja ”{{scan}}”."
     },
     "honest": {
       "title": "Kerro ryhmälle suoraan",
@@ -1108,8 +1105,6 @@
     "pendingRejectedNext": "Avaa sovellus ja kutsu joku, jonka tunnet henkilökohtaisesti.",
     "pendingDoneAccepted": "Valmis: tunnette toisenne",
     "pendingDoneRejected": "Pyyntö hylätty",
-    "pendingErrLimitSelf": "Sinulla on jo 150 tuttavaa",
-    "pendingErrLimitOther": "Tällä henkilöllä on jo 150 tuttavaa",
     "pendingErrGone": "Tämä henkilö on poistanut tilinsä",
     "pendingErrResolved": "Tähän pyyntöön on jo vastattu",
     "pendingErrNotYours": "Tämä pyyntö ei ole tälle Telegram-tilille",
@@ -1158,7 +1153,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1216,7 +1210,6 @@
     "reachNetwork_one": "Verkostossasi {{people}} henkilö",
     "reachNetwork_other": "Verkostossasi {{people}} henkilöä",
     "submit": "Ilmoita tarpeesta",
-    "seeHowToUnlock": "Katso, miten saat käyttöoikeuden",
     "ownTitle": "Sinun tarpeesi · {{current}} / {{goal}}",
     "ownNoGoal": "Sinun tarpeesi",
     "largeTitle": "Summa {{amount}}, onko se oikein?",
@@ -1224,7 +1217,6 @@
     "largeNo": "Muuta summaa",
     "alreadyOpen": "Sinulla on jo avoin tämän tyyppinen tarve",
     "bothTypesOpen": "Sinulla on avoin tarve kumpaakin tyyppiä.",
-    "serverLocked": "Tarpeesta ei voi vielä ilmoittaa",
     "chatSheetTitle": "Miten luon keskustelun?",
     "chatSheetLead": "Mikä tahansa viestisovellus sopii. Tarvitset kutsulinkin ryhmään.",
     "chatStep1": "Luo ryhmä ja nimeä se, esimerkiksi ”Annalle”.",
@@ -1237,25 +1229,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Muu",
-    "preview": "Miltä se näyttää",
-    "previewHide": "Piilota esimerkki",
-    "previewCaption": "Tältä tarve näyttää verkostossa"
+    "noNetwork": "Verkostossasi ei vielä ole ketään, joten kukaan ei saa ilmoitusta. Kutsu tuttaviasi tai lähetä heille itse linkki tarpeesi sivulle."
   },
   "path": {
-    "title": "Melkein perillä: pian tarpeestasi tiedetään",
-    "titleEmpty": "Tarpeesta voi ilmoittaa, kun ympärilläsi on ihmisiä",
-    "titleOpen": "Voit ilmoittaa tarpeesta",
-    "lead": "Ihmiset saavat tiedon tarpeesta kädenpuristusten kautta, lähimmät ensin. Ensimmäisen tarpeesi ilmoittamiseen on kaksi askelta.",
-    "circle": "Ensimmäinen kädenpuristus",
-    "network": "Verkosto",
     "of": "{{count}} / {{goal}}",
-    "circleNote": "Ihmiset, jotka tunnet henkilökohtaisesti. Linkki tai QR, kun tapaatte.",
-    "networkNote": "Kasvaa, kun ihmisesi lisäävät omansa.",
     "remind": "Muistuta",
-    "remindText": "Hei, voisitteko sinä ja pari läheistäsi vahvistaa Social Organizerissa, että tunnette toisenne? Silloin useampi kuulee tarpeistamme.",
-    "later": "Myöhemmin",
-    "lonely_one": "{{names}} ei ole vielä lisännyt ketään. Kun ihmisesi tuovat omansa, useampi saa viestin.",
-    "lonely_other": "{{names}} eivät ole vielä lisänneet ketään. Kun ihmisesi tuovat omansa, useampi saa viestin."
+    "remindText": "Hei, voisitteko sinä ja pari läheistäsi vahvistaa Social Organizerissa, että tunnette toisenne? Silloin useampi kuulee tarpeistamme."
   },
   "intro": {
     "seed": {
@@ -1286,7 +1265,7 @@
       },
       "need": {
         "title": "Tarve",
-        "text": "Voit ilmoittaa tarpeesta, kun verkostossasi on vähintään 10 ihmistä ja heistä vähintään 5 kuuluu ensimmäiseen kädenpuristukseesi."
+        "text": "Tässä voit ilmoittaa tarpeesta. Verkostossasi siitä kuulevat ensin lähimmät tuttavasi, alkaen niistä, jotka kutsut mukaan."
       },
       "invite": {
         "title": "Ensimmäinen kutsusi",
@@ -1370,8 +1349,6 @@
     "used": "Tämä koodi on jo käytetty. Pyydä näyttämään uusi koodi.",
     "inviterGone": "Tämän henkilön tili on poistettu.",
     "notFound": "Kutsua ei löytynyt.",
-    "limitSelf": "Sinulla on jo 150 tuttavaa. Se on enimmäismäärä.",
-    "limitOther": "Tällä henkilöllä on jo 150 tuttavaa, joten uusia ei voi lisätä.",
     "scanError": "Kutsua ei voitu hyväksyä. Yritä uudelleen.",
     "reading": "Luetaan koodia…",
     "resultHandshake": "Nyt 1. kädenpuristuksesi",
@@ -1394,7 +1371,6 @@
       "hint": "Ihmisiä, jotka tuttavasi tuntevat. Vahvista vain ne, jotka tunnet henkilökohtaisesti.",
       "mutual": "Yhteisiä tuttavia: {{count}}"
     },
-    "readyLine": "Omia yhteyksiä {{min}}: {{count}} / {{total}}",
     "oneTimeLabel": "Kutsulinkki",
     "oneTimeNote": "Jokainen linkki toimii yhdelle ihmiselle. Lähetä se jollekulle, jonka tunnet henkilökohtaisesti.",
     "rulesConfirm": "Toinen lähettää suostumuksensa, ja sinä vahvistat tuttavuuden. Ilman vastausta pyyntö katoaa 24 tunnin kuluttua.",

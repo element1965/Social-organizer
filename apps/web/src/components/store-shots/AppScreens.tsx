@@ -66,7 +66,6 @@ export function AppFrame({ section, height, children }: { section: ShellSection 
         interactive={false}
         mode="tabs"
         section={section}
-        ask={{ circle: 1, network: 1 }}
         unread={section === 'circle' ? 1 : 0}
         user={{ name: cast.you, email: null }}
         theme="system"

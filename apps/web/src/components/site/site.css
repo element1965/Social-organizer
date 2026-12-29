@@ -160,10 +160,6 @@ body:has(.site) { background-color: rgb(var(--so-ground)); }
 .site-groups .gr-count { background: var(--paper); border-radius: var(--r-xl); box-shadow: var(--shadow-card); padding: 20px 22px; }
 .site-groups .gr-count h3 { font-size: 15px; font-weight: 800; color: var(--muted); }
 .site-groups .gr-count.met h3 { color: var(--care-text); }
-.site-groups .gr-count dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin-top: 12px; font-size: 17px; }
-.site-groups .gr-count dt { color: var(--ink); font-weight: 600; }
-.site-groups .gr-count dd { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--muted); }
-.site-groups .gr-count.met dd { color: var(--care-text); }
 .site-groups .gr-count p { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--muted); }
 .site-groups .gr-steps { margin-top: 20px; counter-reset: gr; display: flex; flex-direction: column; gap: 14px; }
 .site-groups .gr-steps li { counter-increment: gr; position: relative; padding-inline-start: 44px; font-size: 17px; line-height: 1.5; color: var(--ink); max-width: 62ch; }

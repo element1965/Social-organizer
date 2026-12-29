@@ -12,7 +12,7 @@ export interface NetworkMember {
 
 /**
  * Breadth-first walk over confirmed connections from rootId, self and soft-deleted users excluded.
- * Single source for the dashboard network stats and the ask thresholds, so both show the same numbers.
+ * Single source for the dashboard network stats and the people list, so both show the same numbers.
  * Stops at `maxDepth` handshakes; the result is hard-capped at `limit` people (BFS order).
  */
 export async function bfsNetwork(
@@ -222,9 +222,8 @@ async function walkReach(
  *   accounts deleted there, and changed budgets there, for up to an hour;
  * - a person whose own connections changed is dropped at once (invalidateGraph passes the ids),
  *   so their own new acquaintance is in the numbers on the next request, far rings included.
- * Server-side thresholds (the path to a request) use the same value: exact for the person's own
- * connections and the visible rings, at most an hour behind for the far ones (and only in networks of
- * REACH_FAR_REUSE_MIN people or more, far above the threshold).
+ * So the numbers are exact for the person's own connections and the visible rings, and at most an hour behind
+ * for the far ones (only in networks of REACH_FAR_REUSE_MIN people or more).
  *
  * Memory of the exact check: 4 bytes per person in rings 1–3 per kept answer, none above NEAR_IDS_MAX people
  * (200 KB), and REACH_NEAR_IDS_BUDGET numbers (16 MB) over all kept answers: past it, the oldest answers lose

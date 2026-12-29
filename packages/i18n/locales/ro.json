@@ -202,10 +202,8 @@
       "newCount_few": "{{count}} noutăți",
       "newCount_one": "{{count}} noutate",
       "newCount_other": "{{count}} de noutăți",
-      "milestoneUnlocked": "Poți anunța o nevoie",
-      "milestoneUnlockedSub": "Ai destui oameni în prima strângere de mână și în rețeaua ta",
       "milestoneFirstNeed": "Prima nevoie",
-      "milestoneFirstNeedSub": "Mesajul merge pe strângeri de mână",
+      "milestoneFirstNeedSub": "În rețeaua ta au prioritate cei mai apropiați",
       "milestoneFirstPart": "Prima participare",
       "milestoneFirstPartSub": "Autorul nevoii îți vede participarea",
       "accepted": "a confirmat cunoștința",
@@ -238,8 +236,7 @@
     "milestone": {
       "firstBody": "Acum mesajul despre nevoia ta poate ajunge la prima persoană și, prin ea, mai departe.",
       "ok": "Grozav",
-      "unlockedBody": "Ai destui oameni în prima strângere de mână și în rețeaua ta. Când ai nevoie, deschide fila „{{tab}}”: mesajul va merge din strângere de mână în strângere de mână.",
-      "firstNeedBody": "Mesajul despre nevoia ta merge pe strângeri de mână, de la cei mai apropiați la cei mai îndepărtați. Cine hotărăște să participe apare pe pagina nevoii și în chatul participanților.",
+      "firstNeedBody": "Mesajul despre nevoia ta poate circula prin rețeaua ta din strângere de mână în strângere de mână, începând cu cei mai apropiați. Cine hotărăște să participe apare pe pagina nevoii și în chatul participanților.",
       "firstPartBody": "Ai anunțat participarea. Ce faci mai departe și cum, stabilești direct cu autorul, în chatul participanților.",
       "confirmedTitle": "Legătură confirmată."
     },
@@ -869,11 +866,11 @@
     },
     "why": {
       "title": "De ce să începeți ca grup",
-      "lead": "Ca să anunți o nevoie, ai nevoie de <b>{{direct}} oameni în prima strângere de mână</b>, adică cei care au confirmat că te cunosc, și de <b>{{network}} oameni în rețea</b> până la a 6-a strângere de mână. Prima strângere de mână intră în acest număr, iar tu nu.",
+      "lead": "Doar persoanele din rețeaua ta primesc notificări despre nevoia ta. De aceea contează <b>câte persoane au confirmat că se cunosc</b>.",
       "aloneLabel": "Pe cont propriu",
-      "alone": "Ambele contoare pornesc de la zero și aștepți să se alăture persoanele pe care le cunoști.",
-      "groupLabel": "{{n}} împreună",
-      "group": "Dacă intrați {{n}} și fiecare confirmă {{direct}} persoane din grup, oricare dintre voi poate anunța o nevoie chiar în aceeași zi."
+      "alone": "La început nu e nimeni în rețeaua ta. Aștepți ca persoanele pe care le cunoști să se alăture una câte una.",
+      "groupLabel": "În grup",
+      "group": "După ce confirmați cu toții că vă cunoașteți, ceilalți pot afla chiar din prima zi despre o nevoie anunțată de oricare dintre voi."
     },
     "own": {
       "title": "Grupul vostru își păstrează felul lui",
@@ -885,7 +882,7 @@
       "title": "Cum începeți",
       "s1": "Instalează aplicația și autentifică-te. Deschide „{{add}}” și, cu „{{share}}”, trimite fiecărui cunoscut din grup un link doar al lui, în mesaj privat. Un link merge o singură dată: pus în chatul grupului, lasă să intre o singură persoană.",
       "s2": "Cine își deschide linkul și atinge „{{known}}” îți trimite o cerere. Confirmă în 24 de ore oamenii pe care îi cunoști personal.",
-      "s3": "Vedeți-vă o dată. Unul deschide în aplicație „{{myQr}}”, celălalt apasă „{{scan}}”, iar proprietarul codului confirmă cunoștința chiar pe ecran. Așa, într-o seară, fiecare poate confirma câte {{direct}} cunoștințe.",
+      "s3": "Vedeți-vă o dată. Unul deschide în aplicație „{{myQr}}”, celălalt apasă „{{scan}}”, iar proprietarul codului confirmă cunoștința chiar pe ecran. Așa puteți confirma cu toții într-o singură seară că vă cunoașteți.",
       "s4": "Setează în „{{stake}}” suma pe care ai putea s-o dai de obicei când cuiva din rețea îi e greu. Apoi invită persoane pe care le cunoști din afara grupului."
     },
     "texts": {
@@ -904,7 +901,7 @@
       "confirmLabel": "Confirmați că vă cunoașteți",
       "invite": "Acum sunt în Social Organizer. Acolo, oameni care se cunosc personal construiesc o rețea. Dacă cineva din grup anunță o nevoie din cauza unui necaz serios, cum ar fi pierderea locului de muncă sau o operație urgentă, află întâi persoanele care cunosc direct persoana care a făcut anunțul, apoi cunoscuții lor. Prin aplicație nu trec bani. Deschide linkul meu și voi confirma că ne cunoaștem: {{link}}",
       "explain": "Social Organizer adună oameni care se cunosc personal. Când cineva din grup anunță o nevoie, participarea e o alegere personală, de la {{min}}. Banii, dacă e cazul, merg direct de la om la om. {{link}}",
-      "confirm": "Ca să anunțăm o nevoie, fiecare dintre noi are nevoie de 5 cunoștințe confirmate și 10 oameni în rețea. Linkurile din aplicație sunt de unică folosință („{{add}}” → „{{share}}”): trimite fiecărei persoane pe care o cunoști personal un link separat. Deschideți linkurile primite și apăsați „{{known}}”. Când cineva deschide linkul vostru, confirmați că vă cunoașteți. La următoarea întâlnire o facem mai repede: „{{myQr}}” și „{{scan}}”."
+      "confirm": "Cu cât suntem mai mulți cei care confirmăm că ne cunoaștem, cu atât mai mulți oameni pot afla când unul dintre noi anunță o nevoie. Linkurile din aplicație sunt de unică folosință („{{add}}” → „{{share}}”): trimiteți fiecărei persoane pe care o cunoașteți personal un link separat. Deschideți linkurile primite și apăsați „{{known}}”. Când cineva deschide linkul vostru, confirmați că vă cunoașteți. La următoarea întâlnire o facem mai repede: „{{myQr}}” și „{{scan}}”."
     },
     "honest": {
       "title": "Spune-le direct celor din grup",
@@ -1115,8 +1112,6 @@
     "pendingRejectedNext": "Deschide aplicația și invită o persoană pe care o cunoști personal.",
     "pendingDoneAccepted": "Gata: vă cunoașteți",
     "pendingDoneRejected": "Cererea a fost respinsă",
-    "pendingErrLimitSelf": "Ai deja 150 de cunoscuți",
-    "pendingErrLimitOther": "Această persoană are deja 150 de cunoscuți",
     "pendingErrGone": "Această persoană și-a șters contul",
     "pendingErrResolved": "La această cerere s-a răspuns deja",
     "pendingErrNotYours": "Această cerere nu este pentru acest cont Telegram",
@@ -1165,7 +1160,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1225,7 +1219,6 @@
     "reachNetwork_few": "{{people}} persoane în rețeaua ta",
     "reachNetwork_other": "{{people}} de persoane în rețeaua ta",
     "submit": "Anunță o nevoie",
-    "seeHowToUnlock": "Vezi cum obții acces",
     "ownTitle": "Nevoia ta · {{current}} din {{goal}}",
     "ownNoGoal": "Nevoia ta",
     "largeTitle": "Suma {{amount}}, e corect?",
@@ -1233,7 +1226,6 @@
     "largeNo": "Schimbă suma",
     "alreadyOpen": "Ai deja o nevoie deschisă de tipul acesta",
     "bothTypesOpen": "Ai câte o nevoie deschisă din fiecare tip.",
-    "serverLocked": "Deocamdată nu poți anunța o nevoie",
     "chatSheetTitle": "Cum creez un chat?",
     "chatSheetLead": "Orice messenger îți convine. Îți trebuie un link de invitație către un grup.",
     "chatStep1": "Creează un grup și dă-i un nume, de exemplu „Pentru Anna”.",
@@ -1246,26 +1238,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Altul",
-    "preview": "Cum arată",
-    "previewHide": "Ascunde exemplul",
-    "previewCaption": "Așa arată nevoia în rețea"
+    "noNetwork": "Încă nu e nimeni în rețeaua ta, așa că nimeni nu va primi o notificare. Invită persoane pe care le cunoști sau trimite-le chiar tu linkul către nevoia ta."
   },
   "path": {
-    "title": "Încă puțin, și oamenii vor afla de nevoia ta",
-    "titleEmpty": "Poți anunța o nevoie când apar oameni în jurul tău",
-    "titleOpen": "Poți anunța o nevoie",
-    "lead": "Oamenii află despre o nevoie prin strângeri de mână, mai întâi cei mai apropiați. Doi pași pentru a anunța prima ta nevoie.",
-    "circle": "Prima strângere de mână",
-    "network": "Rețea",
     "of": "{{count}} din {{goal}}",
-    "circleNote": "Oameni pe care îi cunoști personal. Un link, sau QR când vă întâlniți.",
-    "networkNote": "Crește când oamenii tăi îi adaugă pe ai lor.",
     "remind": "Amintește",
-    "remindText": "Salut, poți să confirmi în Social Organizer cu doi-trei prieteni că vă cunoașteți? Așa află mai multă lume de nevoile noastre.",
-    "later": "Mai târziu",
-    "lonely_few": "{{names}} nu au adus încă pe nimeni. Când oamenii tăi îi aduc pe ai lor, mesajul ajunge la mai mulți.",
-    "lonely_one": "{{names}} nu a adus încă pe nimeni. Când oamenii tăi îi aduc pe ai lor, mesajul ajunge la mai mulți.",
-    "lonely_other": "{{names}} nu au adus încă pe nimeni. Când oamenii tăi îi aduc pe ai lor, mesajul ajunge la mai mulți."
+    "remindText": "Salut, poți să confirmi în Social Organizer cu doi-trei prieteni că vă cunoașteți? Așa află mai multă lume de nevoile noastre."
   },
   "intro": {
     "seed": {
@@ -1296,7 +1274,7 @@
       },
       "need": {
         "title": "Nevoie",
-        "text": "Poți anunța o nevoie când ai cel puțin 10 persoane în rețea, dintre care cel puțin 5 în prima strângere de mână."
+        "text": "Aici anunți o nevoie. În rețeaua ta află mai întâi cei mai apropiați de tine, începând cu cei pe care îi inviți."
       },
       "invite": {
         "title": "Prima invitație",
@@ -1380,8 +1358,6 @@
     "used": "Acest cod a fost deja folosit. Cere să ți se arate codul nou.",
     "inviterGone": "Contul persoanei a fost șters.",
     "notFound": "Invitația nu a fost găsită.",
-    "limitSelf": "Ai deja 150 de cunoscuți. Acesta e maximul.",
-    "limitOther": "Persoana aceasta are deja 150 de cunoscuți, așa că nu se mai poate adăuga nimeni.",
     "scanError": "Nu s-a putut accepta invitația. Încearcă din nou.",
     "reading": "Se citește codul…",
     "resultHandshake": "Acum, prima ta strângere de mână",
@@ -1405,7 +1381,6 @@
       "hint": "Persoane pe care le cunosc cunoscuții tăi. Confirmă doar pe cei pe care îi cunoști personal.",
       "mutual": "Cunoscuți comuni: {{count}}"
     },
-    "readyLine": "Au {{min}} conexiuni proprii: {{count}} din {{total}}",
     "oneTimeLabel": "Link de invitație",
     "oneTimeNote": "Fiecare link funcționează pentru o singură persoană. Trimite-l cuiva pe care îl cunoști personal.",
     "rulesConfirm": "Persoana trimite acordul, iar tu confirmi cunoștința. Fără răspuns, cererea dispare după 24 de ore.",

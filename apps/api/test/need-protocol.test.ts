@@ -5,7 +5,6 @@ import { REGULAR_CYCLE_DAYS } from '@so/shared';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { appRouter } from '../src/routers/index.js';
 import { touchUserNow } from '../src/services/activity.service.js';
-import { getAskAccess } from '../src/services/ask-access.service.js';
 import { deleteUserAccount } from '../src/services/account-deletion.service.js';
 import { invalidateGraph } from '../src/services/graph-cache.service.js';
 import { runInactiveCleanup } from '../src/services/inactive-cleanup.service.js';
@@ -1254,21 +1253,23 @@ describe('Need concurrency regressions', () => {
 });
 
 describe('Need access', () => {
-  it('refuses four direct connections even with ten people within six handshakes', async () => {
-    await seedNetwork('four', 4, 6, 3);
-    expect(await getAskAccess(db, 'four', { quick: true })).toMatchObject({ directCount: 4, networkCount: 10 });
-    await expect(reportNeed('four')).rejects.toMatchObject({ code: 'FORBIDDEN', message: expect.stringMatching(/^ASK_LOCKED/) });
+  it('lets a person with nobody in the network report a Need: it is stored and nobody is told', async () => {
+    await db.user.create({ data: { id: 'alone', name: 'alone' } });
+    const need = await reportNeed('alone');
+    expect(await db.collection.findUniqueOrThrow({ where: { id: need.id } })).toMatchObject({ status: 'ACTIVE' });
+    expect(await recipients(need.id, 'NEW_COLLECTION')).toEqual([]);
   });
 
-  it('refuses nine network members even with five direct connections', async () => {
-    await seedNetwork('nine', 5, 5);
-    expect(await getAskAccess(db, 'nine', { quick: true })).toMatchObject({ directCount: 5, networkCount: 9 });
-    await expect(reportNeed('nine')).rejects.toMatchObject({ code: 'FORBIDDEN', message: expect.stringMatching(/^ASK_LOCKED/) });
+  it('tells the one acquaintance of a person with a single connection', async () => {
+    const { circle: [acquaintance] } = await seedNetwork('single', 1, 1);
+    const need = await reportNeed('single');
+    const told = await recipients(need.id, 'NEW_COLLECTION');
+    expect(told.map((person) => person.userId)).toEqual([acquaintance]);
+    await waitForDispatch(told.map((person) => person.userId));
   });
 
-  it('opens at five direct and ten network members, counting the sixth handshake', async () => {
+  it('walks to the sixth handshake', async () => {
     await seedNetwork('ten', 5, 7);
-    expect(await getAskAccess(db, 'ten')).toMatchObject({ allowed: true, directCount: 5, networkMet: true });
     const need = await reportNeed('ten', 20);
     const initial = await recipients(need.id, 'NEW_COLLECTION');
     expect(initial).toHaveLength(10);
@@ -1277,12 +1278,6 @@ describe('Need access', () => {
       handshakePath: ['ten', 'ten-b1', 'ten-r2', 'ten-r3', 'ten-r4', 'ten-r5', 'ten-r6'],
     });
     await waitForDispatch(initial.map((person) => person.userId));
-  });
-
-  it('excludes the seventh handshake from the access count', async () => {
-    await seedNetwork('distant', 1, 7);
-    expect(await getAskAccess(db, 'distant', { quick: true }))
-      .toMatchObject({ allowed: false, directCount: 1, networkCount: 6 });
   });
 });
 

@@ -199,10 +199,8 @@
       "dismiss": "Ausblenden: {{name}}",
       "newCount_one": "{{count}} neu",
       "newCount_other": "{{count}} neue",
-      "milestoneUnlocked": "Sie können einen Bedarf melden",
-      "milestoneUnlockedSub": "Sie haben genug Personen im ersten Handschlag und im Netzwerk",
       "milestoneFirstNeed": "Erster Bedarf",
-      "milestoneFirstNeedSub": "Die Meldung geht über Handschläge",
+      "milestoneFirstNeedSub": "Ihre engsten Kontakte im Netzwerk haben Vorrang",
       "milestoneFirstPart": "Erste Beteiligung",
       "milestoneFirstPartSub": "Wer den Bedarf gemeldet hat, sieht Ihre Beteiligung",
       "accepted": "hat die Bekanntschaft bestätigt",
@@ -235,8 +233,7 @@
     "milestone": {
       "firstBody": "Ihr Bedarf kann jetzt die erste Person erreichen und über sie weitergehen.",
       "ok": "Gut",
-      "unlockedBody": "Sie haben genug Personen im ersten Handschlag und im Netzwerk. Wenn Sie es brauchen, öffnen Sie den Tab „{{tab}}“: Die Nachricht geht über die Handschläge weiter.",
-      "firstNeedBody": "Die Meldung über Ihren Bedarf geht über Handschläge, von den Nächsten zu den Entfernteren. Wer sich beteiligen möchte, erscheint auf der Seite des Bedarfs und im Chat der Beteiligten.",
+      "firstNeedBody": "Die Nachricht über Ihren Bedarf kann sich in Ihrem Netzwerk von Handschlag zu Handschlag verbreiten, angefangen bei Ihren engsten Kontakten. Wer sich beteiligen möchte, erscheint auf der Seite des Bedarfs und im Chat der Beteiligten.",
       "firstPartBody": "Sie haben Ihre Beteiligung gemeldet. Was und wie es weitergeht, besprechen Sie direkt mit der Person, die den Bedarf gemeldet hat, im Chat der Beteiligten.",
       "confirmedTitle": "Verbindung bestätigt."
     },
@@ -862,11 +859,11 @@
     },
     "why": {
       "title": "Warum als Gruppe beginnen",
-      "lead": "Um einen Bedarf zu melden, brauchen Sie <b>{{direct}} Personen im 1. Handschlag</b>, die bestätigt haben, dass sie Sie kennen, und <b>{{network}} Personen in Ihrem Netzwerk</b> bis zum 6. Handschlag. Der 1. Handschlag zählt dazu, Sie selbst nicht.",
+      "lead": "Nur Menschen in Ihrem Netzwerk werden über Ihren Bedarf benachrichtigt. Deshalb kommt es darauf an, <b>wie viele Menschen bestätigt haben, dass sie einander kennen</b>.",
       "aloneLabel": "Allein",
-      "alone": "Beide Zähler stehen auf null, und Sie warten darauf, dass Menschen beitreten, die Sie kennen.",
-      "groupLabel": "Zu {{n}}",
-      "group": "Wenn {{n}} von Ihnen beitreten und pro Person die Bekanntschaft mit {{direct}} anderen aus der Gruppe bestätigt wird, können alle noch am selben Tag einen Bedarf melden."
+      "alone": "Anfangs ist Ihr Netzwerk leer. Sie warten, bis Ihre Bekannten nach und nach beitreten.",
+      "groupLabel": "Als Gruppe",
+      "group": "Sobald Sie alle bestätigt haben, dass Sie einander kennen, kann die Bedarfsmeldung einer Person aus der Gruppe die anderen schon am ersten Tag erreichen."
     },
     "own": {
       "title": "Ihre Gruppe bleibt bei ihrer Art",
@@ -878,7 +875,7 @@
       "title": "So fangen Sie an",
       "s1": "Installieren Sie die App und melden Sie sich an. Öffnen Sie „{{add}}“ und senden Sie mit „{{share}}“ jeder Person aus der Gruppe, die Sie kennen, einen eigenen Link als private Nachricht. Ein Link gilt nur einmal: Im Gruppenchat geteilt, lässt er nur eine Person herein.",
       "s2": "Wer seinen Link öffnet und auf „{{known}}“ tippt, sendet Ihnen eine Anfrage. Bestätigen Sie die Menschen, die Sie persönlich kennen, innerhalb von 24 Stunden.",
-      "s3": "Treffen Sie sich einmal. In der App öffnet eine Person „{{myQr}}“, die andere tippt auf „{{scan}}“, und wer den Code zeigt, bestätigt die Bekanntschaft direkt auf dem Bildschirm. So kann an einem Abend jede Person {{direct}} Bekanntschaften bestätigen.",
+      "s3": "Treffen Sie sich einmal. In der App öffnet eine Person „{{myQr}}“, die andere tippt auf „{{scan}}“, und wer den Code zeigt, bestätigt die Bekanntschaft direkt auf dem Bildschirm. So können Sie alle an einem Abend bestätigen, dass Sie einander kennen.",
       "s4": "Legen Sie unter „{{stake}}“ fest, welchen Betrag Sie üblicherweise geben würden, wenn jemand im Netzwerk in Schwierigkeiten steckt. Dann laden Sie Bekannte außerhalb der Gruppe ein."
     },
     "texts": {
@@ -897,7 +894,7 @@
       "confirmLabel": "Einander bestätigen",
       "invite": "Ich bin jetzt bei Social Organizer. Dort bauen Menschen, die sich persönlich kennen, ein Netzwerk auf. Wenn jemand von uns nach einem schweren Einschnitt wie einem Jobverlust oder einer dringenden OP einen Bedarf meldet, erfahren es zuerst Menschen, die diese Person kennen, dann deren Bekannte. Über die App läuft kein Geld. Öffne meinen Link, dann bestätige ich, dass wir uns kennen: {{link}}",
       "explain": "Social Organizer bringt Menschen zusammen, die sich persönlich kennen. Meldet jemand von uns einen Bedarf, entscheiden wir individuell, ob wir uns beteiligen. Das geht ab {{min}}, und Geld geht, wenn überhaupt, direkt von Mensch zu Mensch. {{link}}",
-      "confirm": "Um einen Bedarf zu melden, braucht jede und jeder von uns 5 bestätigte Bekanntschaften und 10 Personen im Netzwerk. Die Links in der App gelten nur einmal („{{add}}“ → „{{share}}“): Schickt jeder Person, die ihr persönlich kennt, einen eigenen Link. Öffnet die Links, die ihr bekommen habt, und tippt auf „{{known}}“. Wenn jemand euren Link öffnet, bestätigt, dass ihr euch kennt. Beim nächsten Treffen geht es schneller: „{{myQr}}“ und „{{scan}}“."
+      "confirm": "Je mehr von uns bestätigen, dass wir einander kennen, desto mehr Menschen können davon erfahren, wenn jemand aus unserer Gruppe einen Bedarf meldet. Die Links in der App gelten nur einmal („{{add}}“ → „{{share}}“): Schickt jeder Person, die ihr persönlich kennt, einen eigenen Link. Öffnet die Links, die ihr bekommen habt, und tippt auf „{{known}}“. Wenn jemand euren Link öffnet, bestätigt, dass ihr euch kennt. Beim nächsten Treffen geht es schneller: „{{myQr}}“ und „{{scan}}“."
     },
     "honest": {
       "title": "Sagen Sie es Ihrer Gruppe offen",
@@ -1108,8 +1105,6 @@
     "pendingRejectedNext": "Öffnen Sie die App und laden Sie jemanden ein, den Sie persönlich kennen.",
     "pendingDoneAccepted": "Fertig: Sie kennen sich",
     "pendingDoneRejected": "Anfrage abgelehnt",
-    "pendingErrLimitSelf": "Sie haben bereits 150 Bekannte",
-    "pendingErrLimitOther": "Diese Person hat bereits 150 Bekannte",
     "pendingErrGone": "Diese Person hat das Konto gelöscht",
     "pendingErrResolved": "Diese Anfrage wurde bereits beantwortet",
     "pendingErrNotYours": "Diese Anfrage ist nicht für dieses Telegram-Konto",
@@ -1158,7 +1153,6 @@
       "requested": "Sent a request",
       "connected": "First connection",
       "five": "5 connections",
-      "unlocked": "Need open",
       "sources": "By source, last 8 weeks",
       "source": "Source",
       "requests": "Requests",
@@ -1216,7 +1210,6 @@
     "reachNetwork_one": "{{people}} Person in Ihrem Netzwerk",
     "reachNetwork_other": "{{people}} Personen in Ihrem Netzwerk",
     "submit": "Bedarf melden",
-    "seeHowToUnlock": "So erhalten Sie Zugang",
     "ownTitle": "Ihr Bedarf · {{current}} von {{goal}}",
     "ownNoGoal": "Ihr Bedarf",
     "largeTitle": "Betrag {{amount}}, stimmt das?",
@@ -1224,7 +1217,6 @@
     "largeNo": "Betrag ändern",
     "alreadyOpen": "Sie haben schon einen offenen Bedarf dieses Typs",
     "bothTypesOpen": "Sie haben einen offenen Bedarf jeder Art.",
-    "serverLocked": "Einen Bedarf zu melden ist noch nicht möglich",
     "chatSheetTitle": "Wie erstelle ich einen Chat?",
     "chatSheetLead": "Jeder Messenger, der Ihnen passt. Sie brauchen einen Einladungslink zu einer Gruppe.",
     "chatStep1": "Erstellen Sie eine Gruppe und nennen Sie sie zum Beispiel „Für Anna“.",
@@ -1237,25 +1229,12 @@
     "appViber": "Viber",
     "appDiscord": "Discord",
     "appOther": "Andere",
-    "preview": "So sieht es aus",
-    "previewHide": "Beispiel ausblenden",
-    "previewCaption": "So sieht ein Bedarf im Netzwerk aus"
+    "noNetwork": "Ihr Netzwerk ist noch leer, deshalb erhält niemand eine Benachrichtigung. Laden Sie Menschen ein, die Sie kennen, oder schicken Sie ihnen selbst den Link zu Ihrem Bedarf."
   },
   "path": {
-    "title": "Fast geschafft: Bald erfahren Menschen von Ihrem Bedarf",
-    "titleEmpty": "Einen Bedarf können Sie melden, sobald Menschen um Sie sind",
-    "titleOpen": "Sie können einen Bedarf melden",
-    "lead": "Menschen erfahren über Handschläge von einem Bedarf, die Nächsten zuerst. In zwei Schritten melden Sie Ihren ersten Bedarf.",
-    "circle": "Erster Handschlag",
-    "network": "Netzwerk",
     "of": "{{count}} von {{goal}}",
-    "circleNote": "Menschen, die Sie persönlich kennen. Ein Link oder der QR, wenn Sie sich treffen.",
-    "networkNote": "Wächst, wenn Ihre Leute ihre Leute hinzufügen.",
     "remind": "Erinnern",
-    "remindText": "Hey, könntest du mit ein paar guten Freunden in Social Organizer bestätigen, dass ihr euch kennt? Dann erfahren mehr Leute von unserem Bedarf.",
-    "later": "Später",
-    "lonely_one": "Von {{names}} noch niemand hinzugefügt. Wenn Ihre Leute ihre Leute mitbringen, erhalten mehr Menschen die Meldung.",
-    "lonely_other": "Von {{names}} noch niemand hinzugefügt. Wenn Ihre Leute ihre Leute mitbringen, erhalten mehr Menschen die Meldung."
+    "remindText": "Hey, könntest du mit ein paar guten Freunden in Social Organizer bestätigen, dass ihr euch kennt? Dann erfahren mehr Leute von unserem Bedarf."
   },
   "intro": {
     "seed": {
@@ -1286,7 +1265,7 @@
       },
       "need": {
         "title": "Bedarf",
-        "text": "Sie können einen Bedarf melden, sobald Sie mindestens 10 Personen im Netzwerk haben, davon mindestens 5 im ersten Handschlag."
+        "text": "Hier melden Sie einen Bedarf. In Ihrem Netzwerk erfahren Ihre engsten Kontakte zuerst davon, angefangen bei den Menschen, die Sie einladen."
       },
       "invite": {
         "title": "Ihre erste Einladung",
@@ -1370,8 +1349,6 @@
     "used": "Dieser Code wurde schon verwendet. Bitten Sie darum, den neuen Code zu zeigen.",
     "inviterGone": "Das Konto dieser Person wurde gelöscht.",
     "notFound": "Einladung nicht gefunden.",
-    "limitSelf": "Sie haben schon 150 Bekannte. Das ist das Maximum.",
-    "limitOther": "Diese Person hat schon 150 Bekannte, weitere können nicht hinzugefügt werden.",
     "scanError": "Die Einladung konnte nicht angenommen werden. Versuchen Sie es erneut.",
     "reading": "Code wird gelesen…",
     "resultHandshake": "Jetzt Ihr 1. Handschlag",
@@ -1394,7 +1371,6 @@
       "hint": "Menschen, die Ihre Bekannten kennen. Bestätigen Sie nur, wen Sie persönlich kennen.",
       "mutual": "Gemeinsame Bekannte: {{count}}"
     },
-    "readyLine": "Haben {{min}} eigene Verbindungen: {{count}} von {{total}}",
     "oneTimeLabel": "Einladungslink",
     "oneTimeNote": "Jeder Link gilt für eine Person. Senden Sie ihn jemandem, den Sie persönlich kennen.",
     "rulesConfirm": "Die Person sendet ihre Zustimmung, dann bestätigen Sie die Bekanntschaft. Ohne Antwort verfällt die Anfrage nach 24 Stunden.",
