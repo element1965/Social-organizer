@@ -11,6 +11,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 - The author can remove the chat link from a closed Need.
 - "Write to support" on a Need and on a person's page. The message reaches the team with a link to what it is about.
 - Visit statistics of the public pages in our own Umami: pages, sources and campaign labels, countries and cities, devices, landing buttons and sign-ups. No cookies, no invite tokens or Need ids, and the IP address is not stored. The Privacy Policy describes it in all 28 languages.
+- The visit statistics show which sections of the landing hold attention: seconds on the screen per section, how far down the page is read, and heat maps of presses and scrolling. No session recording, no typed text, no mouse movements. The Privacy Policy says so in all 28 languages.
 
 ### Changed
 

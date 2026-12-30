@@ -16,18 +16,18 @@ export function Rules({ words }: { words: Words }) {
   const { rules, never, faq } = words.copy;
   return (
     <div className="home-day home-rules">
-      <section className="home-wrap" id="rules" aria-labelledby="home-rules">
+      <section className="home-wrap" id="rules" data-part="rules" aria-labelledby="home-rules">
         <h2 id="home-rules">{rules.title}</h2>
         <div><p>{rules.text}</p><p className="strong">{rules.strong}</p></div>
       </section>
-      <section className="home-wrap" aria-labelledby="home-never">
+      <section className="home-wrap" data-part="never" aria-labelledby="home-never">
         <h2 id="home-never">{never.title}</h2>
         <div>
           <ul>{never.items.map((item) => <li key={item}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9" /></svg>{item}</li>)}</ul>
           <p>{never.text}</p>
         </div>
       </section>
-      <section className="home-wrap" id="faq" aria-labelledby="home-faq">
+      <section className="home-wrap" id="faq" data-part="faq" aria-labelledby="home-faq">
         <h2 id="home-faq">{faq.title}</h2>
         <div className="questions">
           {faq.items.map(({ q, a }) => (
@@ -47,14 +47,14 @@ export function Closing({ words, ways, code }: { words: Words; ways: ReactNode; 
   const { closing, china } = words.copy;
   return (
     <div className="home-night home-closing dark" data-scene="start" id="start">
-      <section className="home-wrap way-in" aria-labelledby="home-start">
+      <section className="home-wrap way-in" data-part="start" aria-labelledby="home-start">
         <div data-words>
           <h2 id="home-start" tabIndex={-1}>{closing.title}{words.gap}<em>{closing.titleAccent}</em></h2>
           {ways}
         </div>
         <div className="stage" data-stage>{code}</div>
       </section>
-      <section className="home-wrap china" id="history" aria-labelledby="home-china">
+      <section className="home-wrap china" id="history" data-part="history" aria-labelledby="home-china">
         <h2 id="home-china">{china.title}</h2>
         <ul>
           {china.facts.map(({ value, text }, i) => (
@@ -75,7 +75,7 @@ export function Closing({ words, ways, code }: { words: Words; ways: ReactNode; 
 export function Project({ words, legal }: { words: Words; legal: ReactNode }) {
   const { project } = words.copy;
   return (
-    <footer className="home-night home-closing dark">
+    <footer className="home-night home-closing dark" data-part="team">
       <div className="home-wrap project">
         <div className="about">
           <p className="lead">{project.note}</p>

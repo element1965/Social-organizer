@@ -6,8 +6,12 @@ import { isTelegramWebApp } from '@so/tg-adapter';
 const SETTLE_MS = 300;
 const STAY_MS = 15_000;
 
-/** Only the website is counted: the installed app and the Telegram Mini App open the same pages. */
-const counted = () => import.meta.env.PROD && !Capacitor.isNativePlatform() && !isTelegramWebApp();
+/**
+ * Only the website is counted: the installed app and the Telegram Mini App open the same pages. The heat map in the
+ * statistics shows the page in a frame, and looking at it must not count as a visit.
+ */
+export const counted = () =>
+  import.meta.env.PROD && window.self === window.top && !Capacitor.isNativePlatform() && !isTelegramWebApp();
 
 let arrived = false;
 /** The address the site was opened with: a redirect to the page itself may drop the campaign labels. */
@@ -25,16 +29,21 @@ function referrerHost(): string | undefined {
   }
 }
 
-function send(visit: { page: VisitPage; event?: VisitEvent; query?: Record<string, string>; referrerHost?: string }) {
-  void fetch('/api/visit', {
+interface Visit { page: VisitPage; event?: VisitEvent; query?: Record<string, string>; referrerHost?: string }
+
+/** Goes out even when the page is being closed. */
+export function post(path: string, body: unknown) {
+  void fetch(path, {
     method: 'POST',
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(visit),
+    body: JSON.stringify(body),
     keepalive: true,
   }).catch(() => undefined);
 }
+
+const send = (visit: Visit) => post('/api/visit', visit);
 
 /** Counts a view of a public page by a guest; returns a stop function for a page that was only passed through. */
 export function countVisit(path: string, search: string): (() => void) | undefined {

@@ -43,7 +43,7 @@ export function Hero({ words, network, anchored, picture }: {
     network.current.turn({ x: 0, y: 0 });
   };
   return (
-    <section className="home-night home-hero dark" id="top" data-scene="hero" aria-labelledby="home-title">
+    <section className="home-night home-hero dark" id="top" data-part="hero" data-scene="hero" aria-labelledby="home-title">
       <div className="home-wrap">
         <div className="opening" data-words>
           <h1 id="home-title" tabIndex={-1}>{hero.title}{words.gap}<em>{hero.titleAccent}</em></h1>

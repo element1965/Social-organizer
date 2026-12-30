@@ -12,7 +12,7 @@ export function Grow({ words, known, onKnown }: { words: Words; known: number; o
   const { copy: { grow }, number, money } = words;
   const { rows, total } = handshakes(known);
   return (
-    <section className="home-day home-grow" id="grow" aria-labelledby="home-grow">
+    <section className="home-day home-grow" id="grow" data-part="grow" aria-labelledby="home-grow">
       <div className="home-wrap">
         <div className="how">
           <h2 id="home-grow">{grow.title}</h2>

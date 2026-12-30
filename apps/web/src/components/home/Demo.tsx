@@ -130,7 +130,7 @@ export function Demo({ words, known, still, onProgress }: {
   const name = fill(texts.name, { goal: goalText });
 
   return (
-    <section className="home-night home-demo dark" id="demo" data-scene="demo" aria-labelledby="home-demo">
+    <section className="home-night home-demo dark" id="demo" data-part="demo" data-scene="demo" aria-labelledby="home-demo">
       <div className="home-wrap">
         <div><div className={mine ? 'case mine' : 'case'}>
           <h2 id="home-demo">{demo.title}</h2>

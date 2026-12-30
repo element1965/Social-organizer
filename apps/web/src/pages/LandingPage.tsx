@@ -15,6 +15,7 @@ import { LanguageSelect, SiteBrand, ThemeButton, useLoginHref } from '../compone
 import { useDocumentTitle, useMediaQuery } from '../components/site/hooks';
 import { firstTouchCampaign, recordLandingEvent } from '../lib/campaign';
 import { SITE_ORIGIN, storeLinks } from '../lib/device';
+import { countReading } from '../lib/reading';
 import { QR_LOGO_LEVEL, qrLogo } from '../lib/qrLogo';
 import { usePrefersReducedMotion } from '../lib/scrollPlay';
 import appStoreIcon from '../components/home/icons/apple.svg?inline';
@@ -63,6 +64,8 @@ export function LandingPage() {
   const layer = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const faces = useRef<HTMLDivElement>(null);
+
+  useEffect(() => (root.current ? countReading(root.current) : undefined), []);
 
   // Where the reader is, for the header and the short ways. Written straight to the page: drawing it anew in the middle
   // of scrolling would be felt.

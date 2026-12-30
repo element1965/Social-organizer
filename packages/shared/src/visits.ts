@@ -24,6 +24,24 @@ export function visitPage(path: string): VisitPage | undefined {
 export const VISIT_EVENTS = [...LANDING_EVENTS.filter((event) => event !== 'view'), 'stay_15s', 'signup'] as const;
 export type VisitEvent = Exclude<(typeof LANDING_EVENTS)[number], 'view'> | 'stay_15s' | 'signup';
 
+/** The landing's sections in the order of the page (`data-part` in the markup). The names stay when a section moves. */
+export const LANDING_PARTS = ['hero', 'grow', 'demo', 'rules', 'never', 'faq', 'start', 'history', 'team'] as const;
+export type LandingPart = (typeof LANDING_PARTS)[number];
+
+/** What one report about reading the landing may hold. */
+export const READING_LIMITS = { seconds: 600, clicks: 30 } as const;
+
+/** What is new since the last report about reading the landing. */
+export interface LandingReading {
+  /** Seconds on the screen, and 1 when this visitor reached the section for the first time. */
+  parts: [LandingPart, number, 0 | 1][];
+  /** The lowest point reached (0–100), when it is lower than before. */
+  depth?: number;
+  size: { pageW: number; pageH: number; viewportW: number; viewportH: number };
+  /** [x, y] in the window, then [x, y] on the page. */
+  clicks: [number, number, number, number][];
+}
+
 export const VISIT_LABELS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 /** Marks advertising networks add to a link. Only the fact that one is there is counted, never its value. */
 export const AD_CLICK_MARKS = ['fbclid', 'gclid', 'ttclid', 'msclkid', 'li_fat_id', 'twclid'] as const;
