@@ -1,10 +1,18 @@
-import { claimLinkingCode, LinkCodeRateLimitError } from './link-code.service.js';
+import { LINKING_CODE_TTL_MINUTES } from '@so/shared';
+import { claimLinkingCode, findLinkingCode, LinkCodeRateLimitError } from './link-code.service.js';
+import { isUniqueViolation, maskEmail } from './identity.service.js';
 import { restoreMutedAccount } from './account-restore.service.js';
 import { invalidateGraph } from './graph-cache.service.js';
 import type { PrismaClient } from '@so/db';
 import { livePendingWhere, pendingCutoff } from './connection-request.service.js';
 
-export type TelegramLinkResult = 'linked' | 'merged' | 'already' | 'conflict' | 'invalid';
+/**
+ * What connecting would do:
+ * - `attach`: this Telegram has no account yet, it becomes a way to sign in to the account of the code;
+ * - `absorb`: this Telegram has an empty account, which goes away, and signs in to the account of the code;
+ * - `fold`: the account of the code is the empty one; its ways of signing in move to the Telegram account.
+ */
+export type TelegramLinkKind = 'attach' | 'absorb' | 'fold';
 
 /** No connections, Needs or Participations: nothing would be lost if the account went away. */
 export async function isEmptyAccount(db: PrismaClient, userId: string): Promise<boolean> {
@@ -90,101 +98,167 @@ export async function mergeEmptyAccountInto(db: PrismaClient, emptyId: string, k
   console.log('[telegram-link] merged empty account', emptyId, 'into', keepId);
 }
 
-/**
- * Attach a Telegram account to an existing user (Google / e-mail / Apple sign-in).
- *
- * The user presses "Connect Telegram" in Settings: the app creates a 6-digit link code
- * and opens the bot with startapp=link_CODE. The mini app then signs in with initData,
- * whose start_param carries the code, and we land here.
- *
- * - Telegram not registered yet → it is attached to the code owner.
- * - Telegram already has its own account (opened the mini app before, got a second
- *   account): if that account is empty — no connections, collections or obligations —
- *   it is merged (Telegram moves over, pending invites move over, the empty account is
- *   deleted).
- * - The Telegram account has a network and the code owner is the empty one (the person came back
- *   with Google / Apple / e-mail and got a fresh account): the code owner is folded into the
- *   Telegram account ('merged'), so every method signs in there from now on.
- * - Both have data: nothing is changed and 'conflict' is returned.
- */
-export async function linkTelegramByCode(
-  db: PrismaClient,
-  code: string,
-  platformId: string,
-  initData: string,
-  callerKeys: string[],
-): Promise<TelegramLinkResult> {
-  // Spent before anything is written (SEC-4): a second redemption running at once gets 'invalid'. A code
-  // that ends in 'conflict' is spent too; the person makes a new one after sorting the accounts out.
-  const linkingCode = await claimLinkingCode(db, code, callerKeys).catch((err) => {
-    if (err instanceof LinkCodeRateLimitError) return null;
-    throw err;
-  });
-  if (!linkingCode) return 'invalid';
+type LinkStop = 'invalid' | 'conflict' | 'already';
 
-  const target = await db.user.findUnique({ where: { id: linkingCode.userId } });
+interface LinkPlan {
+  kind: TelegramLinkKind;
+  /** The account that made the code. */
+  targetId: string;
+  /** The account this Telegram signs in to now; null when it has none. */
+  telegramUserId: string | null;
+}
+
+/** Decides from the current state of both accounts. Reads only. */
+async function planTelegramLink(db: PrismaClient, targetId: string, platformId: string): Promise<LinkPlan | LinkStop> {
+  const target = await db.user.findUnique({ where: { id: targetId }, select: { deletedAt: true } });
   if (!target || target.deletedAt) return 'invalid';
 
   const existing = await db.platformAccount.findUnique({
     where: { platform_platformId: { platform: 'TELEGRAM', platformId } },
+    select: { userId: true },
   });
-
-  if (existing?.userId === target.id) return 'already';
+  if (existing?.userId === targetId) return 'already';
 
   // The target already has a different Telegram attached — do not replace it silently
-  const targetTelegram = await db.platformAccount.findFirst({
-    where: { userId: target.id, platform: 'TELEGRAM' },
+  const targetTelegram = await db.platformAccount.count({ where: { userId: targetId, platform: 'TELEGRAM' } });
+  if (targetTelegram > 0) return 'conflict';
+
+  if (!existing) return { kind: 'attach', targetId, telegramUserId: null };
+  if (await isEmptyAccount(db, existing.userId)) return { kind: 'absorb', targetId, telegramUserId: existing.userId };
+  if (await isEmptyAccount(db, targetId)) return { kind: 'fold', targetId, telegramUserId: existing.userId };
+  return 'conflict';
+}
+
+/** How an account is named to the person who decides: its name and a masked e-mail, or else its ways of signing in. */
+async function accountLabel(db: PrismaClient, userId: string): Promise<string> {
+  const user = await db.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: { name: true, email: true, platformAccounts: { select: { platform: true } } },
   });
-  if (targetTelegram) return 'conflict';
+  const names: Record<string, string> = { GOOGLE: 'Google', APPLE: 'Apple', TELEGRAM: 'Telegram', FACEBOOK: 'Facebook' };
+  const how = user.email ? maskEmail(user.email) : [...new Set(user.platformAccounts.map((a) => names[a.platform]))].join(', ');
+  return how ? `${user.name} (${how})` : user.name;
+}
 
-  if (existing) {
-    const duplicateId = existing.userId;
-    const [connections, collections, obligations] = await Promise.all([
-      db.connection.count({ where: { OR: [{ userAId: duplicateId }, { userBId: duplicateId }] } }),
-      db.collection.count({ where: { creatorId: duplicateId } }),
-      db.obligation.count({ where: { userId: duplicateId } }),
-    ]);
-    if (connections + collections + obligations > 0) {
-      // The Telegram account is the real one (it has a network) and the code owner is a fresh, empty
-      // account made by a second sign-in method (Google, Apple, e-mail): fold the empty one into it
-      if (await isEmptyAccount(db, target.id)) {
-        await mergeEmptyAccountInto(db, target.id, duplicateId);
-        return 'merged';
-      }
-      return 'conflict';
+/** The Telegram side as the other person sees it: the name and @username of the account it signs in to. */
+async function telegramLabel(db: PrismaClient, userId: string): Promise<string> {
+  const user = await db.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: { name: true, contacts: { where: { type: 'telegram' }, select: { value: true } } },
+  });
+  const username = user.contacts[0]?.value.replace(/^@/, '');
+  return username ? `${user.name} (@${username})` : user.name;
+}
+
+async function limitedToNull<T>(run: Promise<T | null>): Promise<T | null> {
+  return run.catch((err) => {
+    if (err instanceof LinkCodeRateLimitError) return null;
+    throw err;
+  });
+}
+
+export type TelegramLinkQuestion =
+  | { state: LinkStop }
+  | { state: 'ask'; kind: TelegramLinkKind; account: string };
+
+/**
+ * "Connect Telegram" (Settings, the intro) works in steps, and opening the link is not one of them:
+ *
+ * 1. The signed-in person presses the button: the app makes a 6-digit code and opens the bot with
+ *    startapp=link_CODE.
+ * 2. The mini app asks here what the link is about and shows it with "Connect" and "Cancel". Nothing is written.
+ * 3. "Connect" (agreeTelegramLink). A Telegram without an account is attached right away. When an account would
+ *    go away, the answer is only written down.
+ * 4. The session that made the code sees the answer and confirms it (finishTelegramLink); the accounts are joined.
+ *
+ * Both accounts have data: nothing can be joined, 'conflict'.
+ */
+export async function askTelegramLink(
+  db: PrismaClient, code: string, platformId: string, callerKeys: string[],
+): Promise<TelegramLinkQuestion> {
+  const row = await limitedToNull(findLinkingCode(db, code, callerKeys));
+  if (!row) return { state: 'invalid' };
+  const plan = await planTelegramLink(db, row.userId, platformId);
+  if (typeof plan === 'string') return { state: plan };
+  return { state: 'ask', kind: plan.kind, account: await accountLabel(db, plan.targetId) };
+}
+
+/** Written over the code when Telegram has agreed: the code is spent, and the row waits for its owner. */
+const agreedCode = (kind: TelegramLinkKind, platformId: string) => `tg:${kind}:${platformId}`;
+const AGREED_RE = /^tg:(absorb|fold):(\d+)$/;
+
+/**
+ * "Connect" pressed in Telegram. `kind` is what the person was shown: if the accounts have changed since,
+ * nothing happens.
+ */
+export async function agreeTelegramLink(
+  db: PrismaClient, code: string, platformId: string, initData: string, kind: TelegramLinkKind, callerKeys: string[],
+): Promise<'linked' | 'waiting' | LinkStop> {
+  const row = await limitedToNull(findLinkingCode(db, code, callerKeys));
+  if (!row) return 'invalid';
+  const plan = await planTelegramLink(db, row.userId, platformId);
+  if (typeof plan === 'string') return plan;
+  if (plan.kind !== kind) return 'invalid';
+
+  if (kind === 'attach') {
+    // Spent before anything is written (SEC-4): a second redemption running at once gets 'invalid'
+    const claimed = await limitedToNull(claimLinkingCode(db, code, callerKeys));
+    if (claimed?.id !== row.id) return 'invalid';
+    try {
+      await db.platformAccount.create({ data: { userId: plan.targetId, platform: 'TELEGRAM', platformId, accessToken: initData } });
+    } catch (err) {
+      // It got an account of its own a moment ago
+      if (isUniqueViolation(err)) return 'invalid';
+      throw err;
     }
-
-    // Keep invite requests the duplicate already sent (e.g. it accepted an invite)
-    const pending = await db.pendingConnection.findMany({
-      where: livePendingWhere({ fromUserId: duplicateId }),
-    });
-    for (const p of pending) {
-      if (p.toUserId === target.id) continue;
-      // An expired trace of the target account to the same person must not swallow this live request
-      await db.pendingConnection.deleteMany({ where: { fromUserId: target.id, toUserId: p.toUserId, status: 'PENDING', createdAt: { lte: pendingCutoff() } } });
-      await db.pendingConnection.upsert({
-        where: { fromUserId_toUserId: { fromUserId: target.id, toUserId: p.toUserId } },
-        // The request keeps its own age (24 h expiry) and Need
-        create: { fromUserId: target.id, toUserId: p.toUserId, source: p.source, viaCollectionId: p.viaCollectionId, createdAt: p.createdAt },
-        update: {},
-      }).catch(() => {});
-    }
-
-    await db.platformAccount.update({
-      where: { id: existing.id },
-      data: { userId: target.id, accessToken: initData },
-    });
-    await db.user.delete({ where: { id: duplicateId } }).catch(async () => {
-      await db.user.update({ where: { id: duplicateId }, data: { deletedAt: new Date(), budgetUpdatedAt: new Date() } }).catch(() => {});
-    });
-    invalidateGraph([duplicateId]);
-    console.log('[telegram-link] merged empty duplicate', duplicateId, 'into', target.id);
-  } else {
-    await db.platformAccount.create({
-      data: { userId: target.id, platform: 'TELEGRAM', platformId, accessToken: initData },
-    });
-    console.log('[telegram-link] telegram attached to', target.id);
+    console.log('[telegram-link] telegram attached to', plan.targetId);
+    return 'linked';
   }
 
-  return 'linked';
+  const { count } = await db.linkingCode.updateMany({
+    where: { id: row.id, code, expiresAt: { gt: new Date() } },
+    data: { code: agreedCode(kind, platformId), expiresAt: new Date(Date.now() + LINKING_CODE_TTL_MINUTES * 60_000) },
+  });
+  return count === 1 ? 'waiting' : 'invalid';
+}
+
+export type TelegramLinkRequest =
+  | { state: 'waiting' | 'gone' }
+  | { state: 'confirm'; kind: TelegramLinkKind; telegram: string; account: string };
+
+/** The request as the session that made the code sees it. */
+export async function telegramLinkRequest(db: PrismaClient, userId: string, requestId: string): Promise<TelegramLinkRequest> {
+  const row = await db.linkingCode.findFirst({ where: { id: requestId, userId, expiresAt: { gt: new Date() } }, select: { code: true } });
+  if (!row) return { state: 'gone' };
+  const agreed = AGREED_RE.exec(row.code);
+  if (!agreed) return { state: 'waiting' };
+  const plan = await planTelegramLink(db, userId, agreed[2]!);
+  if (typeof plan === 'string' || plan.kind !== agreed[1] || !plan.telegramUserId) return { state: 'gone' };
+  return {
+    state: 'confirm',
+    kind: plan.kind,
+    telegram: await telegramLabel(db, plan.telegramUserId),
+    account: await accountLabel(db, userId),
+  };
+}
+
+/** The second answer, from the session that made the code. Returns the account that stays, or null when nothing was done. */
+export async function finishTelegramLink(db: PrismaClient, userId: string, requestId: string): Promise<string | null> {
+  const row = await db.linkingCode.findFirst({ where: { id: requestId, userId, expiresAt: { gt: new Date() } }, select: { code: true } });
+  const agreed = row && AGREED_RE.exec(row.code);
+  if (!agreed) return null;
+  // Spent before anything is written, as in claimLinkingCode
+  const { count } = await db.linkingCode.deleteMany({ where: { id: requestId, userId, code: row.code } });
+  if (count !== 1) return null;
+
+  const plan = await planTelegramLink(db, userId, agreed[2]!);
+  if (typeof plan === 'string' || plan.kind !== agreed[1] || !plan.telegramUserId) return null;
+  const [emptyId, keepId] = plan.kind === 'absorb' ? [plan.telegramUserId, userId] : [userId, plan.telegramUserId];
+  await mergeEmptyAccountInto(db, emptyId, keepId);
+  return keepId;
+}
+
+/** "Cancel" in the session that made the code: the link stops working. */
+export async function dropTelegramLink(db: PrismaClient, userId: string, requestId: string): Promise<void> {
+  await db.linkingCode.deleteMany({ where: { id: requestId, userId } });
 }

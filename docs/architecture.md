@@ -108,7 +108,7 @@ The [router registry](../apps/api/src/routers/index.ts) mounts 22 routers.
 | Router | Procedures |
 |---|---|
 | [shake](../apps/api/src/routers/shake.router.ts) | `register`, `status`, `respond` |
-| [auth](../apps/api/src/routers/auth.router.ts) | `registerWithEmail` (retired, FORBIDDEN), `loginWithEmail`, `loginWithTelegram`, `loginWithGoogle`, `methods`, `requestEmailCode`, `verifyEmailCode`, `loginWithTelegramWidget`, `refresh`, `generateLinkCode`, `loginWithLinkCode`, `claimWithLinkCode` (retired, FORBIDDEN) |
+| [auth](../apps/api/src/routers/auth.router.ts) | `registerWithEmail` (retired, FORBIDDEN), `loginWithEmail`, `loginWithTelegram`, `loginWithGoogle`, `methods`, `requestEmailCode`, `verifyEmailCode`, `loginWithTelegramWidget`, `refresh`, `generateLinkCode`, `telegramLinkAsk`, `telegramLinkAgree`, `telegramLinkRequest`, `telegramLinkFinish`, `telegramLinkDrop`, `loginWithLinkCode`, `claimWithLinkCode` (retired, FORBIDDEN) |
 | [user](../apps/api/src/routers/user.router.ts) | `me`, `update`, `getById`, `getContacts`, `updateContacts`, `completeOnboarding`, `markGuideSeen`, `setMonthlyBudget`, `inviteSlug`, `updateReferralSlug`, `delete` |
 | [connection](../apps/api/src/routers/connection.router.ts) | `list`, `listForUser`, `suggestions`, `getCount`, `graphSlice`, `findPath`, `getNetworkStats`, `ringPeople`, `getNickname`, `setNickname`, `revoke`, `contactsForBackup` |
 | [collection](../apps/api/src/routers/collection.router.ts) | `askAccess` (always allowed; only for tabs still on an older build), `create`, `getById`, `updateAmount`, `updateChatLink`, `updateDescription`, `close`, `myActive`, `myParticipating`, `myHistory`, `course`, `getPublic` |

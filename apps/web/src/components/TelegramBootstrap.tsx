@@ -5,10 +5,11 @@ import { useTelegramInit, useTelegramBackButton } from '../hooks/useTelegram';
 import { useAuth } from '../hooks/useAuth';
 import { ProviderWait } from './onboarding/ProviderWait';
 import { TelegramFailed } from './onboarding/TelegramFailed';
+import { TelegramLinkAsk } from './onboarding/TelegramLinkAsk';
 import { afterSignInPath, safeInviteToken, setPendingInvite, telegramStartPath } from './onboarding/flow';
 
 export function TelegramBootstrap({ children }: { children: React.ReactNode }) {
-  const { isReady, isTelegram, failed, retry, dismiss } = useTelegramInit();
+  const { isReady, isTelegram, failed, retry, dismiss, link, agreeLink, linkPending } = useTelegramInit();
   const isAuthenticated = useAuth((s) => s.isAuthenticated);
   const navigate = useNavigate();
   const location = useLocation();
@@ -45,6 +46,7 @@ export function TelegramBootstrap({ children }: { children: React.ReactNode }) {
     }
   }, [isTelegram, location.key, location.pathname, navigate]);
 
+  if (isTelegram && link) return <TelegramLinkAsk link={link} pending={linkPending} onAgree={agreeLink} />;
   if (isTelegram && (!isReady || (isAuthenticated && !routed))) {
     return <ProviderWait provider="telegram" bare />;
   }

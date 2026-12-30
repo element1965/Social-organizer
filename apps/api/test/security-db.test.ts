@@ -36,7 +36,7 @@ const { appRouter } = await import('../src/routers/index.js');
 const { EMAIL_CODE_MAX_ATTEMPTS } = await import('../src/services/email-code.service.js');
 const { verifyToken, tokenIssuedMs, createRefreshToken } = await import('../src/services/auth.service.js');
 const { isActiveAccount } = await import('../src/services/active-account.js');
-const { mergeEmptyAccountInto, linkTelegramByCode } = await import('../src/services/telegram-link.service.js');
+const { mergeEmptyAccountInto, agreeTelegramLink } = await import('../src/services/telegram-link.service.js');
 const { findOrCreateAppleUser } = await import('../src/services/apple.service.js');
 const { createContext } = await import('../src/context.js');
 const { signInTelegramUser } = await import('../src/routers/auth.router.js');
@@ -388,7 +388,7 @@ describe('sign-in limits and retired procedures', () => {
 
     await db.linkingCode.create({ data: { userId: owner.id, code: '454545', expiresAt } });
     const telegram = await Promise.all(['7001', '7002'].map((tgId) =>
-      linkTelegramByCode(db, '454545', tgId, `init-${tgId}`, [`ip:203.0.113.${++ipSeq}`, `tg:${tgId}`])));
+      agreeTelegramLink(db, '454545', tgId, `init-${tgId}`, 'attach', [`ip:203.0.113.${++ipSeq}`, `tg:${tgId}`])));
     expect(telegram.sort()).toEqual(['invalid', 'linked']);
     expect(await db.platformAccount.count({ where: { userId: owner.id, platform: 'TELEGRAM' } })).toBe(1);
     expect(await db.linkingCode.count({ where: { userId: owner.id } })).toBe(0);

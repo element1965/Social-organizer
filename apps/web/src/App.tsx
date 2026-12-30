@@ -11,6 +11,7 @@ import { isTelegramWebApp } from '@so/tg-adapter';
 import { trpc } from './lib/trpc';
 import { queryClient, trpcClient } from './lib/queryClient';
 import { TelegramBootstrap } from './components/TelegramBootstrap';
+import { TelegramLinkConfirm } from './components/TelegramLinkConfirm';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { NativePushBootstrap } from './components/NativePushBootstrap';
 import { AppLoader } from './components/ui2/AppLoader';
@@ -547,6 +548,7 @@ export function App() {
             <Route path="*" element={<Suspense fallback={<RouteFallback full />}><NotFoundPage /></Suspense>} />
           </Routes>
           <ActionErrorHost />
+          <TelegramLinkConfirm />
           </TelegramBootstrap>
         </BrowserRouter>
       </QueryClientProvider>

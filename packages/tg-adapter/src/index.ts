@@ -38,6 +38,13 @@ export function getStartParam(): string | null {
   return param && param !== '' ? param : null;
 }
 
+// ---- Closing ----
+
+/** Leaves the mini app and returns the person to where they were in Telegram. */
+export function closeTelegramWebApp(): void {
+  window.Telegram?.WebApp?.close?.();
+}
+
 // ---- Theme ----
 
 export function setTGChromeColor(canvas: string): void {

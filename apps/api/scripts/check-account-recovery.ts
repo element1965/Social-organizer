@@ -4,8 +4,9 @@
  *
  * 1. The bot cannot write first (403 "bot can't initiate conversation"): the newcomer stays active.
  * 2. A real block mutes the account; signing in with Telegram again restores it.
- * 3. The person signs in with Google (a fresh empty account), presses "Connect Telegram": the empty
- *    account is folded into the Telegram one, and Google now signs in there.
+ * 3. The person signs in with Google (a fresh empty account), presses "Connect Telegram", agrees in
+ *    Telegram and confirms in the first session: the empty account is folded into the Telegram one, and
+ *    Google now signs in there. Before the second answer nothing changes.
  * Real tRPC procedures against a LOCAL database; Telegram and Google are stubbed, nothing leaves the machine.
  *
  * Usage (from apps/api):
@@ -107,9 +108,16 @@ async function main() {
   await call(google.userId).invite.accept({ token: token2 });
 
   // "Connect Telegram" from the new account
-  const { code } = await call(google.userId).auth.generateLinkCode();
-  const linked: any = await call(null).auth.loginWithTelegram({ initData: signedInitData(`link_${code}`) });
-  check('connecting Telegram folds the empty account in', linked.linkResult === 'merged' && linked.userId === tg.userId, `linkResult=${linked.linkResult}`);
+  const { code, requestId } = await call(google.userId).auth.generateLinkCode();
+  const initData = signedInitData(`link_${code}`);
+  const opened = await call(null).auth.loginWithTelegram({ initData });
+  const asked: any = await call(null).auth.telegramLinkAsk({ initData });
+  const agreed = await call(null).auth.telegramLinkAgree({ initData, kind: 'fold' });
+  const before = await db.user.count({ where: { id: { in: [google.userId, tg.userId] } } });
+  check('opening the link and one answer change nothing',
+    opened.userId === tg.userId && asked.kind === 'fold' && agreed.result === 'waiting' && before === 2, `asked=${asked.state}/${asked.kind} agreed=${agreed.result}`);
+  const linked: any = await call(google.userId).auth.telegramLinkFinish({ requestId });
+  check('the second answer folds the empty account in', linked.ok && linked.userId === tg.userId, `ok=${linked.ok}`);
   const gone = await db.user.findUnique({ where: { id: google.userId } });
   check('the empty Google account is removed', !gone);
   const googleAgain = await call(null).auth.loginWithGoogle({ idToken: 'local-test-token' });

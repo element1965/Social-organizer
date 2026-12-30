@@ -5,6 +5,7 @@ import {
   isTelegramWebApp,
   initTelegramWebApp,
   getTGInitData,
+  getStartParam,
   showBackButton,
   hideBackButton,
   hapticImpact,
@@ -27,12 +28,36 @@ function syncTelegramTheme() {
   setTGChromeColor('#' + canvas.split(' ').map((channel) => Number(channel).toString(16).padStart(2, '0')).join(''));
 }
 
+/** What a "Connect Telegram" link asks about. */
+export interface TelegramLinkAskState {
+  kind: 'attach' | 'absorb' | 'fold';
+  telegram: string;
+  account: string;
+  /** Agreed here; the rest is confirmed where the button was pressed. */
+  waiting: boolean;
+}
+
+function telegramAlert(text: string) {
+  const wa = (window as unknown as { Telegram?: { WebApp?: { showAlert?: (m: string) => void } } }).Telegram?.WebApp;
+  if (wa?.showAlert) wa.showAlert(text); else console.log('[TG Link]', text);
+}
+
+const LINK_RESULT_TEXT = {
+  linked: 'settings.telegramConnected',
+  already: 'settings.telegramConnected',
+  conflict: 'settings.telegramLinkConflict',
+  invalid: 'settings.telegramLinkInvalid',
+} as const;
+
 export function useTelegramInit() {
   const [isReady, setIsReady] = useState(!isTelegramWebApp());
   /** Mini App sign-in did not work (rejected or missing initData) and there is no stored session. */
   const [failed, setFailed] = useState(false);
   const login = useAuth((s) => s.login);
   const loginMutation = trpc.auth.loginWithTelegram.useMutation({ meta: { notifyOnError: false } });
+  const askLink = trpc.auth.telegramLinkAsk.useMutation({ meta: { notifyOnError: false } });
+  const agreeLink = trpc.auth.telegramLinkAgree.useMutation({ meta: { notifyOnError: false } });
+  const [link, setLink] = useState<TelegramLinkAskState | null>(null);
   const didRun = useRef(false);
 
   /** A visible failure (auth.html №15) only when nothing else can sign the person in. */
@@ -59,17 +84,6 @@ export function useTelegramInit() {
           // routes it); marked before the session exists, so the routing effect already sees it
           if (result.isNew) markFirstRun(result.userId);
           login(result.accessToken, result.refreshToken, result.userId);
-          // Result of "Connect Telegram" from the app settings (start_param link_CODE)
-          const linkResult = (result as { linkResult?: string }).linkResult;
-          if (linkResult) {
-            const key = linkResult === 'conflict' ? 'settings.telegramLinkConflict'
-              : linkResult === 'invalid' ? 'settings.telegramLinkInvalid'
-              : linkResult === 'merged' ? 'settings.telegramLinkMerged'
-              : 'settings.telegramConnected';
-            const wa = (window as unknown as { Telegram?: { WebApp?: { showAlert?: (m: string) => void } } }).Telegram?.WebApp;
-            const text = i18n.t(key);
-            if (wa?.showAlert) wa.showAlert(text); else console.log('[TG Link]', text);
-          }
           setFailed(false);
           setIsReady(true);
         })
@@ -91,10 +105,49 @@ export function useTelegramInit() {
     return onThemeChanged(syncTelegramTheme);
   }, []);
 
+  /** Says how the link ended and goes on with the ordinary sign-in. */
+  const endLink = (result: keyof typeof LINK_RESULT_TEXT) => {
+    setLink(null);
+    telegramAlert(i18n.t(LINK_RESULT_TEXT[result]));
+    attempt();
+  };
+
+  /** Opened by a "Connect Telegram" link: ask first. Nothing is connected and nobody signs in until the answer. */
+  const start = () => {
+    const initData = getTGInitData();
+    if (!initData || !getStartParam()?.startsWith('link_')) {
+      attempt();
+      return;
+    }
+    askLink
+      .mutateAsync({ initData })
+      .then((asked) => {
+        if (asked.state !== 'ask') endLink(asked.state);
+        else setLink({ kind: asked.kind, telegram: asked.telegram, account: asked.account, waiting: false });
+      })
+      .catch((err) => {
+        console.error('[TG Link] ask failed:', err.message || err);
+        fail();
+      });
+  };
+
+  const agree = () => {
+    const initData = getTGInitData();
+    if (!link || !initData) return;
+    agreeLink
+      .mutateAsync({ initData, kind: link.kind })
+      .then(({ result }) => {
+        if (result === 'waiting') setLink({ ...link, waiting: true });
+        else endLink(result);
+      })
+      // Read too long (Telegram's signature lives 5 minutes) or no network: nothing was connected
+      .catch(() => endLink('invalid'));
+  };
+
   useEffect(() => {
     if (!isTelegramWebApp() || didRun.current) return;
     didRun.current = true;
-    attempt();
+    start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -102,11 +155,14 @@ export function useTelegramInit() {
     isReady,
     isTelegram: isTelegramWebApp(),
     failed,
+    link,
+    agreeLink: agree,
+    linkPending: agreeLink.isPending,
     /** Try again with the same initData (the failure screen's main button). */
     retry: () => {
       setFailed(false);
       setIsReady(false);
-      attempt();
+      start();
     },
     /** The person chose e-mail instead: leave the failure screen. */
     dismiss: () => setFailed(false),

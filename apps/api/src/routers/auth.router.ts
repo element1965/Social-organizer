@@ -15,7 +15,9 @@ import { validateTelegramInitData, validateTelegramWidget, isTelegramWidgetEnabl
 import { applyBotStartInvite } from '../services/invite-fallback.service.js';
 import { claimLinkingCode, LinkCodeRateLimitError } from '../services/link-code.service.js';
 import type { Context } from '../context.js';
-import { linkTelegramByCode, type TelegramLinkResult } from '../services/telegram-link.service.js';
+import {
+  agreeTelegramLink, askTelegramLink, dropTelegramLink, finishTelegramLink, telegramLinkRequest,
+} from '../services/telegram-link.service.js';
 import { verifyGoogleIdToken } from '../services/google.service.js';
 import { resolveExternalIdentity, AccountExistsError, isUniqueViolation } from '../services/identity.service.js';
 import { requestEmailCode, verifyEmailCode, EmailCodeError } from '../services/email-code.service.js';
@@ -145,6 +147,20 @@ async function signInTelegramOnce(
   return { userId, isNew };
 }
 
+/** The verified Telegram and the code of the "Connect Telegram" link that opened the mini app. */
+function telegramLinkOrThrow(initData: string): { code: string; platformId: string; telegram: string } {
+  const tgUser = validateTelegramInitData(initData);
+  if (!tgUser) throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Invalid Telegram initData' });
+  const startParam = new URLSearchParams(initData).get('start_param');
+  if (!startParam?.startsWith('link_')) throw new TRPCError({ code: 'BAD_REQUEST', message: 'Not a link request' });
+  const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
+  return {
+    code: startParam.slice('link_'.length),
+    platformId: String(tgUser.id),
+    telegram: tgUser.username ? `${name} (@${tgUser.username})` : name,
+  };
+}
+
 function toEmailCodeTrpcError(err: unknown): unknown {
   if (err instanceof EmailCodeError) {
     const code = err.code === 'RESEND_TOO_SOON' || err.code === 'TOO_MANY_CODES' || err.code === 'TOO_MANY_ATTEMPTS'
@@ -216,21 +232,50 @@ export const authRouter = router({
         throw new TRPCError({ code: 'UNAUTHORIZED', message: 'Invalid Telegram initData' });
       }
 
-      const platformId = String(tgUser.id);
-
-      // "Connect Telegram" from Settings: start_param link_CODE attaches this Telegram
-      // to the user who generated the code instead of creating a second account
-      let linkResult: TelegramLinkResult | undefined;
-      const startParam = new URLSearchParams(input.initData).get('start_param');
-      if (startParam?.startsWith('link_')) {
-        linkResult = await linkTelegramByCode(ctx.db, startParam.slice('link_'.length), platformId, input.initData, [`ip:${ctx.ip}`, `tg:${platformId}`]);
-      }
-
+      // A "Connect Telegram" link only signs in here; connecting is a separate answer (telegramLinkAgree)
       const { userId, isNew } = await signInTelegramUser(ctx.db, tgUser, input.initData, campaignFrom(input.campaign));
 
       const { accessToken, refreshToken } = await issueSignInTokens(ctx.db, userId);
 
-      return { accessToken, refreshToken, userId, isNew, ...(linkResult ? { linkResult } : {}) };
+      return { accessToken, refreshToken, userId, isNew };
+    }),
+
+  /** The mini app opened by a "Connect Telegram" link: what connecting would do. Changes nothing. */
+  telegramLinkAsk: publicProcedure
+    .input(z.object({ initData: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const { code, platformId, telegram } = telegramLinkOrThrow(input.initData);
+      return { telegram, ...(await askTelegramLink(ctx.db, code, platformId, [`ip:${ctx.ip}`, `tg:${platformId}`])) };
+    }),
+
+  /** "Connect" pressed in the mini app. `kind` is what the person was shown. */
+  telegramLinkAgree: publicProcedure
+    .input(z.object({ initData: z.string().min(1), kind: z.enum(['attach', 'absorb', 'fold']) }))
+    .mutation(async ({ ctx, input }) => {
+      const { code, platformId } = telegramLinkOrThrow(input.initData);
+      const result = await agreeTelegramLink(ctx.db, code, platformId, input.initData, input.kind, [`ip:${ctx.ip}`, `tg:${platformId}`]);
+      return { result };
+    }),
+
+  /** The session that pressed "Connect Telegram" watches its request. */
+  telegramLinkRequest: protectedProcedure
+    .input(z.object({ requestId: z.string() }))
+    .query(({ ctx, input }) => telegramLinkRequest(ctx.db, ctx.userId, input.requestId)),
+
+  /** The second confirmation. The session goes on in the account that stays. */
+  telegramLinkFinish: protectedProcedure
+    .input(z.object({ requestId: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = await finishTelegramLink(ctx.db, ctx.userId, input.requestId);
+      if (!userId) return { ok: false as const };
+      return { ok: true as const, ...(await issueSignInTokens(ctx.db, userId)), userId };
+    }),
+
+  telegramLinkDrop: protectedProcedure
+    .input(z.object({ requestId: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await dropTelegramLink(ctx.db, ctx.userId, input.requestId);
+      return { ok: true as const };
     }),
 
   loginWithGoogle: publicProcedure
@@ -356,12 +401,12 @@ export const authRouter = router({
       const code = generateLinkingCode();
       const expiresAt = new Date(Date.now() + LINKING_CODE_TTL_MINUTES * 60 * 1000);
       // Only the latest code of a person works
-      await ctx.db.$transaction([
+      const [, row] = await ctx.db.$transaction([
         ctx.db.linkingCode.deleteMany({ where: { userId: ctx.userId } }),
         ctx.db.linkingCode.create({ data: { userId: ctx.userId, code, expiresAt } }),
       ]);
       console.log(`[link-code] issued for user ${ctx.userId} from ip:${ctx.ip}`);
-      return { code, expiresAt };
+      return { code, expiresAt, requestId: row.id };
     }),
 
   /** Login on a new device using a 6-digit link code generated in Settings */
