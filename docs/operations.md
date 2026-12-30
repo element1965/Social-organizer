@@ -24,6 +24,19 @@ The first-party counter groups views and calls to action by UTC day, `utm_source
 
 The device keeps the first tagged visit for up to 30 days. At registration, the tags are saved with the new account. Google Play can carry the tags into a new installation with the updated Android wrapper. App Store installs and transitions into a separate Telegram browser may lose the tags.
 
+### Visit statistics (Umami)
+
+[Umami](https://umami.is) runs as the Railway service `umami` (image pinned to `ghcr.io/umami-software/umami:3.5.1`) with a database of its own, `umami`, on the project's PostgreSQL. Its database role `umami` cannot read the app's tables. The dashboard address is in the Railway service settings (this repository is public); the owner set the password of `admin`, only its hash is stored.
+
+- **What is counted:** guests' views of the public pages (`VISIT_PAGES` in `packages/shared/src/visits.ts`), landing buttons, 15 seconds on the first page (`stay_15s`) and new accounts made on the website (`signup`). Signed-in people, the installed app and the Telegram Mini App are not counted. An invite or a Need is counted as `/invite` or `/sos`, without the token or id.
+- **Path:** browser → `POST /api/visit` on our API → Umami over the private network. The browser never talks to Umami, so ad blockers do not see a foreign script and the website id stays private. The API passes the visitor's IP address on; Umami works out the country and the city from it (the MaxMind file inside its image) and does not store it. Without `UMAMI_URL` and `UMAMI_WEBSITE_ID` on the API nothing is sent, and a failure never reaches the visitor. The API log says "Visit was not counted" at most once in 10 minutes.
+- **Visitors:** no cookies. Umami tells visitors apart by a code made from the IP address and the browser, which changes every month. Bots that name themselves are dropped by Umami with a `200` answer.
+- **Ad links:** `?utm_source=facebook&utm_medium=paid&utm_campaign=NAME`, optionally `utm_content` and `utm_term`; any alphabet, up to 100 characters. Of the marks that ad networks add (`fbclid`, `gclid` and others) only the presence is kept. The account itself saves the first three labels only as slugs (see the counters above).
+- **Sign-ups by campaign:** in the Attribution report choose the event `signup` and the first-click model. The last step before a sign-up is the sign-in page, which has no labels, so the last-click model stays empty.
+- **Limits:** 120 visits a minute from one address and 20,000 a day from everybody together, because the data lies on the disk of the app's own PostgreSQL. The service itself may take 1 vCPU and 1 GB of memory at most.
+- **Start command:** the service overrides the image's command to listen on `::`, because the private network needs IPv6 and the image's own script listens on IPv4 only. Check it when the image version changes.
+- **Copies:** Railway's daily and weekly snapshots of the PostgreSQL volume cover the `umami` database; the nightly dump covers only the app's database.
+
 ### Site icons
 
 Run `node scripts/generate-site-icons.mjs` from the repository root after installing dependencies. It renders the `BrandMark` tile from `apps/web/public/logo.png` for the web, Android and iOS, and the Google Play icon. The generator also writes the native splash images on the light boot canvas, the transparent push badge, the wide logo of the press kit, and the link preview (`link-preview.png`, the landing's network with the name in bundled Manrope; `node scripts/generate-site-icons.mjs link-preview` redraws only this one). The iOS release script runs this same generator.

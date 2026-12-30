@@ -1,4 +1,5 @@
 import { registerLandingEndpoints } from './services/landing.service.js';
+import { registerVisitEndpoint } from './services/visits.service.js';
 import { startDirectNeedNoticeDrain } from './services/notice-delivery.js';
 import { linkLanguage, SUPPORTED_LANGUAGES, type SupportedLanguage } from '@so/i18n';
 import { campaignFrom, isProductionWebRoute, type Campaign, publicPagePath, renderPublicSitemap, WEB_ROUTES } from '@so/shared';
@@ -175,6 +176,7 @@ async function start() {
     await registerTrpcApi(app);
 
     registerLandingEndpoints(app);
+    registerVisitEndpoint(app);
 
     // Health check
     app.get('/health', async () => {

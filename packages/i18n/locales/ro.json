@@ -1000,7 +1000,7 @@
       "noAccessText": "Contul se șterge doar din interior; nu ștergem la cerere. Dacă nu reușești să te conectezi, profilul se șterge automat după 2 ani fără conectări. Avertizăm cu 30 și cu 7 zile înainte prin Telegram, notificări push și e-mail — unde contul le are."
     },
     "privacyTitle": "Politica de confidențialitate",
-    "privacyMeta": "Actualizat la 10 noiembrie 2026",
+    "privacyMeta": "Actualizat la 30 decembrie 2026",
     "policy": {
       "s1Title": "1. Introducere",
       "s1": "Social Organizer („noi”, „al nostru”, „serviciul”) este un instrument de coordonare cu cod deschis: transmite mesajele participanților despre nevoi și despre participare voluntară. Politica aceasta de confidențialitate explică cum colectăm, folosim și protejăm datele tale personale când folosești aplicația, mini-aplicația Telegram și site-ul orginizer.com.",
@@ -1009,7 +1009,7 @@
       "s2b": "<b>Datele profilului:</b> poză, date de contact pe care alegi să le adaugi (linkuri către rețele sociale, număr de telefon).",
       "s2c": "<b>Datele rețelei:</b> legăturile tale cu alți utilizatori, istoricul invitațiilor.",
       "s2d": "<b>Datele de activitate:</b> nevoile pe care le anunți, participarea ta, sumele pe care le indici și intenția ta.",
-      "campaigns": "Numărăm vizitele pe pagina de pornire și clicurile pe butoane pe zile, după etichetele campaniei și numele de gazdă al site-ului de proveniență. Contoarele nu folosesc cookie-uri sau identificatori ai vizitatorilor. Etichetele primei campanii pot rămâne pe dispozitiv până la 30 de zile și sunt salvate în cont la înregistrare.",
+      "campaigns": "Ținem statisticile vizitelor pe paginile publice pe serverele noastre, fără să apelăm la firme externe de analiză. Numărăm vizitele pe pagina de pornire, pe cea de autentificare și pe paginile cu invitații. Pe paginile cu nevoi numărăm doar vizitele persoanelor care nu sunt autentificate. Salvăm doar tipul paginii, fără să precizăm ce invitație sau nevoie ai deschis. Înregistrăm ora vizitei și dacă pagina a rămas deschisă cel puțin 15 secunde. Numărăm clicurile pe butoanele paginii de pornire și notăm dacă vizita s-a încheiat cu o înregistrare, fără a identifica acel cont. Salvăm site-ul sau reclama de unde ai ajuns la noi, etichetele campaniei, browserul, sistemul de operare, tipul dispozitivului și limba. Pe baza adresei IP stabilim țara și estimăm orașul. În statistici salvăm țara și orașul, dar nu și adresa IP. Nu folosim cookie-uri. Pentru a număra fiecare vizitator o singură dată, calculăm un cod pe baza adresei IP și a browserului. Codul se schimbă lunar și nu este asociat niciunui cont. Etichetele campaniei de la prima vizită pot rămâne pe dispozitivul tău până la 30 de zile și sunt salvate în contul tău la înregistrare.",
       "s3Title": "3. Cum folosim datele",
       "s3a": "Ca serviciul să funcționeze: să-ți arate rețeaua persoanelor pe care le cunoști.",
       "s3b": "Ca să transmitem mesajele despre nevoi și participare prin rețeaua ta.",

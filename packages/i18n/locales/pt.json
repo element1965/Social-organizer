@@ -1000,7 +1000,7 @@
       "noAccessText": "A conta só é excluída por dentro; não há exclusão por pedido. Se você não consegue entrar, o perfil é excluído automaticamente após 2 anos sem entradas. Avisamos 30 e 7 dias antes pelo Telegram, por notificações push e por e-mail — onde a conta tiver."
     },
     "privacyTitle": "Política de privacidade",
-    "privacyMeta": "Atualizado em 10 de novembro de 2026",
+    "privacyMeta": "Atualizado em 30 de dezembro de 2026",
     "policy": {
       "s1Title": "1. Introdução",
       "s1": "O Social Organizer («nós», «nosso», «o serviço») é uma ferramenta de coordenação de código aberto: ele transmite as mensagens dos participantes sobre necessidades e sobre participação voluntária. Esta Política de privacidade explica como coletamos, usamos e protegemos seus dados pessoais quando você usa o aplicativo, o miniaplicativo do Telegram e o site orginizer.com.",
@@ -1009,7 +1009,7 @@
       "s2b": "<b>Dados do perfil:</b> foto, informações de contato que você escolhe adicionar (links de redes sociais, número de telefone).",
       "s2c": "<b>Dados da rede:</b> suas conexões com outras pessoas, histórico de convites.",
       "s2d": "<b>Dados de atividade:</b> as necessidades que você informa, sua participação, os valores que você indica e sua intenção.",
-      "campaigns": "Contamos as visitas à página inicial e os cliques nos seus botões por dia, tags de campanha e nome do host do site de origem. Os contadores não usam cookies nem identificadores de visitantes. As tags da primeira campanha podem ficar no seu dispositivo por até 30 dias e são salvas na sua conta ao se cadastrar.",
+      "campaigns": "Mantemos as estatísticas de visitas às páginas públicas em nossos próprios servidores, sem recorrer a empresas externas de análise. Contamos as visitas à página inicial, à página de login e às páginas de convites. Nas páginas de necessidades, só contamos as visitas de quem não entrou na conta. Salvamos apenas o tipo de página, sem indicar qual convite ou necessidade você abriu. Registramos o horário e se a página ficou aberta por pelo menos 15 segundos. Contamos os cliques nos botões da página inicial e registramos se a visita terminou em cadastro, sem identificar a conta. Salvamos o site ou anúncio que trouxe você até aqui, as tags de campanha, o navegador, o sistema operacional, o tipo de dispositivo e o idioma. Usamos o endereço IP para determinar o país e estimar a cidade. Salvamos o país e a cidade nas estatísticas, mas não o endereço IP. Não usamos cookies. Para contar cada visitante uma única vez, calculamos um código com base no endereço IP e no navegador. O código muda a cada mês e não está vinculado a nenhuma conta. As tags de campanha da sua primeira visita podem ficar no seu dispositivo por até 30 dias e são salvas na sua conta quando você se cadastra.",
       "s3Title": "3. Como usamos seus dados",
       "s3a": "Para o serviço funcionar: mostrar a você a rede de pessoas que você conhece.",
       "s3b": "Para transmitir mensagens sobre necessidades e participação pela sua rede.",

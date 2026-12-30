@@ -1,6 +1,7 @@
 import { campaignFrom } from '@so/shared';
 import { linkLanguage, type SupportedLanguage } from '@so/i18n/languages';
 import { firstTouchCampaign } from '../lib/campaign';
+import { countVisitEvent } from '../lib/visits';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { trpc } from '../lib/trpc';
@@ -127,6 +128,7 @@ export function GoogleCallbackPage() {
             // The person left the page while it was checked: neither sign in nor take them anywhere
             if (!mounted.current) return;
             const path = afterSignInPath(data.userId, isNew, redirect, !!data.isNew);
+            if (data.isNew) countVisitEvent('signup');
             login(data.accessToken, data.refreshToken, data.userId);
             navigate(path, { replace: true });
           }

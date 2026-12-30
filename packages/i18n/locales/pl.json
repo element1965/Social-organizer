@@ -1007,7 +1007,7 @@
       "noAccessText": "Konto usuwa się tylko od środka, na prośbę nie usuwamy. Jeśli nie możesz się zalogować, profil zostanie usunięty automatycznie po 2 latach bez logowania. Ostrzeżemy 30 i 7 dni wcześniej przez Telegram, powiadomienia push i e-mail — tam, gdzie konto je ma."
     },
     "privacyTitle": "Polityka prywatności",
-    "privacyMeta": "Ostatnia aktualizacja: 10 listopada 2026",
+    "privacyMeta": "Ostatnia aktualizacja: 30 grudnia 2026",
     "policy": {
       "s1Title": "1. Wstęp",
       "s1": "Social Organizer („my”, „nasz”, „serwis”) to otwartoźródłowe narzędzie koordynacji: przekazuje wiadomości uczestników o potrzebach i o dobrowolnym udziale. Ta polityka prywatności wyjaśnia, jak zbieramy, wykorzystujemy i chronimy Twoje dane osobowe, gdy korzystasz z aplikacji, mini-aplikacji w Telegramie i ze strony orginizer.com.",
@@ -1016,7 +1016,7 @@
       "s2b": "<b>Dane profilu:</b> zdjęcie, dane kontaktowe, które sam dodajesz (linki do serwisów, numer telefonu).",
       "s2c": "<b>Dane sieci:</b> Twoje połączenia z innymi osobami, historia zaproszeń.",
       "s2d": "<b>Dane o aktywności:</b> potrzeby, które zgłaszasz, Twój udział, podane kwoty i Twój zamiar.",
-      "campaigns": "Zliczamy wizyty na stronie głównej i kliknięcia jej przycisków według dnia, znaczników kampanii oraz nazwy hosta witryny odsyłającej. Liczniki nie używają plików cookie ani identyfikatorów odwiedzających. Znaczniki pierwszej kampanii mogą pozostać na urządzeniu do 30 dni i są zapisywane na koncie przy rejestracji.",
+      "campaigns": "Statystyki odwiedzin stron publicznych prowadzimy na własnych serwerach bez udziału zewnętrznych firm analitycznych. Liczymy wizyty na stronie głównej, stronie logowania i stronach zaproszeń, a w przypadku stron potrzeb tylko wizyty osób niezalogowanych. W statystykach zapisujemy jedynie rodzaj strony, bez informacji o tym, które zaproszenie lub którą potrzebę otwarto. Zapisujemy godzinę wizyty i to, czy strona była otwarta przez co najmniej 15 sekund. Liczymy kliknięcia przycisków na stronie głównej. Odnotowujemy, czy wizyta zakończyła się rejestracją, bez wskazywania konta. Zapisujemy też witrynę lub reklamę, z której do nas trafiasz, znaczniki kampanii, przeglądarkę, system operacyjny, typ urządzenia i język. Na podstawie adresu IP ustalamy kraj i w przybliżeniu miasto. W statystykach zapisujemy kraj i miasto, ale pomijamy sam adres IP. Nie używamy plików cookie. Aby policzyć każdą osobę tylko raz, wyliczamy kod na podstawie adresu IP i danych przeglądarki. Kod zmienia się co miesiąc i nie jest powiązany z kontem. Znaczniki kampanii z pierwszej wizyty mogą pozostać na Twoim urządzeniu do 30 dni i są zapisywane na Twoim koncie podczas rejestracji.",
       "s3Title": "3. Jak wykorzystujemy dane",
       "s3a": "Żeby serwis działał: pokazywać Ci sieć Twoich znajomych.",
       "s3b": "Żeby przekazywać wiadomości o potrzebach i o udziale w Twojej sieci.",

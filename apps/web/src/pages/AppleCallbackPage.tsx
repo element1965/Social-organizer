@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { countVisitEvent } from '../lib/visits';
 import { ProviderWait } from '../components/onboarding/ProviderWait';
 import { afterSignInPath, safeInviteToken, setPendingInvite, takeSignInRedirect } from '../components/onboarding/flow';
 
@@ -31,6 +32,7 @@ export function AppleCallbackPage() {
     const pendingInvite = safeInviteToken(params.get('inv'));
     if (pendingInvite) setPendingInvite(pendingInvite);
     const path = afterSignInPath(uid, params.get('isNew') === '1', takeSignInRedirect());
+    if (params.get('isNew') === '1') countVisitEvent('signup');
     login(at, rt, uid);
     navigate(path, { replace: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps

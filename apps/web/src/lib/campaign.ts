@@ -1,3 +1,4 @@
+import { countVisitEvent } from './visits';
 import { CAMPAIGN_KEYS, campaignFrom, type Campaign, type LandingEvent } from '@so/shared';
 
 const FIRST_TOUCH_KEY = 'so.signupCampaign';
@@ -37,6 +38,7 @@ export function clearCampaign() {
 }
 
 export function recordLandingEvent(action: LandingEvent, search: string) {
+  if (action !== 'view') countVisitEvent(action);
   const campaign = campaignInSearch(search);
   let referrerHost: string | undefined;
   try {

@@ -1,4 +1,5 @@
 import { firstTouchCampaign } from '../../lib/campaign';
+import { countVisitEvent } from '../../lib/visits';
 import { useCurrentLanguage } from '../profile/LanguageSheet';
 import { TELEGRAM_BOT_USERNAME, APPLE_RETURN_URL, GOOGLE_RETURN_URL } from '../../lib/deployment';
 import { telegramStartUrl } from '../../lib/telegramReturn';
@@ -132,6 +133,7 @@ export function useSignIn({ redirect, onCodeSent, onTelegramOpened }: UseSignInO
     // Old accounts that never finished onboarding get the first run too
     const isNew = !!data.isNew || !(await isOnboarded(data.accessToken));
     const path = afterSignInPath(data.userId, isNew, explicitRedirect, !!data.isNew);
+    if (data.isNew) countVisitEvent('signup');
     login(data.accessToken, data.refreshToken, data.userId);
     navigate(path, { replace: true });
   };

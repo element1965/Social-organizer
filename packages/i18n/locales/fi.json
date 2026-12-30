@@ -993,7 +993,7 @@
       "noAccessText": "Tili poistetaan vain sen sisältä, emmekä poista pyynnöstä. Jos kirjautuminen ei onnistu, profiili poistetaan automaattisesti 2 vuoden jälkeen ilman kirjautumisia. Varoitamme 30 ja 7 päivää ennen sitä Telegramissa, push-ilmoituksella ja sähköpostitse — sinne, minne tilillä on yhteys."
     },
     "privacyTitle": "Tietosuojakäytäntö",
-    "privacyMeta": "Päivitetty viimeksi: 10. marraskuuta 2026",
+    "privacyMeta": "Päivitetty viimeksi: 30. joulukuuta 2026",
     "policy": {
       "s1Title": "1. Johdanto",
       "s1": "Social Organizer (”me”, ”meidän”, ”palvelu”) on avoimen lähdekoodin koordinointityökalu: se välittää osallistujien viestejä tarpeista ja vapaaehtoisesta osallistumisesta. Tämä tietosuojakäytäntö kertoo, miten keräämme, käytämme ja suojaamme henkilötietojasi, kun käytät sovellusta, Telegram-minisovellustamme ja verkkosivustoa osoitteessa orginizer.com.",
@@ -1002,7 +1002,7 @@
       "s2b": "<b>Profiilitiedot:</b> kuva ja yhteystiedot, jotka itse lisäät (somelinkit, puhelinnumero).",
       "s2c": "<b>Verkostotiedot:</b> yhteytesi muihin käyttäjiin, kutsuhistoria.",
       "s2d": "<b>Toimintatiedot:</b> tarpeet, joista ilmoitat, osallistumisesi, nimeämäsi summat ja aikomuksesi.",
-      "campaigns": "Laskemme etusivun käynnit ja painikkeiden napsautukset päivittäin kampanjatunnisteiden ja viittaavan sivuston palvelinnimen mukaan. Laskurit eivät käytä evästeitä tai kävijätunnisteita. Ensimmäisen kampanjan tunnisteet voivat säilyä laitteellasi enintään 30 päivää, ja ne tallennetaan tilillesi rekisteröityessäsi.",
+      "campaigns": "Tilastoimme julkisten sivujemme käynnit omilla palvelimillamme ilman ulkopuolisia analytiikkapalveluja. Laskemme käynnit etusivulla, kirjautumissivulla ja kutsusivuilla. Tarpeita koskevilla sivuilla laskemme vain kirjautumattomien kävijöiden käynnit. Tallennamme vain sivun tyypin, emme sitä, minkä kutsun tai tarpeen avasit. Kirjaamme käynnin ajankohdan ja sen, oliko sivu auki vähintään 15 sekuntia. Laskemme etusivun painikkeiden napsautukset ja kirjaamme, johtiko käynti rekisteröitymiseen, yksilöimättä tiliä. Tallennamme tiedon siitä, miltä sivustolta tai mistä mainoksesta tulit, sekä kampanjatunnisteet, selaimen, käyttöjärjestelmän, laitetyypin ja kielen. Päättelemme IP-osoitteesta maan ja arvioimme kaupungin. Tallennamme tilastoihin maan ja kaupungin, mutta emme itse IP-osoitetta. Emme käytä evästeitä. Jotta laskisimme jokaisen kävijän vain kerran, muodostamme IP-osoitteen ja selaintietojen perusteella koodin. Se vaihtuu kuukausittain, eikä sitä yhdistetä mihinkään tiliin. Ensimmäisen käynnin kampanjatunnisteet voivat säilyä laitteellasi enintään 30 päivää, ja ne tallennetaan tilillesi rekisteröityessäsi.",
       "s3Title": "3. Miten käytämme tietojasi",
       "s3a": "Palvelun toimittamiseen: näyttääksemme sinulle tuttaviesi verkoston.",
       "s3b": "Viestien välittämiseen tarpeista ja osallistumisesta verkostosi kautta.",

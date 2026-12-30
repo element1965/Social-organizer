@@ -25,6 +25,7 @@ import { ActionErrorHost } from './components/errors/ActionErrorHost';
 import { applyLinkLanguage, languageInUse } from './lib/i18n';
 import { loadHomeCopy } from './components/home/copy/load';
 import { rememberCampaign } from './lib/campaign';
+import { countVisit } from './lib/visits';
 import { firstScreen } from './lib/firstScreen';
 import { preparedLazy } from './lib/preparedLazy';
 import { prefetchCircle, takeEarlyInvite } from './lib/startData';
@@ -348,7 +349,13 @@ function GoogleAuthDeepLinkHandler() {
 
 /** Guest home is the landing page. A signed-in home is the circle, inside the shell. */
 function CampaignAndLanguage() {
-  const { search } = useLocation();
+  const { pathname, search } = useLocation();
+  const isAuthenticated = useAuth((s) => s.isAuthenticated);
+  // Only guests are counted; signing in on the page ends the visit.
+  useEffect(() => (isAuthenticated ? undefined : countVisit(pathname, search)),
+    // The query of the first page names the campaign; a later change of it (a sign-in step) is not a new view
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pathname, isAuthenticated]);
   // `?lang=` is applied once per value in a session (lib/linkLanguageOnce.ts): other query changes (a sign-in
   // step) and Back to an old entry keep the language the visitor picked
   useEffect(() => {

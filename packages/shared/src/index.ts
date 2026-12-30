@@ -6,3 +6,4 @@ export * from './deployment-defaults.js';
 
 export * from './web-routes.js';
 export * from './campaign.js';
+export * from './visits.js';

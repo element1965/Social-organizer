@@ -993,7 +993,7 @@
       "noAccessText": "Konten werden nur von innen gelöscht; auf Anfrage löschen wir nicht. Wenn Sie sich nicht anmelden können, wird das Profil nach 2 Jahren ohne Anmeldung automatisch gelöscht. Wir warnen 30 und 7 Tage vorher über Telegram, Push-Benachrichtigungen und E-Mail — wo das Konto sie hat."
     },
     "privacyTitle": "Datenschutzerklärung",
-    "privacyMeta": "Zuletzt aktualisiert: 10. November 2026",
+    "privacyMeta": "Zuletzt aktualisiert: 30. Dezember 2026",
     "policy": {
       "s1Title": "1. Einleitung",
       "s1": "Social Organizer („wir“, „unser“, „der Dienst“) ist ein Open-Source-Werkzeug zur Koordination: Es übermittelt Meldungen der Beteiligten über Bedarf und freiwillige Beteiligung. Diese Datenschutzerklärung beschreibt, wie wir Ihre personenbezogenen Daten erheben, nutzen und schützen, wenn Sie die App, die Telegram Mini App und die Website orginizer.com verwenden.",
@@ -1002,7 +1002,7 @@
       "s2b": "<b>Profildaten:</b> Foto und Kontaktdaten, die Sie selbst hinzufügen (Links zu sozialen Netzwerken, Telefonnummer).",
       "s2c": "<b>Netzwerkdaten:</b> Ihre Verbindungen zu anderen Personen, Verlauf der Einladungen.",
       "s2d": "<b>Aktivitätsdaten:</b> Bedarfe, die Sie melden, Ihre Beteiligung, die von Ihnen genannten Beträge und Ihre Absicht.",
-      "campaigns": "Wir zählen Besuche der Startseite und Klicks auf ihre Schaltflächen pro Tag nach Kampagnenkennzeichen und Hostnamen der verweisenden Website. Die Zähler verwenden weder Cookies noch Besucherkennungen. Die Kennzeichen der ersten Kampagne können bis zu 30 Tage auf Ihrem Gerät bleiben und werden bei der Registrierung im Konto gespeichert.",
+      "campaigns": "Wir führen unsere Besuchsstatistik für öffentliche Seiten auf eigenen Servern und nutzen dafür keine externen Analysedienste. Wir zählen Besuche auf der Startseite, der Anmeldeseite und den Einladungsseiten. Bei Seiten zu einem Bedarf zählen wir nur Besuche ohne Anmeldung. Wir speichern nur den Seitentyp, ohne festzuhalten, welche Einladung oder welchen Bedarf Sie geöffnet haben. Wir erfassen die Uhrzeit und ob die Seite mindestens 15 Sekunden geöffnet blieb. Wir zählen Klicks auf Schaltflächen der Startseite und erfassen, ob ein Besuch zur Registrierung führte, ohne das Konto anzugeben. Wir speichern die Website oder Anzeige, über die Sie zu uns kamen, Kampagnenkennzeichen, Browser, Betriebssystem, Gerätetyp und Sprache. Aus Ihrer IP-Adresse ermitteln wir das Land und ungefähr die Stadt. In der Statistik speichern wir Land und Stadt, die IP-Adresse selbst speichern wir dort nicht. Wir verwenden keine Cookies. Damit wir jeden Besucher nur einmal zählen, berechnen wir aus IP-Adresse und Browserdaten einen Code. Er ändert sich monatlich und ist mit keinem Konto verknüpft. Die Kampagnenkennzeichen Ihres ersten Besuchs können bis zu 30 Tage auf Ihrem Gerät bleiben und werden bei der Registrierung in Ihrem Konto gespeichert.",
       "s3Title": "3. Wie wir Ihre Daten nutzen",
       "s3a": "Um den Dienst zu betreiben: Ihnen das Netzwerk Ihrer Bekannten anzuzeigen.",
       "s3b": "Um Meldungen über Bedarf und Beteiligung in Ihrem Netzwerk zu übermitteln.",

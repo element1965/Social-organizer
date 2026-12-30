@@ -993,7 +993,7 @@
       "noAccessText": "Kontoer slettes bare innenfra, og vi sletter ikke på forespørsel. Hvis du ikke får logget inn, slettes profilen automatisk etter 2 år uten innlogging. Vi varsler 30 og 7 dager før via Telegram, push-varsler og e-post — der kontoen har det."
     },
     "privacyTitle": "Personvernerklæring",
-    "privacyMeta": "Sist oppdatert: 10. november 2026",
+    "privacyMeta": "Sist oppdatert: 30. desember 2026",
     "policy": {
       "s1Title": "1. Innledning",
       "s1": "Social Organizer («vi», «vår», «tjenesten») er et koordineringsverktøy med åpen kildekode: det formidler deltakernes meldinger om behov og om frivillig deltakelse. Denne personvernerklæringen forklarer hvordan vi samler inn, bruker og beskytter personopplysningene dine når du bruker appen, miniappen vår i Telegram og nettstedet orginizer.com.",
@@ -1002,7 +1002,7 @@
       "s2b": "<b>Profildata:</b> bilde og kontaktinformasjon du velger å legge til (lenker til sosiale medier, telefonnummer).",
       "s2c": "<b>Nettverksdata:</b> forbindelsene dine med andre brukere og invitasjonshistorikk.",
       "s2d": "<b>Aktivitetsdata:</b> behov du melder om, din deltakelse, beløpene du oppgir og din intensjon.",
-      "campaigns": "Vi teller besøk på forsiden og klikk på knappene per dag, etter kampanjemerker og vertsnavnet til nettstedet du kom fra. Tellerne bruker verken informasjonskapsler eller besøks-ID-er. Merkene fra den første kampanjen kan ligge på enheten din i opptil 30 dager og lagres i kontoen når du registrerer deg.",
+      "campaigns": "Vi fører statistikk over besøk på de offentlige sidene våre på egne servere uten å bruke eksterne analysefirmaer. Vi teller besøk på forsiden, innloggingssiden og invitasjonssider. På sider om behov teller vi bare besøk fra personer som ikke er logget inn. Vi lagrer bare sidetypen, så det ikke framgår hvilken invitasjon eller hvilket behov du åpnet. Vi registrerer tidspunktet og om siden var åpen i minst 15 sekunder. Vi teller klikk på knappene på forsiden og registrerer om besøket førte til at du opprettet en konto, uten å oppgi hvilken. Vi lagrer nettstedet eller annonsen du kom fra, kampanjemerker, nettleser, operativsystem, enhetstype og språk. Ut fra IP-adressen finner vi landet og anslår hvilken by du er i. Vi lagrer land og by i statistikken, men ikke selve IP-adressen. Vi bruker ingen informasjonskapsler. For å telle hver besøkende bare én gang beregner vi en kode ut fra IP-adressen og nettleseren. Koden endres hver måned og er ikke knyttet til noen konto. Kampanjemerkene fra det første besøket kan bli liggende på enheten din i opptil 30 dager og lagres på kontoen din når du registrerer deg.",
       "s3Title": "3. Hvordan vi bruker dataene dine",
       "s3a": "For å drive tjenesten: for å vise deg nettverket av personer du kjenner.",
       "s3b": "For å formidle meldinger om behov og deltakelse gjennom nettverket ditt.",

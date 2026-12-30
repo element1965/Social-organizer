@@ -986,7 +986,7 @@
       "noAccessText": "Akun hanya dihapus dari dalam; kami tidak menghapus berdasarkan permintaan. Jika Anda tidak bisa masuk, profil terhapus otomatis setelah 2 tahun tanpa masuk. Kami memberi tahu 30 dan 7 hari sebelumnya lewat Telegram, notifikasi push, dan email — ke mana pun akun memilikinya."
     },
     "privacyTitle": "Kebijakan Privasi",
-    "privacyMeta": "Terakhir diperbarui: 10 November 2026",
+    "privacyMeta": "Terakhir diperbarui: 30 Desember 2026",
     "policy": {
       "s1Title": "1. Pendahuluan",
       "s1": "Social Organizer (\"kami\", \"milik kami\", \"layanan\") adalah alat koordinasi sumber terbuka: alat ini menyampaikan pesan peserta tentang kebutuhan dan partisipasi sukarela. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi data pribadi Anda saat Anda memakai aplikasi, Mini App Telegram kami, dan situs web di orginizer.com.",
@@ -995,7 +995,7 @@
       "s2b": "<b>Data profil:</b> foto, informasi kontak yang Anda pilih untuk ditambahkan (tautan sosial, nomor telepon).",
       "s2c": "<b>Data jaringan:</b> koneksi Anda dengan pengguna lain, riwayat undangan.",
       "s2d": "<b>Data aktivitas:</b> kebutuhan yang Anda sampaikan, partisipasi Anda, jumlah yang Anda sebutkan, dan niat Anda.",
-      "campaigns": "Kami menghitung kunjungan halaman depan dan klik tombolnya per hari berdasarkan tag kampanye dan nama host situs perujuk. Penghitung tidak menggunakan kuki atau pengenal pengunjung. Tag kampanye pertama dapat tersimpan di perangkat hingga 30 hari dan disimpan ke akun Anda saat mendaftar.",
+      "campaigns": "Kami menyimpan statistik kunjungan ke halaman publik di server kami sendiri tanpa menggunakan jasa perusahaan analitik pihak ketiga. Kami menghitung kunjungan ke halaman depan, halaman masuk, dan halaman undangan. Untuk halaman kebutuhan, kami hanya menghitung kunjungan orang yang belum masuk ke akun. Kami menyimpan jenis halaman saja, tanpa mencatat undangan atau kebutuhan mana yang Anda buka. Kami mencatat waktu kunjungan dan apakah halaman tetap terbuka selama setidaknya 15 detik. Kami menghitung klik pada tombol di halaman depan dan mencatat apakah kunjungan berakhir dengan pendaftaran tanpa menyebutkan akun yang dibuat. Kami menyimpan situs atau iklan yang mengarahkan Anda ke sini, tag kampanye, peramban, sistem operasi, jenis perangkat, dan bahasa. Dari alamat IP, kami menentukan negara dan memperkirakan kota Anda. Kami menyimpan negara dan kota dalam statistik tanpa menyimpan alamat IP itu sendiri. Kami tidak menggunakan kuki. Agar setiap pengunjung hanya dihitung satu kali, kami menghitung kode berdasarkan alamat IP dan data peramban. Kode ini berubah setiap bulan dan tidak terhubung dengan akun mana pun. Tag kampanye dari kunjungan pertama Anda dapat tersimpan di perangkat hingga 30 hari dan disimpan ke akun Anda saat mendaftar.",
       "s3Title": "3. Bagaimana Kami Menggunakan Data Anda",
       "s3a": "Untuk menjalankan layanan: menampilkan kepada Anda jaringan orang yang Anda kenal.",
       "s3b": "Untuk menyampaikan pesan tentang kebutuhan dan partisipasi di jaringan Anda.",

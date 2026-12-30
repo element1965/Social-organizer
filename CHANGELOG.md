@@ -10,6 +10,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 - The page of a closed Need shows how it went: when it started, how many people were told in each wave, the finished cycles, the participants and the total, when it closed. For Needs closed before this release the waves are not shown, because their entries were cleaned up.
 - The author can remove the chat link from a closed Need.
 - "Write to support" on a Need and on a person's page. The message reaches the team with a link to what it is about.
+- Visit statistics of the public pages in our own Umami: pages, sources and campaign labels, countries and cities, devices, landing buttons and sign-ups. No cookies, no invite tokens or Need ids, and the IP address is not stored. The Privacy Policy describes it in all 28 languages.
 
 ### Changed
 

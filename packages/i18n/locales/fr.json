@@ -1000,7 +1000,7 @@
       "noAccessText": "Un compte se supprime seulement de l’intérieur ; il n’y a pas de suppression sur demande. Si vous ne pouvez pas vous connecter, le profil est supprimé automatiquement après 2 ans sans connexion. Nous prévenons 30 et 7 jours avant, par Telegram, notifications push et e-mail, là où le compte en a."
     },
     "privacyTitle": "Politique de confidentialité",
-    "privacyMeta": "Dernière mise à jour : 10 novembre 2026",
+    "privacyMeta": "Dernière mise à jour : 30 décembre 2026",
     "policy": {
       "s1Title": "1. Introduction",
       "s1": "Social Organizer (« nous », « notre », « le service ») est un outil de coordination open source : il transmet les messages des participants sur les besoins et sur la participation volontaire. Cette politique de confidentialité explique comment nous collectons, utilisons et protégeons vos données personnelles lorsque vous utilisez l’application, notre mini-application Telegram et le site orginizer.com.",
@@ -1009,7 +1009,7 @@
       "s2b": "<b>Données de profil :</b> photo, coordonnées que vous choisissez d’ajouter (liens sociaux, numéro de téléphone).",
       "s2c": "<b>Données de réseau :</b> vos liens avec d’autres utilisateurs, historique des invitations.",
       "s2d": "<b>Données d’activité :</b> les besoins que vous annoncez, votre participation, les montants que vous indiquez et votre intention.",
-      "campaigns": "Nous comptons les visites de la page d’accueil et les clics sur ses boutons par jour, par balise de campagne et par nom d’hôte du site d’origine. Les compteurs n’utilisent ni cookies ni identifiants de visiteur. Les balises de la première campagne peuvent rester sur votre appareil jusqu’à 30 jours et sont enregistrées dans votre compte à l’inscription.",
+      "campaigns": "Nous tenons nos statistiques de fréquentation des pages publiques sur nos propres serveurs, sans faire appel à une société d’analyse externe. Nous comptons les visites des pages d’accueil, de connexion et d’invitation. Pour les pages présentant un besoin, seules les visites des personnes non connectées sont comptées. Nous enregistrons uniquement le type de page, sans préciser quelle invitation ou quel besoin vous avez consulté. Nous enregistrons l’heure de la visite et indiquons si la page est restée ouverte au moins 15 secondes. Nous comptons les clics sur les boutons de la page d’accueil et notons si la visite a abouti à une inscription sans identifier le compte. Nous enregistrons le site ou l’annonce qui vous a amené ici, les balises de campagne, le navigateur, le système d’exploitation, le type d’appareil et la langue. Nous déduisons de votre adresse IP le pays et, de façon approximative, la ville. Nous conservons le pays et la ville dans les statistiques, sans y enregistrer l’adresse IP. Nous n’utilisons pas de cookies. Pour compter chaque visiteur une seule fois, nous calculons un code à partir de son adresse IP et de son navigateur. Ce code change chaque mois et n’est lié à aucun compte. Les balises de campagne de votre première visite peuvent rester sur votre appareil jusqu’à 30 jours et sont enregistrées dans votre compte à l’inscription.",
       "s3Title": "3. Utilisation de vos données",
       "s3a": "Pour faire fonctionner le service : vous montrer le réseau des personnes que vous connaissez.",
       "s3b": "Pour transmettre les messages sur les besoins et sur la participation à travers votre réseau.",

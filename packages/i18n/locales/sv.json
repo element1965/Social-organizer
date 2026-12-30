@@ -993,7 +993,7 @@
       "noAccessText": "Konton raderas bara inifrån; vi raderar inte på begäran. Om du inte kan logga in raderas profilen automatiskt efter 2 år utan inloggningar. Vi varnar 30 och 7 dagar innan via Telegram, pushnotiser och e-post — där kontot har det."
     },
     "privacyTitle": "Integritetspolicy",
-    "privacyMeta": "Senast uppdaterad: 10 november 2026",
+    "privacyMeta": "Senast uppdaterad: 30 december 2026",
     "policy": {
       "s1Title": "1. Inledning",
       "s1": "Social Organizer (”vi”, ”vår”, ”tjänsten”) är ett samordningsverktyg med öppen källkod: det förmedlar deltagares meddelanden om behov och om frivilligt deltagande. Den här integritetspolicyn förklarar hur vi samlar in, använder och skyddar dina personuppgifter när du använder appen, vårt miniprogram i Telegram och webbplatsen orginizer.com.",
@@ -1002,7 +1002,7 @@
       "s2b": "<b>Profiluppgifter:</b> foto och kontaktuppgifter du själv väljer att lägga till (länkar till sociala medier, telefonnummer).",
       "s2c": "<b>Nätverksuppgifter:</b> dina kopplingar till andra användare, inbjudningshistorik.",
       "s2d": "<b>Aktivitetsuppgifter:</b> behov du anmäler, ditt deltagande, beloppen du anger och din avsikt.",
-      "campaigns": "Vi räknar besök på startsidan och klick på dess knappar per dag, kampanjtaggar och värdnamnet för den hänvisande webbplatsen. Räknarna använder inga kakor eller besöks-ID:n. Taggarna från den första kampanjen kan finnas kvar på din enhet i upp till 30 dagar och sparas på kontot när du registrerar dig.",
+      "campaigns": "Vi för besöksstatistik för våra offentliga sidor på egna servrar utan att anlita externa analysföretag. Vi räknar besök på startsidan, inloggningssidan och sidor med inbjudningar. På sidor om behov räknar vi bara besök från personer som inte är inloggade. Vi sparar bara sidtypen, så det framgår inte vilken inbjudan eller vilket behov du öppnade. Vi registrerar tidpunkten och om sidan var öppen i minst 15 sekunder. Vi räknar klick på knapparna på startsidan och registrerar om besöket ledde till att ett konto skapades, utan att ange vilket. Vi sparar webbplatsen eller annonsen du kom från, kampanjtaggar, webbläsare, operativsystem, enhetstyp och språk. Utifrån din IP-adress avgör vi vilket land du befinner dig i och uppskattar vilken stad det är. Vi sparar land och stad i statistiken, men inte själva IP-adressen. Vi använder inga kakor. För att räkna varje besökare bara en gång beräknar vi en kod utifrån IP-adressen och webbläsaren. Koden ändras varje månad och är inte kopplad till något konto. Kampanjtaggarna från ditt första besök kan finnas kvar på din enhet i upp till 30 dagar och sparas på ditt konto när du registrerar dig.",
       "s3Title": "3. Hur vi använder uppgifterna",
       "s3a": "För att tjänsten ska fungera: för att visa dig nätverket av personer du känner.",
       "s3b": "För att förmedla meddelanden om behov och deltagande i ditt nätverk.",

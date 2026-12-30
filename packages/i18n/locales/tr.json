@@ -993,7 +993,7 @@
       "noAccessText": "Hesap yalnızca içinden silinir; istek üzerine silmiyoruz. Giriş yapamıyorsanız profil, 2 yıl giriş olmayınca otomatik silinir. Bundan 30 ve 7 gün önce Telegram, push bildirimi ve e-posta ile uyarırız — hesapta hangisi varsa."
     },
     "privacyTitle": "Gizlilik politikası",
-    "privacyMeta": "Son güncelleme: 10 Kasım 2026",
+    "privacyMeta": "Son güncelleme: 30 Aralık 2026",
     "policy": {
       "s1Title": "1. Giriş",
       "s1": "Social Organizer («biz», «bizim», «hizmet»), açık kaynaklı bir eşgüdüm aracıdır: katılımcıların ihtiyaçlarına ve gönüllü katılımlarına ilişkin mesajlarını iletir. Bu gizlilik politikası, uygulamayı, Telegram mini uygulamasını ve orginizer.com adresindeki web sitesini kullandığınızda kişisel verilerinizi nasıl topladığımızı, kullandığımızı ve koruduğumuzu açıklar.",
@@ -1002,7 +1002,7 @@
       "s2b": "<b>Profil verileri:</b> fotoğraf, eklemeyi seçtiğiniz iletişim bilgileri (sosyal bağlantılar, telefon numarası).",
       "s2c": "<b>Ağ verileri:</b> diğer kullanıcılarla bağlantılarınız, davet geçmişi.",
       "s2d": "<b>Etkinlik verileri:</b> bildirdiğiniz ihtiyaçlar, katılımınız, belirttiğiniz tutarlar ve niyetiniz.",
-      "campaigns": "Ana sayfa ziyaretlerini ve düğme tıklamalarını gün, kampanya etiketi ve yönlendiren sitenin ana makine adına göre sayıyoruz. Sayaçlar çerez veya ziyaretçi tanımlayıcıları kullanmaz. İlk kampanyanın etiketleri cihazınızda 30 güne kadar kalabilir ve kaydolduğunuzda hesabınıza kaydedilir.",
+      "campaigns": "Herkese açık sayfalarımızın ziyaret istatistiklerini dışarıdan bir analiz şirketiyle çalışmadan kendi sunucularımızda tutuyoruz. Ana sayfa, giriş sayfası ve davet sayfalarına yapılan ziyaretleri sayıyoruz. İhtiyaç sayfalarında yalnızca giriş yapmamış kişilerin ziyaretlerini sayıyoruz. Hangi daveti veya ihtiyacı açtığınızı kaydetmiyoruz, yalnızca sayfa türünü kaydediyoruz. Ziyaret saatini ve sayfanın en az 15 saniye açık kalıp kalmadığını kaydediyoruz. Ana sayfadaki düğmelere yapılan tıklamaları sayıyoruz. Ziyaretin kayıtla sonuçlanıp sonuçlanmadığını hangi hesabın açıldığını belirtmeden kaydediyoruz. Geldiğiniz siteyi veya reklamı, kampanya etiketlerini, tarayıcıyı, işletim sistemini, cihaz türünü ve dili kaydediyoruz. IP adresinden ülkeyi belirliyor ve şehri tahmin ediyoruz. İstatistiklere ülkeyi ve şehri kaydediyoruz, IP adresini kaydetmiyoruz. Çerez kullanmıyoruz. Her ziyaretçiyi yalnızca bir kez saymak için IP adresi ve tarayıcı bilgilerine dayanarak bir kod hesaplıyoruz. Bu kod her ay değişiyor ve hiçbir hesapla ilişkilendirilmiyor. İlk ziyaretinizdeki kampanya etiketleri cihazınızda 30 güne kadar kalabilir ve kaydolduğunuzda hesabınıza kaydedilir.",
       "s3Title": "3. Verilerinizi nasıl kullanırız",
       "s3a": "Hizmeti sunmak için: size tanıdıklarınızdan oluşan ağı göstermek.",
       "s3b": "İhtiyaç ve katılım bildirimlerini ağınız boyunca iletmek için.",

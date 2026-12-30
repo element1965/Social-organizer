@@ -986,7 +986,7 @@
       "noAccessText": "Tài khoản chỉ xóa từ bên trong; chúng tôi không xóa theo yêu cầu. Nếu không đăng nhập được, hồ sơ bị xóa tự động sau 2 năm không đăng nhập. Chúng tôi báo trước 30 và 7 ngày qua Telegram, thông báo push và email — nơi tài khoản có."
     },
     "privacyTitle": "Chính sách quyền riêng tư",
-    "privacyMeta": "Cập nhật: 10 tháng 11 năm 2026",
+    "privacyMeta": "Cập nhật: 30 tháng 12 năm 2026",
     "policy": {
       "s1Title": "1. Giới thiệu",
       "s1": "Social Organizer («chúng tôi», «của chúng tôi», «dịch vụ») là công cụ điều phối mã nguồn mở: nó chuyển các thông báo của người tham gia về nhu cầu và về sự tham gia tự nguyện. Chính sách quyền riêng tư này giải thích cách chúng tôi thu thập, sử dụng và bảo vệ dữ liệu cá nhân của bạn khi bạn dùng ứng dụng, mini-app trong Telegram và trang web orginizer.com.",
@@ -995,7 +995,7 @@
       "s2b": "<b>Dữ liệu hồ sơ:</b> ảnh, thông tin liên hệ bạn chọn thêm (liên kết mạng xã hội, số điện thoại).",
       "s2c": "<b>Dữ liệu mạng lưới:</b> kết nối của bạn với người dùng khác, lịch sử lời mời.",
       "s2d": "<b>Dữ liệu hoạt động:</b> các nhu cầu bạn thông báo, sự tham gia của bạn, các số tiền bạn nêu và dự định của bạn.",
-      "campaigns": "Chúng tôi đếm lượt vào trang chủ và lượt bấm nút theo ngày, thẻ chiến dịch và tên máy chủ của trang giới thiệu. Bộ đếm không dùng cookie hay mã định danh khách truy cập. Thẻ của chiến dịch đầu tiên có thể lưu trên thiết bị tối đa 30 ngày và được lưu vào tài khoản khi bạn đăng ký.",
+      "campaigns": "Chúng tôi tự thống kê lượt truy cập các trang công khai trên máy chủ của mình, không thuê công ty phân tích bên ngoài. Chúng tôi đếm lượt truy cập trang chủ, trang đăng nhập và các trang lời mời. Với các trang nhu cầu, chúng tôi chỉ đếm lượt truy cập của người chưa đăng nhập. Chúng tôi chỉ lưu loại trang, không ghi lại bạn đã mở lời mời hay nhu cầu cụ thể nào. Chúng tôi ghi lại thời điểm truy cập và việc trang có mở ít nhất 15 giây hay không. Chúng tôi đếm lượt bấm nút trên trang chủ và ghi nhận lượt truy cập có kết thúc bằng việc đăng ký hay không, không ghi rõ tài khoản nào. Chúng tôi lưu trang web hoặc quảng cáo đã đưa bạn đến đây, thẻ chiến dịch, trình duyệt, hệ điều hành, loại thiết bị và ngôn ngữ. Dựa vào địa chỉ IP, chúng tôi xác định quốc gia và ước đoán thành phố của bạn. Số liệu thống kê có lưu quốc gia và thành phố nhưng không lưu địa chỉ IP. Chúng tôi không dùng cookie. Để mỗi người chỉ được tính một lần, chúng tôi tính một mã từ địa chỉ IP và thông tin trình duyệt. Mã này thay đổi hằng tháng và không gắn với tài khoản nào. Thẻ chiến dịch từ lần truy cập đầu tiên có thể được lưu trên thiết bị của bạn tối đa 30 ngày và được lưu vào tài khoản khi bạn đăng ký.",
       "s3Title": "3. Cách chúng tôi dùng dữ liệu",
       "s3a": "Để dịch vụ hoạt động: hiển thị cho bạn mạng lưới những người bạn quen.",
       "s3b": "Để chuyển các thông báo về nhu cầu và sự tham gia qua mạng lưới của bạn.",

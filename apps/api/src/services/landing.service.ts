@@ -16,7 +16,7 @@ const eventBody = z.object({
   referrerHost: z.string().max(253).optional(),
 });
 
-function referrerHostname(value = ''): string {
+export function referrerHostname(value = ''): string {
   const host = value.toLowerCase().replace(/\.$/, '');
   if (isIP(host) || !host.includes('.')) return '';
   return host.split('.').every((label) =>
