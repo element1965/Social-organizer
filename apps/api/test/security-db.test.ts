@@ -42,7 +42,7 @@ const { createContext } = await import('../src/context.js');
 const { signInTelegramUser } = await import('../src/routers/auth.router.js');
 const { activeAdminFromAuthHeader } = await import('../src/services/admin-session.js');
 const { startGunRelay } = await import('../src/gun-relay.js');
-const { registerTrpcApi } = await import('../src/trpc-http.js');
+const { MAX_CALLS_PER_MINUTE, registerTrpcApi } = await import('../src/trpc-http.js');
 const Fastify = (await import('fastify')).default;
 
 let db: PrismaClient;
@@ -428,6 +428,22 @@ describe('sign-in limits and retired procedures', () => {
       expect(hiddenAnswers.map((a) => a.error?.message)).toEqual([
         'Invalid email or password', 'Invalid email or password', 'Too many sign-in calls in one request',
       ]);
+    } finally {
+      await app.close();
+    }
+  });
+
+  it('counts every call of a batch against the address, so full batches do not multiply the limit', async () => {
+    const app = Fastify({ routerOptions: { maxParamLength: 5000 } });
+    await registerTrpcApi(app, (opts) => ({ ...createContext(opts), db }));
+    try {
+      // A sign-in setting that reads no database: the cheapest call there is
+      const batch = (calls: number, ip: string) => app.inject({
+        url: `/trpc/${Array(calls).fill('auth.methods').join(',')}?batch=1&input=%7B%7D`, headers: { 'x-real-ip': ip },
+      });
+      for (let spent = 0; spent < MAX_CALLS_PER_MINUTE; spent += 100) expect((await batch(100, '192.0.2.251')).statusCode).toBe(200);
+      expect((await batch(1, '192.0.2.251')).statusCode).toBe(429);
+      expect((await batch(30, '192.0.2.252')).statusCode).toBe(200);
     } finally {
       await app.close();
     }

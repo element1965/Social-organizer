@@ -3,6 +3,7 @@ import { fastifyTRPCPlugin, type FastifyTRPCPluginOptions } from '@trpc/server/a
 import { appRouter, type AppRouter } from './routers/index.js';
 import { createContext } from './context.js';
 import { MAX_AUTH_CALLS_PER_REQUEST } from './trpc.js';
+import { clientIp, hit, MINUTE } from './services/rate-limit.service.js';
 
 /**
  * Sign-in procedures open to guessing (passwords, codes). Each call is charged against the per-IP sign-in limit
@@ -20,8 +21,13 @@ const AUTH_PROCEDURES = new Set([
   'auth.verifyEmailCode',
 ]);
 
-/** The app's largest batch is about 30 calls; the request limit per IP counts requests, not calls. */
+/** The app's largest batch is about 30 calls. */
 const MAX_CALLS_PER_REQUEST = 100;
+/**
+ * The request limit per IP counts requests; without this one, full batches would let one address make 60,000 calls a
+ * minute. Enough for a hundred people behind one address who open their home screens in the same minute.
+ */
+export const MAX_CALLS_PER_MINUTE = 3000;
 
 /** Procedure names of a tRPC request, decoded the way Fastify decodes the route parameter tRPC reads. */
 function trpcProcedures(url: string): string[] {
@@ -40,6 +46,9 @@ export async function registerTrpcApi(app: FastifyInstance, context: typeof crea
     const procedures = trpcProcedures(req.url);
     if (procedures.length > MAX_CALLS_PER_REQUEST) {
       return reply.status(400).send({ error: 'Too many calls in one request' });
+    }
+    if (!hit('calls:' + clientIp(req.raw), MAX_CALLS_PER_MINUTE, MINUTE, procedures.length)) {
+      return reply.status(429).send({ error: 'Too many requests' });
     }
     const authCalls = procedures.filter((p) => AUTH_PROCEDURES.has(p)).length;
     if (authCalls > MAX_AUTH_CALLS_PER_REQUEST) {

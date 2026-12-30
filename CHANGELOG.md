@@ -14,6 +14,7 @@ All notable changes to Social Organizer are documented here. The format follows 
 
 ### Changed
 
+- One address can make at most 3,000 API calls a minute, however they are packed into requests.
 - There is no limit on the number of acquaintances any more. 150 stays in the texts as a reference point for a network that works at full strength. The landing no longer says "up to 150": it calls 150 a reference point for the calculation, says that the number of connections is not limited, and invites the people you know personally without a number. In all 28 languages.
 - Anybody signed in can report a Need: the minimum of 5 people in the first handshake and 10 in the network is gone, with its progress bars, the ring on the Need tab, the "You can report a Need" event and the count of acquaintances who have 5 connections. With nobody in the network yet, the form says that nobody will be told and points to Add. The page for groups explains the start without the numbers.
 - Add no longer repeats the list of people already added: it shows only those who wait for your confirmation. Everybody else is in People, by handshake.
